@@ -798,8 +798,9 @@ void GuiCitation::init()
 	updateControls(bi);
 	updateStyles(bi);
 	if (selected_model_.rowCount()) {
+		// Show the description for the first selected citation if it exists
+		// (#6486)
 		selectedLV->blockSignals(true);
-		selectedLV->setFocus();
 		selectedLV->selectRow(0);
 		selectedLV->blockSignals(false);
 
@@ -816,15 +817,17 @@ void GuiCitation::init()
 		citationStyleCO->setCurrentIndex(i);
 		citationStyleCO->blockSignals(false);
 		updateFormatting(citeStyles_[size_type(i)]);
-	} else
-		availableLV->setFocus();
+	}
 
 	buttonBox->button(QDialogButtonBox::Apply)->setEnabled(false);
 	buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
 
 	// apply filter
-	if (!filter_->text().isEmpty())
+	if (!filter_->text().isEmpty()) {
 		findText(filter_->text(), true);
+	}
+
+	filter_->selectAll();
 }
 
 
