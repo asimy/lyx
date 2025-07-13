@@ -18,8 +18,10 @@
 
 #include "Row.h"
 
+#include "BufferView.h"
 #include "DocIterator.h"
 #include "Language.h"
+#include "TextMetrics.h"
 
 #include "frontends/FontMetrics.h"
 #include "frontends/InputMethod.h"
@@ -42,6 +44,30 @@ using frontend::FontMetrics;
 
 // Maximum length that a space can be stretched when justifying text
 static double const MAX_SPACE_STRETCH = 1.5; //em
+
+
+ParagraphMetrics const & RowPtr::pm() const
+{
+	Text const * text = inset_->getText(idx_);
+	TextMetrics const & tm = bv_->textMetrics(text);
+	LATTEST(tm.contains(pit_));
+	ParagraphMetrics const & pm = tm.parMetrics(pit_);
+	return pm;
+
+}
+
+
+bool RowPtr::last() const
+{
+	return rowidx_ + 1 == pm().rows().size();
+}
+
+
+Row const * RowPtr::get() const
+{
+	LATTEST(rowidx_ < pm().rows().size());
+	return &pm().rows()[rowidx_];
+}
 
 
 int Row::Element::countExpanders() const
@@ -101,6 +127,7 @@ pos_type Row::Element::x2pos(int &x) const
 		i = fm.x2pos(str, x, isRTL(), extra);
 		break;
 	}
+	case INSETROW:
 	case VIRTUAL:
 	case PREEDIT:
 		// those elements are actually empty (but they have a width)
@@ -335,11 +362,19 @@ ostream & operator<<(ostream & os, Row::Element const & e)
 	case Row::INSET:
 		os << "INSET: " << to_utf8(e.inset->layoutName()) << ", ";
 		break;
+	case Row::INSETROW:
+		os << "INSETROW: " << to_utf8(e.inset->layoutName()) << ", ";
+		break;
 	case Row::SPACE:
 		os << "SPACE: ";
 		break;
 	case Row::MARGINSPACE:
 		os << "MARGINSPACE: ";
+	}
+	if (e.inset) {
+		os << "inset=" << e.inset << ", ";
+		if (e.type == Row::INSETROW)
+			os << "rowidx=" << e.irow.rowidx() << ", ";
 	}
 	os << "width=" << e.full_width() << ", row_flags=" << e.row_flags;
 	return os;

@@ -29,8 +29,49 @@ namespace lyx {
 
 namespace frontend { class InputMethod; }
 
+class BufferView;
 class DocIterator;
 class Inset;
+class ParagraphMetrics;
+class Row;
+
+class RowPtr {
+public:
+	///
+	RowPtr() = default;
+	///
+	RowPtr(BufferView const & bv, Inset const * inset,
+	       idx_type idx, pit_type pit, size_type rowidx)
+		: bv_(&bv), inset_(inset), idx_(idx), pit_(pit), rowidx_(rowidx) {}
+	///
+	RowPtr(BufferView const & bv, Inset const * inset, size_type rowidx)
+		: bv_(&bv), inset_(inset), rowidx_(rowidx) {}
+
+	///
+	Row const * get() const;
+	///
+	bool first() const { return rowidx_ == 0; }
+	///
+	bool last() const;
+	///
+	size_type rowidx() const { return rowidx_; }
+
+private:
+	///
+	ParagraphMetrics const & pm() const;
+	///
+	BufferView const * bv_;
+	///
+	Inset const * inset_ = nullptr;
+	///
+	idx_type idx_ = 0;
+	///
+	pit_type pit_ = 0;
+	///
+	size_type rowidx_ = 0;
+};
+
+
 
 /**
  * An on-screen row of text. A paragraph is broken into a RowList for
@@ -53,6 +94,8 @@ public:
 		PREEDIT,
 		// An inset
 		INSET,
+		// A row of an inlined inset
+		INSETROW,
 		// Some spacing described by its width, not a string
 		SPACE,
 		// Spacing until the left margin, with a minimal value given
@@ -139,8 +182,10 @@ public:
 		// The width of the element without trailing spaces
 		int nspc_wid = 0;
 
-		// Non-zero only if element is an inset
+		// Non-zero only if element is an inset or an inset row
 		Inset const * inset = nullptr;
+		// Only used for inset row elements
+		RowPtr irow;
 
 		// Only non-null for justified rows
 		double extra = 0;

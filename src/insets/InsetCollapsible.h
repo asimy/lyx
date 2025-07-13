@@ -61,6 +61,9 @@ public:
 	///
 	int bottomOffset(BufferView const * bv) const override;
 
+	/// Can this inset flow over several rows?
+	bool isFlowing(BufferView const & bv) const override;
+
 	///
 	void metrics(MetricsInfo &, Dimension &) const override;
 	///

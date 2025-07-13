@@ -214,11 +214,24 @@ Dimension InsetCollapsible::dimensionCollapsed(BufferView const & bv) const
 }
 
 
+bool InsetCollapsible::isFlowing(BufferView const & bv) const
+{
+	Geometry geom = geometry(bv);
+	return nargs() == 1 && paragraphs().size() == 1
+	       && (geom == SubLabel || geom == Corners);
+}
+
+
 void InsetCollapsible::metrics(MetricsInfo & mi, Dimension & dim) const
 {
 	view_[mi.base.bv].auto_open_ = mi.base.bv->cursor().isInside(this);
 
 	BufferView const & bv = *mi.base.bv;
+
+	if (isFlowing(bv)) {
+		InsetText::metrics(mi, dim);
+		return;
+	}
 
 	switch (geometry(bv)) {
 	case NoButton:
@@ -292,6 +305,9 @@ ColorCode InsetCollapsible::labelColor() const
 void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 {
 	BufferView const & bv = *pi.base.bv;
+
+	if (isFlowing(bv))
+		return;
 
 	view_[&bv].auto_open_ = bv.cursor().isInside(this);
 

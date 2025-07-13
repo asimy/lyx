@@ -505,6 +505,8 @@ public:
 
 	virtual CtObject getCtObject(OutputParams const &) const;
 
+	/// I this inset eligible for inset flowing?
+	virtual bool isFlowing(BufferView const &) const { return false; }
 	// properties with respect to row breaking (made of RowFLag enumerators)
 	virtual int rowFlags() const { return Inline; }
 	/// indentation before this inset (only needed for displayed hull insets with fleqn option)
@@ -533,7 +535,7 @@ public:
 	virtual bool allowSpellCheck() const { return false; }
 
 	/// if this insets owns text cells (e.g. InsetText) return cell idx
-	virtual Text * getText(int /*idx*/) const { return 0; }
+	virtual Text * getText(int /*idx*/) const { return nullptr; }
 
 	/** Adds a LaTeX snippet to the Preview Loader for transformation
 	 *  into a bitmap image. Does not start the loading process.

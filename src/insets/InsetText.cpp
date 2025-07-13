@@ -236,6 +236,10 @@ void InsetText::metrics(MetricsInfo & mi, Dimension & dim) const
 
 void InsetText::draw(PainterInfo & pi, int x, int y) const
 {
+	// There is nothing to draw here
+	if (isFlowing(*pi.base.bv))
+		return;
+
 	TextMetrics & tm = pi.base.bv->textMetrics(&text_);
 
 	int const horiz_offset = leftOffset(pi.base.bv) + rightOffset(pi.base.bv);
@@ -973,7 +977,9 @@ void InsetText::getArgs(otexstream & os, OutputParams const & runparams_in,
 void InsetText::cursorPos(BufferView const & bv,
 		CursorSlice const & sl, bool boundary, int & x, int & y) const
 {
-	x = bv.textMetrics(&text_).cursorX(sl, boundary) + leftOffset(&bv);
+	x = bv.textMetrics(&text_).cursorX(sl, boundary);
+	if (!isFlowing(bv))
+		x += leftOffset(&bv);
 	y = bv.textMetrics(&text_).cursorY(sl, boundary);
 }
 

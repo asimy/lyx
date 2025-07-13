@@ -618,6 +618,14 @@ void RowPainter::paintText()
 			paintInset(e);
 			break;
 
+		case Row::INSETROW: {
+			LASSERT(e.inset->asInsetText() != nullptr, break);
+			TextMetrics const & tm = pi_.base.bv->textMetrics(e.inset->getText(0));
+			RowPainter rpi(pi_, *e.inset->getText(0), tm.parMetrics(0).rows()[0], x_, yo_);
+			rpi.paintText();
+			break;
+		}
+
 		case Row::SPACE:
 		case Row::MARGINSPACE:
 			paintTextDecoration(e);

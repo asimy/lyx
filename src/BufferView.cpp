@@ -3348,7 +3348,13 @@ Cursor const & BufferView::cursor() const
 
 bool BufferView::singleParUpdate()
 {
+	// Find the first paragraph that is not in a flowing inset.
 	CursorSlice const & its = d->cursor_.innerTextSlice();
+	// FIXME : make SinglePar update work for flowing insets.
+	if (its.inset().isFlowing(*this)) {
+		LYXERR(Debug::PAINTING, "SinglePar optimization failed: flowing inset.");
+		return false;
+	}
 	pit_type const pit = its.pit();
 	TextMetrics & tm = textMetrics(its.text());
 	Dimension const old_dim = tm.parMetrics(pit).dim();
@@ -3358,7 +3364,7 @@ bool BufferView::singleParUpdate()
 		d->inlineCompletionPos_ = DocIterator();
 
 	if (!tm.contains(pit)) {
-		LYXERR(Debug::PAINTING, "SinglePar optimization failed: no known metrics");
+		LYXERR(Debug::PAINTING, "SinglePar optimization failed: no known metrics.");
 		return false;
 	}
 	/* Try to rebreak only the paragraph containing the cursor (if
@@ -3593,7 +3599,9 @@ Point BufferView::coordOffset(DocIterator const & dit) const
 		int yy = 0;
 
 		// get relative position inside sl.inset()
-		sl.inset().cursorPos(*this, sl, (dit.boundary() || !d->im_->preeditString().empty()) && (i + 1 == dit.depth()), xx, yy);
+		bool const boundary = (dit.boundary() || !d->im_->preeditString().empty())
+		                      && i + 1 == dit.depth();
+		sl.inset().cursorPos(*this, sl, boundary, xx, yy);
 
 		// Make relative position inside of the edited inset relative to sl.inset()
 		x += xx;
@@ -3610,9 +3618,6 @@ Point BufferView::coordOffset(DocIterator const & dit) const
 
 		// remember width for the case that sl.inset() is positioned in an RTL inset
 		lastw = sl.inset().dimension(*this).wid;
-
-		//lyxerr << "Cursor::getPos, i: "
-		// << i << " x: " << xx << " y: " << y << endl;
 	}
 
 	// Add contribution of initial rows of outermost paragraph
