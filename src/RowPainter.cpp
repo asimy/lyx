@@ -35,6 +35,7 @@
 
 #include "frontends/FontMetrics.h"
 #include "frontends/Application.h"
+#include "frontends/NullPainter.h"
 #include "frontends/Painter.h"
 
 #include "support/debug.h"
@@ -48,6 +49,7 @@ using namespace std;
 
 namespace lyx {
 
+using frontend::NullPainter;
 using frontend::Painter;
 using frontend::FontMetrics;
 
@@ -137,6 +139,18 @@ void RowPainter::paintInset(Row::Element const & e) const
 	pi_.pain.line(x2, y1, x2, y2, Color_Green);
 	pi_.pain.line(x1, y2, x2, y2, Color_Green);
 #endif
+}
+
+
+void RowPainter::paintInsetRow(Row::Element const & e) const
+{
+	Row const * irow = e.irow.get();
+	LASSERT(irow != nullptr, return);
+	RowPainter rpi(pi_, *e.inset->getText(0), *irow, x_, yo_);
+	rpi.paintText();
+	NullPainter np;
+	PainterInfo pi_ir(pi_.base.bv, np);
+	e.inset->draw(pi_ir, x_, yo_);
 }
 
 
@@ -618,13 +632,9 @@ void RowPainter::paintText()
 			paintInset(e);
 			break;
 
-		case Row::INSETROW: {
-			LASSERT(e.inset->asInsetText() != nullptr, break);
-			TextMetrics const & tm = pi_.base.bv->textMetrics(e.inset->getText(0));
-			RowPainter rpi(pi_, *e.inset->getText(0), tm.parMetrics(0).rows()[0], x_, yo_);
-			rpi.paintText();
+		case Row::INSETROW:
+			paintInsetRow(e);
 			break;
-		}
 
 		case Row::SPACE:
 		case Row::MARGINSPACE:

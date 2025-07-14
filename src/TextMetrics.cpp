@@ -1644,7 +1644,7 @@ Row::Element const * TextMetrics::checkInsetHit(Row const & row, int x) const
 		if (xx > x)
 			break;
 		if (xx + e.full_width() > x)
-			return (e.type == Row::INSET) ? &e : nullptr;
+			return (e.inset != nullptr) ? &e : nullptr;
 		xx += static_cast<int>(e.full_width());
 	}
 

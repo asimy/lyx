@@ -237,7 +237,7 @@ void InsetText::metrics(MetricsInfo & mi, Dimension & dim) const
 void InsetText::draw(PainterInfo & pi, int x, int y) const
 {
 	// There is nothing to draw here
-	if (isFlowing(*pi.base.bv))
+	if (isFlowing(*pi.base.bv) && !pi.pain.isNull())
 		return;
 
 	TextMetrics & tm = pi.base.bv->textMetrics(&text_);

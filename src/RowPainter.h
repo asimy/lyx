@@ -56,6 +56,7 @@ private:
 	void paintChange(Row::Element const & e) const;
 	void paintMatterStart(int y, docstring const & label) const;
 	void paintInset(Row::Element const & e) const;
+	void paintInsetRow(Row::Element const & e) const;
 
 	/// return the label font for this row (end label when \c end is true)
 	FontInfo labelFont(bool end) const;

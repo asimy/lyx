@@ -133,6 +133,10 @@ bool InsetCollapsible::notifyCursorLeaves(Cursor const & old, Cursor & cur)
 
 docstring InsetCollapsible::toolTip(BufferView const & bv, int x, int y) const
 {
+	if (isFlowing(bv))
+		// FIXME: are there cases where we want a tooltip?
+		return docstring();
+
 	Dimension const dim = dimensionCollapsed(bv);
 	if (geometry(bv) == NoButton)
 		return translateIfPossible(getLayout().labelstring());
@@ -306,7 +310,7 @@ void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 {
 	BufferView const & bv = *pi.base.bv;
 
-	if (isFlowing(bv))
+	if (isFlowing(bv) && !pi.pain.isNull())
 		return;
 
 	view_[&bv].auto_open_ = bv.cursor().isInside(this);
