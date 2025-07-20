@@ -118,7 +118,7 @@ double Row::Element::pos2x(pos_type const i) const
 
 pos_type Row::Element::x2pos(int &x) const
 {
-	//lyxerr << "x2pos: x=" << x << " w=" << width() << " " << *this;
+	//lyxerr << "x2pos: x=" << x << " w=" << dim.wid << " " << *this;
 	size_t i = 0;
 
 	switch (type) {
@@ -128,6 +128,8 @@ pos_type Row::Element::x2pos(int &x) const
 		break;
 	}
 	case INSETROW:
+	case INSETBEGIN:
+	case INSETEND:
 	case VIRTUAL:
 	case PREEDIT:
 		// those elements are actually empty (but they have a width)
@@ -364,6 +366,12 @@ ostream & operator<<(ostream & os, Row::Element const & e)
 		break;
 	case Row::INSETROW:
 		os << "INSETROW: " << to_utf8(e.inset->layoutName()) << ", ";
+		break;
+	case Row::INSETBEGIN:
+		os << "INSETBEGIN: " ;
+		break;
+	case Row::INSETEND:
+		os << "INSETEND: " ;
 		break;
 	case Row::SPACE:
 		os << "SPACE: ";

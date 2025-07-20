@@ -148,9 +148,6 @@ void RowPainter::paintInsetRow(Row::Element const & e) const
 	LASSERT(irow != nullptr, return);
 	RowPainter rpi(pi_, *e.inset->getText(0), *irow, x_, yo_);
 	rpi.paintText();
-	NullPainter np;
-	PainterInfo pi_ir(pi_.base.bv, np);
-	e.inset->draw(pi_ir, x_, yo_);
 }
 
 
@@ -634,6 +631,18 @@ void RowPainter::paintText()
 
 		case Row::INSETROW:
 			paintInsetRow(e);
+			break;
+
+		case Row::INSETBEGIN: {
+			pi_.pain.text(x_, yo_, '[', e.font.fontInfo());
+			NullPainter np;
+			PainterInfo pi_ir(pi_.base.bv, np);
+			e.inset->draw(pi_ir, x_, yo_);
+			break;
+		}
+
+		case Row::INSETEND:
+			pi_.pain.text(x_, yo_, ']', e.font.fontInfo());
 			break;
 
 		case Row::SPACE:

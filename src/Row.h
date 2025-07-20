@@ -96,6 +96,10 @@ public:
 		INSET,
 		// A row of an inlined inset
 		INSETROW,
+		// Before first INSETROW
+		INSETBEGIN,
+		// After last INSETROW
+		INSETEND,
 		// Some spacing described by its width, not a string
 		SPACE,
 		// Spacing until the left margin, with a minimal value given
@@ -182,9 +186,9 @@ public:
 		// The width of the element without trailing spaces
 		int nspc_wid = 0;
 
-		// Non-zero only if element is an inset or an inset row
+		// Non-zero only if element is of type INSET*
 		Inset const * inset = nullptr;
-		// Only used for inset row elements
+		// Only used for INSETROW elements
 		RowPtr irow;
 
 		// Only non-null for justified rows

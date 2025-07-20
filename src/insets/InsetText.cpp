@@ -977,9 +977,7 @@ void InsetText::getArgs(otexstream & os, OutputParams const & runparams_in,
 void InsetText::cursorPos(BufferView const & bv,
 		CursorSlice const & sl, bool boundary, int & x, int & y) const
 {
-	x = bv.textMetrics(&text_).cursorX(sl, boundary);
-	if (!isFlowing(bv))
-		x += leftOffset(&bv);
+	x = bv.textMetrics(&text_).cursorX(sl, boundary) + leftOffset(&bv);
 	y = bv.textMetrics(&text_).cursorY(sl, boundary);
 }
 

@@ -1261,9 +1261,22 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 				- rightMargin(pit) - xtra;
 			int const extrawidth = redoInset(elt, parPos, w);
 			if (elt.type == Row::INSET && elt.inset->isFlowing(*bv_)) {
-				elt.type = Row::INSETROW;
-				elt.irow = RowPtr(*bv_, elt.inset, 0);
-				elt.dim = elt.irow.get()->dim();
+				Row::Element eltir = elt;
+				// inset begin (left deliminer)
+				elt.type = Row::INSETBEGIN;
+				elt.dim.wid = elt.inset->leftOffset(bv_);
+				elt.row_flags = NoBreakAfter;
+				// inset row (main part)
+				eltir.type = Row::INSETROW;
+				eltir.irow = RowPtr(*bv_, eltir.inset, 0);
+				eltir.dim = eltir.irow.get()->dim();
+				tail.push_back(eltir);
+				// inset end (right delimiter)
+				Row::Element eltie = elt;
+				eltie.type = Row::INSETBEGIN;
+				eltie.dim.wid = eltie.inset->rightOffset(bv_);
+				eltie.row_flags = NoBreakBefore;
+				tail.push_back(eltie);
 			} else {
 				// For now only hull inset sets this, and it is alone on its row
 				if (elt.dim.wid < max_width_ || tight_)
