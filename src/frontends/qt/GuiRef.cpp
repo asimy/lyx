@@ -1009,7 +1009,7 @@ bool GuiRef::isValid()
 	QString const reftype =
 		typeCO->itemData(typeCO->currentIndex()).toString();
 	bool const threshold = (reftype == "vref" || reftype == "vpageref")
-		&& selectedLV->topLevelItemCount() > 1;
+		&& selectedLV->topLevelItemCount() > 2;
 	// these are not yet supported by InsetMathRef
 	bool const notsupported = bufferview()->cursor().inMathed()
 			&& selectedLV->topLevelItemCount() > 0
