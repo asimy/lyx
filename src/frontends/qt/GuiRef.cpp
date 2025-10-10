@@ -250,13 +250,24 @@ void GuiRef::updateAddPB()
 		typeCO->itemData(typeCO->currentIndex()).toString();
 	bool const threshold = (reftype == "vref" || reftype == "vpageref")
 		&& selectedLV->topLevelItemCount() > 1;
+	// these are not yet supported by InsetMathRef
+	bool const notsupported = bufferview()->cursor().inMathed()
+			&& selectedLV->topLevelItemCount() > 0
+			&& reftype != "labelonly"
+			&& ((reftype == "vref" || reftype == "vpageref") && buffer().params().xref_package != "cleveref")
+			    || reftype == "ref" || reftype == "pageref" || reftype == "eqref" || reftype == "nameref"
+			    || (reftype == "cpageref" && buffer().params().xref_package == "cleveref"
+			        && buffer().params().xref_package == "zref")
+			    || (reftype == "formatted" && prefixIs(buffer().params().xref_package, "prettyref"));
+
 	int const arows = refsTW->model()->rowCount();
 	QModelIndexList const availSels =
 		refsTW->selectionModel()->selectedIndexes();
 	addPB->setEnabled(arows > 0
 		 && !availSels.isEmpty()
 		 && !isSelected(availSels.first())
-		 && !threshold);
+		 && !threshold
+		 && !notsupported);
 }
 
 
@@ -999,7 +1010,16 @@ bool GuiRef::isValid()
 		typeCO->itemData(typeCO->currentIndex()).toString();
 	bool const threshold = (reftype == "vref" || reftype == "vpageref")
 		&& selectedLV->topLevelItemCount() > 1;
-	return selectedLV->currentItem() && !threshold;
+	// these are not yet supported by InsetMathRef
+	bool const notsupported = bufferview()->cursor().inMathed()
+			&& selectedLV->topLevelItemCount() > 0
+			&& reftype != "labelonly"
+			&& ((reftype == "vref" || reftype == "vpageref") && buffer().params().xref_package != "cleveref")
+			    || reftype == "ref" || reftype == "pageref" || reftype == "eqref" || reftype == "nameref"
+			    || (reftype == "cpageref" && buffer().params().xref_package == "cleveref"
+			        && buffer().params().xref_package == "zref")
+			    || (reftype == "formatted" && prefixIs(buffer().params().xref_package, "prettyref"));
+	return selectedLV->currentItem() && !threshold && !notsupported;
 }
 
 
