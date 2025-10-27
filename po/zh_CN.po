@@ -8,6 +8,7 @@
 # Winfred Huang <tone90999@hotmail.com>, 2018.
 # Jiaxu Zi <3119932298@qq.com>, 2024.
 # vidon <vidon@email.com>, 2024-6-27.
+# vidon <vidon@email.com>, 2025-10-27. 
 # Note from Winfred Huang:
 # 本翻译文件依照俄文版处理了一部分无需翻译照抄原文的条目，
 # 依照日文版处理了一部分需要翻译的条目。少部分条目之翻译为
@@ -24,8 +25,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zh_CN\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2025-09-05 07:35+0200\n"
-"PO-Revision-Date: 2024-07-16 21:30+0800\n"
+"POT-Creation-Date: 2025-10-27 09:57+0100\n"
+"PO-Revision-Date: 2025-10-27 00:07+0800\n"
 "Last-Translator: Jiaxu Zi <3119932298@qq.com>\n"
 "Language-Team: 简体中文 <lyx-docs@lists.lyx.org>\n"
 "Language: zh_CN\n"
@@ -33,7 +34,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.4\n"
+"X-Generator: Poedit 3.8\n"
 "X-Poedit-Basepath: ..\n"
 
 #: src/frontends/qt/ui/AboutUi.ui:27
@@ -324,11 +325,11 @@ msgstr "添加本地（&L）..."
 
 #: src/frontends/qt/ui/BibtexUi.ui:91
 msgid "Transfer an absolute local path to a relative one or vice versa"
-msgstr ""
+msgstr "绝对路径与相对路径相互转换"
 
 #: src/frontends/qt/ui/BibtexUi.ui:94 src/frontends/qt/GuiBibtex.cpp:417
 msgid "&Make Relative"
-msgstr ""
+msgstr "设为相对路径(&M)"
 
 #: src/frontends/qt/ui/BibtexUi.ui:101
 msgid "Inherit bibliography databases from the master document"
@@ -1195,40 +1196,35 @@ msgid "All aut&hors"
 msgstr "所有作者(&H)"
 
 #: src/frontends/qt/ui/ColorUi.ui:39
-#, fuzzy
 msgid "Alternating table row colors"
-msgstr "替代“结语”的名称"
+msgstr "表格行交替着色"
 
 #: src/frontends/qt/ui/ColorUi.ui:47 src/frontends/qt/ui/TabularUi.ui:1514
-#, fuzzy
 msgid "O&dd rows:"
-msgstr "添加行"
+msgstr "奇数行(&d):"
 
 #: src/frontends/qt/ui/ColorUi.ui:67 src/frontends/qt/ui/TabularUi.ui:1534
-#, fuzzy
 msgid "&Even rows:"
-msgstr "行间(&W)"
+msgstr "偶数行(&E):"
 
 #: src/frontends/qt/ui/ColorUi.ui:104
 msgid "Start with r&ow:"
-msgstr ""
+msgstr "起始行(&O):"
 
 #: src/frontends/qt/ui/ColorUi.ui:152
 msgid "Background Colors"
 msgstr "背景色"
 
 #: src/frontends/qt/ui/ColorUi.ui:163
-#, fuzzy
 msgid "Shaded bo&xes:"
-msgstr "带背景色框:"
+msgstr "带背景色框(&x):"
 
 #: src/frontends/qt/ui/ColorUi.ui:173
 msgid "Pa&ge:"
-msgstr ""
+msgstr "页码(&g):"
 
 #: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1278
 #: src/frontends/qt/GuiView.cpp:1310
-#, fuzzy
 msgid "Custom Colors"
 msgstr "自定义颜色"
 
@@ -1238,17 +1234,14 @@ msgid "1"
 msgstr "1"
 
 #: src/frontends/qt/ui/ColorUi.ui:254
-#, fuzzy
 msgid "Remove the selected color"
-msgstr "删除选中分支"
+msgstr "删除选中的颜色"
 
 #: src/frontends/qt/ui/ColorUi.ui:264
-#, fuzzy
 msgid "Rename the selected color"
-msgstr "修改所选颜色"
+msgstr "重命名所选颜色"
 
 #: src/frontends/qt/ui/ColorUi.ui:267
-#, fuzzy
 msgid "Rena&me..."
 msgstr "重命名(&N)..."
 
@@ -1257,45 +1250,40 @@ msgid "Define or change button color"
 msgstr "定义或改变按钮颜色"
 
 #: src/frontends/qt/ui/ColorUi.ui:304
-#, fuzzy
 msgid "&New:[[color]]"
-msgstr "新分支(&N):[[branch]]"
+msgstr "新(&N):[[color]]"
 
 #: src/frontends/qt/ui/ColorUi.ui:314
-#, fuzzy
 msgid ""
 "Enter the name of the desired color (only ASCII characters and no space "
 "allowed) and hit \"Add\""
-msgstr "输入想要的索引名称 (如”人名索引“) 后点击”添加“"
+msgstr ""
+"输入所需颜色的名称（仅允许使用 ASCII 字符，且不能包含空格），然后点击 “添"
+"加”。"
 
 #: src/frontends/qt/ui/ColorUi.ui:321
-#, fuzzy
 msgid "Add a new color to the list"
-msgstr "向列表中添加新分支"
+msgstr "向列表中添加新颜色"
 
 #: src/frontends/qt/ui/ColorUi.ui:333
-#, fuzzy
 msgid "A&vailable Custom Colors:"
-msgstr "可用的文献(&V):"
+msgstr "可用自定义颜色(&V):"
 
 #: src/frontends/qt/ui/ColorUi.ui:346
 msgid "Font Colors"
 msgstr "字体颜色"
 
 #: src/frontends/qt/ui/ColorUi.ui:357
-#, fuzzy
 msgid "Ma&in text:"
-msgstr "正文文本:"
+msgstr "正文(&):"
 
 #: src/frontends/qt/ui/ColorUi.ui:367
-#, fuzzy
 msgid "Greyed-o&ut notes:"
-msgstr "灰色注释:"
+msgstr "灰色注释(&u):"
 
 #: src/frontends/qt/ui/ColorUi.ui:430
-#, fuzzy
 msgid "Table &border color:"
-msgstr "设置边框线"
+msgstr "表格边框颜色(&b):"
 
 #: src/frontends/qt/ui/CompareHistoryUi.ui:23
 msgid "Compare Revisions"
@@ -1657,9 +1645,8 @@ msgstr "搜索(&C)"
 
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:55
 #: src/frontends/qt/ui/SearchUi.ui:120
-#, fuzzy
 msgid "&Find what:"
-msgstr "查找(&F):"
+msgstr "查找目标(&F):"
 
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:92
 msgid "Replace &with:"
@@ -2304,8 +2291,8 @@ msgstr "防止在空格处自动换行"
 #: lib/layouts/acmart.layout:727 lib/layouts/acmart.layout:745
 #: lib/layouts/amsdefs.inc:190 lib/layouts/maa-monthly.layout:165
 #: lib/layouts/maa-monthly.layout:169 lib/layouts/minimalistic.module:27
-#: lib/layouts/scrlttr2.layout:271 lib/layouts/stdinsets.inc:659
-#: lib/layouts/stdinsets.inc:662
+#: lib/layouts/scrlttr2.layout:271 lib/layouts/stdinsets.inc:658
+#: lib/layouts/stdinsets.inc:661
 msgid "URL"
 msgstr "网址"
 
@@ -2644,14 +2631,12 @@ msgid "Enter the name of the default master document"
 msgstr "输入默认主文档名"
 
 #: src/frontends/qt/ui/LaTeXUi.ui:188
-#, fuzzy
 msgid "Formatted cross-references"
-msgstr "格式化的引用"
+msgstr "带格式的交叉引用"
 
 #: src/frontends/qt/ui/LaTeXUi.ui:196
-#, fuzzy
 msgid "&Format packages:"
-msgstr "所有包:"
+msgstr "样式包(&F):"
 
 #: src/frontends/qt/ui/LaTeXUi.ui:224
 msgid ""
@@ -2729,9 +2714,8 @@ msgid ""
 msgstr "输入加载语言包需要的命令 (默认为: \\usepackage{babel})"
 
 #: src/frontends/qt/ui/LanguageUi.ui:204
-#, fuzzy
 msgid "Language &Options"
-msgstr "语言设置"
+msgstr "语言设置(&O)"
 
 #: src/frontends/qt/ui/LineUi.ui:23
 msgid "Of&fset:"
@@ -2772,8 +2756,8 @@ msgstr "语法高亮支持包(&S):"
 
 #: src/frontends/qt/ui/ListingsUi.ui:14 lib/layouts/numreport.inc:39
 #: lib/layouts/stdcounters.inc:81 lib/layouts/stdinsets.inc:344
-#: lib/layouts/stdinsets.inc:350 lib/layouts/stdinsets.inc:387
-#: lib/layouts/stdinsets.inc:393 src/insets/InsetCaption.cpp:417
+#: lib/layouts/stdinsets.inc:350 lib/layouts/stdinsets.inc:386
+#: lib/layouts/stdinsets.inc:392 src/insets/InsetCaption.cpp:417
 #: src/insets/InsetListings.cpp:603 src/insets/InsetListings.cpp:604
 msgid "Listing"
 msgstr "程序列表"
@@ -3273,19 +3257,16 @@ msgid "S&elected:"
 msgstr "已选定(&e):"
 
 #: src/frontends/qt/ui/NomenclUi.ui:24
-#, fuzzy
 msgid "Nomenclature St&yle:"
-msgstr "术语符号: "
+msgstr "术语样式(&y): "
 
 #: src/frontends/qt/ui/NomenclUi.ui:52
-#, fuzzy
 msgid "Add the nomenclature list to the table of contents"
-msgstr "添加文献引用到目录"
+msgstr "将术语表添加到目录"
 
 #: src/frontends/qt/ui/NomenclUi.ui:55
-#, fuzzy
 msgid "Add to &table of contents"
-msgstr "添加文献引用到目录"
+msgstr "添加到目录(&t)"
 
 #: src/frontends/qt/ui/NomenclUi.ui:62
 msgid ""
@@ -3293,11 +3274,12 @@ msgid ""
 "nomenclature where x is the number of the last equation in front of the "
 "corresponding nomenclature"
 msgstr ""
+"在术语表 / 符号表的每个条目后，都会附加短语‘，参见式（x）’，其中 x 代表对应术"
+"语表 / 符号表条目前方最后一个公式的编号。"
 
 #: src/frontends/qt/ui/NomenclUi.ui:65
-#, fuzzy
 msgid "Add &equation references"
-msgstr "未定义的引用"
+msgstr "添加公式引用(&e)"
 
 #: src/frontends/qt/ui/NomenclUi.ui:72
 msgid ""
@@ -3305,31 +3287,30 @@ msgid ""
 "where x is the number of the page on which the corresponding nomenclature is "
 "used"
 msgstr ""
+"在术语表 / 符号表的每个条目后，都会附加短语‘，参见第 x 页’，其中 x 代表对应术"
+"语表 / 符号表条目所使用的页码。"
 
 #: src/frontends/qt/ui/NomenclUi.ui:75
-#, fuzzy
 msgid "Add &page references"
-msgstr "所有引用"
+msgstr "添加页码引用(&p)"
 
 #: src/frontends/qt/ui/NomenclUi.ui:82
 msgid ""
 "Use standard subgroups (Latin Letters, Greek Letters, ...) to structure the "
 "nomenclature list"
-msgstr ""
+msgstr "使用标准子类别（拉丁字母、希腊字母等）来构建术语表的结构"
 
 #: src/frontends/qt/ui/NomenclUi.ui:85
 msgid "Use standard &subgroups"
-msgstr ""
+msgstr "使用标准子类别(&s)"
 
 #: src/frontends/qt/ui/NomenclUi.ui:94
-#, fuzzy
 msgid "&Other options:"
-msgstr "其他选项"
+msgstr "其他选项(&O):"
 
 #: src/frontends/qt/ui/NomenclUi.ui:104
-#, fuzzy
 msgid "Insert additional options of the nomencl package here"
-msgstr "您可以在此处插入其他选项（由字体包提供）"
+msgstr "在此处插入 nomencl 宏包的额外选项"
 
 #: src/frontends/qt/ui/NoteUi.ui:23 src/frontends/qt/ui/PhantomUi.ui:23
 msgid "Type"
@@ -3418,9 +3399,8 @@ msgid "De&fault output format:"
 msgstr "默认输出格式(&F):"
 
 #: src/frontends/qt/ui/OutputUi.ui:145
-#, fuzzy
 msgid "Output Options"
-msgstr "LaTeX 输出选项"
+msgstr "输出选项"
 
 #: src/frontends/qt/ui/OutputUi.ui:161
 msgid "&LaTeX"
@@ -3469,9 +3449,8 @@ msgid "Format to use for math output."
 msgstr "数学输出的格式。"
 
 #: src/frontends/qt/ui/OutputUi.ui:302
-#, fuzzy
 msgid "MathML Core (default)"
-msgstr "外部 (默认设置)"
+msgstr "MathML 核心 (默认)"
 
 #: src/frontends/qt/ui/OutputUi.ui:307 src/frontends/qt/ui/OutputUi.ui:436
 #: lib/configure.py:834
@@ -3490,9 +3469,8 @@ msgid "LaTeX"
 msgstr "LaTeX"
 
 #: src/frontends/qt/ui/OutputUi.ui:322
-#, fuzzy
 msgid "MathML 3"
-msgstr "MathML"
+msgstr "MathML 3"
 
 #: src/frontends/qt/ui/OutputUi.ui:347
 msgid "Whether to comply strictly with XHTML 1.1."
@@ -3519,19 +3497,16 @@ msgid "CALS"
 msgstr "CALS"
 
 #: src/frontends/qt/ui/OutputUi.ui:469
-#, fuzzy
 msgid "MathML &version:"
-msgstr "LyX 版本"
+msgstr "MathML 版本(&v)"
 
 #: src/frontends/qt/ui/OutputUi.ui:499
-#, fuzzy
 msgid "MathML 3 (default)"
-msgstr "m (默认)"
+msgstr "MathML 3 (默认)"
 
 #: src/frontends/qt/ui/OutputUi.ui:504
-#, fuzzy
 msgid "MathML Core"
-msgstr "MathML"
+msgstr "MathML 核心"
 
 #: src/frontends/qt/ui/OutputUi.ui:532
 msgid "&MathML namespace prefix:"
@@ -3562,10 +3537,12 @@ msgid ""
 "Scaling factor for images that are generated for some LaTeX constructs (e."
 "g., math formulae) in non-LaTeX output."
 msgstr ""
+"在非 LaTeX 输出格式中，为部分 LaTeX 结构（如数学公式）生成的图像所用的缩放比"
+"例系数。"
 
 #: src/frontends/qt/ui/OutputUi.ui:607
 msgid "Scaling of generated &images:"
-msgstr ""
+msgstr "生成图像的缩放比例(&i):"
 
 #: src/frontends/qt/ui/OutputUi.ui:659
 msgid ""
@@ -3640,7 +3617,7 @@ msgstr "无边框超链接(&F)"
 
 #: src/frontends/qt/ui/PDFSupportUi.ui:285
 msgid "Mutually exclusive with frames around links, see manual."
-msgstr ""
+msgstr "与链接周围的边框互斥，详见手册。"
 
 #: src/frontends/qt/ui/PDFSupportUi.ui:288
 msgid "C&olor links"
@@ -3835,14 +3812,12 @@ msgid "Verti&cal Phantom"
 msgstr "垂直占位(&c)"
 
 #: src/frontends/qt/ui/PreambleUi.ui:24
-#, fuzzy
 msgid "LaTe&X"
-msgstr "LaTeX"
+msgstr "LaTe&X"
 
 #: src/frontends/qt/ui/PreambleUi.ui:41
-#, fuzzy
 msgid "&HTML"
-msgstr "&XHTML"
+msgstr "&HTML"
 
 #: src/frontends/qt/ui/PreambleUi.ui:61
 msgid "Find in preamble"
@@ -3855,32 +3830,30 @@ msgstr "查找(&F)"
 #: src/frontends/qt/ui/PrefColorsUi.ui:70
 msgid ""
 "Reset the light-mode color of the selected object/element to the last saved"
-msgstr ""
+msgstr "将所选对象 / 元素的浅色模式颜色重置为上次保存的状态"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:73
-#, fuzzy
 msgid "Ligh&t"
-msgstr "高亮"
+msgstr "浅色(&t)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:86
 msgid ""
 "Reset the dark-mode color of the selected object/element to the last saved"
-msgstr ""
+msgstr "将所选对象 / 元素的深色模式颜色重置为上次保存的状态"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:89
 msgid "Dar&k"
-msgstr ""
+msgstr "深色(&k)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:102
 msgid ""
 "Reset the light- and dark-mode colors of the selected object/element to the "
 "last saved"
-msgstr ""
+msgstr "将所选对象 / 元素的浅色模式和深色模式颜色重置为上次保存的状态"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:105
-#, fuzzy
 msgid "&Both"
-msgstr "下边距(&B):"
+msgstr "两个(&B)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:125 lib/ui/stdtoolbars.inc:87
 #: src/BufferView.cpp:1598
@@ -3898,22 +3871,19 @@ msgstr "重做"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:144
 msgid "R&edo"
-msgstr ""
+msgstr "重做(&e)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:153
-#, fuzzy
 msgid "&Themes:"
-msgstr "方案"
+msgstr "主题(&T):"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:172
-#, fuzzy
 msgid "Reset all colors in the table to the last saved"
-msgstr "重设所有颜色名至默认色值"
+msgstr "将表格中的所有颜色重置为上次保存的状态"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:175
-#, fuzzy
 msgid "Reset &All Colors"
-msgstr "重置颜色(&e)"
+msgstr "重置所有颜色(&A)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:182
 #: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiPrefs.h:387
@@ -3921,85 +3891,72 @@ msgid "Reset"
 msgstr "重置"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:192
-#, fuzzy
 msgid "Edit"
-msgstr "编辑(&E)"
+msgstr "编辑"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:202
-#, fuzzy
 msgid "Apply changed colors immediately"
-msgstr "立即改变(&I)"
+msgstr "立即应用已修改的颜色"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:205
-#, fuzzy
 msgid "Apply &immediately"
-msgstr "立即改变(&I)"
+msgstr "立即应用(&i)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:212
-#, fuzzy
 msgid "Undo/Redo"
-msgstr "撤销/重做机制"
+msgstr "撤销/重做"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:222
-#, fuzzy
 msgid "&Color Settings:"
-msgstr "浮动体设置"
+msgstr "颜色设置(&C):"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:241
 msgid "Use the color scheme of your Operating System/Desktop Environment"
 msgstr "使用操作系统或桌面环境提供的取色器"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:244
-#, fuzzy
 msgid "Use &system colors"
-msgstr "使用系统取色器(&U)"
+msgstr "使用系统取颜色(&s)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:262
-#, fuzzy
 msgid "Change the light-mode color of the selected object/element"
-msgstr "修改选定的分支名称"
+msgstr "更改所选对象 / 元素的浅色模式颜色"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:265
-#, fuzzy
 msgid "&Light"
-msgstr "右(&R)"
+msgstr "浅色(&L)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:278
-#, fuzzy
 msgid "Change the dark-mode color of the selected object/element"
-msgstr "修改选定的分支名称"
+msgstr "更改所选对象 / 元素的深色模式颜色"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:281
 msgid "&Dark"
-msgstr ""
+msgstr "深色(&D)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:351
 msgid "Clea&r[[colorPrefDialog]]"
-msgstr ""
+msgstr "清除[[colorPrefDialog]](&r)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:358
-#, fuzzy
 msgid "&By color"
-msgstr "基本颜色"
+msgstr "按颜色(&B)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:388
-#, fuzzy
 msgid "Enter a string to filter colors"
-msgstr "输入文本以过滤内容"
+msgstr "输入字符串以筛选颜色"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:391
-#, fuzzy
 msgid "by color name"
-msgstr "输入新分支名"
+msgstr "按颜色名称"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:466
 msgid "Add the current color set as a theme"
-msgstr ""
+msgstr "将当前颜色集添加为主题"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:476
-#, fuzzy
 msgid "Remove a selected color theme"
-msgstr "删除选中分支"
+msgstr "删除所选的颜色主题"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:479
 #: src/frontends/qt/ui/PrefConvertersUi.ui:300
@@ -4010,12 +3967,11 @@ msgstr "删除(&V)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:486
 msgid "Other menus to handle themes"
-msgstr ""
+msgstr "用于处理主题的其他菜单"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:489
-#, fuzzy
 msgid "&More..."
-msgstr "更多(M)...|M"
+msgstr "更多(&M)..."
 
 #: src/frontends/qt/ui/PrefCompletionUi.ui:26
 msgid "In Math"
@@ -4249,13 +4205,12 @@ msgid "&Underline change tracking additions"
 msgstr "添加更改跟踪下划线"
 
 #: src/frontends/qt/ui/PrefDisplayUi.ui:145
-#, fuzzy
 msgid "Display &bookmarks:"
-msgstr "保存书签"
+msgstr "显示书签(&b):"
 
 #: src/frontends/qt/ui/PrefDisplayUi.ui:155
 msgid "Select whether and how bookmarks should be visualized in the workarea"
-msgstr ""
+msgstr "选择书签是否以及如何在工作区中显示"
 
 #: src/frontends/qt/ui/PrefDocHandlingUi.ui:26
 msgid "Session Handling"
@@ -4612,11 +4567,10 @@ msgid "&Primary:"
 msgstr "主要(&P):"
 
 #: src/frontends/qt/ui/PrefInputUi.ui:101
-#, fuzzy
 msgid ""
 "macOS specific setting for use with emacs bindings. Takes effect next time "
 "LyX is launched."
-msgstr "在 OS X 与 macOS 上使用 emacs 时的设置。下次启动 LyX 时生效。"
+msgstr "用于搭配 emacs 快捷键的 macOS 专属设置，将在下次启动 LyX 时生效。"
 
 #: src/frontends/qt/ui/PrefInputUi.ui:104
 msgid "Do not swap Apple and Control keys"
@@ -5238,9 +5192,8 @@ msgid ""
 msgstr ""
 
 #: src/frontends/qt/ui/PrefUi.ui:128
-#, fuzzy
 msgid "C&olor scheme:"
-msgstr "简历配色方案:"
+msgstr "配色方案(&O):"
 
 #: src/frontends/qt/ui/PrefUi.ui:156
 msgid "Context Help"
@@ -5416,7 +5369,7 @@ msgstr "在(&I)[[buffer]]:"
 msgid "The (sub-)document from which the available labels are displayed"
 msgstr "需要显示可用标签的 (子) 文档"
 
-#: src/frontends/qt/ui/RefUi.ui:108 src/frontends/qt/GuiRef.cpp:982
+#: src/frontends/qt/ui/RefUi.ui:108 src/frontends/qt/GuiRef.cpp:993
 msgid "Available &Labels:"
 msgstr "可用标签(&L):"
 
@@ -5426,7 +5379,7 @@ msgid "Selected &Labels:"
 msgstr "选定的标签(&E):"
 
 #: src/frontends/qt/ui/RefUi.ui:144 lib/layouts/econsocart.layout:422
-#: lib/layouts/econsocart.layout:441 src/insets/InsetRef.cpp:1062
+#: lib/layouts/econsocart.layout:441 src/insets/InsetRef.cpp:1060
 msgid "Label"
 msgstr "标签"
 
@@ -5450,11 +5403,11 @@ msgstr "将标签按前缀分组 (如\"sec:\")"
 msgid "Grou&p"
 msgstr "分组(&P)"
 
-#: src/frontends/qt/ui/RefUi.ui:318 src/frontends/qt/GuiRef.cpp:704
+#: src/frontends/qt/ui/RefUi.ui:318 src/frontends/qt/GuiRef.cpp:715
 msgid "Jump to the selected label"
 msgstr "跳至选定标签"
 
-#: src/frontends/qt/ui/RefUi.ui:321 src/frontends/qt/GuiRef.cpp:703
+#: src/frontends/qt/ui/RefUi.ui:321 src/frontends/qt/GuiRef.cpp:714
 msgid "&Go to Label"
 msgstr "跳至标签(&G)"
 
@@ -5466,35 +5419,35 @@ msgstr "引用格式(&M):"
 msgid "Adjust the style of the cross-reference"
 msgstr "调整交叉引用的样式"
 
-#: src/frontends/qt/ui/RefUi.ui:355 src/frontends/qt/GuiRef.cpp:580
+#: src/frontends/qt/ui/RefUi.ui:355 src/frontends/qt/GuiRef.cpp:591
 msgid "<reference>"
 msgstr "<引用内容>"
 
-#: src/frontends/qt/ui/RefUi.ui:360 src/frontends/qt/GuiRef.cpp:581
+#: src/frontends/qt/ui/RefUi.ui:360 src/frontends/qt/GuiRef.cpp:592
 msgid "(<reference>)"
 msgstr "(<引用内容>)"
 
-#: src/frontends/qt/ui/RefUi.ui:365 src/frontends/qt/GuiRef.cpp:582
+#: src/frontends/qt/ui/RefUi.ui:365 src/frontends/qt/GuiRef.cpp:593
 msgid "<page>"
 msgstr "<页码>"
 
-#: src/frontends/qt/ui/RefUi.ui:370 src/frontends/qt/GuiRef.cpp:585
+#: src/frontends/qt/ui/RefUi.ui:370 src/frontends/qt/GuiRef.cpp:596
 msgid "on page <page>"
 msgstr "在<页码>页"
 
-#: src/frontends/qt/ui/RefUi.ui:375 src/frontends/qt/GuiRef.cpp:586
+#: src/frontends/qt/ui/RefUi.ui:375 src/frontends/qt/GuiRef.cpp:597
 msgid "<reference> on page <page>"
 msgstr "<引用内容>在<页码>页"
 
-#: src/frontends/qt/ui/RefUi.ui:380 src/frontends/qt/GuiRef.cpp:588
+#: src/frontends/qt/ui/RefUi.ui:380 src/frontends/qt/GuiRef.cpp:599
 msgid "Formatted reference"
 msgstr "格式化的引用"
 
-#: src/frontends/qt/ui/RefUi.ui:385 src/frontends/qt/GuiRef.cpp:587
+#: src/frontends/qt/ui/RefUi.ui:385 src/frontends/qt/GuiRef.cpp:598
 msgid "Textual reference"
 msgstr "原文引用"
 
-#: src/frontends/qt/ui/RefUi.ui:390 src/frontends/qt/GuiRef.cpp:589
+#: src/frontends/qt/ui/RefUi.ui:390 src/frontends/qt/GuiRef.cpp:600
 msgid "Label only"
 msgstr "仅标签"
 
@@ -5936,9 +5889,8 @@ msgid "Set Borders"
 msgstr "设置边框"
 
 #: src/frontends/qt/ui/TabularUi.ui:1080
-#, fuzzy
 msgid "Click to set borders of the current (selected) cell(s)"
-msgstr "设置当前(选中)单元边框"
+msgstr "点击以设置当前（所选）单元格的边框"
 
 #: src/frontends/qt/ui/TabularUi.ui:1093
 msgid "All Borders"
@@ -5987,71 +5939,60 @@ msgid "Additional Space"
 msgstr "额外间距"
 
 #: src/frontends/qt/ui/TabularUi.ui:1192
-#, fuzzy
 msgid "To&p of row:"
-msgstr "行上(&O)"
+msgstr "行上(&p):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1268
 msgid "Botto&m of row:"
-msgstr "行下(&M)"
+msgstr "行下(&M):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1285
 msgid "Bet&ween rows:"
-msgstr "行间(&W)"
+msgstr "行间(&W):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1338
-#, fuzzy
 msgid "C&olors"
-msgstr "颜色"
+msgstr "颜色(&o)"
 
 #: src/frontends/qt/ui/TabularUi.ui:1356
-#, fuzzy
 msgid "Ri&ght Overhang:"
-msgstr "悬挂缩进(&H)"
+msgstr "右侧外伸(&g):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1372
-#, fuzzy
 msgid "Col&umn color:"
-msgstr "字体颜色"
+msgstr "列颜色(&u):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1395
-#, fuzzy
 msgid "Right Overhan&g:"
-msgstr "悬挂缩进(&H)"
+msgstr "右侧外伸(&g):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1405
-#, fuzzy
 msgid "Left Over&hang:"
-msgstr "悬挂缩进(&H)"
+msgstr "左侧外伸(&h):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1415
-#, fuzzy
 msgid "Ro&w color:"
-msgstr "无颜色"
+msgstr "行颜色(&w):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1428
-#, fuzzy
 msgid "Left O&verhang:"
-msgstr "悬挂缩进(&H)"
+msgstr "左侧外伸(&v):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1448
-#, fuzzy
 msgid "C&ell color:"
-msgstr "颜色(&C):"
+msgstr "单元格颜色(&e):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1468
-#, fuzzy
 msgid "&Border color:"
-msgstr "下边框"
+msgstr "边框颜色(&B):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1506
-#, fuzzy
 msgid "Alternating row colors"
-msgstr "替代“结语”的名称"
+msgstr "交替行颜色"
 
 #: src/frontends/qt/ui/TabularUi.ui:1571
 msgid "&Start with row:"
-msgstr ""
+msgstr "起始行(&S):"
 
 #: src/frontends/qt/ui/TabularUi.ui:1607
 msgid "&Multi-Page Table"
@@ -6277,9 +6218,8 @@ msgid "Two-&column document"
 msgstr "双栏文档(&C)"
 
 #: src/frontends/qt/ui/TextLayoutUi.ui:340
-#, fuzzy
 msgid "Use &justification in LyX work area:"
-msgstr "在 LyX 工作区内使用两端对齐(&J)"
+msgstr "在 LyX 工作区内使用两端对齐(&J):"
 
 #: src/frontends/qt/ui/ThesaurusUi.ui:33
 msgid "Language of the thesaurus"
@@ -7984,9 +7924,9 @@ msgstr "IEEE 期刊"
 #: lib/layouts/scrlttr2.layout:19 lib/layouts/siamltex.layout:37
 #: lib/layouts/sigplanconf.layout:41 lib/layouts/simplecv.layout:18
 #: lib/layouts/slides.layout:61 lib/layouts/stdclass.inc:28
-#: lib/layouts/stdinsets.inc:771 lib/layouts/stdletter.inc:12
+#: lib/layouts/stdinsets.inc:770 lib/layouts/stdletter.inc:12
 #: lib/layouts/svcommon.inc:26 lib/layouts/tufte-book.layout:35
-#: src/insets/InsetRef.cpp:1054
+#: src/insets/InsetRef.cpp:1052
 msgid "Standard"
 msgstr "标准"
 
@@ -9115,7 +9055,7 @@ msgstr "编号列表"
 #: lib/layouts/egs.layout:247 lib/layouts/hollywood.layout:130
 #: lib/layouts/paper.layout:115 lib/layouts/scrclass.inc:56
 #: lib/layouts/scrlettr.layout:21 lib/layouts/scrlttr2.layout:33
-#: lib/layouts/stdinsets.inc:481 lib/layouts/stdlists.inc:103
+#: lib/layouts/stdinsets.inc:480 lib/layouts/stdlists.inc:103
 #: lib/layouts/svcommon.inc:693 lib/ui/stdtoolbars.inc:129
 msgid "Description"
 msgstr "描述列表"
@@ -9161,7 +9101,7 @@ msgid "Altaffilation"
 msgstr "第二所属单位"
 
 #: lib/layouts/aastex.layout:201 lib/layouts/agutex.layout:132
-#: src/mathed/InsetMathHull.cpp:1962 src/mathed/InsetMathHull.cpp:1971
+#: src/mathed/InsetMathHull.cpp:1996 src/mathed/InsetMathHull.cpp:2005
 msgid "Number"
 msgstr "编号"
 
@@ -9453,7 +9393,7 @@ msgstr "美国化学学会 (ACS)"
 #: lib/layouts/scrclass.inc:149 lib/layouts/scrclass.inc:162
 #: lib/layouts/scrclass.inc:175 lib/layouts/scrclass.inc:331
 #: lib/layouts/scrclass.inc:356 lib/layouts/siamltex.layout:206
-#: lib/layouts/simplecv.layout:52 lib/layouts/stdinsets.inc:778
+#: lib/layouts/simplecv.layout:52 lib/layouts/stdinsets.inc:777
 #: lib/layouts/stdsections.inc:32 lib/layouts/stdsections.inc:76
 #: lib/layouts/stdsections.inc:117 lib/layouts/tufte-book.layout:98
 #: lib/layouts/tufte-book.layout:131 lib/layouts/tufte-handout.layout:40
@@ -10514,7 +10454,7 @@ msgstr "特殊节*"
 
 #: lib/layouts/amsart.layout:98 lib/layouts/beamer.layout:344
 #: lib/layouts/beamer.layout:409 lib/layouts/beamer.layout:472
-#: lib/layouts/memoir.layout:257 lib/layouts/stdinsets.inc:796
+#: lib/layouts/memoir.layout:257 lib/layouts/stdinsets.inc:795
 #: lib/layouts/stdstarsections.inc:15 lib/layouts/stdstarsections.inc:31
 #: lib/layouts/stdstarsections.inc:47 lib/layouts/stdstarsections.inc:63
 #: lib/layouts/stdstarsections.inc:79 lib/layouts/stdstarsections.inc:95
@@ -10737,13 +10677,13 @@ msgid "Centered"
 msgstr "居中"
 
 #: lib/layouts/apa.layout:280 lib/layouts/apax.inc:379
-#: lib/layouts/stdinsets.inc:772 src/insets/InsetCaption.cpp:442
+#: lib/layouts/stdinsets.inc:771 src/insets/InsetCaption.cpp:442
 msgid "standard"
 msgstr "标准"
 
 #: lib/layouts/apa.layout:287 lib/layouts/apax.inc:386
 #: lib/layouts/scrclass.inc:332 lib/layouts/scrclass.inc:357
-#: lib/layouts/stdinsets.inc:779
+#: lib/layouts/stdinsets.inc:778
 msgid "The caption as it appears in the list of figures/tables"
 msgstr "在图/表格列表中出现的标题"
 
@@ -13430,7 +13370,7 @@ msgid ""
 msgstr "公式编号会带上节号，例如第二节第一个公式为 2.1。"
 
 #: lib/layouts/eqs-within-sections.module:17 lib/layouts/scrbook.layout:29
-#: lib/layouts/stdcounters.inc:86 src/insets/InsetRef.cpp:1055
+#: lib/layouts/stdcounters.inc:86 src/insets/InsetRef.cpp:1053
 #: src/mathed/InsetMathRef.cpp:410
 msgid "Equation"
 msgstr "公式"
@@ -13738,7 +13678,7 @@ msgid "Size the photo is resized to"
 msgstr "缩放后的照片大小"
 
 #: lib/layouts/europecv.layout:185 src/frontends/qt/GuiDocument.cpp:126
-#: src/insets/InsetRef.cpp:1056
+#: src/insets/InsetRef.cpp:1054
 msgid "Page"
 msgstr "页"
 
@@ -19119,49 +19059,42 @@ msgid "Listing ##"
 msgstr "程序列表 ##"
 
 #: lib/layouts/stdcounters.inc:82
-#, fuzzy
 msgid "listing ##"
 msgstr "程序列表 ##"
 
 #: lib/layouts/stdcounters.inc:82
-#, fuzzy
 msgid "Listings ##"
 msgstr "程序列表 ##"
 
 #: lib/layouts/stdcounters.inc:82
-#, fuzzy
 msgid "listings ##"
 msgstr "程序列表 ##"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "Equation (##)"
-msgstr "公式 ##"
+msgstr "公式 (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "equation (##)"
-msgstr "公式 ##"
+msgstr "公式 (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "Equations (##)"
-msgstr "公式 ##"
+msgstr "公式 (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "equations (##)"
-msgstr "公式 ##"
+msgstr "公式 (##)"
 
 #: lib/layouts/stdcounters.inc:98
 msgid "\\fnsymbol{thanks}"
 msgstr "\\fnsymbol{thanks}"
 
-#: lib/layouts/stdfloatnames.inc:5 lib/layouts/stdinsets.inc:639
+#: lib/layouts/stdfloatnames.inc:5 lib/layouts/stdinsets.inc:638
 msgid "Tables"
 msgstr "表"
 
-#: lib/layouts/stdfloatnames.inc:6 lib/layouts/stdinsets.inc:640
+#: lib/layouts/stdfloatnames.inc:6 lib/layouts/stdinsets.inc:639
 msgid "Figures"
 msgstr "图"
 
@@ -19209,7 +19142,6 @@ msgid "Margin"
 msgstr "旁注"
 
 #: lib/layouts/stdinsets.inc:52
-#, fuzzy
 msgid "Foot ##"
 msgstr "脚注 ##"
 
@@ -19236,82 +19168,76 @@ msgstr "代码列表"
 msgid "Listings[[inset]]"
 msgstr "程序列表[[inset]]"
 
-#: lib/layouts/stdinsets.inc:412
+#: lib/layouts/stdinsets.inc:411
 msgid "Idx"
 msgstr "索引"
 
-#: lib/layouts/stdinsets.inc:430 src/insets/InsetIndexMacro.cpp:56
-#, fuzzy
+#: lib/layouts/stdinsets.inc:429 src/insets/InsetIndexMacro.cpp:56
 msgid "See"
-msgstr "场"
+msgstr "指引替换"
 
-#: lib/layouts/stdinsets.inc:446 src/insets/InsetIndexMacro.cpp:57
+#: lib/layouts/stdinsets.inc:445 src/insets/InsetIndexMacro.cpp:57
 msgid "See also"
 msgstr "参见"
 
-#: lib/layouts/stdinsets.inc:451 lib/layouts/stdinsets.inc:477
+#: lib/layouts/stdinsets.inc:450 lib/layouts/stdinsets.inc:476
 #: src/insets/InsetIndexMacro.cpp:59
 msgid "Sort as"
 msgstr "排序方式"
 
-#: lib/layouts/stdinsets.inc:456 src/insets/InsetIndexMacro.cpp:58
+#: lib/layouts/stdinsets.inc:455 src/insets/InsetIndexMacro.cpp:58
 msgid "Subentry"
 msgstr "子条目"
 
-#: lib/layouts/stdinsets.inc:460
-#, fuzzy
+#: lib/layouts/stdinsets.inc:459
 msgid "Nom"
-msgstr "否"
+msgstr "术语表"
 
-#: lib/layouts/stdinsets.inc:478
+#: lib/layouts/stdinsets.inc:477
 msgid "Sort this entry as specified in the inset"
-msgstr ""
+msgstr "按插入框中指定的方式对本条目标进行排序"
 
-#: lib/layouts/stdinsets.inc:482
-#, fuzzy
+#: lib/layouts/stdinsets.inc:481
 msgid "Description of the entry"
-msgstr "描述列表选项"
+msgstr "条目说明"
+
+#: lib/layouts/stdinsets.inc:493
+msgid "Unit"
+msgstr "单位"
 
 #: lib/layouts/stdinsets.inc:494
-msgid "Unit"
-msgstr ""
-
-#: lib/layouts/stdinsets.inc:495
-#, fuzzy
 msgid "Nomenclature unit"
-msgstr "术语"
+msgstr "术语单位"
+
+#: lib/layouts/stdinsets.inc:499
+msgid "Note[[nomencl]]"
+msgstr "注释[[nomencl]]"
 
 #: lib/layouts/stdinsets.inc:500
-#, fuzzy
-msgid "Note[[nomencl]]"
-msgstr "页[[nomencl]]"
-
-#: lib/layouts/stdinsets.inc:501
-#, fuzzy
 msgid "Nomenclature note"
-msgstr "术语项"
+msgstr "术语注释"
 
-#: lib/layouts/stdinsets.inc:691
+#: lib/layouts/stdinsets.inc:690
 msgid "Argument"
 msgstr "参数"
 
-#: lib/layouts/stdinsets.inc:798
+#: lib/layouts/stdinsets.inc:797
 msgid "unlabelled"
 msgstr "无标签"
 
-#: lib/layouts/stdinsets.inc:805
+#: lib/layouts/stdinsets.inc:804
 msgid "Preview"
 msgstr "预览"
 
-#: lib/layouts/stdinsets.inc:839 lib/layouts/stdinsets.inc:847
+#: lib/layouts/stdinsets.inc:838 lib/layouts/stdinsets.inc:846
 msgid "see equation[[nomencl]]"
 msgstr "参见公式"
 
-#: lib/layouts/stdinsets.inc:840 lib/layouts/stdinsets.inc:848
+#: lib/layouts/stdinsets.inc:839 lib/layouts/stdinsets.inc:847
 msgid "page[[nomencl]]"
 msgstr "页"
 
-#: lib/layouts/stdinsets.inc:841 lib/layouts/stdinsets.inc:849
+#: lib/layouts/stdinsets.inc:840 lib/layouts/stdinsets.inc:848
 msgid "Nomenclature[[output]]"
 msgstr "术语表"
 
@@ -19320,22 +19246,20 @@ msgid "Verbatim*"
 msgstr "原文输出*"
 
 #: lib/layouts/stdlists.inc:76
-#, fuzzy
 msgid "Item[[enumerate]]"
-msgstr "编号列表"
+msgstr "编号列表[[enumerate]]"
 
 #: lib/layouts/stdlists.inc:76
-#, fuzzy
 msgid "item[[enumerate]]"
-msgstr "编号列表"
+msgstr "编号列表[[enumerate]]"
 
 #: lib/layouts/stdlists.inc:77
 msgid "Items[[enumerate]]"
-msgstr ""
+msgstr "编号列表[[enumerate]]"
 
 #: lib/layouts/stdlists.inc:77
 msgid "items[[enumerate]]"
-msgstr ""
+msgstr "编号列表[[enumerate]]"
 
 #: lib/layouts/stdsections.inc:15 lib/layouts/svcommon.inc:128
 msgid "Part \\thepart"
@@ -25512,7 +25436,7 @@ msgid "Copy as Reference|R"
 msgstr "复制为引用(R)...|R"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4981 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4981 src/mathed/InsetMathNest.cpp:870
 msgid "Cut"
 msgstr "剪切"
 
@@ -25524,7 +25448,7 @@ msgstr "复制"
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
 #: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4926
 #: src/frontends/qt/GuiToolbar.cpp:470 src/mathed/InsetMathGrid.cpp:1571
-#: src/mathed/InsetMathNest.cpp:838
+#: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
 msgstr "粘贴"
 
@@ -26783,9 +26707,8 @@ msgid "Lowercase|L"
 msgstr "小写(L)|L"
 
 #: lib/ui/stdmenus.inc:193
-#, fuzzy
 msgid "Invert Case|I"
-msgstr "反转"
+msgstr "大小写转换"
 
 #: lib/ui/stdmenus.inc:197
 msgid "Dissolve Text Style"
@@ -27108,9 +27031,8 @@ msgid "Index Properties"
 msgstr "索引属性"
 
 #: lib/ui/stdmenus.inc:397
-#, fuzzy
 msgid "Nomenclature Entry|y"
-msgstr "术语项(Y)...|Y"
+msgstr "术语表条目|y"
 
 #: lib/ui/stdmenus.inc:399
 msgid "Table...|T"
@@ -27153,14 +27075,12 @@ msgid "Symbols...|b"
 msgstr "特殊符号(B)...|B"
 
 #: lib/ui/stdmenus.inc:419
-#, fuzzy
 msgid "Plain Double Quotation Mark|Q"
-msgstr "外引号 (中文为双引号) (Q)|Q"
+msgstr "普通双引号|Q"
 
 #: lib/ui/stdmenus.inc:420
-#, fuzzy
 msgid "Plain Single Quotation Mark|S"
-msgstr "外引号 (中文为双引号) (Q)|Q"
+msgstr "普通单引号|S"
 
 #: lib/ui/stdmenus.inc:421
 msgid "Inner Quotation Mark|n"
@@ -27335,9 +27255,8 @@ msgid "Subentry|b"
 msgstr "子条目|b"
 
 #: lib/ui/stdmenus.inc:541
-#, fuzzy
 msgid "Sortkey|k"
-msgstr "排序"
+msgstr "排序键|k"
 
 #: lib/ui/stdmenus.inc:548
 msgid "Comment|C"
@@ -27368,9 +27287,8 @@ msgid "LaTeX Log|L"
 msgstr "LaTeX 日志(L)|L"
 
 #: lib/ui/stdmenus.inc:578
-#, fuzzy
 msgid "Processing Errors|r"
-msgstr "索引处理器错误"
+msgstr "处理错误|r"
 
 #: lib/ui/stdmenus.inc:579
 msgid "Start Appendix Here|x"
@@ -27429,9 +27347,8 @@ msgid "Bookmarks|B"
 msgstr "书签(B)|B"
 
 #: lib/ui/stdmenus.inc:608
-#, fuzzy
 msgid "Next Error|E"
-msgstr "下一个错误(&E)"
+msgstr "下一个错误|E"
 
 #: lib/ui/stdmenus.inc:609
 msgid "Next Note|N"
@@ -34227,7 +34144,7 @@ msgstr "文档只读"
 msgid "Document has been modified externally"
 msgstr "文档已被外部程序修改"
 
-#: src/BufferView.cpp:1234 src/insets/InsetTabular.cpp:4864
+#: src/BufferView.cpp:1234 src/insets/InsetTabular.cpp:4865
 msgid "This portion of the document is deleted."
 msgstr "此段文档已被删除。"
 
@@ -34363,22 +34280,22 @@ msgstr "分支名"
 msgid "Branch already exists"
 msgstr "分支已存在"
 
-#: src/BufferView.cpp:3463
+#: src/BufferView.cpp:3471
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "插入文档 %1$s..."
 
-#: src/BufferView.cpp:3480
+#: src/BufferView.cpp:3488
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "文档 %1$s 已插入。"
 
-#: src/BufferView.cpp:3482
+#: src/BufferView.cpp:3490
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "无法插入文档 %1$s"
 
-#: src/BufferView.cpp:3988
+#: src/BufferView.cpp:3996
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -34389,11 +34306,11 @@ msgstr ""
 "%1$s\n"
 "错误信息: %2$s"
 
-#: src/BufferView.cpp:3990
+#: src/BufferView.cpp:3998
 msgid "Could not read file"
 msgstr "无法读取文件"
 
-#: src/BufferView.cpp:3997
+#: src/BufferView.cpp:4005
 #, c-format
 msgid ""
 "%1$s\n"
@@ -34402,17 +34319,17 @@ msgstr ""
 "%1$s\n"
 "无法读取。"
 
-#: src/BufferView.cpp:3998 src/frontends/qt/qt_helpers.cpp:323
+#: src/BufferView.cpp:4006 src/frontends/qt/qt_helpers.cpp:323
 #: src/frontends/qt/qt_helpers.cpp:330 src/frontends/qt/qt_helpers.cpp:396
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "无法打开文件"
 
-#: src/BufferView.cpp:4005
+#: src/BufferView.cpp:4013
 msgid "Reading not UTF-8 encoded file"
 msgstr "读入非 UTF-8 编码的文件"
 
-#: src/BufferView.cpp:4006
+#: src/BufferView.cpp:4014
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -35870,7 +35787,7 @@ msgstr ""
 "\t-version  显示版本和编译信息。\n"
 "请参阅 LyX 手册 (类 Unix 系统下可参阅 man page) 获得帮助。"
 
-#: src/LyX.cpp:1255 src/frontends/qt/GuiAbout.cpp:218
+#: src/LyX.cpp:1255 src/frontends/qt/GuiAbout.cpp:216
 msgid "  Git commit hash "
 msgstr "  Git commit hash "
 
@@ -36556,7 +36473,7 @@ msgstr "数学编辑模式"
 msgid "No valid math formula"
 msgstr "非法数学公式"
 
-#: src/Text.cpp:3521 src/mathed/InsetMathNest.cpp:1350
+#: src/Text.cpp:3521 src/mathed/InsetMathNest.cpp:1351
 msgid "Already in regular expression mode"
 msgstr "已经在正则表达式模式下"
 
@@ -36779,7 +36696,7 @@ msgstr "未知类型！"
 msgid "Index Entries (%1$s)"
 msgstr "索引项 (%1$s)"
 
-#: src/TocBackend.cpp:292 src/frontends/qt/GuiRef.cpp:548
+#: src/TocBackend.cpp:292 src/frontends/qt/GuiRef.cpp:559
 #: src/insets/InsetTOC.cpp:75
 msgid "Table of Contents"
 msgstr "目录"
@@ -37251,33 +37168,33 @@ msgstr "浮动体设置"
 msgid "ERROR: LyX wasn't able to find the CREDITS file\n"
 msgstr "出错: LyX 无法读取 CREDITS 文件\n"
 
-#: src/frontends/qt/GuiAbout.cpp:55 src/frontends/qt/GuiAbout.cpp:60
+#: src/frontends/qt/GuiAbout.cpp:55 src/frontends/qt/GuiAbout.cpp:59
 msgid ""
 "Please install correctly to estimate the great\n"
 "amount of work other people have done for the LyX project."
 msgstr "请正确安装，以便评估其他人为LyX项目所做的大量工作。"
 
-#: src/frontends/qt/GuiAbout.cpp:59
+#: src/frontends/qt/GuiAbout.cpp:58
 msgid "ERROR: LyX wasn't able to read the CREDITS file\n"
 msgstr "出错: LyX 无法读取 CREDITS 文件\n"
 
-#: src/frontends/qt/GuiAbout.cpp:98
+#: src/frontends/qt/GuiAbout.cpp:97
 msgid "ERROR: LyX wasn't able to find the RELEASE-NOTES file\n"
 msgstr ""
 "出错: LyX 无法读取 RELEASE-NOTES 文件\n"
 "\n"
 
-#: src/frontends/qt/GuiAbout.cpp:99 src/frontends/qt/GuiAbout.cpp:104
+#: src/frontends/qt/GuiAbout.cpp:98 src/frontends/qt/GuiAbout.cpp:102
 msgid ""
 "Please install correctly to see what has changed\n"
 "for this version of LyX."
 msgstr "请正确安装，以便查看此版本的LyX发生了哪些更改。"
 
-#: src/frontends/qt/GuiAbout.cpp:103
+#: src/frontends/qt/GuiAbout.cpp:101
 msgid "ERROR: LyX wasn't able to read the RELEASE-NOTES file\n"
 msgstr "出错: LyX 无法读取 RELEASE-NOTES 文件\n"
 
-#: src/frontends/qt/GuiAbout.cpp:188
+#: src/frontends/qt/GuiAbout.cpp:186
 #, c-format
 msgid ""
 "LyX is Copyright (C) 1995 by Matthias Ettrich,\n"
@@ -37286,7 +37203,7 @@ msgstr ""
 "LyX 版权所有 (C) 1995 Matthias Ettrich,\n"
 "1995--%1$s LyX 开发小组"
 
-#: src/frontends/qt/GuiAbout.cpp:196
+#: src/frontends/qt/GuiAbout.cpp:194
 msgid ""
 "This program is free software; you can redistribute it and/or modify it "
 "under the terms of the GNU General Public License as published by the Free "
@@ -37296,7 +37213,7 @@ msgstr ""
 "本程序为自由软件；您可以在 GNU 通用公共许可证 (由自由软件基金会发布，限第 2 "
 "版，或任何兼容的新版本) 条款下重新发布或修改它。"
 
-#: src/frontends/qt/GuiAbout.cpp:202
+#: src/frontends/qt/GuiAbout.cpp:200
 msgid ""
 "LyX is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
@@ -37313,11 +37230,11 @@ msgstr ""
 "Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA "
 "02110-1301, USA."
 
-#: src/frontends/qt/GuiAbout.cpp:263
+#: src/frontends/qt/GuiAbout.cpp:261
 msgid "not released yet"
 msgstr "尚未发布"
 
-#: src/frontends/qt/GuiAbout.cpp:268
+#: src/frontends/qt/GuiAbout.cpp:266
 #, c-format
 msgid ""
 "Version %1$s\n"
@@ -37326,36 +37243,36 @@ msgstr ""
 "版本 %1$s\n"
 "(%2$s)"
 
-#: src/frontends/qt/GuiAbout.cpp:276
+#: src/frontends/qt/GuiAbout.cpp:274
 msgid "Built from git commit hash "
 msgstr "该编译版之 git commit hash 为 "
 
-#: src/frontends/qt/GuiAbout.cpp:289
+#: src/frontends/qt/GuiAbout.cpp:287
 #, c-format
 msgid "Qt Version (run-time): %1$s on platform %2$s"
 msgstr "Qt版本（运行时）：%1$s，%2$s 平台"
 
-#: src/frontends/qt/GuiAbout.cpp:294
+#: src/frontends/qt/GuiAbout.cpp:292
 #, c-format
 msgid "Qt Version (compile-time): %1$s"
 msgstr "Qt 版本 (编译时): %1$s"
 
-#: src/frontends/qt/GuiAbout.cpp:299
+#: src/frontends/qt/GuiAbout.cpp:297
 #, c-format
 msgid "OS Version (run-time): %1$s"
 msgstr "操作系统版本（运行时）：%1$s"
 
-#: src/frontends/qt/GuiAbout.cpp:305
+#: src/frontends/qt/GuiAbout.cpp:303
 #, c-format
 msgid "Python detected: %1$s"
 msgstr "检测到 Python：%1$s"
 
-#: src/frontends/qt/GuiAbout.cpp:310
+#: src/frontends/qt/GuiAbout.cpp:308
 #, c-format
 msgid "Draw strategy: %1$s"
 msgstr ""
 
-#: src/frontends/qt/GuiAbout.cpp:347
+#: src/frontends/qt/GuiAbout.cpp:345
 msgid "About LyX"
 msgstr "关于 LyX"
 
@@ -38611,19 +38528,16 @@ msgid "&Switch Back"
 msgstr "切回(&S)"
 
 #: src/frontends/qt/GuiDocument.cpp:2039
-#, fuzzy
 msgid "&Left:"
-msgstr "左(&L)"
+msgstr "左(&L):"
 
 #: src/frontends/qt/GuiDocument.cpp:2040
-#, fuzzy
 msgid "&Right:"
-msgstr "右(&R)"
+msgstr "右(&R):"
 
 #: src/frontends/qt/GuiDocument.cpp:2043
-#, fuzzy
 msgid "&Outer:"
-msgstr "外边距(&U):"
+msgstr "外边距(&O):"
 
 #: src/frontends/qt/GuiDocument.cpp:2432
 msgid "Default margins"
@@ -39760,61 +39674,52 @@ msgid "Screen Fonts"
 msgstr "屏幕字体"
 
 #: src/frontends/qt/GuiPrefs.cpp:1426
-#, fuzzy
 msgid "Export a color theme"
-msgstr "导出已取消"
+msgstr "导出颜色主题"
 
 #: src/frontends/qt/GuiPrefs.cpp:1460
-#, fuzzy
 msgid "Enter the name of the color theme."
-msgstr "输入默认主文档名"
+msgstr "输入颜色主题名称。"
 
 #: src/frontends/qt/GuiPrefs.cpp:1461
-#, fuzzy
 msgid "Enter the name of the new color theme to save."
-msgstr "输入默认主文档名"
+msgstr "输入要保存的新颜色主题名称。"
 
 #: src/frontends/qt/GuiPrefs.cpp:1465
-#, fuzzy
 msgid "Name the color theme"
-msgstr "会议名称"
+msgstr "为该颜色主题命名"
 
 #: src/frontends/qt/GuiPrefs.cpp:1467
 msgid "New theme name"
-msgstr ""
+msgstr "新主题名称"
 
 #: src/frontends/qt/GuiPrefs.cpp:1489
 msgid "A user color theme with the same name exists."
 msgstr ""
 
 #: src/frontends/qt/GuiPrefs.cpp:1490
-#, fuzzy
 msgid "Do you want to overwrite the theme?"
-msgstr ""
-"文件 %1$s 已经存在。\n"
-"您要覆盖它吗？"
+msgstr "要覆盖该主题？"
 
 #: src/frontends/qt/GuiPrefs.cpp:1533
 msgid "Import a color theme"
 msgstr ""
 
 #: src/frontends/qt/GuiPrefs.cpp:1657
-#, fuzzy
 msgid "Select a user theme"
-msgstr "选择主文档"
+msgstr "选择一个用户主题"
 
 #: src/frontends/qt/GuiPrefs.cpp:1658
 msgid "Please select a user theme to remove from the \"Themes\" list menu."
-msgstr ""
+msgstr "请从‘主题’列表菜单中选择一个要移除的用户主题"
 
 #: src/frontends/qt/GuiPrefs.cpp:1670
 msgid "Not a user theme"
-msgstr ""
+msgstr "非用户主题"
 
 #: src/frontends/qt/GuiPrefs.cpp:1671
-#, fuzzy
 msgid "The selected theme is a system theme. It cannot be removed."
-msgstr "默认索引不能删除。"
+msgstr "所选主题为系统主题，无法删除。"
 
 #: src/frontends/qt/GuiPrefs.cpp:1681
 msgid "Confirm the removal"
@@ -39826,14 +39731,12 @@ msgid "Do you really want to remove the theme \"%1$s\"?"
 msgstr ""
 
 #: src/frontends/qt/GuiPrefs.cpp:1820
-#, fuzzy
 msgid "&Export..."
-msgstr "导出中..."
+msgstr "导出(&E)..."
 
 #: src/frontends/qt/GuiPrefs.cpp:1821
-#, fuzzy
 msgid "&Import..."
-msgstr "导入(I)|I"
+msgstr "导入(&I)..."
 
 #: src/frontends/qt/GuiPrefs.cpp:1851
 #, fuzzy
@@ -39851,19 +39754,16 @@ msgid "Such a color is not found"
 msgstr "找不到搜索字符串！"
 
 #: src/frontends/qt/GuiPrefs.cpp:2094
-#, fuzzy
 msgid "No[[bookmarks]]"
-msgstr "书签"
+msgstr "不显示[[bookmarks]]"
 
 #: src/frontends/qt/GuiPrefs.cpp:2095
-#, fuzzy
 msgid "Inline"
-msgstr "行内(I)|I"
+msgstr "行内"
 
 #: src/frontends/qt/GuiPrefs.cpp:2096
-#, fuzzy
 msgid "In Margin"
-msgstr "旁注"
+msgstr "在旁注"
 
 #: src/frontends/qt/GuiPrefs.cpp:2188
 msgid "Paths"
@@ -39990,14 +39890,12 @@ msgid "Oxygen"
 msgstr "Oxygen"
 
 #: src/frontends/qt/GuiPrefs.cpp:3442
-#, fuzzy
 msgid "Light Mode"
-msgstr "马的移动"
+msgstr "浅色模式"
 
 #: src/frontends/qt/GuiPrefs.cpp:3443
-#, fuzzy
 msgid "Dark Mode"
-msgstr "PDF 页面模式"
+msgstr "深色模式"
 
 #: src/frontends/qt/GuiPrefs.cpp:3471
 msgid "Restart needed"
@@ -40127,55 +40025,48 @@ msgid "Identity"
 msgstr "身份"
 
 #: src/frontends/qt/GuiPrefs.h:380
-#, fuzzy
 msgid "Default[[sortkey]]"
-msgstr "删除[[Key]]"
+msgstr "默认[[sortkey]]"
 
 #: src/frontends/qt/GuiPrefs.h:380
-#, fuzzy
 msgid "Default[[guiname]]"
-msgstr "默认边距"
+msgstr "默认[[guiname]]"
 
 #: src/frontends/qt/GuiPrefs.h:381
 msgid "Monochrome[[sortkey]]"
-msgstr ""
+msgstr "单色方案[[sortkey]]"
 
 #: src/frontends/qt/GuiPrefs.h:381
 msgid "Monochrome[[guiname]]"
-msgstr ""
+msgstr "单色方案[[guiname]]"
 
 #: src/frontends/qt/GuiPrefs.h:382
 msgid "Solarized[[sortkey]]"
-msgstr ""
+msgstr "低饱和彩色方案[[sortkey]]"
 
 #: src/frontends/qt/GuiPrefs.h:382
 msgid "Solarized[[guiname]]"
-msgstr ""
+msgstr "低饱和彩色方案[[guiname]]"
 
 #: src/frontends/qt/GuiPrefs.h:386
-#, fuzzy
 msgid "Light"
-msgstr "右(&R)"
+msgstr "浅色（模式）"
 
 #: src/frontends/qt/GuiPrefs.h:386
-#, fuzzy
 msgid "Dark"
-msgstr "PDF 页面模式"
+msgstr "深色（模式）"
 
 #: src/frontends/qt/GuiPrefs.h:386
-#, fuzzy
 msgid "Object/Element"
-msgstr "对象名称"
+msgstr "对象/元素"
 
 #: src/frontends/qt/GuiPrintNomencl.cpp:45
-#, fuzzy
 msgid "Longest label width (guessed)"
-msgstr "最长标签长度"
+msgstr "最长标签宽度（推测值）"
 
 #: src/frontends/qt/GuiPrintNomencl.cpp:47
-#, fuzzy
 msgid "Longest label width (set)"
-msgstr "最长标签长度"
+msgstr "最长标签宽度（已设置）"
 
 #: src/frontends/qt/GuiPrintNomencl.h:40
 msgid "Nomenclature List Settings"
@@ -40213,11 +40104,11 @@ msgstr "设置"
 msgid "Cross-reference"
 msgstr "交叉引用"
 
-#: src/frontends/qt/GuiRef.cpp:68 src/frontends/qt/GuiRef.cpp:983
+#: src/frontends/qt/GuiRef.cpp:68 src/frontends/qt/GuiRef.cpp:994
 msgid "All available labels"
 msgstr "所有可用标签"
 
-#: src/frontends/qt/GuiRef.cpp:69 src/frontends/qt/GuiRef.cpp:984
+#: src/frontends/qt/GuiRef.cpp:69 src/frontends/qt/GuiRef.cpp:995
 msgid "Enter string to filter the list of available labels"
 msgstr "输入字符串来过滤标签列表"
 
@@ -40254,55 +40145,55 @@ msgstr "不支持的包含操作"
 msgid "The reference type you selected allows for maximally two target labels."
 msgstr ""
 
-#: src/frontends/qt/GuiRef.cpp:451
+#: src/frontends/qt/GuiRef.cpp:462
 msgid "Label creation error!"
 msgstr ""
 
-#: src/frontends/qt/GuiRef.cpp:452
+#: src/frontends/qt/GuiRef.cpp:463
 #, fuzzy
 msgid ""
 "Could not auto-generate label for this target.\n"
 "Please insert a label manually."
 msgstr "请从以上列表选择标签，或手动输入"
 
-#: src/frontends/qt/GuiRef.cpp:546
+#: src/frontends/qt/GuiRef.cpp:557
 #, fuzzy
 msgid "Existing Labels"
 msgstr "公式标签(L)|L"
 
-#: src/frontends/qt/GuiRef.cpp:584
+#: src/frontends/qt/GuiRef.cpp:595
 #, fuzzy
 msgid "page <page>"
 msgstr "在<页码>页"
 
-#: src/frontends/qt/GuiRef.cpp:696
+#: src/frontends/qt/GuiRef.cpp:707
 msgid "&Go Back"
 msgstr "后退 (&G)"
 
-#: src/frontends/qt/GuiRef.cpp:697
+#: src/frontends/qt/GuiRef.cpp:708
 msgid "Jump back to the original cursor location"
 msgstr "切换回原本的光标位置"
 
-#: src/frontends/qt/GuiRef.cpp:787 src/frontends/qt/GuiRef.cpp:808
+#: src/frontends/qt/GuiRef.cpp:798 src/frontends/qt/GuiRef.cpp:819
 msgid "<No prefix>"
 msgstr "<没有前缀>"
 
-#: src/frontends/qt/GuiRef.cpp:988
+#: src/frontends/qt/GuiRef.cpp:999
 #, fuzzy
 msgid "Available &Targets:"
 msgstr "可用标签(&L):"
 
-#: src/frontends/qt/GuiRef.cpp:989
+#: src/frontends/qt/GuiRef.cpp:1000
 #, fuzzy
 msgid "All available targets"
 msgstr "所有可用标签"
 
-#: src/frontends/qt/GuiRef.cpp:990
+#: src/frontends/qt/GuiRef.cpp:1001
 #, fuzzy
 msgid "Enter string to filter the list of available targets"
 msgstr "输入字符串来过滤标签列表"
 
-#: src/frontends/qt/GuiRef.cpp:1077
+#: src/frontends/qt/GuiRef.cpp:1097
 #, fuzzy
 msgid "Unknown[[ref target]]"
 msgstr "未知参数"
@@ -41448,19 +41339,19 @@ msgstr "图标大小已设置为 %1$d*%2$d."
 msgid "%1$s unknown command!"
 msgstr "%1$s 未知命令！"
 
-#: src/frontends/qt/GuiView.cpp:5279
+#: src/frontends/qt/GuiView.cpp:5286
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "缩放比例已调整至 %1$d% (默认: %2$d%)"
 
-#: src/frontends/qt/GuiView.cpp:5342
+#: src/frontends/qt/GuiView.cpp:5349
 msgid "Please, preview the document first."
 msgstr "请先预览文档。"
 
-#: src/frontends/qt/GuiView.cpp:5360
+#: src/frontends/qt/GuiView.cpp:5367
 msgid "Couldn't proceed."
 msgstr "不能继续执行。"
 
-#: src/frontends/qt/GuiView.cpp:5740
+#: src/frontends/qt/GuiView.cpp:5747
 msgid "Disable Shell Escape"
 msgstr "禁用 Shell 转义"
 
@@ -42170,8 +42061,8 @@ msgstr "未定义参考文献!"
 msgid "+ %1$d more entries."
 msgstr "+ %1$d 项。"
 
-#: src/insets/InsetCitation.cpp:585 src/insets/InsetRef.cpp:930
-#: src/insets/InsetRef.cpp:1073
+#: src/insets/InsetCitation.cpp:585 src/insets/InsetRef.cpp:928
+#: src/insets/InsetRef.cpp:1071
 msgid "BROKEN: "
 msgstr "无效内容: "
 
@@ -43256,7 +43147,7 @@ msgstr "以 '%1$s' 开头的参数有:  %2$s"
 
 #: src/insets/InsetMarginal.cpp:32
 msgid "margin"
-msgstr "边框"
+msgstr "旁注"
 
 #: src/insets/InsetNewpage.cpp:239 src/insets/InsetNewpage.cpp:249
 msgid "New Page"
@@ -43334,18 +43225,18 @@ msgstr "%1$s文本"
 msgid "text%1$s"
 msgstr "文本%1$s"
 
-#: src/insets/InsetRef.cpp:435 src/insets/InsetRef.cpp:611
-#: src/insets/InsetRef.cpp:771 src/insets/InsetRef.cpp:795
+#: src/insets/InsetRef.cpp:435 src/insets/InsetRef.cpp:609
+#: src/insets/InsetRef.cpp:769 src/insets/InsetRef.cpp:793
 msgid "[[reference 1]] and [[reference2]]"
 msgstr ""
 
-#: src/insets/InsetRef.cpp:437 src/insets/InsetRef.cpp:613
-#: src/insets/InsetRef.cpp:773 src/insets/InsetRef.cpp:797
+#: src/insets/InsetRef.cpp:437 src/insets/InsetRef.cpp:611
+#: src/insets/InsetRef.cpp:771 src/insets/InsetRef.cpp:795
 msgid "[[reference 1, ...]], and [[reference n]]"
 msgstr ""
 
-#: src/insets/InsetRef.cpp:439 src/insets/InsetRef.cpp:615
-#: src/insets/InsetRef.cpp:775 src/insets/InsetRef.cpp:799
+#: src/insets/InsetRef.cpp:439 src/insets/InsetRef.cpp:613
+#: src/insets/InsetRef.cpp:773 src/insets/InsetRef.cpp:797
 msgid "[[reference 1]], [[reference2, ...]]"
 msgstr ""
 
@@ -43362,75 +43253,75 @@ msgid ""
 "You will most likely run into a LaTeX error."
 msgstr ""
 
-#: src/insets/InsetRef.cpp:737
+#: src/insets/InsetRef.cpp:735
 #, fuzzy
 msgid "elsewhere"
 msgstr "重置"
 
-#: src/insets/InsetRef.cpp:1054
+#: src/insets/InsetRef.cpp:1052
 msgid "Ref"
 msgstr "引用"
 
-#: src/insets/InsetRef.cpp:1055
+#: src/insets/InsetRef.cpp:1053
 msgid "EqRef"
 msgstr "公式引用"
 
-#: src/insets/InsetRef.cpp:1056 src/mathed/InsetMathRef.cpp:411
+#: src/insets/InsetRef.cpp:1054 src/mathed/InsetMathRef.cpp:411
 msgid "Page Number"
 msgstr "页码"
 
-#: src/insets/InsetRef.cpp:1057 src/mathed/InsetMathRef.cpp:412
+#: src/insets/InsetRef.cpp:1055 src/mathed/InsetMathRef.cpp:412
 #, fuzzy
 msgid "Prefixed Page Number"
 msgstr "文本页码"
 
-#: src/insets/InsetRef.cpp:1057
+#: src/insets/InsetRef.cpp:1055
 #, fuzzy
 msgid "PrefPage"
 msgstr "序言"
 
-#: src/insets/InsetRef.cpp:1058 src/mathed/InsetMathRef.cpp:413
+#: src/insets/InsetRef.cpp:1056 src/mathed/InsetMathRef.cpp:413
 msgid "Textual Page Number"
 msgstr "文本页码"
 
-#: src/insets/InsetRef.cpp:1058
+#: src/insets/InsetRef.cpp:1056
 msgid "TextPage"
 msgstr "文本页码"
 
-#: src/insets/InsetRef.cpp:1059 src/mathed/InsetMathRef.cpp:414
+#: src/insets/InsetRef.cpp:1057 src/mathed/InsetMathRef.cpp:414
 msgid "Standard+Textual Page"
 msgstr "标准+文本页"
 
-#: src/insets/InsetRef.cpp:1059
+#: src/insets/InsetRef.cpp:1057
 msgid "Ref+Text"
 msgstr "引用+文本"
 
-#: src/insets/InsetRef.cpp:1060 src/mathed/InsetMathRef.cpp:416
+#: src/insets/InsetRef.cpp:1058 src/mathed/InsetMathRef.cpp:416
 msgid "Reference to Name"
 msgstr "名称的引用"
 
-#: src/insets/InsetRef.cpp:1060
+#: src/insets/InsetRef.cpp:1058
 msgid "NameRef"
 msgstr "名称引用"
 
-#: src/insets/InsetRef.cpp:1061
+#: src/insets/InsetRef.cpp:1059
 msgid "Formatted"
 msgstr "已格式化"
 
-#: src/insets/InsetRef.cpp:1061
+#: src/insets/InsetRef.cpp:1059
 msgid "Format"
 msgstr "格式"
 
-#: src/insets/InsetRef.cpp:1062 src/mathed/InsetMathRef.cpp:417
+#: src/insets/InsetRef.cpp:1060 src/mathed/InsetMathRef.cpp:417
 msgid "Label Only"
 msgstr "仅标签"
 
-#: src/insets/InsetRef.cpp:1155
+#: src/insets/InsetRef.cpp:1153
 #, fuzzy
 msgid "Unknown external file!"
 msgstr "选择外部文件"
 
-#: src/insets/InsetRef.cpp:1156
+#: src/insets/InsetRef.cpp:1154
 #, c-format
 msgid ""
 "The label `%1$s' refers to an external file\n"
@@ -43546,19 +43437,19 @@ msgid ""
 "ignore this."
 msgstr "表格行/列的更改跟踪信息不完整。我会忽略这一点。"
 
-#: src/insets/InsetTabular.cpp:6324
+#: src/insets/InsetTabular.cpp:6326
 msgid "Column movement not supported with multi-columns."
 msgstr "不支持多列同时移动。"
 
-#: src/insets/InsetTabular.cpp:6342
+#: src/insets/InsetTabular.cpp:6344
 msgid "Row movement not supported with multi-rows."
 msgstr "不支持多行同时移动。"
 
-#: src/insets/InsetTabular.cpp:6865
+#: src/insets/InsetTabular.cpp:6867
 msgid "Selection size should match clipboard content."
 msgstr "选区大小需要与剪贴板中的内容一致。"
 
-#: src/insets/InsetText.cpp:1430
+#: src/insets/InsetText.cpp:1431
 msgid "[contains tracked changes]"
 msgstr "[包含跟踪的更改]"
 
@@ -43715,7 +43606,7 @@ msgid "Match found."
 msgstr "找到匹配项。"
 
 #: src/mathed/InsetMathAMSArray.cpp:136 src/mathed/InsetMathCases.cpp:91
-#: src/mathed/InsetMathHull.cpp:2267 src/mathed/InsetMathSplit.cpp:127
+#: src/mathed/InsetMathHull.cpp:2301 src/mathed/InsetMathSplit.cpp:127
 #: src/mathed/InsetMathSubstack.cpp:89
 #, c-format
 msgid "Can't add vertical grid lines in '%1$s'"
@@ -43771,16 +43662,16 @@ msgstr "没有 vline 可删除"
 msgid "Unknown tabular feature '%1$s'"
 msgstr "未知表格功能”%1$s“"
 
-#: src/mathed/InsetMathHull.cpp:1803
+#: src/mathed/InsetMathHull.cpp:1837
 #, c-format
 msgid "Type: %1$s"
 msgstr "类型: %1$s"
 
-#: src/mathed/InsetMathHull.cpp:1839
+#: src/mathed/InsetMathHull.cpp:1873
 msgid "Bad math environment"
 msgstr "无效的数学环境"
 
-#: src/mathed/InsetMathHull.cpp:1840
+#: src/mathed/InsetMathHull.cpp:1874
 msgid ""
 "Computation cannot be performed for AMS math environments.\n"
 "Change the math formula type and try again."
@@ -43788,16 +43679,16 @@ msgstr ""
 "AMS 数学环境中不能计算。\n"
 "请更改公式类型并重试。"
 
-#: src/mathed/InsetMathHull.cpp:1962 src/mathed/InsetMathHull.cpp:1971
+#: src/mathed/InsetMathHull.cpp:1996 src/mathed/InsetMathHull.cpp:2005
 msgid "No number"
 msgstr "无编号"
 
-#: src/mathed/InsetMathHull.cpp:2250
+#: src/mathed/InsetMathHull.cpp:2284
 #, c-format
 msgid "Can't change number of rows in '%1$s'"
 msgstr "无法改变行数至 '%1$s'"
 
-#: src/mathed/InsetMathHull.cpp:2260
+#: src/mathed/InsetMathHull.cpp:2294
 #, c-format
 msgid "Can't change number of columns in '%1$s'"
 msgstr "无法改变列数至 '%1$s'"
@@ -43839,19 +43730,19 @@ msgstr "数学宏: \\%1$s"
 msgid "Invalid macro! \\%1$s"
 msgstr "无效的宏: \\%1$s"
 
-#: src/mathed/InsetMathNest.cpp:1335
+#: src/mathed/InsetMathNest.cpp:1336
 msgid "create new math text environment ($...$)"
 msgstr "创建新数学文本环境 ($...$)"
 
-#: src/mathed/InsetMathNest.cpp:1338
+#: src/mathed/InsetMathNest.cpp:1339
 msgid "entered math text mode (textrm)"
 msgstr "进入数学文本模式 (textrm)"
 
-#: src/mathed/InsetMathNest.cpp:1361
+#: src/mathed/InsetMathNest.cpp:1362
 msgid "Regular expression editor mode"
 msgstr "正则表达式编辑模式"
 
-#: src/mathed/InsetMathNest.cpp:2294
+#: src/mathed/InsetMathNest.cpp:2295
 #, c-format
 msgid "Cannot apply %1$s here."
 msgstr "此处无法应用 %1$s。"
