@@ -22,6 +22,7 @@
 #include "LaTeXFeatures.h"
 
 #include "support/docstring.h"
+#include "support/lstrings.h"
 
 #include "frontends/FontMetrics.h"
 
@@ -31,15 +32,30 @@ using namespace std;
 
 namespace lyx {
 
-static docstring convertDelimToLatexName(docstring const & name)
+static docstring convertDelimToLatexName(docstring const & name, docstring const & escape_chars)
 {
+	docstring result;
 	if (name.size() == 1) {
 		char_type const c = name[0];
 		if (c == '<' || c == '(' || c == '[' || c == '.'
 		    || c == '>' || c == ')' || c == ']' || c == '/' || c == '|')
-			return name;
+			result = name;
+	} else
+		result = '\\' + name + ' ';
+
+	// since some chars used for delims ('|' at least)
+	// must be escaped in Index and Nomencl, we have
+	// to handle this (#13250)
+	if (!escape_chars.empty()) {
+		odocstringstream ods;
+		for (char_type const c : result) {
+			if (support::contains(escape_chars.substr(1), c))
+				ods << escape_chars.substr(0,1);
+			ods.put(c);
+		}
+		result = ods.str();
 	}
-	return '\\' + name + ' ';
+	return result;
 }
 
 
@@ -85,15 +101,15 @@ void InsetMathDelim::validate(LaTeXFeatures & features) const
 void InsetMathDelim::writeMath(TeXMathStream & os) const
 {
 	MathEnsurer ensurer(os);
-	os << "\\left" << convertDelimToLatexName(left_) << cell(0)
-	   << "\\right" << convertDelimToLatexName(right_);
+	os << "\\left" << convertDelimToLatexName(left_, os.escapeChars()) << cell(0)
+	   << "\\right" << convertDelimToLatexName(right_, os.escapeChars());
 }
 
 
 void InsetMathDelim::normalize(NormalStream & os) const
 {
-	os << "[delim " << convertDelimToLatexName(left_) << ' '
-	   << convertDelimToLatexName(right_) << ' ' << cell(0) << ']';
+	os << "[delim " << convertDelimToLatexName(left_, docstring()) << ' '
+	   << convertDelimToLatexName(right_, docstring()) << ' ' << cell(0) << ']';
 }
 
 
