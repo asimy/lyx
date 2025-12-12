@@ -118,7 +118,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lyx 2.1.0\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2025-12-06 18:15-0500\n"
+"POT-Creation-Date: 2025-12-11 13:26+0900\n"
 "PO-Revision-Date: 2014-04-11 19:41+0800\n"
 "Last-Translator: Mingyi Wu <mingi.wu@gmail.com>\n"
 "Language-Team: Chinese (traditional) <zh-l10n@linux.org.tw>\n"
@@ -746,7 +746,7 @@ msgstr "擴展"
 
 #: src/frontends/qt/ui/BoxUi.ui:275 src/frontends/qt/ui/ListingsUi.ui:113
 #: src/frontends/qt/ui/TabularUi.ui:343 src/frontends/qt/ui/TabularUi.ui:1855
-#: src/frontends/qt/ui/WrapUi.ui:47 src/frontends/qt/GuiDocument.cpp:1667
+#: src/frontends/qt/ui/WrapUi.ui:47 src/frontends/qt/GuiDocument.cpp:1671
 #: src/frontends/qt/GuiParagraph.cpp:111 src/frontends/qt/GuiTabular.cpp:1105
 msgid "Left"
 msgstr "左"
@@ -759,7 +759,7 @@ msgstr "中"
 
 #: src/frontends/qt/ui/BoxUi.ui:285 src/frontends/qt/ui/ListingsUi.ui:118
 #: src/frontends/qt/ui/TabularUi.ui:353 src/frontends/qt/ui/WrapUi.ui:52
-#: src/frontends/qt/GuiDocument.cpp:1669 src/frontends/qt/GuiParagraph.cpp:112
+#: src/frontends/qt/GuiDocument.cpp:1673 src/frontends/qt/GuiParagraph.cpp:112
 #: src/frontends/qt/GuiTabular.cpp:1107
 msgid "Right"
 msgstr "右"
@@ -808,7 +808,7 @@ msgid "Size value"
 msgstr "寬度值"
 
 #: src/frontends/qt/ui/BoxUi.ui:431 src/frontends/qt/GuiBranches.cpp:54
-#: src/frontends/qt/GuiDocument.cpp:1420
+#: src/frontends/qt/GuiDocument.cpp:1424
 msgid "Color"
 msgstr "顏色"
 
@@ -933,7 +933,7 @@ msgstr "全部加入(&l)"
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1518
 #: src/Buffer.cpp:4873 src/Buffer.cpp:4983 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3058
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4283
 #: src/frontends/qt/GuiPrefs.cpp:4307 src/frontends/qt/GuiView.cpp:3128
 #: src/frontends/qt/GuiView.cpp:3291 src/frontends/qt/GuiView.cpp:3521
@@ -983,15 +983,15 @@ msgstr "大小(&z):"
 #: src/frontends/qt/GuiCharacter.cpp:188 src/frontends/qt/GuiDocument.cpp:110
 #: src/frontends/qt/GuiDocument.cpp:898 src/frontends/qt/GuiDocument.cpp:912
 #: src/frontends/qt/GuiDocument.cpp:934 src/frontends/qt/GuiDocument.cpp:1105
-#: src/frontends/qt/GuiDocument.cpp:1190 src/frontends/qt/GuiDocument.cpp:1240
-#: src/frontends/qt/GuiDocument.cpp:1253 src/frontends/qt/GuiDocument.cpp:1524
-#: src/frontends/qt/GuiDocument.cpp:1551 src/frontends/qt/GuiDocument.cpp:1660
-#: src/frontends/qt/GuiDocument.cpp:1668 src/frontends/qt/GuiDocument.cpp:2741
-#: src/frontends/qt/GuiDocument.cpp:2866 src/frontends/qt/GuiDocument.cpp:2869
-#: src/frontends/qt/GuiDocument.cpp:2872 src/frontends/qt/GuiDocument.cpp:2904
-#: src/frontends/qt/GuiDocument.cpp:2915 src/frontends/qt/GuiDocument.cpp:2926
-#: src/frontends/qt/GuiDocument.cpp:3013 src/frontends/qt/GuiDocument.cpp:3627
-#: src/frontends/qt/GuiDocument.cpp:5206 src/frontends/qt/GuiExternal.cpp:70
+#: src/frontends/qt/GuiDocument.cpp:1190 src/frontends/qt/GuiDocument.cpp:1244
+#: src/frontends/qt/GuiDocument.cpp:1257 src/frontends/qt/GuiDocument.cpp:1528
+#: src/frontends/qt/GuiDocument.cpp:1555 src/frontends/qt/GuiDocument.cpp:1664
+#: src/frontends/qt/GuiDocument.cpp:1672 src/frontends/qt/GuiDocument.cpp:2745
+#: src/frontends/qt/GuiDocument.cpp:2870 src/frontends/qt/GuiDocument.cpp:2873
+#: src/frontends/qt/GuiDocument.cpp:2876 src/frontends/qt/GuiDocument.cpp:2908
+#: src/frontends/qt/GuiDocument.cpp:2919 src/frontends/qt/GuiDocument.cpp:2930
+#: src/frontends/qt/GuiDocument.cpp:3017 src/frontends/qt/GuiDocument.cpp:3631
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiExternal.cpp:70
 #: src/frontends/qt/GuiGraphics.cpp:67 src/frontends/qt/GuiIndex.cpp:44
 #: src/frontends/qt/GuiIndices.cpp:57 src/frontends/qt/GuiListings.cpp:153
 #: src/frontends/qt/GuiListings.cpp:160 src/frontends/qt/GuiPrefs.cpp:3273
@@ -1199,7 +1199,7 @@ msgstr "語言(&L):"
 #: lib/layouts/europasscv.layout:441 lib/layouts/europasscv.layout:476
 #: lib/layouts/europasscv.layout:483 lib/layouts/europecv.layout:322
 #: lib/layouts/europecv.layout:328 lib/layouts/moderncv.layout:581
-#: src/frontends/qt/GuiDocument.cpp:1902 src/frontends/qt/GuiPrefs.cpp:3224
+#: src/frontends/qt/GuiDocument.cpp:1906 src/frontends/qt/GuiPrefs.cpp:3224
 #: src/frontends/qt/Menus.cpp:1026
 msgid "Language"
 msgstr "語言"
@@ -3739,7 +3739,7 @@ msgstr "圖片"
 
 #: src/frontends/qt/ui/OutputUi.ui:317 lib/layouts/aapaper.layout:63
 #: lib/layouts/egs.layout:720 lib/languages:164
-#: src/frontends/qt/GuiDocument.cpp:1730 src/frontends/qt/GuiErrorList.cpp:47
+#: src/frontends/qt/GuiDocument.cpp:1734 src/frontends/qt/GuiErrorList.cpp:47
 #: src/frontends/qt/GuiLog.cpp:246 src/frontends/qt/GuiPrefs.cpp:535
 msgid "LaTeX"
 msgstr "LaTeX"
@@ -3981,8 +3981,8 @@ msgstr "橫印(&L)"
 
 #: src/frontends/qt/ui/PageLayoutUi.ui:179
 #: lib/layouts/customHeadersFooters.module:3 lib/layouts/landscape.module:3
-#: lib/layouts/multicol.module:3 src/frontends/qt/GuiDocument.cpp:1247
-#: src/frontends/qt/GuiDocument.cpp:1250 src/frontends/qt/GuiDocument.cpp:1900
+#: lib/layouts/multicol.module:3 src/frontends/qt/GuiDocument.cpp:1251
+#: src/frontends/qt/GuiDocument.cpp:1254 src/frontends/qt/GuiDocument.cpp:1904
 msgid "Page Layout"
 msgstr "頁面"
 
@@ -4029,7 +4029,7 @@ msgstr "雙倍"
 #: src/frontends/qt/GuiDocument.cpp:913 src/frontends/qt/GuiDocument.cpp:919
 #: src/frontends/qt/GuiDocument.cpp:927 src/frontends/qt/GuiDocument.cpp:1046
 #: src/frontends/qt/GuiDocument.cpp:1111 src/frontends/qt/GuiDocument.cpp:1197
-#: src/frontends/qt/GuiDocument.cpp:1254 src/frontends/qt/GuiDocument.cpp:1661
+#: src/frontends/qt/GuiDocument.cpp:1258 src/frontends/qt/GuiDocument.cpp:1665
 #: src/frontends/qt/GuiHSpace.cpp:50 src/frontends/qt/GuiIndex.cpp:48
 #: src/frontends/qt/GuiPrefs.cpp:709 src/frontends/qt/GuiPrefs.cpp:737
 #: src/frontends/qt/GuiPrefs.cpp:764 src/frontends/qt/GuiPrefs.cpp:3120
@@ -4978,7 +4978,7 @@ msgid "Select which (LaTeX) language package documents should use by default"
 msgstr "選擇 LyX 該使用哪一個語言套件"
 
 #: src/frontends/qt/ui/PrefLanguageUi.ui:77
-#: src/frontends/qt/GuiDocument.cpp:1107 src/frontends/qt/GuiDocument.cpp:2937
+#: src/frontends/qt/GuiDocument.cpp:1107 src/frontends/qt/GuiDocument.cpp:2941
 #: src/frontends/qt/GuiPrefs.cpp:708 src/frontends/qt/GuiPrefs.cpp:736
 msgid "Automatic"
 msgstr "自動"
@@ -5650,7 +5650,7 @@ msgid ""
 msgstr ""
 
 #: src/frontends/qt/ui/ProgressViewUi.ui:93
-#: src/frontends/qt/GuiDocument.cpp:1915 src/frontends/qt/GuiPrefs.cpp:101
+#: src/frontends/qt/GuiDocument.cpp:1919 src/frontends/qt/GuiPrefs.cpp:101
 msgid "Output"
 msgstr "輸出"
 
@@ -7940,7 +7940,7 @@ msgstr "定義"
 #: lib/layouts/theorems-without-preamble.inc:272
 #: lib/layouts/theorems-without-preamble.inc:275 lib/layouts/theorems.inc:239
 #: lib/layouts/theorems.inc:247 lib/layouts/theorems.inc:251
-#: lib/layouts/theorems.inc:254 src/frontends/qt/GuiDocument.cpp:1450
+#: lib/layouts/theorems.inc:254 src/frontends/qt/GuiDocument.cpp:1454
 msgid "Example"
 msgstr "範例"
 
@@ -8978,7 +8978,7 @@ msgstr "附錄的短標題"
 #: lib/layouts/stdstruct.inc:59 lib/layouts/svcommon.inc:658
 #: lib/layouts/tufte-book.layout:299 lib/layouts/tufte-book.layout:301
 #: lib/layouts/tufte-handout.layout:78 lib/examples/Articles:0
-#: src/frontends/qt/GuiDocument.cpp:1906 src/insets/InsetBibtex.cpp:959
+#: src/frontends/qt/GuiDocument.cpp:1910 src/insets/InsetBibtex.cpp:959
 msgid "Bibliography"
 msgstr "Bibliography 參考書目"
 
@@ -9065,7 +9065,7 @@ msgstr "傳記用的選項照片"
 #: lib/layouts/pdfcomment.module:47 lib/layouts/pdfcomment.module:58
 #: lib/layouts/scrlettr.layout:129 lib/layouts/scrlttr2.layout:173
 #: lib/layouts/sigplanconf.layout:85 lib/layouts/sigplanconf.layout:164
-#: lib/layouts/tcolorbox.module:144 src/frontends/qt/GuiDocument.cpp:1419
+#: lib/layouts/tcolorbox.module:144 src/frontends/qt/GuiDocument.cpp:1423
 #: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:492
 msgid "Name"
 msgstr "名稱"
@@ -9545,9 +9545,9 @@ msgstr "其他隸屬單位:"
 msgid "And"
 msgstr "And 和"
 
-#: lib/layouts/aastex.layout:256 src/frontends/qt/GuiDocument.cpp:3365
-#: src/frontends/qt/GuiDocument.cpp:3377 src/frontends/qt/GuiDocument.cpp:3506
-#: src/frontends/qt/GuiDocument.cpp:3525
+#: lib/layouts/aastex.layout:256 src/frontends/qt/GuiDocument.cpp:3369
+#: src/frontends/qt/GuiDocument.cpp:3381 src/frontends/qt/GuiDocument.cpp:3510
+#: src/frontends/qt/GuiDocument.cpp:3529
 msgid "and"
 msgstr "和"
 
@@ -10028,7 +10028,7 @@ msgstr "R Journal 日誌"
 
 #: lib/layouts/acmart.layout:111 lib/layouts/apax.inc:336
 #: lib/layouts/apax.inc:344 lib/layouts/apax.inc:353 lib/layouts/apax.inc:361
-#: src/frontends/qt/GuiDocument.cpp:1916 src/frontends/qt/GuiDocument.cpp:5194
+#: src/frontends/qt/GuiDocument.cpp:1920 src/frontends/qt/GuiDocument.cpp:5198
 msgid "Preamble"
 msgstr "Preamble 前文"
 
@@ -14461,8 +14461,8 @@ msgid "Fixme Error"
 msgstr "檔案名稱錯誤"
 
 #: lib/layouts/fixme.module:83 src/frontends/qt/GuiCompare.cpp:201
-#: src/frontends/qt/GuiDocument.cpp:3071 src/frontends/qt/GuiDocument.cpp:3151
-#: src/frontends/qt/GuiDocument.cpp:5169
+#: src/frontends/qt/GuiDocument.cpp:3075 src/frontends/qt/GuiDocument.cpp:3155
+#: src/frontends/qt/GuiDocument.cpp:5173
 msgid "Error"
 msgstr "錯誤"
 
@@ -20045,7 +20045,7 @@ msgstr "註腳"
 msgid "Notes"
 msgstr "註記"
 
-#: lib/layouts/stdinsets.inc:14 src/frontends/qt/GuiDocument.cpp:1914
+#: lib/layouts/stdinsets.inc:14 src/frontends/qt/GuiDocument.cpp:1918
 msgid "Branches"
 msgstr "分支"
 
@@ -20085,8 +20085,8 @@ msgstr "程式碼列表 清單"
 msgid "List of Listings"
 msgstr "程式碼列表"
 
-#: lib/layouts/stdinsets.inc:357 src/frontends/qt/GuiDocument.cpp:1912
-#: src/frontends/qt/GuiDocument.cpp:5192
+#: lib/layouts/stdinsets.inc:357 src/frontends/qt/GuiDocument.cpp:1916
+#: src/frontends/qt/GuiDocument.cpp:5196
 msgid "Listings[[inset]]"
 msgstr "程式碼列表"
 
@@ -29092,7 +29092,7 @@ msgid "Functions"
 msgstr "函數"
 
 #: lib/ui/stdtoolbars.inc:224 lib/ui/stdtoolbars.inc:447
-#: src/frontends/qt/GuiDocument.cpp:1898
+#: src/frontends/qt/GuiDocument.cpp:1902
 msgid "Fonts"
 msgstr "字型"
 
@@ -29105,7 +29105,7 @@ msgid "Big operators"
 msgstr "大運算子"
 
 #: lib/ui/stdtoolbars.inc:228 lib/ui/stdtoolbars.inc:705
-#: src/frontends/qt/GuiDocument.cpp:5495
+#: src/frontends/qt/GuiDocument.cpp:5499
 msgid "Miscellaneous"
 msgstr "雜項"
 
@@ -34102,12 +34102,12 @@ msgstr "LyX Archive (tar.gz)"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Game 1"
+msgid "Game 2"
 msgstr "Game"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Game 2"
+msgid "Game 1"
 msgstr "Game"
 
 #: lib/examples/Articles:0
@@ -34127,6 +34127,11 @@ msgstr "外部材料"
 
 #: lib/examples/Articles:0
 #, fuzzy
+msgid "Itemize Bullets"
+msgstr "符號列舉"
+
+#: lib/examples/Articles:0
+#, fuzzy
 msgid "Feynman Diagrams"
 msgstr "費曼(Feynman)圖|F"
 
@@ -34137,8 +34142,8 @@ msgstr "即時預覽(&P):"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Itemize Bullets"
-msgstr "符號列舉"
+msgid "Minted Listings"
+msgstr "程式碼列表 清單"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34147,17 +34152,8 @@ msgstr "行內 程式碼列表(&i)"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Minted Listings"
-msgstr "程式碼列表 清單"
-
-#: lib/examples/Articles:0
-#, fuzzy
 msgid "XY-Figure"
 msgstr "圖"
-
-#: lib/examples/Articles:0
-msgid "XY-Pic"
-msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34165,19 +34161,13 @@ msgid "Computer Algebra Systems"
 msgstr "使用電腦代數系統(m)|m"
 
 #: lib/examples/Articles:0
+msgid "XY-Pic"
+msgstr ""
+
+#: lib/examples/Articles:0
 #, fuzzy
 msgid "Graphics and Insets"
 msgstr "&Graphics 套件的驅動器:"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Localization Test (for Developers)"
-msgstr "Location 位置"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Mixing Japanese with other Languages (with CJKutf8)"
-msgstr "Multilingual Captions(多語的標題)|C"
 
 #: lib/examples/Articles:0
 msgid "Mixing Japanese with other Languages (with platex)"
@@ -34190,13 +34180,18 @@ msgstr "亞美尼亞語"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Language Support"
-msgstr "支援從右到左書寫的語言"
+msgid "Localization Test (for Developers)"
+msgstr "Location 位置"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Serial Letter 1"
-msgstr "Hebrew Letter"
+msgid "Mixing Japanese with other Languages (with CJKutf8)"
+msgstr "Multilingual Captions(多語的標題)|C"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "Language Support"
+msgstr "支援從右到左書寫的語言"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34210,12 +34205,16 @@ msgstr "Hebrew Letter"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Hazard and Precautionary Statements"
-msgstr "風險與安全建議標準詞"
+msgid "Serial Letter 1"
+msgstr "Hebrew Letter"
 
 #: lib/examples/Articles:0
 msgid "LilyPond Book"
 msgstr "LilyPond 書"
+
+#: lib/examples/Articles:0
+msgid "Noweb Listerrors"
+msgstr ""
 
 #: lib/examples/Articles:0
 msgid "Multilingual Captions"
@@ -34223,21 +34222,22 @@ msgstr "多語的標題"
 
 #: lib/examples/Articles:0
 #, fuzzy
+msgid "Hazard and Precautionary Statements"
+msgstr "風險與安全建議標準詞"
+
+#: lib/examples/Articles:0
+#, fuzzy
 msgid "Noweb2LyX"
 msgstr "Noweb"
 
-#: lib/examples/Articles:0
-msgid "Noweb Listerrors"
-msgstr ""
-
-#: lib/examples/Articles:0 src/frontends/qt/GuiDocument.cpp:1896
+#: lib/examples/Articles:0 src/frontends/qt/GuiDocument.cpp:1900
 msgid "Modules"
 msgstr "模組"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Beamer (Complex)"
-msgstr "Beamer 註記"
+msgid "Foils Landslide"
+msgstr "LandscapeSlide 橫印投影片"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34246,8 +34246,8 @@ msgstr "FoilTeX"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Foils Landslide"
-msgstr "LandscapeSlide 橫印投影片"
+msgid "Beamer (Complex)"
+msgstr "Beamer 註記"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34257,16 +34257,6 @@ msgstr "歡迎使用 LyX!"
 #: lib/examples/Articles:0
 msgid "Writing Korean with CJK-ko"
 msgstr ""
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Hebrew Article (KOMA-Script)"
-msgstr "Beamer Article (KOMA-Script)"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "IEEE Transactions Conference"
-msgstr "IEEE Transactions Computer Society"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34285,13 +34275,13 @@ msgstr "Springer SV Global (V. 3)"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "00 Main File"
-msgstr "缺少檔案"
+msgid "Hebrew Article (KOMA-Script)"
+msgstr "Beamer Article (KOMA-Script)"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "01 Dedication"
-msgstr "Dedication 題辭"
+msgid "IEEE Transactions Conference"
+msgstr "IEEE Transactions Computer Society"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34300,8 +34290,37 @@ msgstr "Foreword 前言"
 
 #: lib/examples/Articles:0
 #, fuzzy
+msgid "01 Dedication"
+msgstr "Dedication 題辭"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "06 Part"
+msgstr "Part 部"
+
+#: lib/examples/Articles:0
+#, fuzzy
 msgid "03 Preface"
 msgstr "Preface 序"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "07 Chapter"
+msgstr "Chapter 章"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "10 Solutions"
+msgstr "解法"
+
+#: lib/examples/Articles:0
+msgid "05 Acronym"
+msgstr ""
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "11 References"
+msgstr "References 參考"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34309,13 +34328,27 @@ msgid "04 Acknowledgements"
 msgstr "Acknowledgements 致謝"
 
 #: lib/examples/Articles:0
+msgid "09 Glossary"
+msgstr ""
+
+#: lib/examples/Articles:0
 #, fuzzy
-msgid "05 Contributor List"
-msgstr "Contributor List 貢獻者清單"
+msgid "08 Appendix"
+msgstr "Appendix 附錄"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "00 Main File"
+msgstr "缺少檔案"
 
 #: lib/examples/Articles:0
 msgid "06 Acronym"
 msgstr ""
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "05 Contributor List"
+msgstr "Contributor List 貢獻者清單"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34335,39 +34368,6 @@ msgstr "Appendix 附錄"
 #: lib/examples/Articles:0
 msgid "10 Glossary"
 msgstr ""
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "11 References"
-msgstr "References 參考"
-
-#: lib/examples/Articles:0
-msgid "05 Acronym"
-msgstr ""
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "06 Part"
-msgstr "Part 部"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "07 Chapter"
-msgstr "Chapter 章"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "08 Appendix"
-msgstr "Appendix 附錄"
-
-#: lib/examples/Articles:0
-msgid "09 Glossary"
-msgstr ""
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "10 Solutions"
-msgstr "解法"
 
 #: lib/examples/Articles:0
 msgid "Econometrica"
@@ -35525,22 +35525,22 @@ msgstr "分支名稱"
 msgid "Branch already exists"
 msgstr "分支已存在"
 
-#: src/BufferView.cpp:3471
+#: src/BufferView.cpp:3469
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "插入文件 %1$s..."
 
-#: src/BufferView.cpp:3488
+#: src/BufferView.cpp:3486
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "文件 %1$s 已插入."
 
-#: src/BufferView.cpp:3490
+#: src/BufferView.cpp:3488
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "無法插入文件 %1$s"
 
-#: src/BufferView.cpp:3996
+#: src/BufferView.cpp:3993
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -35551,28 +35551,28 @@ msgstr ""
 "%1$s\n"
 "由於錯誤:%2$s"
 
-#: src/BufferView.cpp:3998
+#: src/BufferView.cpp:3995
 msgid "Could not read file"
 msgstr "無法讀取檔案"
 
-#: src/BufferView.cpp:4005
+#: src/BufferView.cpp:4002
 #, c-format
 msgid ""
 "%1$s\n"
 " is not readable."
 msgstr "%1$s 無法讀取."
 
-#: src/BufferView.cpp:4006 src/frontends/qt/qt_helpers.cpp:323
+#: src/BufferView.cpp:4003 src/frontends/qt/qt_helpers.cpp:323
 #: src/frontends/qt/qt_helpers.cpp:330 src/frontends/qt/qt_helpers.cpp:396
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "無法開啟檔案"
 
-#: src/BufferView.cpp:4013
+#: src/BufferView.cpp:4010
 msgid "Reading not UTF-8 encoded file"
 msgstr "讀取非 UTF-8 編碼的檔案"
 
-#: src/BufferView.cpp:4014
+#: src/BufferView.cpp:4011
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -36231,11 +36231,11 @@ msgstr ""
 "沒有關於轉換 %1$s 格式檔案到 %2$s 的資訊. \n"
 "請在偏好設定中定義一個轉換器."
 
-#: src/Converter.cpp:602 src/frontends/qt/GuiDocument.cpp:2212
+#: src/Converter.cpp:602 src/frontends/qt/GuiDocument.cpp:2216
 msgid "Pygments driver command not found!"
 msgstr ""
 
-#: src/Converter.cpp:603 src/frontends/qt/GuiDocument.cpp:2213
+#: src/Converter.cpp:603 src/frontends/qt/GuiDocument.cpp:2217
 msgid ""
 "The driver command necessary to use the minted package\n"
 "(pygmentize) has not been found. Make sure you have\n"
@@ -36483,17 +36483,17 @@ msgid "Number %1$s"
 msgstr "數字 %1$s"
 
 #: src/FontInfo.cpp:43 src/frontends/qt/GuiCharacter.cpp:116
-#: src/frontends/qt/GuiDocument.cpp:5206 src/frontends/qt/GuiListings.cpp:160
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiListings.cpp:160
 msgid "Roman"
 msgstr "羅馬體"
 
 #: src/FontInfo.cpp:43 src/frontends/qt/GuiCharacter.cpp:117
-#: src/frontends/qt/GuiDocument.cpp:5206 src/frontends/qt/GuiListings.cpp:160
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiListings.cpp:160
 msgid "Sans Serif"
 msgstr "無襯線"
 
 #: src/FontInfo.cpp:43 src/frontends/qt/GuiCharacter.cpp:118
-#: src/frontends/qt/GuiDocument.cpp:5206 src/frontends/qt/GuiListings.cpp:160
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiListings.cpp:160
 msgid "Typewriter"
 msgstr "打字體"
 
@@ -37994,7 +37994,7 @@ msgstr "標籤 和 對照參考"
 msgid "Broken References and Citations"
 msgstr ""
 
-#: src/TocBackend.cpp:299 src/frontends/qt/GuiDocument.cpp:1895
+#: src/TocBackend.cpp:299 src/frontends/qt/GuiDocument.cpp:1899
 msgid "Child Documents"
 msgstr "子文件"
 
@@ -38431,8 +38431,8 @@ msgid "Replace and find previous occurrence (Shift+Enter, forwards: Enter)"
 msgstr "取代並且尋找下一個事件發生處 [Enter]"
 
 #: src/frontends/qt/FloatPlacement.cpp:182
-#: src/frontends/qt/GuiDocument.cpp:1196 src/frontends/qt/GuiDocument.cpp:2938
-#: src/frontends/qt/GuiDocument.cpp:2965
+#: src/frontends/qt/GuiDocument.cpp:1196 src/frontends/qt/GuiDocument.cpp:2942
+#: src/frontends/qt/GuiDocument.cpp:2969
 msgid "Class Default"
 msgstr "類別預設"
 
@@ -38441,7 +38441,7 @@ msgstr "類別預設"
 msgid "Document Default"
 msgstr "以文件預設值儲存"
 
-#: src/frontends/qt/FloatPlacement.h:38 src/frontends/qt/GuiDocument.cpp:1911
+#: src/frontends/qt/FloatPlacement.h:38 src/frontends/qt/GuiDocument.cpp:1915
 #, fuzzy
 msgid "Float Settings"
 msgstr "浮動設定值(a)...|a"
@@ -38907,7 +38907,7 @@ msgstr "所有參考資料"
 
 #: src/frontends/qt/GuiBibtex.cpp:646 src/frontends/qt/GuiBibtex.cpp:656
 #: src/frontends/qt/GuiCompare.cpp:165 src/frontends/qt/GuiCompare.cpp:169
-#: src/frontends/qt/GuiDocument.cpp:3109 src/frontends/qt/GuiExternal.cpp:685
+#: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
 #: src/frontends/qt/GuiView.cpp:3008 src/frontends/qt/GuiView.cpp:3072
@@ -39007,8 +39007,8 @@ msgid "Filename Suffix"
 msgstr "檔名前綴"
 
 #: src/frontends/qt/GuiBranches.cpp:134 src/frontends/qt/GuiBranches.cpp:148
-#: src/frontends/qt/GuiDocument.cpp:899 src/frontends/qt/GuiDocument.cpp:3555
-#: src/frontends/qt/GuiDocument.cpp:4967
+#: src/frontends/qt/GuiDocument.cpp:899 src/frontends/qt/GuiDocument.cpp:3559
+#: src/frontends/qt/GuiDocument.cpp:4971
 #: src/frontends/qt/GuiProgressView.cpp:145
 #: src/frontends/qt/GuiProgressView.cpp:159
 #: src/frontends/qt/GuiProgressView.cpp:181
@@ -39016,8 +39016,8 @@ msgid "Yes"
 msgstr "是"
 
 #: src/frontends/qt/GuiBranches.cpp:134 src/frontends/qt/GuiBranches.cpp:148
-#: src/frontends/qt/GuiDocument.cpp:900 src/frontends/qt/GuiDocument.cpp:3554
-#: src/frontends/qt/GuiDocument.cpp:4238 src/frontends/qt/GuiDocument.cpp:4966
+#: src/frontends/qt/GuiDocument.cpp:900 src/frontends/qt/GuiDocument.cpp:3558
+#: src/frontends/qt/GuiDocument.cpp:4242 src/frontends/qt/GuiDocument.cpp:4970
 #: src/frontends/qt/GuiProgressView.cpp:111
 #: src/frontends/qt/GuiProgressView.cpp:144
 #: src/frontends/qt/GuiProgressView.cpp:181
@@ -39046,7 +39046,7 @@ msgstr ""
 msgid "&Merge"
 msgstr "合併(&M)"
 
-#: src/frontends/qt/GuiBranches.cpp:273 src/frontends/qt/GuiDocument.cpp:5727
+#: src/frontends/qt/GuiBranches.cpp:273 src/frontends/qt/GuiDocument.cpp:5731
 #: src/frontends/qt/GuiIndices.cpp:242
 msgid "Renaming failed"
 msgstr "重新命名失敗"
@@ -39438,7 +39438,7 @@ msgid "Big Skip"
 msgstr "大跳格"
 
 #: src/frontends/qt/GuiDocument.cpp:930 src/frontends/qt/GuiDocument.cpp:932
-#: src/frontends/qt/GuiDocument.cpp:1899
+#: src/frontends/qt/GuiDocument.cpp:1903
 msgid "Text Layout"
 msgstr "文字布局"
 
@@ -39530,236 +39530,236 @@ msgstr ""
 "直接使用 OpenType 和 TrueType 字型 (需要 XeTeX 或 LuaTeX)\n"
 "您必須安裝套件 \"fontspec\" 才能使用此功能"
 
-#: src/frontends/qt/GuiDocument.cpp:1241
+#: src/frontends/qt/GuiDocument.cpp:1245
 msgid "empty"
 msgstr "無"
 
-#: src/frontends/qt/GuiDocument.cpp:1242
+#: src/frontends/qt/GuiDocument.cpp:1246
 msgid "plain"
 msgstr "簡單(只有頁碼)"
 
-#: src/frontends/qt/GuiDocument.cpp:1243
+#: src/frontends/qt/GuiDocument.cpp:1247
 msgid "headings"
 msgstr "headings 每頁都放"
 
-#: src/frontends/qt/GuiDocument.cpp:1244
+#: src/frontends/qt/GuiDocument.cpp:1248
 msgid "fancy"
 msgstr "美化的 (fancyhdr 套件)"
 
-#: src/frontends/qt/GuiDocument.cpp:1255
+#: src/frontends/qt/GuiDocument.cpp:1259
 msgid "US letter"
 msgstr "US letter"
 
-#: src/frontends/qt/GuiDocument.cpp:1256
+#: src/frontends/qt/GuiDocument.cpp:1260
 msgid "US legal"
 msgstr "US legal"
 
-#: src/frontends/qt/GuiDocument.cpp:1257
+#: src/frontends/qt/GuiDocument.cpp:1261
 msgid "US executive"
 msgstr "US executive"
 
-#: src/frontends/qt/GuiDocument.cpp:1258
+#: src/frontends/qt/GuiDocument.cpp:1262
 msgid "A0"
 msgstr "A0"
 
-#: src/frontends/qt/GuiDocument.cpp:1259
+#: src/frontends/qt/GuiDocument.cpp:1263
 msgid "A1"
 msgstr "A1"
 
-#: src/frontends/qt/GuiDocument.cpp:1260
+#: src/frontends/qt/GuiDocument.cpp:1264
 msgid "A2"
 msgstr "A2"
 
-#: src/frontends/qt/GuiDocument.cpp:1261
+#: src/frontends/qt/GuiDocument.cpp:1265
 msgid "A3"
 msgstr "A3"
 
-#: src/frontends/qt/GuiDocument.cpp:1262
+#: src/frontends/qt/GuiDocument.cpp:1266
 msgid "A4"
 msgstr "A4"
 
-#: src/frontends/qt/GuiDocument.cpp:1263
+#: src/frontends/qt/GuiDocument.cpp:1267
 msgid "A5"
 msgstr "A5"
 
-#: src/frontends/qt/GuiDocument.cpp:1264
+#: src/frontends/qt/GuiDocument.cpp:1268
 msgid "A6"
 msgstr "A6"
 
-#: src/frontends/qt/GuiDocument.cpp:1265
+#: src/frontends/qt/GuiDocument.cpp:1269
 msgid "B0"
 msgstr "B0"
 
-#: src/frontends/qt/GuiDocument.cpp:1266
+#: src/frontends/qt/GuiDocument.cpp:1270
 msgid "B1"
 msgstr "B1"
 
-#: src/frontends/qt/GuiDocument.cpp:1267
+#: src/frontends/qt/GuiDocument.cpp:1271
 msgid "B2"
 msgstr "B2"
 
-#: src/frontends/qt/GuiDocument.cpp:1268
+#: src/frontends/qt/GuiDocument.cpp:1272
 msgid "B3"
 msgstr "B3"
 
-#: src/frontends/qt/GuiDocument.cpp:1269
+#: src/frontends/qt/GuiDocument.cpp:1273
 msgid "B4"
 msgstr "B4"
 
-#: src/frontends/qt/GuiDocument.cpp:1270
+#: src/frontends/qt/GuiDocument.cpp:1274
 msgid "B5"
 msgstr "B5"
 
-#: src/frontends/qt/GuiDocument.cpp:1271
+#: src/frontends/qt/GuiDocument.cpp:1275
 msgid "B6"
 msgstr "B6"
 
-#: src/frontends/qt/GuiDocument.cpp:1272
+#: src/frontends/qt/GuiDocument.cpp:1276
 msgid "C0"
 msgstr "C0"
 
-#: src/frontends/qt/GuiDocument.cpp:1273
+#: src/frontends/qt/GuiDocument.cpp:1277
 msgid "C1"
 msgstr "C1"
 
-#: src/frontends/qt/GuiDocument.cpp:1274
+#: src/frontends/qt/GuiDocument.cpp:1278
 msgid "C2"
 msgstr "C2"
 
-#: src/frontends/qt/GuiDocument.cpp:1275
+#: src/frontends/qt/GuiDocument.cpp:1279
 msgid "C3"
 msgstr "C3"
 
-#: src/frontends/qt/GuiDocument.cpp:1276
+#: src/frontends/qt/GuiDocument.cpp:1280
 msgid "C4"
 msgstr "C4"
 
-#: src/frontends/qt/GuiDocument.cpp:1277
+#: src/frontends/qt/GuiDocument.cpp:1281
 msgid "C5"
 msgstr "C5"
 
-#: src/frontends/qt/GuiDocument.cpp:1278
+#: src/frontends/qt/GuiDocument.cpp:1282
 msgid "C6"
 msgstr "C6"
 
-#: src/frontends/qt/GuiDocument.cpp:1279
+#: src/frontends/qt/GuiDocument.cpp:1283
 msgid "JIS B0"
 msgstr "JIS B0"
 
-#: src/frontends/qt/GuiDocument.cpp:1280
+#: src/frontends/qt/GuiDocument.cpp:1284
 msgid "JIS B1"
 msgstr "JIS B1"
 
-#: src/frontends/qt/GuiDocument.cpp:1281
+#: src/frontends/qt/GuiDocument.cpp:1285
 msgid "JIS B2"
 msgstr "JIS B2"
 
-#: src/frontends/qt/GuiDocument.cpp:1282
+#: src/frontends/qt/GuiDocument.cpp:1286
 msgid "JIS B3"
 msgstr "JIS B3"
 
-#: src/frontends/qt/GuiDocument.cpp:1283
+#: src/frontends/qt/GuiDocument.cpp:1287
 msgid "JIS B4"
 msgstr "JIS B4"
 
-#: src/frontends/qt/GuiDocument.cpp:1284
+#: src/frontends/qt/GuiDocument.cpp:1288
 msgid "JIS B5"
 msgstr "JIS B5"
 
-#: src/frontends/qt/GuiDocument.cpp:1285
+#: src/frontends/qt/GuiDocument.cpp:1289
 msgid "JIS B6"
 msgstr "JIS B6"
 
-#: src/frontends/qt/GuiDocument.cpp:1353 src/frontends/qt/GuiDocument.cpp:1357
-#: src/frontends/qt/GuiDocument.cpp:1361 src/frontends/qt/GuiDocument.cpp:1365
-#: src/frontends/qt/GuiDocument.cpp:1369 src/frontends/qt/GuiDocument.cpp:1373
-#: src/frontends/qt/GuiDocument.cpp:1377 src/frontends/qt/GuiDocument.cpp:1381
-#: src/frontends/qt/GuiDocument.cpp:1901
+#: src/frontends/qt/GuiDocument.cpp:1357 src/frontends/qt/GuiDocument.cpp:1361
+#: src/frontends/qt/GuiDocument.cpp:1365 src/frontends/qt/GuiDocument.cpp:1369
+#: src/frontends/qt/GuiDocument.cpp:1373 src/frontends/qt/GuiDocument.cpp:1377
+#: src/frontends/qt/GuiDocument.cpp:1381 src/frontends/qt/GuiDocument.cpp:1385
+#: src/frontends/qt/GuiDocument.cpp:1905
 msgid "Page Margins"
 msgstr "邊界"
 
-#: src/frontends/qt/GuiDocument.cpp:1422
+#: src/frontends/qt/GuiDocument.cpp:1426
 #, fuzzy
 msgid "Double-click on an item to change its color"
 msgstr "點擊以變更顏色"
 
-#: src/frontends/qt/GuiDocument.cpp:1451
+#: src/frontends/qt/GuiDocument.cpp:1455
 msgid "Numbered"
 msgstr "編號的"
 
-#: src/frontends/qt/GuiDocument.cpp:1452
+#: src/frontends/qt/GuiDocument.cpp:1456
 msgid "Appears in TOC"
 msgstr "出現在目錄中"
 
-#: src/frontends/qt/GuiDocument.cpp:1552
+#: src/frontends/qt/GuiDocument.cpp:1556
 #, fuzzy
 msgid "Tabular"
 msgstr "表格設定值(&T)"
 
-#: src/frontends/qt/GuiDocument.cpp:1558
+#: src/frontends/qt/GuiDocument.cpp:1562
 msgid "Package"
 msgstr "套件"
 
-#: src/frontends/qt/GuiDocument.cpp:1558
+#: src/frontends/qt/GuiDocument.cpp:1562
 msgid "Load automatically"
 msgstr "自動載入"
 
-#: src/frontends/qt/GuiDocument.cpp:1559
+#: src/frontends/qt/GuiDocument.cpp:1563
 msgid "Load always"
 msgstr "總是載入"
 
-#: src/frontends/qt/GuiDocument.cpp:1559
+#: src/frontends/qt/GuiDocument.cpp:1563
 msgid "Do not load"
 msgstr "不要載入"
 
-#: src/frontends/qt/GuiDocument.cpp:1571
+#: src/frontends/qt/GuiDocument.cpp:1575
 msgid "The AMS LaTeX packages are always used"
 msgstr "總是使用 AMS LaTeX 套件"
 
-#: src/frontends/qt/GuiDocument.cpp:1574
+#: src/frontends/qt/GuiDocument.cpp:1578
 #, c-format
 msgid "The LaTeX package %1$s is always used"
 msgstr "總是使用 %1$s 套件"
 
-#: src/frontends/qt/GuiDocument.cpp:1579
+#: src/frontends/qt/GuiDocument.cpp:1583
 msgid "The AMS LaTeX packages are never used"
 msgstr "絕不使用 AMS LaTeX 套件"
 
-#: src/frontends/qt/GuiDocument.cpp:1582
+#: src/frontends/qt/GuiDocument.cpp:1586
 #, c-format
 msgid "The LaTeX package %1$s is never used"
 msgstr "絕不使用 %1$s 套件"
 
-#: src/frontends/qt/GuiDocument.cpp:1666 src/frontends/qt/GuiDocument.cpp:1910
+#: src/frontends/qt/GuiDocument.cpp:1670 src/frontends/qt/GuiDocument.cpp:1914
 msgid "Math Options"
 msgstr "數學選項"
 
-#: src/frontends/qt/GuiDocument.cpp:1707
+#: src/frontends/qt/GuiDocument.cpp:1711
 msgid "Cleveref and varioref"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1708
+#: src/frontends/qt/GuiDocument.cpp:1712
 msgid "Prettyref (unlocalized) and varioref"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1709
+#: src/frontends/qt/GuiDocument.cpp:1713
 msgid "Prettyref and varioref"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1710
+#: src/frontends/qt/GuiDocument.cpp:1714
 msgid "Refstyle and varioref"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1711
+#: src/frontends/qt/GuiDocument.cpp:1715
 msgid "Zref-clever and zref-vario"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1728 src/frontends/qt/GuiDocument.cpp:3088
+#: src/frontends/qt/GuiDocument.cpp:1732 src/frontends/qt/GuiDocument.cpp:3092
 #, c-format
 msgid "%1$s [Class '%2$s']"
 msgstr "%1$s [類別 '%2$s']"
 
-#: src/frontends/qt/GuiDocument.cpp:1731
+#: src/frontends/qt/GuiDocument.cpp:1735
 #, c-format
 msgid ""
 "Class not found by LyX. Please check if you have the matching %1$s class and "
@@ -39767,60 +39767,60 @@ msgid ""
 msgstr ""
 "LyX 找不到該類別, 請檢查您已有 %1$s 文件類別而且已安裝必須的套件 (%2$s)."
 
-#: src/frontends/qt/GuiDocument.cpp:1793
+#: src/frontends/qt/GuiDocument.cpp:1797
 #, fuzzy
 msgid "All avail. modules"
 msgstr "可用的引用(&V):"
 
-#: src/frontends/qt/GuiDocument.cpp:1887 src/frontends/qt/GuiDocument.cpp:2198
+#: src/frontends/qt/GuiDocument.cpp:1891 src/frontends/qt/GuiDocument.cpp:2202
 msgid "Input listings parameters below. Enter ? for a list of parameters."
 msgstr "在此輸入 程式碼列表 參數. 輸入 ? 以取得參數清單."
 
-#: src/frontends/qt/GuiDocument.cpp:1894
+#: src/frontends/qt/GuiDocument.cpp:1898
 msgid "Document Class"
 msgstr "文件類別"
 
-#: src/frontends/qt/GuiDocument.cpp:1897 src/frontends/qt/GuiDocument.cpp:3655
-#: src/frontends/qt/GuiDocument.cpp:5193
+#: src/frontends/qt/GuiDocument.cpp:1901 src/frontends/qt/GuiDocument.cpp:3659
+#: src/frontends/qt/GuiDocument.cpp:5197
 msgid "Local Layout"
 msgstr "自訂布局/模組"
 
-#: src/frontends/qt/GuiDocument.cpp:1903 src/frontends/qt/GuiPrefs.cpp:986
+#: src/frontends/qt/GuiDocument.cpp:1907 src/frontends/qt/GuiPrefs.cpp:986
 msgid "Colors"
 msgstr "顏色"
 
-#: src/frontends/qt/GuiDocument.cpp:1904
+#: src/frontends/qt/GuiDocument.cpp:1908
 #, fuzzy
 msgid "Change Tracking"
 msgstr "追蹤變更(C)|C"
 
-#: src/frontends/qt/GuiDocument.cpp:1905
+#: src/frontends/qt/GuiDocument.cpp:1909
 msgid "Numbering & TOC"
 msgstr "編號 & 目錄"
 
-#: src/frontends/qt/GuiDocument.cpp:1907
+#: src/frontends/qt/GuiDocument.cpp:1911
 msgid "Indexes"
 msgstr "索引"
 
-#: src/frontends/qt/GuiDocument.cpp:1908 src/insets/InsetNomencl.cpp:193
+#: src/frontends/qt/GuiDocument.cpp:1912 src/insets/InsetNomencl.cpp:193
 msgid "Nomenclature"
 msgstr "術語"
 
-#: src/frontends/qt/GuiDocument.cpp:1909
+#: src/frontends/qt/GuiDocument.cpp:1913
 msgid "PDF Properties"
 msgstr "PDF 屬性"
 
-#: src/frontends/qt/GuiDocument.cpp:1913
+#: src/frontends/qt/GuiDocument.cpp:1917
 msgid "Bullets"
 msgstr "分項符號"
 
-#: src/frontends/qt/GuiDocument.cpp:1930 src/frontends/qt/GuiDocument.cpp:1978
-#: src/frontends/qt/GuiDocument.cpp:3137 src/frontends/qt/GuiDocument.cpp:3439
-#: src/frontends/qt/GuiDocument.cpp:5158
+#: src/frontends/qt/GuiDocument.cpp:1934 src/frontends/qt/GuiDocument.cpp:1982
+#: src/frontends/qt/GuiDocument.cpp:3141 src/frontends/qt/GuiDocument.cpp:3443
+#: src/frontends/qt/GuiDocument.cpp:5162
 msgid "Unapplied changes"
 msgstr "無法套用變更"
 
-#: src/frontends/qt/GuiDocument.cpp:1931
+#: src/frontends/qt/GuiDocument.cpp:1935
 #, fuzzy
 msgid ""
 "Some changes in the document were not yet applied.\n"
@@ -39829,17 +39829,17 @@ msgstr ""
 "在對話框內做的一些變更尚未套用. \n"
 "若您現在不套用的話, 在這個動作之後, 它們將會遺失."
 
-#: src/frontends/qt/GuiDocument.cpp:1933 src/frontends/qt/GuiDocument.cpp:3140
-#: src/frontends/qt/GuiDocument.cpp:3442 src/frontends/qt/GuiDocument.cpp:5161
+#: src/frontends/qt/GuiDocument.cpp:1937 src/frontends/qt/GuiDocument.cpp:3144
+#: src/frontends/qt/GuiDocument.cpp:3446 src/frontends/qt/GuiDocument.cpp:5165
 msgid "&Apply"
 msgstr "套用(&A)"
 
-#: src/frontends/qt/GuiDocument.cpp:1933 src/frontends/qt/GuiDocument.cpp:1981
+#: src/frontends/qt/GuiDocument.cpp:1937 src/frontends/qt/GuiDocument.cpp:1985
 #, fuzzy
 msgid "&Dismiss Changes"
 msgstr "不, 保持變更(&K)"
 
-#: src/frontends/qt/GuiDocument.cpp:1979
+#: src/frontends/qt/GuiDocument.cpp:1983
 #, fuzzy
 msgid ""
 "Some changes in the previous document were not yet applied.\n"
@@ -39848,96 +39848,96 @@ msgstr ""
 "在對話框內做的一些變更尚未套用. \n"
 "若您現在不套用的話, 在這個動作之後, 它們將會遺失."
 
-#: src/frontends/qt/GuiDocument.cpp:1981
+#: src/frontends/qt/GuiDocument.cpp:1985
 #, fuzzy
 msgid "&Switch Back"
 msgstr "前往上一步(&G)"
-
-#: src/frontends/qt/GuiDocument.cpp:2039
-#, fuzzy
-msgid "&Left:"
-msgstr "左(&L)"
-
-#: src/frontends/qt/GuiDocument.cpp:2040
-#, fuzzy
-msgid "&Right:"
-msgstr "右"
 
 #: src/frontends/qt/GuiDocument.cpp:2043
 #, fuzzy
 msgid "&Outer:"
 msgstr "外側(&u):"
 
-#: src/frontends/qt/GuiDocument.cpp:2432
+#: src/frontends/qt/GuiDocument.cpp:2047
+#, fuzzy
+msgid "&Right:"
+msgstr "右"
+
+#: src/frontends/qt/GuiDocument.cpp:2048
+#, fuzzy
+msgid "&Left:"
+msgstr "左(&L)"
+
+#: src/frontends/qt/GuiDocument.cpp:2436
 #, fuzzy
 msgid "Default margins"
 msgstr "預設邊界(&D)"
 
-#: src/frontends/qt/GuiDocument.cpp:2432
+#: src/frontends/qt/GuiDocument.cpp:2436
 #, fuzzy
 msgid "Package defaults"
 msgstr "根據「語言」的預設值(&D)"
 
-#: src/frontends/qt/GuiDocument.cpp:2435
+#: src/frontends/qt/GuiDocument.cpp:2439
 msgid ""
 "If no value is given, the defaults as set by the class, a package or the "
 "preamble are used."
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:2436
+#: src/frontends/qt/GuiDocument.cpp:2440
 msgid ""
 "If no value is given, the defaults as set by the geometry package or a "
 "package/class overriding geometry's defaults are used."
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:2624
+#: src/frontends/qt/GuiDocument.cpp:2628
 #, fuzzy
 msgid "Direct (No inputenc)"
 msgstr "語言預設 (不使用 inputenc)"
 
-#: src/frontends/qt/GuiDocument.cpp:2626
+#: src/frontends/qt/GuiDocument.cpp:2630
 #, fuzzy
 msgid "Direct (XeTeX/LuaTeX)"
 msgstr "PDF (LuaTeX)"
 
-#: src/frontends/qt/GuiDocument.cpp:2802 src/frontends/qt/GuiDocument.cpp:4621
-#: src/frontends/qt/GuiDocument.cpp:4632 src/frontends/qt/GuiDocument.cpp:4643
-#: src/frontends/qt/GuiDocument.cpp:4655
+#: src/frontends/qt/GuiDocument.cpp:2806 src/frontends/qt/GuiDocument.cpp:4625
+#: src/frontends/qt/GuiDocument.cpp:4636 src/frontends/qt/GuiDocument.cpp:4647
+#: src/frontends/qt/GuiDocument.cpp:4659
 msgid " (not installed)"
 msgstr " (未安裝的)"
 
-#: src/frontends/qt/GuiDocument.cpp:2867 src/frontends/qt/GuiDocument.cpp:2870
-#: src/frontends/qt/GuiDocument.cpp:2873 src/frontends/qt/GuiDocument.cpp:2905
-#: src/frontends/qt/GuiDocument.cpp:2916 src/frontends/qt/GuiDocument.cpp:2927
+#: src/frontends/qt/GuiDocument.cpp:2871 src/frontends/qt/GuiDocument.cpp:2874
+#: src/frontends/qt/GuiDocument.cpp:2877 src/frontends/qt/GuiDocument.cpp:2909
+#: src/frontends/qt/GuiDocument.cpp:2920 src/frontends/qt/GuiDocument.cpp:2931
 msgid "Default font (as set by class)"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:2875
+#: src/frontends/qt/GuiDocument.cpp:2879
 msgid "Non-TeX Fonts Default"
 msgstr "預設 非-TeX 字體"
 
-#: src/frontends/qt/GuiDocument.cpp:2877
+#: src/frontends/qt/GuiDocument.cpp:2881
 msgid " (not available)"
 msgstr " (無法使用)"
 
-#: src/frontends/qt/GuiDocument.cpp:2878
+#: src/frontends/qt/GuiDocument.cpp:2882
 msgid "Class Default (TeX Fonts)"
 msgstr "類別預設 (TeX 字體)"
 
-#: src/frontends/qt/GuiDocument.cpp:3040
+#: src/frontends/qt/GuiDocument.cpp:3044
 #, fuzzy
 msgid "Lay&outs"
 msgstr "布局(o)|#o#O"
 
-#: src/frontends/qt/GuiDocument.cpp:3042
+#: src/frontends/qt/GuiDocument.cpp:3046
 msgid "LyX Layout (*.layout)"
 msgstr "LyX 布局檔(*.layout)"
 
-#: src/frontends/qt/GuiDocument.cpp:3044 src/frontends/qt/GuiDocument.cpp:3053
+#: src/frontends/qt/GuiDocument.cpp:3048 src/frontends/qt/GuiDocument.cpp:3057
 msgid "Local layout file"
 msgstr "本地布局檔"
 
-#: src/frontends/qt/GuiDocument.cpp:3054
+#: src/frontends/qt/GuiDocument.cpp:3058
 #, fuzzy
 msgid ""
 "The layout file you have selected is a local layout\n"
@@ -39950,28 +39950,28 @@ msgstr ""
 "若您沒有將此布局檔與文件檔放在同一目錄內,\n"
 "您的文件檔可能會無法正常使用."
 
-#: src/frontends/qt/GuiDocument.cpp:3058
+#: src/frontends/qt/GuiDocument.cpp:3062
 msgid "&Set Layout"
 msgstr "設定布局(&S)"
 
-#: src/frontends/qt/GuiDocument.cpp:3072
+#: src/frontends/qt/GuiDocument.cpp:3076
 msgid "Unable to read local layout file."
 msgstr "無法讀取本地布局檔."
 
-#: src/frontends/qt/GuiDocument.cpp:3089
+#: src/frontends/qt/GuiDocument.cpp:3093
 msgid "This is a local layout file."
 msgstr "這是一個本地布局檔."
 
-#: src/frontends/qt/GuiDocument.cpp:3103
+#: src/frontends/qt/GuiDocument.cpp:3107
 msgid "Select master document"
 msgstr "選擇主文件"
 
-#: src/frontends/qt/GuiDocument.cpp:3107
+#: src/frontends/qt/GuiDocument.cpp:3111
 msgid "LyX Files (*.lyx)"
 msgstr "LyX 文件 (*.lyx)"
 
-#: src/frontends/qt/GuiDocument.cpp:3138 src/frontends/qt/GuiDocument.cpp:3440
-#: src/frontends/qt/GuiDocument.cpp:5159
+#: src/frontends/qt/GuiDocument.cpp:3142 src/frontends/qt/GuiDocument.cpp:3444
+#: src/frontends/qt/GuiDocument.cpp:5163
 msgid ""
 "Some changes in the dialog were not yet applied.\n"
 "If you do not apply now, they will be lost after this action."
@@ -39979,164 +39979,164 @@ msgstr ""
 "在對話框內做的一些變更尚未套用. \n"
 "若您現在不套用的話, 在這個動作之後, 它們將會遺失."
 
-#: src/frontends/qt/GuiDocument.cpp:3140 src/frontends/qt/GuiDocument.cpp:3442
-#: src/frontends/qt/GuiDocument.cpp:5161
+#: src/frontends/qt/GuiDocument.cpp:3144 src/frontends/qt/GuiDocument.cpp:3446
+#: src/frontends/qt/GuiDocument.cpp:5165
 msgid "&Dismiss"
 msgstr "屏棄(&D)"
 
-#: src/frontends/qt/GuiDocument.cpp:3151 src/frontends/qt/GuiDocument.cpp:5169
+#: src/frontends/qt/GuiDocument.cpp:3155 src/frontends/qt/GuiDocument.cpp:5173
 msgid "Unable to set document class."
 msgstr "無法設定文件類別."
 
-#: src/frontends/qt/GuiDocument.cpp:3321
+#: src/frontends/qt/GuiDocument.cpp:3325
 #, fuzzy
 msgid "Basic numerical"
 msgstr "數字編號"
 
-#: src/frontends/qt/GuiDocument.cpp:3324
+#: src/frontends/qt/GuiDocument.cpp:3328
 msgid "Author-year"
 msgstr "作者-年份"
 
-#: src/frontends/qt/GuiDocument.cpp:3327
+#: src/frontends/qt/GuiDocument.cpp:3331
 #, fuzzy
 msgid "Author-number"
 msgstr "作者-年份"
 
-#: src/frontends/qt/GuiDocument.cpp:3330
+#: src/frontends/qt/GuiDocument.cpp:3334
 #, fuzzy
 msgid "Notes and Bibliography"
 msgstr "Bibliography 參考書目"
 
-#: src/frontends/qt/GuiDocument.cpp:3364
+#: src/frontends/qt/GuiDocument.cpp:3368
 #, c-format
 msgid "%1$s and %2$s"
 msgstr "%1$s 和 %2$s"
 
-#: src/frontends/qt/GuiDocument.cpp:3371
+#: src/frontends/qt/GuiDocument.cpp:3375
 #, c-format
 msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
-#: src/frontends/qt/GuiDocument.cpp:3376
+#: src/frontends/qt/GuiDocument.cpp:3380
 #, c-format
 msgid "%1$s, %2$s, and %3$s"
 msgstr "%1$s, %2$s, 和 %3$s"
 
-#: src/frontends/qt/GuiDocument.cpp:3390
+#: src/frontends/qt/GuiDocument.cpp:3394
 #, c-format
 msgid "%1$s (unavailable)"
 msgstr "%1$s (無法使用)"
 
-#: src/frontends/qt/GuiDocument.cpp:3492
+#: src/frontends/qt/GuiDocument.cpp:3496
 msgid "Module provided by document class."
 msgstr "由文件類別提供的模組."
 
-#: src/frontends/qt/GuiDocument.cpp:3500
+#: src/frontends/qt/GuiDocument.cpp:3504
 #, fuzzy, c-format
 msgid "<p><b>Category:</b> %1$s.</p>"
 msgstr "分類: %1$s."
 
-#: src/frontends/qt/GuiDocument.cpp:3510
+#: src/frontends/qt/GuiDocument.cpp:3514
 #, fuzzy, c-format
 msgid "<p><b>Package(s) required:</b> %1$s.</p>"
 msgstr "需要的套件: %1$s."
 
-#: src/frontends/qt/GuiDocument.cpp:3516
+#: src/frontends/qt/GuiDocument.cpp:3520
 msgid "or"
 msgstr "或"
 
-#: src/frontends/qt/GuiDocument.cpp:3519
+#: src/frontends/qt/GuiDocument.cpp:3523
 #, fuzzy, c-format
 msgid "<p><b>Modules required:</b> %1$s.</p>"
 msgstr "需要的模組: %1$s."
 
-#: src/frontends/qt/GuiDocument.cpp:3528
+#: src/frontends/qt/GuiDocument.cpp:3532
 #, fuzzy, c-format
 msgid "<p><b>Modules excluded:</b> %1$s.</p>"
 msgstr "排除的模組: %1$s."
 
-#: src/frontends/qt/GuiDocument.cpp:3533
+#: src/frontends/qt/GuiDocument.cpp:3537
 #, c-format
 msgid "<p><b>Filename:</b> <tt>%1$s.module</tt>.</p>"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:3538
+#: src/frontends/qt/GuiDocument.cpp:3542
 #, fuzzy
 msgid ""
 "<p><font color=red><b>WARNING: Some required packages are unavailable!</b></"
 "font></p>"
 msgstr "警告: 一些需要的模組無法使用!"
 
-#: src/frontends/qt/GuiDocument.cpp:4240
+#: src/frontends/qt/GuiDocument.cpp:4244
 #, fuzzy
 msgid "per part"
 msgstr "紙張格式"
 
-#: src/frontends/qt/GuiDocument.cpp:4242
+#: src/frontends/qt/GuiDocument.cpp:4246
 #, fuzzy
 msgid "per chapter"
 msgstr "章 \\thechapter"
 
-#: src/frontends/qt/GuiDocument.cpp:4244
+#: src/frontends/qt/GuiDocument.cpp:4248
 #, fuzzy
 msgid "per section"
 msgstr "mathsection"
 
-#: src/frontends/qt/GuiDocument.cpp:4246
+#: src/frontends/qt/GuiDocument.cpp:4250
 #, fuzzy
 msgid "per subsection"
 msgstr "\\Alph{subsection}."
 
-#: src/frontends/qt/GuiDocument.cpp:4247
+#: src/frontends/qt/GuiDocument.cpp:4251
 #, fuzzy
 msgid "per child document"
 msgstr "子文件"
 
-#: src/frontends/qt/GuiDocument.cpp:4274
+#: src/frontends/qt/GuiDocument.cpp:4278
 #, fuzzy, c-format
 msgid "%1$s (not available)"
 msgstr "%1$s (無法使用)"
 
-#: src/frontends/qt/GuiDocument.cpp:4542
+#: src/frontends/qt/GuiDocument.cpp:4546
 msgid "[No options predefined]"
 msgstr "[無預先定義的選項]"
 
-#: src/frontends/qt/GuiDocument.cpp:4622 src/frontends/qt/GuiDocument.cpp:4633
-#: src/frontends/qt/GuiDocument.cpp:4644
+#: src/frontends/qt/GuiDocument.cpp:4626 src/frontends/qt/GuiDocument.cpp:4637
+#: src/frontends/qt/GuiDocument.cpp:4648
 msgid "Uninstalled used fonts"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:4623 src/frontends/qt/GuiDocument.cpp:4634
-#: src/frontends/qt/GuiDocument.cpp:4645
+#: src/frontends/qt/GuiDocument.cpp:4627 src/frontends/qt/GuiDocument.cpp:4638
+#: src/frontends/qt/GuiDocument.cpp:4649
 msgid "This font is not installed and won't be used in output"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:4820
+#: src/frontends/qt/GuiDocument.cpp:4824
 msgid "C&ustomize Hyperref Options"
 msgstr "自訂的 Hyperref 選項(&u)"
 
-#: src/frontends/qt/GuiDocument.cpp:4822
+#: src/frontends/qt/GuiDocument.cpp:4826
 msgid "&Use Hyperref Support"
 msgstr "使用 Hyperref 功能(&U)"
 
-#: src/frontends/qt/GuiDocument.cpp:5181
+#: src/frontends/qt/GuiDocument.cpp:5185
 msgid "Can't set layout!"
 msgstr "無法設定布局!"
 
-#: src/frontends/qt/GuiDocument.cpp:5182
+#: src/frontends/qt/GuiDocument.cpp:5186
 #, c-format
 msgid "Unable to set layout for ID: %1$s"
 msgstr "無法為 ID: %1$s 設定布局"
 
-#: src/frontends/qt/GuiDocument.cpp:5261
+#: src/frontends/qt/GuiDocument.cpp:5265
 msgid "Not Found"
 msgstr "找不到"
 
-#: src/frontends/qt/GuiDocument.cpp:5323
+#: src/frontends/qt/GuiDocument.cpp:5327
 msgid "Assigned master does not include this file"
 msgstr "指定的主文件, 並未包含這份文件"
 
-#: src/frontends/qt/GuiDocument.cpp:5324
+#: src/frontends/qt/GuiDocument.cpp:5328
 #, c-format
 msgid ""
 "You must include this file in the document\n"
@@ -40146,11 +40146,11 @@ msgstr ""
 "您必須包含此檔案到文件\n"
 "'%1$s', 以使用主文件功能."
 
-#: src/frontends/qt/GuiDocument.cpp:5328
+#: src/frontends/qt/GuiDocument.cpp:5332
 msgid "Could not load master"
 msgstr "無法載入主文件"
 
-#: src/frontends/qt/GuiDocument.cpp:5329
+#: src/frontends/qt/GuiDocument.cpp:5333
 #, c-format
 msgid ""
 "The master document '%1$s'\n"
@@ -40159,44 +40159,44 @@ msgstr ""
 "主文件 '%1$s'\n"
 "無法載入."
 
-#: src/frontends/qt/GuiDocument.cpp:5492
+#: src/frontends/qt/GuiDocument.cpp:5496
 msgid "%1 (missing req.)"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:5504
+#: src/frontends/qt/GuiDocument.cpp:5508
 #, fuzzy
 msgid "personal module"
 msgstr "個人資訊"
 
-#: src/frontends/qt/GuiDocument.cpp:5504
+#: src/frontends/qt/GuiDocument.cpp:5508
 msgid "distributed module"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:5505
+#: src/frontends/qt/GuiDocument.cpp:5509
 #, fuzzy
 msgid "<b>Module name:</b> <i>%1</i> (%2)"
 msgstr "需要的模組: %1$s."
 
-#: src/frontends/qt/GuiDocument.cpp:5511
+#: src/frontends/qt/GuiDocument.cpp:5515
 msgid "<b>Note:</b> Some requirements for this module are missing!"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:5658
+#: src/frontends/qt/GuiDocument.cpp:5662
 #, fuzzy
 msgid "Color naming failed"
 msgstr "重新命名失敗"
 
-#: src/frontends/qt/GuiDocument.cpp:5659
+#: src/frontends/qt/GuiDocument.cpp:5663
 #, c-format
 msgid "The color name `%1$s' is already taken."
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:5720
+#: src/frontends/qt/GuiDocument.cpp:5724
 #, fuzzy
 msgid "Enter new color name"
 msgstr "輸入新的分支名稱"
 
-#: src/frontends/qt/GuiDocument.cpp:5728
+#: src/frontends/qt/GuiDocument.cpp:5732
 msgid ""
 "The color could not be renamed since the new name consists of non-ASCII "
 "characters or blanks."

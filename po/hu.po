@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 2.4svn\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2025-12-06 18:15-0500\n"
+"POT-Creation-Date: 2025-12-11 13:26+0900\n"
 "PO-Revision-Date: 2018-08-19 15:32+0200\n"
 "Last-Translator:  Szőke Sándor <mail@szokesandor.hu>\n"
 "Language-Team: LyX-hu <mail@szokesandor.hu>\n"
@@ -617,7 +617,7 @@ msgstr "Kitölt"
 
 #: src/frontends/qt/ui/BoxUi.ui:275 src/frontends/qt/ui/ListingsUi.ui:113
 #: src/frontends/qt/ui/TabularUi.ui:343 src/frontends/qt/ui/TabularUi.ui:1855
-#: src/frontends/qt/ui/WrapUi.ui:47 src/frontends/qt/GuiDocument.cpp:1667
+#: src/frontends/qt/ui/WrapUi.ui:47 src/frontends/qt/GuiDocument.cpp:1671
 #: src/frontends/qt/GuiParagraph.cpp:111 src/frontends/qt/GuiTabular.cpp:1105
 msgid "Left"
 msgstr "Balra"
@@ -630,7 +630,7 @@ msgstr "Középre"
 
 #: src/frontends/qt/ui/BoxUi.ui:285 src/frontends/qt/ui/ListingsUi.ui:118
 #: src/frontends/qt/ui/TabularUi.ui:353 src/frontends/qt/ui/WrapUi.ui:52
-#: src/frontends/qt/GuiDocument.cpp:1669 src/frontends/qt/GuiParagraph.cpp:112
+#: src/frontends/qt/GuiDocument.cpp:1673 src/frontends/qt/GuiParagraph.cpp:112
 #: src/frontends/qt/GuiTabular.cpp:1107
 msgid "Right"
 msgstr "Jobbra"
@@ -676,7 +676,7 @@ msgid "Size value"
 msgstr "Méret értéke"
 
 #: src/frontends/qt/ui/BoxUi.ui:431 src/frontends/qt/GuiBranches.cpp:54
-#: src/frontends/qt/GuiDocument.cpp:1420
+#: src/frontends/qt/GuiDocument.cpp:1424
 msgid "Color"
 msgstr "Színes"
 
@@ -799,7 +799,7 @@ msgstr ""
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1518
 #: src/Buffer.cpp:4873 src/Buffer.cpp:4983 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3058
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4283
 #: src/frontends/qt/GuiPrefs.cpp:4307 src/frontends/qt/GuiView.cpp:3128
 #: src/frontends/qt/GuiView.cpp:3291 src/frontends/qt/GuiView.cpp:3521
@@ -848,15 +848,15 @@ msgstr "&Méret:"
 #: src/frontends/qt/GuiCharacter.cpp:188 src/frontends/qt/GuiDocument.cpp:110
 #: src/frontends/qt/GuiDocument.cpp:898 src/frontends/qt/GuiDocument.cpp:912
 #: src/frontends/qt/GuiDocument.cpp:934 src/frontends/qt/GuiDocument.cpp:1105
-#: src/frontends/qt/GuiDocument.cpp:1190 src/frontends/qt/GuiDocument.cpp:1240
-#: src/frontends/qt/GuiDocument.cpp:1253 src/frontends/qt/GuiDocument.cpp:1524
-#: src/frontends/qt/GuiDocument.cpp:1551 src/frontends/qt/GuiDocument.cpp:1660
-#: src/frontends/qt/GuiDocument.cpp:1668 src/frontends/qt/GuiDocument.cpp:2741
-#: src/frontends/qt/GuiDocument.cpp:2866 src/frontends/qt/GuiDocument.cpp:2869
-#: src/frontends/qt/GuiDocument.cpp:2872 src/frontends/qt/GuiDocument.cpp:2904
-#: src/frontends/qt/GuiDocument.cpp:2915 src/frontends/qt/GuiDocument.cpp:2926
-#: src/frontends/qt/GuiDocument.cpp:3013 src/frontends/qt/GuiDocument.cpp:3627
-#: src/frontends/qt/GuiDocument.cpp:5206 src/frontends/qt/GuiExternal.cpp:70
+#: src/frontends/qt/GuiDocument.cpp:1190 src/frontends/qt/GuiDocument.cpp:1244
+#: src/frontends/qt/GuiDocument.cpp:1257 src/frontends/qt/GuiDocument.cpp:1528
+#: src/frontends/qt/GuiDocument.cpp:1555 src/frontends/qt/GuiDocument.cpp:1664
+#: src/frontends/qt/GuiDocument.cpp:1672 src/frontends/qt/GuiDocument.cpp:2745
+#: src/frontends/qt/GuiDocument.cpp:2870 src/frontends/qt/GuiDocument.cpp:2873
+#: src/frontends/qt/GuiDocument.cpp:2876 src/frontends/qt/GuiDocument.cpp:2908
+#: src/frontends/qt/GuiDocument.cpp:2919 src/frontends/qt/GuiDocument.cpp:2930
+#: src/frontends/qt/GuiDocument.cpp:3017 src/frontends/qt/GuiDocument.cpp:3631
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiExternal.cpp:70
 #: src/frontends/qt/GuiGraphics.cpp:67 src/frontends/qt/GuiIndex.cpp:44
 #: src/frontends/qt/GuiIndices.cpp:57 src/frontends/qt/GuiListings.cpp:153
 #: src/frontends/qt/GuiListings.cpp:160 src/frontends/qt/GuiPrefs.cpp:3273
@@ -1058,7 +1058,7 @@ msgstr "Nye&lv:"
 #: lib/layouts/europasscv.layout:441 lib/layouts/europasscv.layout:476
 #: lib/layouts/europasscv.layout:483 lib/layouts/europecv.layout:322
 #: lib/layouts/europecv.layout:328 lib/layouts/moderncv.layout:581
-#: src/frontends/qt/GuiDocument.cpp:1902 src/frontends/qt/GuiPrefs.cpp:3224
+#: src/frontends/qt/GuiDocument.cpp:1906 src/frontends/qt/GuiPrefs.cpp:3224
 #: src/frontends/qt/Menus.cpp:1026
 msgid "Language"
 msgstr "Nyelv"
@@ -3592,7 +3592,7 @@ msgstr "Képek"
 
 #: src/frontends/qt/ui/OutputUi.ui:317 lib/layouts/aapaper.layout:63
 #: lib/layouts/egs.layout:720 lib/languages:164
-#: src/frontends/qt/GuiDocument.cpp:1730 src/frontends/qt/GuiErrorList.cpp:47
+#: src/frontends/qt/GuiDocument.cpp:1734 src/frontends/qt/GuiErrorList.cpp:47
 #: src/frontends/qt/GuiLog.cpp:246 src/frontends/qt/GuiPrefs.cpp:535
 msgid "LaTeX"
 msgstr "LaTeX"
@@ -3836,8 +3836,8 @@ msgstr "&Fekvő"
 
 #: src/frontends/qt/ui/PageLayoutUi.ui:179
 #: lib/layouts/customHeadersFooters.module:3 lib/layouts/landscape.module:3
-#: lib/layouts/multicol.module:3 src/frontends/qt/GuiDocument.cpp:1247
-#: src/frontends/qt/GuiDocument.cpp:1250 src/frontends/qt/GuiDocument.cpp:1900
+#: lib/layouts/multicol.module:3 src/frontends/qt/GuiDocument.cpp:1251
+#: src/frontends/qt/GuiDocument.cpp:1254 src/frontends/qt/GuiDocument.cpp:1904
 msgid "Page Layout"
 msgstr "Oldal formátum"
 
@@ -3884,7 +3884,7 @@ msgstr "Kétszeres"
 #: src/frontends/qt/GuiDocument.cpp:913 src/frontends/qt/GuiDocument.cpp:919
 #: src/frontends/qt/GuiDocument.cpp:927 src/frontends/qt/GuiDocument.cpp:1046
 #: src/frontends/qt/GuiDocument.cpp:1111 src/frontends/qt/GuiDocument.cpp:1197
-#: src/frontends/qt/GuiDocument.cpp:1254 src/frontends/qt/GuiDocument.cpp:1661
+#: src/frontends/qt/GuiDocument.cpp:1258 src/frontends/qt/GuiDocument.cpp:1665
 #: src/frontends/qt/GuiHSpace.cpp:50 src/frontends/qt/GuiIndex.cpp:48
 #: src/frontends/qt/GuiPrefs.cpp:709 src/frontends/qt/GuiPrefs.cpp:737
 #: src/frontends/qt/GuiPrefs.cpp:764 src/frontends/qt/GuiPrefs.cpp:3120
@@ -4830,7 +4830,7 @@ msgid "Select which (LaTeX) language package documents should use by default"
 msgstr "Válassza ki milyen nyelvi csomagot használjon a LyX"
 
 #: src/frontends/qt/ui/PrefLanguageUi.ui:77
-#: src/frontends/qt/GuiDocument.cpp:1107 src/frontends/qt/GuiDocument.cpp:2937
+#: src/frontends/qt/GuiDocument.cpp:1107 src/frontends/qt/GuiDocument.cpp:2941
 #: src/frontends/qt/GuiPrefs.cpp:708 src/frontends/qt/GuiPrefs.cpp:736
 msgid "Automatic"
 msgstr "Automata"
@@ -5514,7 +5514,7 @@ msgid ""
 msgstr ""
 
 #: src/frontends/qt/ui/ProgressViewUi.ui:93
-#: src/frontends/qt/GuiDocument.cpp:1915 src/frontends/qt/GuiPrefs.cpp:101
+#: src/frontends/qt/GuiDocument.cpp:1919 src/frontends/qt/GuiPrefs.cpp:101
 msgid "Output"
 msgstr "Kimenet"
 
@@ -7829,7 +7829,7 @@ msgstr "Definíció"
 #: lib/layouts/theorems-without-preamble.inc:272
 #: lib/layouts/theorems-without-preamble.inc:275 lib/layouts/theorems.inc:239
 #: lib/layouts/theorems.inc:247 lib/layouts/theorems.inc:251
-#: lib/layouts/theorems.inc:254 src/frontends/qt/GuiDocument.cpp:1450
+#: lib/layouts/theorems.inc:254 src/frontends/qt/GuiDocument.cpp:1454
 msgid "Example"
 msgstr "Példa"
 
@@ -8884,7 +8884,7 @@ msgstr ""
 #: lib/layouts/stdstruct.inc:59 lib/layouts/svcommon.inc:658
 #: lib/layouts/tufte-book.layout:299 lib/layouts/tufte-book.layout:301
 #: lib/layouts/tufte-handout.layout:78 lib/examples/Articles:0
-#: src/frontends/qt/GuiDocument.cpp:1906 src/insets/InsetBibtex.cpp:959
+#: src/frontends/qt/GuiDocument.cpp:1910 src/insets/InsetBibtex.cpp:959
 msgid "Bibliography"
 msgstr "Irodalomjegyzék"
 
@@ -8971,7 +8971,7 @@ msgstr ""
 #: lib/layouts/pdfcomment.module:47 lib/layouts/pdfcomment.module:58
 #: lib/layouts/scrlettr.layout:129 lib/layouts/scrlttr2.layout:173
 #: lib/layouts/sigplanconf.layout:85 lib/layouts/sigplanconf.layout:164
-#: lib/layouts/tcolorbox.module:144 src/frontends/qt/GuiDocument.cpp:1419
+#: lib/layouts/tcolorbox.module:144 src/frontends/qt/GuiDocument.cpp:1423
 #: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:492
 msgid "Name"
 msgstr "Név"
@@ -9461,9 +9461,9 @@ msgstr "Másik tagság (jábjegyzetjel):"
 msgid "And"
 msgstr "És"
 
-#: lib/layouts/aastex.layout:256 src/frontends/qt/GuiDocument.cpp:3365
-#: src/frontends/qt/GuiDocument.cpp:3377 src/frontends/qt/GuiDocument.cpp:3506
-#: src/frontends/qt/GuiDocument.cpp:3525
+#: lib/layouts/aastex.layout:256 src/frontends/qt/GuiDocument.cpp:3369
+#: src/frontends/qt/GuiDocument.cpp:3381 src/frontends/qt/GuiDocument.cpp:3510
+#: src/frontends/qt/GuiDocument.cpp:3529
 msgid "and"
 msgstr "és"
 
@@ -9945,7 +9945,7 @@ msgstr "Folyóirat"
 
 #: lib/layouts/acmart.layout:111 lib/layouts/apax.inc:336
 #: lib/layouts/apax.inc:344 lib/layouts/apax.inc:353 lib/layouts/apax.inc:361
-#: src/frontends/qt/GuiDocument.cpp:1916 src/frontends/qt/GuiDocument.cpp:5194
+#: src/frontends/qt/GuiDocument.cpp:1920 src/frontends/qt/GuiDocument.cpp:5198
 #, fuzzy
 msgid "Preamble"
 msgstr "LaTeX preambulum"
@@ -14489,8 +14489,8 @@ msgid "Fixme Error"
 msgstr "Fájlnév hiba"
 
 #: lib/layouts/fixme.module:83 src/frontends/qt/GuiCompare.cpp:201
-#: src/frontends/qt/GuiDocument.cpp:3071 src/frontends/qt/GuiDocument.cpp:3151
-#: src/frontends/qt/GuiDocument.cpp:5169
+#: src/frontends/qt/GuiDocument.cpp:3075 src/frontends/qt/GuiDocument.cpp:3155
+#: src/frontends/qt/GuiDocument.cpp:5173
 msgid "Error"
 msgstr "Hiba"
 
@@ -20176,7 +20176,7 @@ msgstr "Lábjegyzetek"
 msgid "Notes"
 msgstr "Jegyzetek"
 
-#: lib/layouts/stdinsets.inc:14 src/frontends/qt/GuiDocument.cpp:1914
+#: lib/layouts/stdinsets.inc:14 src/frontends/qt/GuiDocument.cpp:1918
 msgid "Branches"
 msgstr "Változatok"
 
@@ -20217,8 +20217,8 @@ msgstr "Forráskódok[[List of Listings]]"
 msgid "List of Listings"
 msgstr "Forráskódok listája"
 
-#: lib/layouts/stdinsets.inc:357 src/frontends/qt/GuiDocument.cpp:1912
-#: src/frontends/qt/GuiDocument.cpp:5192
+#: lib/layouts/stdinsets.inc:357 src/frontends/qt/GuiDocument.cpp:1916
+#: src/frontends/qt/GuiDocument.cpp:5196
 msgid "Listings[[inset]]"
 msgstr "Forráskódok[[inset]]"
 
@@ -29321,7 +29321,7 @@ msgid "Functions"
 msgstr "Függvények"
 
 #: lib/ui/stdtoolbars.inc:224 lib/ui/stdtoolbars.inc:447
-#: src/frontends/qt/GuiDocument.cpp:1898
+#: src/frontends/qt/GuiDocument.cpp:1902
 msgid "Fonts"
 msgstr "Betűkészletek"
 
@@ -29334,7 +29334,7 @@ msgid "Big operators"
 msgstr "Nagy műveleti jelek"
 
 #: lib/ui/stdtoolbars.inc:228 lib/ui/stdtoolbars.inc:705
-#: src/frontends/qt/GuiDocument.cpp:5495
+#: src/frontends/qt/GuiDocument.cpp:5499
 msgid "Miscellaneous"
 msgstr "Egyéb jelek"
 
@@ -34513,12 +34513,12 @@ msgstr "LyX archívum (tar.gz)"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Game 1"
+msgid "Game 2"
 msgstr "Game"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Game 2"
+msgid "Game 1"
 msgstr "Game"
 
 #: lib/examples/Articles:0
@@ -34537,6 +34537,11 @@ msgid "External Material"
 msgstr "Külső anyag"
 
 #: lib/examples/Articles:0
+#, fuzzy
+msgid "Itemize Bullets"
+msgstr "Felsorolás"
+
+#: lib/examples/Articles:0
 msgid "Feynman Diagrams"
 msgstr ""
 
@@ -34547,8 +34552,8 @@ msgstr "Azo&nnali előnézet:"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Itemize Bullets"
-msgstr "Felsorolás"
+msgid "Minted Listings"
+msgstr "Forráskódok listája"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34557,17 +34562,8 @@ msgstr "&Beágyazott forráskód"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Minted Listings"
-msgstr "Forráskódok listája"
-
-#: lib/examples/Articles:0
-#, fuzzy
 msgid "XY-Figure"
 msgstr "Ábra"
-
-#: lib/examples/Articles:0
-msgid "XY-Pic"
-msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34575,18 +34571,13 @@ msgid "Computer Algebra Systems"
 msgstr "Számítógépes algebrai rendszer használata|h"
 
 #: lib/examples/Articles:0
+msgid "XY-Pic"
+msgstr ""
+
+#: lib/examples/Articles:0
 #, fuzzy
 msgid "Graphics and Insets"
 msgstr "Kép me&ghajtó:"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Localization Test (for Developers)"
-msgstr "Hely"
-
-#: lib/examples/Articles:0
-msgid "Mixing Japanese with other Languages (with CJKutf8)"
-msgstr ""
 
 #: lib/examples/Articles:0
 msgid "Mixing Japanese with other Languages (with platex)"
@@ -34599,13 +34590,17 @@ msgstr "Örmény"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Language Support"
-msgstr "Jobbról-balra író nyelv támogatása"
+msgid "Localization Test (for Developers)"
+msgstr "Hely"
+
+#: lib/examples/Articles:0
+msgid "Mixing Japanese with other Languages (with CJKutf8)"
+msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Serial Letter 1"
-msgstr "Levél"
+msgid "Language Support"
+msgstr "Jobbról-balra író nyelv támogatása"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34618,8 +34613,9 @@ msgid "Serial Letter 3"
 msgstr "Levél"
 
 #: lib/examples/Articles:0
-msgid "Hazard and Precautionary Statements"
-msgstr ""
+#, fuzzy
+msgid "Serial Letter 1"
+msgstr "Levél"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34627,27 +34623,31 @@ msgid "LilyPond Book"
 msgstr "LilyPond"
 
 #: lib/examples/Articles:0
+msgid "Noweb Listerrors"
+msgstr ""
+
+#: lib/examples/Articles:0
 #, fuzzy
 msgid "Multilingual Captions"
 msgstr "Tovább&i opciók"
+
+#: lib/examples/Articles:0
+msgid "Hazard and Precautionary Statements"
+msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
 msgid "Noweb2LyX"
 msgstr "NoWeb"
 
-#: lib/examples/Articles:0
-msgid "Noweb Listerrors"
-msgstr ""
-
-#: lib/examples/Articles:0 src/frontends/qt/GuiDocument.cpp:1896
+#: lib/examples/Articles:0 src/frontends/qt/GuiDocument.cpp:1900
 msgid "Modules"
 msgstr "Modulok"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Beamer (Complex)"
-msgstr "Új megjegyzés:"
+msgid "Foils Landslide"
+msgstr "Fekvőfólia"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34656,8 +34656,8 @@ msgstr "Fólia fej"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Foils Landslide"
-msgstr "Fekvőfólia"
+msgid "Beamer (Complex)"
+msgstr "Új megjegyzés:"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34667,16 +34667,6 @@ msgstr "Üdvözli a LyX!"
 #: lib/examples/Articles:0
 msgid "Writing Korean with CJK-ko"
 msgstr ""
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Hebrew Article (KOMA-Script)"
-msgstr "Beamer Article (KOMA-Script)"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "IEEE Transactions Conference"
-msgstr "Átmenet"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34694,13 +34684,13 @@ msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "00 Main File"
-msgstr "Hiányzó fájl"
+msgid "Hebrew Article (KOMA-Script)"
+msgstr "Beamer Article (KOMA-Script)"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "01 Dedication"
-msgstr "Ajánlás"
+msgid "IEEE Transactions Conference"
+msgstr "Átmenet"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34709,8 +34699,37 @@ msgstr "Előszó"
 
 #: lib/examples/Articles:0
 #, fuzzy
+msgid "01 Dedication"
+msgstr "Ajánlás"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "06 Part"
+msgstr "Rész"
+
+#: lib/examples/Articles:0
+#, fuzzy
 msgid "03 Preface"
 msgstr "Előszó"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "07 Chapter"
+msgstr "Fejezet"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "10 Solutions"
+msgstr "Megoldás"
+
+#: lib/examples/Articles:0
+msgid "05 Acronym"
+msgstr ""
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "11 References"
+msgstr "Hivatkozások"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34719,12 +34738,27 @@ msgstr "Köszönetnyilvánítások"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "05 Contributor List"
-msgstr "Közreműködők listája"
+msgid "09 Glossary"
+msgstr "Szójegyzék"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "08 Appendix"
+msgstr "Függelék"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "00 Main File"
+msgstr "Hiányzó fájl"
 
 #: lib/examples/Articles:0
 msgid "06 Acronym"
 msgstr ""
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "05 Contributor List"
+msgstr "Közreműködők listája"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34745,40 +34779,6 @@ msgstr "Függelék"
 #, fuzzy
 msgid "10 Glossary"
 msgstr "Szójegyzék"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "11 References"
-msgstr "Hivatkozások"
-
-#: lib/examples/Articles:0
-msgid "05 Acronym"
-msgstr ""
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "06 Part"
-msgstr "Rész"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "07 Chapter"
-msgstr "Fejezet"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "08 Appendix"
-msgstr "Függelék"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "09 Glossary"
-msgstr "Szójegyzék"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "10 Solutions"
-msgstr "Megoldás"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -35973,22 +35973,22 @@ msgstr "Változatnév"
 msgid "Branch already exists"
 msgstr "Változat már létezik"
 
-#: src/BufferView.cpp:3471
+#: src/BufferView.cpp:3469
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Dokumentum beszúrása %1$s..."
 
-#: src/BufferView.cpp:3488
+#: src/BufferView.cpp:3486
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Dokumentum: %1$s beszúrása megtörtént."
 
-#: src/BufferView.cpp:3490
+#: src/BufferView.cpp:3488
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "Nem tudom beszúrni a dokumentumot %1$s"
 
-#: src/BufferView.cpp:3996
+#: src/BufferView.cpp:3993
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -35999,11 +35999,11 @@ msgstr ""
 "nem olvasható,\n"
 "%2$s hiba miatt"
 
-#: src/BufferView.cpp:3998
+#: src/BufferView.cpp:3995
 msgid "Could not read file"
 msgstr "A fájl nem olvasható"
 
-#: src/BufferView.cpp:4005
+#: src/BufferView.cpp:4002
 #, c-format
 msgid ""
 "%1$s\n"
@@ -36012,17 +36012,17 @@ msgstr ""
 "%1$s\n"
 " nem olvasható.."
 
-#: src/BufferView.cpp:4006 src/frontends/qt/qt_helpers.cpp:323
+#: src/BufferView.cpp:4003 src/frontends/qt/qt_helpers.cpp:323
 #: src/frontends/qt/qt_helpers.cpp:330 src/frontends/qt/qt_helpers.cpp:396
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "A fájl nem nyitható meg"
 
-#: src/BufferView.cpp:4013
+#: src/BufferView.cpp:4010
 msgid "Reading not UTF-8 encoded file"
 msgstr "Nem UTF-8 kódolású fájl olvasása"
 
-#: src/BufferView.cpp:4014
+#: src/BufferView.cpp:4011
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -36685,11 +36685,11 @@ msgstr ""
 "Nincs információ a %1$s formátumú fájl, %2$s-ra alakítására.\n"
 "Adjon meg átalakítót a beállításokban."
 
-#: src/Converter.cpp:602 src/frontends/qt/GuiDocument.cpp:2212
+#: src/Converter.cpp:602 src/frontends/qt/GuiDocument.cpp:2216
 msgid "Pygments driver command not found!"
 msgstr ""
 
-#: src/Converter.cpp:603 src/frontends/qt/GuiDocument.cpp:2213
+#: src/Converter.cpp:603 src/frontends/qt/GuiDocument.cpp:2217
 msgid ""
 "The driver command necessary to use the minted package\n"
 "(pygmentize) has not been found. Make sure you have\n"
@@ -36940,17 +36940,17 @@ msgid "Number %1$s"
 msgstr "Szám %1$s"
 
 #: src/FontInfo.cpp:43 src/frontends/qt/GuiCharacter.cpp:116
-#: src/frontends/qt/GuiDocument.cpp:5206 src/frontends/qt/GuiListings.cpp:160
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiListings.cpp:160
 msgid "Roman"
 msgstr "Roman"
 
 #: src/FontInfo.cpp:43 src/frontends/qt/GuiCharacter.cpp:117
-#: src/frontends/qt/GuiDocument.cpp:5206 src/frontends/qt/GuiListings.cpp:160
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiListings.cpp:160
 msgid "Sans Serif"
 msgstr "Sans Serif"
 
 #: src/FontInfo.cpp:43 src/frontends/qt/GuiCharacter.cpp:118
-#: src/frontends/qt/GuiDocument.cpp:5206 src/frontends/qt/GuiListings.cpp:160
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiListings.cpp:160
 msgid "Typewriter"
 msgstr "Írógép"
 
@@ -38518,7 +38518,7 @@ msgstr "Címkék és hivatkozások"
 msgid "Broken References and Citations"
 msgstr ""
 
-#: src/TocBackend.cpp:299 src/frontends/qt/GuiDocument.cpp:1895
+#: src/TocBackend.cpp:299 src/frontends/qt/GuiDocument.cpp:1899
 msgid "Child Documents"
 msgstr "Aldokumentumok"
 
@@ -38956,8 +38956,8 @@ msgid "Replace and find previous occurrence (Shift+Enter, forwards: Enter)"
 msgstr "Cserél és keresi a következőt [Enter]"
 
 #: src/frontends/qt/FloatPlacement.cpp:182
-#: src/frontends/qt/GuiDocument.cpp:1196 src/frontends/qt/GuiDocument.cpp:2938
-#: src/frontends/qt/GuiDocument.cpp:2965
+#: src/frontends/qt/GuiDocument.cpp:1196 src/frontends/qt/GuiDocument.cpp:2942
+#: src/frontends/qt/GuiDocument.cpp:2969
 msgid "Class Default"
 msgstr "Osztály alapérték"
 
@@ -38965,7 +38965,7 @@ msgstr "Osztály alapérték"
 msgid "Document Default"
 msgstr "Dokumentum alapérték"
 
-#: src/frontends/qt/FloatPlacement.h:38 src/frontends/qt/GuiDocument.cpp:1911
+#: src/frontends/qt/FloatPlacement.h:38 src/frontends/qt/GuiDocument.cpp:1915
 msgid "Float Settings"
 msgstr "Úsztatási beállítások"
 
@@ -39437,7 +39437,7 @@ msgstr "minden hivatkozás"
 
 #: src/frontends/qt/GuiBibtex.cpp:646 src/frontends/qt/GuiBibtex.cpp:656
 #: src/frontends/qt/GuiCompare.cpp:165 src/frontends/qt/GuiCompare.cpp:169
-#: src/frontends/qt/GuiDocument.cpp:3109 src/frontends/qt/GuiExternal.cpp:685
+#: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
 #: src/frontends/qt/GuiView.cpp:3008 src/frontends/qt/GuiView.cpp:3072
@@ -39536,8 +39536,8 @@ msgid "Filename Suffix"
 msgstr "Fájlnév utótag"
 
 #: src/frontends/qt/GuiBranches.cpp:134 src/frontends/qt/GuiBranches.cpp:148
-#: src/frontends/qt/GuiDocument.cpp:899 src/frontends/qt/GuiDocument.cpp:3555
-#: src/frontends/qt/GuiDocument.cpp:4967
+#: src/frontends/qt/GuiDocument.cpp:899 src/frontends/qt/GuiDocument.cpp:3559
+#: src/frontends/qt/GuiDocument.cpp:4971
 #: src/frontends/qt/GuiProgressView.cpp:145
 #: src/frontends/qt/GuiProgressView.cpp:159
 #: src/frontends/qt/GuiProgressView.cpp:181
@@ -39545,8 +39545,8 @@ msgid "Yes"
 msgstr "Igen"
 
 #: src/frontends/qt/GuiBranches.cpp:134 src/frontends/qt/GuiBranches.cpp:148
-#: src/frontends/qt/GuiDocument.cpp:900 src/frontends/qt/GuiDocument.cpp:3554
-#: src/frontends/qt/GuiDocument.cpp:4238 src/frontends/qt/GuiDocument.cpp:4966
+#: src/frontends/qt/GuiDocument.cpp:900 src/frontends/qt/GuiDocument.cpp:3558
+#: src/frontends/qt/GuiDocument.cpp:4242 src/frontends/qt/GuiDocument.cpp:4970
 #: src/frontends/qt/GuiProgressView.cpp:111
 #: src/frontends/qt/GuiProgressView.cpp:144
 #: src/frontends/qt/GuiProgressView.cpp:181
@@ -39575,7 +39575,7 @@ msgstr ""
 msgid "&Merge"
 msgstr ""
 
-#: src/frontends/qt/GuiBranches.cpp:273 src/frontends/qt/GuiDocument.cpp:5727
+#: src/frontends/qt/GuiBranches.cpp:273 src/frontends/qt/GuiDocument.cpp:5731
 #: src/frontends/qt/GuiIndices.cpp:242
 msgid "Renaming failed"
 msgstr "Átnevezés sikertelen"
@@ -39971,7 +39971,7 @@ msgid "Big Skip"
 msgstr "Nagy kihagyás"
 
 #: src/frontends/qt/GuiDocument.cpp:930 src/frontends/qt/GuiDocument.cpp:932
-#: src/frontends/qt/GuiDocument.cpp:1899
+#: src/frontends/qt/GuiDocument.cpp:1903
 msgid "Text Layout"
 msgstr "Szöveg formátum"
 
@@ -40062,304 +40062,304 @@ msgid ""
 "You need to install the package \"fontspec\" to use this feature"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1241
+#: src/frontends/qt/GuiDocument.cpp:1245
 msgid "empty"
 msgstr "Üres"
 
-#: src/frontends/qt/GuiDocument.cpp:1242
+#: src/frontends/qt/GuiDocument.cpp:1246
 msgid "plain"
 msgstr "sima"
 
-#: src/frontends/qt/GuiDocument.cpp:1243
+#: src/frontends/qt/GuiDocument.cpp:1247
 msgid "headings"
 msgstr "címek"
 
-#: src/frontends/qt/GuiDocument.cpp:1244
+#: src/frontends/qt/GuiDocument.cpp:1248
 msgid "fancy"
 msgstr "egyéb (fancy)"
 
-#: src/frontends/qt/GuiDocument.cpp:1255
+#: src/frontends/qt/GuiDocument.cpp:1259
 msgid "US letter"
 msgstr "US levél"
 
-#: src/frontends/qt/GuiDocument.cpp:1256
+#: src/frontends/qt/GuiDocument.cpp:1260
 msgid "US legal"
 msgstr "US legal"
 
-#: src/frontends/qt/GuiDocument.cpp:1257
+#: src/frontends/qt/GuiDocument.cpp:1261
 msgid "US executive"
 msgstr "US executive"
 
-#: src/frontends/qt/GuiDocument.cpp:1258
+#: src/frontends/qt/GuiDocument.cpp:1262
 msgid "A0"
 msgstr "A0"
 
-#: src/frontends/qt/GuiDocument.cpp:1259
+#: src/frontends/qt/GuiDocument.cpp:1263
 msgid "A1"
 msgstr "A1"
 
-#: src/frontends/qt/GuiDocument.cpp:1260
+#: src/frontends/qt/GuiDocument.cpp:1264
 msgid "A2"
 msgstr "A2"
 
-#: src/frontends/qt/GuiDocument.cpp:1261
+#: src/frontends/qt/GuiDocument.cpp:1265
 msgid "A3"
 msgstr "A3"
 
-#: src/frontends/qt/GuiDocument.cpp:1262
+#: src/frontends/qt/GuiDocument.cpp:1266
 msgid "A4"
 msgstr "A4"
 
-#: src/frontends/qt/GuiDocument.cpp:1263
+#: src/frontends/qt/GuiDocument.cpp:1267
 msgid "A5"
 msgstr "A5"
 
-#: src/frontends/qt/GuiDocument.cpp:1264
+#: src/frontends/qt/GuiDocument.cpp:1268
 msgid "A6"
 msgstr "A6"
 
-#: src/frontends/qt/GuiDocument.cpp:1265
+#: src/frontends/qt/GuiDocument.cpp:1269
 msgid "B0"
 msgstr "B0"
 
-#: src/frontends/qt/GuiDocument.cpp:1266
+#: src/frontends/qt/GuiDocument.cpp:1270
 msgid "B1"
 msgstr "B1"
 
-#: src/frontends/qt/GuiDocument.cpp:1267
+#: src/frontends/qt/GuiDocument.cpp:1271
 msgid "B2"
 msgstr "B2"
 
-#: src/frontends/qt/GuiDocument.cpp:1268
+#: src/frontends/qt/GuiDocument.cpp:1272
 msgid "B3"
 msgstr "B3"
 
-#: src/frontends/qt/GuiDocument.cpp:1269
+#: src/frontends/qt/GuiDocument.cpp:1273
 msgid "B4"
 msgstr "B4"
 
-#: src/frontends/qt/GuiDocument.cpp:1270
+#: src/frontends/qt/GuiDocument.cpp:1274
 msgid "B5"
 msgstr "B5"
 
-#: src/frontends/qt/GuiDocument.cpp:1271
+#: src/frontends/qt/GuiDocument.cpp:1275
 msgid "B6"
 msgstr "B6"
 
-#: src/frontends/qt/GuiDocument.cpp:1272
+#: src/frontends/qt/GuiDocument.cpp:1276
 msgid "C0"
 msgstr "C0"
 
-#: src/frontends/qt/GuiDocument.cpp:1273
+#: src/frontends/qt/GuiDocument.cpp:1277
 msgid "C1"
 msgstr "C1"
 
-#: src/frontends/qt/GuiDocument.cpp:1274
+#: src/frontends/qt/GuiDocument.cpp:1278
 msgid "C2"
 msgstr "C2"
 
-#: src/frontends/qt/GuiDocument.cpp:1275
+#: src/frontends/qt/GuiDocument.cpp:1279
 msgid "C3"
 msgstr "C3"
 
-#: src/frontends/qt/GuiDocument.cpp:1276
+#: src/frontends/qt/GuiDocument.cpp:1280
 msgid "C4"
 msgstr "C4"
 
-#: src/frontends/qt/GuiDocument.cpp:1277
+#: src/frontends/qt/GuiDocument.cpp:1281
 msgid "C5"
 msgstr "C5"
 
-#: src/frontends/qt/GuiDocument.cpp:1278
+#: src/frontends/qt/GuiDocument.cpp:1282
 msgid "C6"
 msgstr "C6"
 
-#: src/frontends/qt/GuiDocument.cpp:1279
+#: src/frontends/qt/GuiDocument.cpp:1283
 msgid "JIS B0"
 msgstr "JIS B0"
 
-#: src/frontends/qt/GuiDocument.cpp:1280
+#: src/frontends/qt/GuiDocument.cpp:1284
 msgid "JIS B1"
 msgstr "JIS B1"
 
-#: src/frontends/qt/GuiDocument.cpp:1281
+#: src/frontends/qt/GuiDocument.cpp:1285
 msgid "JIS B2"
 msgstr "JIS B2"
 
-#: src/frontends/qt/GuiDocument.cpp:1282
+#: src/frontends/qt/GuiDocument.cpp:1286
 msgid "JIS B3"
 msgstr "JIS B3"
 
-#: src/frontends/qt/GuiDocument.cpp:1283
+#: src/frontends/qt/GuiDocument.cpp:1287
 msgid "JIS B4"
 msgstr "JIS B4"
 
-#: src/frontends/qt/GuiDocument.cpp:1284
+#: src/frontends/qt/GuiDocument.cpp:1288
 msgid "JIS B5"
 msgstr "JIS B5"
 
-#: src/frontends/qt/GuiDocument.cpp:1285
+#: src/frontends/qt/GuiDocument.cpp:1289
 msgid "JIS B6"
 msgstr "JIS B6"
 
-#: src/frontends/qt/GuiDocument.cpp:1353 src/frontends/qt/GuiDocument.cpp:1357
-#: src/frontends/qt/GuiDocument.cpp:1361 src/frontends/qt/GuiDocument.cpp:1365
-#: src/frontends/qt/GuiDocument.cpp:1369 src/frontends/qt/GuiDocument.cpp:1373
-#: src/frontends/qt/GuiDocument.cpp:1377 src/frontends/qt/GuiDocument.cpp:1381
-#: src/frontends/qt/GuiDocument.cpp:1901
+#: src/frontends/qt/GuiDocument.cpp:1357 src/frontends/qt/GuiDocument.cpp:1361
+#: src/frontends/qt/GuiDocument.cpp:1365 src/frontends/qt/GuiDocument.cpp:1369
+#: src/frontends/qt/GuiDocument.cpp:1373 src/frontends/qt/GuiDocument.cpp:1377
+#: src/frontends/qt/GuiDocument.cpp:1381 src/frontends/qt/GuiDocument.cpp:1385
+#: src/frontends/qt/GuiDocument.cpp:1905
 msgid "Page Margins"
 msgstr "Oldal margók"
 
-#: src/frontends/qt/GuiDocument.cpp:1422
+#: src/frontends/qt/GuiDocument.cpp:1426
 #, fuzzy
 msgid "Double-click on an item to change its color"
 msgstr "Kattintson szín változtatáshoz"
 
-#: src/frontends/qt/GuiDocument.cpp:1451
+#: src/frontends/qt/GuiDocument.cpp:1455
 msgid "Numbered"
 msgstr "Számozás"
 
-#: src/frontends/qt/GuiDocument.cpp:1452
+#: src/frontends/qt/GuiDocument.cpp:1456
 msgid "Appears in TOC"
 msgstr "Megjelenik"
 
-#: src/frontends/qt/GuiDocument.cpp:1552
+#: src/frontends/qt/GuiDocument.cpp:1556
 #, fuzzy
 msgid "Tabular"
 msgstr "Táblázat|T"
 
-#: src/frontends/qt/GuiDocument.cpp:1558
+#: src/frontends/qt/GuiDocument.cpp:1562
 #, fuzzy
 msgid "Package"
 msgstr "csomag"
 
-#: src/frontends/qt/GuiDocument.cpp:1558
+#: src/frontends/qt/GuiDocument.cpp:1562
 #, fuzzy
 msgid "Load automatically"
 msgstr "Automatikus súgó"
 
-#: src/frontends/qt/GuiDocument.cpp:1559
+#: src/frontends/qt/GuiDocument.cpp:1563
 msgid "Load always"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1559
+#: src/frontends/qt/GuiDocument.cpp:1563
 #, fuzzy
 msgid "Do not load"
 msgstr "Dokumentum nincs betöltve"
 
-#: src/frontends/qt/GuiDocument.cpp:1571
+#: src/frontends/qt/GuiDocument.cpp:1575
 msgid "The AMS LaTeX packages are always used"
 msgstr "Az AMS LaTeX csomagot mindig használjuk"
 
-#: src/frontends/qt/GuiDocument.cpp:1574
+#: src/frontends/qt/GuiDocument.cpp:1578
 #, fuzzy, c-format
 msgid "The LaTeX package %1$s is always used"
 msgstr "Az esint LaTeX csomag mindig használva van"
 
-#: src/frontends/qt/GuiDocument.cpp:1579
+#: src/frontends/qt/GuiDocument.cpp:1583
 #, fuzzy
 msgid "The AMS LaTeX packages are never used"
 msgstr "Az AMS LaTeX csomagot mindig használjuk"
 
-#: src/frontends/qt/GuiDocument.cpp:1582
+#: src/frontends/qt/GuiDocument.cpp:1586
 #, fuzzy, c-format
 msgid "The LaTeX package %1$s is never used"
 msgstr "A mathdots LaTeX csomag felhasználva"
 
-#: src/frontends/qt/GuiDocument.cpp:1666 src/frontends/qt/GuiDocument.cpp:1910
+#: src/frontends/qt/GuiDocument.cpp:1670 src/frontends/qt/GuiDocument.cpp:1914
 msgid "Math Options"
 msgstr "Képlet beállítások"
 
-#: src/frontends/qt/GuiDocument.cpp:1707
+#: src/frontends/qt/GuiDocument.cpp:1711
 msgid "Cleveref and varioref"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1708
+#: src/frontends/qt/GuiDocument.cpp:1712
 msgid "Prettyref (unlocalized) and varioref"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1709
+#: src/frontends/qt/GuiDocument.cpp:1713
 msgid "Prettyref and varioref"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1710
+#: src/frontends/qt/GuiDocument.cpp:1714
 msgid "Refstyle and varioref"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1711
+#: src/frontends/qt/GuiDocument.cpp:1715
 msgid "Zref-clever and zref-vario"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1728 src/frontends/qt/GuiDocument.cpp:3088
+#: src/frontends/qt/GuiDocument.cpp:1732 src/frontends/qt/GuiDocument.cpp:3092
 #, fuzzy, c-format
 msgid "%1$s [Class '%2$s']"
 msgstr "%1$s és %2$s"
 
-#: src/frontends/qt/GuiDocument.cpp:1731
+#: src/frontends/qt/GuiDocument.cpp:1735
 #, c-format
 msgid ""
 "Class not found by LyX. Please check if you have the matching %1$s class and "
 "all required packages (%2$s) installed."
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:1793
+#: src/frontends/qt/GuiDocument.cpp:1797
 #, fuzzy
 msgid "All avail. modules"
 msgstr "Elérhető hivatkozások"
 
-#: src/frontends/qt/GuiDocument.cpp:1887 src/frontends/qt/GuiDocument.cpp:2198
+#: src/frontends/qt/GuiDocument.cpp:1891 src/frontends/qt/GuiDocument.cpp:2202
 msgid "Input listings parameters below. Enter ? for a list of parameters."
 msgstr ""
 "Adja meg a forráskódok paramétereit. Üsse le a '?'-et a paraméterek "
 "listájához."
 
-#: src/frontends/qt/GuiDocument.cpp:1894
+#: src/frontends/qt/GuiDocument.cpp:1898
 msgid "Document Class"
 msgstr "Dokumentumosztály"
 
-#: src/frontends/qt/GuiDocument.cpp:1897 src/frontends/qt/GuiDocument.cpp:3655
-#: src/frontends/qt/GuiDocument.cpp:5193
+#: src/frontends/qt/GuiDocument.cpp:1901 src/frontends/qt/GuiDocument.cpp:3659
+#: src/frontends/qt/GuiDocument.cpp:5197
 #, fuzzy
 msgid "Local Layout"
 msgstr "&Helyi formátum..."
 
-#: src/frontends/qt/GuiDocument.cpp:1903 src/frontends/qt/GuiPrefs.cpp:986
+#: src/frontends/qt/GuiDocument.cpp:1907 src/frontends/qt/GuiPrefs.cpp:986
 msgid "Colors"
 msgstr "Színek"
 
-#: src/frontends/qt/GuiDocument.cpp:1904
+#: src/frontends/qt/GuiDocument.cpp:1908
 #, fuzzy
 msgid "Change Tracking"
 msgstr "Változások követése|l"
 
-#: src/frontends/qt/GuiDocument.cpp:1905
+#: src/frontends/qt/GuiDocument.cpp:1909
 msgid "Numbering & TOC"
 msgstr "Számozás és tartalomjegyzék"
 
-#: src/frontends/qt/GuiDocument.cpp:1907
+#: src/frontends/qt/GuiDocument.cpp:1911
 #, fuzzy
 msgid "Indexes"
 msgstr "Tárgymutató"
 
-#: src/frontends/qt/GuiDocument.cpp:1908 src/insets/InsetNomencl.cpp:193
+#: src/frontends/qt/GuiDocument.cpp:1912 src/insets/InsetNomencl.cpp:193
 msgid "Nomenclature"
 msgstr "Szakkifejezés"
 
-#: src/frontends/qt/GuiDocument.cpp:1909
+#: src/frontends/qt/GuiDocument.cpp:1913
 msgid "PDF Properties"
 msgstr "PDF tulajdonságok"
 
-#: src/frontends/qt/GuiDocument.cpp:1913
+#: src/frontends/qt/GuiDocument.cpp:1917
 msgid "Bullets"
 msgstr "Felsorolásjelek"
 
-#: src/frontends/qt/GuiDocument.cpp:1930 src/frontends/qt/GuiDocument.cpp:1978
-#: src/frontends/qt/GuiDocument.cpp:3137 src/frontends/qt/GuiDocument.cpp:3439
-#: src/frontends/qt/GuiDocument.cpp:5158
+#: src/frontends/qt/GuiDocument.cpp:1934 src/frontends/qt/GuiDocument.cpp:1982
+#: src/frontends/qt/GuiDocument.cpp:3141 src/frontends/qt/GuiDocument.cpp:3443
+#: src/frontends/qt/GuiDocument.cpp:5162
 msgid "Unapplied changes"
 msgstr "Fennmaradó változások"
 
-#: src/frontends/qt/GuiDocument.cpp:1931
+#: src/frontends/qt/GuiDocument.cpp:1935
 #, fuzzy
 msgid ""
 "Some changes in the document were not yet applied.\n"
@@ -40368,17 +40368,17 @@ msgstr ""
 "Némely változások a dialógus-ablakban, nem kerültek alkalmazásra.\n"
 "Ha nem alkalmazza őket most, el fognak veszni."
 
-#: src/frontends/qt/GuiDocument.cpp:1933 src/frontends/qt/GuiDocument.cpp:3140
-#: src/frontends/qt/GuiDocument.cpp:3442 src/frontends/qt/GuiDocument.cpp:5161
+#: src/frontends/qt/GuiDocument.cpp:1937 src/frontends/qt/GuiDocument.cpp:3144
+#: src/frontends/qt/GuiDocument.cpp:3446 src/frontends/qt/GuiDocument.cpp:5165
 msgid "&Apply"
 msgstr "&Alkalmaz"
 
-#: src/frontends/qt/GuiDocument.cpp:1933 src/frontends/qt/GuiDocument.cpp:1981
+#: src/frontends/qt/GuiDocument.cpp:1937 src/frontends/qt/GuiDocument.cpp:1985
 #, fuzzy
 msgid "&Dismiss Changes"
 msgstr "Nem, Változáso&k megtartása"
 
-#: src/frontends/qt/GuiDocument.cpp:1979
+#: src/frontends/qt/GuiDocument.cpp:1983
 #, fuzzy
 msgid ""
 "Some changes in the previous document were not yet applied.\n"
@@ -40387,98 +40387,98 @@ msgstr ""
 "Némely változások a dialógus-ablakban, nem kerültek alkalmazásra.\n"
 "Ha nem alkalmazza őket most, el fognak veszni."
 
-#: src/frontends/qt/GuiDocument.cpp:1981
+#: src/frontends/qt/GuiDocument.cpp:1985
 #, fuzzy
 msgid "&Switch Back"
 msgstr "Visszau&grás"
-
-#: src/frontends/qt/GuiDocument.cpp:2039
-#, fuzzy
-msgid "&Left:"
-msgstr "Bal&ra"
-
-#: src/frontends/qt/GuiDocument.cpp:2040
-#, fuzzy
-msgid "&Right:"
-msgstr "&Jobbra"
 
 #: src/frontends/qt/GuiDocument.cpp:2043
 #, fuzzy
 msgid "&Outer:"
 msgstr "&Külső:"
 
-#: src/frontends/qt/GuiDocument.cpp:2432
+#: src/frontends/qt/GuiDocument.cpp:2047
+#, fuzzy
+msgid "&Right:"
+msgstr "&Jobbra"
+
+#: src/frontends/qt/GuiDocument.cpp:2048
+#, fuzzy
+msgid "&Left:"
+msgstr "Bal&ra"
+
+#: src/frontends/qt/GuiDocument.cpp:2436
 #, fuzzy
 msgid "Default margins"
 msgstr "Ala&pértelmezett margók"
 
-#: src/frontends/qt/GuiDocument.cpp:2432
+#: src/frontends/qt/GuiDocument.cpp:2436
 #, fuzzy
 msgid "Package defaults"
 msgstr "LaTeX alapértékek"
 
-#: src/frontends/qt/GuiDocument.cpp:2435
+#: src/frontends/qt/GuiDocument.cpp:2439
 msgid ""
 "If no value is given, the defaults as set by the class, a package or the "
 "preamble are used."
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:2436
+#: src/frontends/qt/GuiDocument.cpp:2440
 msgid ""
 "If no value is given, the defaults as set by the geometry package or a "
 "package/class overriding geometry's defaults are used."
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:2624
+#: src/frontends/qt/GuiDocument.cpp:2628
 #, fuzzy
 msgid "Direct (No inputenc)"
 msgstr "Alapértelmezett nyelv (nem inputenc)"
 
-#: src/frontends/qt/GuiDocument.cpp:2626
+#: src/frontends/qt/GuiDocument.cpp:2630
 #, fuzzy
 msgid "Direct (XeTeX/LuaTeX)"
 msgstr "PDF (LuaTeX)"
 
-#: src/frontends/qt/GuiDocument.cpp:2802 src/frontends/qt/GuiDocument.cpp:4621
-#: src/frontends/qt/GuiDocument.cpp:4632 src/frontends/qt/GuiDocument.cpp:4643
-#: src/frontends/qt/GuiDocument.cpp:4655
+#: src/frontends/qt/GuiDocument.cpp:2806 src/frontends/qt/GuiDocument.cpp:4625
+#: src/frontends/qt/GuiDocument.cpp:4636 src/frontends/qt/GuiDocument.cpp:4647
+#: src/frontends/qt/GuiDocument.cpp:4659
 msgid " (not installed)"
 msgstr " (nincs telepítve)"
 
-#: src/frontends/qt/GuiDocument.cpp:2867 src/frontends/qt/GuiDocument.cpp:2870
-#: src/frontends/qt/GuiDocument.cpp:2873 src/frontends/qt/GuiDocument.cpp:2905
-#: src/frontends/qt/GuiDocument.cpp:2916 src/frontends/qt/GuiDocument.cpp:2927
+#: src/frontends/qt/GuiDocument.cpp:2871 src/frontends/qt/GuiDocument.cpp:2874
+#: src/frontends/qt/GuiDocument.cpp:2877 src/frontends/qt/GuiDocument.cpp:2909
+#: src/frontends/qt/GuiDocument.cpp:2920 src/frontends/qt/GuiDocument.cpp:2931
 msgid "Default font (as set by class)"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:2875
+#: src/frontends/qt/GuiDocument.cpp:2879
 msgid "Non-TeX Fonts Default"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:2877
+#: src/frontends/qt/GuiDocument.cpp:2881
 #, fuzzy
 msgid " (not available)"
 msgstr "Modul nem elérhető"
 
-#: src/frontends/qt/GuiDocument.cpp:2878
+#: src/frontends/qt/GuiDocument.cpp:2882
 #, fuzzy
 msgid "Class Default (TeX Fonts)"
 msgstr "Használd a szövegosztály alapértékeit"
 
-#: src/frontends/qt/GuiDocument.cpp:3040
+#: src/frontends/qt/GuiDocument.cpp:3044
 #, fuzzy
 msgid "Lay&outs"
 msgstr "Layouts|#o#O"
 
-#: src/frontends/qt/GuiDocument.cpp:3042
+#: src/frontends/qt/GuiDocument.cpp:3046
 msgid "LyX Layout (*.layout)"
 msgstr "LyX Layout (*.layout)"
 
-#: src/frontends/qt/GuiDocument.cpp:3044 src/frontends/qt/GuiDocument.cpp:3053
+#: src/frontends/qt/GuiDocument.cpp:3048 src/frontends/qt/GuiDocument.cpp:3057
 msgid "Local layout file"
 msgstr "Helyi formátum fájl"
 
-#: src/frontends/qt/GuiDocument.cpp:3054
+#: src/frontends/qt/GuiDocument.cpp:3058
 #, fuzzy
 msgid ""
 "The layout file you have selected is a local layout\n"
@@ -40491,29 +40491,29 @@ msgstr ""
 "A dokumentuma valószínűleg nem fog működni ezzel a layout-al,\n"
 "ha nem a dokumentum könyvtárban tárolja azt."
 
-#: src/frontends/qt/GuiDocument.cpp:3058
+#: src/frontends/qt/GuiDocument.cpp:3062
 msgid "&Set Layout"
 msgstr "&Layout beállítása"
 
-#: src/frontends/qt/GuiDocument.cpp:3072
+#: src/frontends/qt/GuiDocument.cpp:3076
 msgid "Unable to read local layout file."
 msgstr "A helyi formátum fájl olvasása sikertelen."
 
-#: src/frontends/qt/GuiDocument.cpp:3089
+#: src/frontends/qt/GuiDocument.cpp:3093
 #, fuzzy
 msgid "This is a local layout file."
 msgstr "A helyi formátum fájl olvasása sikertelen."
 
-#: src/frontends/qt/GuiDocument.cpp:3103
+#: src/frontends/qt/GuiDocument.cpp:3107
 msgid "Select master document"
 msgstr "Válassza ki a fődokumentumot"
 
-#: src/frontends/qt/GuiDocument.cpp:3107
+#: src/frontends/qt/GuiDocument.cpp:3111
 msgid "LyX Files (*.lyx)"
 msgstr "LyX fájlok (*.lyx)"
 
-#: src/frontends/qt/GuiDocument.cpp:3138 src/frontends/qt/GuiDocument.cpp:3440
-#: src/frontends/qt/GuiDocument.cpp:5159
+#: src/frontends/qt/GuiDocument.cpp:3142 src/frontends/qt/GuiDocument.cpp:3444
+#: src/frontends/qt/GuiDocument.cpp:5163
 msgid ""
 "Some changes in the dialog were not yet applied.\n"
 "If you do not apply now, they will be lost after this action."
@@ -40521,165 +40521,165 @@ msgstr ""
 "Némely változások a dialógus-ablakban, nem kerültek alkalmazásra.\n"
 "Ha nem alkalmazza őket most, el fognak veszni."
 
-#: src/frontends/qt/GuiDocument.cpp:3140 src/frontends/qt/GuiDocument.cpp:3442
-#: src/frontends/qt/GuiDocument.cpp:5161
+#: src/frontends/qt/GuiDocument.cpp:3144 src/frontends/qt/GuiDocument.cpp:3446
+#: src/frontends/qt/GuiDocument.cpp:5165
 msgid "&Dismiss"
 msgstr "&Mégse"
 
-#: src/frontends/qt/GuiDocument.cpp:3151 src/frontends/qt/GuiDocument.cpp:5169
+#: src/frontends/qt/GuiDocument.cpp:3155 src/frontends/qt/GuiDocument.cpp:5173
 msgid "Unable to set document class."
 msgstr "Nem tudom beállítani a dokumentum osztályt."
 
-#: src/frontends/qt/GuiDocument.cpp:3321
+#: src/frontends/qt/GuiDocument.cpp:3325
 #, fuzzy
 msgid "Basic numerical"
 msgstr "Numerikus"
 
-#: src/frontends/qt/GuiDocument.cpp:3324
+#: src/frontends/qt/GuiDocument.cpp:3328
 msgid "Author-year"
 msgstr "Szerző-Év"
 
-#: src/frontends/qt/GuiDocument.cpp:3327
+#: src/frontends/qt/GuiDocument.cpp:3331
 #, fuzzy
 msgid "Author-number"
 msgstr "Szerző-Év"
 
-#: src/frontends/qt/GuiDocument.cpp:3330
+#: src/frontends/qt/GuiDocument.cpp:3334
 #, fuzzy
 msgid "Notes and Bibliography"
 msgstr "Irodalomjegyzék"
 
-#: src/frontends/qt/GuiDocument.cpp:3364
+#: src/frontends/qt/GuiDocument.cpp:3368
 #, c-format
 msgid "%1$s and %2$s"
 msgstr "%1$s és %2$s"
 
-#: src/frontends/qt/GuiDocument.cpp:3371
+#: src/frontends/qt/GuiDocument.cpp:3375
 #, c-format
 msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
-#: src/frontends/qt/GuiDocument.cpp:3376
+#: src/frontends/qt/GuiDocument.cpp:3380
 #, c-format
 msgid "%1$s, %2$s, and %3$s"
 msgstr "%1$s, %2$s és %3$s"
 
-#: src/frontends/qt/GuiDocument.cpp:3390
+#: src/frontends/qt/GuiDocument.cpp:3394
 #, c-format
 msgid "%1$s (unavailable)"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:3492
+#: src/frontends/qt/GuiDocument.cpp:3496
 msgid "Module provided by document class."
 msgstr "Modul, melyet egy dokumentum osztály szolgáltat."
 
-#: src/frontends/qt/GuiDocument.cpp:3500
+#: src/frontends/qt/GuiDocument.cpp:3504
 #, fuzzy, c-format
 msgid "<p><b>Category:</b> %1$s.</p>"
 msgstr "&Kategória:"
 
-#: src/frontends/qt/GuiDocument.cpp:3510
+#: src/frontends/qt/GuiDocument.cpp:3514
 #, fuzzy, c-format
 msgid "<p><b>Package(s) required:</b> %1$s.</p>"
 msgstr "Szükséges csomag(ok): %1$s."
 
-#: src/frontends/qt/GuiDocument.cpp:3516
+#: src/frontends/qt/GuiDocument.cpp:3520
 msgid "or"
 msgstr "vagy"
 
-#: src/frontends/qt/GuiDocument.cpp:3519
+#: src/frontends/qt/GuiDocument.cpp:3523
 #, fuzzy, c-format
 msgid "<p><b>Modules required:</b> %1$s.</p>"
 msgstr "Szükséges modulok: %1$s."
 
-#: src/frontends/qt/GuiDocument.cpp:3528
+#: src/frontends/qt/GuiDocument.cpp:3532
 #, fuzzy, c-format
 msgid "<p><b>Modules excluded:</b> %1$s.</p>"
 msgstr "Kihagyott modulok: %1$s."
 
-#: src/frontends/qt/GuiDocument.cpp:3533
+#: src/frontends/qt/GuiDocument.cpp:3537
 #, c-format
 msgid "<p><b>Filename:</b> <tt>%1$s.module</tt>.</p>"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:3538
+#: src/frontends/qt/GuiDocument.cpp:3542
 #, fuzzy
 msgid ""
 "<p><font color=red><b>WARNING: Some required packages are unavailable!</b></"
 "font></p>"
 msgstr "FIGYELEM: Néhány szükséges csomag nem elérhető!"
 
-#: src/frontends/qt/GuiDocument.cpp:4240
+#: src/frontends/qt/GuiDocument.cpp:4244
 #, fuzzy
 msgid "per part"
 msgstr "Papír formátum"
 
-#: src/frontends/qt/GuiDocument.cpp:4242
+#: src/frontends/qt/GuiDocument.cpp:4246
 #, fuzzy
 msgid "per chapter"
 msgstr "\\thechapter. fejezet"
 
-#: src/frontends/qt/GuiDocument.cpp:4244
+#: src/frontends/qt/GuiDocument.cpp:4248
 #, fuzzy
 msgid "per section"
 msgstr "kijelölés"
 
-#: src/frontends/qt/GuiDocument.cpp:4246
+#: src/frontends/qt/GuiDocument.cpp:4250
 #, fuzzy
 msgid "per subsection"
 msgstr "\\Alph{subsection}."
 
-#: src/frontends/qt/GuiDocument.cpp:4247
+#: src/frontends/qt/GuiDocument.cpp:4251
 #, fuzzy
 msgid "per child document"
 msgstr "Aldokumentum megnyitása"
 
-#: src/frontends/qt/GuiDocument.cpp:4274
+#: src/frontends/qt/GuiDocument.cpp:4278
 #, fuzzy, c-format
 msgid "%1$s (not available)"
 msgstr "Modul nem elérhető"
 
-#: src/frontends/qt/GuiDocument.cpp:4542
+#: src/frontends/qt/GuiDocument.cpp:4546
 msgid "[No options predefined]"
 msgstr "[Nincs előre definált opció]"
 
-#: src/frontends/qt/GuiDocument.cpp:4622 src/frontends/qt/GuiDocument.cpp:4633
-#: src/frontends/qt/GuiDocument.cpp:4644
+#: src/frontends/qt/GuiDocument.cpp:4626 src/frontends/qt/GuiDocument.cpp:4637
+#: src/frontends/qt/GuiDocument.cpp:4648
 msgid "Uninstalled used fonts"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:4623 src/frontends/qt/GuiDocument.cpp:4634
-#: src/frontends/qt/GuiDocument.cpp:4645
+#: src/frontends/qt/GuiDocument.cpp:4627 src/frontends/qt/GuiDocument.cpp:4638
+#: src/frontends/qt/GuiDocument.cpp:4649
 msgid "This font is not installed and won't be used in output"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:4820
+#: src/frontends/qt/GuiDocument.cpp:4824
 msgid "C&ustomize Hyperref Options"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:4822
+#: src/frontends/qt/GuiDocument.cpp:4826
 #, fuzzy
 msgid "&Use Hyperref Support"
 msgstr "&Hyperref támogatás használata"
 
-#: src/frontends/qt/GuiDocument.cpp:5181
+#: src/frontends/qt/GuiDocument.cpp:5185
 msgid "Can't set layout!"
 msgstr "Formátum nem állítható be!"
 
-#: src/frontends/qt/GuiDocument.cpp:5182
+#: src/frontends/qt/GuiDocument.cpp:5186
 #, c-format
 msgid "Unable to set layout for ID: %1$s"
 msgstr "Nem tudom beállítani a formátumot ID-re: %1$s"
 
-#: src/frontends/qt/GuiDocument.cpp:5261
+#: src/frontends/qt/GuiDocument.cpp:5265
 msgid "Not Found"
 msgstr "Nem találtam"
 
-#: src/frontends/qt/GuiDocument.cpp:5323
+#: src/frontends/qt/GuiDocument.cpp:5327
 msgid "Assigned master does not include this file"
 msgstr "A kijelölt fő dokumentumhoz ez a fájl nincs csatolva"
 
-#: src/frontends/qt/GuiDocument.cpp:5324
+#: src/frontends/qt/GuiDocument.cpp:5328
 #, c-format
 msgid ""
 "You must include this file in the document\n"
@@ -40690,11 +40690,11 @@ msgstr ""
 "'%1$s' ahhoz, hogy használja a fő dokumentum\n"
 "jellemzőt."
 
-#: src/frontends/qt/GuiDocument.cpp:5328
+#: src/frontends/qt/GuiDocument.cpp:5332
 msgid "Could not load master"
 msgstr "Mester nem tölthető be"
 
-#: src/frontends/qt/GuiDocument.cpp:5329
+#: src/frontends/qt/GuiDocument.cpp:5333
 #, c-format
 msgid ""
 "The master document '%1$s'\n"
@@ -40703,44 +40703,44 @@ msgstr ""
 "A fő dokumentum '%1$s'\n"
 "nem tölthető be."
 
-#: src/frontends/qt/GuiDocument.cpp:5492
+#: src/frontends/qt/GuiDocument.cpp:5496
 msgid "%1 (missing req.)"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:5504
+#: src/frontends/qt/GuiDocument.cpp:5508
 #, fuzzy
 msgid "personal module"
 msgstr "Személyes információ"
 
-#: src/frontends/qt/GuiDocument.cpp:5504
+#: src/frontends/qt/GuiDocument.cpp:5508
 msgid "distributed module"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:5505
+#: src/frontends/qt/GuiDocument.cpp:5509
 #, fuzzy
 msgid "<b>Module name:</b> <i>%1</i> (%2)"
 msgstr "Szükséges modulok: %1$s."
 
-#: src/frontends/qt/GuiDocument.cpp:5511
+#: src/frontends/qt/GuiDocument.cpp:5515
 msgid "<b>Note:</b> Some requirements for this module are missing!"
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:5658
+#: src/frontends/qt/GuiDocument.cpp:5662
 #, fuzzy
 msgid "Color naming failed"
 msgstr "Átnevezés sikertelen"
 
-#: src/frontends/qt/GuiDocument.cpp:5659
+#: src/frontends/qt/GuiDocument.cpp:5663
 #, c-format
 msgid "The color name `%1$s' is already taken."
 msgstr ""
 
-#: src/frontends/qt/GuiDocument.cpp:5720
+#: src/frontends/qt/GuiDocument.cpp:5724
 #, fuzzy
 msgid "Enter new color name"
 msgstr "Adjon meg új változat nevet"
 
-#: src/frontends/qt/GuiDocument.cpp:5728
+#: src/frontends/qt/GuiDocument.cpp:5732
 msgid ""
 "The color could not be renamed since the new name consists of non-ASCII "
 "characters or blanks."
