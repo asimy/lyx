@@ -428,20 +428,18 @@
 #   wrap               ? -> svep, varva? bryt? (automatisk) radbrytning? linda in? att svepa runt
 #
 # Jim Rotmalm <jim.rotmalm@gmail.com>, 2010-2022.
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.4.3\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2025-12-21 22:13+0100\n"
-"PO-Revision-Date: 2025-10-06 16:43+0200\n"
+"POT-Creation-Date: 2025-12-21 22:15+0100\n"
+"PO-Revision-Date: 2025-12-21 17:02+0100\n"
 "Last-Translator: Påvel Nicklasson <pavelnicklasson@bahnhof.se>\n"
 "Language-Team: Swedish <lyx-docs@lists.lyx.org>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.4.2\n"
 "X-Generator: Poedit 3.4.2\n"
 
 #: src/frontends/qt/ui/AboutUi.ui:27
@@ -474,11 +472,11 @@ msgstr "[[do]]Ö&ppna"
 
 #: src/frontends/qt/ui/AboutUi.ui:222
 msgid "Temporary directory"
-msgstr "Tillfällig katalog"
+msgstr "&Tillfällig katalog"
 
 #: src/frontends/qt/ui/AboutUi.ui:253
 msgid "Open temporary directory in file browser"
-msgstr "Öppna tillfällig katalog i filhanterare"
+msgstr "Öppna tillfällig katalog i filhanteraren"
 
 #: src/frontends/qt/ui/AboutUi.ui:301
 msgid "Credits"
@@ -655,7 +653,7 @@ msgstr "Åte&rställ"
 
 #: src/frontends/qt/ui/BiblioUi.ui:320
 msgid "Select this if you want to split your bibliography into sections"
-msgstr "Välj detta om du vill dela upp din bibliografi in i avsnitt"
+msgstr "Välj detta om du vill dela upp din bibliografi i avsnitt"
 
 #: src/frontends/qt/ui/BiblioUi.ui:323
 msgid "Subdivided bibli&ography"
@@ -739,11 +737,12 @@ msgstr "&Lägg till lokal..."
 
 #: src/frontends/qt/ui/BibtexUi.ui:91
 msgid "Transfer an absolute local path to a relative one or vice versa"
-msgstr "Överför en absolut lokal sökväg till en relativ eller vice versa"
+msgstr ""
+"Överför en absolut lokal sökväg till en relativ sökväg eller vice versa"
 
 #: src/frontends/qt/ui/BibtexUi.ui:94 src/frontends/qt/GuiBibtex.cpp:417
 msgid "&Make Relative"
-msgstr "&Gör relativ"
+msgstr "&Gör Relativ"
 
 #: src/frontends/qt/ui/BibtexUi.ui:101
 msgid "Inherit bibliography databases from the master document"
@@ -755,7 +754,7 @@ msgstr "&Ärv från huvuddokument"
 
 #: src/frontends/qt/ui/BibtexUi.ui:111
 msgid "Remove the selected database"
-msgstr "Ta bort vald databas"
+msgstr "Ta bort markerad databas"
 
 #: src/frontends/qt/ui/BibtexUi.ui:114 src/frontends/qt/ui/CitationUi.ui:159
 #: src/frontends/qt/ui/RefUi.ui:199
@@ -1623,7 +1622,7 @@ msgstr "Alla författare"
 
 #: src/frontends/qt/ui/ColorUi.ui:39
 msgid "Alternating table row colors"
-msgstr "Växlande tabellradsfärger"
+msgstr "Växlande färger på tabellraderna"
 
 #: src/frontends/qt/ui/ColorUi.ui:47 src/frontends/qt/ui/TabularUi.ui:1514
 msgid "O&dd rows:"
@@ -1652,7 +1651,7 @@ msgstr "Si&da:"
 #: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1278
 #: src/frontends/qt/GuiView.cpp:1310
 msgid "Custom Colors"
-msgstr "Anpassade färger"
+msgstr "Anpassad färger"
 
 #: src/frontends/qt/ui/ColorUi.ui:244 src/frontends/qt/ui/IndicesUi.ui:158
 #: src/frontends/qt/ui/ProgressViewUi.ui:171
@@ -1684,8 +1683,8 @@ msgid ""
 "Enter the name of the desired color (only ASCII characters and no space "
 "allowed) and hit \"Add\""
 msgstr ""
-"Ange namnet på önskad färg (endast ASCII-tecken och inga blanksteg) och "
-"klicka \"Lägg till\""
+"Ange namnet på önskad färg (endast ASCII-tecken och inga mellanslag "
+"tillåtna) och klicka på ”Lägg till”."
 
 #: src/frontends/qt/ui/ColorUi.ui:321
 msgid "Add a new color to the list"
@@ -1701,15 +1700,15 @@ msgstr "Typsnittsfärger"
 
 #: src/frontends/qt/ui/ColorUi.ui:357
 msgid "Ma&in text:"
-msgstr "H&uvudtext:"
+msgstr "Hu&vudtext:"
 
 #: src/frontends/qt/ui/ColorUi.ui:367
 msgid "Greyed-o&ut notes:"
-msgstr "Nedtonade n&oter:"
+msgstr "Gråmarkerade noter:"
 
 #: src/frontends/qt/ui/ColorUi.ui:430
 msgid "Table &border color:"
-msgstr "Ta&bellkantsfärg:"
+msgstr "Ta&bell och kantfärg:"
 
 #: src/frontends/qt/ui/CompareHistoryUi.ui:23
 msgid "Compare Revisions"
@@ -1816,7 +1815,7 @@ msgid ""
 "If checked, modification affects the counter only in the LyX workarea, not "
 "in the output"
 msgstr ""
-"Om markerad, påverkar ändringen räknaren endast i LyX arbetsområde, inte i "
+"Om markerat, påverkar ändringen räknaren endast i LyX arbetsområde, inte i "
 "utmatningen"
 
 #: src/frontends/qt/ui/CounterUi.ui:85
@@ -2082,7 +2081,7 @@ msgstr "Sök"
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:55
 #: src/frontends/qt/ui/SearchUi.ui:120
 msgid "&Find what:"
-msgstr "Sök v&ad:"
+msgstr "&Hitta vad:"
 
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:92
 msgid "Replace &with:"
@@ -3115,7 +3114,7 @@ msgstr "Ange namnet på standardhuvuddokumentet"
 
 #: src/frontends/qt/ui/LaTeXUi.ui:188
 msgid "Formatted cross-references"
-msgstr "Formaterad korsreferens"
+msgstr "Formaterade korsreferenser"
 
 #: src/frontends/qt/ui/LaTeXUi.ui:196
 msgid "&Format packages:"
@@ -3201,7 +3200,7 @@ msgstr ""
 
 #: src/frontends/qt/ui/LanguageUi.ui:204
 msgid "Language &Options"
-msgstr "Spr&åkinställningar"
+msgstr "Språk&alternativ"
 
 #: src/frontends/qt/ui/LineUi.ui:23
 msgid "Of&fset:"
@@ -3755,7 +3754,7 @@ msgstr "Nomenklaturst&il:"
 
 #: src/frontends/qt/ui/NomenclUi.ui:52
 msgid "Add the nomenclature list to the table of contents"
-msgstr "Lägg till nomenklaturlistan i innehållsförteckningen"
+msgstr "Lägg till nomenklaturlista till innehållsförteckningen"
 
 #: src/frontends/qt/ui/NomenclUi.ui:55
 msgid "Add to &table of contents"
@@ -3767,12 +3766,12 @@ msgid ""
 "nomenclature where x is the number of the last equation in front of the "
 "corresponding nomenclature"
 msgstr ""
-"Frasen \", se ekvation (x)\" läggs till varje post i nomenklaturen där x är "
+"Frasen \", se ekvation (x)” läggs till varje post i nomenklaturen där x är "
 "numret på den sista ekvationen framför motsvarande nomenklatur"
 
 #: src/frontends/qt/ui/NomenclUi.ui:65
 msgid "Add &equation references"
-msgstr "Lägg till &ekvationsreferenser"
+msgstr "Lägg till &ekvationsreferens"
 
 #: src/frontends/qt/ui/NomenclUi.ui:72
 msgid ""
@@ -3780,7 +3779,7 @@ msgid ""
 "where x is the number of the page on which the corresponding nomenclature is "
 "used"
 msgstr ""
-"Frasen \", se sidan x\" läggs till varje post i nomenklaturen där x är "
+"Frasen ”, se sidan x” läggs till varje uppslag i nomenklaturen, där x är "
 "numret på den sida där motsvarande nomenklatur används"
 
 #: src/frontends/qt/ui/NomenclUi.ui:75
@@ -3792,12 +3791,12 @@ msgid ""
 "Use standard subgroups (Latin Letters, Greek Letters, ...) to structure the "
 "nomenclature list"
 msgstr ""
-"Använd standardundergrupper (Latinska bokstäver, ...) för att strukturera "
-"nomenklaturlistan"
+"Använd standardundergrupper (latinska bokstäver, grekiska bokstäver, ...) "
+"för att strukturera nomenklaturlistan."
 
 #: src/frontends/qt/ui/NomenclUi.ui:85
 msgid "Use standard &subgroups"
-msgstr "Använda &standardundergrupper"
+msgstr "Använd &standardundergrupper"
 
 #: src/frontends/qt/ui/NomenclUi.ui:94
 msgid "&Other options:"
@@ -3805,7 +3804,7 @@ msgstr "&Andra alternativ:"
 
 #: src/frontends/qt/ui/NomenclUi.ui:104
 msgid "Insert additional options of the nomencl package here"
-msgstr "Infoga ytterligare alternativ från nomencl-paketet här"
+msgstr "Infoga ytterligare alternativ för nomencl-paketet här"
 
 #: src/frontends/qt/ui/NoteUi.ui:23 src/frontends/qt/ui/PhantomUi.ui:23
 msgid "Type"
@@ -3950,7 +3949,7 @@ msgstr "Format att använda för matematikutmatning."
 
 #: src/frontends/qt/ui/OutputUi.ui:302
 msgid "MathML Core (default)"
-msgstr "MathML (standard)"
+msgstr "MathML Core (standard)"
 
 #: src/frontends/qt/ui/OutputUi.ui:307 src/frontends/qt/ui/OutputUi.ui:436
 #: lib/configure.py:834
@@ -3998,7 +3997,7 @@ msgstr "CALS"
 
 #: src/frontends/qt/ui/OutputUi.ui:469
 msgid "MathML &version:"
-msgstr "MathML &version:"
+msgstr "MathML-&version:"
 
 #: src/frontends/qt/ui/OutputUi.ui:499
 msgid "MathML 3 (default)"
@@ -4038,11 +4037,11 @@ msgid ""
 "g., math formulae) in non-LaTeX output."
 msgstr ""
 "Skalningsfaktor för bilder som genereras för vissa LaTeX-konstruktioner (t."
-"ex. matematiska formler) i icke-LaTeX-utmatning."
+"ex. matematiska formler) i icke-LaTeX-utdata."
 
 #: src/frontends/qt/ui/OutputUi.ui:607
 msgid "Scaling of generated &images:"
-msgstr "Skalning av genererade &bilder:"
+msgstr "Skalning av genererade b&ilder:"
 
 #: src/frontends/qt/ui/OutputUi.ui:659
 msgid ""
@@ -4121,7 +4120,7 @@ msgstr "Inga ramar runt länkar"
 
 #: src/frontends/qt/ui/PDFSupportUi.ui:285
 msgid "Mutually exclusive with frames around links, see manual."
-msgstr "Ömsesidigt uteslutande med ramar runt länkar, se manual."
+msgstr "Ömsesidigt uteslutande med ramar runt länkar, se manualen."
 
 #: src/frontends/qt/ui/PDFSupportUi.ui:288
 msgid "C&olor links"
@@ -4362,8 +4361,8 @@ msgid ""
 "Reset the light- and dark-mode colors of the selected object/element to the "
 "last saved"
 msgstr ""
-"Återställ de markerade objektens/elementens ljusa och mörka färger till de "
-"senast sparade"
+"Återställ ljus- och mörklägesfärgerna för det valda objektet/elementet till "
+"de senast sparade"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:105
 msgid "&Both"
@@ -4385,7 +4384,7 @@ msgstr "Gör om"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:144
 msgid "R&edo"
-msgstr "&Gör om"
+msgstr "Gö&r om"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:153
 msgid "&Themes:"
@@ -4393,7 +4392,7 @@ msgstr "&Teman:"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:172
 msgid "Reset all colors in the table to the last saved"
-msgstr "Återställ alla färger i tabellen till de senast sparade"
+msgstr "Återställ alla färger i tabellen till den senast sparade"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:175
 msgid "Reset &All Colors"
@@ -4422,7 +4421,7 @@ msgstr "Ångra/Gör om"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:222
 msgid "&Color Settings:"
-msgstr "&Färginställningar:"
+msgstr "F&ärginställningar:"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:241
 msgid "Use the color scheme of your Operating System/Desktop Environment"
@@ -4466,11 +4465,11 @@ msgstr "efter färgnamn"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:466
 msgid "Add the current color set as a theme"
-msgstr "Lägg till den aktuella färguppsättningen som ett tema"
+msgstr "Lägg till den aktuella färginställningen som ett tema"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:476
 msgid "Remove a selected color theme"
-msgstr "Ta bort ett valt färgtema"
+msgstr "Ta bort ett markerat färgtema"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:479
 #: src/frontends/qt/ui/PrefConvertersUi.ui:300
@@ -4743,7 +4742,7 @@ msgstr "Visa bokmärken:"
 
 #: src/frontends/qt/ui/PrefDisplayUi.ui:155
 msgid "Select whether and how bookmarks should be visualized in the workarea"
-msgstr "Välj om och hur bokmärken ska visas i arbetsområdet"
+msgstr "Välj om och hur bokmärken ska visas på arbetsytan"
 
 #: src/frontends/qt/ui/PrefDocHandlingUi.ui:26
 msgid "Session Handling"
@@ -5261,7 +5260,7 @@ msgid ""
 "If checked, the document language is explicitly set by a language switch "
 "command"
 msgstr ""
-"Om markerad ställs dokumentspråket in explicit med ett språkväxlingskommando"
+"Om markerat, ställs dokumentspråket in explicit med ett språkväxlingskommando"
 
 #: src/frontends/qt/ui/PrefLanguageUi.ui:163
 msgid "Set document language e&xplicitly"
@@ -5272,7 +5271,7 @@ msgid ""
 "If checked, the document language is explicitly closed by a language switch "
 "command"
 msgstr ""
-"Om markerad, stängs dokumentspråket uttryckligen genom ett "
+"Om markerat, stängs dokumentspråket uttryckligen genom ett "
 "språkväxlingskommando"
 
 #: src/frontends/qt/ui/PrefLanguageUi.ui:173
@@ -5781,7 +5780,7 @@ msgstr ""
 
 #: src/frontends/qt/ui/PrefUi.ui:128
 msgid "C&olor scheme:"
-msgstr "F&ärgschema:"
+msgstr "Fär&gschema:"
 
 #: src/frontends/qt/ui/PrefUi.ui:156
 msgid "Context Help"
@@ -5948,7 +5947,7 @@ msgstr "Rensa automatiskt"
 
 #: src/frontends/qt/ui/RefUi.ui:25
 msgid "&Select from:"
-msgstr "M&arkera från:"
+msgstr "&Markera från:"
 
 #: src/frontends/qt/ui/RefUi.ui:40
 msgid "&In[[buffer]]:"
@@ -5964,7 +5963,7 @@ msgstr "Tillgänglig&a etiketter:"
 
 #: src/frontends/qt/ui/RefUi.ui:118
 msgid "Selected &Labels:"
-msgstr "Markerade &etiketter:"
+msgstr "Valda &etiketter:"
 
 #: src/frontends/qt/ui/RefUi.ui:144 lib/layouts/econsocart.layout:422
 #: lib/layouts/econsocart.layout:441 src/insets/InsetRef.cpp:1060
@@ -6492,8 +6491,8 @@ msgstr "Sätt kanter"
 #: src/frontends/qt/ui/TabularUi.ui:1080
 msgid "Click to set borders of the current (selected) cell(s)"
 msgstr ""
-"Klicka för att ange kantlinjer för den/de aktuella (markerade) cellen/"
-"cellerna"
+"Klicka för att ställa in gränserna för den aktuella (markerade) cellen/"
+"cellerna."
 
 #: src/frontends/qt/ui/TabularUi.ui:1093
 msgid "All Borders"
@@ -6546,7 +6545,7 @@ msgstr "Ytterligare mellanrum"
 
 #: src/frontends/qt/ui/TabularUi.ui:1192
 msgid "To&p of row:"
-msgstr "Överst &på rad:"
+msgstr "Radens &överkant:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1268
 msgid "Botto&m of row:"
@@ -6562,7 +6561,7 @@ msgstr "F&ärger"
 
 #: src/frontends/qt/ui/TabularUi.ui:1356
 msgid "Ri&ght Overhang:"
-msgstr "Höger överhäng:"
+msgstr "Hö&ger över&häng:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1372
 msgid "Col&umn color:"
@@ -6578,7 +6577,7 @@ msgstr "Vänster över&häng:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1415
 msgid "Ro&w color:"
-msgstr "Radfärg:"
+msgstr "Ra&dfärg:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1428
 msgid "Left O&verhang:"
@@ -6594,7 +6593,7 @@ msgstr "&Kantfärg:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1506
 msgid "Alternating row colors"
-msgstr "Alternerande radfärger"
+msgstr "Växlande radfärger"
 
 #: src/frontends/qt/ui/TabularUi.ui:1571
 msgid "&Start with row:"
@@ -6825,7 +6824,7 @@ msgstr "Tvåspaltigt dokument"
 
 #: src/frontends/qt/ui/TextLayoutUi.ui:340
 msgid "Use &justification in LyX work area:"
-msgstr "Använd &justering i LyX-arbetsområdet:"
+msgstr "Använd &justering i LyX arbetsområde:"
 
 #: src/frontends/qt/ui/ThesaurusUi.ui:33
 msgid "Language of the thesaurus"
@@ -7122,7 +7121,7 @@ msgstr "Nyckel"
 
 #: lib/citeengines/biblatex-chicago.citeengine:2
 msgid "Biblatex (Chicago style)"
-msgstr "Biblatex (Chicago-stil)"
+msgstr "Biblatex (Chigacostil)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:8
 msgid ""
@@ -7130,9 +7129,9 @@ msgid ""
 "to produce citations according to the Chicago Manual of Style. As with "
 "normal Biblatex, the use of 'biber' as Bibliography processor is advised."
 msgstr ""
-"Denna Biblatex-variant använder biblatex-chicago-paketet ovanpå biblatex för "
-"att producera citat enligt Chicago Manual of Style. Precis som med vanlig "
-"Biblatex rekommenderas användning av 'biber' som bibliografiprocessor."
+"Denna Biblatex-variant använder paketet biblatex-chicago ovanpå biblatex för "
+"att skapa källhänvisningar enligt Chicago Manual of Style. Precis som med "
+"vanlig Biblatex rekommenderas användning av ’biber’ som bibliografiprocessor."
 
 #: lib/citeengines/biblatex-chicago.citeengine:151
 #: lib/citeengines/biblatex-natbib.citeengine:149
@@ -7218,7 +7217,7 @@ msgstr " and [[två separata författare i citat]]"
 
 #: lib/citeengines/biblatex-chicago.citeengine:167
 msgid "'s[[genitive suffix for author names]]"
-msgstr "'s[[genitivsuffix för författarnamn]]"
+msgstr "'s[[genitivesuffix för författarnamn]]"
 
 #: lib/citeengines/biblatex-chicago.citeengine:322
 #: lib/citeengines/biblatex-natbib.citeengine:332
@@ -7235,27 +7234,27 @@ msgstr "Upphöjd skrift"
 
 #: lib/citeengines/biblatex-chicago.citeengine:324
 msgid "+ footnote: full or abbr. bib. entry"
-msgstr "+ fotnot: fullständig eller förkortad bib-post"
+msgstr "+ fotnot: full eller förkortad. bib. post"
 
 #: lib/citeengines/biblatex-chicago.citeengine:325
 msgid "full or abbr. bib. entry"
-msgstr "fullständig eller förkortad bib-post"
+msgstr "full eller förkortad bib. post"
 
 #: lib/citeengines/biblatex-chicago.citeengine:326
 msgid "Full or abbreviated bibliography entry."
-msgstr "Fullständig eller förkortad bibliografipost."
+msgstr "Full eller förkortad bibliografipost."
 
 #: lib/citeengines/biblatex-chicago.citeengine:327
 msgid "full or abbr. bib. entry w/o author"
-msgstr "fullständig eller förkortad bib-post m/u författare"
+msgstr "full eller förkortad bib. m/u författare"
 
 #: lib/citeengines/biblatex-chicago.citeengine:328
 msgid "Full or abbreviated bibliography entry without author."
-msgstr "Fullständig eller förkortad bibliografipost utan författare."
+msgstr "Full eller förkortad bibliografipost utan författare."
 
 #: lib/citeengines/biblatex-chicago.citeengine:329
 msgid "abbr. bib. entry"
-msgstr "förkortad bib-post"
+msgstr "förkortad bib. post"
 
 #: lib/citeengines/biblatex-chicago.citeengine:330
 msgid "Abbreviated bibliography entry."
@@ -7263,19 +7262,19 @@ msgstr "Förkortad bibliografipost."
 
 #: lib/citeengines/biblatex-chicago.citeengine:331
 msgid "full bib. entry w/o author"
-msgstr "fullständig bib-post m/u författare"
+msgstr "full bib. post m/u författare"
 
 #: lib/citeengines/biblatex-chicago.citeengine:332
 msgid "Full bibliography entry without author."
-msgstr "Fullständig bibliografipost utan författare."
+msgstr "Full bibliografipost utan författare."
 
 #: lib/citeengines/biblatex-chicago.citeengine:333
 msgid "full or abbr. bib. entry w/o prenames"
-msgstr "fullständig eller förkortad bib-post m/u förnamn"
+msgstr "full eller förkortad bi. post m/u förnamn"
 
 #: lib/citeengines/biblatex-chicago.citeengine:334
 msgid "Full or abbreviated bibliography, omit prenames."
-msgstr "Fullständig eller förkortad bibliografi, utelämna förnamn."
+msgstr "Full eller förkortad bibliografi, utelämna förnamn."
 
 #: lib/citeengines/biblatex-chicago.citeengine:335
 msgid "No ibidem tracking"
@@ -7287,41 +7286,39 @@ msgstr "Ingen ibid."
 
 #: lib/citeengines/biblatex-chicago.citeengine:337
 msgid "No &ibidem tracking[[Possible substitute to All aut&hors]]"
-msgstr "Ingen &ibidem-spårning[[Möjlig ersättning för Alla förf&örare]]"
+msgstr "Ingen &ibidem-spårning[[Möjlig ersättning för alla &författare]]"
 
 #: lib/citeengines/biblatex-chicago.citeengine:338
 msgid "Disable ibidem tracking for this entry"
-msgstr "Inaktivera ibidem-spårning för den här posten"
+msgstr "Inaktivera ibidem-spårning för denna post"
 
 #: lib/citeengines/biblatex-chicago.citeengine:339
 msgid "No &back reference[[Possible substitute to All aut&hors]]"
-msgstr "Ingen &bakåtreferens[[Möjlig ersättning för Alla förf&örfattare]]"
+msgstr "Ingen &bakreferens[[Möjlig ersättning för alla för&fattare]]"
 
 #: lib/citeengines/biblatex-chicago.citeengine:340
 msgid ""
 "Disable page tracking for this entry to prevent back references (with option "
 "noteref)"
 msgstr ""
-"Inaktivera sidspårning för den här posten för att förhindra bakåtreferenser "
-"(med alternativet noteref)"
+"Inaktivera sidspårning för denna post för att förhindra bakåtreferenser (med "
+"alternativet noteref)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:341
 msgid "abbr. bib. entry w/ back ref."
-msgstr "förkortad bib-post utan bakåtreferens."
+msgstr "förkortad bib. post m/ bakåtref."
 
 #: lib/citeengines/biblatex-chicago.citeengine:342
 msgid "Abbreviated bib. entry (enforce back reference)"
-msgstr ""
-"Förkortad bib-post (framtvinga bakåtriktad referens)Förkortad bib-post "
-"(framtvinga bakåtriktad referens)"
+msgstr "Förkortad bib. post (tillämpa bakåtreferens)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:343
 msgid "(w/ back ref.)"
-msgstr "(med/ bakåtrefer.)"
+msgstr "(m/ bakåtref.)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:344
 msgid "(enforce back reference)"
-msgstr "(framtvinga bakreferens)"
+msgstr "(tillämpa bakåtreferens)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:345
 msgid "??? (no shorthand!)"
@@ -7352,12 +7349,12 @@ msgstr ""
 #: lib/citeengines/biblatex-natbib.citeengine:158
 #: lib/citeengines/biblatex.citeengine:150
 msgid "Omit aut&hors[[Possible substitute to All aut&hors]]"
-msgstr "Uteslut för&fattare[[Möjlig ersättning för Alla för&fattare]]"
+msgstr "Utelämna för&fattare[[Möjlig ersättning för alla för&fattare]]"
 
 #: lib/citeengines/biblatex-natbib.citeengine:159
 #: lib/citeengines/biblatex.citeengine:151
 msgid "Omit authors or editors in the citation"
-msgstr "Utelämna författare eller redaktörer i hänvisningen"
+msgstr "Utelämna författare eller redaktörer i citatet"
 
 #: lib/citeengines/biblatex.citeengine:2 src/insets/InsetBibtex.cpp:145
 msgid "Biblatex"
@@ -7372,8 +7369,8 @@ msgid ""
 msgstr ""
 "Biblatex stöder många författare-år och numeriska stilar. Det är "
 "huvudsakligen inriktat på humaniora. Det är högst anpassningsbart, helt "
-"lokaliserat, och tillhandahåller många funktioner som inte är möjliga med "
-"BibTeX. Användning av 'biber' som bibliografibehandlare rekommenderas."
+"lokaliserat, och förser många funktioner som inte är möjliga med BibTeX. "
+"Användningen av 'biber' som bibliografibehandlare är rekommenderad."
 
 #: lib/citeengines/jurabib.citeengine:2
 msgid "Jurabib (BibTeX)"
@@ -7420,9 +7417,9 @@ msgid ""
 msgstr ""
 "Natbib stöder ett omfång av både författare-år och numeriska stilar "
 "huvudsakligen inriktade på humaniora. Det har funktioner som automatisk "
-"sortering och sammanfogning av numeriska citat, anteckningar, kapitalisering "
-"av 'van'-delen av författarnamn, förkortade och hela författarlistor med "
-"mera."
+"sortering och sammanfogning av numeriska citat, annoteringar, kapitalisering "
+"av 'van'-delen av författarnamn, förkortade och hela författarlistor, och "
+"mer."
 
 #: lib/layouts/AEA.layout:3 lib/examples/Articles:0
 msgid "American Economic Association (AEA)"
@@ -8046,7 +8043,7 @@ msgstr "Förmodan"
 #: lib/layouts/theorems.inc:89 lib/layouts/theorems.inc:92
 #: lib/layouts/theorems.inc:95
 msgid "Corollary"
-msgstr "Korollarium"
+msgstr "Följdsats"
 
 #: lib/layouts/AEA.layout:274 lib/layouts/econsocart.layout:317
 #: lib/layouts/elsart.layout:417
@@ -8192,7 +8189,7 @@ msgstr "Övning"
 #: lib/layouts/theorems.inc:114 lib/layouts/theorems.inc:117
 #: lib/layouts/theorems.inc:120
 msgid "Lemma"
-msgstr "Lemma"
+msgstr "Hjälpsats"
 
 #: lib/layouts/AEA.layout:320 lib/layouts/agutex.layout:173
 #: lib/layouts/agutex.layout:185 lib/layouts/econsocart.layout:263
@@ -8275,7 +8272,7 @@ msgstr "Problem"
 #: lib/layouts/theorems.inc:140 lib/layouts/theorems.inc:143
 #: lib/layouts/theorems.inc:146
 msgid "Proposition"
-msgstr "Proposition"
+msgstr "Påstående"
 
 #: lib/layouts/AEA.layout:350 lib/layouts/AEA.layout:354
 #: lib/layouts/econsocart.layout:255 lib/layouts/elsart.layout:493
@@ -8556,73 +8553,73 @@ msgstr "teorem \\arabic{theorem}"
 #: lib/layouts/elsart.layout:299 lib/layouts/elsart.layout:396
 #: lib/layouts/theorems-ams.module:25 lib/layouts/theorems-std.module:18
 msgid "Corollary \\arabic{theorem}"
-msgstr "Korollarium \\arabic{theorem}"
+msgstr "Följdsats \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/theorems-ams.module:25
 #: lib/layouts/theorems-std.module:18
 msgid "corollary \\arabic{theorem}"
-msgstr "korollarium \\arabic{theorem}"
+msgstr "följdsats \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/theorems-ams.module:25
 #: lib/layouts/theorems-std.module:18
 msgid "Corollaries \\arabic{theorem}"
-msgstr "Korollarier \\arabic{theorem}"
+msgstr "Följdsats \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/theorems-ams.module:25
 #: lib/layouts/theorems-std.module:18
 msgid "corollaries \\arabic{theorem}"
-msgstr "korollarier \\arabic{theorem}"
+msgstr "följdsats \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/elsart.layout:384
 #: lib/layouts/theorems-ams.module:26 lib/layouts/theorems-std.module:19
 msgid "Lemma \\arabic{theorem}"
-msgstr "Lemma \\arabic{theorem}"
+msgstr "Hjälpsats \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/theorems-ams.module:26
 #: lib/layouts/theorems-std.module:19
 msgid "lemma \\arabic{theorem}"
-msgstr "lemma \\arabic{theorem}"
+msgstr "hjälpsats \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/theorems-ams.module:26
 #: lib/layouts/theorems-std.module:19
 msgid "Lemmas \\arabic{theorem}"
-msgstr "Lemma \\arabic{theorem}"
+msgstr "Hjälpsatser \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/theorems-ams.module:26
 #: lib/layouts/theorems-std.module:19
 msgid "lemmas \\arabic{theorem}"
-msgstr "lemma \\arabic{theorem}"
+msgstr "hjälpsatser \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/elsart.layout:408
 #: lib/layouts/theorems-ams.module:27 lib/layouts/theorems-std.module:20
 msgid "Proposition \\arabic{theorem}"
-msgstr "Proposition \\arabic{theorem}"
+msgstr "Påstående \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/theorems-ams.module:27
 #: lib/layouts/theorems-std.module:20
 msgid "proposition \\arabic{theorem}"
-msgstr "proposition \\arabic{theorem}"
+msgstr "påstående \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/theorems-ams.module:27
 #: lib/layouts/theorems-std.module:20
 msgid "Propositions \\arabic{theorem}"
-msgstr "Propositioner \\arabic{theorem}"
+msgstr "Påståenden \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/theorems-ams.module:27
 #: lib/layouts/theorems-std.module:20
 msgid "propositions \\arabic{theorem}"
-msgstr "propositioner \\arabic{theorem}"
+msgstr "påståenden \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:55 lib/layouts/acmart.layout:580
 #: lib/layouts/elsart.layout:302 lib/layouts/elsart.layout:463
@@ -8812,12 +8809,12 @@ msgstr "faktum \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:63 lib/layouts/theorems-ams.module:36
 #: lib/layouts/theorems-std.module:22
 msgid "Facts \\arabic{theorem}"
-msgstr "Fakta \\arabic{theorem}"
+msgstr "Faktum \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:63 lib/layouts/theorems-ams.module:36
 #: lib/layouts/theorems-std.module:22
 msgid "facts \\arabic{theorem}"
-msgstr "fakta \\arabic{theorem}"
+msgstr "faktum \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:64 lib/layouts/elsart.layout:420
 #: lib/layouts/theorems-ams.module:37
@@ -9693,7 +9690,7 @@ msgstr "Ämnesrubriker:"
 
 #: lib/layouts/aastex.layout:365
 msgid "[Acknowledgments]"
-msgstr "[Tackord]"
+msgstr "[Acknowledgments]"
 
 #: lib/layouts/aastex.layout:377
 msgid "PlaceFigure"
@@ -10016,7 +10013,7 @@ msgstr "Schema"
 
 #: lib/layouts/achemso.layout:210
 msgid "Sub-Scheme"
-msgstr "Undersystem"
+msgstr "Underschema"
 
 #: lib/layouts/achemso.layout:216
 msgid "List of Schemes"
@@ -10490,17 +10487,17 @@ msgstr "Teorem \\thetheorem."
 #: lib/layouts/acmart.layout:624 lib/layouts/heb-article.layout:74
 #: lib/layouts/theorems-ams.inc:84 lib/layouts/theorems.inc:84
 msgid "Corollary \\thetheorem."
-msgstr "Korollarium \\thetheorem."
+msgstr "Följdsats \\thetheorem."
 
 #: lib/layouts/acmart.layout:631 lib/layouts/heb-article.layout:63
 #: lib/layouts/theorems-ams.inc:109 lib/layouts/theorems.inc:109
 msgid "Lemma \\thetheorem."
-msgstr "Lemma \\thetheorem."
+msgstr "Hjälpsats \\thetheorem."
 
 #: lib/layouts/acmart.layout:638 lib/layouts/theorems-ams.inc:134
 #: lib/layouts/theorems.inc:134 lib/layouts/theorems.inc:135
 msgid "Proposition \\thetheorem."
-msgstr "Proposition \\thetheorem."
+msgstr "Påstående \\thetheorem."
 
 #: lib/layouts/acmart.layout:645 lib/layouts/theorems-ams.inc:159
 #: lib/layouts/theorems.inc:160
@@ -10885,7 +10882,7 @@ msgstr "Planotabell"
 
 #: lib/layouts/aguplus.inc:200
 msgid "Sub-Planotable"
-msgstr "Underplanot"
+msgstr "Underplanotabell"
 
 #: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1733
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
@@ -11915,7 +11912,7 @@ msgstr "Vers"
 #: lib/layouts/beamer.layout:1320 lib/layouts/foils.layout:341
 #: lib/layouts/theorems-starred.inc:83
 msgid "Corollary."
-msgstr "Korollarium."
+msgstr "Följdsats."
 
 #: lib/layouts/beamer.layout:1333 lib/layouts/beamer.layout:1490
 #: lib/layouts/beamer.layout:1510 lib/layouts/beamer.layout:1530
@@ -11990,7 +11987,7 @@ msgstr "Faktum."
 #: lib/layouts/beamer.layout:1385 lib/layouts/foils.layout:334
 #: lib/layouts/theorems-starred.inc:104
 msgid "Lemma."
-msgstr "Lemma."
+msgstr "Hjälpsats."
 
 #: lib/layouts/beamer.layout:1397 lib/layouts/foils.layout:327
 #: lib/layouts/theorems-named.module:18 lib/layouts/theorems-starred.inc:35
@@ -12315,7 +12312,7 @@ msgstr "scen ##"
 
 #: lib/layouts/broadway.layout:34
 msgid "Scenes ##"
-msgstr "Scener ##"
+msgstr "Scner ##"
 
 #: lib/layouts/broadway.layout:34
 msgid "scenes ##"
@@ -13439,8 +13436,7 @@ msgstr "Adressetikett"
 
 #: lib/layouts/econsocart.layout:387
 msgid "Label to be used to relate an author and his/her address"
-msgstr ""
-"Etikett som ska användas för att relatera en författare och dennes adress"
+msgstr "Etikett som ska användas för att ange författare och dennes adress"
 
 #: lib/layouts/econsocart.layout:394 lib/layouts/ectaart.layout:224
 msgid "Name (First Name)"
@@ -13466,7 +13462,7 @@ msgstr "Etikett för denna e-postadress"
 
 #: lib/layouts/econsocart.layout:442
 msgid "Label of this address to relate it to authors"
-msgstr "Etikett för denna adress för att relatera den till författare"
+msgstr "Etikett för denna adress för att koppla den till författarna"
 
 #: lib/layouts/econsocart.layout:453
 msgid "Address Division"
@@ -14344,15 +14340,15 @@ msgid ""
 "them always, insert \\fxsetup{draft} to Document > Settings > Preamble. NOTE "
 "also that you need version 4 or later of the FiXme package for some features."
 msgstr ""
-"Tillhandahåller 'FiXme''-anteckningar (marginal) för "
-"dokumentrevideringssyften. En lista över anteckningar kan produceras genom "
-"att använda styckestilen 'Lista över FIXMEs'. Anteckningarna är "
-"anpassningsbara via LaTeX-ingressen. Se FiXme-dokumentationen för detaljer. "
-"Obs: Som standard visas noterna bara i 'utkast'-läge (om alternativet "
-"'utkast' har blivit infogat i Dokument > Inställningar > Dokumentklass > "
-"Klassalternativ > Anpassad). För att alltid visa dem, infoga "
-"\\fxsetup{draft} till Dokument > Inställningar > Ingress. Notera även att du "
-"behöver version 4 eller senare av FiXme-paketet för vissa funktioner."
+"Förser 'FiXme'-annoteringar (marginal) för dokumentrevideringssyften. En "
+"lista över annoteringar kan produceras genom att använda styckestilen 'Lista "
+"över FIXMEs'. Annoteringarna är anpassningsbara via LaTeX-ingressen. Se "
+"FiXme-dokumentationen för detaljer. Notera: Som standard visas noterna bara "
+"i 'utkast'-läge (om alternativet 'utkast' har blivit infogat i Dokument > "
+"Inställningar > Dokumentklass > Klassalternativ > Anpassad). För att alltid "
+"visa dem, infoga \\fxsetup{draft} till Dokument > Inställningar > Ingress. "
+"Notera även att du behöver version 4 eller senare av FiXme-paketet för vissa "
+"funktioner."
 
 #: lib/layouts/fixme.module:18 lib/layouts/fixme.module:56
 msgid "Fixme"
@@ -14620,15 +14616,15 @@ msgstr "Teorem #."
 
 #: lib/layouts/foils.layout:278 lib/layouts/llncs.layout:391
 msgid "Lemma #."
-msgstr "Lemma #."
+msgstr "Hjälpsats #."
 
 #: lib/layouts/foils.layout:285 lib/layouts/llncs.layout:356
 msgid "Corollary #."
-msgstr "Korollarium #."
+msgstr "Fäljdsats #."
 
 #: lib/layouts/foils.layout:292 lib/layouts/llncs.layout:425
 msgid "Proposition #."
-msgstr "Proposition #."
+msgstr "Påstående #."
 
 #: lib/layouts/foils.layout:299 lib/layouts/llncs.layout:370
 msgid "Definition #."
@@ -14642,21 +14638,21 @@ msgstr "Teorem*"
 #: lib/layouts/foils.layout:331 lib/layouts/siamltex.layout:95
 #: lib/layouts/theorems-order.inc:22 lib/layouts/theorems-starred.inc:101
 msgid "Lemma*"
-msgstr "Lemma*"
+msgstr "Hjälpsats*"
 
 #: lib/layouts/foils.layout:338 lib/layouts/siamltex.layout:85
 #: lib/layouts/theorems-order.inc:16 lib/layouts/theorems-starred.inc:80
 msgid "Corollary*"
-msgstr "Korollarium*"
+msgstr "Följdsats*"
 
 #: lib/layouts/foils.layout:345 lib/layouts/siamltex.layout:105
 #: lib/layouts/theorems-order.inc:28 lib/layouts/theorems-starred.inc:122
 msgid "Proposition*"
-msgstr "Proposition*"
+msgstr "Påstående*"
 
 #: lib/layouts/foils.layout:348 lib/layouts/theorems-starred.inc:125
 msgid "Proposition."
-msgstr "Proposition."
+msgstr "Påstående."
 
 #: lib/layouts/foils.layout:352 lib/layouts/siamltex.layout:134
 #: lib/layouts/theorems-order.inc:40 lib/layouts/theorems-starred.inc:185
@@ -15179,11 +15175,11 @@ msgstr "Hebreisk artikel"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
 msgid "Theorem \\thesection.\\arabic{theorem}"
-msgstr "Teorem  \\thesection.\\arabic{theorem}"
+msgstr "Teorem \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
 msgid "theorem \\thesection.\\arabic{theorem}"
-msgstr "teorem  \\thesection.\\arabic{theorem}"
+msgstr "teorem \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
 msgid "Theorems \\thesection.\\arabic{theorem}"
@@ -15191,51 +15187,51 @@ msgstr "Teorem \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
 msgid "theorems \\thesection.\\arabic{theorem}"
-msgstr "teorem  \\thesection.\\arabic{theorem}"
+msgstr "teorem \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
 msgid "Corollary \\thesection.\\arabic{theorem}"
-msgstr "Korollarium  \\thesection.\\arabic{theorem}"
+msgstr "Följdsats \\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
 msgid "corollary \\thesection.\\arabic{theorem}"
-msgstr "korollarium  \\thesection.\\arabic{theorem}"
+msgstr "följdsats \\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
 msgid "Corollaries \\thesection.\\arabic{theorem}"
-msgstr "Korollarier  \\thesection.\\arabic{theorem}"
+msgstr "Följdsatser \\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
 msgid "corollaries \\thesection.\\arabic{theorem}"
-msgstr "korollarier  \\thesection.\\arabic{theorem}"
+msgstr "följdsatser \\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
 msgid "Lemma \\thesection.\\arabic{theorem}"
-msgstr "Lemma  \\thesection.\\arabic{theorem}"
+msgstr "Hjälpsats \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
 msgid "lemma \\thesection.\\arabic{theorem}"
-msgstr "lemma \\thesection.\\arabic{theorem}"
+msgstr "hjälpsats \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
 msgid "Lemmas \\thesection.\\arabic{theorem}"
-msgstr "Lemma  \\thesection.\\arabic{theorem}"
+msgstr "Hjälpsats \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
 msgid "lemmas \\thesection.\\arabic{theorem}"
-msgstr "lemma  \\thesection.\\arabic{theorem}"
+msgstr "hjälpsatser \thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
 msgid "Claim \\thesection.\\arabic{theorem}"
-msgstr "Påstående  \\thesection.\\arabic{theorem}"
+msgstr "Påstående \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
 msgid "claim \\thesection.\\arabic{theorem}"
-msgstr "påstående  \\thesection.\\arabic{theorem}"
+msgstr "påstående \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
 msgid "Claims \\thesection.\\arabic{theorem}"
-msgstr "Påståenden  \\thesection.\\arabic{theorem}"
+msgstr "Påståenden \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
 msgid "claims \\thesection.\\arabic{theorem}"
@@ -15243,35 +15239,35 @@ msgstr "påståenden \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
 msgid "Definition \\thesection.\\arabic{theorem}"
-msgstr "Definition  \\thesection.\\arabic{theorem}"
+msgstr "Definition \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
 msgid "definition \\thesection.\\arabic{theorem}"
-msgstr "definition  \\thesection.\\arabic{theorem}"
+msgstr "definition \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
 msgid "Definitions \\thesection.\\arabic{theorem}"
-msgstr "Definitioner  \\thesection.\\arabic{theorem}"
+msgstr "Definitioner \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
 msgid "definitions \\thesection.\\arabic{theorem}"
-msgstr "definitioner  \\thesection.\\arabic{theorem}"
+msgstr "definitioner \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
 msgid "Remark \\thesection.\\arabic{theorem}"
-msgstr "Anmärkning  \\thesection.\\arabic{theorem}"
+msgstr "Anmärkning \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
 msgid "remark \\thesection.\\arabic{theorem}"
-msgstr "anmärkning  \\thesection.\\arabic{theorem}"
+msgstr "anmärkning \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
 msgid "Remarks \\thesection.\\arabic{theorem}"
-msgstr "Anmärkningar  \\thesection.\\arabic{theorem}"
+msgstr "Anmärkningar \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
 msgid "remarks \\thesection.\\arabic{theorem}"
-msgstr "anmärkningar  \\thesection.\\arabic{theorem}"
+msgstr "anmärkningar \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:85 lib/layouts/theorems-ams.inc:372
 #: lib/layouts/theorems.inc:374
@@ -15458,7 +15454,7 @@ msgstr ""
 #: lib/layouts/theorems-bytype.inc:80
 #: lib/layouts/theorems-without-preamble.inc:93
 msgid "Corollary \\thecorollary."
-msgstr "Korollarium \\thecorollary."
+msgstr "Följdsats \\thecorollary."
 
 #: lib/layouts/ijmpc.layout:451 lib/layouts/ijmpd.layout:477
 #: lib/layouts/theorems-ams-bytype.inc:110
@@ -15466,7 +15462,7 @@ msgstr "Korollarium \\thecorollary."
 #: lib/layouts/theorems-bytype.inc:104
 #: lib/layouts/theorems-without-preamble.inc:116
 msgid "Lemma \\thelemma."
-msgstr "Lemma \\thelemma."
+msgstr "Hjälpsats \\thelemma."
 
 #: lib/layouts/ijmpc.layout:455 lib/layouts/ijmpd.layout:485
 #: lib/layouts/theorems-ams-bytype.inc:134
@@ -15474,7 +15470,7 @@ msgstr "Lemma \\thelemma."
 #: lib/layouts/theorems-bytype.inc:128
 #: lib/layouts/theorems-without-preamble.inc:139
 msgid "Proposition \\theproposition."
-msgstr "Proposition \\theproposition."
+msgstr "Påstående \\theproposition."
 
 #: lib/layouts/ijmpc.layout:459 lib/layouts/ijmpd.layout:494
 #: lib/layouts/theorems-ams-extended-bytype.module:418
@@ -15553,42 +15549,42 @@ msgstr "teorem ##"
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
 msgid "Corollary ##"
-msgstr "Korollarium ##"
+msgstr "Följdsats ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
 msgid "corollary ##"
-msgstr "kollarium ##"
+msgstr "följdsats ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
 msgid "Corollaries ##"
-msgstr "Korollarier ##"
+msgstr "Följdsatser ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
 msgid "corollaries ##"
-msgstr "korollarier ##"
+msgstr "följdsatser ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
 msgid "Lemma ##"
-msgstr "Lemma ##"
+msgstr "Hjälpsats ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
 msgid "lemma ##"
-msgstr "lemma ##"
+msgstr "hjälpsats ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
 msgid "Lemmas ##"
-msgstr "Lemma ##"
+msgstr "Hjälpsatser ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
 msgid "lemmas ##"
-msgstr "lemma ##"
+msgstr "hjälpsatser ##"
 
 #: lib/layouts/ijmpd.layout:491
 #: lib/layouts/theorems-counters-extended-bytype.inc:44
@@ -15642,25 +15638,25 @@ msgstr "Prop(osition)"
 #: lib/layouts/theorems-without-preamble.inc:133
 #: lib/layouts/theorems-without-preamble.inc:156
 msgid "Proposition ##"
-msgstr "Proposition ##"
+msgstr "Påstående ##"
 
 #: lib/layouts/ijmpd.layout:528 lib/layouts/theorems-counters-bytype.inc:22
 #: lib/layouts/theorems-without-preamble.inc:133
 #: lib/layouts/theorems-without-preamble.inc:156
 msgid "proposition ##"
-msgstr "proposition ##"
+msgstr "påstående ##"
 
 #: lib/layouts/ijmpd.layout:528 lib/layouts/theorems-counters-bytype.inc:22
 #: lib/layouts/theorems-without-preamble.inc:133
 #: lib/layouts/theorems-without-preamble.inc:156
 msgid "Propositions ##"
-msgstr "Propositioner ##"
+msgstr "Påståenden ##"
 
 #: lib/layouts/ijmpd.layout:528 lib/layouts/theorems-counters-bytype.inc:22
 #: lib/layouts/theorems-without-preamble.inc:133
 #: lib/layouts/theorems-without-preamble.inc:156
 msgid "propositions ##"
-msgstr "propositioner ##"
+msgstr "påståenden ##"
 
 #: lib/layouts/initials.module:2
 msgid "Initials (Drop Caps)"
@@ -16836,11 +16832,11 @@ msgstr "tablå ##"
 
 #: lib/layouts/linguistics.module:578
 msgid "Tableaux ##"
-msgstr "Tablå ##"
+msgstr "Tablåer ##"
 
 #: lib/layouts/linguistics.module:578
 msgid "tableaux ##"
-msgstr "tablå ##"
+msgstr "tablåer ##"
 
 #: lib/layouts/litinsets.inc:13 lib/layouts/litinsets.inc:19
 msgid "Chunk ##"
@@ -18608,19 +18604,19 @@ msgstr "\\thechapter.\\arabic{equation}"
 
 #: lib/layouts/scrbook.layout:32
 msgid "Equation (\\thechapter.\\arabic{equation})"
-msgstr "Ekvation \\thechapter.\\arabic{equation}"
+msgstr "Ekvation (\\thechapter.\\arabic{equation})"
 
 #: lib/layouts/scrbook.layout:32
 msgid "equation (\\thechapter.\\arabic{equation})"
-msgstr "ekvation \\thechapter.\\arabic{equation}"
+msgstr "ekvation (\\thechapter.\\arabic{equation})"
 
 #: lib/layouts/scrbook.layout:32
 msgid "Equations (\\thechapter.\\arabic{equation})"
-msgstr "Ekvationer \\thechapter.\\arabic{equation}"
+msgstr "Ekvationer (\\thechapter.\\arabic{equation})"
 
 #: lib/layouts/scrbook.layout:32
 msgid "equations (\\thechapter.\\arabic{equation})"
-msgstr "ekvationer \\thechapter.\\arabic{equation}"
+msgstr "ekvationer (\\thechapter.\\arabic{equation})"
 
 #: lib/layouts/scrclass.inc:52
 msgid "\\alph{enumii})"
@@ -19200,7 +19196,7 @@ msgstr "<Synlig text följer>"
 
 #: lib/layouts/sn-jnl.layout:3 lib/examples/Articles:0
 msgid "Springer Nature Journals"
-msgstr "Springer Nature-tidskrifter"
+msgstr "Springer Nature Journals"
 
 #: lib/layouts/sn-jnl.layout:60 lib/layouts/sn-jnl.layout:74
 msgid "Affiliation Nr."
@@ -19208,7 +19204,7 @@ msgstr "Tillhörighet Nr."
 
 #: lib/layouts/sn-jnl.layout:64
 msgid "Author (Corresp.)"
-msgstr "Författare (Korrespondens)"
+msgstr "Författare (Korresp.)"
 
 #: lib/layouts/sn-jnl.layout:67
 msgid "Author (Corr.):"
@@ -19216,11 +19212,11 @@ msgstr "Författare (Korr.):"
 
 #: lib/layouts/sn-jnl.layout:78
 msgid "Affiliation (Corresp.)"
-msgstr "Tillhörighet (korrespondens)"
+msgstr "Tillhörighet (Korresp.)"
 
 #: lib/layouts/sn-jnl.layout:89
 msgid "Equal Contribution"
-msgstr "Lika stora bidrag"
+msgstr "Lika bidrag"
 
 #: lib/layouts/sn-jnl.layout:138
 msgid "Classification"
@@ -19252,15 +19248,15 @@ msgstr "Postnummer"
 
 #: lib/layouts/sn-jnl.layout:202
 msgid "Postcode"
-msgstr "Postnummer"
+msgstr "Postkod"
 
 #: lib/layouts/sn-jnl.layout:236
 msgid "----------- Begin Backmatter ----------"
-msgstr "----------- Börja Eftertext ----------"
+msgstr "----------- Börja bakre material ----------"
 
 #: lib/layouts/sn-jnl.layout:246
 msgid "Backmatter heading"
-msgstr "Eftertextrubrik"
+msgstr "Rubrik bakre material"
 
 #: lib/layouts/sn-jnl.layout:277
 msgid "Appendix \\Alph{appendix}"
@@ -19388,11 +19384,11 @@ msgstr "i"
 
 #: lib/layouts/stdciteformats.inc:32
 msgid ", & [[separate name of last author in citation w/ ampersand]]"
-msgstr ", & [[separat namn på sista författaren i hänvisning med et-tecken]]"
+msgstr ", & [[separat namn för sista författaren i citat m/ ampersand]]"
 
 #: lib/layouts/stdciteformats.inc:33
 msgid " & [[separate two authors in citation w/ ampersand]]"
-msgstr " & [[separera två författare i hänvisning med et-tecken]]"
+msgstr " & [[två separata författare i citat m/ ampersand]]"
 
 #: lib/layouts/stdcounters.inc:10
 msgid "\\Roman{part}"
@@ -19440,19 +19436,19 @@ msgstr "Post \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:52
 msgid "item \\arabic{enumi}"
-msgstr "post \\arabic{enumi}."
+msgstr "post \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:52
 msgid "Items \\arabic{enumi}"
-msgstr "Poster \\arabic{enumi}."
+msgstr "Poster \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:52
 msgid "items \\arabic{enumi}"
-msgstr "poster \\arabic{enumi}."
+msgstr "poster \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:59
 msgid "Item \\arabic{enumi}\\alph{enumii}"
-msgstr "Post (\\arabic{enumi}\\alph{enumii}"
+msgstr "Post \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:59
 msgid "item \\arabic{enumi}\\alph{enumii}"
@@ -19464,7 +19460,7 @@ msgstr "Poster \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:59
 msgid "items \\arabic{enumi}\\alph{enumii}"
-msgstr "poster\\arabic{enumi}\\alph{enumii}"
+msgstr "poster \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:65
 msgid "\\roman{enumiii}."
@@ -19472,19 +19468,19 @@ msgstr "\\roman{enumiii}."
 
 #: lib/layouts/stdcounters.inc:66
 msgid "Item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr "Post  \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
+msgstr "Post \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:66
 msgid "item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr "post  \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
+msgstr "post \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:66
 msgid "Items \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr "Poster  \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
+msgstr "Poster \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:66
 msgid "items \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr "poster  \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
+msgstr "poster \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:72
 msgid "\\Alph{enumiv}."
@@ -19492,7 +19488,7 @@ msgstr "\\Alph{enumiv}."
 
 #: lib/layouts/stdcounters.inc:73
 msgid "Item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
-msgstr "Post  \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
+msgstr "Post \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
 
 #: lib/layouts/stdcounters.inc:73
 msgid "item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
@@ -19532,11 +19528,11 @@ msgstr "ekvation (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
 msgid "Equations (##)"
-msgstr "Ekvationer(##)"
+msgstr "Ekvationer (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
 msgid "equations (##)"
-msgstr "ekvationer (##)"
+msgstr "ekvatioer (##)"
 
 #: lib/layouts/stdcounters.inc:98
 msgid "\\fnsymbol{thanks}"
@@ -19595,7 +19591,7 @@ msgstr "Marginal"
 
 #: lib/layouts/stdinsets.inc:52
 msgid "Foot ##"
-msgstr "Fot ##"
+msgstr "Sidfot ##"
 
 #: lib/layouts/stdinsets.inc:181
 msgid "Greyedout"
@@ -19647,7 +19643,7 @@ msgstr "Nom"
 
 #: lib/layouts/stdinsets.inc:477
 msgid "Sort this entry as specified in the inset"
-msgstr "Sortera den här posten enligt anvisning i infällningen"
+msgstr "Sortera denna post enligt anvisningarna i den infällda rutan"
 
 #: lib/layouts/stdinsets.inc:481
 msgid "Description of the entry"
@@ -19663,11 +19659,11 @@ msgstr "Nomenklaturenhet"
 
 #: lib/layouts/stdinsets.inc:499
 msgid "Note[[nomencl]]"
-msgstr "Not[[nomencl]]"
+msgstr "Anmärkning[nomencl]]"
 
 #: lib/layouts/stdinsets.inc:500
 msgid "Nomenclature note"
-msgstr "Nomenklaturnot"
+msgstr "Nomenklaturanmärkning"
 
 #: lib/layouts/stdinsets.inc:690
 msgid "Argument"
@@ -20173,61 +20169,61 @@ msgstr "teorem"
 #: lib/layouts/theorems-ams-chap-bytype.inc:135 lib/layouts/theorems-ams.inc:89
 #: lib/layouts/theorems-bytype.inc:84 lib/layouts/theorems.inc:89
 msgid "corollary"
-msgstr "korollarium"
+msgstr "följdsats"
 
 #: lib/layouts/theorems-ams-bytype.inc:92
 #: lib/layouts/theorems-ams-chap-bytype.inc:136 lib/layouts/theorems-ams.inc:90
 #: lib/layouts/theorems-bytype.inc:85 lib/layouts/theorems.inc:90
 msgid "Corollaries"
-msgstr "Korollarier"
+msgstr "Följdsatser"
 
 #: lib/layouts/theorems-ams-bytype.inc:92
 #: lib/layouts/theorems-ams-chap-bytype.inc:136 lib/layouts/theorems-ams.inc:90
 #: lib/layouts/theorems-bytype.inc:85 lib/layouts/theorems.inc:90
 msgid "corollaries"
-msgstr "korollarier"
+msgstr "följdsatser"
 
 #: lib/layouts/theorems-ams-bytype.inc:114
 #: lib/layouts/theorems-ams-chap-bytype.inc:159
 #: lib/layouts/theorems-ams.inc:114 lib/layouts/theorems-bytype.inc:108
 #: lib/layouts/theorems.inc:114
 msgid "lemma"
-msgstr "lemma"
+msgstr "hjälpsats"
 
 #: lib/layouts/theorems-ams-bytype.inc:115
 #: lib/layouts/theorems-ams-chap-bytype.inc:160
 #: lib/layouts/theorems-ams.inc:115 lib/layouts/theorems-bytype.inc:109
 #: lib/layouts/theorems.inc:115
 msgid "Lemmas"
-msgstr "Lemma"
+msgstr "Hjälpsatser"
 
 #: lib/layouts/theorems-ams-bytype.inc:115
 #: lib/layouts/theorems-ams-chap-bytype.inc:160
 #: lib/layouts/theorems-ams.inc:115 lib/layouts/theorems-bytype.inc:109
 #: lib/layouts/theorems.inc:115
 msgid "lemmas"
-msgstr "lemma"
+msgstr "hjälpsatser"
 
 #: lib/layouts/theorems-ams-bytype.inc:138
 #: lib/layouts/theorems-ams-chap-bytype.inc:184
 #: lib/layouts/theorems-ams.inc:139 lib/layouts/theorems-bytype.inc:132
 #: lib/layouts/theorems.inc:140
 msgid "proposition"
-msgstr "proposition"
+msgstr "påstående"
 
 #: lib/layouts/theorems-ams-bytype.inc:139
 #: lib/layouts/theorems-ams-chap-bytype.inc:185
 #: lib/layouts/theorems-ams.inc:140 lib/layouts/theorems-bytype.inc:133
 #: lib/layouts/theorems.inc:141
 msgid "Propositions"
-msgstr "Propositioner"
+msgstr "Påståenden"
 
 #: lib/layouts/theorems-ams-bytype.inc:139
 #: lib/layouts/theorems-ams-chap-bytype.inc:185
 #: lib/layouts/theorems-ams.inc:140 lib/layouts/theorems-bytype.inc:133
 #: lib/layouts/theorems.inc:141
 msgid "propositions"
-msgstr "propositioner"
+msgstr "påståenden"
 
 #: lib/layouts/theorems-ams-bytype.inc:161
 #: lib/layouts/theorems-ams-chap-bytype.inc:209
@@ -20269,14 +20265,14 @@ msgstr "faktum"
 #: lib/layouts/theorems-ams.inc:189 lib/layouts/theorems-bytype.inc:180
 #: lib/layouts/theorems.inc:190
 msgid "Facts"
-msgstr "Fakta"
+msgstr "Faktum"
 
 #: lib/layouts/theorems-ams-bytype.inc:186
 #: lib/layouts/theorems-ams-chap-bytype.inc:234
 #: lib/layouts/theorems-ams.inc:189 lib/layouts/theorems-bytype.inc:180
 #: lib/layouts/theorems.inc:190
 msgid "facts"
-msgstr "fakta"
+msgstr "faktum"
 
 #: lib/layouts/theorems-ams-bytype.inc:206
 #: lib/layouts/theorems-ams-chap-bytype.inc:254
@@ -20409,7 +20405,7 @@ msgstr "anmärkning"
 #: lib/layouts/theorems-ams.inc:354 lib/layouts/theorems-bytype.inc:343
 #: lib/layouts/theorems.inc:356
 msgid "remarks"
-msgstr "anmärkningarar"
+msgstr "anmärkningar"
 
 #: lib/layouts/theorems-ams-bytype.inc:372
 #: lib/layouts/theorems-ams-chap-bytype.inc:427
@@ -20450,10 +20446,10 @@ msgstr ""
 "Definierar teoremmiljöer och bevismiljön via det utökade AMS-maskineriet. "
 "Både numrerade och onumrerade typer förses. I motsats till den vanliga AMS-"
 "teoremmodulen har de olika teoremtyperna försedda här varsin skild räknare "
-"(t.ex. teorem 1, teorem 2, lemma 1, proposition 1, teorem 3, lemma 2, ..., i "
-"motsats till teorem 1, teorem 2, lemma 3, proposition 4, ...). Numreringens "
-"omfång är hela dokumentet. För kapitel- och avsnittsbred numrering, använd "
-"en av 'i avsnitt'/'i kapitel'-modulerna, respektive."
+"(t.ex. teorem 1, teorem 2, hjälpsats 1, påstående 1, teorem 3, hjälpsats "
+"2, ..., i motsats till teorem 1, teorem 2, hjälpsats 3, påstående 4, ...). "
+"Numreringens omfång är hela dokumentet. För kapitel- och avsnittsbred "
+"numrering, använd en av 'i avsnitt'/'i kapitel'-modulerna, respektive."
 
 #: lib/layouts/theorems-ams-chap-bytype.module:2
 msgid "AMS Theorems (Numbered by Type within Chapters)"
@@ -20472,9 +20468,10 @@ msgstr ""
 "Definierar teoremmiljöer och bevismiljön via det utökade AMS-maskineriet. "
 "Både numrerade och onumrerade typer förses. I motsats till den vanliga AMS-"
 "teoremmodulen har de olika teoremtyperna försedda här varsin skild räknare "
-"(t.ex. teorem 1.1, teorem 1.2, lemma 1.1, proposition 1.1, teorem 1.3, lemma "
-"1.2, ..., i motsats till teorem 1, teorem 2, lemma 3, proposition 4, ...). "
-"Numreringen startar om för varje kapitel: teorem 1.1, teorem 2.1, ..."
+"(t.ex. teorem 1.1, teorem 1.2, hjälpsats 1.1, påstående 1.1, teorem 1.3, "
+"hjälpsats 1.2, ..., i motsats till teorem 1, teorem 2, hjälpsats 3, "
+"påstående 4, ...). Numreringen startar om för varje kapitel: teorem 1.1, "
+"teorem 2.1, ..."
 
 #: lib/layouts/theorems-ams-extended-bytype.module:2
 msgid "AMS Theorems (Extended, Numbered by Type)"
@@ -20642,13 +20639,13 @@ msgstr "not"
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:253
 #: lib/layouts/theorems-ams-extended.module:212
 msgid "Notes[[theorem]]"
-msgstr "Noter[[teorem]]"
+msgstr "Noter[[theorem]]"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:213
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:253
 #: lib/layouts/theorems-ams-extended.module:212
 msgid "notes[[theorem]]"
-msgstr "noter[[teorem]]"
+msgstr "noter[[theorem]]"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:226
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:266
@@ -20747,13 +20744,13 @@ msgstr "slutsats"
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:382
 #: lib/layouts/theorems-ams-extended.module:338
 msgid "Conclusions[[theorem]]"
-msgstr "Slutsatser[[teorem]]"
+msgstr "Slutsatser[[theorem]]"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:339
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:382
 #: lib/layouts/theorems-ams-extended.module:338
 msgid "conclusions[[theorem]]"
-msgstr "slutsatser[[teorem]]"
+msgstr "slutsatser[[theorem]]"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:354
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:397
@@ -20964,10 +20961,10 @@ msgid ""
 msgstr ""
 "Definierar några teoremmiljöer för användning med icke-AMS-klasser. I "
 "motsats till den vanliga teoremmodulen har de olika teoremtyperna försedda "
-"här varsin skild räknare (t.ex., teorem 1, teorem 2, lemma 1, proposition 1, "
-"teorem 3, lemma 2, ..., i motsats till teorem 1, teorem 2, lemma 3, "
-"proposition 4, ...). Numreringens omfång är hela dokumentet. För kapitel- "
-"och avsnittsbred numrering, använd en av 'i avsnitt'/'i kapitel'-modulerna, "
+"här varsin skild räknare (t.ex., teorem 1, teorem 2, hjälpsats 1, påstående "
+"1, teorem 3, lemma 2, ..., i motsats till teorem 1, teorem 2, hjälpsats 3, "
+"påstående 4, ...). Numreringens omfång är hela dokumentet. För kapitel- och "
+"avsnittsbred numrering, använd en av 'i avsnitt'/'i kapitel'-modulerna, "
 "respektive."
 
 #: lib/layouts/theorems-case.inc:12
@@ -20980,7 +20977,7 @@ msgstr "Fall  \\arabic{casei}"
 
 #: lib/layouts/theorems-case.inc:13
 msgid "case \\arabic{casei}"
-msgstr "fall \\arabic{casei}"
+msgstr "fall  \\arabic{casei}"
 
 #: lib/layouts/theorems-case.inc:13
 msgid "Cases \\arabic{casei}"
@@ -21080,9 +21077,9 @@ msgid ""
 msgstr ""
 "Definierar några teoremmiljöer för användning med icke-AMS-klasser. I "
 "motsats till den vanliga teoremmodulen har de olika teoremtyperna försedda "
-"här varsin skild räknare (t.ex., teorem 1, teorem 2, lemma 1, proposition 1, "
-"teorem 3, lemma 2, ..., i motsats till teorem 1, teorem 2, lemma 3, "
-"proposition 4, ...). Numreringen återställs vid varje kapitelstart."
+"här varsin skild räknare (t.ex., teorem 1, teorem 2, hjälpsats 1, påstående "
+"1, teorem 3, hjälpsats 2, ..., i motsats till teorem 1, teorem 2, hjälpsats "
+"3, påstående 4, ...). Numreringen återställs vid varje kapitelstart."
 
 #: lib/layouts/theorems-chap.module:2
 msgid "Standard Theorems (Numbered by Chapter)"
@@ -21104,7 +21101,7 @@ msgstr "Teorem \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:19
 msgid "theorem \\thechapter.\\arabic{theorem}"
-msgstr "teorem \\thechapter.\\arabic{theorem}"
+msgstr "teorem  \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:19
 msgid "Theorems \\thechapter.\\arabic{theorem}"
@@ -21112,55 +21109,55 @@ msgstr "Teorem \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:19
 msgid "theorems \\thechapter.\\arabic{theorem}"
-msgstr "teorem\\thechapter.\\arabic{theorem}"
+msgstr "teorem \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
 msgid "Corollary \\thechapter.\\arabic{theorem}"
-msgstr "Korollarium \\thechapter.\\arabic{theorem}"
+msgstr "Följdsats \\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
 msgid "corollary \\thechapter.\\arabic{theorem}"
-msgstr "korollarium \\thechapter.\\arabic{theorem}"
+msgstr "följdsats \\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
 msgid "Corollaries \\thechapter.\\arabic{theorem}"
-msgstr "Korollarier \\thechapter.\\arabic{theorem}"
+msgstr "Följdsatser \\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
 msgid "corollaries \\thechapter.\\arabic{theorem}"
-msgstr "korollarier \\thechapter.\\arabic{theorem}"
+msgstr "följdsatser \\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
 msgid "Lemma \\thechapter.\\arabic{theorem}"
-msgstr "Lemma\\thechapter.\\arabic{theorem}"
+msgstr "Hjälpsats \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
 msgid "lemma \\thechapter.\\arabic{theorem}"
-msgstr "lemma \\thechapter.\\arabic{theorem}"
+msgstr "hjälpsats \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
 msgid "Lemmas \\thechapter.\\arabic{theorem}"
-msgstr "Lemma \\thechapter.\\arabic{theorem}"
+msgstr "Hjälpsatser \\\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
 msgid "lemmas \\thechapter.\\arabic{theorem}"
-msgstr "lemma \\thechapter.\\arabic{theorem}"
+msgstr "hjälpsatser \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
 msgid "Proposition \\thechapter.\\arabic{theorem}"
-msgstr "Proposition \\thechapter.\\arabic{theorem}"
+msgstr "Påstående \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
 msgid "proposition \\thechapter.\\arabic{theorem}"
-msgstr "proposition \\thechapter.\\arabic{theorem}"
+msgstr "påstående \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
 msgid "Propositions \\thechapter.\\arabic{theorem}"
-msgstr "Propositioner \\thechapter.\\arabic{theorem}"
+msgstr "Påståenden \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
 msgid "propositions \\thechapter.\\arabic{theorem}"
-msgstr "propositioner \\thechapter.\\arabic{theorem}"
+msgstr "påståenden \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:23
 msgid "Conjecture \\thechapter.\\arabic{theorem}"
@@ -21184,7 +21181,7 @@ msgstr "Definition \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:24
 msgid "definition \\thechapter.\\arabic{theorem}"
-msgstr "definition \\thechapter.\\arabic{theorem}"
+msgstr "definition  \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:24
 msgid "Definitions \\thechapter.\\arabic{theorem}"
@@ -21224,7 +21221,7 @@ msgstr "Problem \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:26
 msgid "problems \\thechapter.\\arabic{theorem}"
-msgstr "problem \\thechapter.\\arabic{theorem}"
+msgstr "problem  \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
 msgid "Exercise \\thechapter.\\arabic{theorem}"
@@ -21232,7 +21229,7 @@ msgstr "Övning \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
 msgid "exercise \\thechapter.\\arabic{theorem}"
-msgstr "övning \\thechapter.\\arabic{theorem}"
+msgstr "övning  \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
 msgid "Exercises \\thechapter.\\arabic{theorem}"
@@ -21272,11 +21269,11 @@ msgstr "Anmärkningar \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:29
 msgid "remarks \\thechapter.\\arabic{theorem}"
-msgstr "anmärkningar \\thechapter.\\arabic{theorem}"
+msgstr "anmärkningar  \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:30
 msgid "Claim \\thechapter.\\arabic{theorem}"
-msgstr "Påstående\\thechapter.\\arabic{theorem}"
+msgstr "Påstående \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:30
 msgid "claim \\thechapter.\\arabic{theorem}"
@@ -21300,11 +21297,11 @@ msgstr "faktum \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:31
 msgid "Facts \\thechapter.\\arabic{theorem}"
-msgstr "Fakta \\thechapter.\\arabic{theorem}"
+msgstr "Faktum \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:31
 msgid "facts \\thechapter.\\arabic{theorem}"
-msgstr "fakta \\thechapter.\\arabic{theorem}"
+msgstr "faktum \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:32
 msgid "Criterion \\thechapter.\\arabic{theorem}"
@@ -21351,12 +21348,12 @@ msgstr "faktum ##"
 #: lib/layouts/theorems-counters-bytype.inc:30
 #: lib/layouts/theorems-without-preamble.inc:209
 msgid "Facts ##"
-msgstr "Fakta ##"
+msgstr "Faktum ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:30
 #: lib/layouts/theorems-without-preamble.inc:209
 msgid "facts ##"
-msgstr "fakta"
+msgstr "faktum ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:35
 #: lib/layouts/theorems-without-preamble.inc:232
@@ -21498,33 +21495,33 @@ msgstr "Anteckning ##"
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
 msgid "note ##"
-msgstr "anteckning ##"
+msgstr "not ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
 msgid "Notes ##"
-msgstr "Anteckningar ##"
+msgstr "Noter ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
 msgid "notes ##"
-msgstr "anteckningar ##"
+msgstr "noter ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
 msgid "Notation ##"
-msgstr "Anteckningar ##"
+msgstr "Notering ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
 msgid "notation ##"
-msgstr "anteckning ##"
+msgstr "notering ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
 msgid "Notations ##"
-msgstr "Anteckningar ##"
+msgstr "Noteringar ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
 msgid "notations ##"
-msgstr "anteckningar ##"
+msgstr "noteringar ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:36
 msgid "Conclusion ##"
@@ -21616,9 +21613,9 @@ msgid ""
 msgstr ""
 "Definierar några teoremmiljöer för användning med icke-AMS-klasser. I "
 "motsats till den vanliga teoremmodulen har de olika teoremtyperna försedda "
-"här varsin skild räknare (t.ex., teorem 1, teorem 2, lemma 1, proposition 1, "
-"teorem 3, lemma 2, ..., i motsats till teorem 1, teorem 2, lemma 3, "
-"proposition 4, ...). Numreringen återställs vid varje avsnittstart."
+"här varsin skild räknare (t.ex., teorem 1, teorem 2, hjälpsats 1, påstående "
+"1, teorem 3, hjälpsats 2, ..., i motsats till teorem 1, teorem 2, hjälpsats "
+"3, påstående 4, ...). Numreringen återställs vid varje avsnittstart."
 
 #: lib/layouts/theorems-sec.module:2
 msgid "Standard Theorems (Numbered by Section)"
@@ -21634,19 +21631,19 @@ msgstr ""
 
 #: lib/layouts/theorems-sec.module:21
 msgid "Proposition \\thesection.\\arabic{theorem}"
-msgstr "Proposition \\thesection.\\arabic{theorem}"
+msgstr "Påstående \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:21
 msgid "proposition \\thesection.\\arabic{theorem}"
-msgstr "proposition \\thesection.\\arabic{theorem}"
+msgstr "påstående \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:21
 msgid "Propositions \\thesection.\\arabic{theorem}"
-msgstr "Propositioner \\thesection.\\arabic{theorem}"
+msgstr "Påståenden \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:21
 msgid "propositions \\thesection.\\arabic{theorem}"
-msgstr "propositioner \\thesection.\\arabic{theorem}"
+msgstr "påståenden \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
 msgid "Conjecture \\thesection.\\arabic{theorem}"
@@ -21654,7 +21651,7 @@ msgstr "Förmodan \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
 msgid "conjecture \\thesection.\\arabic{theorem}"
-msgstr "förmodan \\thesection.\\arabic{theorem}"
+msgstr "förmodan  \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
 msgid "Conjectures \\thesection.\\arabic{theorem}"
@@ -21738,11 +21735,11 @@ msgstr "faktum \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:30
 msgid "Facts \\thesection.\\arabic{theorem}"
-msgstr "Fakta \\thesection.\\arabic{theorem}"
+msgstr "Faktum \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:30
 msgid "facts \\thesection.\\arabic{theorem}"
-msgstr "fakta \\thesection.\\arabic{theorem}"
+msgstr "faktum \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:31
 msgid "Criterion \\thesection.\\arabic{theorem}"
@@ -22158,7 +22155,7 @@ msgstr "Arabiska (ArabTeX, endast med TeX-typsnitt)"
 
 #: lib/languages:261
 msgid "Arabic (Arabi or non-TeX fonts)"
-msgstr "Arabiska (Arabi eller icke-TeX-typsnitt)"
+msgstr "Arabiska (Arabi eller icke TeX-typsnitt)"
 
 #: lib/languages:296 src/frontends/qt/GuiSymbols.cpp:63
 msgid "Armenian"
@@ -22364,7 +22361,7 @@ msgstr "Japanska"
 
 #: lib/languages:998
 msgid "Japanese (CJK, only with TeX fonts)"
-msgstr "Japanese (CJK, endast med TeX-typsnitt)"
+msgstr "Japanska (CJK, endast med TeX-typsnitt)"
 
 #: lib/languages:1009 src/frontends/qt/GuiSymbols.cpp:73
 msgid "Kannada"
@@ -22404,11 +22401,11 @@ msgstr "Latin (klassisk)"
 
 #: lib/languages:1129
 msgid "Latin (Ecclesiastic)"
-msgstr "Latin (kyrko)"
+msgstr "Latin (kyrklig)"
 
 #: lib/languages:1142
 msgid "Latin (Medieval)"
-msgstr "Latin (medeltids)"
+msgstr "Latin (medeltida)"
 
 #: lib/languages:1159
 msgid "Latvian"
@@ -22484,7 +22481,7 @@ msgstr "Portugisiska"
 
 #: lib/languages:1411
 msgid "Punjabi"
-msgstr "Punjabi"
+msgstr "Punjabiska"
 
 #: lib/languages:1421
 msgid "Romanian"
@@ -22508,7 +22505,7 @@ msgstr "Sanskrit"
 
 #: lib/languages:1485
 msgid "Scottish Gaelic"
-msgstr "Skotsgaeliska"
+msgstr "Skotsk gaeliska"
 
 #: lib/languages:1502
 msgid "Serbian"
@@ -22580,7 +22577,7 @@ msgstr "Urdu"
 
 #: lib/languages:1755
 msgid "Uyghur"
-msgstr "Uigur"
+msgstr "Uguriska"
 
 #: lib/languages:1768
 msgid "Vietnamese"
@@ -22601,7 +22598,7 @@ msgstr "Svart"
 #: lib/latexcolors:154 lib/latexcolors:161 lib/latexcolors:169
 #: lib/latexcolors:177 lib/latexcolors:184
 msgid "LaTeX Base Colors"
-msgstr "LaTeX Grundfärger"
+msgstr "LaTeX grundfärger"
 
 #: lib/latexcolors:53
 msgid "Dark gray"
@@ -22649,7 +22646,7 @@ msgstr "Violett"
 
 #: lib/latexcolors:137 lib/latexcolors:491 lib/latexcolors:1521
 msgid "Purple"
-msgstr "Lila"
+msgstr "Purpur"
 
 #: lib/latexcolors:145 lib/latexcolors:595 lib/latexcolors:1650
 msgid "Blue"
@@ -22727,11 +22724,11 @@ msgstr "Gulorange"
 
 #: lib/latexcolors:291
 msgid "BurntOrange"
-msgstr "Brandgul"
+msgstr "Brändorange"
 
 #: lib/latexcolors:299
 msgid "Bittersweet"
-msgstr "Bittersöt"
+msgstr "Bittersötorange"
 
 #: lib/latexcolors:307
 msgid "RedOrange"
@@ -22743,7 +22740,7 @@ msgstr "Mahogny"
 
 #: lib/latexcolors:325 lib/latexcolors:1217
 msgid "Maroon"
-msgstr "Kanstanj"
+msgstr "Rödbrun"
 
 #: lib/latexcolors:333
 msgid "BrickRed"
@@ -22767,15 +22764,15 @@ msgstr "Lax"
 
 #: lib/latexcolors:387
 msgid "CarnationPink"
-msgstr "Nejlikarosa"
+msgstr "Nejlikorosa"
 
 #: lib/latexcolors:407 lib/latexcolors:1505
 msgid "VioletRed"
-msgstr "Violröd"
+msgstr "Violettröd"
 
 #: lib/latexcolors:415
 msgid "Rhodamine"
-msgstr "Rhodamin"
+msgstr "Rhodamine"
 
 #: lib/latexcolors:423
 msgid "Mulberry"
@@ -22799,11 +22796,11 @@ msgstr "Tistel"
 
 #: lib/latexcolors:471 lib/latexcolors:1497
 msgid "Orchid"
-msgstr "Orkide"
+msgstr "Orkidé"
 
 #: lib/latexcolors:481 lib/latexcolors:1553
 msgid "DarkOrchid"
-msgstr "Mörkorkide"
+msgstr "Mörkorkidé"
 
 #: lib/latexcolors:501 lib/latexcolors:1465
 msgid "Plum"
@@ -22819,7 +22816,7 @@ msgstr "Blåviolett"
 
 #: lib/latexcolors:535
 msgid "Periwinkle"
-msgstr "Vintergrön"
+msgstr "Vintergröna"
 
 #: lib/latexcolors:545 lib/latexcolors:1866
 msgid "CadetBlue"
@@ -22827,7 +22824,7 @@ msgstr "Kadettblå"
 
 #: lib/latexcolors:555 lib/latexcolors:1674
 msgid "CornflowerBlue"
-msgstr "Blåklintsblå"
+msgstr "Kornblå"
 
 #: lib/latexcolors:565 lib/latexcolors:1609
 msgid "MidnightBlue"
@@ -22859,7 +22856,7 @@ msgstr "Turkos"
 
 #: lib/latexcolors:649
 msgid "TealBlue"
-msgstr "Blågrön"
+msgstr "Turkosblå"
 
 #: lib/latexcolors:659 lib/latexcolors:1794
 msgid "Aquamarine"
@@ -22879,7 +22876,7 @@ msgstr "Jungelgrön"
 
 #: lib/latexcolors:693 lib/latexcolors:1938
 msgid "SeaGreen"
-msgstr "Sjögrön"
+msgstr "Havsgrön"
 
 #: lib/latexcolors:713 lib/latexcolors:1946
 msgid "ForestGreen"
@@ -22919,7 +22916,7 @@ msgstr "Sepia"
 
 #: lib/latexcolors:805 lib/latexcolors:1329
 msgid "Tan"
-msgstr "Solbränd"
+msgstr "Barkbrun"
 
 #: lib/latexcolors:821 lib/latexcolors:829 lib/latexcolors:846
 #: lib/latexcolors:863 lib/latexcolors:880 lib/latexcolors:897
@@ -22970,7 +22967,7 @@ msgstr "Solbränd"
 #: lib/latexcolors:1997 lib/latexcolors:2005 lib/latexcolors:2013
 #: lib/latexcolors:2021 lib/latexcolors:2029
 msgid "SVG Names"
-msgstr "SVG Namn"
+msgstr "SVG namn"
 
 #: lib/latexcolors:826
 msgid "DarkSlateGray"
@@ -23006,7 +23003,7 @@ msgstr "Gainsboro"
 
 #: lib/latexcolors:961
 msgid "WhiteSmoke"
-msgstr "Vitrök"
+msgstr "Rökvit"
 
 #: lib/latexcolors:969
 msgid "GhostWhite"
@@ -23022,7 +23019,7 @@ msgstr "Elfenben"
 
 #: lib/latexcolors:1001
 msgid "FloralWhite"
-msgstr "Blommigvit"
+msgstr "Blomstervit"
 
 #: lib/latexcolors:1009
 msgid "Seashell"
@@ -23046,7 +23043,7 @@ msgstr "Skålladmandel"
 
 #: lib/latexcolors:1049
 msgid "PapayaWhip"
-msgstr "Papayakräm"
+msgstr "Vispadpapaya"
 
 #: lib/latexcolors:1057
 msgid "Beige"
@@ -23054,11 +23051,11 @@ msgstr "Beige"
 
 #: lib/latexcolors:1065
 msgid "Cornsilk"
-msgstr "Majsblast"
+msgstr "Majsstrå"
 
 #: lib/latexcolors:1073
 msgid "LightGoldenrodYellow"
-msgstr "Ljusgyllengul"
+msgstr "Ljusguldtackegul"
 
 #: lib/latexcolors:1081
 msgid "LightYellow"
@@ -23066,7 +23063,7 @@ msgstr "Ljusgul"
 
 #: lib/latexcolors:1089
 msgid "LemonChiffon"
-msgstr "Citronchiffong"
+msgstr "Citronchiffon"
 
 #: lib/latexcolors:1097
 msgid "PaleGoldenrod"
@@ -23122,7 +23119,7 @@ msgstr "Indianröd"
 
 #: lib/latexcolors:1241
 msgid "Crimson[[color]]"
-msgstr "Karmosin[[färg]]"
+msgstr "Karmosinröd[[färg]]"
 
 #: lib/latexcolors:1265
 msgid "Tomato"
@@ -23154,7 +23151,7 @@ msgstr "Rosbrun"
 
 #: lib/latexcolors:1337
 msgid "BurlyWood"
-msgstr "Mäktigtträd"
+msgstr "Kraftigtträ"
 
 #: lib/latexcolors:1345
 msgid "Wheat"
@@ -23162,7 +23159,7 @@ msgstr "Vete"
 
 #: lib/latexcolors:1353
 msgid "PeachPuff"
-msgstr "Persikapuff"
+msgstr "Persikopuff"
 
 #: lib/latexcolors:1361
 msgid "Moccasin"
@@ -23222,11 +23219,11 @@ msgstr "Ljusskifferblå"
 
 #: lib/latexcolors:1569
 msgid "MediumPurple"
-msgstr "Mellanlila"
+msgstr "Mellanpurpur"
 
 #: lib/latexcolors:1577
 msgid "MediumOrchid"
-msgstr "Mellanorkide"
+msgstr "Mellanorkidé"
 
 #: lib/latexcolors:1585
 msgid "MediumSlateBlue"
@@ -23238,7 +23235,7 @@ msgstr "Skifferblå"
 
 #: lib/latexcolors:1601
 msgid "DarkSlateBlue"
-msgstr "Mörkskiffergrå"
+msgstr "Mörkskifferblå"
 
 #: lib/latexcolors:1634
 msgid "DarkBlue"
@@ -23246,7 +23243,7 @@ msgstr "Mörkblå"
 
 #: lib/latexcolors:1642
 msgid "MediumBlue"
-msgstr "Melanblå"
+msgstr "Mellanblå"
 
 #: lib/latexcolors:1666
 msgid "SteelBlue"
@@ -23258,7 +23255,7 @@ msgstr "Dodgerblå"
 
 #: lib/latexcolors:1690
 msgid "DeepSkyBlue"
-msgstr "Djuphimmelsblå"
+msgstr "Djupthimmelsblå"
 
 #: lib/latexcolors:1698
 msgid "LightSkyBlue"
@@ -23274,7 +23271,7 @@ msgstr "Ljusblå"
 
 #: lib/latexcolors:1738
 msgid "Aqua"
-msgstr "Vetten"
+msgstr "Vatten"
 
 #: lib/latexcolors:1746
 msgid "PowderBlue"
@@ -23286,11 +23283,11 @@ msgstr "Ljuscyan"
 
 #: lib/latexcolors:1762
 msgid "AliceBlue"
-msgstr "Aliceblå"
+msgstr "Babyblå"
 
 #: lib/latexcolors:1770
 msgid "Azure"
-msgstr "Azurblå"
+msgstr "Azur"
 
 #: lib/latexcolors:1778
 msgid "MintCream"
@@ -23298,7 +23295,7 @@ msgstr "Mintkräm"
 
 #: lib/latexcolors:1786
 msgid "Honeydew"
-msgstr "Honungsdagg"
+msgstr "Honung"
 
 #: lib/latexcolors:1810
 msgid "PaleTurquoise"
@@ -23477,7 +23474,7 @@ msgstr "Grå0"
 #: lib/latexcolors:4500 lib/latexcolors:4508 lib/latexcolors:4516
 #: lib/latexcolors:4524 lib/latexcolors:4532 lib/latexcolors:4540
 msgid "X11 Names"
-msgstr "X11 Namn"
+msgstr "X11 namn"
 
 #: lib/latexcolors:2056
 msgid "Snow1"
@@ -23577,35 +23574,35 @@ msgstr "Navajovit4"
 
 #: lib/latexcolors:2248
 msgid "LemonChiffon1"
-msgstr "Citronchiffong1"
+msgstr "Citronchiffon1"
 
 #: lib/latexcolors:2256
 msgid "LemonChiffon2"
-msgstr "Citronchiffong2"
+msgstr "Citronchiffon2"
 
 #: lib/latexcolors:2264
 msgid "LemonChiffon3"
-msgstr "Citronchiffong3"
+msgstr "Citronchiffon3"
 
 #: lib/latexcolors:2272
 msgid "LemonChiffon4"
-msgstr "Citronchiffong4"
+msgstr "Citronchiffon4"
 
 #: lib/latexcolors:2280
 msgid "Cornsilk1"
-msgstr "Majsblast1"
+msgstr "Majsstrå1"
 
 #: lib/latexcolors:2288
 msgid "Cornsilk2"
-msgstr "Majsblast2"
+msgstr "Majsstrå2"
 
 #: lib/latexcolors:2296
 msgid "Cornsilk3"
-msgstr "Majsblast3"
+msgstr "Majsstrå3"
 
 #: lib/latexcolors:2304
 msgid "Cornsilk4"
-msgstr "Majsblast4"
+msgstr "Majsstrå4"
 
 #: lib/latexcolors:2312
 msgid "Ivory1"
@@ -23625,19 +23622,19 @@ msgstr "Elfenben4"
 
 #: lib/latexcolors:2344
 msgid "Honeydew1"
-msgstr "Honungsdagg1"
+msgstr "Honung1"
 
 #: lib/latexcolors:2352
 msgid "Honeydew2"
-msgstr "Honungsdagg2"
+msgstr "Honung2"
 
 #: lib/latexcolors:2360
 msgid "Honeydew3"
-msgstr "Honungsdagg3"
+msgstr "Honung3"
 
 #: lib/latexcolors:2368
 msgid "Honeydew4"
-msgstr "Honungsdagg4"
+msgstr "Honung4"
 
 #: lib/latexcolors:2376
 msgid "LavenderBlush1"
@@ -23673,19 +23670,19 @@ msgstr "Dimrosa4"
 
 #: lib/latexcolors:2440
 msgid "Azure1"
-msgstr "Azurblå1"
+msgstr "Azur1"
 
 #: lib/latexcolors:2448
 msgid "Azure2"
-msgstr "Azurblå2"
+msgstr "Azur2"
 
 #: lib/latexcolors:2456
 msgid "Azure3"
-msgstr "Azurblå3"
+msgstr "Azur3"
 
 #: lib/latexcolors:2464
 msgid "Azure4"
-msgstr "Azurblå4"
+msgstr "Azur4"
 
 #: lib/latexcolors:2472
 msgid "SlateBlue1"
@@ -23829,7 +23826,7 @@ msgstr "Skiffergrå3"
 
 #: lib/latexcolors:2752
 msgid "SlateGray4"
-msgstr "Skiffergrå4"
+msgstr "Skiffergrå14"
 
 #: lib/latexcolors:2760
 msgid "LightSteelBlue1"
@@ -24049,7 +24046,7 @@ msgstr "Grön1"
 
 #: lib/latexcolors:3192
 msgid "Green2"
-msgstr "Grön1"
+msgstr "Grön2"
 
 #: lib/latexcolors:3200
 msgid "Green3"
@@ -24269,19 +24266,19 @@ msgstr "Sienna4"
 
 #: lib/latexcolors:3632
 msgid "Burlywood1"
-msgstr "Mäktigtträd1"
+msgstr "Kraftigtträ1"
 
 #: lib/latexcolors:3640
 msgid "Burlywood2"
-msgstr "Mäktigtträd2"
+msgstr "Kraftigtträ2"
 
 #: lib/latexcolors:3648
 msgid "Burlywood3"
-msgstr "Mäktigtträd3"
+msgstr "Kraftigtträ3"
 
 #: lib/latexcolors:3656
 msgid "Burlywood4"
-msgstr "Mäktigtträd4"
+msgstr "Kraftigtträ4"
 
 #: lib/latexcolors:3664
 msgid "Wheat1"
@@ -24301,19 +24298,19 @@ msgstr "Vete4"
 
 #: lib/latexcolors:3696
 msgid "Tan1"
-msgstr "Solbränd1"
+msgstr "Barkbrun1"
 
 #: lib/latexcolors:3704
 msgid "Tan2"
-msgstr "Solbränd2"
+msgstr "Barkbrun2"
 
 #: lib/latexcolors:3712
 msgid "Tan3"
-msgstr "Solbränd3"
+msgstr "Barkbrun3"
 
 #: lib/latexcolors:3720
 msgid "Tan4"
-msgstr "Solbränd4"
+msgstr "Barkbrun4"
 
 #: lib/latexcolors:3728
 msgid "Chocolate1"
@@ -24533,7 +24530,7 @@ msgstr "Ljusrosa2"
 
 #: lib/latexcolors:4160
 msgid "LightPink3"
-msgstr "Ljusrosa2"
+msgstr "Ljusrosa3"
 
 #: lib/latexcolors:4168
 msgid "LightPink4"
@@ -24557,23 +24554,23 @@ msgstr "Blekviolettröd4"
 
 #: lib/latexcolors:4208
 msgid "Maroon1"
-msgstr "Kanstanj1"
+msgstr "Rödbrun1"
 
 #: lib/latexcolors:4216
 msgid "Maroon2"
-msgstr "Kanstanj2"
+msgstr "Rödbrun2"
 
 #: lib/latexcolors:4224
 msgid "Maroon3"
-msgstr "Kanstanj3"
+msgstr "Rödbrun3"
 
 #: lib/latexcolors:4232
 msgid "Maroon4"
-msgstr "Kanstanj4"
+msgstr "Rödbrun4"
 
 #: lib/latexcolors:4240
 msgid "Maroon0"
-msgstr "Kanstanj0"
+msgstr "Rödbrun0"
 
 #: lib/latexcolors:4248
 msgid "VioletRed1"
@@ -24609,19 +24606,19 @@ msgstr "Magenta4"
 
 #: lib/latexcolors:4312
 msgid "Orchid1"
-msgstr "Orkide1"
+msgstr "Orkidé1"
 
 #: lib/latexcolors:4320
 msgid "Orchid2"
-msgstr "Orkide2"
+msgstr "Orkidé2"
 
 #: lib/latexcolors:4328
 msgid "Orchid3"
-msgstr "Orkide3"
+msgstr "Orkidé3"
 
 #: lib/latexcolors:4336
 msgid "Orchid4"
-msgstr "Orkide4"
+msgstr "Orkidé4"
 
 #: lib/latexcolors:4344
 msgid "Plum1"
@@ -24641,71 +24638,71 @@ msgstr "Plommon4"
 
 #: lib/latexcolors:4376
 msgid "MediumOrchid1"
-msgstr "Mellanorkide1"
+msgstr "Magenta1"
 
 #: lib/latexcolors:4384
 msgid "MediumOrchid2"
-msgstr "Mellanorkide2"
+msgstr "Mellanorkidé2"
 
 #: lib/latexcolors:4392
 msgid "MediumOrchid3"
-msgstr "Mellanorkide3"
+msgstr "Mellanorkidé3"
 
 #: lib/latexcolors:4400
 msgid "MediumOrchid4"
-msgstr "Mellanorkide4"
+msgstr "Mellanorkidé4"
 
 #: lib/latexcolors:4408
 msgid "DarkOrchid1"
-msgstr "Mörkorkide1"
+msgstr "Mörkorkidé1"
 
 #: lib/latexcolors:4416
 msgid "DarkOrchid2"
-msgstr "Mörkorkide2"
+msgstr "Mörkorkidé2"
 
 #: lib/latexcolors:4424
 msgid "DarkOrchid3"
-msgstr "Mörkorkide3"
+msgstr "Mörkorkidé3"
 
 #: lib/latexcolors:4432
 msgid "DarkOrchid4"
-msgstr "Mörkorkide4"
+msgstr "Mörkorkidé4"
 
 #: lib/latexcolors:4440
 msgid "Purple0"
-msgstr "Lila0"
+msgstr "Purpur0"
 
 #: lib/latexcolors:4449
 msgid "Purple1"
-msgstr "Lila1"
+msgstr "Purpur1"
 
 #: lib/latexcolors:4457
 msgid "Purple2"
-msgstr "Llila2"
+msgstr "Purpur2"
 
 #: lib/latexcolors:4465
 msgid "Purple3"
-msgstr "Lila3"
+msgstr "Purpur3"
 
 #: lib/latexcolors:4473
 msgid "Purple4"
-msgstr "Lila4"
+msgstr "Purpur4"
 
 #: lib/latexcolors:4481
 msgid "MediumPurple1"
-msgstr "Mellanlila1"
+msgstr "Mellanpurpur1"
 
 #: lib/latexcolors:4489
 msgid "MediumPurple2"
-msgstr "Mellanlila2"
+msgstr "Mellanpurpur2"
 
 #: lib/latexcolors:4497
 msgid "MediumPurple3"
-msgstr "Mellanlila3"
+msgstr "Mellanpurpur3"
 
 #: lib/latexcolors:4505
 msgid "MediumPurple4"
-msgstr "Mellanlila4"
+msgstr "Mellanpurpur4"
 
 #: lib/latexcolors:4513
 msgid "Thistle1"
@@ -25580,7 +25577,7 @@ msgstr "<Sida>"
 
 #: lib/ui/stdcontext.inc:99 lib/ui/stdcontext.inc:121 lib/ui/stdcontext.inc:731
 msgid "p. <Page>|."
-msgstr "s.<Sida>|."
+msgstr "s. <Sida>|."
 
 #: lib/ui/stdcontext.inc:100 lib/ui/stdcontext.inc:122
 #: lib/ui/stdcontext.inc:732
@@ -26249,7 +26246,7 @@ msgstr "Infoga referens vid markörens position|I"
 #: lib/ui/stdcontext.inc:592 lib/ui/stdcontext.inc:601
 #: lib/ui/stdcontext.inc:619 lib/ui/stdcontext.inc:747
 msgid "Insert Cross-Reference to this Item|C"
-msgstr "Infoga korsreferens till denna post|C"
+msgstr "Infoga korsreferens till detta objekt|C"
 
 #: lib/ui/stdcontext.inc:642
 msgid "Insert Copy at Cursor Position|I"
@@ -26301,7 +26298,7 @@ msgstr "Infoga sorteringsnyckel|k"
 
 #: lib/ui/stdcontext.inc:670
 msgid "Insert See Reference|cf"
-msgstr "Infoga Se referens|cf"
+msgstr "Infoga se referens|cf"
 
 #: lib/ui/stdcontext.inc:671
 msgid "Insert See also Reference|a"
@@ -28624,15 +28621,15 @@ msgstr "Inramad text (justerbar)\t\\framebox"
 
 #: lib/ui/stdtoolbars.inc:465
 msgid "Adapting Text (AMS)\t\\text"
-msgstr "Anpassa text (AMS) \t\\text"
+msgstr "Anpassa text (AMS)\t\\text"
 
 #: lib/ui/stdtoolbars.inc:466
 msgid "Roman Text\t\\textrm"
-msgstr "Antikva text\t\\textrm"
+msgstr "Antikvatext\t\\textrm"
 
 #: lib/ui/stdtoolbars.inc:467
 msgid "Normal Font Text\t\\textnormal"
-msgstr "Normal rypsnitt text\t\\textnormal"
+msgstr "Normalt typsnitt text\t\\textnormal"
 
 #: lib/ui/stdtoolbars.inc:468
 msgid "Intertext\t\\intertext"
@@ -29880,11 +29877,11 @@ msgstr "vartriangle"
 
 #: lib/ui/stdtoolbars.inc:823
 msgid "triangledown"
-msgstr "nedåttriangel"
+msgstr "triangledown"
 
 #: lib/ui/stdtoolbars.inc:824
 msgid "square"
-msgstr "fyrkant"
+msgstr "square"
 
 #: lib/ui/stdtoolbars.inc:827
 msgid "CheckedBox"
@@ -29904,11 +29901,11 @@ msgstr "wasylozenge"
 
 #: lib/ui/stdtoolbars.inc:831
 msgid "circledR"
-msgstr "inringadR"
+msgstr "circledR"
 
 #: lib/ui/stdtoolbars.inc:832
 msgid "circledS"
-msgstr "inringadS"
+msgstr "circledS"
 
 #: lib/ui/stdtoolbars.inc:833
 msgid "measuredangle"
@@ -29932,7 +29929,7 @@ msgstr "Finv"
 
 #: lib/ui/stdtoolbars.inc:838
 msgid "Game"
-msgstr "Spel"
+msgstr "Game"
 
 #: lib/ui/stdtoolbars.inc:839
 msgid "Bbbk"
@@ -29964,7 +29961,7 @@ msgstr "blacklozenge"
 
 #: lib/ui/stdtoolbars.inc:847
 msgid "bigstar"
-msgstr "storstjärna"
+msgstr "bigstar"
 
 #: lib/ui/stdtoolbars.inc:848
 msgid "sphericalangle"
@@ -29988,7 +29985,7 @@ msgstr "diagdown"
 
 #: lib/ui/stdtoolbars.inc:853
 msgid "lightning"
-msgstr "blixt"
+msgstr "lightning"
 
 #: lib/ui/stdtoolbars.inc:854
 msgid "varcopyright"
@@ -30048,15 +30045,15 @@ msgstr "leadsto"
 
 #: lib/ui/stdtoolbars.inc:876
 msgid "Leftcircle"
-msgstr "Vänstercirkel"
+msgstr "Leftcircle"
 
 #: lib/ui/stdtoolbars.inc:877
 msgid "Rightcircle"
-msgstr "Högercirkel"
+msgstr "Rightcircle"
 
 #: lib/ui/stdtoolbars.inc:878
 msgid "CIRCLE"
-msgstr "CIRKEL"
+msgstr "CIRCLE"
 
 #: lib/ui/stdtoolbars.inc:879
 msgid "LEFTCIRCLE"
@@ -30148,31 +30145,31 @@ msgstr "checkmark"
 
 #: lib/ui/stdtoolbars.inc:905
 msgid "eighthnote"
-msgstr "åttondelsnot"
+msgstr "eighthnote"
 
 #: lib/ui/stdtoolbars.inc:906
 msgid "quarternote"
-msgstr "kvartsnot"
+msgstr "quarternote"
 
 #: lib/ui/stdtoolbars.inc:907
 msgid "halfnote"
-msgstr "halvnot"
+msgstr "halfnote"
 
 #: lib/ui/stdtoolbars.inc:908
 msgid "fullnote"
-msgstr "helnot"
+msgstr "fullnote"
 
 #: lib/ui/stdtoolbars.inc:909
 msgid "twonotes"
-msgstr "dubbelnot"
+msgstr "twonotes"
 
 #: lib/ui/stdtoolbars.inc:910
 msgid "female"
-msgstr "kvinna"
+msgstr "female"
 
 #: lib/ui/stdtoolbars.inc:911
 msgid "male"
-msgstr "man"
+msgstr "male"
 
 #: lib/ui/stdtoolbars.inc:912
 msgid "vernal"
@@ -30188,7 +30185,7 @@ msgstr "descnode"
 
 #: lib/ui/stdtoolbars.inc:915
 msgid "fullmoon"
-msgstr "fullmåne"
+msgstr "fullmoon"
 
 #: lib/ui/stdtoolbars.inc:916
 msgid "newmoon"
@@ -30208,7 +30205,7 @@ msgstr "astrosun"
 
 #: lib/ui/stdtoolbars.inc:920
 msgid "mercury"
-msgstr "merkurius"
+msgstr "mercury"
 
 #: lib/ui/stdtoolbars.inc:921
 msgid "venus"
@@ -30216,7 +30213,7 @@ msgstr "venus"
 
 #: lib/ui/stdtoolbars.inc:922
 msgid "earth"
-msgstr "jorden"
+msgstr "earth"
 
 #: lib/ui/stdtoolbars.inc:923
 msgid "mars"
@@ -30228,7 +30225,7 @@ msgstr "jupiter"
 
 #: lib/ui/stdtoolbars.inc:925
 msgid "saturn"
-msgstr "saturnus"
+msgstr "saturn"
 
 #: lib/ui/stdtoolbars.inc:926
 msgid "uranus"
@@ -30236,7 +30233,7 @@ msgstr "uranus"
 
 #: lib/ui/stdtoolbars.inc:927
 msgid "neptune"
-msgstr "neptunus"
+msgstr "neptune"
 
 #: lib/ui/stdtoolbars.inc:928
 msgid "pluto"
@@ -33362,8 +33359,8 @@ msgid ""
 "You can find the converted file at %2$s while LyX is running."
 msgstr ""
 "Den konverterade versionen av %1$s till aktuellt LyX-format avslutades "
-"oväntat, vilket innebär att den förmodligen är skadad.\n"
-"Du kan hitta den konverterade filen i %2$s medan LyX körs."
+"oväntat, vilket innebär att den troligen är skadad.\n"
+"Du hittar den konverterade filen på %2$s medan LyX körs."
 
 #: src/Buffer.cpp:1284 src/Buffer.cpp:1355
 msgid "Document format failure"
@@ -33968,8 +33965,8 @@ msgid ""
 msgstr ""
 "Filen\n"
 "  %1$s\n"
-"har tagits bort från disken\n"
-"Den kommer nu att markeras som ändrad."
+"har tagits bort från disken!\n"
+"Den kommer att markeras som modifierad."
 
 #: src/BufferParams.cpp:543
 msgid ""
@@ -34621,19 +34618,19 @@ msgstr "vald text"
 
 #: src/Color.cpp:269
 msgid "preedit focus background"
-msgstr "förredigeringsfokusbakgrund"
+msgstr "förredigera fokusbakgrund"
 
 #: src/Color.cpp:270
 msgid "preedit focus text"
-msgstr "förredigeringsfokustext"
+msgstr "förredigera fokustext"
 
 #: src/Color.cpp:271
 msgid "preedit background"
-msgstr "förredigeringsbakgrund"
+msgstr "förredigera bakgrund"
 
 #: src/Color.cpp:272
 msgid "preedit text"
-msgstr "förredigeringstext"
+msgstr "förredigera text"
 
 #: src/Color.cpp:273
 msgid "LaTeX text"
@@ -35494,7 +35491,7 @@ msgstr "Kan inte redigera fil"
 
 #: src/Format.cpp:736
 msgid "LinkBack files can only be edited on macOS."
-msgstr "LinkBack-filer kan bara redigeras på macOS."
+msgstr "LinkBack-filer kan endast redigeras på macOS."
 
 #: src/Format.cpp:749
 #, c-format
@@ -36110,7 +36107,7 @@ msgstr "Använd Apple-tangent som Meta och Control-tangent som Ctrl."
 
 #: src/LyXRC.cpp:3253
 msgid "Use the macOS conventions for cursor movement"
-msgstr "Använd macOS-konventionerna för markörrörelse"
+msgstr "Använd macOS-konventioner för markörförflyttning"
 
 #: src/LyXRC.cpp:3257
 msgid ""
@@ -36790,12 +36787,12 @@ msgid ""
 "The layout file %1$s has a version unknown to LyX and could thus not be "
 "converted."
 msgstr ""
-"Layoutfilen %1$s har en version som är okänd för LyX och kunde därför inte "
+"Layoutfilen %1$s har en version okänd för LyX och kunde därför inte "
 "konverteras."
 
 #: src/TextClass.cpp:364 src/TextClass.cpp:394
 msgid "Layout Conversion Error"
-msgstr "Layoutkonverteringsfel"
+msgstr "Fel vid layoutkonvertering"
 
 #: src/TextClass.cpp:395
 msgid ""
@@ -36803,8 +36800,8 @@ msgid ""
 "not be converted.\n"
 "Please check Document > Settings > Local Layouts!"
 msgstr ""
-"En lokal layout för detta dokument har en version som är okänd för LyX och "
-"kunde därför inte konverteras.\n"
+"Den lokala layouten för detta dokument har en version som LyX inte känner "
+"igen och kunde därför inte konverteras.\n"
 "Kontrollera Dokument > Inställningar > Lokala layouter!"
 
 #: src/TextClass.cpp:960
@@ -37691,11 +37688,11 @@ msgstr "Okänd funktion."
 
 #: src/frontends/qt/GuiApplication.cpp:2778
 msgid "partial draw"
-msgstr "delvis ritning"
+msgstr "partiell ritning"
 
 #: src/frontends/qt/GuiApplication.cpp:2781
 msgid "partial draw on backing store"
-msgstr "delvis uttag på stödbutik"
+msgstr "partiell ritning på backup-lagret"
 
 #: src/frontends/qt/GuiApplication.cpp:2784
 msgid "full draw"
@@ -37782,9 +37779,9 @@ msgid ""
 "Insert the author name(s) for the author-number reference here. If you use "
 "an abbreviated list (with `et al.'), the full list can go below."
 msgstr ""
-"Ange författarnamnet/namnen för författar-nummer referensen här. Om du "
-"använder en förkortad lista (med `et al.') kan den fullständiga listan "
-"placeras nedan."
+"Ange författarens/författarnas namn för författarnummerreferensen här. Om du "
+"använder en förkortad lista (med 'et al.') kan den fullständiga listan anges "
+"nedan."
 
 #: src/frontends/qt/GuiBibitem.cpp:64
 msgid ""
@@ -39123,12 +39120,12 @@ msgstr "<b>Obs:</b> Vissa krav för denna modul saknas!"
 
 #: src/frontends/qt/GuiDocument.cpp:5662
 msgid "Color naming failed"
-msgstr "Färgnamngivning misslyckades"
+msgstr "Namngivning av färg misslyckades"
 
 #: src/frontends/qt/GuiDocument.cpp:5663
 #, c-format
 msgid "The color name `%1$s' is already taken."
-msgstr "Färgnamnet `%1$s' är upptaget."
+msgstr "Färgnamnet `%1$s' är upptaget.."
 
 #: src/frontends/qt/GuiDocument.cpp:5724
 msgid "Enter new color name"
@@ -39139,8 +39136,8 @@ msgid ""
 "The color could not be renamed since the new name consists of non-ASCII "
 "characters or blanks."
 msgstr ""
-"Färgnamnet kunde inte bytas namn eftersom det nya namnet består av icke-"
-"ASCII-tecken eller mellanslag."
+"Färgen kunde inte döpas om eftersom det nya namnet består av icke-ASCII-"
+"tecken eller blanksteg."
 
 #: src/frontends/qt/GuiERT.h:33
 msgid "TeX Mode Inset Settings"
@@ -40014,7 +40011,7 @@ msgstr "Nytt temanamn"
 
 #: src/frontends/qt/GuiPrefs.cpp:1489
 msgid "A user color theme with the same name exists."
-msgstr "Det finns ett användarfärgtema med samma namn."
+msgstr "Det finns redan ett användarfärgtema med samma namn."
 
 #: src/frontends/qt/GuiPrefs.cpp:1490
 msgid "Do you want to overwrite the theme?"
@@ -40030,7 +40027,7 @@ msgstr "Markera ett användartema"
 
 #: src/frontends/qt/GuiPrefs.cpp:1658
 msgid "Please select a user theme to remove from the \"Themes\" list menu."
-msgstr "Markera ett användartema att ta bort från listmeyn \"Teman\"."
+msgstr "Markera ett användartema som du vill ta bort från listmenyn \"Teman\"."
 
 #: src/frontends/qt/GuiPrefs.cpp:1670
 msgid "Not a user theme"
@@ -40038,11 +40035,11 @@ msgstr "Inte ett användartema"
 
 #: src/frontends/qt/GuiPrefs.cpp:1671
 msgid "The selected theme is a system theme. It cannot be removed."
-msgstr "Den markerade posten är ett systemtema. Det kan inte tas bort."
+msgstr "Det markerade temat är ett systemtema. Det kan inte tas bort."
 
 #: src/frontends/qt/GuiPrefs.cpp:1681
 msgid "Confirm the removal"
-msgstr "Bekräfta borttagning"
+msgstr "Bekräfta borttagningen"
 
 #: src/frontends/qt/GuiPrefs.cpp:1682
 #, c-format
@@ -40051,7 +40048,7 @@ msgstr "Vill du verkligen ta bort temat \"%1$s\"?"
 
 #: src/frontends/qt/GuiPrefs.cpp:1820
 msgid "&Export..."
-msgstr "&Exporterar ..."
+msgstr "&Exporterar..."
 
 #: src/frontends/qt/GuiPrefs.cpp:1821
 msgid "&Import..."
@@ -40071,11 +40068,11 @@ msgstr "En sådan färg finns inte"
 
 #: src/frontends/qt/GuiPrefs.cpp:2094
 msgid "No[[bookmarks]]"
-msgstr "Inga[[bokmärken]]"
+msgstr "Inga[[bookmarks]]"
 
 #: src/frontends/qt/GuiPrefs.cpp:2095
 msgid "Inline"
-msgstr "Innanför"
+msgstr "Inline"
 
 #: src/frontends/qt/GuiPrefs.cpp:2096
 msgid "In Margin"
@@ -40355,47 +40352,47 @@ msgstr "Identitet"
 
 #: src/frontends/qt/GuiPrefs.h:380
 msgid "Default[[sortkey]]"
-msgstr "Standard[[sorteringsnyckel]]"
+msgstr "Standard[[sortkey]]"
 
 #: src/frontends/qt/GuiPrefs.h:380
 msgid "Default[[guiname]]"
-msgstr "Standard[[guinamn]]"
+msgstr "Standard[[guiname]]"
 
 #: src/frontends/qt/GuiPrefs.h:381
 msgid "Monochrome[[sortkey]]"
-msgstr "Monokrom[[sorteringsnyckel]]"
+msgstr "Monokrom[[sortkey]]"
 
 #: src/frontends/qt/GuiPrefs.h:381
 msgid "Monochrome[[guiname]]"
-msgstr "Monokrom[[guinamn]]"
+msgstr "Monokrom[[guiname]]"
 
 #: src/frontends/qt/GuiPrefs.h:382
 msgid "Solarized[[sortkey]]"
-msgstr "Solariserad[[sorteringsnyckel]]"
+msgstr "Solariserad[[sortkey]]"
 
 #: src/frontends/qt/GuiPrefs.h:382
 msgid "Solarized[[guiname]]"
-msgstr "Solariserad[[guinamn]]"
+msgstr "Solariserad[[guiname]]"
 
 #: src/frontends/qt/GuiPrefs.h:386
 msgid "Light"
-msgstr "Ljust"
+msgstr "Ljus"
 
 #: src/frontends/qt/GuiPrefs.h:386
 msgid "Dark"
-msgstr "Mörkt"
+msgstr "Mörk"
 
 #: src/frontends/qt/GuiPrefs.h:386
 msgid "Object/Element"
-msgstr "Objekt/Element"
+msgstr "Objekt/element"
 
 #: src/frontends/qt/GuiPrintNomencl.cpp:45
 msgid "Longest label width (guessed)"
-msgstr "Längsta etikettbredd (gissad)"
+msgstr "Längsta etikettbredd (uppskattad)"
 
 #: src/frontends/qt/GuiPrintNomencl.cpp:47
 msgid "Longest label width (set)"
-msgstr "Längsta etikettbredd (uppsättning)"
+msgstr "Längsta etikettbredd (inställd)"
 
 #: src/frontends/qt/GuiPrintNomencl.h:40
 msgid "Nomenclature List Settings"
@@ -40460,7 +40457,7 @@ msgstr "lista (1 och 2)"
 
 #: src/frontends/qt/GuiRef.cpp:81
 msgid "range (1 to 2)"
-msgstr "omfång (1 till 2)"
+msgstr "intervall (1 till 2)"
 
 #: src/frontends/qt/GuiRef.cpp:84
 msgid "Update the label list"
@@ -40472,7 +40469,7 @@ msgstr "Inställningen stöds inte!"
 
 #: src/frontends/qt/GuiRef.cpp:242
 msgid "The reference type you selected allows for maximally two target labels."
-msgstr "Den referenstyp du valde tillåter maximalt två måletiketter."
+msgstr "Den referenstyp du valt tillåter maximalt två måletiketter."
 
 #: src/frontends/qt/GuiRef.cpp:462
 msgid "Label creation error!"
@@ -40483,7 +40480,7 @@ msgid ""
 "Could not auto-generate label for this target.\n"
 "Please insert a label manually."
 msgstr ""
-"Det gick inte att generera etiketten automatiskt för detta mål.\n"
+"Det gick inte att generera en etikett automatiskt för detta mål.\n"
 "Infoga en etikett manuellt."
 
 #: src/frontends/qt/GuiRef.cpp:557
@@ -40814,19 +40811,19 @@ msgstr "Halvbredd- och fullbreddsformer"
 
 #: src/frontends/qt/GuiSymbols.cpp:124
 msgid "Linear B Syllabary"
-msgstr "Linear B stavelseskrift"
+msgstr "Linjär B stavelseskrift"
 
 #: src/frontends/qt/GuiSymbols.cpp:125
 msgid "Linear B Ideograms"
-msgstr "Linear B ideogram"
+msgstr "Linjär B ideogram"
 
 #: src/frontends/qt/GuiSymbols.cpp:126
 msgid "Aegean Numbers"
-msgstr "Egeiska siffror"
+msgstr "Egeiska nummer"
 
 #: src/frontends/qt/GuiSymbols.cpp:127
 msgid "Ancient Greek Numbers"
-msgstr "Antika grekiska siffror"
+msgstr "Antika grekiska nummer"
 
 #: src/frontends/qt/GuiSymbols.cpp:128
 msgid "Old Italic"
@@ -40918,7 +40915,8 @@ msgstr "Symboler"
 
 #: src/frontends/qt/GuiTabular.cpp:64
 msgid "Adjust the horizontal overhang of the coloring here if needed."
-msgstr "Justera färgens horisontella överhäng här om det behövs."
+msgstr ""
+"Justera det horisontella överhänget för färgläggningen här om det behövs."
 
 #: src/frontends/qt/GuiTabular.h:48
 msgid "Tabular Settings"
@@ -41078,7 +41076,7 @@ msgstr "Konverteringen avbröts under förhandsgranskning av format: %1$s"
 
 #: src/frontends/qt/GuiView.cpp:1271
 msgid "None[[color]]"
-msgstr "Ingen [[färg]]"
+msgstr "Ingen[[färg]]"
 
 #: src/frontends/qt/GuiView.cpp:1272
 msgid "(Without)[[color]]"
@@ -41745,7 +41743,7 @@ msgstr "Flytta flik till &slutet"
 
 #: src/frontends/qt/GuiWorkArea.cpp:2231
 msgid "Open Enclosing &Directory"
-msgstr "Öppna överlagrande &katalog"
+msgstr "Öppna överor&dnad katalog"
 
 #: src/frontends/qt/GuiWorkArea.cpp:2276
 msgid "<b>The file %1 changed on disk.</b>"
@@ -43594,17 +43592,17 @@ msgstr "text%1$s"
 #: src/insets/InsetRef.cpp:435 src/insets/InsetRef.cpp:609
 #: src/insets/InsetRef.cpp:769 src/insets/InsetRef.cpp:793
 msgid "[[reference 1]] and [[reference2]]"
-msgstr "[[referens 1]] och [[referens 2]]"
+msgstr "[[reference 1]] och [[reference2]]"
 
 #: src/insets/InsetRef.cpp:437 src/insets/InsetRef.cpp:611
 #: src/insets/InsetRef.cpp:771 src/insets/InsetRef.cpp:795
 msgid "[[reference 1, ...]], and [[reference n]]"
-msgstr "[[referens 1, ...]], och [[referens n]]"
+msgstr "[[reference 1, ...]], och [[reference n]]"
 
 #: src/insets/InsetRef.cpp:439 src/insets/InsetRef.cpp:613
 #: src/insets/InsetRef.cpp:773 src/insets/InsetRef.cpp:797
 msgid "[[reference 1]], [[reference2, ...]]"
-msgstr "[[referens 1]], [[referens 2, ...]]"
+msgstr "[[reference 1]], [[reference2, ...]]"
 
 #: src/insets/InsetRef.cpp:454
 msgid "Invalid label!"
@@ -43617,9 +43615,9 @@ msgid ""
 "formatted references with prettyref.\n"
 "You will most likely run into a LaTeX error."
 msgstr ""
-"Etiketten `%1$s' har inget prefix (t.ex. `sec:'), vilket behövs för "
+"Etiketten `%1$s' har inget prefix (t.ex. `sec:'), vilket krävs för "
 "formaterade referenser med prettyref.\n"
-"Du kommer troligtvis att stöta på ett LaTeX-fel."
+"Du kommer troligen att stöta på ett LaTeX-fel."
 
 #: src/insets/InsetRef.cpp:735
 msgid "elsewhere"
@@ -43643,7 +43641,7 @@ msgstr "Sidnummer med prefix"
 
 #: src/insets/InsetRef.cpp:1055
 msgid "PrefPage"
-msgstr "PrefPage"
+msgstr "Försida"
 
 #: src/insets/InsetRef.cpp:1056 src/mathed/InsetMathRef.cpp:413
 msgid "Textual Page Number"
@@ -43692,9 +43690,9 @@ msgid ""
 "(`%2$s')\n"
 "which could not be found. Output will be broken!"
 msgstr ""
-"Etiketten `%1$s' refererar till en extern fil\n"
+"Etiketten `%1$s' hänvisar till en extern fil\n"
 "(`%2$s')\n"
-"som inte kunde hittas. Utdata kommer att vara trasig!"
+"som inte kunde hittas. Utdata kommer att bli felaktig!"
 
 #: src/insets/InsetScript.cpp:327
 msgid "subscript"
@@ -44135,7 +44133,7 @@ msgstr "Sida: "
 
 #: src/mathed/InsetMathRef.cpp:412
 msgid "PrefPage: "
-msgstr "Företalsida: "
+msgstr "Försida: "
 
 #: src/mathed/InsetMathRef.cpp:413
 msgid "TextPage: "
@@ -44581,118 +44579,15 @@ msgstr ""
 msgid "Unknown user"
 msgstr "Okänd användare"
 
-#~ msgid "Click to change the color"
-#~ msgstr "Klicka för att ändra färgen"
-
-#~ msgid "&Change..."
-#~ msgstr "Än&dra..."
-
-#~ msgid "Greyed-out notes:"
-#~ msgstr "Nedtonade noter:"
-
-#~ msgid "Main text:"
-#~ msgstr "Brödtext:"
-
-#~ msgid "C&hange..."
-#~ msgstr "Än&dra..."
-
-#~ msgid "Revert the color to the default"
-#~ msgstr "Återställ färgen till standard"
-
-#~ msgid "Shaded boxes:"
-#~ msgstr "Skuggade rutor:"
-
-#~ msgid "Ch&ange..."
-#~ msgstr "Än&dra..."
-
-#~ msgid "Re&set"
-#~ msgstr "Åter&ställ"
-
-#~ msgid "Chan&ge..."
-#~ msgstr "Än&dra..."
-
-#~ msgid "Search fo&r:"
-#~ msgstr "Sök efte&r:"
-
-#~ msgid "&Use refstyle (not prettyref) for cross-references"
-#~ msgstr "An&vänd refstyle (inte prettyref) för korsreferenser"
-
-#~ msgid "Sy&mbol:"
-#~ msgstr "Sy&mbol:"
-
-#~ msgid "Des&cription:"
-#~ msgstr "Beskrivning:"
-
-#~ msgid "Sort &as:"
-#~ msgstr "Sorter&a som:"
-
-#~ msgid ""
-#~ "Pass content of the `Symbol' and `Description' fields literally to LaTeX. "
-#~ "Check this if you want to enter LaTeX code."
-#~ msgstr ""
-#~ "Skicka innehållet av `Symbol'- och `Beskrivning'-fälten bokstavligen till "
-#~ "LaTeX. Markera detta om du vill ange LaTeX-kod."
-
-#~ msgid "MathML"
-#~ msgstr "MathML"
-
-#~ msgid "Change the selected color"
-#~ msgstr "Byt vald färg"
-
-#~ msgid "A&lter..."
-#~ msgstr "Ändra..."
-
-#~ msgid "Reset the selected color to its original value"
-#~ msgstr "Återställ den valda färgen till dess originalvärde"
-
-#~ msgid "Restore &Default"
-#~ msgstr "Återställ standar&d"
-
-#~ msgid "Reset all colors to their original value"
-#~ msgstr "Återställ alla färger till dess originalvärden"
-
-#~ msgid "Restore A&ll"
-#~ msgstr "Återställ a&lla"
-
-#~ msgid "&Use system colors"
-#~ msgstr "Använd systemfärger"
-
-#~ msgid ""
-#~ "Mac OS X specific setting for use with emacs bindings. Takes effect next "
-#~ "time LyX is launched."
-#~ msgstr ""
-#~ "Specifikt alternativ för Mac OS X för användning med Emacs-bindningar. "
-#~ "Börjar gälla nästa gång LyX startas."
-
-#~ msgid "Sele&cted Label:"
-#~ msgstr "Vald etikett:"
-
-#~ msgid "Select a label from the list above or enter a label manually"
-#~ msgstr "Välj en etikett från listan ovan eller ange en etikett manuellt"
-
-#~ msgid "Plural"
-#~ msgstr "Plural"
-
-#~ msgid "Capitalized"
-#~ msgstr "Kapitaliserad"
-
-#~ msgid "&Search:"
-#~ msgstr "&Sök:"
-
-#~ msgid "Set borders of the current (selected) cell(s)"
-#~ msgstr "Sätt kanter på aktuell (vald) cell(er)"
-
-#~ msgid "T&op of row:"
-#~ msgstr "T&oppen på rad:"
+#, fuzzy
+#~ msgid "Filter colors"
+#~ msgstr "Typsnittsfärg"
 
 #~ msgid "endnote"
 #~ msgstr "slutnot"
 
 #~ msgid "(\\thesection.\\arabic{equation})"
 #~ msgstr "\\thesection.\\arabiska{equation}"
-
-#~ msgid "Hebrew Letter"
-#~ msgstr "Hebreiskt brev"
 
 #~ msgid "(\\arabic{example})"
 #~ msgstr "(\\arabic{example})"
@@ -44703,9 +44598,6 @@ msgstr "Okänd användare"
 #~ msgid "\\theexamplei (\\alph{subexample})"
 #~ msgstr "\\theexamplei (\\alph{subexample})"
 
-#~ msgid "\\theexamplei (\\alph{subexamplei})"
-#~ msgstr "\\theexamplei (\\alph{subexamplei})"
-
 #~ msgid "\\theexamplei (\\alph{subexampleii})"
 #~ msgstr "\\theexamplei (\\alph{subexampleii})"
 
@@ -44715,17 +44607,11 @@ msgstr "Okänd användare"
 #~ msgid "\\theexamplei (\\alph{subexampleiv})"
 #~ msgstr "\\theexamplei (\\alph{subexampleiv})"
 
-#~ msgid "equation \\thechapter.\\arabic{equation}"
-#~ msgstr "equation \\thechapter.\\arabic{equation}"
-
 #~ msgid "(\\roman{enumiii})"
 #~ msgstr "(\\roman{enumiii})"
 
 #~ msgid "(\\Alph{enumiv})"
 #~ msgstr "(\\Alph{enumiv})"
-
-#~ msgid "Equation ##"
-#~ msgstr "Ekvation ##"
 
 #~ msgid "Axiom \\arabic{theorem}"
 #~ msgstr "Axiom \\arabic{theorem}"
@@ -44745,60 +44631,70 @@ msgstr "Okänd användare"
 #~ msgid "Assumption \\arabic{theorem}"
 #~ msgstr "Antagande \\arabic{theorem}"
 
-#~ msgid "Question \\arabic{theorem}"
-#~ msgstr "Fråga \\arabic{theorem}"
-
-#~ msgid "Arabic (ArabTeX)"
-#~ msgstr "Arabiska (ArabTeX)"
-
-#~ msgid "Arabic (Arabi)"
-#~ msgstr "Arabiska (Arabi)"
-
-#~ msgid "Japanese (CJK)"
-#~ msgstr "Japanska (CJK)"
-
-#~ msgid "Scottish"
-#~ msgstr "Skotska"
-
-#~ msgid "Next Cross-Reference|N"
-#~ msgstr "Nästa korsreferens|N"
-
-#~ msgid "Insert See Reference|c"
-#~ msgstr "Infoga se referens|c"
-
-#~ msgid "Nomenclature Entry...|y"
-#~ msgstr "Nomenklaturpost...|y"
-
-#~ msgid "Normal text mode\t\\textrm"
-#~ msgstr "Normalt textläge\t\\textrm"
-
-#~ msgid "OpenDocument (eLyXer)"
-#~ msgstr "OpenDocument (eLyXer)"
-
-#~ msgid "LinkBack files can only be edited on Apple Mac OSX."
-#~ msgstr "LinkBack-filer kan endast redigeras på Apple Mac OS X."
-
-#~ msgid "Use the Mac OS X conventions for cursor movement"
-#~ msgstr "Använd Mac OS X-konventioner för markörförflyttning"
-
 #~ msgid "LaTeX Preamble"
 #~ msgstr "LaTeX-ingress"
-
-#~ msgid "Nomenclature Settings"
-#~ msgstr "Nomenklaturinställningar"
-
-#~ msgid "Longest label width"
-#~ msgstr "Längsta etikettbredd"
-
-#~ msgid "Search and Replace"
-#~ msgstr "Hitta och ersätt"
 
 #, c-format
 #~ msgid "Sub-%1$s"
 #~ msgstr "Under-%1$s"
 
-#~ msgid "Nom: "
-#~ msgstr "Nom: "
+#~ msgid "Search fo&r:"
+#~ msgstr "Sök efte&r:"
+
+#~ msgid "&Search:"
+#~ msgstr "&Sök:"
+
+#~ msgid "Search and Replace"
+#~ msgstr "Hitta och ersätt"
+
+#~ msgid "&Change..."
+#~ msgstr "Än&dra..."
+
+#~ msgid "C&hange..."
+#~ msgstr "Än&dra..."
+
+#~ msgid "Revert the color to the default"
+#~ msgstr "Återställ färgen till standard"
+
+#~ msgid "Ch&ange..."
+#~ msgstr "Än&dra..."
+
+#~ msgid "Re&set"
+#~ msgstr "Åter&ställ"
+
+#~ msgid "Chan&ge..."
+#~ msgstr "Än&dra..."
+
+#~ msgid "&Use refstyle (not prettyref) for cross-references"
+#~ msgstr "An&vänd refstyle (inte prettyref) för korsreferenser"
+
+#~ msgid "A&lter..."
+#~ msgstr "Ändra..."
+
+#~ msgid "Reset the selected color to its original value"
+#~ msgstr "Återställ den valda färgen till dess originalvärde"
+
+#~ msgid "Restore &Default"
+#~ msgstr "Återställ standar&d"
+
+#~ msgid "Restore A&ll"
+#~ msgstr "Återställ a&lla"
+
+#~ msgid "Sy&mbol:"
+#~ msgstr "Sy&mbol:"
+
+#~ msgid "Des&cription:"
+#~ msgstr "Beskrivning:"
+
+#~ msgid "Sort &as:"
+#~ msgstr "Sorter&a som:"
+
+#~ msgid ""
+#~ "Pass content of the `Symbol' and `Description' fields literally to LaTeX. "
+#~ "Check this if you want to enter LaTeX code."
+#~ msgstr ""
+#~ "Skicka innehållet av `Symbol'- och `Beskrivning'-fälten bokstavligen till "
+#~ "LaTeX. Markera detta om du vill ange LaTeX-kod."
 
 #~ msgid "XHTML Output Options"
 #~ msgstr "XHTML-utmatningsalternativ"
@@ -44811,6 +44707,15 @@ msgstr "Okänd användare"
 
 #~ msgid "DocBook Output Options"
 #~ msgstr "DocBook-utmatningsalternativ"
+
+#~ msgid "Hebrew Letter"
+#~ msgstr "Hebreiskt brev"
+
+#~ msgid "Arabic (Arabi)"
+#~ msgstr "Arabiska (Arabi)"
+
+#~ msgid "Japanese (CJK)"
+#~ msgstr "Japanska (CJK)"
 
 #~ msgid "Split Inset|t"
 #~ msgstr "Dela insättning|t"
@@ -44848,6 +44753,9 @@ msgstr "Okänd användare"
 #~ msgid "htm|HTML"
 #~ msgstr "htm|HTML"
 
+#~ msgid "OpenDocument (eLyXer)"
+#~ msgstr "OpenDocument (eLyXer)"
+
 #~ msgid "pdf_tex"
 #~ msgstr "pdf_tex"
 
@@ -44879,6 +44787,9 @@ msgstr "Okänd användare"
 #~ "%1$s: början nåddes vid bakåtsökning.\n"
 #~ "Fortsätt sök från slutet?"
 
+#~ msgid "Nomenclature Settings"
+#~ msgstr "Nomenklaturinställningar"
+
 #~ msgid "Add to personal dictionary|n"
 #~ msgstr "Lägg till i personlig ordlista|n"
 
@@ -44893,6 +44804,9 @@ msgstr "Okänd användare"
 
 #~ msgid "Switch Language...|L"
 #~ msgstr "Byt språk...|L"
+
+#~ msgid "Nom: "
+#~ msgstr "Nom: "
 
 #, fuzzy
 #~ msgid "Library directory"
@@ -45342,9 +45256,6 @@ msgstr "Okänd användare"
 #~ msgid "Natbibapa"
 #~ msgstr "Natbibapa"
 
-#~ msgid "Footnote ##"
-#~ msgstr "Fotnot ##"
-
 #~ msgid "foot"
 #~ msgstr "fot"
 
@@ -45735,9 +45646,6 @@ msgstr "Okänd användare"
 #~ msgid "What?"
 #~ msgstr "Vad?"
 
-#~ msgid "Theorem \\thechapter.\\thetheorem."
-#~ msgstr "Teorem \\thechapter.\\thetheorem."
-
 #~ msgid "Corollary \\thechapter.\\thecorollary."
 #~ msgstr "Korollarium \\thechapter.\\thecorollary."
 
@@ -45767,9 +45675,6 @@ msgstr "Okänd användare"
 
 #~ msgid "Solution \\thechapter.\\thesolution."
 #~ msgstr "Lösning \\thechapter.\\thesolution."
-
-#~ msgid "Remark \\thechapter.\\theremark."
-#~ msgstr "Anmärkning \\thechapter.\\theremark."
 
 #~ msgid "Claim \\thechapter.\\theclaim."
 #~ msgstr "Påstående \\thechapter.\\theclaim."
@@ -45851,9 +45756,6 @@ msgstr "Okänd användare"
 
 #~ msgid "Cross out"
 #~ msgstr "Överstrykning"
-
-#~ msgid "No color"
-#~ msgstr "Ingen färg"
 
 #~ msgid "&Clipping"
 #~ msgstr "&Klippning"
@@ -46267,9 +46169,6 @@ msgstr "Okänd användare"
 
 #~ msgid "Collate copies"
 #~ msgstr "Kollationera kopior"
-
-#~ msgid "&Collate"
-#~ msgstr "Kollationera"
 
 #~ msgid "Send output to the printer"
 #~ msgstr "Skicka utmatning till skrivaren"
@@ -46962,9 +46861,6 @@ msgstr "Okänd användare"
 #~ msgid "Enter the command to load the language package (default: babel)"
 #~ msgstr "Ange kommandot för att ladda språkpaketet (standard: babel)"
 
-#~ msgid "Preface:"
-#~ msgstr "Företal:"
-
 #~ msgid "Contributor \\Roman{svmultlsti}:"
 #~ msgstr "Medarbetare \\Roman{svmultlsti}:"
 
@@ -47037,9 +46933,6 @@ msgstr "Okänd användare"
 
 #~ msgid "Find & Replace...|F"
 #~ msgstr "Hitta & ersätt..."
-
-#~ msgid "Tabular|T"
-#~ msgstr "Tabellarisk|T"
 
 #~ msgid "Thesaurus..."
 #~ msgstr "Synonymordbok..."
@@ -47488,9 +47381,6 @@ msgstr "Okänd användare"
 #~ msgid "Proposition #:"
 #~ msgstr "Proposition #:"
 
-#~ msgid "Criterion #:"
-#~ msgstr "Kriterium #:"
-
 #~ msgid "Definition #:"
 #~ msgstr "Definition #:"
 
@@ -47505,9 +47395,6 @@ msgstr "Okänd användare"
 
 #~ msgid "Note #:"
 #~ msgstr "Not #:"
-
-#~ msgid "Notation #:"
-#~ msgstr "Notation #:"
 
 #~ msgid "Revert to Repository Version|R"
 #~ msgstr "Återgå till förrådsversion|r"
@@ -47645,12 +47532,6 @@ msgstr "Okänd användare"
 #~ msgid "Unknown layout"
 #~ msgstr "Okänd utformning"
 
-#~ msgid "Monochrome"
-#~ msgstr "Monokrom"
-
-#~ msgid "Grayscale"
-#~ msgstr "Gråskala"
-
 #~ msgid "&Display:"
 #~ msgstr "&Visning:"
 
@@ -47701,9 +47582,6 @@ msgstr "Okänd användare"
 
 #~ msgid "&float"
 #~ msgstr "&flotte"
-
-#~ msgid "S&ubfigure"
-#~ msgstr "Underfigur"
 
 #~ msgid "&Shaded"
 #~ msgstr "&Skuggad"
@@ -47870,7 +47748,3 @@ msgstr "Okänd användare"
 
 #~ msgid "&From:"
 #~ msgstr "&Från:"
-
-#, fuzzy
-#~ msgid "Filter colors"
-#~ msgstr "Typsnittsfärg"
