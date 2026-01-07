@@ -432,7 +432,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.4.3\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2025-12-21 22:15+0100\n"
+"POT-Creation-Date: 2026-01-07 14:35-0500\n"
 "PO-Revision-Date: 2025-12-21 17:02+0100\n"
 "Last-Translator: Påvel Nicklasson <pavelnicklasson@bahnhof.se>\n"
 "Language-Team: Swedish <lyx-docs@lists.lyx.org>\n"
@@ -1128,7 +1128,7 @@ msgid "Remove the selected branch"
 msgstr "Ta bort vald gren"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4899 src/Buffer.cpp:4912
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4904 src/Buffer.cpp:4917
 msgid "&Remove"
 msgstr "Ta bo&rt"
 
@@ -1204,18 +1204,18 @@ msgid "Add A&ll"
 msgstr "Lägg till a&lla"
 
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1518
-#: src/Buffer.cpp:4873 src/Buffer.cpp:4983 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/Buffer.cpp:4878 src/Buffer.cpp:4988 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
-#: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4283
-#: src/frontends/qt/GuiPrefs.cpp:4307 src/frontends/qt/GuiView.cpp:3128
-#: src/frontends/qt/GuiView.cpp:3291 src/frontends/qt/GuiView.cpp:3521
-#: src/frontends/qt/GuiView.cpp:3545 src/frontends/qt/GuiView.cpp:3559
-#: src/frontends/qt/GuiView.cpp:3663 src/frontends/qt/GuiView.cpp:3707
-#: src/frontends/qt/GuiView.cpp:3762 src/frontends/qt/GuiView.cpp:3999
-#: src/frontends/qt/GuiView.cpp:4013 src/frontends/qt/GuiView.cpp:4132
-#: src/frontends/qt/GuiView.cpp:4157 src/frontends/qt/GuiView.cpp:4928
-#: src/frontends/qt/GuiView.cpp:4935 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3296 src/frontends/qt/GuiView.cpp:3526
+#: src/frontends/qt/GuiView.cpp:3550 src/frontends/qt/GuiView.cpp:3564
+#: src/frontends/qt/GuiView.cpp:3668 src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3767 src/frontends/qt/GuiView.cpp:4004
+#: src/frontends/qt/GuiView.cpp:4018 src/frontends/qt/GuiView.cpp:4137
+#: src/frontends/qt/GuiView.cpp:4162 src/frontends/qt/GuiView.cpp:4933
+#: src/frontends/qt/GuiView.cpp:4940 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "Avbr&yt"
 
@@ -2788,8 +2788,8 @@ msgstr "Länktyp"
 
 #: src/frontends/qt/ui/HyperlinkUi.ui:136
 msgid ""
-"Link to the web or any other target with an \"authority\" component (i."
-"e., :// in the URI)"
+"Link to the web or any other target with an \"authority\" component "
+"(i.e., :// in the URI)"
 msgstr ""
 "Länk till Nätet eller något annat mål med en \"auktoritets\" komponent (t. "
 "ex. , :// i URI:n)"
@@ -4033,11 +4033,11 @@ msgstr "mml"
 
 #: src/frontends/qt/ui/OutputUi.ui:604 src/frontends/qt/ui/OutputUi.ui:622
 msgid ""
-"Scaling factor for images that are generated for some LaTeX constructs (e."
-"g., math formulae) in non-LaTeX output."
+"Scaling factor for images that are generated for some LaTeX constructs "
+"(e.g., math formulae) in non-LaTeX output."
 msgstr ""
-"Skalningsfaktor för bilder som genereras för vissa LaTeX-konstruktioner (t."
-"ex. matematiska formler) i icke-LaTeX-utdata."
+"Skalningsfaktor för bilder som genereras för vissa LaTeX-konstruktioner "
+"(t.ex. matematiska formler) i icke-LaTeX-utdata."
 
 #: src/frontends/qt/ui/OutputUi.ui:607
 msgid "Scaling of generated &images:"
@@ -4473,8 +4473,8 @@ msgstr "Ta bort ett markerat färgtema"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:479
 #: src/frontends/qt/ui/PrefConvertersUi.ui:300
-#: src/frontends/qt/ui/PrefShortcutsUi.ui:48 src/frontends/qt/GuiPrefs.cpp:4021
-#: src/frontends/qt/GuiPrefs.cpp:4107
+#: src/frontends/qt/ui/PrefShortcutsUi.ui:48 src/frontends/qt/GuiPrefs.cpp:4024
+#: src/frontends/qt/GuiPrefs.cpp:4110
 msgid "Remo&ve"
 msgstr "Ta bort"
 
@@ -4820,9 +4820,9 @@ msgid ""
 "document. This allows moving the document elsewhere and still finding the "
 "included files."
 msgstr ""
-"Om denna är markerad så kommer dokumentets sökväg att sparas i dokumentet."
-"Detta tillåter dokumentet att flyttas annanstans och fortfarande hitta de "
-"inkluderade filerna."
+"Om denna är markerad så kommer dokumentets sökväg att sparas i "
+"dokumentet.Detta tillåter dokumentet att flyttas annanstans och fortfarande "
+"hitta de inkluderade filerna."
 
 #: src/frontends/qt/ui/PrefDocHandlingUi.ui:161
 msgid "Save the &document directory path"
@@ -7010,8 +7010,8 @@ msgstr "Endast kropp"
 msgid "Select the output format"
 msgstr "Välj utmatningsformat"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4157
-#: src/frontends/qt/GuiView.cpp:4928
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4162
+#: src/frontends/qt/GuiView.cpp:4933
 msgid "&Reload"
 msgstr "Ladda om"
 
@@ -16224,9 +16224,9 @@ msgid ""
 "it depends on R >= 2.14.1. For more info see http://yihui.name/knitr"
 msgstr ""
 "Använder knitr-paketet i R för dynamisk rapportgenerering. Detta R-paket "
-"måste vara installerad för denna modul att fungera: install."
-"packages('knitr'). Notera att det beror på R >= 2.14.1. För mer information "
-"se http://yihui.name/knitr"
+"måste vara installerad för denna modul att fungera: "
+"install.packages('knitr'). Notera att det beror på R >= 2.14.1. För mer "
+"information se http://yihui.name/knitr"
 
 #: lib/layouts/knitr.module:14 lib/layouts/litinsets.inc:12
 #: lib/layouts/sweave.module:14
@@ -22310,280 +22310,280 @@ msgstr "Georgiska"
 msgid "German (old spelling)"
 msgstr "Tyska (gammal stavning)"
 
-#: lib/languages:816 lib/examples/Articles:0
+#: lib/languages:820 lib/examples/Articles:0
 msgid "German"
 msgstr "Tyska"
 
-#: lib/languages:835
+#: lib/languages:839
 msgid "German (Switzerland)"
 msgstr "Tyska (Schweiz)"
 
-#: lib/languages:852
+#: lib/languages:856
 msgid "German (Switzerland, old spelling)"
 msgstr "Tyska (Schweiz, gammal stavning)"
 
-#: lib/languages:866 lib/ui/stdtoolbars.inc:229 lib/ui/stdtoolbars.inc:651
+#: lib/languages:870 lib/ui/stdtoolbars.inc:229 lib/ui/stdtoolbars.inc:651
 #: src/frontends/qt/GuiSymbols.cpp:61
 msgid "Greek"
 msgstr "Grekiska"
 
-#: lib/languages:883
+#: lib/languages:887
 msgid "Greek (polytonic)"
 msgstr "Grekiska (polytonisk)"
 
-#: lib/languages:899 src/frontends/qt/GuiSymbols.cpp:64
+#: lib/languages:903 src/frontends/qt/GuiSymbols.cpp:64
 msgid "Hebrew"
 msgstr "Hebreiska"
 
-#: lib/languages:916
+#: lib/languages:920
 msgid "Hindi"
 msgstr "Hindi"
 
-#: lib/languages:927
+#: lib/languages:931
 msgid "Icelandic"
 msgstr "Isländska"
 
-#: lib/languages:942
+#: lib/languages:946
 msgid "Interlingua"
 msgstr "Interlingua"
 
-#: lib/languages:954
+#: lib/languages:958
 msgid "Irish"
 msgstr "Irländska"
 
-#: lib/languages:966
+#: lib/languages:970
 msgid "Italian"
 msgstr "Italienska"
 
-#: lib/languages:981
+#: lib/languages:985
 msgid "Japanese"
 msgstr "Japanska"
 
-#: lib/languages:998
+#: lib/languages:1002
 msgid "Japanese (CJK, only with TeX fonts)"
 msgstr "Japanska (CJK, endast med TeX-typsnitt)"
 
-#: lib/languages:1009 src/frontends/qt/GuiSymbols.cpp:73
+#: lib/languages:1013 src/frontends/qt/GuiSymbols.cpp:73
 msgid "Kannada"
 msgstr "Kannada"
 
-#: lib/languages:1020
+#: lib/languages:1024
 msgid "Kazakh"
 msgstr "Kazakiska"
 
-#: lib/languages:1030
+#: lib/languages:1034
 msgid "Khmer"
 msgstr "Khmer"
 
-#: lib/languages:1040
+#: lib/languages:1044
 msgid "Korean"
 msgstr "Koreanska"
 
-#: lib/languages:1062
+#: lib/languages:1066
 msgid "Kurdish (Kurmanji)"
 msgstr "Kurdiska (Kurmanji)"
 
-#: lib/languages:1076
+#: lib/languages:1080
 msgid "Kurdish (Sorani)"
 msgstr "Kurdiska (Sorani)"
 
-#: lib/languages:1090 src/frontends/qt/GuiSymbols.cpp:76
+#: lib/languages:1094 src/frontends/qt/GuiSymbols.cpp:76
 msgid "Lao"
 msgstr "Laotiska"
 
-#: lib/languages:1103
+#: lib/languages:1107
 msgid "Latin (Modern)"
 msgstr "Latin (modern)"
 
-#: lib/languages:1116
+#: lib/languages:1120
 msgid "Latin (Classic)"
 msgstr "Latin (klassisk)"
 
-#: lib/languages:1129
+#: lib/languages:1133
 msgid "Latin (Ecclesiastic)"
 msgstr "Latin (kyrklig)"
 
-#: lib/languages:1142
+#: lib/languages:1146
 msgid "Latin (Medieval)"
 msgstr "Latin (medeltida)"
 
-#: lib/languages:1159
+#: lib/languages:1163
 msgid "Latvian"
 msgstr "Lettiska"
 
-#: lib/languages:1174
+#: lib/languages:1178
 msgid "Lithuanian"
 msgstr "Litauiska"
 
-#: lib/languages:1206
+#: lib/languages:1210
 msgid "Lower Sorbian"
 msgstr "Lågsorbiska"
 
-#: lib/languages:1219
+#: lib/languages:1223
 msgid "Hungarian"
 msgstr "Ungerska"
 
-#: lib/languages:1233
+#: lib/languages:1237
 msgid "Macedonian"
 msgstr "Makedonska"
 
-#: lib/languages:1246 src/frontends/qt/GuiSymbols.cpp:74
+#: lib/languages:1250 src/frontends/qt/GuiSymbols.cpp:74
 msgid "Malayalam"
 msgstr "Malayalam"
 
-#: lib/languages:1257
+#: lib/languages:1261
 msgid "Marathi"
 msgstr "Marathi"
 
-#: lib/languages:1269
+#: lib/languages:1273
 msgid "Mongolian"
 msgstr "Mongoliska"
 
-#: lib/languages:1281
+#: lib/languages:1285
 msgid "English (New Zealand)"
 msgstr "Engelska (Nya Zeeland)"
 
-#: lib/languages:1294
+#: lib/languages:1298
 msgid "N'Ko"
 msgstr "N'Ko"
 
-#: lib/languages:1307
+#: lib/languages:1311
 msgid "Norwegian (Bokmaal)"
 msgstr "Norska (Bokmål)"
 
-#: lib/languages:1321
+#: lib/languages:1325
 msgid "Norwegian (Nynorsk)"
 msgstr "Norska (Nynorsk)"
 
-#: lib/languages:1335
+#: lib/languages:1339
 msgid "Occitan"
 msgstr "Occitanska"
 
-#: lib/languages:1345
+#: lib/languages:1349
 msgid "Odia"
 msgstr "Odia"
 
-#: lib/languages:1357
+#: lib/languages:1361
 msgid "Russian (Petrine orthography)"
 msgstr "Ryska (Petrinsk ortografi)"
 
-#: lib/languages:1372
+#: lib/languages:1376
 msgid "Piedmontese"
 msgstr "Piemontesiska"
 
-#: lib/languages:1384
+#: lib/languages:1388
 msgid "Polish"
 msgstr "Polska"
 
-#: lib/languages:1397
+#: lib/languages:1401
 msgid "Portuguese"
 msgstr "Portugisiska"
 
-#: lib/languages:1411
+#: lib/languages:1415
 msgid "Punjabi"
 msgstr "Punjabiska"
 
-#: lib/languages:1421
+#: lib/languages:1425
 msgid "Romanian"
 msgstr "Rumänska"
 
-#: lib/languages:1434
+#: lib/languages:1438
 msgid "Romansh"
 msgstr "Rätoromanska"
 
-#: lib/languages:1446
+#: lib/languages:1450
 msgid "Russian"
 msgstr "Ryska"
 
-#: lib/languages:1463
+#: lib/languages:1467
 msgid "North Sami"
 msgstr "Nordsamiska"
 
-#: lib/languages:1473
+#: lib/languages:1477
 msgid "Sanskrit"
 msgstr "Sanskrit"
 
-#: lib/languages:1485
+#: lib/languages:1489
 msgid "Scottish Gaelic"
 msgstr "Skotsk gaeliska"
 
-#: lib/languages:1502
+#: lib/languages:1506
 msgid "Serbian"
 msgstr "Serbiska"
 
-#: lib/languages:1520
+#: lib/languages:1524
 msgid "Serbian (Latin)"
 msgstr "Serbiska (Latin)"
 
-#: lib/languages:1534
+#: lib/languages:1538
 msgid "Slovak"
 msgstr "Slovakiska"
 
-#: lib/languages:1549
+#: lib/languages:1553
 msgid "Slovene"
 msgstr "Slovenska"
 
-#: lib/languages:1561
+#: lib/languages:1565
 msgid "Spanish"
 msgstr "Spanska"
 
-#: lib/languages:1578
+#: lib/languages:1582
 msgid "Spanish (Mexico)"
 msgstr "Spanska (Mexiko)"
 
-#: lib/languages:1592
+#: lib/languages:1596
 msgid "Swedish"
 msgstr "Svenska"
 
-#: lib/languages:1605
+#: lib/languages:1609
 msgid "Syriac"
 msgstr "Syriska"
 
-#: lib/languages:1616 src/frontends/qt/GuiSymbols.cpp:71
+#: lib/languages:1620 src/frontends/qt/GuiSymbols.cpp:71
 msgid "Tamil"
 msgstr "Tamil"
 
-#: lib/languages:1626 src/frontends/qt/GuiSymbols.cpp:72
+#: lib/languages:1630 src/frontends/qt/GuiSymbols.cpp:72
 msgid "Telugu"
 msgstr "Telugu"
 
-#: lib/languages:1638 src/frontends/qt/GuiSymbols.cpp:75
+#: lib/languages:1642 src/frontends/qt/GuiSymbols.cpp:75
 msgid "Thai"
 msgstr "Thailändska"
 
-#: lib/languages:1681 src/frontends/qt/GuiSymbols.cpp:77
+#: lib/languages:1685 src/frontends/qt/GuiSymbols.cpp:77
 msgid "Tibetan"
 msgstr "Tibetanska"
 
-#: lib/languages:1690
+#: lib/languages:1694
 msgid "Turkish"
 msgstr "Turkiska"
 
-#: lib/languages:1706
+#: lib/languages:1710
 msgid "Turkmen"
 msgstr "Turkmeniska"
 
-#: lib/languages:1717
+#: lib/languages:1721
 msgid "Ukrainian"
 msgstr "Ukrainska"
 
-#: lib/languages:1731
+#: lib/languages:1735
 msgid "Upper Sorbian"
 msgstr "Högsorbiska"
 
-#: lib/languages:1744
+#: lib/languages:1748
 msgid "Urdu"
 msgstr "Urdu"
 
-#: lib/languages:1755
+#: lib/languages:1759
 msgid "Uyghur"
 msgstr "Uguriska"
 
-#: lib/languages:1768
+#: lib/languages:1772
 msgid "Vietnamese"
 msgstr "Vietnamesiska"
 
-#: lib/languages:1781
+#: lib/languages:1785
 msgid "Welsh"
 msgstr "Kymriska"
 
@@ -32867,7 +32867,7 @@ msgstr "MS Word Office Open XML|O"
 msgid "Table (CSV)"
 msgstr "Tabell (CSV)"
 
-#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1946
+#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1951
 #: src/mathed/InsetMathMacroTemplate.cpp:548
 msgid "LyX"
 msgstr "LyX"
@@ -32986,16 +32986,28 @@ msgid "External Material"
 msgstr "Externt material"
 
 #: lib/examples/Articles:0
-msgid "XY-Figure"
-msgstr "XY-figur"
+msgid "Feynman Diagrams"
+msgstr "Feynman-diagram"
+
+#: lib/examples/Articles:0
+msgid "Instant Preview"
+msgstr "Direktförhandsgranskning"
+
+#: lib/examples/Articles:0
+msgid "Itemize Bullets"
+msgstr "Punktlista"
+
+#: lib/examples/Articles:0
+msgid "Minted File Listing"
+msgstr "Präglad fillista"
 
 #: lib/examples/Articles:0
 msgid "Minted Listings"
 msgstr "Präglade listor"
 
 #: lib/examples/Articles:0
-msgid "Instant Preview"
-msgstr "Direktförhandsgranskning"
+msgid "XY-Figure"
+msgstr "XY-figur"
 
 #: lib/examples/Articles:0
 msgid "XY-Pic"
@@ -33006,44 +33018,28 @@ msgid "Computer Algebra Systems"
 msgstr "Datoralgebrasystem"
 
 #: lib/examples/Articles:0
-msgid "Minted File Listing"
-msgstr "Präglad fillista"
-
-#: lib/examples/Articles:0
-msgid "Itemize Bullets"
-msgstr "Punktlista"
-
-#: lib/examples/Articles:0
-msgid "Feynman Diagrams"
-msgstr "Feynman-diagram"
-
-#: lib/examples/Articles:0
 msgid "Graphics and Insets"
 msgstr "Grafik och insättningar"
-
-#: lib/examples/Articles:0
-msgid "Mixing Japanese with other Languages (with CJKutf8)"
-msgstr "Blanda japanska med andra språk (med CJKutf8)"
 
 #: lib/examples/Articles:0
 msgid "Localization Test (for Developers)"
 msgstr "Lokaliseringstest (för utvecklare)"
 
 #: lib/examples/Articles:0
-msgid "Writing Armenian"
-msgstr "Skriva armeniska"
+msgid "Mixing Japanese with other Languages (with CJKutf8)"
+msgstr "Blanda japanska med andra språk (med CJKutf8)"
 
 #: lib/examples/Articles:0
 msgid "Mixing Japanese with other Languages (with platex)"
 msgstr "Blanda japanska med andra språk (med platex)"
 
 #: lib/examples/Articles:0
-msgid "Language Support"
-msgstr "Språkstöd"
+msgid "Writing Armenian"
+msgstr "Skriva armeniska"
 
 #: lib/examples/Articles:0
-msgid "Serial Letter 3"
-msgstr "Seriebrev 3"
+msgid "Language Support"
+msgstr "Språkstöd"
 
 #: lib/examples/Articles:0
 msgid "Serial Letter 1"
@@ -33054,16 +33050,20 @@ msgid "Serial Letter 2"
 msgstr "Seriebrev 2"
 
 #: lib/examples/Articles:0
+msgid "Serial Letter 3"
+msgstr "Seriebrev 3"
+
+#: lib/examples/Articles:0
+msgid "Hazard and Precautionary Statements"
+msgstr "Faro- och skyddsangivelser"
+
+#: lib/examples/Articles:0
 msgid "LilyPond Book"
 msgstr "LilyPond-bok"
 
 #: lib/examples/Articles:0
 msgid "Multilingual Captions"
 msgstr "Flerspråkiga bildtexter"
-
-#: lib/examples/Articles:0
-msgid "Hazard and Precautionary Statements"
-msgstr "Faro- och skyddsangivelser"
 
 #: lib/examples/Articles:0
 msgid "Noweb2LyX"
@@ -33078,16 +33078,16 @@ msgid "Modules"
 msgstr "Moduler"
 
 #: lib/examples/Articles:0
-msgid "Foils Landslide"
-msgstr "Foils Landslide"
+msgid "Beamer (Complex)"
+msgstr "Beamer (komplex)"
 
 #: lib/examples/Articles:0
 msgid "Foils"
 msgstr "Foils"
 
 #: lib/examples/Articles:0
-msgid "Beamer (Complex)"
-msgstr "Beamer (komplex)"
+msgid "Foils Landslide"
+msgstr "Foils Landslide"
 
 #: lib/examples/Articles:0
 msgid "Welcome"
@@ -33098,12 +33098,8 @@ msgid "Writing Korean with CJK-ko"
 msgstr "Skriva koreanska med CJK-ko"
 
 #: lib/examples/Articles:0
-msgid "Mathematical Monthly"
-msgstr "Mathematical Monthly"
-
-#: lib/examples/Articles:0
-msgid "Springers Global Journal Template (V. 3)"
-msgstr "Springers Global Journal-mall (V. 3)"
+msgid "Hebrew Article (KOMA-Script)"
+msgstr "Hebreisk artikel (Koma-script)"
 
 #: lib/examples/Articles:0
 msgid "IEEE Transactions Conference"
@@ -33114,68 +33110,68 @@ msgid "IEEE Transactions Journal"
 msgstr "IEEE Transactions Tidskrift"
 
 #: lib/examples/Articles:0
-msgid "Hebrew Article (KOMA-Script)"
-msgstr "Hebreisk artikel (Koma-script)"
+msgid "Mathematical Monthly"
+msgstr "Mathematical Monthly"
+
+#: lib/examples/Articles:0
+msgid "Springers Global Journal Template (V. 3)"
+msgstr "Springers Global Journal-mall (V. 3)"
 
 #: lib/examples/Articles:0
 msgid "00 Main File"
 msgstr "00 Huvudfil"
 
 #: lib/examples/Articles:0
-msgid "02 Foreword"
-msgstr "02 Förord"
-
-#: lib/examples/Articles:0
-msgid "10 Glossary"
-msgstr "10 Ordlista"
-
-#: lib/examples/Articles:0
-msgid "09 Appendix"
-msgstr "09 Bilaga"
-
-#: lib/examples/Articles:0
-msgid "11 References"
-msgstr "11 Referenser"
-
-#: lib/examples/Articles:0
-msgid "04 Acknowledgements"
-msgstr "04 Tackord"
-
-#: lib/examples/Articles:0
-msgid "08 Author"
-msgstr "08 Författare"
-
-#: lib/examples/Articles:0
-msgid "06 Acronym"
-msgstr "06 Förkortningar"
-
-#: lib/examples/Articles:0
 msgid "01 Dedication"
 msgstr "01 Dedikation"
+
+#: lib/examples/Articles:0
+msgid "02 Foreword"
+msgstr "02 Förord"
 
 #: lib/examples/Articles:0
 msgid "03 Preface"
 msgstr "03 Företal"
 
 #: lib/examples/Articles:0
-msgid "07 Part"
-msgstr "07 Del"
+msgid "04 Acknowledgements"
+msgstr "04 Tackord"
 
 #: lib/examples/Articles:0
 msgid "05 Contributor List"
 msgstr "05 Medarbetarlista"
 
 #: lib/examples/Articles:0
-msgid "09 Glossary"
-msgstr "09 Ordlista"
+msgid "06 Acronym"
+msgstr "06 Förkortningar"
 
 #: lib/examples/Articles:0
-msgid "06 Part"
-msgstr "06 Del"
+msgid "07 Part"
+msgstr "07 Del"
+
+#: lib/examples/Articles:0
+msgid "08 Author"
+msgstr "08 Författare"
+
+#: lib/examples/Articles:0
+msgid "09 Appendix"
+msgstr "09 Bilaga"
+
+#: lib/examples/Articles:0
+msgid "10 Glossary"
+msgstr "10 Ordlista"
+
+#: lib/examples/Articles:0
+msgid "11 References"
+msgstr "11 Referenser"
 
 #: lib/examples/Articles:0
 msgid "05 Acronym"
 msgstr "05 Förkortningar"
+
+#: lib/examples/Articles:0
+msgid "06 Part"
+msgstr "06 Del"
 
 #: lib/examples/Articles:0
 msgid "07 Chapter"
@@ -33186,6 +33182,10 @@ msgid "08 Appendix"
 msgstr "08 Bilaga"
 
 #: lib/examples/Articles:0
+msgid "09 Glossary"
+msgstr "09 Ordlista"
+
+#: lib/examples/Articles:0
 msgid "10 Solutions"
 msgstr "10 Lösningar"
 
@@ -33194,16 +33194,12 @@ msgid "Econometrica"
 msgstr "Econometrica"
 
 #: lib/examples/Articles:0
-msgid "Simple"
-msgstr "Enkelt"
-
-#: lib/examples/Articles:0
 msgid "Colored"
 msgstr "Färgad"
 
 #: lib/examples/Articles:0
-msgid "Main File"
-msgstr "Huvudfil"
+msgid "Simple"
+msgstr "Enkelt"
 
 #: lib/examples/Articles:0
 msgid "Chapter 1"
@@ -33214,6 +33210,10 @@ msgid "Chapter 2"
 msgstr "Kapitel 2"
 
 #: lib/examples/Articles:0
+msgid "Main File"
+msgstr "Huvudfil"
+
+#: lib/examples/Articles:0
 msgid "PhD Thesis"
 msgstr "Doktorsavhandling"
 
@@ -33222,16 +33222,16 @@ msgid "Theses"
 msgstr "Avhandling"
 
 #: lib/examples/Articles:0
-msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
-msgstr "Japansk rapport (standardklass för LuaTeX%2C vertikal skrift)"
+msgid "Japanese Article (Standard Class for LuaTeX%2C vertical Writing)"
+msgstr "Japansk artikel (standardklass för LuaTeX%2C vertikal skrift)"
 
 #: lib/examples/Articles:0
 msgid "Japanese Book (Standard Class for LuaTeX%2C vertical Writing)"
 msgstr "Japansk bok (standardklass för LuaTeX%2C vertikal skrift)"
 
 #: lib/examples/Articles:0
-msgid "Japanese Article (Standard Class for LuaTeX%2C vertical Writing)"
-msgstr "Japansk artikel (standardklass för LuaTeX%2C vertikal skrift)"
+msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
+msgstr "Japansk rapport (standardklass för LuaTeX%2C vertikal skrift)"
 
 #: lib/tabletemplates/Formal_with_Footline.lyx:0
 msgid "Formal with Footline"
@@ -33333,7 +33333,7 @@ msgstr ""
 "LaTeX-ingressen."
 
 #: src/Buffer.cpp:1119 src/BufferParams.cpp:485 src/frontends/qt/GuiLog.cpp:257
-#: src/insets/InsetIndex.cpp:1290
+#: src/insets/InsetIndex.cpp:1292
 msgid "Index"
 msgstr "Index"
 
@@ -33419,7 +33419,7 @@ msgstr ""
 "%1$s är från en nyare version av LyX och lyx2lyx-skriptet misslyckades med "
 "att omvandla den."
 
-#: src/Buffer.cpp:1505 src/Buffer.cpp:4883 src/Buffer.cpp:4992
+#: src/Buffer.cpp:1505 src/Buffer.cpp:4888 src/Buffer.cpp:4997
 msgid "File is read-only"
 msgstr "Filen är skrivskyddad"
 
@@ -33442,8 +33442,8 @@ msgid "Overwrite modified file?"
 msgstr "Skriv över modifierad fil?"
 
 #: src/Buffer.cpp:1518 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3291
-#: src/frontends/qt/GuiView.cpp:3558 src/frontends/qt/GuiView.cpp:3663
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3296
+#: src/frontends/qt/GuiView.cpp:3563 src/frontends/qt/GuiView.cpp:3668
 msgid "&Overwrite"
 msgstr "Skriv över"
 
@@ -33687,7 +33687,7 @@ msgstr "Gren \"%1$s\" finns redan."
 msgid "Error viewing the output file."
 msgstr "Fel vid visning av utmatningsfilen."
 
-#: src/Buffer.cpp:3519 src/frontends/qt/GuiView.cpp:3108
+#: src/Buffer.cpp:3519 src/frontends/qt/GuiView.cpp:3113
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -33728,57 +33728,57 @@ msgstr ""
 "Det finns mellanslag i sökvägarna till dina BibTeX-databaser.\n"
 "BibTeX kommer inte att kunna hitta dem."
 
-#: src/Buffer.cpp:4238
+#: src/Buffer.cpp:4243
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Förhandsgranska källkod för stycke %1$d"
 
-#: src/Buffer.cpp:4243
+#: src/Buffer.cpp:4248
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Förhandsgranska källkod från stycke %1$s till %2$s"
 
-#: src/Buffer.cpp:4301
+#: src/Buffer.cpp:4306
 msgid "Preview source code"
 msgstr "Förhandsgranska källkod"
 
-#: src/Buffer.cpp:4303
+#: src/Buffer.cpp:4308
 msgid "Preview preamble"
 msgstr "Förhandsgranska ingress"
 
-#: src/Buffer.cpp:4305
+#: src/Buffer.cpp:4310
 msgid "Preview body"
 msgstr "Förhandsgranska kropp"
 
-#: src/Buffer.cpp:4321
+#: src/Buffer.cpp:4326
 msgid "Plain text does not have a preamble."
 msgstr "Vanlig text har inte en ingress."
 
-#: src/Buffer.cpp:4465
+#: src/Buffer.cpp:4470
 msgid "Autosaving current document..."
 msgstr "Autosparar aktuellt dokument..."
 
-#: src/Buffer.cpp:4595
+#: src/Buffer.cpp:4600
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Ingen information för att exportera formatet %1$s."
 
-#: src/Buffer.cpp:4599
+#: src/Buffer.cpp:4604
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 "Tips: använd icke-TeX-teckensnitt eller ställ in inmatningskodning till "
 "'%1$s'"
 
-#: src/Buffer.cpp:4601
+#: src/Buffer.cpp:4606
 msgid "Couldn't export file"
 msgstr "Kunde inte exportera fil"
 
-#: src/Buffer.cpp:4669 src/frontends/qt/GuiView.cpp:3264
+#: src/Buffer.cpp:4674 src/frontends/qt/GuiView.cpp:3269
 msgid "File name error"
 msgstr "Filnamnsfel"
 
-#: src/Buffer.cpp:4670
+#: src/Buffer.cpp:4675
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -33791,21 +33791,21 @@ msgstr ""
 "innehåller mellanrum, men din TeX-installation tillåter inte dem. Du bör "
 "spara filen till en katalog vars namn inte innehåller mellanrum."
 
-#: src/Buffer.cpp:4760 src/Buffer.cpp:4790 src/frontends/qt/GuiView.cpp:924
+#: src/Buffer.cpp:4765 src/Buffer.cpp:4795 src/frontends/qt/GuiView.cpp:924
 msgid "Document export cancelled."
 msgstr "Dokumentexport avbruten."
 
-#: src/Buffer.cpp:4793
+#: src/Buffer.cpp:4798
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Dokument exporterat som %1$s till fil `%2$s'"
 
-#: src/Buffer.cpp:4800
+#: src/Buffer.cpp:4805
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Dokument exporterat som %1$s"
 
-#: src/Buffer.cpp:4869
+#: src/Buffer.cpp:4874
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -33816,23 +33816,23 @@ msgstr ""
 "\n"
 "Återhämta nödsparning?"
 
-#: src/Buffer.cpp:4872
+#: src/Buffer.cpp:4877
 msgid "Load emergency save?"
 msgstr "Ladda nödsparning?"
 
-#: src/Buffer.cpp:4873
+#: src/Buffer.cpp:4878
 msgid "&Recover"
 msgstr "Åte&rhämta"
 
-#: src/Buffer.cpp:4873
+#: src/Buffer.cpp:4878
 msgid "&Load Original"
 msgstr "&Ladda original"
 
-#: src/Buffer.cpp:4873
+#: src/Buffer.cpp:4878
 msgid "&Only show difference"
 msgstr "&Visa endast skillnader"
 
-#: src/Buffer.cpp:4884
+#: src/Buffer.cpp:4889
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -33841,15 +33841,15 @@ msgstr ""
 "En nödfil laddades framgångsrikt, men originalfilen %1$s är märkt "
 "skrivskyddad. Vänligen se till att spara dokumentet som en annan fil."
 
-#: src/Buffer.cpp:4891
+#: src/Buffer.cpp:4896
 msgid "Document was successfully recovered."
 msgstr "Dokument återhämtades framgångsrikt."
 
-#: src/Buffer.cpp:4893
+#: src/Buffer.cpp:4898
 msgid "Document was NOT successfully recovered."
 msgstr "Dokument återhämtades INTE framgångsrikt."
 
-#: src/Buffer.cpp:4894
+#: src/Buffer.cpp:4899
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -33858,31 +33858,31 @@ msgstr ""
 "Ta bort nödfil nu?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4898 src/Buffer.cpp:4910
+#: src/Buffer.cpp:4903 src/Buffer.cpp:4915
 msgid "Delete emergency file?"
 msgstr "Radera nödfil?"
 
-#: src/Buffer.cpp:4899 src/Buffer.cpp:4912
+#: src/Buffer.cpp:4904 src/Buffer.cpp:4917
 msgid "&Keep"
 msgstr "Behåll"
 
-#: src/Buffer.cpp:4903
+#: src/Buffer.cpp:4908
 msgid "Emergency file deleted"
 msgstr "Nödfil raderad"
 
-#: src/Buffer.cpp:4904
+#: src/Buffer.cpp:4909
 msgid "Do not forget to save your file now!"
 msgstr "Glöm inte att spara din fil nu!"
 
-#: src/Buffer.cpp:4911
+#: src/Buffer.cpp:4916
 msgid "Remove emergency file now?"
 msgstr "Ta bort nödfil nu?"
 
-#: src/Buffer.cpp:4934
+#: src/Buffer.cpp:4939
 msgid "Can't rename emergency file!"
 msgstr "Kan inte byta namn på nödfil!"
 
-#: src/Buffer.cpp:4935
+#: src/Buffer.cpp:4940
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -33892,11 +33892,11 @@ msgstr ""
 "kommer du att bli tillfrågad om det igen nästa gång du försöker ladda den "
 "här filen, och kan skriva över ditt eget arbete."
 
-#: src/Buffer.cpp:4940
+#: src/Buffer.cpp:4945
 msgid "Emergency File Renamed"
 msgstr "Nödfilen har bytt namn"
 
-#: src/Buffer.cpp:4941
+#: src/Buffer.cpp:4946
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -33905,7 +33905,7 @@ msgstr ""
 "Nödfilen har bytt namn till:\n"
 " %1$s"
 
-#: src/Buffer.cpp:4980
+#: src/Buffer.cpp:4985
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -33916,19 +33916,19 @@ msgstr ""
 "\n"
 "Ladda säkerhetskopian i stället?"
 
-#: src/Buffer.cpp:4982
+#: src/Buffer.cpp:4987
 msgid "Load backup?"
 msgstr "Ladda säkerhetskopia?"
 
-#: src/Buffer.cpp:4983
+#: src/Buffer.cpp:4988
 msgid "&Load backup"
 msgstr "&Ladda säkerhetskopia"
 
-#: src/Buffer.cpp:4983
+#: src/Buffer.cpp:4988
 msgid "Load &original"
 msgstr "Ladda &original"
 
-#: src/Buffer.cpp:4993
+#: src/Buffer.cpp:4998
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -33937,25 +33937,25 @@ msgstr ""
 "En säkerhetskopierad fil laddades framgångsrikt, men originalfilen %1$s är "
 "märkt skrivskyddad. Vänligen se till att spara dokumentet som en annan fil."
 
-#: src/Buffer.cpp:5385
+#: src/Buffer.cpp:5390
 msgid "Senseless!!! "
 msgstr "Meningslöst!!! "
 
-#: src/Buffer.cpp:5609
+#: src/Buffer.cpp:5614
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Dokument %1$s laddades om."
 
-#: src/Buffer.cpp:5612
+#: src/Buffer.cpp:5617
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Kunde inte ladda om dokument %1$s."
 
-#: src/Buffer.cpp:5785
+#: src/Buffer.cpp:5790
 msgid "File deleted from disk"
 msgstr "Fil raderad från hårddisk"
 
-#: src/Buffer.cpp:5786
+#: src/Buffer.cpp:5791
 #, c-format
 msgid ""
 "The file\n"
@@ -34267,7 +34267,7 @@ msgid "This portion of the document is deleted."
 msgstr "Denna portion av dokumentet är raderad."
 
 #: src/BufferView.cpp:1277 src/BufferView.cpp:2649
-#: src/frontends/qt/GuiView.cpp:4789 src/frontends/qt/GuiView.cpp:4886
+#: src/frontends/qt/GuiView.cpp:4794 src/frontends/qt/GuiView.cpp:4891
 msgid "Absolute filename expected."
 msgstr "Absolut filnamn förväntas."
 
@@ -35462,7 +35462,7 @@ msgstr "Namn %1$s, "
 msgid "Cannot view file"
 msgstr "Kan inte visa fil"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4421
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4426
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "Filen finns inte: %1$s"
@@ -36053,8 +36053,8 @@ msgstr "Välj för att kontrollera huruvida senaste-filer fortfarande finns."
 
 #: src/LyXRC.cpp:3219
 msgid ""
-"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 -"
-"n38\" Refer to the ChkTeX documentation."
+"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 "
+"-n38\" Refer to the ChkTeX documentation."
 msgstr ""
 "Definiera hur chktex körs. T.ex. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 "
 "-n38\" Se dokumentationen för ChkTeX."
@@ -36229,8 +36229,8 @@ msgid ""
 "language. E.g. \\selectlanguage{$$lang} where $$lang is substituted by the "
 "name of the second language."
 msgstr ""
-"LaTeX-kommandot för att ändra från dokumentets språk till ett annat språk. T."
-"ex. \\selectlanguage{$$lang} där $$lang ersätts med namnet på det andra "
+"LaTeX-kommandot för att ändra från dokumentets språk till ett annat språk. "
+"T.ex. \\selectlanguage{$$lang} där $$lang ersätts med namnet på det andra "
 "språket."
 
 #: src/LyXRC.cpp:3341
@@ -36547,7 +36547,7 @@ msgstr "LyX Versionshantering: Loggmeddelande"
 msgid "(no log message)"
 msgstr "(inget loggmeddelande)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4284
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4289
 msgid "LyX VC: Log Message"
 msgstr "LyX Versionshantering: Loggmeddelande"
 
@@ -36568,7 +36568,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "Återgå till lagrad version av dokument?"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4935
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4940
 msgid "&Revert"
 msgstr "Åte&rgå"
 
@@ -36926,8 +36926,8 @@ msgstr "Fel vid läsning av citatmotor %1$s\n"
 msgid "MISSING: "
 msgstr "SAKNAS: "
 
-#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1028
-#: src/insets/InsetIndex.cpp:1063
+#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1030
+#: src/insets/InsetIndex.cpp:1065
 msgid "unknown type!"
 msgstr "okänd typ!"
 
@@ -36986,7 +36986,7 @@ msgstr ""
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4200 src/frontends/qt/GuiView.cpp:4243
+#: src/frontends/qt/GuiView.cpp:4205 src/frontends/qt/GuiView.cpp:4248
 msgid "Revision control error."
 msgstr "Revideringshanteringsfel."
 
@@ -37206,7 +37206,7 @@ msgstr ""
 "Dokumentet %1$s är redan laddat och har osparade ändringar.\n"
 "Vill du glömma dina ändringar och ladda om sparad version?"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4926
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4931
 msgid "Reload saved document?"
 msgstr "Ladda om sparat dokument?"
 
@@ -37530,7 +37530,7 @@ msgstr "Om LyX"
 msgid "About %1"
 msgstr "Om %1"
 
-#: src/frontends/qt/GuiApplication.cpp:773 src/frontends/qt/GuiPrefs.cpp:4423
+#: src/frontends/qt/GuiApplication.cpp:773 src/frontends/qt/GuiPrefs.cpp:4426
 msgid "Preferences"
 msgstr "Inställningar"
 
@@ -37588,7 +37588,7 @@ msgstr "Kommando inaktiverad"
 msgid "Bad debug value `%1$s'."
 msgstr "Felaktigt debug-värde `%1$s'."
 
-#: src/frontends/qt/GuiApplication.cpp:1490 src/frontends/qt/GuiView.cpp:2569
+#: src/frontends/qt/GuiApplication.cpp:1490 src/frontends/qt/GuiView.cpp:2574
 msgid "Command not allowed without a buffer open"
 msgstr "Kommandot tillåts inte utan en buffert öppen"
 
@@ -37878,9 +37878,9 @@ msgstr "alla referensenheter"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3008 src/frontends/qt/GuiView.cpp:3072
-#: src/frontends/qt/GuiView.cpp:3230 src/frontends/qt/GuiView.cpp:3364
-#: src/frontends/qt/GuiView.cpp:3484 src/frontends/qt/GuiView.cpp:3604
+#: src/frontends/qt/GuiView.cpp:3013 src/frontends/qt/GuiView.cpp:3077
+#: src/frontends/qt/GuiView.cpp:3235 src/frontends/qt/GuiView.cpp:3369
+#: src/frontends/qt/GuiView.cpp:3489 src/frontends/qt/GuiView.cpp:3609
 msgid "D&ocuments"
 msgstr "D&okument"
 
@@ -38240,10 +38240,10 @@ msgstr "%1$s filer"
 msgid "Choose a filename to save the pasted graphic as"
 msgstr "Välj ett filnamn att spara klistrad grafik som"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3090
-#: src/frontends/qt/GuiView.cpp:3249 src/frontends/qt/GuiView.cpp:3265
-#: src/frontends/qt/GuiView.cpp:3277 src/frontends/qt/GuiView.cpp:3294
-#: src/frontends/qt/GuiView.cpp:3379 src/frontends/qt/GuiView.cpp:4898
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3095
+#: src/frontends/qt/GuiView.cpp:3254 src/frontends/qt/GuiView.cpp:3270
+#: src/frontends/qt/GuiView.cpp:3282 src/frontends/qt/GuiView.cpp:3299
+#: src/frontends/qt/GuiView.cpp:3384 src/frontends/qt/GuiView.cpp:4903
 msgid "Canceled."
 msgstr "Avbruten."
 
@@ -38273,8 +38273,8 @@ msgid "Select document"
 msgstr "Välj dokument"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3012 src/frontends/qt/GuiView.cpp:3076
-#: src/frontends/qt/GuiView.cpp:3368 src/frontends/qt/GuiView.cpp:3494
+#: src/frontends/qt/GuiView.cpp:3017 src/frontends/qt/GuiView.cpp:3081
+#: src/frontends/qt/GuiView.cpp:3373 src/frontends/qt/GuiView.cpp:3499
 msgid "LyX Documents (*.lyx)"
 msgstr "LyX-dokument (*.lyx)"
 
@@ -39820,17 +39820,17 @@ msgstr ""
 msgid "Select example file"
 msgstr "Välj exempelfil"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3073
-#: src/frontends/qt/GuiView.cpp:3231 src/frontends/qt/GuiView.cpp:3365
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3078
+#: src/frontends/qt/GuiView.cpp:3236 src/frontends/qt/GuiView.cpp:3370
 msgid "&Examples"
 msgstr "&Exempel"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3007
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3012
 msgid "Select template file"
 msgstr "Välj mallfil"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3009
-#: src/frontends/qt/GuiView.cpp:3485
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3014
+#: src/frontends/qt/GuiView.cpp:3490
 msgid "&Templates"
 msgstr "&Mallar"
 
@@ -39952,7 +39952,7 @@ msgstr ""
 "Normalt behöver du inte sätta detta, eftersom den största etikettbredden av "
 "alla element används."
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3762
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3767
 msgid "&Close"
 msgstr "&Stäng"
 
@@ -40228,11 +40228,11 @@ msgstr ""
 "Om du vill återställa användargränssnittets stil till 'Standard' krävs en "
 "omstart av LyX."
 
-#: src/frontends/qt/GuiPrefs.cpp:3548
+#: src/frontends/qt/GuiPrefs.cpp:3551
 msgid "Document Handling"
 msgstr "Dokumenthantering"
 
-#: src/frontends/qt/GuiPrefs.cpp:3639
+#: src/frontends/qt/GuiPrefs.cpp:3642
 msgid ""
 "If this is checked, a backup of the document is created in the current "
 "working directory. The backup file has the same name but the suffix '.lyx~'. "
@@ -40244,7 +40244,7 @@ msgstr ""
 "Observera att dessa filer är dolda som standard i vissa filhanterare. En "
 "särskild katalog för säkerhetskopiering kan anges i avdelningen 'Sökvägar'."
 
-#: src/frontends/qt/GuiPrefs.cpp:3645
+#: src/frontends/qt/GuiPrefs.cpp:3648
 #, c-format
 msgid ""
 "If this is checked, a backup of the document is created in the backup "
@@ -40258,64 +40258,64 @@ msgstr ""
 "mydir!filnamn.lyx~). Observera att dessa filer är dolda som standard i vissa "
 "filhanterare."
 
-#: src/frontends/qt/GuiPrefs.cpp:3670
+#: src/frontends/qt/GuiPrefs.cpp:3673
 msgid "Control"
 msgstr "Kontroll"
 
-#: src/frontends/qt/GuiPrefs.cpp:3781
+#: src/frontends/qt/GuiPrefs.cpp:3784
 msgid "Shortcuts"
 msgstr "Genvägar"
 
-#: src/frontends/qt/GuiPrefs.cpp:3788
+#: src/frontends/qt/GuiPrefs.cpp:3791
 msgid "Function"
 msgstr "Funktion"
 
-#: src/frontends/qt/GuiPrefs.cpp:3789
+#: src/frontends/qt/GuiPrefs.cpp:3792
 msgid "Shortcut"
 msgstr "Genväg"
 
-#: src/frontends/qt/GuiPrefs.cpp:3866
+#: src/frontends/qt/GuiPrefs.cpp:3869
 msgid "Cursor, Mouse and Editing Functions"
 msgstr "Markör, mus och redigeringsfunktioner"
 
-#: src/frontends/qt/GuiPrefs.cpp:3870
+#: src/frontends/qt/GuiPrefs.cpp:3873
 msgid "Mathematical Symbols"
 msgstr "Matematiska symboler"
 
-#: src/frontends/qt/GuiPrefs.cpp:3874
+#: src/frontends/qt/GuiPrefs.cpp:3877
 msgid "Document and Window"
 msgstr "Dokument och fönster"
 
-#: src/frontends/qt/GuiPrefs.cpp:3878
+#: src/frontends/qt/GuiPrefs.cpp:3881
 msgid "Font, Layouts and Textclasses"
 msgstr "Typsnitt, utformningar och textklasser"
 
-#: src/frontends/qt/GuiPrefs.cpp:3882
+#: src/frontends/qt/GuiPrefs.cpp:3885
 msgid "System and Miscellaneous"
 msgstr "System och diverse"
 
-#: src/frontends/qt/GuiPrefs.cpp:4019 src/frontends/qt/GuiPrefs.cpp:4079
+#: src/frontends/qt/GuiPrefs.cpp:4022 src/frontends/qt/GuiPrefs.cpp:4082
 msgid "Res&tore"
 msgstr "Åters&täll"
 
-#: src/frontends/qt/GuiPrefs.cpp:4248 src/frontends/qt/GuiPrefs.cpp:4258
-#: src/frontends/qt/GuiPrefs.cpp:4265 src/frontends/qt/GuiPrefs.cpp:4349
+#: src/frontends/qt/GuiPrefs.cpp:4251 src/frontends/qt/GuiPrefs.cpp:4261
+#: src/frontends/qt/GuiPrefs.cpp:4268 src/frontends/qt/GuiPrefs.cpp:4352
 msgid "Failed to create shortcut"
 msgstr "Misslyckades med att skapa genväg"
 
-#: src/frontends/qt/GuiPrefs.cpp:4249
+#: src/frontends/qt/GuiPrefs.cpp:4252
 msgid "Unknown or invalid LyX function"
 msgstr "Okänd eller ogiltig LyX-funktion"
 
-#: src/frontends/qt/GuiPrefs.cpp:4259
+#: src/frontends/qt/GuiPrefs.cpp:4262
 msgid "This LyX function is hidden and cannot be bound."
 msgstr "Denna LyX-funktion är dold och kan inte bindas."
 
-#: src/frontends/qt/GuiPrefs.cpp:4266
+#: src/frontends/qt/GuiPrefs.cpp:4269
 msgid "Invalid or empty key sequence"
 msgstr "Ogiltig eller tom tangentsekvens"
 
-#: src/frontends/qt/GuiPrefs.cpp:4279
+#: src/frontends/qt/GuiPrefs.cpp:4282
 #, c-format
 msgid ""
 "Shortcut `%1$s' is already a prefix for other commands.\n"
@@ -40325,15 +40325,15 @@ msgstr ""
 "Är du säker på att du vill ta bort bindningen till dessa kommandon och binda "
 "den till %2$s?"
 
-#: src/frontends/qt/GuiPrefs.cpp:4282 src/frontends/qt/GuiPrefs.cpp:4306
+#: src/frontends/qt/GuiPrefs.cpp:4285 src/frontends/qt/GuiPrefs.cpp:4309
 msgid "Redefine shortcut?"
 msgstr "Omdefiniera genväg?"
 
-#: src/frontends/qt/GuiPrefs.cpp:4283 src/frontends/qt/GuiPrefs.cpp:4307
+#: src/frontends/qt/GuiPrefs.cpp:4286 src/frontends/qt/GuiPrefs.cpp:4310
 msgid "&Redefine"
 msgstr "Omdefiniera"
 
-#: src/frontends/qt/GuiPrefs.cpp:4300
+#: src/frontends/qt/GuiPrefs.cpp:4303
 #, c-format
 msgid ""
 "Shortcut `%1$s' is already bound to %2$s.\n"
@@ -40342,11 +40342,11 @@ msgstr ""
 "Genväg `%1$s' är redan bunden till %2$s.\n"
 "Är du säker att du vill avbinda aktuell genväg och binda den till %3$s?"
 
-#: src/frontends/qt/GuiPrefs.cpp:4350
+#: src/frontends/qt/GuiPrefs.cpp:4353
 msgid "Can not insert shortcut to the list"
 msgstr "Kan inte infoga genväg till listan"
 
-#: src/frontends/qt/GuiPrefs.cpp:4382
+#: src/frontends/qt/GuiPrefs.cpp:4385
 msgid "Identity"
 msgstr "Identitet"
 
@@ -41133,63 +41133,63 @@ msgstr "%1$s (modifierad externt)"
 msgid "Welcome to LyX!"
 msgstr "Välkommen till LyX!"
 
-#: src/frontends/qt/GuiView.cpp:2416
+#: src/frontends/qt/GuiView.cpp:2421
 msgid "Automatic save done."
 msgstr "Automatisk sparning färdig."
 
-#: src/frontends/qt/GuiView.cpp:2417
+#: src/frontends/qt/GuiView.cpp:2422
 msgid "Automatic save failed!"
 msgstr "Automatisk sparning misslyckades!"
 
-#: src/frontends/qt/GuiView.cpp:2497
+#: src/frontends/qt/GuiView.cpp:2502
 msgid "Command not allowed without any document open"
 msgstr "Kommandot tillåts inte utan öppna dokument"
 
-#: src/frontends/qt/GuiView.cpp:2575
+#: src/frontends/qt/GuiView.cpp:2580
 msgid "Invalid argument of master-buffer-forall"
 msgstr "Ogiltigt argument för master-buffer-forall"
 
-#: src/frontends/qt/GuiView.cpp:2706
+#: src/frontends/qt/GuiView.cpp:2711
 msgid "Function toolbar-set requires two arguments!"
 msgstr "Funktionen toolbar-set kräver två argument!"
 
-#: src/frontends/qt/GuiView.cpp:2713
+#: src/frontends/qt/GuiView.cpp:2718
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr "Ogiltigt argument '%1$s' till funktionen toolbar-set!"
 
-#: src/frontends/qt/GuiView.cpp:2729 src/frontends/qt/GuiView.cpp:2742
-#: src/frontends/qt/GuiView.cpp:2759
+#: src/frontends/qt/GuiView.cpp:2734 src/frontends/qt/GuiView.cpp:2747
+#: src/frontends/qt/GuiView.cpp:2764
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "Okänd verktygsrad \"%1$s\""
 
-#: src/frontends/qt/GuiView.cpp:2901
+#: src/frontends/qt/GuiView.cpp:2906
 msgid "Zoom level cannot be less than %1$d%."
 msgstr "Zoomnivån kan inte vara mindre än %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:2906
+#: src/frontends/qt/GuiView.cpp:2911
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "Zoomnivån kan inte vara mer än %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:3036
+#: src/frontends/qt/GuiView.cpp:3041
 msgid "Document not loaded."
 msgstr "Dokument laddades inte."
 
-#: src/frontends/qt/GuiView.cpp:3071
+#: src/frontends/qt/GuiView.cpp:3076
 msgid "Select documents to open"
 msgstr "Välj dokument att öppna"
 
-#: src/frontends/qt/GuiView.cpp:3077
+#: src/frontends/qt/GuiView.cpp:3082
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "LyX-dokument (*.lyx)"
 
-#: src/frontends/qt/GuiView.cpp:3078 src/frontends/qt/GuiView.cpp:4895
-#: src/frontends/qt/qt_helpers.cpp:681
+#: src/frontends/qt/GuiView.cpp:3083 src/frontends/qt/GuiView.cpp:4900
+#: src/frontends/qt/qt_helpers.cpp:690
 msgid "All Files"
 msgstr "Alla filer"
 
-#: src/frontends/qt/GuiView.cpp:3109
+#: src/frontends/qt/GuiView.cpp:3114
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -41200,7 +41200,7 @@ msgstr ""
 "%1$s\n"
 "finns inte."
 
-#: src/frontends/qt/GuiView.cpp:3121
+#: src/frontends/qt/GuiView.cpp:3126
 #, c-format
 msgid ""
 "File\n"
@@ -41211,48 +41211,48 @@ msgstr ""
 "%1$s\n"
 "finns inte. Skapa en tom fil?"
 
-#: src/frontends/qt/GuiView.cpp:3125
+#: src/frontends/qt/GuiView.cpp:3130
 msgid "File does not exist"
 msgstr "Filen finns inte"
 
-#: src/frontends/qt/GuiView.cpp:3127
+#: src/frontends/qt/GuiView.cpp:3132
 msgid "Create &File"
 msgstr "Skapa &fil"
 
-#: src/frontends/qt/GuiView.cpp:3139
+#: src/frontends/qt/GuiView.cpp:3144
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "Öppnar dokument %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3144
+#: src/frontends/qt/GuiView.cpp:3149
 #, c-format
 msgid "Document %1$s opened."
 msgstr "Dokument %1$s öppnat."
 
-#: src/frontends/qt/GuiView.cpp:3147
+#: src/frontends/qt/GuiView.cpp:3152
 msgid "Version control detected."
 msgstr "Versionshantering upptäckt."
 
-#: src/frontends/qt/GuiView.cpp:3149
+#: src/frontends/qt/GuiView.cpp:3154
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "Kunde inte öppna dokument %1$s"
 
-#: src/frontends/qt/GuiView.cpp:3178
+#: src/frontends/qt/GuiView.cpp:3183
 msgid "Couldn't import file"
 msgstr "Kunde inte importera fil"
 
-#: src/frontends/qt/GuiView.cpp:3179
+#: src/frontends/qt/GuiView.cpp:3184
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "Ingen information för att importera formatet %1$s."
 
-#: src/frontends/qt/GuiView.cpp:3226
+#: src/frontends/qt/GuiView.cpp:3231
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "Välj %1$s fil att importera"
 
-#: src/frontends/qt/GuiView.cpp:3261
+#: src/frontends/qt/GuiView.cpp:3266
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
@@ -41261,8 +41261,8 @@ msgstr ""
 "Filnamnet '%1$s' är ogiltigt!\n"
 "Avbryter import."
 
-#: src/frontends/qt/GuiView.cpp:3288 src/frontends/qt/GuiView.cpp:3553
-#: src/frontends/qt/GuiView.cpp:3658
+#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3558
+#: src/frontends/qt/GuiView.cpp:3663
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -41273,33 +41273,33 @@ msgstr ""
 "\n"
 "Vill du skriva över det dokumentet?"
 
-#: src/frontends/qt/GuiView.cpp:3290 src/frontends/qt/GuiView.cpp:3557
-#: src/frontends/qt/GuiView.cpp:3662
+#: src/frontends/qt/GuiView.cpp:3295 src/frontends/qt/GuiView.cpp:3562
+#: src/frontends/qt/GuiView.cpp:3667
 msgid "Overwrite document?"
 msgstr "Skriv över dokument?"
 
-#: src/frontends/qt/GuiView.cpp:3299
+#: src/frontends/qt/GuiView.cpp:3304
 #, c-format
 msgid "Importing %1$s..."
 msgstr "Importerar %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3302
+#: src/frontends/qt/GuiView.cpp:3307
 msgid "imported."
 msgstr "importerad."
 
-#: src/frontends/qt/GuiView.cpp:3304
+#: src/frontends/qt/GuiView.cpp:3309
 msgid "file not imported!"
 msgstr "fil importerades inte!"
 
-#: src/frontends/qt/GuiView.cpp:3330
+#: src/frontends/qt/GuiView.cpp:3335
 msgid "newfile"
 msgstr "nyfil"
 
-#: src/frontends/qt/GuiView.cpp:3363
+#: src/frontends/qt/GuiView.cpp:3368
 msgid "Select LyX document to insert"
 msgstr "Välj LyX-dokument att infoga"
 
-#: src/frontends/qt/GuiView.cpp:3410
+#: src/frontends/qt/GuiView.cpp:3415
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -41312,23 +41312,23 @@ msgstr ""
 "Den här underkatalogen finns inte ännu.\n"
 "Vill du skapa den?"
 
-#: src/frontends/qt/GuiView.cpp:3415
+#: src/frontends/qt/GuiView.cpp:3420
 msgid "Create Language Directory?"
 msgstr "Skapa språkkatalog?"
 
-#: src/frontends/qt/GuiView.cpp:3416 src/frontends/qt/GuiView.cpp:3447
+#: src/frontends/qt/GuiView.cpp:3421 src/frontends/qt/GuiView.cpp:3452
 msgid "&Yes, Create"
 msgstr "&Ja, skapa"
 
-#: src/frontends/qt/GuiView.cpp:3416 src/frontends/qt/GuiView.cpp:3447
+#: src/frontends/qt/GuiView.cpp:3421 src/frontends/qt/GuiView.cpp:3452
 msgid "&No, Save Template in Parent Directory"
 msgstr "&Nej, spara mall i överordnad katalog"
 
-#: src/frontends/qt/GuiView.cpp:3419 src/frontends/qt/GuiView.cpp:3450
+#: src/frontends/qt/GuiView.cpp:3424 src/frontends/qt/GuiView.cpp:3455
 msgid "Subdirectory creation failed!"
 msgstr "Skapandet av underkatalog misslyckades!"
 
-#: src/frontends/qt/GuiView.cpp:3420 src/frontends/qt/GuiView.cpp:3451
+#: src/frontends/qt/GuiView.cpp:3425 src/frontends/qt/GuiView.cpp:3456
 msgid ""
 "Could not create subdirectory.\n"
 "The template will be saved in the parent directory."
@@ -41336,7 +41336,7 @@ msgstr ""
 "Det gick inte att skapa en underkatalog.\n"
 "Mallen kommer att sparas i den överordnade katalogen."
 
-#: src/frontends/qt/GuiView.cpp:3441
+#: src/frontends/qt/GuiView.cpp:3446
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -41349,19 +41349,19 @@ msgstr ""
 "Den här underkatalogen finns inte ännu.\n"
 "Vill du skapa den?"
 
-#: src/frontends/qt/GuiView.cpp:3446
+#: src/frontends/qt/GuiView.cpp:3451
 msgid "Create Category Directory?"
 msgstr "Skapa kategorikatalog?"
 
-#: src/frontends/qt/GuiView.cpp:3481
+#: src/frontends/qt/GuiView.cpp:3486
 msgid "Choose a filename to save template as"
 msgstr "Välj ett filnamn för att spara mallen"
 
-#: src/frontends/qt/GuiView.cpp:3482
+#: src/frontends/qt/GuiView.cpp:3487
 msgid "Choose a filename to save document as"
 msgstr "Välj ett filnamn att spara dokument som"
 
-#: src/frontends/qt/GuiView.cpp:3516
+#: src/frontends/qt/GuiView.cpp:3521
 #, c-format
 msgid ""
 "The file\n"
@@ -41376,17 +41376,17 @@ msgstr ""
 "Vänligen stäng den innan du försöker skriva över den.\n"
 "Vill du välja ett nytt filnamn?"
 
-#: src/frontends/qt/GuiView.cpp:3520
+#: src/frontends/qt/GuiView.cpp:3525
 msgid "Chosen File Already Open"
 msgstr "Vald fil redan öppen"
 
-#: src/frontends/qt/GuiView.cpp:3521 src/frontends/qt/GuiView.cpp:3543
-#: src/frontends/qt/GuiView.cpp:3559 src/frontends/qt/GuiView.cpp:3663
-#: src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiView.cpp:3526 src/frontends/qt/GuiView.cpp:3548
+#: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3668
+#: src/frontends/qt/GuiView.cpp:3712
 msgid "&Rename"
 msgstr "Byt namn"
 
-#: src/frontends/qt/GuiView.cpp:3536
+#: src/frontends/qt/GuiView.cpp:3541
 #, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -41397,27 +41397,27 @@ msgstr ""
 "\n"
 "Vill du välja ett nytt namn?"
 
-#: src/frontends/qt/GuiView.cpp:3541
+#: src/frontends/qt/GuiView.cpp:3546
 msgid "Rename document?"
 msgstr "Byt namn på dokument?"
 
-#: src/frontends/qt/GuiView.cpp:3541
+#: src/frontends/qt/GuiView.cpp:3546
 msgid "Copy document?"
 msgstr "Kopiera dokument?"
 
-#: src/frontends/qt/GuiView.cpp:3543
+#: src/frontends/qt/GuiView.cpp:3548
 msgid "&Copy"
 msgstr "Kopiera"
 
-#: src/frontends/qt/GuiView.cpp:3603
+#: src/frontends/qt/GuiView.cpp:3608
 msgid "Choose a filename to export the document as"
 msgstr "Välj ett filnamn att exportera dokumentet som"
 
-#: src/frontends/qt/GuiView.cpp:3607
+#: src/frontends/qt/GuiView.cpp:3612
 msgid "Guess from extension (*.*)"
 msgstr "Gissa från ändelse (*.*)"
 
-#: src/frontends/qt/GuiView.cpp:3703
+#: src/frontends/qt/GuiView.cpp:3708
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -41428,15 +41428,15 @@ msgstr ""
 "\n"
 "Vill du byta namn på dokumentet och försöka igen?"
 
-#: src/frontends/qt/GuiView.cpp:3706
+#: src/frontends/qt/GuiView.cpp:3711
 msgid "Rename and save?"
 msgstr "Byt namn och spara?"
 
-#: src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiView.cpp:3712
 msgid "&Retry"
 msgstr "Fö&rsök igen"
 
-#: src/frontends/qt/GuiView.cpp:3752
+#: src/frontends/qt/GuiView.cpp:3757
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -41457,23 +41457,23 @@ msgstr ""
 "För att ta bort denna fråga sätt din inställning i:\n"
 "  Verktyg->Inställningar->Utseende & känsla->Användargränssnitt\n"
 
-#: src/frontends/qt/GuiView.cpp:3761
+#: src/frontends/qt/GuiView.cpp:3766
 msgid "Close or hide document?"
 msgstr "Stäng eller dölj dokument?"
 
-#: src/frontends/qt/GuiView.cpp:3762
+#: src/frontends/qt/GuiView.cpp:3767
 msgid "&Hide"
 msgstr "Dölj"
 
-#: src/frontends/qt/GuiView.cpp:3860
+#: src/frontends/qt/GuiView.cpp:3865
 msgid "Close document"
 msgstr "Stäng dokument"
 
-#: src/frontends/qt/GuiView.cpp:3861
+#: src/frontends/qt/GuiView.cpp:3866
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr "Dokument kunde inte stängas eftersom det behandlas av LyX."
 
-#: src/frontends/qt/GuiView.cpp:3995 src/frontends/qt/GuiView.cpp:4127
+#: src/frontends/qt/GuiView.cpp:4000 src/frontends/qt/GuiView.cpp:4132
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -41484,16 +41484,16 @@ msgstr ""
 "\n"
 "Vill du spara dokumentet?"
 
-#: src/frontends/qt/GuiView.cpp:3998 src/frontends/qt/GuiView.cpp:4130
+#: src/frontends/qt/GuiView.cpp:4003 src/frontends/qt/GuiView.cpp:4135
 msgid "Save new document?"
 msgstr "Spara nytt dokument?"
 
-#: src/frontends/qt/GuiView.cpp:3999 src/frontends/qt/GuiView.cpp:4013
-#: src/frontends/qt/GuiView.cpp:4132
+#: src/frontends/qt/GuiView.cpp:4004 src/frontends/qt/GuiView.cpp:4018
+#: src/frontends/qt/GuiView.cpp:4137
 msgid "&Save"
 msgstr "&Spara"
 
-#: src/frontends/qt/GuiView.cpp:4004
+#: src/frontends/qt/GuiView.cpp:4009
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -41504,7 +41504,7 @@ msgstr ""
 "\n"
 "Vill du spara dokumentet eller kasta ändringarna?"
 
-#: src/frontends/qt/GuiView.cpp:4007
+#: src/frontends/qt/GuiView.cpp:4012
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -41515,19 +41515,19 @@ msgstr ""
 "\n"
 "Vill du spara dokumentet eller kasta det helt och hållet?"
 
-#: src/frontends/qt/GuiView.cpp:4011 src/frontends/qt/GuiView.cpp:4124
+#: src/frontends/qt/GuiView.cpp:4016 src/frontends/qt/GuiView.cpp:4129
 msgid "Save changed document?"
 msgstr "Spara ändrat dokument?"
 
-#: src/frontends/qt/GuiView.cpp:4011
+#: src/frontends/qt/GuiView.cpp:4016
 msgid "Save document?"
 msgstr "Spara dokument?"
 
-#: src/frontends/qt/GuiView.cpp:4013
+#: src/frontends/qt/GuiView.cpp:4018
 msgid "&Discard"
 msgstr "Kasta"
 
-#: src/frontends/qt/GuiView.cpp:4121
+#: src/frontends/qt/GuiView.cpp:4126
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -41538,7 +41538,7 @@ msgstr ""
 "\n"
 "Vill du spara dokumentet?"
 
-#: src/frontends/qt/GuiView.cpp:4153
+#: src/frontends/qt/GuiView.cpp:4158
 #, c-format
 msgid ""
 "Document \n"
@@ -41550,37 +41550,37 @@ msgstr ""
 "har blivit externt modifierad. Ladda om nu? Alla lokala ändringar kommer att "
 "förloras."
 
-#: src/frontends/qt/GuiView.cpp:4156
+#: src/frontends/qt/GuiView.cpp:4161
 msgid "Reload externally changed document?"
 msgstr "Ladda om externt ändrat dokument?"
 
-#: src/frontends/qt/GuiView.cpp:4201
+#: src/frontends/qt/GuiView.cpp:4206
 msgid "Document could not be checked in."
 msgstr "Dokument kunde inte skickas in."
 
-#: src/frontends/qt/GuiView.cpp:4244
+#: src/frontends/qt/GuiView.cpp:4249
 msgid "Error when setting the locking property."
 msgstr "Fel vid sättning av låsningsegenskapen."
 
-#: src/frontends/qt/GuiView.cpp:4293
+#: src/frontends/qt/GuiView.cpp:4298
 msgid "Directory is not accessible."
 msgstr "Katalog är inte åtkomlig."
 
-#: src/frontends/qt/GuiView.cpp:4370
+#: src/frontends/qt/GuiView.cpp:4375
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "Öppnar barndokument %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:4428
+#: src/frontends/qt/GuiView.cpp:4433
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "Ingen buffert för fil: %1$s."
 
-#: src/frontends/qt/GuiView.cpp:4438
+#: src/frontends/qt/GuiView.cpp:4443
 msgid "Inverse Search Failed"
 msgstr "Omvänd sökning misslyckades"
 
-#: src/frontends/qt/GuiView.cpp:4439
+#: src/frontends/qt/GuiView.cpp:4444
 msgid ""
 "Invalid position requested by inverse search.\n"
 "You may need to update the viewed document."
@@ -41588,35 +41588,35 @@ msgstr ""
 "Ogiltig position begärd av omvänd sökning.\n"
 "Du kanske behöver uppdatera det visade dokumentet."
 
-#: src/frontends/qt/GuiView.cpp:4512
+#: src/frontends/qt/GuiView.cpp:4517
 msgid "Export Error"
 msgstr "Exportfel"
 
-#: src/frontends/qt/GuiView.cpp:4513
+#: src/frontends/qt/GuiView.cpp:4518
 msgid "Error cloning the Buffer."
 msgstr "Fel vid kloning av buffert."
 
-#: src/frontends/qt/GuiView.cpp:4664 src/frontends/qt/GuiView.cpp:4690
+#: src/frontends/qt/GuiView.cpp:4669 src/frontends/qt/GuiView.cpp:4695
 msgid "Exporting ..."
 msgstr "Exporterar ..."
 
-#: src/frontends/qt/GuiView.cpp:4712
+#: src/frontends/qt/GuiView.cpp:4717
 msgid "Preparing externally referenced file ..."
 msgstr "Förbereder externt refererad fil ..."
 
-#: src/frontends/qt/GuiView.cpp:4734
+#: src/frontends/qt/GuiView.cpp:4739
 msgid "Previewing ..."
 msgstr "Förhandsgranskar ..."
 
-#: src/frontends/qt/GuiView.cpp:4796
+#: src/frontends/qt/GuiView.cpp:4801
 msgid "Document not loaded"
 msgstr "Dokument laddades inte"
 
-#: src/frontends/qt/GuiView.cpp:4892
+#: src/frontends/qt/GuiView.cpp:4897
 msgid "Select file to insert"
 msgstr "Välj fil att infoga"
 
-#: src/frontends/qt/GuiView.cpp:4923
+#: src/frontends/qt/GuiView.cpp:4928
 #, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
@@ -41625,7 +41625,7 @@ msgstr ""
 "Den nuvarande versionen kommer att förloras. Är du säker på att du vill "
 "ladda den sparade versionen av dokument %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4930
+#: src/frontends/qt/GuiView.cpp:4935
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
@@ -41634,61 +41634,61 @@ msgstr ""
 "Alla ändringar kommer att förloras. Är du säker på att du vill återgå till "
 "den sparade versionen av dokumentet %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4933
+#: src/frontends/qt/GuiView.cpp:4938
 msgid "Revert to saved document?"
 msgstr "Återgå till sparat dokument?"
 
-#: src/frontends/qt/GuiView.cpp:4950
+#: src/frontends/qt/GuiView.cpp:4955
 msgid "Buffer export reset."
 msgstr "Återställning av buffertexport."
 
-#: src/frontends/qt/GuiView.cpp:4973
+#: src/frontends/qt/GuiView.cpp:4978
 msgid "Saving all documents..."
 msgstr "Sparar alla dokument..."
 
-#: src/frontends/qt/GuiView.cpp:4983
+#: src/frontends/qt/GuiView.cpp:4988
 msgid "All documents saved."
 msgstr "Alla dokument sparade."
 
-#: src/frontends/qt/GuiView.cpp:5022
+#: src/frontends/qt/GuiView.cpp:5027
 msgid "Developer mode is now enabled."
 msgstr "Utvecklarläge är nu aktiverat."
 
-#: src/frontends/qt/GuiView.cpp:5024
+#: src/frontends/qt/GuiView.cpp:5029
 msgid "Developer mode is now disabled."
 msgstr "Utvecklarläge är nu inaktiverat."
 
-#: src/frontends/qt/GuiView.cpp:5056
+#: src/frontends/qt/GuiView.cpp:5061
 msgid "Toolbars unlocked."
 msgstr "Verktygsrader olåsta."
 
-#: src/frontends/qt/GuiView.cpp:5058
+#: src/frontends/qt/GuiView.cpp:5063
 msgid "Toolbars locked."
 msgstr "Verktygsrader låsta."
 
-#: src/frontends/qt/GuiView.cpp:5070
+#: src/frontends/qt/GuiView.cpp:5075
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr "Ikonstorlek satt till %1$dx%2$d."
 
-#: src/frontends/qt/GuiView.cpp:5177
+#: src/frontends/qt/GuiView.cpp:5182
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "%1$s okänt kommando!"
 
-#: src/frontends/qt/GuiView.cpp:5286
+#: src/frontends/qt/GuiView.cpp:5291
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "Zoomnivån är nu %1$d% (standardvärde: %2$d%)"
 
-#: src/frontends/qt/GuiView.cpp:5349
+#: src/frontends/qt/GuiView.cpp:5354
 msgid "Please, preview the document first."
 msgstr "Vänligen förhandsgranska dokumentet först."
 
-#: src/frontends/qt/GuiView.cpp:5367
+#: src/frontends/qt/GuiView.cpp:5372
 msgid "Couldn't proceed."
 msgstr "Kunde inte fortsätta."
 
-#: src/frontends/qt/GuiView.cpp:5747
+#: src/frontends/qt/GuiView.cpp:5752
 msgid "Disable Shell Escape"
 msgstr "Inaktivera skalflykt"
 
@@ -42164,11 +42164,11 @@ msgstr "&Öppna mål"
 msgid "The target `%1$s' could not be resolved."
 msgstr "Målet `%1$s' kunde inte hanteras."
 
-#: src/frontends/qt/qt_helpers.cpp:433
+#: src/frontends/qt/qt_helpers.cpp:442
 msgid "Could not update TeX information"
 msgstr "Kunde inte uppdatera TeX-information"
 
-#: src/frontends/qt/qt_helpers.cpp:434
+#: src/frontends/qt/qt_helpers.cpp:443
 #, c-format
 msgid "The script `%1$s' failed."
 msgstr "Skriptet `%1$s' misslyckades."
@@ -42337,7 +42337,7 @@ msgid "active"
 msgstr "aktiv"
 
 #: src/insets/InsetBranch.cpp:72 src/insets/InsetBranch.cpp:74
-#: src/insets/InsetIndex.cpp:1298
+#: src/insets/InsetIndex.cpp:1300
 msgid "non-active"
 msgstr "icke-aktiv"
 
@@ -42858,7 +42858,7 @@ msgstr ""
 msgid "Index sorting failed"
 msgstr "Indexsortering misslyckades"
 
-#: src/insets/InsetIndex.cpp:779
+#: src/insets/InsetIndex.cpp:781
 #, c-format
 msgid ""
 "There is an empty index subentry in the entry '%1$s'.\n"
@@ -42867,39 +42867,39 @@ msgstr ""
 "Det finns en tom indexunderpost i posten '%1$s'.\n"
 "Den kommer att ignoreras i utmatningen."
 
-#: src/insets/InsetIndex.cpp:782
+#: src/insets/InsetIndex.cpp:784
 msgid "Empty index subentry!"
 msgstr "Tom indexunderpost!"
 
-#: src/insets/InsetIndex.cpp:1021
+#: src/insets/InsetIndex.cpp:1023
 msgid "Index Entry"
 msgstr "Indexpost"
 
-#: src/insets/InsetIndex.cpp:1038
+#: src/insets/InsetIndex.cpp:1040
 msgid "Pagination format:"
 msgstr "Format för sidnumrering:"
 
-#: src/insets/InsetIndex.cpp:1040
+#: src/insets/InsetIndex.cpp:1042
 msgid "bold"
 msgstr "fet"
 
-#: src/insets/InsetIndex.cpp:1042
+#: src/insets/InsetIndex.cpp:1044
 msgid "italic"
 msgstr "kursiv"
 
-#: src/insets/InsetIndex.cpp:1044
+#: src/insets/InsetIndex.cpp:1046
 msgid "emphasized"
 msgstr "betonad"
 
-#: src/insets/InsetIndex.cpp:1295
+#: src/insets/InsetIndex.cpp:1297
 msgid "Unknown index type!"
 msgstr "Okänd indextyp!"
 
-#: src/insets/InsetIndex.cpp:1296
+#: src/insets/InsetIndex.cpp:1298
 msgid "All indexes"
 msgstr "Alla index"
 
-#: src/insets/InsetIndex.cpp:1300
+#: src/insets/InsetIndex.cpp:1302
 msgid "subindex"
 msgstr "underindex"
 
