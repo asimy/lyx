@@ -1118,8 +1118,7 @@ bool BufferView::scrollToCursor(DocIterator const & dit, ScrollType how)
 	pit_type const old_pit = d->anchor_pit_;
 	int const old_ypos = d->anchor_ypos_;
 
-	if (!tm.contains(bot_pit))
-		tm.redoParagraph(bot_pit);
+	tm.redoParagraph(bot_pit);
 	int const offset = coordOffset(dit).y;
 
 	CursorSlice const & cs = dit.innerTextSlice();
