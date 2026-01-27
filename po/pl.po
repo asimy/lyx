@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.0.1\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-01-07 14:35-0500\n"
+"POT-Creation-Date: 2026-01-27 11:57-0500\n"
 "PO-Revision-Date: 2012-11-03 01:01+0200\n"
 "Last-Translator: Michał Fita <michal.fita@gmail.com>\n"
 "Language-Team: No team\n"
@@ -4058,7 +4058,7 @@ msgid "&Both"
 msgstr "&Dolny:"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:125 lib/ui/stdtoolbars.inc:87
-#: src/BufferView.cpp:1598
+#: src/BufferView.cpp:1597
 msgid "Undo"
 msgstr "Cofnij"
 
@@ -4068,7 +4068,7 @@ msgid "&Undo"
 msgstr "Cofnij"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:141 lib/ui/stdtoolbars.inc:88
-#: src/BufferView.cpp:1619
+#: src/BufferView.cpp:1618
 msgid "Redo"
 msgstr "Ponów"
 
@@ -4092,7 +4092,7 @@ msgid "Reset &All Colors"
 msgstr "Z&erowanie"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:182
-#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiPrefs.h:387
+#: src/frontends/qt/GuiApplication.cpp:783 src/frontends/qt/GuiPrefs.h:387
 msgid "Reset"
 msgstr "Odśwież"
 
@@ -26686,7 +26686,7 @@ msgid "Cut"
 msgstr "Wytnij"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2664
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2663
 msgid "Copy"
 msgstr "Kopiuj"
 
@@ -35795,7 +35795,7 @@ msgstr ""
 "klasa dokumentu wraz z domyślnym układem. LyX może\n"
 "w stanie wyprodukować prawidłowego rezultatu."
 
-#: src/BufferParams.cpp:3175 src/BufferView.cpp:1550 src/BufferView.cpp:1582
+#: src/BufferParams.cpp:3175 src/BufferView.cpp:1549 src/BufferView.cpp:1581
 msgid "Could not load class"
 msgstr "Nie można załadować klasy"
 
@@ -35844,42 +35844,42 @@ msgstr "Brak innych wstawek"
 msgid "Save bookmark"
 msgstr "Zapisz zakładkę"
 
-#: src/BufferView.cpp:1223
+#: src/BufferView.cpp:1222
 msgid "Document is read-only"
 msgstr "Dokument tylko do odczytu"
 
-#: src/BufferView.cpp:1225
+#: src/BufferView.cpp:1224
 msgid "Document has been modified externally"
 msgstr ""
 
-#: src/BufferView.cpp:1234 src/insets/InsetTabular.cpp:4871
+#: src/BufferView.cpp:1233 src/insets/InsetTabular.cpp:4871
 msgid "This portion of the document is deleted."
 msgstr "Ten fragment dokumentu jest usunięty."
 
-#: src/BufferView.cpp:1277 src/BufferView.cpp:2649
+#: src/BufferView.cpp:1276 src/BufferView.cpp:2648
 #: src/frontends/qt/GuiView.cpp:4794 src/frontends/qt/GuiView.cpp:4891
 msgid "Absolute filename expected."
 msgstr "Spodziewana absolutna ścieżka do pliku."
 
-#: src/BufferView.cpp:1548 src/BufferView.cpp:1580
+#: src/BufferView.cpp:1547 src/BufferView.cpp:1579
 #, c-format
 msgid "The document class `%1$s' could not be loaded."
 msgstr "Nie można wczytać klasy dokumentu \"%1$s\"."
 
-#: src/BufferView.cpp:1606
+#: src/BufferView.cpp:1605
 msgid "No further undo information"
 msgstr "Nie można już dalej cofnąć"
 
-#: src/BufferView.cpp:1627
+#: src/BufferView.cpp:1626
 msgid "No further redo information"
 msgstr "Nie można już dalej ponawiać"
 
-#: src/BufferView.cpp:1889 src/BufferView.cpp:1904 src/BufferView.cpp:1937
+#: src/BufferView.cpp:1888 src/BufferView.cpp:1903 src/BufferView.cpp:1936
 #, fuzzy
 msgid "Search string not found!"
 msgstr "Napis nie odnaleziony."
 
-#: src/BufferView.cpp:1959 src/lyxfind.cpp:356
+#: src/BufferView.cpp:1958 src/lyxfind.cpp:356
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
@@ -35887,26 +35887,26 @@ msgstr ""
 "Osiągnięto koniec pliku w trakcie przeszukiwania w przód.\n"
 "Czy kontynuować poszukiwania od początku dokumentu?"
 
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972
+#: src/BufferView.cpp:1960 src/BufferView.cpp:1971
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:361
 msgid "Wrap search?"
 msgstr "Zawinąć szukanie?"
 
-#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&Yes"
 msgstr "&Tak"
 
-#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&No"
 msgstr "&Nie"
 
-#: src/BufferView.cpp:1970 src/lyxfind.cpp:359
+#: src/BufferView.cpp:1969 src/lyxfind.cpp:359
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
@@ -35914,99 +35914,99 @@ msgstr ""
 "Osiągnięto koniec pliku w trakcie przeszukiwania w tył.\n"
 "Czy kontynuować poszukiwania od końca dokumentu?"
 
-#: src/BufferView.cpp:2079
+#: src/BufferView.cpp:2078
 msgid "Mark off"
 msgstr "Znacznik wyłączony"
 
-#: src/BufferView.cpp:2085
+#: src/BufferView.cpp:2084
 msgid "Mark on"
 msgstr "Znacznik włączony"
 
-#: src/BufferView.cpp:2092
+#: src/BufferView.cpp:2091
 msgid "Mark removed"
 msgstr "Znacznik usunięty"
 
-#: src/BufferView.cpp:2095
+#: src/BufferView.cpp:2094
 msgid "Mark set"
 msgstr "Znacznik ustawiony"
 
-#: src/BufferView.cpp:2198
+#: src/BufferView.cpp:2197
 msgid "Statistics for the selection:"
 msgstr "Statystyka dla zaznaczenia:"
 
-#: src/BufferView.cpp:2200
+#: src/BufferView.cpp:2199
 msgid "Statistics for the document:"
 msgstr "Statystyka dla dokumentu:"
 
-#: src/BufferView.cpp:2203
+#: src/BufferView.cpp:2202
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d słów"
 
-#: src/BufferView.cpp:2205
+#: src/BufferView.cpp:2204
 msgid "One word"
 msgstr "Jedno słowo"
 
-#: src/BufferView.cpp:2208
+#: src/BufferView.cpp:2207
 #, fuzzy, c-format
 msgid "%1$d characters"
 msgstr "Niekodowalne znaki"
 
-#: src/BufferView.cpp:2210
+#: src/BufferView.cpp:2209
 #, fuzzy
 msgid "One character"
 msgstr "znak niekodowalny"
 
-#: src/BufferView.cpp:2213
+#: src/BufferView.cpp:2212
 #, fuzzy, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d znaków (włączając odstępy)"
 
-#: src/BufferView.cpp:2215
+#: src/BufferView.cpp:2214
 #, fuzzy
 msgid "One character (no blanks)"
 msgstr "Jeden znak (włączając odstępy)"
 
-#: src/BufferView.cpp:2217
+#: src/BufferView.cpp:2216
 msgid "Statistics"
 msgstr "Statystyka"
 
-#: src/BufferView.cpp:2485
+#: src/BufferView.cpp:2484
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr "\"inset-forall\" przerwane, ponieważ ilość akcji jest większa niż %1$d"
 
-#: src/BufferView.cpp:2487
+#: src/BufferView.cpp:2486
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr "Zastosowano \"%1$s\" do %2$d wstawek"
 
-#: src/BufferView.cpp:2495
+#: src/BufferView.cpp:2494
 msgid "Branch name"
 msgstr "Nazwa gałęzi"
 
-#: src/BufferView.cpp:2502 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2501 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr "Gałąź już istnieje"
 
-#: src/BufferView.cpp:3469
+#: src/BufferView.cpp:3468
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Wstawianie dokumentu %1$s..."
 
-#: src/BufferView.cpp:3486
+#: src/BufferView.cpp:3485
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Wstawiono dokument %1$s."
 
-#: src/BufferView.cpp:3488
+#: src/BufferView.cpp:3487
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "Nie można wstawić dokumentu %1$s"
 
-#: src/BufferView.cpp:3993
+#: src/BufferView.cpp:3992
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -36017,11 +36017,11 @@ msgstr ""
 "%1$s\n"
 "z powodu błędu: %2$s"
 
-#: src/BufferView.cpp:3995
+#: src/BufferView.cpp:3994
 msgid "Could not read file"
 msgstr "Nie można wczytać pliku"
 
-#: src/BufferView.cpp:4002
+#: src/BufferView.cpp:4001
 #, c-format
 msgid ""
 "%1$s\n"
@@ -36030,17 +36030,17 @@ msgstr ""
 "%1$s\n"
 " jest nieodczytywalny."
 
-#: src/BufferView.cpp:4003 src/frontends/qt/qt_helpers.cpp:323
+#: src/BufferView.cpp:4002 src/frontends/qt/qt_helpers.cpp:323
 #: src/frontends/qt/qt_helpers.cpp:330 src/frontends/qt/qt_helpers.cpp:396
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "Nie można otworzyć pliku"
 
-#: src/BufferView.cpp:4010
+#: src/BufferView.cpp:4009
 msgid "Reading not UTF-8 encoded file"
 msgstr "Czytanie pliku bez kodowania UTF-8"
 
-#: src/BufferView.cpp:4011
+#: src/BufferView.cpp:4010
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -38316,7 +38316,7 @@ msgstr " nieznane"
 msgid "Table Style "
 msgstr "Notka tabeli"
 
-#: src/Text.cpp:5768 src/frontends/qt/GuiApplication.cpp:1896
+#: src/Text.cpp:5768 src/frontends/qt/GuiApplication.cpp:1907
 msgid "Missing argument"
 msgstr "Brakuje argumentu"
 
@@ -38869,7 +38869,7 @@ msgid "This tab contains invalid input. Please fix!"
 msgstr ""
 
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2015 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2026 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "Anuluj"
@@ -39112,98 +39112,98 @@ msgstr ""
 msgid "About LyX"
 msgstr "O LyX-ie"
 
-#: src/frontends/qt/GuiApplication.cpp:772
+#: src/frontends/qt/GuiApplication.cpp:775
 msgid "About %1"
 msgstr "O %1"
 
-#: src/frontends/qt/GuiApplication.cpp:773 src/frontends/qt/GuiPrefs.cpp:4426
+#: src/frontends/qt/GuiApplication.cpp:776 src/frontends/qt/GuiPrefs.cpp:4426
 msgid "Preferences"
 msgstr "Ustawienia"
 
-#: src/frontends/qt/GuiApplication.cpp:774
+#: src/frontends/qt/GuiApplication.cpp:777
 msgid "Reconfigure"
 msgstr "Rekonfiguruj"
 
-#: src/frontends/qt/GuiApplication.cpp:775
+#: src/frontends/qt/GuiApplication.cpp:778
 #, fuzzy
 msgid "Restore Defaults"
 msgstr "&Użyj domyślnych"
 
-#: src/frontends/qt/GuiApplication.cpp:776
+#: src/frontends/qt/GuiApplication.cpp:779
 msgid "Quit %1"
 msgstr "Wyjdź z %1"
 
-#: src/frontends/qt/GuiApplication.cpp:777 src/frontends/qt/GuiInclude.cpp:315
+#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiInclude.cpp:315
 #: src/frontends/qt/GuiInclude.cpp:325 src/frontends/qt/GuiInclude.cpp:330
 msgid "&OK"
 msgstr "&OK"
 
-#: src/frontends/qt/GuiApplication.cpp:779
+#: src/frontends/qt/GuiApplication.cpp:782
 #, fuzzy
 msgid "Apply"
 msgstr "&Zastosuj"
 
-#: src/frontends/qt/GuiApplication.cpp:781
+#: src/frontends/qt/GuiApplication.cpp:784
 #, fuzzy
 msgid "Open"
 msgstr "Rozpoczęcie"
 
-#: src/frontends/qt/GuiApplication.cpp:782
+#: src/frontends/qt/GuiApplication.cpp:785
 #, fuzzy
 msgid "Select Color"
 msgstr "Z&erowanie"
 
-#: src/frontends/qt/GuiApplication.cpp:783
+#: src/frontends/qt/GuiApplication.cpp:786
 #, fuzzy
 msgid "Paragraph[[Sectioning]]"
 msgstr "Ustawienia akapitu"
 
-#: src/frontends/qt/GuiApplication.cpp:1297
+#: src/frontends/qt/GuiApplication.cpp:1300
 msgid "Nothing to do"
 msgstr "Nic do zrobienia"
 
-#: src/frontends/qt/GuiApplication.cpp:1303
+#: src/frontends/qt/GuiApplication.cpp:1306
 msgid "Unknown action"
 msgstr "Nieznane polecenie"
 
-#: src/frontends/qt/GuiApplication.cpp:1347
+#: src/frontends/qt/GuiApplication.cpp:1350
 msgid "Command not handled"
 msgstr "Polecenie nie obsłużone"
 
-#: src/frontends/qt/GuiApplication.cpp:1353
+#: src/frontends/qt/GuiApplication.cpp:1356
 msgid "Command disabled"
 msgstr "Polecenie zablokowane"
 
-#: src/frontends/qt/GuiApplication.cpp:1461
+#: src/frontends/qt/GuiApplication.cpp:1464
 #, c-format
 msgid "Bad debug value `%1$s'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1490 src/frontends/qt/GuiView.cpp:2574
+#: src/frontends/qt/GuiApplication.cpp:1493 src/frontends/qt/GuiView.cpp:2574
 msgid "Command not allowed without a buffer open"
 msgstr "Polecenie nie dostępne bez otwartego bufora"
 
-#: src/frontends/qt/GuiApplication.cpp:1497
+#: src/frontends/qt/GuiApplication.cpp:1500
 msgid "the <LFUN-COMMAND> argument of buffer-forall is not valid"
 msgstr "argument <LFUN-COMMAND> z dla wszystkich w buforze nie jest poprawna"
 
-#: src/frontends/qt/GuiApplication.cpp:1574
+#: src/frontends/qt/GuiApplication.cpp:1577
 msgid "Wrong focus!"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1708
+#: src/frontends/qt/GuiApplication.cpp:1711
 msgid "Running configure..."
 msgstr "Uruchomiono konfigurowanie..."
 
-#: src/frontends/qt/GuiApplication.cpp:1718
+#: src/frontends/qt/GuiApplication.cpp:1721
 msgid "Reloading configuration..."
 msgstr "Przeładowanie konfiguracji..."
 
-#: src/frontends/qt/GuiApplication.cpp:1728
+#: src/frontends/qt/GuiApplication.cpp:1731
 msgid "System reconfiguration failed"
 msgstr "Niepowodzenie rekonfiguracji systemu"
 
-#: src/frontends/qt/GuiApplication.cpp:1729
+#: src/frontends/qt/GuiApplication.cpp:1732
 msgid ""
 "The system reconfiguration has failed.\n"
 "Default textclass is used but LyX may\n"
@@ -39215,11 +39215,11 @@ msgstr ""
 "jednakże LyX może nie działać poprawnie.\n"
 "Proszę rekonfigurować ponownie, gdy zajdzie potrzeba."
 
-#: src/frontends/qt/GuiApplication.cpp:1734
+#: src/frontends/qt/GuiApplication.cpp:1737
 msgid "System reconfigured"
 msgstr "System został zrekonfigurowany"
 
-#: src/frontends/qt/GuiApplication.cpp:1735
+#: src/frontends/qt/GuiApplication.cpp:1738
 msgid ""
 "The system has been reconfigured.\n"
 "You need to restart LyX to make use of any\n"
@@ -39229,73 +39229,73 @@ msgstr ""
 "Niezbędne jest ponowne uruchomienie programu LyX\n"
 "dla odświeżenia informacji o klasach."
 
-#: src/frontends/qt/GuiApplication.cpp:1813
+#: src/frontends/qt/GuiApplication.cpp:1824
 msgid "Exiting."
 msgstr "Zakończanie."
 
-#: src/frontends/qt/GuiApplication.cpp:1908
+#: src/frontends/qt/GuiApplication.cpp:1919
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "Otwieranie pliku pomocy %1$s"
 
-#: src/frontends/qt/GuiApplication.cpp:1923
+#: src/frontends/qt/GuiApplication.cpp:1934
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1937
+#: src/frontends/qt/GuiApplication.cpp:1948
 #, fuzzy
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "Składnia: set-color <kolor_LyX> <kolor_X11>"
 
-#: src/frontends/qt/GuiApplication.cpp:1957
+#: src/frontends/qt/GuiApplication.cpp:1968
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr ""
 "Ustawienie koloru %1$s nie powiodło się -- kolor nie został zdefiniowany lub "
 "nie można go przedefiniować"
 
-#: src/frontends/qt/GuiApplication.cpp:2063
+#: src/frontends/qt/GuiApplication.cpp:2074
 #, fuzzy, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "Nie można usunąć indeksu standardowego"
 
-#: src/frontends/qt/GuiApplication.cpp:2163
+#: src/frontends/qt/GuiApplication.cpp:2174
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr "Zastosowano \"%1$s\" do %2$d bufora(-ów)"
 
-#: src/frontends/qt/GuiApplication.cpp:2250
+#: src/frontends/qt/GuiApplication.cpp:2261
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "Ustawienia domyślne dokumentu zapisano w %1$s"
 
-#: src/frontends/qt/GuiApplication.cpp:2254
+#: src/frontends/qt/GuiApplication.cpp:2265
 msgid "Unable to save document defaults"
 msgstr "Nie można zapisać ustawień domyślnych"
 
-#: src/frontends/qt/GuiApplication.cpp:2529
-#: src/frontends/qt/GuiApplication.cpp:2544
+#: src/frontends/qt/GuiApplication.cpp:2540
+#: src/frontends/qt/GuiApplication.cpp:2555
 msgid "Unknown function."
 msgstr "Nieznane polecenie"
 
-#: src/frontends/qt/GuiApplication.cpp:2778
+#: src/frontends/qt/GuiApplication.cpp:2789
 #, fuzzy
 msgid "partial draw"
 msgstr "partial"
 
-#: src/frontends/qt/GuiApplication.cpp:2781
+#: src/frontends/qt/GuiApplication.cpp:2792
 msgid "partial draw on backing store"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2784
+#: src/frontends/qt/GuiApplication.cpp:2795
 msgid "full draw"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3070
+#: src/frontends/qt/GuiApplication.cpp:3081
 msgid "The current document was closed."
 msgstr "Aktualny dokument został zamknięty."
 
-#: src/frontends/qt/GuiApplication.cpp:3080
+#: src/frontends/qt/GuiApplication.cpp:3091
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -39307,12 +39307,12 @@ msgstr ""
 "\n"
 "Wyjątek: "
 
-#: src/frontends/qt/GuiApplication.cpp:3084
-#: src/frontends/qt/GuiApplication.cpp:3090
+#: src/frontends/qt/GuiApplication.cpp:3095
+#: src/frontends/qt/GuiApplication.cpp:3101
 msgid "Software exception Detected"
 msgstr "Wykryto wyjątek oprogramowania"
 
-#: src/frontends/qt/GuiApplication.cpp:3088
+#: src/frontends/qt/GuiApplication.cpp:3099
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
@@ -39320,12 +39320,12 @@ msgstr ""
 "LyX uchwycił jakiś wyjątkowo zakręcony wyjątek, nastąpi teraz próba "
 "zapisania wszystkich niezapisanych dokumentów, następnie wyjścia."
 
-#: src/frontends/qt/GuiApplication.cpp:3394
-#: src/frontends/qt/GuiApplication.cpp:3406
+#: src/frontends/qt/GuiApplication.cpp:3405
+#: src/frontends/qt/GuiApplication.cpp:3417
 msgid "Could not find UI definition file"
 msgstr "Nie można odnaleźć pliku definicji UI"
 
-#: src/frontends/qt/GuiApplication.cpp:3395
+#: src/frontends/qt/GuiApplication.cpp:3406
 #, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -39336,11 +39336,11 @@ msgstr ""
 "%1$s.\n"
 "Proszę sprawdzić swoją instalację."
 
-#: src/frontends/qt/GuiApplication.cpp:3401
+#: src/frontends/qt/GuiApplication.cpp:3412
 msgid "Could not find default UI file"
 msgstr "Nie można odnaleźć domyślnego pliku UI"
 
-#: src/frontends/qt/GuiApplication.cpp:3402
+#: src/frontends/qt/GuiApplication.cpp:3413
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -39348,7 +39348,7 @@ msgstr ""
 "LyX nie mógł odnaleźć domyślnego pliku interfejsu użytkownika!\n"
 "Proszę sprawdzić swoją instalację."
 
-#: src/frontends/qt/GuiApplication.cpp:3407
+#: src/frontends/qt/GuiApplication.cpp:3418
 #, c-format
 msgid ""
 "Error while reading the configuration file\n"

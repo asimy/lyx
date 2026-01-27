@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-01-07 14:35-0500\n"
+"POT-Creation-Date: 2026-01-27 11:57-0500\n"
 "PO-Revision-Date: 2020-12-17 06:04+0700\n"
 "Last-Translator: Waluyo Adi Siswanto <was.uthm@gmail.com>\n"
 "Language-Team: Indonesian <was.uthm@gmail.com>\n"
@@ -3992,7 +3992,7 @@ msgid "&Both"
 msgstr "&Bawah:"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:125 lib/ui/stdtoolbars.inc:87
-#: src/BufferView.cpp:1598
+#: src/BufferView.cpp:1597
 msgid "Undo"
 msgstr "Batalkan"
 
@@ -4002,7 +4002,7 @@ msgid "&Undo"
 msgstr "Batalkan"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:141 lib/ui/stdtoolbars.inc:88
-#: src/BufferView.cpp:1619
+#: src/BufferView.cpp:1618
 msgid "Redo"
 msgstr "Kembalikan"
 
@@ -4026,7 +4026,7 @@ msgid "Reset &All Colors"
 msgstr "Kembali Se&mula"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:182
-#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiPrefs.h:387
+#: src/frontends/qt/GuiApplication.cpp:783 src/frontends/qt/GuiPrefs.h:387
 msgid "Reset"
 msgstr "Kembali Semula"
 
@@ -25890,7 +25890,7 @@ msgid "Cut"
 msgstr "Potong"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2664
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2663
 msgid "Copy"
 msgstr "Salin"
 
@@ -34690,7 +34690,7 @@ msgstr ""
 "bawaan akan digunakan. LyX tidak bisa membuat\n"
 "keluaran yang diinginkan."
 
-#: src/BufferParams.cpp:3175 src/BufferView.cpp:1550 src/BufferView.cpp:1582
+#: src/BufferParams.cpp:3175 src/BufferView.cpp:1549 src/BufferView.cpp:1581
 msgid "Could not load class"
 msgstr "Tidak bisa memuat dokumen class"
 
@@ -34739,42 +34739,42 @@ msgstr "Tidak ada lagi sisipan"
 msgid "Save bookmark"
 msgstr "Simpan batas buku"
 
-#: src/BufferView.cpp:1223
+#: src/BufferView.cpp:1222
 msgid "Document is read-only"
 msgstr "Dokumen hanya boleh dibaca"
 
-#: src/BufferView.cpp:1225
+#: src/BufferView.cpp:1224
 msgid "Document has been modified externally"
 msgstr "Dokumen telah dimodifikasi secara eksternal"
 
-#: src/BufferView.cpp:1234 src/insets/InsetTabular.cpp:4871
+#: src/BufferView.cpp:1233 src/insets/InsetTabular.cpp:4871
 msgid "This portion of the document is deleted."
 msgstr "Bagian ini dari dokumen dihapus."
 
-#: src/BufferView.cpp:1277 src/BufferView.cpp:2649
+#: src/BufferView.cpp:1276 src/BufferView.cpp:2648
 #: src/frontends/qt/GuiView.cpp:4794 src/frontends/qt/GuiView.cpp:4891
 msgid "Absolute filename expected."
 msgstr "Diperlukan nama berkas absolut."
 
-#: src/BufferView.cpp:1548 src/BufferView.cpp:1580
+#: src/BufferView.cpp:1547 src/BufferView.cpp:1579
 #, c-format
 msgid "The document class `%1$s' could not be loaded."
 msgstr "Kelas dokumen '%1$s' tidak bisa dimuat."
 
-#: src/BufferView.cpp:1606
+#: src/BufferView.cpp:1605
 msgid "No further undo information"
 msgstr "Sudah tidak ada lagi informasi Batalkan"
 
-#: src/BufferView.cpp:1627
+#: src/BufferView.cpp:1626
 msgid "No further redo information"
 msgstr "Sudah tidak ada lagi informasi Kembalikan"
 
-#: src/BufferView.cpp:1889 src/BufferView.cpp:1904 src/BufferView.cpp:1937
+#: src/BufferView.cpp:1888 src/BufferView.cpp:1903 src/BufferView.cpp:1936
 #, fuzzy
 msgid "Search string not found!"
 msgstr "Kata tidak ditemukan."
 
-#: src/BufferView.cpp:1959 src/lyxfind.cpp:356
+#: src/BufferView.cpp:1958 src/lyxfind.cpp:356
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
@@ -34782,26 +34782,26 @@ msgstr ""
 "Sudah sampai akhir ketika pencarian maju.\n"
 "Meneruskan pencarian dari depan?"
 
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972
+#: src/BufferView.cpp:1960 src/BufferView.cpp:1971
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:361
 msgid "Wrap search?"
 msgstr "Melipat pencarian?"
 
-#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&Yes"
 msgstr "&Ya"
 
-#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&No"
 msgstr "Tidak"
 
-#: src/BufferView.cpp:1970 src/lyxfind.cpp:359
+#: src/BufferView.cpp:1969 src/lyxfind.cpp:359
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
@@ -34809,99 +34809,99 @@ msgstr ""
 "Sudah sampai ke awal ketika pencarian mundur.\n"
 "Meneruskan dari bagian akhir?"
 
-#: src/BufferView.cpp:2079
+#: src/BufferView.cpp:2078
 msgid "Mark off"
 msgstr "Tanda hilang"
 
-#: src/BufferView.cpp:2085
+#: src/BufferView.cpp:2084
 msgid "Mark on"
 msgstr "Tanda on"
 
-#: src/BufferView.cpp:2092
+#: src/BufferView.cpp:2091
 msgid "Mark removed"
 msgstr "Tanda dihilangkan"
 
-#: src/BufferView.cpp:2095
+#: src/BufferView.cpp:2094
 msgid "Mark set"
 msgstr "Beri Tanda"
 
-#: src/BufferView.cpp:2198
+#: src/BufferView.cpp:2197
 msgid "Statistics for the selection:"
 msgstr "Data statistik pilihan:"
 
-#: src/BufferView.cpp:2200
+#: src/BufferView.cpp:2199
 msgid "Statistics for the document:"
 msgstr "Data statistik dokumen:"
 
-#: src/BufferView.cpp:2203
+#: src/BufferView.cpp:2202
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d kata"
 
-#: src/BufferView.cpp:2205
+#: src/BufferView.cpp:2204
 msgid "One word"
 msgstr "Satu kata"
 
-#: src/BufferView.cpp:2208
+#: src/BufferView.cpp:2207
 #, fuzzy, c-format
 msgid "%1$d characters"
 msgstr "Karakter tidak bisa di sandikan"
 
-#: src/BufferView.cpp:2210
+#: src/BufferView.cpp:2209
 #, fuzzy
 msgid "One character"
 msgstr "karakter tidak bisa di encode"
 
-#: src/BufferView.cpp:2213
+#: src/BufferView.cpp:2212
 #, fuzzy, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d karakter (termasuk spasi)"
 
-#: src/BufferView.cpp:2215
+#: src/BufferView.cpp:2214
 #, fuzzy
 msgid "One character (no blanks)"
 msgstr "Satu karakter (termasuk spasi)"
 
-#: src/BufferView.cpp:2217
+#: src/BufferView.cpp:2216
 msgid "Statistics"
 msgstr "Statistik"
 
-#: src/BufferView.cpp:2485
+#: src/BufferView.cpp:2484
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr "`inset-forall' dihentikan karena jumlah aksi lebih besar dari %1$d"
 
-#: src/BufferView.cpp:2487
+#: src/BufferView.cpp:2486
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr "Terapkan sisipan \"%1$s\" ke %2$d"
 
-#: src/BufferView.cpp:2495
+#: src/BufferView.cpp:2494
 msgid "Branch name"
 msgstr "Cabang"
 
-#: src/BufferView.cpp:2502 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2501 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr "Nama cabang sudah ada"
 
-#: src/BufferView.cpp:3469
+#: src/BufferView.cpp:3468
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Memasukkan dokumen %1$s..."
 
-#: src/BufferView.cpp:3486
+#: src/BufferView.cpp:3485
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Dokumen %1$s dimasukkan."
 
-#: src/BufferView.cpp:3488
+#: src/BufferView.cpp:3487
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "Tidak dapat memasukkan dokumen %1$s"
 
-#: src/BufferView.cpp:3993
+#: src/BufferView.cpp:3992
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -34912,11 +34912,11 @@ msgstr ""
 "%1$s\n"
 "karena kesalahan: %2$s"
 
-#: src/BufferView.cpp:3995
+#: src/BufferView.cpp:3994
 msgid "Could not read file"
 msgstr "Tidak dapat membaca berkas"
 
-#: src/BufferView.cpp:4002
+#: src/BufferView.cpp:4001
 #, c-format
 msgid ""
 "%1$s\n"
@@ -34925,17 +34925,17 @@ msgstr ""
 "%1$s\n"
 "tidak bisa dibaca."
 
-#: src/BufferView.cpp:4003 src/frontends/qt/qt_helpers.cpp:323
+#: src/BufferView.cpp:4002 src/frontends/qt/qt_helpers.cpp:323
 #: src/frontends/qt/qt_helpers.cpp:330 src/frontends/qt/qt_helpers.cpp:396
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "Tidak bisa membuka berkas"
 
-#: src/BufferView.cpp:4010
+#: src/BufferView.cpp:4009
 msgid "Reading not UTF-8 encoded file"
 msgstr "Membaca berkas not UTF-8 encoded"
 
-#: src/BufferView.cpp:4011
+#: src/BufferView.cpp:4010
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -37258,7 +37258,7 @@ msgstr " tidak dikenal"
 msgid "Table Style "
 msgstr "Corak Tabel "
 
-#: src/Text.cpp:5768 src/frontends/qt/GuiApplication.cpp:1896
+#: src/Text.cpp:5768 src/frontends/qt/GuiApplication.cpp:1907
 msgid "Missing argument"
 msgstr "Argumen tidak lengkap"
 
@@ -37815,7 +37815,7 @@ msgid "This tab contains invalid input. Please fix!"
 msgstr ""
 
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2015 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2026 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "Tidak jadi"
@@ -38059,95 +38059,95 @@ msgstr ""
 msgid "About LyX"
 msgstr "Tentang LyX"
 
-#: src/frontends/qt/GuiApplication.cpp:772
+#: src/frontends/qt/GuiApplication.cpp:775
 msgid "About %1"
 msgstr "Tentang %1"
 
-#: src/frontends/qt/GuiApplication.cpp:773 src/frontends/qt/GuiPrefs.cpp:4426
+#: src/frontends/qt/GuiApplication.cpp:776 src/frontends/qt/GuiPrefs.cpp:4426
 msgid "Preferences"
 msgstr "Preferensi"
 
-#: src/frontends/qt/GuiApplication.cpp:774
+#: src/frontends/qt/GuiApplication.cpp:777
 msgid "Reconfigure"
 msgstr "Konfigurasi Ulang"
 
-#: src/frontends/qt/GuiApplication.cpp:775
+#: src/frontends/qt/GuiApplication.cpp:778
 msgid "Restore Defaults"
 msgstr "Kembalikan Bawaan"
 
-#: src/frontends/qt/GuiApplication.cpp:776
+#: src/frontends/qt/GuiApplication.cpp:779
 msgid "Quit %1"
 msgstr "Keluar %1"
 
-#: src/frontends/qt/GuiApplication.cpp:777 src/frontends/qt/GuiInclude.cpp:315
+#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiInclude.cpp:315
 #: src/frontends/qt/GuiInclude.cpp:325 src/frontends/qt/GuiInclude.cpp:330
 msgid "&OK"
 msgstr "&Setuju"
 
-#: src/frontends/qt/GuiApplication.cpp:779
+#: src/frontends/qt/GuiApplication.cpp:782
 msgid "Apply"
 msgstr "Terapkan"
 
-#: src/frontends/qt/GuiApplication.cpp:781
+#: src/frontends/qt/GuiApplication.cpp:784
 msgid "Open"
 msgstr "Buka"
 
-#: src/frontends/qt/GuiApplication.cpp:782
+#: src/frontends/qt/GuiApplication.cpp:785
 #, fuzzy
 msgid "Select Color"
 msgstr "Kembali Se&mula"
 
-#: src/frontends/qt/GuiApplication.cpp:783
+#: src/frontends/qt/GuiApplication.cpp:786
 #, fuzzy
 msgid "Paragraph[[Sectioning]]"
 msgstr "Pengaturan Paragraf"
 
-#: src/frontends/qt/GuiApplication.cpp:1297
+#: src/frontends/qt/GuiApplication.cpp:1300
 msgid "Nothing to do"
 msgstr "Tidak ada hubungannya"
 
-#: src/frontends/qt/GuiApplication.cpp:1303
+#: src/frontends/qt/GuiApplication.cpp:1306
 msgid "Unknown action"
 msgstr "Aksi yang tidak dikenal"
 
-#: src/frontends/qt/GuiApplication.cpp:1347
+#: src/frontends/qt/GuiApplication.cpp:1350
 msgid "Command not handled"
 msgstr "Perintah tidak dikerjakan"
 
-#: src/frontends/qt/GuiApplication.cpp:1353
+#: src/frontends/qt/GuiApplication.cpp:1356
 msgid "Command disabled"
 msgstr "Perintah dibekukan"
 
-#: src/frontends/qt/GuiApplication.cpp:1461
+#: src/frontends/qt/GuiApplication.cpp:1464
 #, c-format
 msgid "Bad debug value `%1$s'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1490 src/frontends/qt/GuiView.cpp:2574
+#: src/frontends/qt/GuiApplication.cpp:1493 src/frontends/qt/GuiView.cpp:2574
 msgid "Command not allowed without a buffer open"
 msgstr "Perintah tidak diijinkan tanpa salah satu simpanan dibuka"
 
-#: src/frontends/qt/GuiApplication.cpp:1497
+#: src/frontends/qt/GuiApplication.cpp:1500
 msgid "the <LFUN-COMMAND> argument of buffer-forall is not valid"
 msgstr "argumen <LFUN-COMMAND> buffer-forall tidak valid</LFUN-COMMAND>"
 
-#: src/frontends/qt/GuiApplication.cpp:1574
+#: src/frontends/qt/GuiApplication.cpp:1577
 msgid "Wrong focus!"
 msgstr "Gagal fokus!"
 
-#: src/frontends/qt/GuiApplication.cpp:1708
+#: src/frontends/qt/GuiApplication.cpp:1711
 msgid "Running configure..."
 msgstr "Melakukan konfigurasi..."
 
-#: src/frontends/qt/GuiApplication.cpp:1718
+#: src/frontends/qt/GuiApplication.cpp:1721
 msgid "Reloading configuration..."
 msgstr "Memuat kembali konfigurasi..."
 
-#: src/frontends/qt/GuiApplication.cpp:1728
+#: src/frontends/qt/GuiApplication.cpp:1731
 msgid "System reconfiguration failed"
 msgstr "Konfigurasi ulang gagal"
 
-#: src/frontends/qt/GuiApplication.cpp:1729
+#: src/frontends/qt/GuiApplication.cpp:1732
 msgid ""
 "The system reconfiguration has failed.\n"
 "Default textclass is used but LyX may\n"
@@ -38159,11 +38159,11 @@ msgstr ""
 "LyX mungkin tidak bekerja dengan baik.\n"
 "Silahkan dicoba lagi konfigurasi ulang."
 
-#: src/frontends/qt/GuiApplication.cpp:1734
+#: src/frontends/qt/GuiApplication.cpp:1737
 msgid "System reconfigured"
 msgstr "Konfigurasi ulang selesai"
 
-#: src/frontends/qt/GuiApplication.cpp:1735
+#: src/frontends/qt/GuiApplication.cpp:1738
 msgid ""
 "The system has been reconfigured.\n"
 "You need to restart LyX to make use of any\n"
@@ -38173,72 +38173,72 @@ msgstr ""
 "Anda perlu jalankan ulang LyX agar kelas dokumen\n"
 "dapat berfungsi seperti yang diharapkan."
 
-#: src/frontends/qt/GuiApplication.cpp:1813
+#: src/frontends/qt/GuiApplication.cpp:1824
 msgid "Exiting."
 msgstr "Sedang Keluar."
 
-#: src/frontends/qt/GuiApplication.cpp:1908
+#: src/frontends/qt/GuiApplication.cpp:1919
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "Membuka berkas bantuan %1$s..."
 
-#: src/frontends/qt/GuiApplication.cpp:1923
+#: src/frontends/qt/GuiApplication.cpp:1934
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1937
+#: src/frontends/qt/GuiApplication.cpp:1948
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "Sintaks: set-color<lyx_name><x11_name><x11_darkname>"
 
-#: src/frontends/qt/GuiApplication.cpp:1957
+#: src/frontends/qt/GuiApplication.cpp:1968
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr ""
 "Set-color \"%1$s\" telah gagal- warna tidak terdefinisi atau sudah "
 "didefinisikan ulang"
 
-#: src/frontends/qt/GuiApplication.cpp:2063
+#: src/frontends/qt/GuiApplication.cpp:2074
 #, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "Tidak bisa melakukan iterasi lebih dari %1$d kali"
 
-#: src/frontends/qt/GuiApplication.cpp:2163
+#: src/frontends/qt/GuiApplication.cpp:2174
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr "Terapkan simpanan \"%1$s\" ke %2$d"
 
-#: src/frontends/qt/GuiApplication.cpp:2250
+#: src/frontends/qt/GuiApplication.cpp:2261
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "Dokumen disimpan di %1$s"
 
-#: src/frontends/qt/GuiApplication.cpp:2254
+#: src/frontends/qt/GuiApplication.cpp:2265
 msgid "Unable to save document defaults"
 msgstr "Tidak dapat menyimpan dokumen bawaan"
 
-#: src/frontends/qt/GuiApplication.cpp:2529
-#: src/frontends/qt/GuiApplication.cpp:2544
+#: src/frontends/qt/GuiApplication.cpp:2540
+#: src/frontends/qt/GuiApplication.cpp:2555
 msgid "Unknown function."
 msgstr "Fungsi  tidak dikenal."
 
-#: src/frontends/qt/GuiApplication.cpp:2778
+#: src/frontends/qt/GuiApplication.cpp:2789
 #, fuzzy
 msgid "partial draw"
 msgstr "parsial"
 
-#: src/frontends/qt/GuiApplication.cpp:2781
+#: src/frontends/qt/GuiApplication.cpp:2792
 msgid "partial draw on backing store"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2784
+#: src/frontends/qt/GuiApplication.cpp:2795
 msgid "full draw"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3070
+#: src/frontends/qt/GuiApplication.cpp:3081
 msgid "The current document was closed."
 msgstr "Dokumen terkini sudah ditutup."
 
-#: src/frontends/qt/GuiApplication.cpp:3080
+#: src/frontends/qt/GuiApplication.cpp:3091
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -38250,12 +38250,12 @@ msgstr ""
 "\n"
 "Keanehan: "
 
-#: src/frontends/qt/GuiApplication.cpp:3084
-#: src/frontends/qt/GuiApplication.cpp:3090
+#: src/frontends/qt/GuiApplication.cpp:3095
+#: src/frontends/qt/GuiApplication.cpp:3101
 msgid "Software exception Detected"
 msgstr "Keanehan software Terdeteksi"
 
-#: src/frontends/qt/GuiApplication.cpp:3088
+#: src/frontends/qt/GuiApplication.cpp:3099
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
@@ -38263,12 +38263,12 @@ msgstr ""
 "LyX teleh mendeteksi hal yang sangat tidak wajar,sekarang akan menyimpan "
 "perubahan kemudian keluart."
 
-#: src/frontends/qt/GuiApplication.cpp:3394
-#: src/frontends/qt/GuiApplication.cpp:3406
+#: src/frontends/qt/GuiApplication.cpp:3405
+#: src/frontends/qt/GuiApplication.cpp:3417
 msgid "Could not find UI definition file"
 msgstr "Tidak bisa menemukan berkas definisi UI"
 
-#: src/frontends/qt/GuiApplication.cpp:3395
+#: src/frontends/qt/GuiApplication.cpp:3406
 #, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -38279,11 +38279,11 @@ msgstr ""
 "%1$s.\n"
 "Periksa kesempurnaan instalasi."
 
-#: src/frontends/qt/GuiApplication.cpp:3401
+#: src/frontends/qt/GuiApplication.cpp:3412
 msgid "Could not find default UI file"
 msgstr "Tidak bisa menemukan berkas UI bawaan"
 
-#: src/frontends/qt/GuiApplication.cpp:3402
+#: src/frontends/qt/GuiApplication.cpp:3413
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -38291,7 +38291,7 @@ msgstr ""
 "LyX tidak bisa menemukan berkas UI bawaan!\n"
 "Periksa kesempurnaan instalasi."
 
-#: src/frontends/qt/GuiApplication.cpp:3407
+#: src/frontends/qt/GuiApplication.cpp:3418
 #, c-format
 msgid ""
 "Error while reading the configuration file\n"

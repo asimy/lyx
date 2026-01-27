@@ -72,7 +72,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lyx\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-01-07 14:35-0500\n"
+"POT-Creation-Date: 2026-01-27 11:57-0500\n"
 "PO-Revision-Date: 2017-11-14 17:46+0200\n"
 "Last-Translator: Jari-Matti Mäkelä <jmjm@iki.fi>\n"
 "Language-Team: Finnish <fi@li.org>\n"
@@ -4025,7 +4025,7 @@ msgid "&Both"
 msgstr "Ala&reuna:"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:125 lib/ui/stdtoolbars.inc:87
-#: src/BufferView.cpp:1598
+#: src/BufferView.cpp:1597
 msgid "Undo"
 msgstr "Kumoa"
 
@@ -4035,7 +4035,7 @@ msgid "&Undo"
 msgstr "Kumoa"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:141 lib/ui/stdtoolbars.inc:88
-#: src/BufferView.cpp:1619
+#: src/BufferView.cpp:1618
 msgid "Redo"
 msgstr "Kumoa kumous"
 
@@ -4059,7 +4059,7 @@ msgid "Reset &All Colors"
 msgstr "&Palauta"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:182
-#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiPrefs.h:387
+#: src/frontends/qt/GuiApplication.cpp:783 src/frontends/qt/GuiPrefs.h:387
 msgid "Reset"
 msgstr "Palauta"
 
@@ -26159,7 +26159,7 @@ msgid "Cut"
 msgstr "Leikkaa"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2664
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2663
 msgid "Copy"
 msgstr "Kopioi"
 
@@ -35074,7 +35074,7 @@ msgid ""
 "correct output."
 msgstr ""
 
-#: src/BufferParams.cpp:3175 src/BufferView.cpp:1550 src/BufferView.cpp:1582
+#: src/BufferParams.cpp:3175 src/BufferView.cpp:1549 src/BufferView.cpp:1581
 msgid "Could not load class"
 msgstr "En voitu ladata asiakirjaluokkaa"
 
@@ -35123,165 +35123,165 @@ msgstr "Ei muita muistiinpanoja"
 msgid "Save bookmark"
 msgstr "Tallenna kirjanmerkki"
 
-#: src/BufferView.cpp:1223
+#: src/BufferView.cpp:1222
 msgid "Document is read-only"
 msgstr "Asiakirja on kirjoitussuojattu"
 
-#: src/BufferView.cpp:1225
+#: src/BufferView.cpp:1224
 msgid "Document has been modified externally"
 msgstr "Tiedostoa on muokattu ohjelman ulkopuolella"
 
-#: src/BufferView.cpp:1234 src/insets/InsetTabular.cpp:4871
+#: src/BufferView.cpp:1233 src/insets/InsetTabular.cpp:4871
 msgid "This portion of the document is deleted."
 msgstr "Tämä osa asiakirjasta on poistettu."
 
-#: src/BufferView.cpp:1277 src/BufferView.cpp:2649
+#: src/BufferView.cpp:1276 src/BufferView.cpp:2648
 #: src/frontends/qt/GuiView.cpp:4794 src/frontends/qt/GuiView.cpp:4891
 msgid "Absolute filename expected."
 msgstr "Odotettiin absoluuttista tiedostonimeä."
 
-#: src/BufferView.cpp:1548 src/BufferView.cpp:1580
+#: src/BufferView.cpp:1547 src/BufferView.cpp:1579
 #, c-format
 msgid "The document class `%1$s' could not be loaded."
 msgstr "Asiakirjaluokan %1$s lukeminen epäonnistui."
 
-#: src/BufferView.cpp:1606
+#: src/BufferView.cpp:1605
 msgid "No further undo information"
 msgstr "Ei enää muuta kumottavaa"
 
-#: src/BufferView.cpp:1627
+#: src/BufferView.cpp:1626
 msgid "No further redo information"
 msgstr "Ei muuta uudelleen tehtävää"
 
-#: src/BufferView.cpp:1889 src/BufferView.cpp:1904 src/BufferView.cpp:1937
+#: src/BufferView.cpp:1888 src/BufferView.cpp:1903 src/BufferView.cpp:1936
 #, fuzzy
 msgid "Search string not found!"
 msgstr "Merkkijonoa ei löytynyt."
 
-#: src/BufferView.cpp:1959 src/lyxfind.cpp:356
+#: src/BufferView.cpp:1958 src/lyxfind.cpp:356
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
 msgstr ""
 
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972
+#: src/BufferView.cpp:1960 src/BufferView.cpp:1971
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:361
 msgid "Wrap search?"
 msgstr ""
 
-#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&Yes"
 msgstr "&Kyllä"
 
-#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&No"
 msgstr "&Ei"
 
-#: src/BufferView.cpp:1970 src/lyxfind.cpp:359
+#: src/BufferView.cpp:1969 src/lyxfind.cpp:359
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
 msgstr ""
 
-#: src/BufferView.cpp:2079
+#: src/BufferView.cpp:2078
 msgid "Mark off"
 msgstr "Merkintä pois päältä"
 
-#: src/BufferView.cpp:2085
+#: src/BufferView.cpp:2084
 msgid "Mark on"
 msgstr "Merkintä päälle"
 
-#: src/BufferView.cpp:2092
+#: src/BufferView.cpp:2091
 msgid "Mark removed"
 msgstr "Merkintä poistettu"
 
-#: src/BufferView.cpp:2095
+#: src/BufferView.cpp:2094
 msgid "Mark set"
 msgstr "Merkintä asetettu"
 
-#: src/BufferView.cpp:2198
+#: src/BufferView.cpp:2197
 msgid "Statistics for the selection:"
 msgstr "Valitun alueen tilastot:"
 
-#: src/BufferView.cpp:2200
+#: src/BufferView.cpp:2199
 msgid "Statistics for the document:"
 msgstr "Asiakirjan tilastot:"
 
-#: src/BufferView.cpp:2203
+#: src/BufferView.cpp:2202
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d sanaa"
 
-#: src/BufferView.cpp:2205
+#: src/BufferView.cpp:2204
 msgid "One word"
 msgstr "Yksi sana"
 
-#: src/BufferView.cpp:2208
+#: src/BufferView.cpp:2207
 #, fuzzy, c-format
 msgid "%1$d characters"
 msgstr "Koodaamattomat merkit"
 
-#: src/BufferView.cpp:2210
+#: src/BufferView.cpp:2209
 #, fuzzy
 msgid "One character"
 msgstr "koodaamaton merkki"
 
-#: src/BufferView.cpp:2213
+#: src/BufferView.cpp:2212
 #, fuzzy, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d merkkiä (sis. välilyönnit)"
 
-#: src/BufferView.cpp:2215
+#: src/BufferView.cpp:2214
 #, fuzzy
 msgid "One character (no blanks)"
 msgstr "Yksi merkki (sis. välilyönnit)"
 
-#: src/BufferView.cpp:2217
+#: src/BufferView.cpp:2216
 msgid "Statistics"
 msgstr "Tilastot"
 
-#: src/BufferView.cpp:2485
+#: src/BufferView.cpp:2484
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr ""
 
-#: src/BufferView.cpp:2487
+#: src/BufferView.cpp:2486
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr ""
 
-#: src/BufferView.cpp:2495
+#: src/BufferView.cpp:2494
 msgid "Branch name"
 msgstr "Haaran nimi"
 
-#: src/BufferView.cpp:2502 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2501 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr ""
 
-#: src/BufferView.cpp:3469
+#: src/BufferView.cpp:3468
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Lisätään asiakirja %1$s..."
 
-#: src/BufferView.cpp:3486
+#: src/BufferView.cpp:3485
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Asiakirja %1$s lisätty."
 
-#: src/BufferView.cpp:3488
+#: src/BufferView.cpp:3487
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "Asiakirjaa %1$s ei voi lisätä"
 
-#: src/BufferView.cpp:3993
+#: src/BufferView.cpp:3992
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -35292,11 +35292,11 @@ msgstr ""
 "%1$s\n"
 " luku epäonnistui seuraavan virheen takia: %2$s"
 
-#: src/BufferView.cpp:3995
+#: src/BufferView.cpp:3994
 msgid "Could not read file"
 msgstr "Ei voitu lukea tiedostoa"
 
-#: src/BufferView.cpp:4002
+#: src/BufferView.cpp:4001
 #, c-format
 msgid ""
 "%1$s\n"
@@ -35305,17 +35305,17 @@ msgstr ""
 "%1$s\n"
 " ei ole lukukelpoinen."
 
-#: src/BufferView.cpp:4003 src/frontends/qt/qt_helpers.cpp:323
+#: src/BufferView.cpp:4002 src/frontends/qt/qt_helpers.cpp:323
 #: src/frontends/qt/qt_helpers.cpp:330 src/frontends/qt/qt_helpers.cpp:396
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "Ei voitu avata tiedostoa"
 
-#: src/BufferView.cpp:4010
+#: src/BufferView.cpp:4009
 msgid "Reading not UTF-8 encoded file"
 msgstr "Luen ei-UTF-8-koodattua tiedostoa"
 
-#: src/BufferView.cpp:4011
+#: src/BufferView.cpp:4010
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -37508,7 +37508,7 @@ msgstr " tuntematon"
 msgid "Table Style "
 msgstr "Taulukon muistiinpano"
 
-#: src/Text.cpp:5768 src/frontends/qt/GuiApplication.cpp:1896
+#: src/Text.cpp:5768 src/frontends/qt/GuiApplication.cpp:1907
 msgid "Missing argument"
 msgstr "Argumentti puuttuu"
 
@@ -37994,7 +37994,7 @@ msgid "This tab contains invalid input. Please fix!"
 msgstr ""
 
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2015 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2026 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "Peru"
@@ -38223,98 +38223,98 @@ msgstr ""
 msgid "About LyX"
 msgstr "LyXistä"
 
-#: src/frontends/qt/GuiApplication.cpp:772
+#: src/frontends/qt/GuiApplication.cpp:775
 msgid "About %1"
 msgstr "LyXistä %1"
 
-#: src/frontends/qt/GuiApplication.cpp:773 src/frontends/qt/GuiPrefs.cpp:4426
+#: src/frontends/qt/GuiApplication.cpp:776 src/frontends/qt/GuiPrefs.cpp:4426
 msgid "Preferences"
 msgstr "Asetukset"
 
-#: src/frontends/qt/GuiApplication.cpp:774
+#: src/frontends/qt/GuiApplication.cpp:777
 msgid "Reconfigure"
 msgstr "Konfiguroi uudelleen"
 
-#: src/frontends/qt/GuiApplication.cpp:775
+#: src/frontends/qt/GuiApplication.cpp:778
 #, fuzzy
 msgid "Restore Defaults"
 msgstr "Oletus"
 
-#: src/frontends/qt/GuiApplication.cpp:776
+#: src/frontends/qt/GuiApplication.cpp:779
 msgid "Quit %1"
 msgstr "Poistu %1"
 
-#: src/frontends/qt/GuiApplication.cpp:777 src/frontends/qt/GuiInclude.cpp:315
+#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiInclude.cpp:315
 #: src/frontends/qt/GuiInclude.cpp:325 src/frontends/qt/GuiInclude.cpp:330
 msgid "&OK"
 msgstr "&OK"
 
-#: src/frontends/qt/GuiApplication.cpp:779
+#: src/frontends/qt/GuiApplication.cpp:782
 #, fuzzy
 msgid "Apply"
 msgstr "&Toteuta"
 
-#: src/frontends/qt/GuiApplication.cpp:781
+#: src/frontends/qt/GuiApplication.cpp:784
 #, fuzzy
 msgid "Open"
 msgstr "Aloitus"
 
-#: src/frontends/qt/GuiApplication.cpp:782
+#: src/frontends/qt/GuiApplication.cpp:785
 #, fuzzy
 msgid "Select Color"
 msgstr "&Palauta"
 
-#: src/frontends/qt/GuiApplication.cpp:783
+#: src/frontends/qt/GuiApplication.cpp:786
 #, fuzzy
 msgid "Paragraph[[Sectioning]]"
 msgstr "Kappaleasetukset"
 
-#: src/frontends/qt/GuiApplication.cpp:1297
+#: src/frontends/qt/GuiApplication.cpp:1300
 msgid "Nothing to do"
 msgstr "Ei mitään tehtävää"
 
-#: src/frontends/qt/GuiApplication.cpp:1303
+#: src/frontends/qt/GuiApplication.cpp:1306
 msgid "Unknown action"
 msgstr "Tuntematon toiminto"
 
-#: src/frontends/qt/GuiApplication.cpp:1347
+#: src/frontends/qt/GuiApplication.cpp:1350
 msgid "Command not handled"
 msgstr "Komento ei käytössä"
 
-#: src/frontends/qt/GuiApplication.cpp:1353
+#: src/frontends/qt/GuiApplication.cpp:1356
 msgid "Command disabled"
 msgstr "Komento ei käytössä"
 
-#: src/frontends/qt/GuiApplication.cpp:1461
+#: src/frontends/qt/GuiApplication.cpp:1464
 #, c-format
 msgid "Bad debug value `%1$s'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1490 src/frontends/qt/GuiView.cpp:2574
+#: src/frontends/qt/GuiApplication.cpp:1493 src/frontends/qt/GuiView.cpp:2574
 msgid "Command not allowed without a buffer open"
 msgstr "Komento ei toimi ilman avoinna olevaa asiakirjaa"
 
-#: src/frontends/qt/GuiApplication.cpp:1497
+#: src/frontends/qt/GuiApplication.cpp:1500
 msgid "the <LFUN-COMMAND> argument of buffer-forall is not valid"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1574
+#: src/frontends/qt/GuiApplication.cpp:1577
 msgid "Wrong focus!"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1708
+#: src/frontends/qt/GuiApplication.cpp:1711
 msgid "Running configure..."
 msgstr "\"configure\" käynnissä..."
 
-#: src/frontends/qt/GuiApplication.cpp:1718
+#: src/frontends/qt/GuiApplication.cpp:1721
 msgid "Reloading configuration..."
 msgstr "Asetustiedot latautuvat uudelleen..."
 
-#: src/frontends/qt/GuiApplication.cpp:1728
+#: src/frontends/qt/GuiApplication.cpp:1731
 msgid "System reconfiguration failed"
 msgstr "Kokoonpanoasetusten uudelleensäätö epäonnistui"
 
-#: src/frontends/qt/GuiApplication.cpp:1729
+#: src/frontends/qt/GuiApplication.cpp:1732
 msgid ""
 "The system reconfiguration has failed.\n"
 "Default textclass is used but LyX may\n"
@@ -38322,84 +38322,84 @@ msgid ""
 "Please reconfigure again if needed."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1734
+#: src/frontends/qt/GuiApplication.cpp:1737
 msgid "System reconfigured"
 msgstr "Kokoonpanoasetukset uudelleensäädetty"
 
-#: src/frontends/qt/GuiApplication.cpp:1735
+#: src/frontends/qt/GuiApplication.cpp:1738
 msgid ""
 "The system has been reconfigured.\n"
 "You need to restart LyX to make use of any\n"
 "updated document class specifications."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1813
+#: src/frontends/qt/GuiApplication.cpp:1824
 msgid "Exiting."
 msgstr "Lopetan."
 
-#: src/frontends/qt/GuiApplication.cpp:1908
+#: src/frontends/qt/GuiApplication.cpp:1919
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "Ohjetiedosto %1$s avautuu..."
 
-#: src/frontends/qt/GuiApplication.cpp:1923
+#: src/frontends/qt/GuiApplication.cpp:1934
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1937
+#: src/frontends/qt/GuiApplication.cpp:1948
 #, fuzzy
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "Syntaksi: set-color <lyx_nimi> <x11_nimi>"
 
-#: src/frontends/qt/GuiApplication.cpp:1957
+#: src/frontends/qt/GuiApplication.cpp:1968
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr ""
 "Värin \"%1$s\" asetus epäonnistui - väri on määrittelemätön, tai sitä ei voi "
 "määritellä uudelleen"
 
-#: src/frontends/qt/GuiApplication.cpp:2063
+#: src/frontends/qt/GuiApplication.cpp:2074
 #, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "Ei voida toistaa enempää kuin %1$d kertaa"
 
-#: src/frontends/qt/GuiApplication.cpp:2163
+#: src/frontends/qt/GuiApplication.cpp:2174
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2250
+#: src/frontends/qt/GuiApplication.cpp:2261
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "Asiakirjan oletusasetukset tallennettiin tiedostoon %1$s"
 
-#: src/frontends/qt/GuiApplication.cpp:2254
+#: src/frontends/qt/GuiApplication.cpp:2265
 msgid "Unable to save document defaults"
 msgstr "En voinut tallentaa asiakirjan oletukset"
 
-#: src/frontends/qt/GuiApplication.cpp:2529
-#: src/frontends/qt/GuiApplication.cpp:2544
+#: src/frontends/qt/GuiApplication.cpp:2540
+#: src/frontends/qt/GuiApplication.cpp:2555
 msgid "Unknown function."
 msgstr "Tuntematon funktio."
 
-#: src/frontends/qt/GuiApplication.cpp:2778
+#: src/frontends/qt/GuiApplication.cpp:2789
 #, fuzzy
 msgid "partial draw"
 msgstr "osittainen"
 
-#: src/frontends/qt/GuiApplication.cpp:2781
+#: src/frontends/qt/GuiApplication.cpp:2792
 msgid "partial draw on backing store"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2784
+#: src/frontends/qt/GuiApplication.cpp:2795
 msgid "full draw"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3070
+#: src/frontends/qt/GuiApplication.cpp:3081
 msgid "The current document was closed."
 msgstr "Nykyinen asiakirja suljettiin."
 
-#: src/frontends/qt/GuiApplication.cpp:3080
+#: src/frontends/qt/GuiApplication.cpp:3091
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -38407,23 +38407,23 @@ msgid ""
 "Exception: "
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3084
-#: src/frontends/qt/GuiApplication.cpp:3090
+#: src/frontends/qt/GuiApplication.cpp:3095
+#: src/frontends/qt/GuiApplication.cpp:3101
 msgid "Software exception Detected"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3088
+#: src/frontends/qt/GuiApplication.cpp:3099
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3394
-#: src/frontends/qt/GuiApplication.cpp:3406
+#: src/frontends/qt/GuiApplication.cpp:3405
+#: src/frontends/qt/GuiApplication.cpp:3417
 msgid "Could not find UI definition file"
 msgstr "Käyttöliittymän määritystiedostoa ei löytynyt"
 
-#: src/frontends/qt/GuiApplication.cpp:3395
+#: src/frontends/qt/GuiApplication.cpp:3406
 #, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -38434,11 +38434,11 @@ msgstr ""
 "%1$s\n"
 "Tarkista asennuksesi."
 
-#: src/frontends/qt/GuiApplication.cpp:3401
+#: src/frontends/qt/GuiApplication.cpp:3412
 msgid "Could not find default UI file"
 msgstr "Käyttöliittymän oletusmääritystiedostoa ei löytynyt"
 
-#: src/frontends/qt/GuiApplication.cpp:3402
+#: src/frontends/qt/GuiApplication.cpp:3413
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -38446,7 +38446,7 @@ msgstr ""
 "Käyttöliittymän oletusmääritystiedostoa ei löytynyt!\n"
 "Tarkista LyX:n asennus."
 
-#: src/frontends/qt/GuiApplication.cpp:3407
+#: src/frontends/qt/GuiApplication.cpp:3418
 #, c-format
 msgid ""
 "Error while reading the configuration file\n"
