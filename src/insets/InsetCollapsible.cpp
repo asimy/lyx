@@ -25,7 +25,9 @@
 #include "FuncStatus.h"
 #include "InsetLayout.h"
 #include "MetricsInfo.h"
+#include "Row.h"
 #include "TextClass.h"
+#include "TextMetrics.h"
 #include "TocBackend.h"
 
 #include "frontends/FontMetrics.h"
@@ -223,6 +225,36 @@ bool InsetCollapsible::isFlowing(BufferView const & bv) const
 	Geometry geom = geometry(bv);
 	return nargs() == 1 && paragraphs().size() == 1
 	       && (geom == SubLabel || geom == Corners);
+}
+
+
+void InsetCollapsible::addToRow(Row & row, BufferView const & bv, pos_type const pos,
+                                Font const & f, bool rtl, Change const & ch) const
+{
+	if (!isFlowing(bv)) {
+		InsetText::addToRow(row, bv, pos, f, rtl, ch);
+		return;
+	}
+
+	Row::Element begelt(Row::INSETBEGIN, pos, f, rtl, ch);
+	begelt.endpos = pos;
+	begelt.inset = this;
+	begelt.dim.wid = leftOffset(&bv);
+	begelt.row_flags = NoBreakAfter;
+	row.push_back(begelt);
+
+	// inset row (main part)
+	TextMetrics const & tm = bv.textMetrics(&text());
+	for (auto const & elt : tm.tokenizeParagraph(0))
+		row.push_back(elt);
+
+	// inset end (right delimiter)
+	Row::Element endelt(Row::INSETEND, pos, f, rtl, ch);
+	endelt.endpos = pos + 1;
+	endelt.inset = this;
+	endelt.dim.wid = rightOffset(&bv);
+	endelt.row_flags = NoBreakBefore;
+	row.push_back(endelt);
 }
 
 

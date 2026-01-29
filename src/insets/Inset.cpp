@@ -29,6 +29,7 @@
 #include "FuncStatus.h"
 #include "InsetLayout.h"
 #include "MetricsInfo.h"
+#include "Row.h"
 #include "Statistics.h"
 #include "TextClass.h"
 #include "xml.h"
@@ -614,6 +615,13 @@ void Inset::cursorPos(BufferView const & /*bv*/, CursorSlice const &,
 	LYXERR0("Inset::cursorPos called directly");
 	x = 100;
 	y = 100;
+}
+
+
+void Inset::addToRow(Row & row, BufferView const & /*bv*/, pos_type const pos,
+					 Font const &f, bool rtl, Change const &ch) const
+{
+	row.addInset(pos, this, f, rtl, ch);
 }
 
 

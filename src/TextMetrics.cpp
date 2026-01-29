@@ -50,6 +50,7 @@
 
 #include <stdlib.h>
 #include <cmath>
+#include <list>
 
 using namespace std;
 
@@ -191,6 +192,14 @@ ParagraphMetrics & TextMetrics::parMetrics(pit_type pit)
 ParagraphMetrics const & TextMetrics::parMetrics(pit_type pit) const
 {
 	return const_cast<TextMetrics *>(this)->parMetrics(pit);
+}
+
+
+ParagraphMetrics & TextMetrics::resetParMetrics(pit_type pit)
+{
+	auto & pm = par_metrics_[pit] = ParagraphMetrics(text_->getPar(pit));
+	LATTEST(pm.rows().empty());
+	return pm;
 }
 
 
@@ -517,11 +526,150 @@ Row newRow(TextMetrics const & tm, pit_type pit, pos_type pos, bool is_rtl,
 	return nrow;
 }
 
+
+class CollectInfo {
+public:
+	//
+	CollectInfo(Row::iterator const & it, BufferView & bv, bool rtl, int offset)
+		: bv_(bv), inset_(const_cast<Inset *>(it->inset)), pos_(it->pos), rtl_(rtl),
+		  itbeg_(next(it)), tm_(bv_.textMetrics(inset_->getText(0))),
+		  pm_(tm_.resetParMetrics(0))
+	{
+		tm_.offset(offset);
+	}
+	//
+	void itbeg(Row::iterator const & it) { itbeg_ = it; }
+	//
+	pos_type pos() const { return pos_; }
+	//
+	Row::iterator collectInsetRow(Row & row, Row::iterator const & itend)
+	{
+		pos_type const ipos = (itbeg_ != itend) ? itbeg_->pos : 0;
+		// FIXME: what to do for PREEDIT?
+		pm_.rows().push_back(newRow(tm_, 0, ipos, false/*, shift=0*/));
+		if (itbeg_ == itend)
+			return itend;
+		Row & rb = pm_.rows().back();
+		// move elements in the newly created row
+		// FIXME: use std::make_move_iterator
+		rb.insert(rb.end(), itbeg_, itend);
+		rb.endpos(rb.empty() ? rb.pos() :rb.back().endpos);
+		setRowMargins(rb, tm_, itbeg_->pos);
+		row.erase(next(itbeg_), itend);
+		// replace them with a single INSETROW element
+		itbeg_->pos = pos_;
+		itbeg_->endpos = pos_;
+		itbeg_->str.clear();
+		itbeg_->type = Row::INSETROW;
+		itbeg_->inset = inset_;
+		itbeg_->irow = RowPtr(bv_, inset_, pm_.rows().size() - 1);
+		itbeg_->dim = itbeg_->irow.get()->dim();
+		itbeg_->extra = 0.0;
+		// Remember to update its metrics later
+		insetrows_.push_back(&*itbeg_);
+		// Return updated iterator because elements have been deleted
+		return next(itbeg_);
+
+	}
+	//
+	void setInsetMetrics()
+	{
+		tm_.setRowsMetrics(pm_, false);
+		bv_.coordCache().insets().add(inset_, pm_.dim());
+		for (auto & pelt : insetrows_) {
+			LATTEST(pelt->type == Row::INSETROW);
+			pelt->dim = pelt->irow.get()->dim();
+		}
+	}
+
+private:
+	//
+	BufferView & bv_;
+	//
+	Inset * inset_;
+	// The position of the flowing inset in the host inset
+	pos_type pos_;
+	// The direction of the inset
+	bool rtl_ = false;
+	// The element in the row where the inset contents begins (after
+	// INSETBEGIN or at start of row).
+	Row::iterator itbeg_;
+	//
+	TextMetrics & tm_;
+	//
+	ParagraphMetrics & pm_;
+	// all the INSETROW elements that have been added
+	list<Row::Element *> insetrows_;
+};
+
+
+typedef list<CollectInfo> CollectList;
+
+}
+
+void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
+{
+	CollectList lst;
+	for (auto & row : rows) {
+		// all the WIP insets start at the first element.
+		for (CollectInfo & ci : lst)
+			ci.itbeg(row.begin());
+		// row.pos() may refer to a position in a flowing inline inset.
+		// Fix it to the position of the INSETBEGIN of the outer such
+		// inset.
+		if (!lst.empty())
+			row.pos(lst.back().pos());
+
+		Row::iterator it = row.begin();
+		int partial_width = row.left_margin;
+		while (it != row.end()) {
+			// Handle current element.
+			switch(it->type) {
+			case Row::INSETBEGIN: {
+				// a new inset collect
+				int const offset = partial_width + it->full_width() - leftMargin(row.pit());
+				lst.emplace_front(it, bv, it->isRTL(), offset);
+				break;
+			}
+			case Row::INSETEND: {
+				LATTEST(!lst.empty());
+				// Move the elements to the flowing inset's own
+				// ParagraphMetrics and insert an INSETROW element
+				// instead.
+				it = lst.front().collectInsetRow(row, it);
+				lst.front().setInsetMetrics();
+				// it has been updated an still points to the right place
+				LATTEST(it->type == Row::INSETEND);
+				// this inset is done.
+				lst.pop_front();
+				break;
+			}
+			default:
+				// nothing to do
+				break;
+			}
+			partial_width += it->full_width();
+			++it;
+		}
+
+		// Handle WIP insets
+		for (auto & ci : lst) {
+			// Move the elements to the flowing inset's own ParagraphMetrics
+			// and insert an INSETROW element instead.
+			ci.collectInsetRow(row, row.end());
+		}
+
+		// set the row end position from the last element (only inside flowing inset).
+		if (!lst.empty())
+			row.endpos(row.back().endpos);
+	}
 }
 
 
 bool TextMetrics::redoParagraph(pit_type const pit, bool const align_rows)
 {
+	// flowing insets have their metrics done as part of the owning text.
+	LASSERT(!text_->inset().isFlowing(*bv_), return false);
 	Paragraph const & par = text_->getPar(pit);
 	// This gets the dimension if it exists and an empty one otherwise.
 	Dimension old_dim = dim(pit);
@@ -536,6 +684,8 @@ bool TextMetrics::redoParagraph(pit_type const pit, bool const align_rows)
 	Row const bigrow = tokenizeParagraph(pit);
 	// Split the row in several rows fitting in available width
 	pm.rows() = breakParagraph(bigrow);
+	// Factor out the flowing insets if necessary
+	collectInsetRows(pm.rows(), *bv_);
 
 	// Add proper spacing and alignment to rows
 	setRowsMetrics(pm, align_rows);
@@ -828,13 +978,12 @@ void TextMetrics::setRowsMetrics(ParagraphMetrics & pm, bool align_rows)
 	 * allowable width. This setting here is needed for the
 	 * setRowAlignment() below. We do nothing when tight insets are
 	 * requested or when the first row of two is empty due to
-	 * AlwaysBreakBefore flag. This is skipped for breakable insets.
+	 * AlwaysBreakBefore flag. This is skipped for flowing insets.
 	 */
 	if (!tight_ && dim_.wid < max_width_
 	     && (pm.rows().size() > 2
 	         || (pm.rows().size() == 2 && !pm.rows().front().empty()))
-		// FIXME Check this
-		/*&& !text_->inset().isFlowing(*bv_)*/)
+		&& !text_->inset().isFlowing(*bv_))
 		dim_.wid = max_width_;
 
 	// Compute height and alignment of the rows.
@@ -1018,7 +1167,7 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 		// The most special cases are handled first.
 		if (par.isInset(i)) {
 			Inset const * ins = par.getInset(i);
-			row.addInset(i, ins, *fi, isVisibleRightToLeft(par, i, *fi), par.lookupChange(i));
+			ins->addToRow(row, *bv_, i, *fi, isVisibleRightToLeft(par, i, *fi), par.lookupChange(i));
 		} else if (c == ' ' && i + 1 == body_pos) {
 			// This space is an \item separator. Represent it with a
 			// special space element, which dimension will be computed
@@ -1204,15 +1353,14 @@ bool needsRowBreak(int f1, int f2)
 	return false;
 }
 
-
-}
-
-
-int TextMetrics::redoInset(Row::Element & elt, DocIterator & parPos, int w) const
+// Compute metrics of inset element
+// Returns the extra width that can be necessary for things like InsetMathHull
+// \param w: available line width (for insets that want to grow)
+int redoInset(Row::Element & elt, BufferView * bv, DocIterator & parPos, int w)
 {
-	Buffer const & buffer = bv_->buffer();
+	Buffer const & buffer = bv->buffer();
 	Font const bufferfont = buffer.params().getFont();
-	parPos.pos() = elt.pos;
+	TextMetrics const & tm = bv->textMetrics(parPos.text());
 	// A macro template would normally not be visible by itself.
 	// But the tex macro semantics allow recursion, so we
 	// artifically take the context after the macro template to
@@ -1222,12 +1370,12 @@ int TextMetrics::redoInset(Row::Element & elt, DocIterator & parPos, int w) cons
 
 	// do the metric calculation
 	Font const & font = elt.inset->inheritFont() ?
-	                    displayFont(parPos.pit(), elt.pos) : bufferfont;
+	                    tm.displayFont(parPos.pit(), elt.pos) : bufferfont;
 	MacroContext const mc(&buffer, parPos);
-	MetricsInfo mi(bv_, font.fontInfo(), w, mc, elt.pos == 0, tight_);
-	mi.base.outer_font = displayFont(parPos.pit(), elt.pos).fontInfo();
+	MetricsInfo mi(bv, font.fontInfo(), w, mc, elt.pos == 0, tm.tight());
+	mi.base.outer_font = tm.displayFont(parPos.pit(), elt.pos).fontInfo();
 	elt.inset->metrics(mi, elt.dim);
-	bv_->coordCache().insets().add(elt.inset, elt.dim);
+	bv->coordCache().insets().add(elt.inset, elt.dim);
 	/* FIXME: This is a hack. This allows InsetMathHull to state that
 	 * it needs some elbow room beyond its width, in order to fit the
 	 * numbering and/or the left margin (with left alignment), which
@@ -1241,6 +1389,9 @@ int TextMetrics::redoInset(Row::Element & elt, DocIterator & parPos, int w) cons
 	 * See ticket #12320 for details.
 	 */
 	return mi.extrawidth;
+}
+
+
 }
 
 
@@ -1324,8 +1475,23 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 		Row::Elements tail;
 		Row & rb = rows.back();
 
-		if (elt.type == Row::INSET) {
-			parPos.pos() = elt.pos;
+		parPos.pos() = elt.pos;
+		switch(elt.type) {
+		case Row::INSETBEGIN:
+			LATTEST(parPos.paragraph().getInset(elt.pos) == elt.inset);
+			LATTEST(elt.inset != nullptr);
+			parPos.push_back(CursorSlice(*const_cast<Inset *>(elt.inset)));
+			break;
+		case Row::INSETEND:
+			LATTEST(parPos.depth() > 1);
+			LATTEST(&parPos.inset() == elt.inset);
+			parPos.pop_back();
+			break;
+		case Row::INSETROW:
+			// should never happen
+			LATTEST(false);
+			break;
+		case Row::INSET: {
 			// Enter peek mode: go forward without changing the data
 			fcit.peek_mode(true);
 			int xtra = 0;
@@ -1343,33 +1509,21 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 			fcit.peek_mode(false);
 			int const w = max_width_ - leftMargin(pit, elt.pos)
 				- rightMargin(pit) - xtra;
-			int const extrawidth = redoInset(elt, parPos, w);
-			if (elt.type == Row::INSET && elt.inset->isFlowing(*bv_)) {
-				Row::Element eltir = elt;
-				// inset begin (left deliminer)
-				elt.type = Row::INSETBEGIN;
-				elt.dim.wid = elt.inset->leftOffset(bv_);
-				elt.row_flags = NoBreakAfter;
-				// inset row (main part)
-				eltir.type = Row::INSETROW;
-				eltir.irow = RowPtr(*bv_, eltir.inset, 0);
-				eltir.dim = eltir.irow.get()->dim();
-				tail.push_back(eltir);
-				// inset end (right delimiter)
-				Row::Element eltie = elt;
-				eltie.type = Row::INSETBEGIN;
-				eltie.dim.wid = eltie.inset->rightOffset(bv_);
-				eltie.row_flags = NoBreakBefore;
-				tail.push_back(eltie);
-			} else {
-				// For now only hull inset sets this, and it is alone on its row
-				if (elt.dim.wid < max_width_ || tight_)
-					rb.dim().wid += extrawidth;
-			}
-		} else if (elt.type == Row::MARGINSPACE)
+			int const extrawidth = redoInset(elt, bv_, parPos, w);
+			// For now only hull inset sets this, and it is alone on its row
+			if (elt.dim.wid < max_width_ || tight_)
+				rb.dim().wid += extrawidth;
+			break;
+		}
+		case Row::MARGINSPACE:
 			elt.dim.wid = max(elt.dim.wid, leftMargin(pit) - rb.width());
-		else
+			break;
+		case Row::STRING:
+		case Row::VIRTUAL:
+		case Row::PREEDIT:
+		case Row::SPACE:
 			elt.splitAt(width - rows.back().width(), next_width, Row::FIT, tail);
+		}
 
 		rb.push_back(elt);
 		rb.finalizeLast();
@@ -1384,6 +1538,17 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 		// Go to next element
 		++fcit;
 
+		// update parPos to cancel effet of INSETBEGIN/END
+		for (auto rit = tail.rbegin() ; rit != tail.rend() ; ++rit) {
+			if (rit->type == Row::INSETEND) {
+				LATTEST(rit->inset != nullptr);
+				parPos.push_back(CursorSlice(*const_cast<Inset *>(rit->inset)));
+			} if (rit->type == Row::INSETBEGIN) {
+				LATTEST(parPos.depth() > 1);
+				LATTEST(rit->inset == &parPos.top().inset());
+				parPos.pop_back();
+			}
+		}
 		// Handle later the elements returned by splitAt or shortenIfNeeded.
 		fcit.put(tail);
 	}
@@ -1520,7 +1685,8 @@ pair<pos_type, bool> TextMetrics::getPosNearX(Row const & row, int & x) const
 	/// x Paragraph coordinate is always 0 for main text anyway.
 
 	// Adapt to cursor row scroll offset if applicable.
-	int const offset = bv_->horizScrollOffset(text_, row.pit(), row.pos());
+	int const offset = bv_->horizScrollOffset(text_, row.pit(), row.pos())
+		+ (row.pos() > 0 ? offset_ : 0);
 
 	x += offset - origin_.x;
 	auto [pos, boundary] = row.x2pos(x);
@@ -1666,8 +1832,10 @@ void TextMetrics::setCursorFromCoordinates(Cursor & cur, int x, int y)
 Row::Element const * TextMetrics::checkInsetHit(Row const & row, int x) const
 {
 	// Adapt to cursor row scroll offset if applicable.
-	int const offset = bv_->horizScrollOffset(text_, row.pit(), row.pos());
-	x += offset - origin_.x;
+	int const scrolloffset = bv_->horizScrollOffset(text_, row.pit(), row.pos());
+	x += scrolloffset - origin_.x;
+	if (row.pos() > 0)
+		x += offset_;
 
 	int xx = row.left_margin;
 	for (auto const & e : row) {
@@ -1703,7 +1871,10 @@ int TextMetrics::cursorX(CursorSlice const & sl,
 	if (pm.rows().empty())
 		return 0;
 	Row const & row = pm.getRow(sl.pos(), boundary);
-	return static_cast<int>(row.pos2x(sl.pos(), boundary));
+	int x = static_cast<int>(row.pos2x(sl.pos(), boundary));
+	if (text_->inset().isFlowing(*bv_) && row.pos() > 0)
+		x -= offset_;
+	return x;
 }
 
 
@@ -2019,7 +2190,10 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 			Row const & row = pm.rows()[i];
 			// Adapt to cursor row scroll offset if applicable.
 			int row_x = x - bv_->horizScrollOffset(text_, pit, row.pos());
-			if (i)
+			// Adapt to flowing inset first row offset if relevant
+			if (i > 0)
+				row_x -= offset_;
+			else
 				y += row.ascent();
 
 			// It is not needed to draw on screen if we are not inside
@@ -2159,6 +2333,8 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 				if (bp_p.second >= row.pos() && bp_p.second < row.endpos())
 					rp.paintBookmark(bp_p.first);
 
+		//pi.pain.line(bv_->workWidth() - bv_->rightMargin(), y - row.ascent(), bv_->workWidth() - bv_->rightMargin(), y + row.descent(), Color_red);
+		//pi.pain.line(row.left_margin, y - row.ascent(), row.left_margin, y + row.descent(), Color_red);
 		y += row.descent();
 
 #if 0

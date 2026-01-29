@@ -72,6 +72,8 @@ public:
 	Dimension const & dim(pit_type pit) const;
 	///
 	Point const & origin() const { return origin_; }
+	/// if true, do not expand insets to max width artificially
+	bool tight() const { return tight_; }
 
 	/// Metrics of paragraph \c pit. If no metrics exist or if they
 	/// are empty, recompute metrics for this paragraph.
@@ -79,6 +81,8 @@ public:
 	/// Identical to the non-const version
 	/// FIXME: a const method should not modify the object!
 	ParagraphMetrics const & parMetrics(pit_type pit) const;
+	/// Reset the metrics of paragraph \c pit to an empty one.
+	ParagraphMetrics & resetParMetrics(pit_type pit);
 
 	///
 	void newParMetricsDown();
@@ -126,7 +130,8 @@ public:
 	/// would be a RTL<->LTR boundary between pos and the given font?
 	bool isRTLBoundary(pit_type pit, pos_type pos, Font const & font) const;
 
-
+	// Turn paragraph of index \c pit into a single row
+	Row tokenizeParagraph(pit_type pit) const;
 	// Set the metrics of this list of rows (uses the above methods)
 	void setRowsMetrics(ParagraphMetrics & pm, bool align_rows);
 
@@ -138,6 +143,9 @@ public:
 	void clear() { par_metrics_.clear(); }
 	/// Is cache of paragraph metrics empty ?
 	bool empty() const { return par_metrics_.empty(); }
+
+	///
+	void offset(int ofs) { offset_ = ofs; }
 
 	///
 	int ascent() const { return dim_.asc; }
@@ -173,12 +181,8 @@ public:
 
 private:
 
-	// Turn paragraph oh index \c pit into a single row
-	Row tokenizeParagraph(pit_type pit) const;
-
-	// Compute metrics of inset element
-	// Returns the extra width that can be necessary for things like InsetMathHull
-	int redoInset(Row::Element & elt, DocIterator & parPos, int w) const;
+	//
+	void collectInsetRows(Rows & rows, BufferView & bv) const;
 
 	// Break the row produced by tokenizeParagraph() into a list of rows.
 	Rows breakParagraph(Row const & row) const;
@@ -276,7 +280,16 @@ private:
 	int max_width_ = 0;
 	/// if true, do not expand insets to max width artificially
 	bool tight_ = false;
+	// Where the text was at draw time
 	mutable Point origin_;
+	/** horizontal offset wrt inset origin. The semantics is as follows:
+	 *  - the first row starts at origin.x_,
+	 *  - the others start at origin.x_ - offset_.
+	 * offset_ is 0 for non-flowing insets.
+	 * This value is set before computing the metrics of the inset.
+	 **/
+	int offset_ = 0;
+
 
 // temporary public:
 public:

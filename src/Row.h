@@ -375,10 +375,20 @@ public:
 	Element & back() { return elements_.back(); }
 	///
 	Element const & back() const { return elements_.back(); }
+
 	/// add element at the end and update width
 	void push_back(Element const &);
 	/// remove last element and update width
 	void pop_back();
+	/// remove elements from \c first to \c last (not included).
+	iterator erase(const_iterator first, const_iterator last) {
+		return elements_.erase(first, last);
+	}
+	/// remove elements from \c first to \c last (not included).
+	iterator insert(const_iterator it, const_iterator first, const_iterator last) {
+		return elements_.insert(it, first, last);
+	}
+
 	/**
 	 * if row width is too large, remove all elements after last
 	 * separator and update endpos if necessary. If all that

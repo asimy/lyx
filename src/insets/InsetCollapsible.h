@@ -65,6 +65,9 @@ public:
 	bool isFlowing(BufferView const & bv) const override;
 
 	///
+	void addToRow(Row & row, BufferView const &, pos_type const pos,
+	              Font const & f, bool rtl, Change const & ch) const override;
+	///
 	void metrics(MetricsInfo &, Dimension &) const override;
 	///
 	void draw(PainterInfo & pi, int x, int y) const override;

@@ -62,6 +62,7 @@ class MathAtom;
 class MetricsInfo;
 class PainterInfo;
 class ParIterator;
+class Row;
 class Statistics;
 class Text;
 class TocBackend;
@@ -215,6 +216,9 @@ public:
 	///
 	virtual int rightOffset(BufferView const *bv) const { return textOffset(bv); }
 
+	///
+	virtual void addToRow(Row & row, BufferView const & bv, pos_type const pos,
+	                      Font const & f, bool rtl, Change const & ch) const;
 	/// compute the size of the object returned in dim
 	virtual void metrics(MetricsInfo & mi, Dimension & dim) const = 0;
 	/// draw inset and update (xo, yo)-cache
