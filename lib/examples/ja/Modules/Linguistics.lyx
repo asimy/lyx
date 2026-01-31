@@ -1,5 +1,5 @@
-#LyX 2.4 created this file. For more info see https://www.lyx.org/
-\lyxformat 620
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -139,10 +139,19 @@ End
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 0
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
 \use_minted 0
 \use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \index 索引
 \shortcut idx
 \color #008000
@@ -168,6 +177,7 @@ End
 \html_be_strict false
 \docbook_table_output 0
 \docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
@@ -469,7 +479,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 C'est un exemple simple
 \end_layout
 
@@ -483,7 +492,6 @@ C'est un exemple simple
 status open
 
 \begin_layout Plain Layout
-
 {This is} an example simple
 \end_layout
 
@@ -501,7 +509,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 This is a simple example
 \end_layout
 
@@ -540,7 +547,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 C'est un exemple simple
 \end_layout
 
@@ -554,7 +560,6 @@ C'est un exemple simple
 status open
 
 \begin_layout Plain Layout
-
 {Das ist} ein Beispiel einfach
 \end_layout
 
@@ -568,7 +573,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 {This is} an example simple
 \end_layout
 
@@ -586,7 +590,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 This is a simple example
 \end_layout
 
@@ -620,7 +623,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 Mein Luftkissenfahrzeug ist voller Aale
 \end_layout
 
@@ -634,7 +636,6 @@ Mein Luftkissenfahrzeug ist voller Aale
 status open
 
 \begin_layout Plain Layout
-
 My skeertuig is vol palings
 \end_layout
 
@@ -648,7 +649,6 @@ My skeertuig is vol palings
 status open
 
 \begin_layout Plain Layout
-
 My hovercraft is {full of} eels
 \end_layout
 
@@ -666,7 +666,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 Do you have matches?
 \end_layout
 
@@ -1350,13 +1349,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 AtBeginDocument{%
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 newfontfamily{
@@ -1365,7 +1362,6 @@ ipafont}{CMU Serif}% or another font
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 def
@@ -1376,7 +1372,6 @@ ipafont}
 \end_layout
 
 \begin_layout Plain Layout
-
 }
 \end_layout
 
@@ -1528,7 +1523,6 @@ covingtonパッケージ：
 status collapsed
 
 \begin_layout Plain Layout
-
 https://www.ctan.org/pkg/covington
 \end_layout
 
@@ -1551,7 +1545,6 @@ csquotesパッケージ：
 status collapsed
 
 \begin_layout Plain Layout
-
 https://www.ctan.org/tex-archive/macros/latex/contrib/csquotes
 \end_layout
 
@@ -1574,7 +1567,6 @@ enumitemパッケージ：
 status collapsed
 
 \begin_layout Plain Layout
-
 https://www.ctan.org/tex-archive/macros/latex/contrib/enumitem
 \end_layout
 
@@ -1597,7 +1589,6 @@ floatパッケージ：
 status collapsed
 
 \begin_layout Plain Layout
-
 https://www.ctan.org/tex-archive/macros/latex/contrib/float
 \end_layout
 
@@ -1623,7 +1614,6 @@ Maria Gouskova,
 status collapsed
 
 \begin_layout Plain Layout
-
 https://wiki.lyx.org/LyX/LinguistLyX
 \end_layout
 
@@ -1646,7 +1636,6 @@ preview-latexパッケージ：
 status collapsed
 
 \begin_layout Plain Layout
-
 https://www.ctan.org/tex-archive/macros/latex/contrib/preview
 \end_layout
 
@@ -1669,7 +1658,6 @@ tipaパッケージおよびフォント：
 status collapsed
 
 \begin_layout Plain Layout
-
 https://www.ctan.org/tex-archive/fonts/tipa
 \end_layout
 
