@@ -41,7 +41,7 @@ public:
 	void paintTooLargeMarks(bool const left, bool const right) const;
 	void paintFirst() const;
 	void paintLast() const;
-	void paintText();
+	void paintAllElements();
 	void paintOnlyInsets();
 	void paintSelection() const;
 	void paintBookmark(int num) const;
@@ -56,6 +56,7 @@ private:
 	void paintChange(Row::Element const & e) const;
 	void paintMatterStart(int y, docstring const & label) const;
 	void paintInset(Row::Element const & e) const;
+	void paintElement(Row::Element const & e) const;
 	void paintInsetRow(Row::Element const & e) const;
 
 	/// return the label font for this row (end label when \c end is true)

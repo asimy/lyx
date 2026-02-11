@@ -2323,7 +2323,7 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 			rp.paintFirst();
 		if (i == nrows - 1)
 			rp.paintLast();
-		rp.paintText();
+		rp.paintAllElements();
 		rp.paintTooLargeMarks(
 			row_x + row.left_x() < bv_->leftMargin(),
 			row_x + row.right_x() > bv_->workWidth() - bv_->rightMargin());

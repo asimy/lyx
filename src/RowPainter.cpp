@@ -147,7 +147,7 @@ void RowPainter::paintInsetRow(Row::Element const & e) const
 	Row const * irow = e.irow.get();
 	LASSERT(irow != nullptr, return);
 	RowPainter rpi(pi_, *e.inset->getText(0), *irow, x_, yo_);
-	rpi.paintText();
+	rpi.paintAllElements();
 }
 
 
@@ -593,17 +593,77 @@ void RowPainter::paintLast() const
 }
 
 
+void RowPainter::paintElement(Row::Element const & e) const
+{
+	switch (e.type) {
+	case Row::STRING:
+	case Row::VIRTUAL:
+	case Row::PREEDIT:
+		paintStringAndSel(e);
+
+		// Paint the spelling marks if enabled.
+		if (lyxrc.spellcheck_continuously && pi_.do_spellcheck && !pi_.pain.isNull())
+			paintMisspelledMark(e);
+		break;
+
+	case Row::INSET:
+		paintInset(e);
+		break;
+
+	case Row::INSETROW:
+		if (e.irow.rowidx() == 0) {
+			TextMetrics & instm = pi_.base.bv->textMetrics(e.inset->getText(0));
+			instm.parMetrics(0).setPosition(yo_);
+		}
+		paintInsetRow(e);
+		break;
+
+	case Row::INSETBEGIN: {
+		pi_.pain.text(x_, yo_, '[', e.font.fontInfo());
+		NullPainter np;
+		PainterInfo pi_ir(pi_.base.bv, np);
+		e.inset->draw(pi_ir, x_, yo_);
+		break;
+	}
+
+	case Row::INSETEND:
+		pi_.pain.text(x_, yo_, ']', e.font.fontInfo());
+		break;
+
+	case Row::SPACE:
+	case Row::MARGINSPACE:
+		paintTextDecoration(e);
+	}
+
+	// The markings of foreign languages and of text ignored for
+	// spellchecking
+	paintLanguageMarkings(e);
+
+	// change tracking (not for insets that handle it themselves)
+	if (e.inset == nullptr || ! e.inset->canPaintChange(*pi_.base.bv))
+		paintChange(e);
+}
+
+
 void RowPainter::paintOnlyInsets()
 {
 	for (Row::Element const & e : row_) {
-		if (e.type == Row::INSET) {
-			paintInset(e);
+		switch (e.type) {
+		case Row::INSET:
+		case Row::INSETROW:
+		case Row::INSETBEGIN:
+		case Row::INSETEND:
+			LATTEST(e.inset != nullptr);
+			paintElement(e);
 			// The markings of foreign languages
 			// and of text ignored for spellchecking
 			paintLanguageMarkings(e);
 			// change tracking (not for insets that handle it themselves)
 			if (!e.inset->canPaintChange(*pi_.base.bv))
 				paintChange(e);
+			break;
+		default:
+			break;
 		}
 
 		x_ += e.full_width();
@@ -611,53 +671,10 @@ void RowPainter::paintOnlyInsets()
 }
 
 
-void RowPainter::paintText()
+void RowPainter::paintAllElements()
 {
 	for (Row::Element const & e : row_) {
-		switch (e.type) {
-		case Row::STRING:
-		case Row::VIRTUAL:
-		case Row::PREEDIT:
-			paintStringAndSel(e);
-
-			// Paint the spelling marks if enabled.
-			if (lyxrc.spellcheck_continuously && pi_.do_spellcheck && !pi_.pain.isNull())
-				paintMisspelledMark(e);
-			break;
-
-		case Row::INSET:
-			paintInset(e);
-			break;
-
-		case Row::INSETROW:
-			paintInsetRow(e);
-			break;
-
-		case Row::INSETBEGIN: {
-			pi_.pain.text(x_, yo_, '[', e.font.fontInfo());
-			NullPainter np;
-			PainterInfo pi_ir(pi_.base.bv, np);
-			e.inset->draw(pi_ir, x_, yo_);
-			break;
-		}
-
-		case Row::INSETEND:
-			pi_.pain.text(x_, yo_, ']', e.font.fontInfo());
-			break;
-
-		case Row::SPACE:
-		case Row::MARGINSPACE:
-			paintTextDecoration(e);
-		}
-
-		// The markings of foreign languages
-		// and of text ignored for spellchecking
-		paintLanguageMarkings(e);
-
-		// change tracking (not for insets that handle it themselves)
-		if (e.type != Row::INSET || ! e.inset->canPaintChange(*pi_.base.bv))
-			paintChange(e);
-
+		paintElement(e);
 		x_ += e.full_width();
 	}
 }
