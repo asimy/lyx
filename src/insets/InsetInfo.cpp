@@ -793,12 +793,6 @@ void InsetInfo::metrics(MetricsInfo & mi, Dimension & dim) const
 }
 
 
-void InsetInfo::draw(PainterInfo & pi, int x, int y) const
-{
-	Changer chg = changeVar(lyxrc.mark_foreign_language, false);
-	InsetCollapsible::draw(pi, x, y);
-}
-
 void InsetInfo::updateBuffer(ParIterator const & it, UpdateType utype, bool const deleted)
 
 {

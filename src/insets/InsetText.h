@@ -177,6 +177,9 @@ public:
 	/// should paragraphs be forced to use a local font language switch?
 	bool forceLocalFontSwitch() const override;
 
+	/// return true if the foreign language text in the inset should be underlined
+	virtual bool markForeignLanguage() const;
+
 	/// Update the counters of this inset and of its contents
 	void updateBuffer(ParIterator const &, UpdateType, bool const deleted = false) override;
 	///

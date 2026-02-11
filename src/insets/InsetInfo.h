@@ -193,13 +193,13 @@ public:
 	///
 	bool forceLocalFontSwitch() const override;
 	///
+	bool markForeignLanguage() const override { return false; };
+	///
 	void setInfo(std::string const & info);
 	///
 	void updateBuffer(ParIterator const & it, UpdateType utype, bool const deleted = false) override;
 	///
 	void metrics(MetricsInfo & mi, Dimension & dim) const override;
-	///
-	void draw(PainterInfo & pi, int x, int y) const override;
 
 	///
 	docstring toolTip(BufferView const & bv, int x, int y) const override;

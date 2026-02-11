@@ -240,6 +240,9 @@ void InsetText::draw(PainterInfo & pi, int x, int y) const
 	if (isFlowing(*pi.base.bv) && !pi.pain.isNull())
 		return;
 
+	// Some insets (eg InsetInfo) may want to avoid foreign language marks
+	Changer chg = changeVar(lyxrc.mark_foreign_language, markForeignLanguage());
+
 	TextMetrics & tm = pi.base.bv->textMetrics(&text_);
 
 	int const horiz_offset = leftOffset(pi.base.bv) + rightOffset(pi.base.bv);
@@ -1127,6 +1130,11 @@ bool InsetText::allowParagraphCustomization(idx_type) const
 bool InsetText::forceLocalFontSwitch() const
 {
 	return getLayout().forceLocalFontSwitch();
+}
+
+bool InsetText::markForeignLanguage() const
+{
+	return lyxrc.mark_foreign_language;
 }
 
 

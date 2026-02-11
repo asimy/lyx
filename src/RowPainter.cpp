@@ -38,6 +38,8 @@
 #include "frontends/NullPainter.h"
 #include "frontends/Painter.h"
 
+#include "insets/InsetText.h"
+
 #include "support/debug.h"
 #include "support/gettext.h"
 #include "support/lassert.h"
@@ -610,14 +612,20 @@ void RowPainter::paintElement(Row::Element const & e) const
 		paintInset(e);
 		break;
 
-	case Row::INSETROW:
+	case Row::INSETROW: {
 		if (e.irow.rowidx() == 0) {
+			// remember the vertical position of the underlying paragraph.
 			TextMetrics & instm = pi_.base.bv->textMetrics(e.inset->getText(0));
 			instm.parMetrics(0).setPosition(yo_);
 		}
+
+		// Some insets (eg InsetInfo) may want to avoid foreign language marks
+		Changer chg =
+			changeVar(lyxrc.mark_foreign_language, e.inset->asInsetText()->markForeignLanguage());
+
 		paintInsetRow(e);
 		break;
-
+	}
 	case Row::INSETBEGIN: {
 		pi_.pain.text(x_, yo_, '[', e.font.fontInfo());
 		NullPainter np;
@@ -634,6 +642,10 @@ void RowPainter::paintElement(Row::Element const & e) const
 	case Row::MARGINSPACE:
 		paintTextDecoration(e);
 	}
+
+	// no extra markings for inset row (will be done on the real row)
+	if (e.type == Row::INSETROW)
+		return;
 
 	// The markings of foreign languages and of text ignored for
 	// spellchecking
@@ -655,12 +667,6 @@ void RowPainter::paintOnlyInsets()
 		case Row::INSETEND:
 			LATTEST(e.inset != nullptr);
 			paintElement(e);
-			// The markings of foreign languages
-			// and of text ignored for spellchecking
-			paintLanguageMarkings(e);
-			// change tracking (not for insets that handle it themselves)
-			if (!e.inset->canPaintChange(*pi_.base.bv))
-				paintChange(e);
 			break;
 		default:
 			break;
