@@ -328,7 +328,7 @@ public:
 	 */
 	std::pair<pos_type, bool> x2pos(int & x) const;
 	/** Return the pixel position that corresponds to the position and
-	 * boundary.
+	 * boundary, -1 if no suitable position is found.
 	 */
 	double pos2x(pos_type const pos, bool const boundary) const;
 
@@ -454,8 +454,14 @@ private:
 	 */
 	bool sameString(Font const & f, bool rtl, Change const & ch) const;
 
-	/// Find row element that contains \c pos, and compute x offset.
-	const_iterator const findElementHelper(pos_type pos, bool boundary, double & x) const;
+	/// Find row element that contains \c pos, taking \c boundary into account.
+	/// \return pair of iterator to the relevant position and offset.
+	///   Offset is negative if no allowed position is found on the row.
+	std::pair<const_iterator const, double>
+	findElementHelper(pos_type pos, bool boundary) const;
+
+	// Return true it is not possible to set cursor on the left of element \c *it
+	bool noCursorAtLeft(Row::const_iterator it) const;
 
 	///
 	Elements elements_;

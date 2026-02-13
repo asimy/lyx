@@ -95,26 +95,46 @@ void ParagraphMetrics::setDimension()
 }
 
 
-size_t ParagraphMetrics::getRowIndex(pos_type pos, bool boundary) const
+pair<size_t, Point>
+ParagraphMetrics::getRowIndexAndPoint(pos_type pos, bool boundary) const
 {
 	LBUFERR(!rows().empty());
+	Point p;
 
 	// This makes a difference when the first row is empty (e.g. before display math)
-	if (pos == 0 && boundary)
-		return 0;
+	if (pos == 0 && boundary) {
+		p.x = rows_.front().left_margin;
+		p.y = rows_.front().ascent();
+		return { 0, p };
+	}
 
-	// If boundary is set we should return the row on which
+	// If boundary is set we should return a row on which
 	// the character before is inside.
-	if (pos > 0 && boundary)
-		--pos;
+	int const boundary_correction = pos > 0 && boundary;
 
-	Rows::const_iterator rit = rows_.end();
-	Rows::const_iterator const begin = rows_.begin();
+	for (auto rit = rows_.begin(); rit != rows_.end() ; ++rit) {
+		p.y += rit->ascent();
+		if (rit->endpos() <= pos - boundary_correction) {
+			p.y += rit->descent();
+			continue;
+		}
 
-	for (--rit; rit != begin && rit->pos() > pos; --rit)
-		;
+		p.x = static_cast<int>(rit->pos2x(pos, boundary));
+		if (p.x >= 0)
+			return { rit - rows_.begin(), p };
 
-	return rit - begin;
+		p.y += rit->descent();
+	}
+	// Something is wrong
+	LYXERR0(__func__ << " Nothing found !" << _v_(pos) << _v_(boundary));
+	LYXERR0(_v_(rows_.back()));
+	return { 0, {-1, -1} };
+}
+
+
+size_t ParagraphMetrics::getRowIndex(pos_type pos, bool boundary) const
+{
+	return getRowIndexAndPoint(pos, boundary).first;
 }
 
 

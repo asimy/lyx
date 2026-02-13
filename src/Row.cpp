@@ -98,12 +98,13 @@ double Row::Element::pos2x(pos_type const i) const
 {
 	// This can happen with inline completion when clicking on the
 	// row after the completion.
-	if (i < pos || i > endpos)
+	// currently INSETEND has endpos = pos + 1 (some element has to hold this +1)
+	if (i < pos || i > endpos || pos == endpos || type == INSETEND)
 		return 0;
 
 	double w = 0;
 	//handle first the two bounds of the element
-	if (i == endpos && type != VIRTUAL && type != PREEDIT)
+	if (i == endpos)
 		w = isRTL() ? 0 : full_width();
 	else if (i == pos || type != STRING)
 		w = isRTL() ? full_width() : 0;
@@ -848,8 +849,19 @@ void Row::reverseRTL()
 }
 
 
-Row::const_iterator const
-Row::findElementHelper(pos_type const pos, bool const boundary, double & x) const
+bool Row::noCursorAtLeft(Row::const_iterator it) const
+{
+	return (it != end()
+	        && ((it->isRTL() && (it->row_flags & NoCursorAfter))
+	            || (!it->isRTL() && (it->row_flags & NoCursorBefore))))
+	       || (it != begin()
+	           && ((prev(it)->isRTL() && (prev(it)->row_flags & NoCursorBefore))
+	               || (!prev(it)->isRTL() && (prev(it)->row_flags & NoCursorAfter))));
+}
+
+
+std::pair<Row::const_iterator const, double>
+Row::findElementHelper(pos_type const pos, bool const boundary) const
 {
 	/**
 	 * When boundary is true, position i is in the row element (pos, endpos)
@@ -861,7 +873,7 @@ Row::findElementHelper(pos_type const pos, bool const boundary, double & x) cons
 	*/
 	int const boundary_corr = (boundary && pos) ? -1 : 0;
 
-	x = left_margin;
+	double x = left_margin;
 
 	/** Early return in trivial cases
 	 * 1) the row is empty
@@ -873,7 +885,7 @@ Row::findElementHelper(pos_type const pos, bool const boundary, double & x) cons
 	if (empty()
 	    || (pos == begin()->left_pos() && !boundary
 			&& !begin()->isVirtual()))
-		return begin();
+		return { begin(), x };
 
 	const_iterator cit = begin();
 	for ( ; cit != end() ; ++cit) {
@@ -883,33 +895,33 @@ Row::findElementHelper(pos_type const pos, bool const boundary, double & x) cons
 		 * will be before the virtual element.
 		 */
 		if ((pos + boundary_corr >= cit->pos && pos + boundary_corr < cit->endpos)
-		    || (cit->isVirtual() && pos + boundary_corr == cit->pos)) {
+		    || (pos + boundary_corr == cit->pos && !noCursorAtLeft(cit))) {
 			// FIXME: shall we use `pos + boundary_corr' here?
 			x += cit->pos2x(pos);
-			break;
+			return { cit, x };
 		}
 		x += cit->full_width();
 	}
 
-	if (cit == end())
-		--cit;
-
-	return cit;
+	if (pos + boundary_corr == back().right_pos() && !noCursorAtLeft(cit))
+		return { cit, x };
+	else
+		return { cit, -1 };
 }
 
 
 Row::const_iterator const Row::findElement(pos_type const pos, bool const boundary) const
 {
-	double dummy;
-	return findElementHelper(pos, boundary, dummy);
+	auto cit = findElementHelper(pos, boundary).first;
+	if (cit == end())
+		--cit;
+	return cit;
 }
 
 
 double Row::pos2x(pos_type const pos, bool const boundary) const
 {
-	double x;
-	findElementHelper(pos, boundary, x);
-	return x;
+	return findElementHelper(pos, boundary).second;
 }
 
 

@@ -240,7 +240,7 @@ void InsetCollapsible::addToRow(Row & row, BufferView const & bv, pos_type const
 	begelt.endpos = pos;
 	begelt.inset = this;
 	begelt.dim.wid = leftOffset(&bv);
-	begelt.row_flags = NoBreakAfter;
+	begelt.row_flags = NoBreakAfter | NoCursorAfter;
 	row.push_back(begelt);
 
 	// inset row (main part)
@@ -253,7 +253,7 @@ void InsetCollapsible::addToRow(Row & row, BufferView const & bv, pos_type const
 	endelt.endpos = pos + 1;
 	endelt.inset = this;
 	endelt.dim.wid = rightOffset(&bv);
-	endelt.row_flags = NoBreakBefore;
+	endelt.row_flags = NoBreakBefore | NoCursorBefore;
 	row.push_back(endelt);
 }
 

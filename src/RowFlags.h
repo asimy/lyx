@@ -55,6 +55,10 @@ enum RowFlags {
 	AlignRight = 1 << 12,
 	// Forbid boundary after this element
 	NoEndBoundary = 1 << 13,
+	// Forbid positionning of cursor before this element
+	NoCursorBefore = 1 << 14,
+	// Forbid positionning of cursor after this element
+	NoCursorAfter = 1 << 15,
 	// A display element breaks row at both ends
 	Display = FlushBefore | BreakBefore | BreakAfter,
 	// Flags that concern breaking after element

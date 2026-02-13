@@ -562,6 +562,7 @@ public:
 		itbeg_->str.clear();
 		itbeg_->type = Row::INSETROW;
 		itbeg_->inset = inset_;
+		itbeg_->row_flags = NoCursorBefore | NoCursorAfter;
 		itbeg_->irow = RowPtr(bv_, inset_, pm_.rows().size() - 1);
 		itbeg_->dim = itbeg_->irow.get()->dim();
 		itbeg_->extra = 0.0;
@@ -575,6 +576,7 @@ public:
 	void setInsetMetrics()
 	{
 		tm_.setRowsMetrics(pm_, false);
+		pm_.setDimension();
 		bv_.coordCache().insets().add(inset_, pm_.dim());
 		for (auto & pelt : insetrows_) {
 			LATTEST(pelt->type == Row::INSETROW);
@@ -1862,39 +1864,31 @@ Inset * TextMetrics::checkInsetHit(int x, int y)
 }
 
 
-int TextMetrics::cursorX(CursorSlice const & sl,
-		bool boundary) const
+int TextMetrics::cursorX(CursorSlice const & sl, bool boundary) const
 {
 	LASSERT(sl.text() == text_, return 0);
 
 	ParagraphMetrics const & pm = par_metrics_[sl.pit()];
-	if (pm.rows().empty())
-		return 0;
-	Row const & row = pm.getRow(sl.pos(), boundary);
-	int x = static_cast<int>(row.pos2x(sl.pos(), boundary));
-	if (text_->inset().isFlowing(*bv_) && row.pos() > 0)
-		x -= offset_;
-	return x;
+	auto [index, p] = pm.getRowIndexAndPoint(sl.pos(), boundary);
+	if (text_->inset().isFlowing(*bv_) && index > 0)
+			p.x -= offset_;
+	return p.x;
 }
 
 
 int TextMetrics::cursorY(CursorSlice const & sl, bool boundary) const
 {
-	//lyxerr << "TextMetrics::cursorY: boundary: " << boundary << endl;
-	ParagraphMetrics const & pm = parMetrics(sl.pit());
-	if (pm.rows().empty())
-		return 0;
+	LASSERT(sl.text() == text_, return 0);
 
-	int h = 0;
-	h -= parMetrics(0).rows()[0].ascent();
+	ParagraphMetrics const & pm = par_metrics_[sl.pit()];
+	int y = pm.getRowIndexAndPoint(sl.pos(), boundary).second.y;
+
+	y -= parMetrics(0).ascent();
+
 	for (pit_type pit = 0; pit < sl.pit(); ++pit)
-		h += parMetrics(pit).height();
+		y += parMetrics(pit).height();
 
-	size_t const rend = pm.getRowIndex(sl.pos(), boundary);
-	for (size_t rit = 0; rit != rend; ++rit)
-		h += pm.rows()[rit].height();
-	h += pm.rows()[rend].ascent();
-	return h;
+	return y;
 }
 
 

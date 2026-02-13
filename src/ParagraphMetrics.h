@@ -44,6 +44,9 @@ public:
 
 	void reset(Paragraph const & par);
 
+	/// return the row that hold \c sl and the position of the baseline of
+	/// a corresponding caret with respect to the text origin.
+	std::pair<size_t, Point> getRowIndexAndPoint(pos_type pos, bool boundary) const;
 	///
 	Row const & getRow(pos_type pos, bool boundary) const;
 	///
