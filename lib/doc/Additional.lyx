@@ -24867,6 +24867,75 @@ Reverse search is triggered by Alt-click (OPTION-click).
 \end_layout
 
 \begin_layout Subsubsection*
+Sioyek (all platforms)
+\end_layout
+
+\begin_layout Standard
+Set 
+\family sans
+Tools\SpecialChar menuseparator
+Preferences\SpecialChar menuseparator
+Output\SpecialChar menuseparator
+General\SpecialChar menuseparator
+PDF
+\family default
+ to
+\end_layout
+
+\begin_layout LyX-Code
+sioyek "$$o" --forward-search-file "$$f" --forward-search-line $$n --inverse-search "lyxclient -g %1 %2"
+\end_layout
+
+\begin_layout Standard
+and select 
+\begin_inset Quotes eld
+\end_inset
+
+sioyek \SpecialChar ldots
+
+\begin_inset Quotes erd
+\end_inset
+
+ as 
+\family sans
+Viewer
+\family default
+ for the respective PDF file format in 
+\family sans
+Tools\SpecialChar menuseparator
+Preferences\SpecialChar menuseparator
+File Handling\SpecialChar menuseparator
+File Formats
+\family default
+.
+ This way,
+ no \SpecialChar LyX
+-specific configuration is needed in 
+\family sans
+Sioyek.
+\family default
+By default,
+ mouse-click reverse search is off in 
+\family sans
+Sioyek
+\family default
+.
+ Press F4 to activate it (
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+toggle_synctex
+\end_layout
+
+\end_inset
+
+ command).
+ Consequently,
+ right clicking on any text toggles reverse search.
+\end_layout
+
+\begin_layout Subsubsection*
 Skim (Mac OSX)
 \end_layout
 

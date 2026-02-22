@@ -24685,6 +24685,77 @@ Alt-Klick
 \end_layout
 
 \begin_layout Subsubsection*
+Sioyek (alle Plattformen)
+\end_layout
+
+\begin_layout Standard
+Geben Sie in 
+\family sans
+Werkzeuge\SpecialChar menuseparator
+Einstellungen\SpecialChar menuseparator
+Ausgabe\SpecialChar menuseparator
+Generell\SpecialChar menuseparator
+PDF-Befehl
+\family default
+ ein:
+\end_layout
+
+\begin_layout LyX-Code
+sioyek "$$o" --forward-search-file "$$f" --forward-search-line $$n --inverse-search "lyxclient -g %1 %2"
+\end_layout
+
+\begin_layout Standard
+Wählen Sie außerdem 
+\begin_inset Quotes gld
+\end_inset
+
+sioyek \SpecialChar ldots
+
+\begin_inset Quotes grd
+\end_inset
+
+ als 
+\family sans
+Anzeigeprogramm
+\family default
+ für das entsprechende PDF-Format in 
+\family sans
+Werkzeuge\SpecialChar menuseparator
+Einstellungen\SpecialChar menuseparator
+Datei-Handhabung\SpecialChar menuseparator
+Dateiformate
+\family default
+.
+ Damit sind in 
+\family sans
+Sioyek
+\family default
+ selbst keine \SpecialChar LyX
+-spezifischen Einstellungen nötig.
+\end_layout
+
+\begin_layout Standard
+Per Voreinstellung ist die mausgesteuerte Rückwärtssuche in 
+\family sans
+Sioyek
+\family default
+ deaktiviert.
+ Drücken Sie F4,
+ um ihn zu aktivieren (Befehl 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+toggle_synctex
+\end_layout
+
+\end_inset
+
+).
+ Danach initiiert ein Rechtsklick die Rückwärtssuche.
+\end_layout
+
+\begin_layout Subsubsection*
 Skim (Mac OSX)
 \end_layout
 
