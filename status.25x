@@ -28,7 +28,8 @@ What's new
 
 * USER INTERFACE
 
-
+-  Enable dark/light mode preference setting on Linux.
+   This is supported at least for QT_QPA_PLATFORMTHEME=gtk3 (bug 12224).
 
 * DOCUMENTATION AND LOCALIZATION
 
@@ -52,6 +53,8 @@ What's new
 - Fix pasting of partial math grids (bug 13277).
 
 - Do not allow to split InsetArgument which does not make sense.
+
+- Fix initial value of custom color dialog.
 
 
 
