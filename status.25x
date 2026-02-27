@@ -46,11 +46,15 @@ What's new
 
 * DOCUMENT INPUT/OUTPUT
 
-- Fix an assertion caused by the new Input Method implementation.
+- Fix an assertion caused by the new Input Method implementation in relation to
+  the change of work area.
 
 - Properly resolve font in insets that do not inherit font (bug 13278).
 
 - Fix old docbook layouts.
+
+- Fix PDF->PNG conversion problem on macOS. Now gs takes priority over sips
+  on that os (bug 12632).
 
 
 * USER INTERFACE
