@@ -53,9 +53,6 @@ What's new
 
 - Fix old docbook layouts.
 
-- Fix PDF->PNG conversion problem on macOS. Now gs takes priority over sips
-  on that os (bug 12632).
-
 
 * USER INTERFACE
 
@@ -76,6 +73,8 @@ What's new
 - Fix computer algebra system bug: converting the displayed math
   into eqnarray* environment (bug 13247).
 
+- Fix PDF->PNG conversion problem on macOS. Now gs takes priority over sips
+  on that os (bug 12632).
 
 
 * INTERNALS
