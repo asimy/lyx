@@ -38894,6 +38894,28 @@ Maxima
 \end_layout
 
 \begin_layout Standard
+Note that \SpecialChar LyX
+ displays the TeX output as returned by 
+\family typewriter
+Maxima.
+ In some rare cases,
+ this may result in a slightly different format than the input.
+ For example,
+ Maxima defaults to using variants of certain Greek letters,
+ so if your input uses the symbol 
+\begin_inset Formula $\phi$
+\end_inset
+
+ for phi,
+ the Maxima output may substitute 
+\begin_inset Formula $\varphi$
+\end_inset
+
+ for it,
+ even though the answer will be correct.
+\end_layout
+
+\begin_layout Standard
 \noindent
 To sum up 
 \family typewriter
