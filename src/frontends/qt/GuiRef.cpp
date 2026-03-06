@@ -1012,7 +1012,7 @@ bool GuiRef::isValid()
 		&& selectedLV->topLevelItemCount() > 2;
 	// these are not yet supported by InsetMathRef
 	bool const notsupported = bufferview()->cursor().inMathed()
-			&& selectedLV->topLevelItemCount() > 0
+			&& selectedLV->topLevelItemCount() > 1
 			&& reftype != "labelonly"
 			&& (((reftype == "vref" || reftype == "vpageref") && buffer().params().xref_package != "cleveref")
 			    || reftype == "ref" || reftype == "pageref" || reftype == "eqref" || reftype == "nameref"
