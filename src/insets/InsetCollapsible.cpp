@@ -236,6 +236,11 @@ void InsetCollapsible::addToRow(Row & row, BufferView const & bv, pos_type const
 		return;
 	}
 
+	TextMetrics const & tm = bv.textMetrics(&text());
+	// Remember the full outer font to use it in the metrics
+	// computation
+	setOuterFont(bv, f.fontInfo());
+
 	Row::Element begelt(Row::INSETBEGIN, pos, f, rtl, ch);
 	begelt.endpos = pos;
 	begelt.inset = this;
@@ -244,7 +249,6 @@ void InsetCollapsible::addToRow(Row & row, BufferView const & bv, pos_type const
 	row.push_back(begelt);
 
 	// inset row (main part)
-	TextMetrics const & tm = bv.textMetrics(&text());
 	for (auto const & elt : tm.tokenizeParagraph(0))
 		row.push_back(elt);
 
