@@ -133,12 +133,12 @@ public:
 	// Turn paragraph of index \c pit into a single row
 	Row tokenizeParagraph(pit_type pit) const;
 	// Set the metrics of this list of rows (uses the above methods)
-	void setRowsMetrics(ParagraphMetrics & pm, bool align_rows);
+	void setRowsMetrics(ParagraphMetrics & pm);
 
 	/// Rebreaks the given paragraph.
 	/// \retval true if a full screen redraw is needed.
 	/// \retval false if a single paragraph redraw is enough.
-	bool redoParagraph(pit_type const pit, bool align_rows = true);
+	bool redoParagraph(pit_type const pit);
 	/// Clear cache of paragraph metrics
 	void clear() { par_metrics_.clear(); }
 	/// Is cache of paragraph metrics empty ?

@@ -288,6 +288,8 @@ void TextMetrics::updateMetrics(pit_type const anchor_pit, int const anchor_ypos
 bool TextMetrics::metrics(MetricsInfo const & mi, Dimension & dim, int min_width)
 {
 	LBUFERR(mi.base.textwidth > 0);
+	// flowing insets have their metrics done as part of the owning text.
+	LASSERT(!text_->inset().isFlowing(*bv_), return false);
 	max_width_ = mi.base.textwidth;
 	tight_ = mi.tight_insets;
 	// backup old dimension.
@@ -305,21 +307,43 @@ bool TextMetrics::metrics(MetricsInfo const & mi, Dimension & dim, int min_width
 	//	<< " maxWidth: " << max_width_ << "\nfont: " << mi.base.font << endl;
 
 	bool changed = false;
-	int h = 0;
 	for (pit_type pit = 0; pit != npar; ++pit) {
-		// create rows, but do not set alignment yet
-		changed |= redoParagraph(pit, false);
-		ParagraphMetrics const & pm = par_metrics_[pit];
-		h += pm.height();
+		// create rows, but do not set alignment yet or collect rows yet
+		Paragraph const & par = text_->getPar(pit);
+		ParagraphMetrics & pm = par_metrics_[pit];
+		pm.reset(par);
+
+		// FIXME: contents should not be modified, move elsewhere.
+		const_cast<Paragraph &>(par).setBeginOfBody();
+		// Transform the paragraph into a single row containing all the elements.
+		Row const bigrow = tokenizeParagraph(pit);
+		// Split the row in several rows fitting in available width
+		pm.rows() = breakParagraph(bigrow);
+		pm.setDimension();
+		// compute width of larger paragraph
 		if (dim_.wid < pm.width())
 			dim_.wid = pm.width();
 	}
 
 	// Now set alignment for all rows (the width might not have been known before).
+	int h = 0;
 	for (pit_type pit = 0; pit != npar; ++pit) {
 		ParagraphMetrics & pm = par_metrics_[pit];
 		for (Row & row : pm.rows())
 			setRowAlignment(row, dim_.wid);
+
+		// Factor out the flowing insets if necessary
+		collectInsetRows(pm.rows(), *bv_);
+
+		// Add proper spacing and alignment to rows
+		setRowsMetrics(pm);
+
+		// Tell the input method about pm
+		im_->setParagraphMetrics(pm);
+		int const old_height = pm.height();
+		pm.setDimension();
+		h += pm.height();
+		changed |= old_height != pm.height();
 	}
 
 	dim_.asc = par_metrics_[0].ascent();
@@ -575,7 +599,7 @@ public:
 	//
 	void setInsetMetrics()
 	{
-		tm_.setRowsMetrics(pm_, false);
+		tm_.setRowsMetrics(pm_);
 		pm_.setDimension();
 		bv_.coordCache().insets().add(inset_, pm_.dim());
 		for (auto & pelt : insetrows_) {
@@ -668,7 +692,7 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 }
 
 
-bool TextMetrics::redoParagraph(pit_type const pit, bool const align_rows)
+bool TextMetrics::redoParagraph(pit_type const pit)
 {
 	// flowing insets have their metrics done as part of the owning text.
 	LASSERT(!text_->inset().isFlowing(*bv_), return false);
@@ -686,11 +710,17 @@ bool TextMetrics::redoParagraph(pit_type const pit, bool const align_rows)
 	Row const bigrow = tokenizeParagraph(pit);
 	// Split the row in several rows fitting in available width
 	pm.rows() = breakParagraph(bigrow);
+
+	// Do the row alignment before collecting INSETROWs
+	//if (align_rows)
+	for (Row & row : pm.rows())
+		setRowAlignment(row, dim_.wid);
+
 	// Factor out the flowing insets if necessary
 	collectInsetRows(pm.rows(), *bv_);
 
 	// Add proper spacing and alignment to rows
-	setRowsMetrics(pm, align_rows);
+	setRowsMetrics(pm);
 
 	// Tell the input method about pm
 	// Note that initial value of im_ is a nullptr, since TextMetrics is
@@ -968,7 +998,7 @@ void TextMetrics::setRowHeight(Row & row) const
 }
 
 
-void TextMetrics::setRowsMetrics(ParagraphMetrics & pm, bool align_rows)
+void TextMetrics::setRowsMetrics(ParagraphMetrics & pm)
 {
 	if (pm.rows().empty())
 		return;
@@ -987,13 +1017,20 @@ void TextMetrics::setRowsMetrics(ParagraphMetrics & pm, bool align_rows)
 	         || (pm.rows().size() == 2 && !pm.rows().front().empty()))
 		&& !text_->inset().isFlowing(*bv_))
 		dim_.wid = max_width_;
+	else {
+		// Set row width taking into account alignment. Remember that
+		// the row width takes into account the left_margin but not
+		// the right_margin.
+		for (Row & row : pm.rows()) {
+			row.dim().wid = row.left_margin;
+			for (auto const & e : row)
+				row.dim().wid += e.full_width();
+		}
+	}
 
 	// Compute height and alignment of the rows.
-	for (Row & row : pm.rows()) {
+	for (Row & row : pm.rows())
 		setRowHeight(row);
-		if (align_rows)
-			setRowAlignment(row, max(dim_.wid, row.width()));
-	}
 
 	// This type of margin can only be handled at the global paragraph level
 	if (pm.par().layout().margintype == MARGIN_RIGHT_ADDRESS_BOX) {
@@ -1034,7 +1071,7 @@ void TextMetrics::setRowsMetrics(ParagraphMetrics & pm, bool align_rows)
 		}
 	}
 
-	// Add the top/bottom space to rows and paragraph metrics
+	// Add the top/bottom space to rows metrics
 	pm.rows().front().dim().asc += top;
 	pm.rows().back().dim().des += bottom;
 }
