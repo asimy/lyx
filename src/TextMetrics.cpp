@@ -570,13 +570,15 @@ public:
 	{
 		pos_type const ipos = (itbeg_ != itend) ? itbeg_->pos : 0;
 		// FIXME: what to do for PREEDIT?
-		pm_.rows().push_back(newRow(tm_, 0, ipos, false/*, shift=0*/));
+		pm_.rows().push_back(newRow(tm_, 0, ipos, inset_->getText(0)->isRTL(0)/*, shift=0*/));
 		if (itbeg_ == itend)
 			return itend;
 		Row & rb = pm_.rows().back();
 		// move elements in the newly created row
 		// FIXME: use std::make_move_iterator
 		rb.insert(rb.end(), itbeg_, itend);
+		// make sure that the RTL elements are in reverse ordering
+		rb.reverseRTL();
 		rb.endpos(rb.empty() ? rb.pos() :rb.back().endpos);
 		setRowMargins(rb, tm_, itbeg_->pos);
 		row.erase(next(itbeg_), itend);
@@ -689,6 +691,10 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 		if (!lst.empty())
 			row.endpos(row.back().endpos);
 	}
+	// make sure that the RTL elements are in reverse ordering
+	for (auto & row : rows)
+		row.reverseRTL();
+
 }
 
 
@@ -1375,8 +1381,6 @@ void cleanupRow(Row & row, bool at_end)
 	row.end_boundary(!at_end
 	                 && row.back().endpos == row.endpos()
 	                 && !(row.back().row_flags & NoEndBoundary));
-	// make sure that the RTL elements are in reverse ordering
-	row.reverseRTL();
 }
 
 

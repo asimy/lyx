@@ -627,7 +627,7 @@ void RowPainter::paintElement(Row::Element const & e) const
 		break;
 	}
 	case Row::INSETBEGIN: {
-		pi_.pain.text(x_, yo_, '[', e.font.fontInfo());
+		pi_.pain.text(x_, yo_, e.isRTL() ? ']' : '[', e.font.fontInfo());
 		NullPainter np;
 		PainterInfo pi_ir(pi_.base.bv, np);
 		e.inset->draw(pi_ir, x_, yo_);
@@ -635,7 +635,7 @@ void RowPainter::paintElement(Row::Element const & e) const
 	}
 
 	case Row::INSETEND:
-		pi_.pain.text(x_, yo_, ']', e.font.fontInfo());
+		pi_.pain.text(x_, yo_, e.isRTL() ? '[' : ']', e.font.fontInfo());
 		break;
 
 	case Row::SPACE:
