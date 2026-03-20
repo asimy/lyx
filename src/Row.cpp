@@ -117,7 +117,7 @@ double Row::Element::pos2x(pos_type const i) const
 	// This can happen with inline completion when clicking on the
 	// row after the completion.
 	// currently INSETEND has endpos = pos + 1 (some element has to hold this +1)
-	if (i < pos || i > endpos || pos == endpos || type == INSETEND)
+	if (i < pos || i > endpos || pos == endpos || (!isRTL() && type == INSETEND))
 		return 0;
 
 	double w = 0;
@@ -889,7 +889,7 @@ Row::findElementHelper(pos_type const pos, bool const boundary) const
 	 *    pos <= i < endpos
 	 * The correction below allows to handle both cases.
 	*/
-	int const boundary_corr = (boundary && pos) ? -1 : 0;
+	int const pos_corr = pos - (boundary && pos > 0);
 
 	double x = left_margin;
 
@@ -905,26 +905,29 @@ Row::findElementHelper(pos_type const pos, bool const boundary) const
 			&& !begin()->isVirtual()))
 		return { begin(), x };
 
-	const_iterator cit = begin();
-	for ( ; cit != end() ; ++cit) {
-		/** Look whether the cursor is inside the element's span. Note
-		 * that it is necessary to take the boundary into account, and
-		 * to accept virtual elements, in which case the position
-		 * will be before the virtual element.
-		 */
-		if ((pos + boundary_corr >= cit->pos && pos + boundary_corr < cit->endpos)
-		    || (pos + boundary_corr == cit->pos && !noCursorAtLeft(cit))) {
+	for (const_iterator cit = begin() ; cit != end() ; ++cit) {
+		// Look whether the cursor is inside the element's span.
+		if (pos_corr > cit->pos && pos_corr < cit->endpos) {
 			// FIXME: shall we use `pos + boundary_corr' here?
 			x += cit->pos2x(pos);
+			return { cit, x };
+		}
+		// If the cursor is at the same position as the start of
+		// element, check whether the location is allowed.
+		if (pos_corr == cit->pos
+			 && ((!cit->isRTL() && !noCursorAtLeft(cit))
+				 || (cit->isRTL() && !noCursorAtLeft(next(cit))))) {
+			if (cit->isRTL())
+				x += cit->full_width();
 			return { cit, x };
 		}
 		x += cit->full_width();
 	}
 
-	if (pos + boundary_corr == back().right_pos() && !noCursorAtLeft(cit))
-		return { cit, x };
+	if (pos_corr == back().right_pos() && !noCursorAtLeft(end()))
+		return { end(), x };
 	else
-		return { cit, -1 };
+		return { end(), -1 };
 }
 
 
