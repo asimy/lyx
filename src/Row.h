@@ -126,8 +126,7 @@ public:
 
 
 		// Return total width of element, including separator overhead
-		// FIXME: Cache this value or the number of expanders?
-		double full_width() const { return dim.wid + extra * countExpanders(); }
+		double full_width() const;
 		// Return the number of expanding characters in the element (only STRING
 		// type).
 		int countExpanders() const;
@@ -192,7 +191,7 @@ public:
 		RowPtr irow;
 
 		// Only non-null for justified rows
-		double extra = 0;
+		double extra = 0.0;
 
 		// Non-empty if element is a string or is virtual
 		docstring str;

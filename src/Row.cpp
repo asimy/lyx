@@ -70,9 +70,27 @@ Row const * RowPtr::get() const
 }
 
 
+namespace {
+
+bool canExpand(Row::Element const & e)
+{
+	return e.type == Row::STRING && e.font.fontInfo().family() != TYPEWRITER_FAMILY;
+}
+
+}
+
+
+// FIXME: Cache this value or the number of expanders?
+double Row::Element::full_width() const
+{
+	LASSERT(extra == 0.0 || canExpand(*this), return dim.wid);
+	return dim.wid + extra * countExpanders();
+}
+
+
 int Row::Element::countExpanders() const
 {
-	if (type != STRING || font.fontInfo().family() == TYPEWRITER_FAMILY)
+	if (!canExpand(*this))
 		return 0;
 	return support::countExpanders(str);
 }
@@ -80,7 +98,7 @@ int Row::Element::countExpanders() const
 
 int Row::Element::expansionAmount() const
 {
-	if (type != STRING || font.fontInfo().family() == TYPEWRITER_FAMILY)
+	if (!canExpand(*this))
 		return 0;
 	return countExpanders() * theFontMetrics(font).em();
 }
@@ -88,7 +106,7 @@ int Row::Element::expansionAmount() const
 
 void Row::Element::setExtra(double extra_per_em)
 {
-	if (type != STRING || font.fontInfo().family() == TYPEWRITER_FAMILY)
+	if (!canExpand(*this))
 		return;
 	extra = extra_per_em * theFontMetrics(font).em();
 }
