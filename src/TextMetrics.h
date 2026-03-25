@@ -177,6 +177,11 @@ public:
 	///
 	void draw(PainterInfo & pi, int x, int y) const;
 
+	///
+	void setSelectionAndMargins(pit_type const pit) const;
+	///
+	void spellCheckRows(PainterInfo & pi, pit_type const pit) const;
+	///
 	void drawParagraph(PainterInfo & pi, pit_type pit, int x, int y) const;
 
 private:

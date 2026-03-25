@@ -2201,12 +2201,73 @@ void TextMetrics::draw(PainterInfo & pi, int x, int y) const
 }
 
 
-void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const x, int y) const
+void TextMetrics::setSelectionAndMargins(pit_type const pit) const
 {
 	ParagraphMetrics const & pm = par_metrics_[pit];
 	if (pm.rows().empty())
 		return;
+	Cursor const & cur = bv_->cursor();
+	DocIterator sel_beg = cur.selectionBegin();
+	DocIterator sel_end = cur.selectionEnd();
+	bool selection = cur.selection()
+		// This is our text.
+		&& cur.text() == text_
+		// if the anchor is outside, this is not our selection
+		&& cur.normalAnchor().text() == text_
+		&& pit >= sel_beg.pit() && pit <= sel_end.pit();
+
+	// We store the begin and end pos of the selection relative to this par
+	DocIterator sel_beg_par = cur.selectionBegin();
+	DocIterator sel_end_par = cur.selectionEnd();
+
+	// We care only about visible selection.
+	if (selection) {
+		if (pit != sel_beg.pit()) {
+			sel_beg_par.pit() = pit;
+			sel_beg_par.pos() = 0;
+		}
+		if (pit != sel_end.pit()) {
+			sel_end_par.pit() = pit;
+			sel_end_par.pos() = sel_end_par.lastpos();
+		}
+	}
+
+	for (Row const & row : pm.rows()) {
+		if (selection)
+			row.setSelectionAndMargins(sel_beg_par, sel_end_par);
+		else
+			row.clearSelectionAndMargins();
+
+		// The row knows nothing about the paragraph, so we have to check
+		// whether this row is the first or last and update the margins.
+		if (row.selection()) {
+			if (row.sel_beg == 0)
+				row.change(row.begin_margin_sel, sel_beg.pit() < pit);
+			if (row.sel_end == sel_end_par.lastpos())
+				row.change(row.end_margin_sel, sel_end.pit() > pit);
+		}
+	}
+}
+
+
+void TextMetrics::spellCheckRows(PainterInfo & pi, pit_type const pit) const
+{
+	// FIXME: it is absurd to call spellCheck so many times
+	// (fortunately there is a protection agains multiple consecutive
+	// checks).
+	ParagraphMetrics const & pm = par_metrics_[pit];
+	for (Row const & row : pm.rows())
+		if (row.changed() && pi.do_spellcheck && lyxrc.spellcheck_continuously)
+			text_->getPar(pit).spellCheck();
+}
+
+
+void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const x, int y) const
+{
+	ParagraphMetrics const & pm = par_metrics_[pit];
 	size_t const nrows = pm.rows().size();
+	if (pm.rows().empty())
+		return;
 	int const wh = bv_->workHeight();
 	// Remember left and right margin for drawing math numbers
 	Changer changeleft, changeright;
@@ -2242,31 +2303,12 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 		return;
 	}
 
-	Cursor const & cur = bv_->cursor();
-	DocIterator sel_beg = cur.selectionBegin();
-	DocIterator sel_end = cur.selectionEnd();
-	bool selection = cur.selection()
-		// This is our text.
-		&& cur.text() == text_
-		// if the anchor is outside, this is not our selection
-		&& cur.normalAnchor().text() == text_
-		&& pit >= sel_beg.pit() && pit <= sel_end.pit();
+	// flowing insets are drawn as part of the owning text.
+	LASSERT(!text_->inset().isFlowing(*bv_), return);
 
-	// We store the begin and end pos of the selection relative to this par
-	DocIterator sel_beg_par = cur.selectionBegin();
-	DocIterator sel_end_par = cur.selectionEnd();
-
-	// We care only about visible selection.
-	if (selection) {
-		if (pit != sel_beg.pit()) {
-			sel_beg_par.pit() = pit;
-			sel_beg_par.pos() = 0;
-		}
-		if (pit != sel_end.pit()) {
-			sel_end_par.pit() = pit;
-			sel_end_par.pos() = sel_end_par.lastpos();
-		}
-	}
+	setSelectionAndMargins(pit);
+	// Take this opportunity to spellcheck the row contents.
+	spellCheckRows(pi, pit);
 
 	BookmarksSection::BookmarkPosList bpl =
 		theSession().bookmarks().bookmarksInPar(bv_->buffer().fileName(), pm.id());
@@ -2285,25 +2327,6 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 			// Inset positions have already been set in nodraw stage.
 			y += row.descent();
 			continue;
-		}
-
-		if (selection)
-			row.setSelectionAndMargins(sel_beg_par, sel_end_par);
-		else
-			row.clearSelectionAndMargins();
-
-		// The row knows nothing about the paragraph, so we have to check
-		// whether this row is the first or last and update the margins.
-		if (row.selection()) {
-			if (row.sel_beg == 0)
-				row.change(row.begin_margin_sel, sel_beg.pit() < pit);
-			if (row.sel_end == sel_end_par.lastpos())
-				row.change(row.end_margin_sel, sel_end.pit() > pit);
-		}
-
-		// Take this opportunity to spellcheck the row contents.
-		if (row.changed() && pi.do_spellcheck && lyxrc.spellcheck_continuously) {
-			text_->getPar(pit).spellCheck();
 		}
 
 		RowPainter rp(pi, *text_, row, row_x, y);
