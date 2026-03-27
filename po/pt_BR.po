@@ -9,19 +9,20 @@
 # Georger Araujo <georger_br@yahoo.com.br> 2015 - 2017 "
 msgid ""
 msgstr ""
-"Project-Id-Version: pt_BR 2.4.0\n"
+"Project-Id-Version: pt_BR 2.5.0\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
 "POT-Creation-Date: 2026-02-21 11:02-0500\n"
-"PO-Revision-Date: 2023-12-01 16:06-0300\n"
-"Last-Translator: Georger Araujo <georger_br@no.yahoo.spam.com.br>\n"
+"PO-Revision-Date: 2026-03-27 16:34-0300\n"
+"Last-Translator: Georger Araújo <georger underscore br at yahoo dot com dot "
+"br>\n"
 "Language-Team: Brazilian Portuguese <georger underscore br at yahoo dot com "
 "dot br>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.4.3\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Poedit 3.4.2\n"
 "X-Poedit-Bookmarks: -1,-1,-1,-1,-1,-1,-1,417,-1,-1\n"
 
 #: src/frontends/qt/ui/AboutUi.ui:27
@@ -1212,14 +1213,12 @@ msgid "Alternating table row colors"
 msgstr "Alternativa no lugar de 'Anexos'"
 
 #: src/frontends/qt/ui/ColorUi.ui:47 src/frontends/qt/ui/TabularUi.ui:1514
-#, fuzzy
 msgid "O&dd rows:"
-msgstr "Inserir linha"
+msgstr "Linhas ímpares:"
 
 #: src/frontends/qt/ui/ColorUi.ui:67 src/frontends/qt/ui/TabularUi.ui:1534
-#, fuzzy
 msgid "&Even rows:"
-msgstr "Entr&e linhas:"
+msgstr "Linhas &pares:"
 
 #: src/frontends/qt/ui/ColorUi.ui:104
 msgid "Start with r&ow:"
@@ -1283,9 +1282,8 @@ msgstr ""
 "\"Adicionar\""
 
 #: src/frontends/qt/ui/ColorUi.ui:321
-#, fuzzy
 msgid "Add a new color to the list"
-msgstr "Adicionar um novo ramo à lista"
+msgstr "Adicionar uma nova cor à lista"
 
 #: src/frontends/qt/ui/ColorUi.ui:333
 #, fuzzy
@@ -2405,11 +2403,11 @@ msgstr "Tipo de link"
 
 #: src/frontends/qt/ui/HyperlinkUi.ui:136
 msgid ""
-"Link to the web or any other target with an \"authority\" component "
-"(i.e., :// in the URI)"
+"Link to the web or any other target with an \"authority\" component (i."
+"e., :// in the URI)"
 msgstr ""
-"Vincular à web ou a qualquer outro alvo com um componente \"autoridade\" "
-"(isto é, :// no URI)"
+"Vincular à web ou a qualquer outro alvo com um componente "
+"\"autoridade\" (isto é, :// no URI)"
 
 #: src/frontends/qt/ui/HyperlinkUi.ui:139
 msgid "&Web"
@@ -3599,9 +3597,8 @@ msgid "LaTeX"
 msgstr "LaTeX"
 
 #: src/frontends/qt/ui/OutputUi.ui:322
-#, fuzzy
 msgid "MathML 3"
-msgstr "MathML"
+msgstr "MathML 3"
 
 #: src/frontends/qt/ui/OutputUi.ui:347
 msgid "Whether to comply strictly with XHTML 1.1."
@@ -3633,9 +3630,8 @@ msgid "MathML &version:"
 msgstr "Versão do LyX"
 
 #: src/frontends/qt/ui/OutputUi.ui:499
-#, fuzzy
 msgid "MathML 3 (default)"
-msgstr "m (padrão)"
+msgstr "MathML 3 (padrão)"
 
 #: src/frontends/qt/ui/OutputUi.ui:504
 #, fuzzy
@@ -3669,8 +3665,8 @@ msgstr "mml"
 
 #: src/frontends/qt/ui/OutputUi.ui:604 src/frontends/qt/ui/OutputUi.ui:622
 msgid ""
-"Scaling factor for images that are generated for some LaTeX constructs "
-"(e.g., math formulae) in non-LaTeX output."
+"Scaling factor for images that are generated for some LaTeX constructs (e."
+"g., math formulae) in non-LaTeX output."
 msgstr ""
 
 #: src/frontends/qt/ui/OutputUi.ui:607
@@ -4052,9 +4048,8 @@ msgid "Apply changed colors immediately"
 msgstr "Aplicar modificações &imediatamente"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:205
-#, fuzzy
 msgid "Apply &immediately"
-msgstr "Aplicar modificações &imediatamente"
+msgstr "Aplicar &imediatamente"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:212
 #, fuzzy
@@ -4134,9 +4129,8 @@ msgid "Other menus to handle themes"
 msgstr ""
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:489
-#, fuzzy
 msgid "&More..."
-msgstr "Mais...|M"
+msgstr "Mais..."
 
 #: src/frontends/qt/ui/PrefCompletionUi.ui:26
 msgid "In Math"
@@ -5191,8 +5185,8 @@ msgstr ""
 "expandidos com base na pasta de trabalho (PT). Para todos os caminho exceto "
 "o \"prefixo TEXINPUTS\" a PT é a pasta a partir da qual você inicia o LyX, e "
 "por isso pode mudar de uma sessão do LyX para outra. Para o caminho "
-"\"prefixo TEXINPUTS\" a PT é a pasta que contém o documento. O caminho \".\" "
-"(sem aspas) é um exemplo comum de caminho relativo e se refere à PT."
+"\"prefixo TEXINPUTS\" a PT é a pasta que contém o documento. O caminho \"."
+"\" (sem aspas) é um exemplo comum de caminho relativo e se refere à PT."
 
 #: src/frontends/qt/ui/PrefPathsUi.ui:30
 msgid "&PATH prefix:"
@@ -7019,11 +7013,11 @@ msgstr "moldura de botão (referência quebrada)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:345
 msgid "??? (no shorthand!)"
-msgstr ""
+msgstr "??? (sem taquigrafia!)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:346
 msgid "??? (no journal title!)"
-msgstr ""
+msgstr "??? (sem título de periódico!)"
 
 #: lib/citeengines/biblatex-natbib.citeengine:2
 msgid "Biblatex (natbib mode)"
@@ -7585,20 +7579,18 @@ msgstr "Caso ##"
 
 #: lib/layouts/AEA.layout:212 lib/layouts/elsart.layout:546
 #: lib/layouts/theorems-without-preamble.inc:458
-#, fuzzy
 msgid "case ##"
-msgstr "Caso ##"
+msgstr "caso ##"
 
 #: lib/layouts/AEA.layout:212 lib/layouts/elsart.layout:546
 #: lib/layouts/theorems-without-preamble.inc:458
-#, fuzzy
 msgid "Cases ##"
-msgstr "Caso ##"
+msgstr "Casos ##"
 
 #: lib/layouts/AEA.layout:212 lib/layouts/elsart.layout:546
 #: lib/layouts/theorems-without-preamble.inc:458
 msgid "cases ##"
-msgstr ""
+msgstr "casos ##"
 
 #: lib/layouts/AEA.layout:219 lib/layouts/theorems-without-preamble.inc:464
 msgid "Case \\thecase."
@@ -8012,23 +8004,20 @@ msgstr "Observação ##"
 #: lib/layouts/AEA.layout:351 lib/layouts/ijmpd.layout:452
 #: lib/layouts/theorems-counters-bytype.inc:58
 #: lib/layouts/theorems-without-preamble.inc:416
-#, fuzzy
 msgid "remark ##"
-msgstr "Observação ##"
+msgstr "observação ##"
 
 #: lib/layouts/AEA.layout:351 lib/layouts/ijmpd.layout:452
 #: lib/layouts/theorems-counters-bytype.inc:58
 #: lib/layouts/theorems-without-preamble.inc:416
-#, fuzzy
 msgid "Remarks ##"
-msgstr "Observação ##"
+msgstr "Observações ##"
 
 #: lib/layouts/AEA.layout:351 lib/layouts/ijmpd.layout:452
 #: lib/layouts/theorems-counters-bytype.inc:58
 #: lib/layouts/theorems-without-preamble.inc:416
-#, fuzzy
 msgid "remarks ##"
-msgstr "Observação ##"
+msgstr "observações ##"
 
 #: lib/layouts/AEA.layout:356 lib/layouts/ijmpc.layout:439
 #: lib/layouts/ijmpd.layout:455 lib/layouts/theorems-ams-bytype.inc:335
@@ -8072,21 +8061,18 @@ msgstr "Solução ##"
 
 #: lib/layouts/AEA.layout:366 lib/layouts/theorems-counters-bytype.inc:53
 #: lib/layouts/theorems-without-preamble.inc:349
-#, fuzzy
 msgid "solution ##"
-msgstr "Solução ##"
+msgstr "solução ##"
 
 #: lib/layouts/AEA.layout:366 lib/layouts/theorems-counters-bytype.inc:53
 #: lib/layouts/theorems-without-preamble.inc:349
-#, fuzzy
 msgid "Solutions ##"
-msgstr "Solução ##"
+msgstr "Soluções ##"
 
 #: lib/layouts/AEA.layout:366 lib/layouts/theorems-counters-bytype.inc:53
 #: lib/layouts/theorems-without-preamble.inc:349
-#, fuzzy
 msgid "solutions ##"
-msgstr "Solução ##"
+msgstr "soluções ##"
 
 #: lib/layouts/AEA.layout:373 lib/layouts/theorems-ams-bytype.inc:310
 #: lib/layouts/theorems-ams-chap-bytype.inc:362
@@ -8131,21 +8117,18 @@ msgstr "Resumo ##"
 
 #: lib/layouts/AEA.layout:383 lib/layouts/elsart.layout:528
 #: lib/layouts/theorems-counters-extended-bytype.inc:32
-#, fuzzy
 msgid "summary ##"
-msgstr "Resumo ##"
+msgstr "resumo ##"
 
 #: lib/layouts/AEA.layout:383 lib/layouts/elsart.layout:528
 #: lib/layouts/theorems-counters-extended-bytype.inc:32
-#, fuzzy
 msgid "Summaries ##"
-msgstr "Resumo"
+msgstr "Resumos ##"
 
 #: lib/layouts/AEA.layout:383 lib/layouts/elsart.layout:528
 #: lib/layouts/theorems-counters-extended-bytype.inc:32
-#, fuzzy
 msgid "summaries ##"
-msgstr "aries"
+msgstr "resumos ##"
 
 #: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1897
 #: src/frontends/qt/Menus.cpp:1912
@@ -8242,23 +8225,20 @@ msgstr "Teorema \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:51 lib/layouts/acmart.layout:576
 #: lib/layouts/elsart.layout:298 lib/layouts/theorems-ams.module:24
 #: lib/layouts/theorems-std.module:17
-#, fuzzy
 msgid "theorem \\arabic{theorem}"
-msgstr "Teorema \\arabic{theorem}"
+msgstr "teorema \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:51 lib/layouts/acmart.layout:576
 #: lib/layouts/elsart.layout:298 lib/layouts/theorems-ams.module:24
 #: lib/layouts/theorems-std.module:17
-#, fuzzy
 msgid "Theorems \\arabic{theorem}"
-msgstr "Teorema \\arabic{theorem}"
+msgstr "Teoremas \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:51 lib/layouts/acmart.layout:576
 #: lib/layouts/elsart.layout:298 lib/layouts/theorems-ams.module:24
 #: lib/layouts/theorems-std.module:17
-#, fuzzy
 msgid "theorems \\arabic{theorem}"
-msgstr "Teorema \\arabic{theorem}"
+msgstr "teoremas \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/elsart.layout:396
@@ -8269,23 +8249,20 @@ msgstr "Corolário \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/theorems-ams.module:25
 #: lib/layouts/theorems-std.module:18
-#, fuzzy
 msgid "corollary \\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "corolário \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/theorems-ams.module:25
 #: lib/layouts/theorems-std.module:18
-#, fuzzy
 msgid "Corollaries \\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "Corolários \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/theorems-ams.module:25
 #: lib/layouts/theorems-std.module:18
-#, fuzzy
 msgid "corollaries \\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "corolários \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/elsart.layout:384
@@ -8296,23 +8273,20 @@ msgstr "Lema \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/theorems-ams.module:26
 #: lib/layouts/theorems-std.module:19
-#, fuzzy
 msgid "lemma \\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "lema \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/theorems-ams.module:26
 #: lib/layouts/theorems-std.module:19
-#, fuzzy
 msgid "Lemmas \\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "Lemas \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/theorems-ams.module:26
 #: lib/layouts/theorems-std.module:19
-#, fuzzy
 msgid "lemmas \\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "lemas \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/elsart.layout:408
@@ -8323,23 +8297,20 @@ msgstr "Proposição \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/theorems-ams.module:27
 #: lib/layouts/theorems-std.module:20
-#, fuzzy
 msgid "proposition \\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "proposição \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/theorems-ams.module:27
 #: lib/layouts/theorems-std.module:20
-#, fuzzy
 msgid "Propositions \\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "Proposições \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/theorems-ams.module:27
 #: lib/layouts/theorems-std.module:20
-#, fuzzy
 msgid "propositions \\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "proposições \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:55 lib/layouts/acmart.layout:580
 #: lib/layouts/elsart.layout:302 lib/layouts/elsart.layout:463
@@ -8350,23 +8321,20 @@ msgstr "Conjetura \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:55 lib/layouts/acmart.layout:580
 #: lib/layouts/elsart.layout:302 lib/layouts/theorems-ams.module:28
 #: lib/layouts/theorems-std.module:21
-#, fuzzy
 msgid "conjecture \\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "conjetura \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:55 lib/layouts/acmart.layout:580
 #: lib/layouts/elsart.layout:302 lib/layouts/theorems-ams.module:28
 #: lib/layouts/theorems-std.module:21
-#, fuzzy
 msgid "Conjectures \\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "Conjeturas \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:55 lib/layouts/acmart.layout:580
 #: lib/layouts/elsart.layout:302 lib/layouts/theorems-ams.module:28
 #: lib/layouts/theorems-std.module:21
-#, fuzzy
 msgid "conjectures \\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "conjeturas \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:56 lib/layouts/acmart.layout:581
 #: lib/layouts/elsart.layout:303 lib/layouts/elsart.layout:444
@@ -8377,23 +8345,20 @@ msgstr "Definição \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:56 lib/layouts/acmart.layout:581
 #: lib/layouts/elsart.layout:303 lib/layouts/theorems-ams.module:29
 #: lib/layouts/theorems-std.module:23
-#, fuzzy
 msgid "definition \\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "definição \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:56 lib/layouts/acmart.layout:581
 #: lib/layouts/elsart.layout:303 lib/layouts/theorems-ams.module:29
 #: lib/layouts/theorems-std.module:23
-#, fuzzy
 msgid "Definitions \\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "Definições \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:56 lib/layouts/acmart.layout:581
 #: lib/layouts/elsart.layout:303 lib/layouts/theorems-ams.module:29
 #: lib/layouts/theorems-std.module:23
-#, fuzzy
 msgid "definitions \\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "definições \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:57 lib/layouts/acmart.layout:582
 #: lib/layouts/elsart.layout:304 lib/layouts/elsart.layout:475
@@ -8404,23 +8369,20 @@ msgstr "Exemplo \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:57 lib/layouts/acmart.layout:582
 #: lib/layouts/elsart.layout:304 lib/layouts/theorems-ams.module:30
 #: lib/layouts/theorems-std.module:24
-#, fuzzy
 msgid "example \\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "exemplo \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:57 lib/layouts/acmart.layout:582
 #: lib/layouts/elsart.layout:304 lib/layouts/theorems-ams.module:30
 #: lib/layouts/theorems-std.module:24
-#, fuzzy
 msgid "Examples \\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "Exemplos \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:57 lib/layouts/acmart.layout:582
 #: lib/layouts/elsart.layout:304 lib/layouts/theorems-ams.module:30
 #: lib/layouts/theorems-std.module:24
-#, fuzzy
 msgid "examples \\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "exemplos \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:58 lib/layouts/elsart.layout:305
 #: lib/layouts/elsart.layout:485 lib/layouts/theorems-ams.module:31
@@ -8430,21 +8392,18 @@ msgstr "Problema \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:58 lib/layouts/elsart.layout:305
 #: lib/layouts/theorems-ams.module:31 lib/layouts/theorems-std.module:25
-#, fuzzy
 msgid "problem \\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "problema \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:58 lib/layouts/elsart.layout:305
 #: lib/layouts/theorems-ams.module:31 lib/layouts/theorems-std.module:25
-#, fuzzy
 msgid "Problems \\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "Problemas \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:58 lib/layouts/elsart.layout:305
 #: lib/layouts/theorems-ams.module:31 lib/layouts/theorems-std.module:25
-#, fuzzy
 msgid "problems \\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "problemas \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:59 lib/layouts/elsart.layout:306
 #: lib/layouts/theorems-ams.module:32 lib/layouts/theorems-std.module:26
@@ -8453,21 +8412,18 @@ msgstr "Exercício \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:59 lib/layouts/elsart.layout:306
 #: lib/layouts/theorems-ams.module:32 lib/layouts/theorems-std.module:26
-#, fuzzy
 msgid "exercise \\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "exercício \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:59 lib/layouts/elsart.layout:306
 #: lib/layouts/theorems-ams.module:32 lib/layouts/theorems-std.module:26
-#, fuzzy
 msgid "Exercises \\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "Exercícios \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:59 lib/layouts/elsart.layout:306
 #: lib/layouts/theorems-ams.module:32 lib/layouts/theorems-std.module:26
-#, fuzzy
 msgid "exercises \\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "exercícios \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:60 lib/layouts/elsart.layout:307
 #: lib/layouts/theorems-ams.module:33 lib/layouts/theorems-std.module:27
@@ -8476,21 +8432,18 @@ msgstr "Solução \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:60 lib/layouts/elsart.layout:307
 #: lib/layouts/theorems-ams.module:33 lib/layouts/theorems-std.module:27
-#, fuzzy
 msgid "solution \\arabic{theorem}"
-msgstr "Solução \\arabic{theorem}"
+msgstr "solução \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:60 lib/layouts/elsart.layout:307
 #: lib/layouts/theorems-ams.module:33 lib/layouts/theorems-std.module:27
-#, fuzzy
 msgid "Solutions \\arabic{theorem}"
-msgstr "Solução \\arabic{theorem}"
+msgstr "Soluções \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:60 lib/layouts/elsart.layout:307
 #: lib/layouts/theorems-ams.module:33 lib/layouts/theorems-std.module:27
-#, fuzzy
 msgid "solutions \\arabic{theorem}"
-msgstr "Solução \\arabic{theorem}"
+msgstr "soluções \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:61 lib/layouts/elsart.layout:308
 #: lib/layouts/elsart.layout:496 lib/layouts/theorems-ams.module:34
@@ -8500,21 +8453,18 @@ msgstr "Observação \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:61 lib/layouts/elsart.layout:308
 #: lib/layouts/theorems-ams.module:34 lib/layouts/theorems-std.module:28
-#, fuzzy
 msgid "remark \\arabic{theorem}"
-msgstr "Observação \\arabic{theorem}"
+msgstr "observação \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:61 lib/layouts/elsart.layout:308
 #: lib/layouts/theorems-ams.module:34 lib/layouts/theorems-std.module:28
-#, fuzzy
 msgid "Remarks \\arabic{theorem}"
-msgstr "Observação \\arabic{theorem}"
+msgstr "Observações \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:61 lib/layouts/elsart.layout:308
 #: lib/layouts/theorems-ams.module:34 lib/layouts/theorems-std.module:28
-#, fuzzy
 msgid "remarks \\arabic{theorem}"
-msgstr "Observação \\arabic{theorem}"
+msgstr "observações \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:62 lib/layouts/elsart.layout:309
 #: lib/layouts/elsart.layout:518 lib/layouts/theorems-ams.module:35
@@ -8524,21 +8474,18 @@ msgstr "Afirmação \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:62 lib/layouts/elsart.layout:309
 #: lib/layouts/theorems-ams.module:35 lib/layouts/theorems-std.module:29
-#, fuzzy
 msgid "claim \\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "afirmação \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:62 lib/layouts/elsart.layout:309
 #: lib/layouts/theorems-ams.module:35 lib/layouts/theorems-std.module:29
-#, fuzzy
 msgid "Claims \\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "Afirmações \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:62 lib/layouts/elsart.layout:309
 #: lib/layouts/theorems-ams.module:35 lib/layouts/theorems-std.module:29
-#, fuzzy
 msgid "claims \\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "afirmações \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:63 lib/layouts/theorems-ams.module:36
 #: lib/layouts/theorems-std.module:22
@@ -8547,21 +8494,18 @@ msgstr "Fato \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:63 lib/layouts/theorems-ams.module:36
 #: lib/layouts/theorems-std.module:22
-#, fuzzy
 msgid "fact \\arabic{theorem}"
-msgstr "Fato \\arabic{theorem}"
+msgstr "fato \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:63 lib/layouts/theorems-ams.module:36
 #: lib/layouts/theorems-std.module:22
-#, fuzzy
 msgid "Facts \\arabic{theorem}"
-msgstr "Fato \\arabic{theorem}"
+msgstr "Fatos \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:63 lib/layouts/theorems-ams.module:36
 #: lib/layouts/theorems-std.module:22
-#, fuzzy
 msgid "facts \\arabic{theorem}"
-msgstr "Fato \\arabic{theorem}"
+msgstr "fatos \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:64 lib/layouts/elsart.layout:420
 #: lib/layouts/theorems-ams.module:37
@@ -8569,19 +8513,16 @@ msgid "Criterion \\arabic{theorem}"
 msgstr "Critério \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:64 lib/layouts/theorems-ams.module:37
-#, fuzzy
 msgid "criterion \\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "critério \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:64 lib/layouts/theorems-ams.module:37
-#, fuzzy
 msgid "Criteria \\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "Critérios \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:64 lib/layouts/theorems-ams.module:37
-#, fuzzy
 msgid "criteria \\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "critérios \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:65 lib/layouts/elsart.layout:432
 #: lib/layouts/theorems-ams.module:38
@@ -8589,19 +8530,16 @@ msgid "Algorithm \\arabic{theorem}"
 msgstr "Algoritmo \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:65 lib/layouts/theorems-ams.module:38
-#, fuzzy
 msgid "algorithm \\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "algoritmo \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:65 lib/layouts/theorems-ams.module:38
-#, fuzzy
 msgid "Algorithms \\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "Algoritmos \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:65 lib/layouts/theorems-ams.module:38
-#, fuzzy
 msgid "algorithms \\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "algoritmos \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:84 lib/layouts/aa.layout:225
 #: lib/layouts/aapaper.layout:78 lib/layouts/aapaper.layout:172
@@ -9681,9 +9619,8 @@ msgid "\\Alph{appendix}\\arabic{subappendix}.\\arabic{subsubappendix}."
 msgstr "\\Alph{appendix}\\arabic{subappendix}.\\arabic{subsubappendix}."
 
 #: lib/layouts/aastex63.layout:3 lib/examples/Articles:0
-#, fuzzy
 msgid "American Astronomical Society (AASTeX v. 6.3.1)"
-msgstr "American Astronomical Society (AASTeX v. 6.2)"
+msgstr "American Astronomical Society (AASTeX v. 6.3.1)"
 
 #: lib/layouts/achemso.layout:3 lib/examples/Articles:0
 msgid "American Chemical Society (ACS)"
@@ -10725,25 +10662,22 @@ msgstr "Algoritmo ##"
 #: lib/layouts/revtex4-x.inc:323 lib/layouts/sciposter.layout:100
 #: lib/layouts/stdfloats.inc:54
 #: lib/layouts/theorems-counters-extended-bytype.inc:11
-#, fuzzy
 msgid "algorithm ##"
-msgstr "Algoritmo ##"
+msgstr "algoritmo ##"
 
 #: lib/layouts/algorithm2e.module:31 lib/layouts/powerdot.layout:607
 #: lib/layouts/revtex4-x.inc:323 lib/layouts/sciposter.layout:100
 #: lib/layouts/stdfloats.inc:54
 #: lib/layouts/theorems-counters-extended-bytype.inc:11
-#, fuzzy
 msgid "Algorithms ##"
-msgstr "Algoritmo ##"
+msgstr "Algoritmos ##"
 
 #: lib/layouts/algorithm2e.module:31 lib/layouts/powerdot.layout:607
 #: lib/layouts/revtex4-x.inc:323 lib/layouts/sciposter.layout:100
 #: lib/layouts/stdfloats.inc:54
 #: lib/layouts/theorems-counters-extended-bytype.inc:11
-#, fuzzy
 msgid "algorithms ##"
-msgstr "Algoritmo ##"
+msgstr "algoritmos ##"
 
 #: lib/layouts/amsart.layout:3 lib/layouts/amsbook.layout:3
 #: lib/examples/Articles:0
@@ -11856,21 +11790,18 @@ msgstr "Tabela ##"
 
 #: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
-#, fuzzy
 msgid "table ##"
-msgstr "Tabela ##"
+msgstr "tabela ##"
 
 #: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
-#, fuzzy
 msgid "Tables ##"
-msgstr "Tabela ##"
+msgstr "Tabelas ##"
 
 #: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
-#, fuzzy
 msgid "tables ##"
-msgstr "Tabela ##"
+msgstr "tabelas ##"
 
 #: lib/layouts/beamer.layout:1747 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
@@ -11891,21 +11822,18 @@ msgstr "Figura ##"
 
 #: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
-#, fuzzy
 msgid "figure ##"
-msgstr "Figura ##"
+msgstr "figura ##"
 
 #: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
-#, fuzzy
 msgid "Figures ##"
-msgstr "Figura ##"
+msgstr "Figuras ##"
 
 #: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
-#, fuzzy
 msgid "figures ##"
-msgstr "Figura ##"
+msgstr "figuras ##"
 
 #: lib/layouts/beamerposter.layout:3 lib/examples/Articles:0
 msgid "Beamerposter"
@@ -12059,18 +11987,16 @@ msgid "Act ##"
 msgstr "Ato ##"
 
 #: lib/layouts/broadway.layout:28
-#, fuzzy
 msgid "act ##"
-msgstr "Fato ##"
+msgstr "ato ##"
 
 #: lib/layouts/broadway.layout:28
 msgid "Acts ##"
-msgstr ""
+msgstr "Atos ##"
 
 #: lib/layouts/broadway.layout:28
-#, fuzzy
 msgid "acts ##"
-msgstr "Fato"
+msgstr "fatos ##"
 
 #: lib/layouts/broadway.layout:33
 msgid "Scene Number"
@@ -12081,19 +12007,16 @@ msgid "Scene ##"
 msgstr "Cena ##"
 
 #: lib/layouts/broadway.layout:34
-#, fuzzy
 msgid "scene ##"
-msgstr "Cena ##"
+msgstr "cena ##"
 
 #: lib/layouts/broadway.layout:34
-#, fuzzy
 msgid "Scenes ##"
-msgstr "Cena ##"
+msgstr "Cenas ##"
 
 #: lib/layouts/broadway.layout:34
-#, fuzzy
 msgid "scenes ##"
-msgstr "Cena ##"
+msgstr "cenas ##"
 
 #: lib/layouts/broadway.layout:38 lib/layouts/hollywood.layout:41
 msgid "Dialogue"
@@ -13181,7 +13104,7 @@ msgstr "Suposição"
 
 #: lib/layouts/econsocart.layout:278
 msgid "    Q.E.D."
-msgstr ""
+msgstr "    Q.E.D."
 
 #: lib/layouts/econsocart.layout:359 lib/layouts/ijmpc.layout:458
 #: lib/layouts/ijmpd.layout:489 lib/layouts/ijmpd.layout:493
@@ -13254,9 +13177,8 @@ msgid "Label of this address to relate it to authors"
 msgstr ""
 
 #: lib/layouts/econsocart.layout:453
-#, fuzzy
 msgid "Address Division"
-msgstr "Opção de Endereço"
+msgstr "Divisão de Endereço"
 
 #: lib/layouts/econsocart.layout:456
 #, fuzzy
@@ -13264,9 +13186,8 @@ msgid "Organization Division"
 msgstr "Transição"
 
 #: lib/layouts/econsocart.layout:462
-#, fuzzy
 msgid "Address Organization"
-msgstr "Opção de Endereço"
+msgstr "Organização de Endereço"
 
 #: lib/layouts/econsocart.layout:465
 #, fuzzy
@@ -13569,21 +13490,18 @@ msgstr "Nota de fim##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
 #: lib/layouts/memoir.layout:310
-#, fuzzy
 msgid "endnote ##"
-msgstr "Nota de fim##"
+msgstr "nota de fim##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
 #: lib/layouts/memoir.layout:310
-#, fuzzy
 msgid "Endnotes ##"
-msgstr "Nota de fim##"
+msgstr "Notas de fim##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
 #: lib/layouts/memoir.layout:310
-#, fuzzy
 msgid "endnotes ##"
-msgstr "Nota de fim##"
+msgstr "notas de fim##"
 
 #: lib/layouts/endnotes.module:19 lib/layouts/enotez.module:19
 #: lib/layouts/foottoend.module:16 lib/layouts/foottoenotez.module:17
@@ -14979,124 +14897,100 @@ msgid "Hebrew Article"
 msgstr "Artigo em Hebraico"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
-#, fuzzy
 msgid "Theorem \\thesection.\\arabic{theorem}"
-msgstr "Teorema \\arabic{theorem}"
+msgstr "Teorema \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
-#, fuzzy
 msgid "theorem \\thesection.\\arabic{theorem}"
-msgstr "Teorema \\arabic{theorem}"
+msgstr "teorema \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
-#, fuzzy
 msgid "Theorems \\thesection.\\arabic{theorem}"
-msgstr "Teorema \\arabic{theorem}"
+msgstr "Teoremas \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
-#, fuzzy
 msgid "theorems \\thesection.\\arabic{theorem}"
-msgstr "Teorema \\arabic{theorem}"
+msgstr "teoremas \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
-#, fuzzy
 msgid "Corollary \\thesection.\\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "Corolário \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
-#, fuzzy
 msgid "corollary \\thesection.\\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "corolário \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
-#, fuzzy
 msgid "Corollaries \\thesection.\\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "Corolários \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
-#, fuzzy
 msgid "corollaries \\thesection.\\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "corolários \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
-#, fuzzy
 msgid "Lemma \\thesection.\\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "Lema \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
-#, fuzzy
 msgid "lemma \\thesection.\\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "lema \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
-#, fuzzy
 msgid "Lemmas \\thesection.\\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "Lemas \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
-#, fuzzy
 msgid "lemmas \\thesection.\\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "lemas \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
-#, fuzzy
 msgid "Claim \\thesection.\\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "Afirmação \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
-#, fuzzy
 msgid "claim \\thesection.\\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "afirmação \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
-#, fuzzy
 msgid "Claims \\thesection.\\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "Afirmações \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
-#, fuzzy
 msgid "claims \\thesection.\\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "afirmações \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
-#, fuzzy
 msgid "Definition \\thesection.\\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "Definição \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
-#, fuzzy
 msgid "definition \\thesection.\\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "definição \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
-#, fuzzy
 msgid "Definitions \\thesection.\\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "Definições \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
-#, fuzzy
 msgid "definitions \\thesection.\\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "definições \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
-#, fuzzy
 msgid "Remark \\thesection.\\arabic{theorem}"
-msgstr "Observação \\arabic{theorem}"
+msgstr "Observação \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
-#, fuzzy
 msgid "remark \\thesection.\\arabic{theorem}"
-msgstr "Observação \\arabic{theorem}"
+msgstr "observação \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
-#, fuzzy
 msgid "Remarks \\thesection.\\arabic{theorem}"
-msgstr "Observação \\arabic{theorem}"
+msgstr "Observações \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
-#, fuzzy
 msgid "remarks \\thesection.\\arabic{theorem}"
-msgstr "Observação \\arabic{theorem}"
+msgstr "observações \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:85 lib/layouts/theorems-ams.inc:372
 #: lib/layouts/theorems.inc:374
@@ -15315,21 +15209,18 @@ msgstr "Afirmação ##"
 
 #: lib/layouts/ijmpc.layout:469 lib/layouts/ijmpd.layout:503
 #: lib/layouts/theorems-counters-bytype.inc:62
-#, fuzzy
 msgid "claim ##"
-msgstr "Afirmação ##"
+msgstr "afirmação ##"
 
 #: lib/layouts/ijmpc.layout:469 lib/layouts/ijmpd.layout:503
 #: lib/layouts/theorems-counters-bytype.inc:62
-#, fuzzy
 msgid "Claims ##"
-msgstr "Afirmação ##"
+msgstr "Afirmações ##"
 
 #: lib/layouts/ijmpc.layout:469 lib/layouts/ijmpd.layout:503
 #: lib/layouts/theorems-counters-bytype.inc:62
-#, fuzzy
 msgid "claims ##"
-msgstr "Afirmação ##"
+msgstr "afirmações ##"
 
 #: lib/layouts/ijmpc.layout:473 lib/layouts/ijmpd.layout:507
 #: lib/layouts/theorems-ams-bytype.inc:368
@@ -15367,19 +15258,16 @@ msgid "Theorem ##"
 msgstr "Teorema ##"
 
 #: lib/layouts/ijmpd.layout:434 lib/layouts/theorems-counters-bytype.inc:7
-#, fuzzy
 msgid "theorem ##"
-msgstr "Teorema ##"
+msgstr "teorema ##"
 
 #: lib/layouts/ijmpd.layout:434 lib/layouts/theorems-counters-bytype.inc:7
-#, fuzzy
 msgid "Theorems ##"
-msgstr "Teorema ##"
+msgstr "Teoremas ##"
 
 #: lib/layouts/ijmpd.layout:434 lib/layouts/theorems-counters-bytype.inc:7
-#, fuzzy
 msgid "theorems ##"
-msgstr "Teorema ##"
+msgstr "teoremas ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
@@ -15388,21 +15276,18 @@ msgstr "Corolário ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
-#, fuzzy
 msgid "corollary ##"
-msgstr "Corolário ##"
+msgstr "corolário ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
-#, fuzzy
 msgid "Corollaries ##"
-msgstr "Corolário"
+msgstr "Corolários ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
-#, fuzzy
 msgid "corollaries ##"
-msgstr "Corolário"
+msgstr "corolários ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
@@ -15411,21 +15296,18 @@ msgstr "Lema ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
-#, fuzzy
 msgid "lemma ##"
-msgstr "Lema ##"
+msgstr "lema ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
-#, fuzzy
 msgid "Lemmas ##"
-msgstr "Lema ##"
+msgstr "Lemas ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
-#, fuzzy
 msgid "lemmas ##"
-msgstr "Lema ##"
+msgstr "lemas ##"
 
 #: lib/layouts/ijmpd.layout:491
 #: lib/layouts/theorems-counters-extended-bytype.inc:44
@@ -15436,23 +15318,20 @@ msgstr "Pergunta ##"
 #: lib/layouts/ijmpd.layout:491
 #: lib/layouts/theorems-counters-extended-bytype.inc:44
 #: lib/layouts/theorems-without-preamble.inc:506
-#, fuzzy
 msgid "question ##"
-msgstr "Pergunta ##"
+msgstr "pergunta ##"
 
 #: lib/layouts/ijmpd.layout:491
 #: lib/layouts/theorems-counters-extended-bytype.inc:44
 #: lib/layouts/theorems-without-preamble.inc:506
-#, fuzzy
 msgid "Questions ##"
-msgstr "Pergunta ##"
+msgstr "Perguntas ##"
 
 #: lib/layouts/ijmpd.layout:491
 #: lib/layouts/theorems-counters-extended-bytype.inc:44
 #: lib/layouts/theorems-without-preamble.inc:506
-#, fuzzy
 msgid "questions ##"
-msgstr "Pergunta ##"
+msgstr "perguntas ##"
 
 #: lib/layouts/ijmpd.layout:516 lib/layouts/theorems-counters-bytype.inc:26
 #: lib/layouts/theorems-without-preamble.inc:179
@@ -15461,21 +15340,18 @@ msgstr "Conjetura ##"
 
 #: lib/layouts/ijmpd.layout:516 lib/layouts/theorems-counters-bytype.inc:26
 #: lib/layouts/theorems-without-preamble.inc:179
-#, fuzzy
 msgid "conjecture ##"
-msgstr "Conjetura ##"
+msgstr "conjetura ##"
 
 #: lib/layouts/ijmpd.layout:516 lib/layouts/theorems-counters-bytype.inc:26
 #: lib/layouts/theorems-without-preamble.inc:179
-#, fuzzy
 msgid "Conjectures ##"
-msgstr "Conjetura ##"
+msgstr "Conjeturas ##"
 
 #: lib/layouts/ijmpd.layout:516 lib/layouts/theorems-counters-bytype.inc:26
 #: lib/layouts/theorems-without-preamble.inc:179
-#, fuzzy
 msgid "conjectures ##"
-msgstr "Conjetura ##"
+msgstr "conjeturas ##"
 
 #: lib/layouts/ijmpd.layout:526 lib/layouts/theorems-without-preamble.inc:155
 msgid "Prop(osition)"
@@ -15490,23 +15366,20 @@ msgstr "Proposição ##"
 #: lib/layouts/ijmpd.layout:528 lib/layouts/theorems-counters-bytype.inc:22
 #: lib/layouts/theorems-without-preamble.inc:133
 #: lib/layouts/theorems-without-preamble.inc:156
-#, fuzzy
 msgid "proposition ##"
-msgstr "Proposição ##"
+msgstr "proposição ##"
 
 #: lib/layouts/ijmpd.layout:528 lib/layouts/theorems-counters-bytype.inc:22
 #: lib/layouts/theorems-without-preamble.inc:133
 #: lib/layouts/theorems-without-preamble.inc:156
-#, fuzzy
 msgid "Propositions ##"
-msgstr "Proposição ##"
+msgstr "Proposições ##"
 
 #: lib/layouts/ijmpd.layout:528 lib/layouts/theorems-counters-bytype.inc:22
 #: lib/layouts/theorems-without-preamble.inc:133
 #: lib/layouts/theorems-without-preamble.inc:156
-#, fuzzy
 msgid "propositions ##"
-msgstr "Proposição ##"
+msgstr "proposições ##"
 
 #: lib/layouts/initials.module:2
 msgid "Initials (Drop Caps)"
@@ -16076,9 +15949,9 @@ msgid ""
 "it depends on R >= 2.14.1. For more info see http://yihui.name/knitr"
 msgstr ""
 "Usa o pacote knitr do R para gerar relatórios dinamicamente. Este pacote do "
-"R deve ser instalado para que o módulo possa funcionar: "
-"install.packages('knitr'). Nota: exige R >= 2.14.1. Para mais informações, "
-"consulte http://yihui.name/knitr"
+"R deve ser instalado para que o módulo possa funcionar: install."
+"packages('knitr'). Nota: exige R >= 2.14.1. Para mais informações, consulte "
+"http://yihui.name/knitr"
 
 #: lib/layouts/knitr.module:14 lib/layouts/litinsets.inc:12
 #: lib/layouts/sweave.module:14
@@ -16251,22 +16124,20 @@ msgid "Numbered Example (Multiline)"
 msgstr "Exemplo Numerado (Multilinha)"
 
 #: lib/layouts/linguistics.module:20
-#, fuzzy
 msgid "(\\theequation)"
-msgstr "\\thesection"
+msgstr "(\\theequation)"
 
 #: lib/layouts/linguistics.module:21 lib/layouts/linguistics.module:30
 msgid "##"
-msgstr ""
+msgstr "##"
 
 #: lib/layouts/linguistics.module:27 lib/layouts/linguistics.module:111
 msgid "Subexample"
 msgstr "Subexemplo"
 
 #: lib/layouts/linguistics.module:29
-#, fuzzy
 msgid "(\\theequation) (\\alph{subexamplei})"
-msgstr "\\oexemploi (\\alph{subexemploi})"
+msgstr "(\\theequation) (\\alph{subexamplei})"
 
 #: lib/layouts/linguistics.module:39
 msgid "Numbered Example (multiline)"
@@ -16682,38 +16553,32 @@ msgid "Tableau ##"
 msgstr "Tableau ##"
 
 #: lib/layouts/linguistics.module:578
-#, fuzzy
 msgid "tableau ##"
-msgstr "Tableau ##"
+msgstr "tableau ##"
 
 #: lib/layouts/linguistics.module:578
-#, fuzzy
 msgid "Tableaux ##"
-msgstr "Tableau ##"
+msgstr "Tableaus ##"
 
 #: lib/layouts/linguistics.module:578
-#, fuzzy
 msgid "tableaux ##"
-msgstr "Tableau ##"
+msgstr "tableaus ##"
 
 #: lib/layouts/litinsets.inc:13 lib/layouts/litinsets.inc:19
 msgid "Chunk ##"
 msgstr "Pedaço ##"
 
 #: lib/layouts/litinsets.inc:13
-#, fuzzy
 msgid "chunk ##"
-msgstr "Pedaço ##"
+msgstr "pedaço ##"
 
 #: lib/layouts/litinsets.inc:13
-#, fuzzy
 msgid "Chunks ##"
-msgstr "Pedaço ##"
+msgstr "Pedaços ##"
 
 #: lib/layouts/litinsets.inc:13
-#, fuzzy
 msgid "chunks ##"
-msgstr "Pedaço ##"
+msgstr "pedaços ##"
 
 #: lib/layouts/litinsets.inc:16
 msgid "Literate programming"
@@ -17440,19 +17305,16 @@ msgid "Chapter ##"
 msgstr "Capítulo ##"
 
 #: lib/layouts/numreport.inc:11 lib/layouts/stdcounters.inc:16
-#, fuzzy
 msgid "chapter ##"
-msgstr "Capítulo ##"
+msgstr "capítulo ##"
 
 #: lib/layouts/numreport.inc:11 lib/layouts/stdcounters.inc:16
-#, fuzzy
 msgid "Chapters ##"
-msgstr "Capítulo ##"
+msgstr "Capítulos ##"
 
 #: lib/layouts/numreport.inc:11 lib/layouts/stdcounters.inc:16
-#, fuzzy
 msgid "chapters ##"
-msgstr "Capítulo ##"
+msgstr "capítulos ##"
 
 #: lib/layouts/numreport.inc:18 lib/layouts/stdcounters.inc:22
 #: lib/layouts/stdcounters.inc:28 lib/layouts/stdcounters.inc:34
@@ -17461,21 +17323,18 @@ msgstr "Seção ##"
 
 #: lib/layouts/numreport.inc:18 lib/layouts/stdcounters.inc:22
 #: lib/layouts/stdcounters.inc:28 lib/layouts/stdcounters.inc:34
-#, fuzzy
 msgid "section ##"
-msgstr "Seção ##"
+msgstr "seção ##"
 
 #: lib/layouts/numreport.inc:18 lib/layouts/stdcounters.inc:22
 #: lib/layouts/stdcounters.inc:28 lib/layouts/stdcounters.inc:34
-#, fuzzy
 msgid "Sections ##"
-msgstr "Seção ##"
+msgstr "Seções ##"
 
 #: lib/layouts/numreport.inc:18 lib/layouts/stdcounters.inc:22
 #: lib/layouts/stdcounters.inc:28 lib/layouts/stdcounters.inc:34
-#, fuzzy
 msgid "sections ##"
-msgstr "Seção ##"
+msgstr "seções ##"
 
 #: lib/layouts/numreport.inc:46 lib/layouts/stdcounters.inc:92
 #: lib/layouts/stdcounters.inc:97
@@ -17489,15 +17348,13 @@ msgstr "nota de rodapé \\arabic{footnote}"
 
 #: lib/layouts/numreport.inc:46 lib/layouts/stdcounters.inc:92
 #: lib/layouts/stdcounters.inc:97
-#, fuzzy
 msgid "Footnotes \\arabic{footnote}"
-msgstr "Nota de rodapé \\arabic{footnote}"
+msgstr "Notas de rodapé \\arabic{footnote}"
 
 #: lib/layouts/numreport.inc:46 lib/layouts/stdcounters.inc:92
 #: lib/layouts/stdcounters.inc:97
-#, fuzzy
 msgid "footnotes \\arabic{footnote}"
-msgstr "nota de rodapé \\arabic{footnote}"
+msgstr "notas de rodapé \\arabic{footnote}"
 
 #: lib/layouts/numrevtex.inc:9
 msgid "\\Roman{section}."
@@ -18298,19 +18155,16 @@ msgid "Video ##"
 msgstr "Vídeo ##"
 
 #: lib/layouts/revtex4-x.inc:339
-#, fuzzy
 msgid "video ##"
-msgstr "Vídeo ##"
+msgstr "vídeo ##"
 
 #: lib/layouts/revtex4-x.inc:339
-#, fuzzy
 msgid "Videos ##"
-msgstr "Vídeo ##"
+msgstr "Vídeos ##"
 
 #: lib/layouts/revtex4-x.inc:339
-#, fuzzy
 msgid "videos ##"
-msgstr "Vídeo ##"
+msgstr "vídeos ##"
 
 #: lib/layouts/revtex4-x.inc:343
 msgid "Videos"
@@ -18484,24 +18338,20 @@ msgid "\\thechapter.\\arabic{equation}"
 msgstr "\\thesection.\\arabic{equation}"
 
 #: lib/layouts/scrbook.layout:32
-#, fuzzy
 msgid "Equation (\\thechapter.\\arabic{equation})"
-msgstr "equação \\thechapter.\\arabic{equation}"
+msgstr "Equação (\\thechapter.\\arabic{equation})"
 
 #: lib/layouts/scrbook.layout:32
-#, fuzzy
 msgid "equation (\\thechapter.\\arabic{equation})"
-msgstr "equação \\thechapter.\\arabic{equation}"
+msgstr "equação (\\thechapter.\\arabic{equation})"
 
 #: lib/layouts/scrbook.layout:32
-#, fuzzy
 msgid "Equations (\\thechapter.\\arabic{equation})"
-msgstr "equação \\thechapter.\\arabic{equation}"
+msgstr "Equações \\thechapter.\\arabic{equation}"
 
 #: lib/layouts/scrbook.layout:32
-#, fuzzy
 msgid "equations (\\thechapter.\\arabic{equation})"
-msgstr "equação \\thechapter.\\arabic{equation}"
+msgstr "equações \\thechapter.\\arabic{equation}"
 
 #: lib/layouts/scrclass.inc:52
 msgid "\\alph{enumii})"
@@ -19086,24 +18936,20 @@ msgid "Springer Nature Journals"
 msgstr "Springer SV Jour/Jog"
 
 #: lib/layouts/sn-jnl.layout:60 lib/layouts/sn-jnl.layout:74
-#, fuzzy
 msgid "Affiliation Nr."
-msgstr "Afiliação: "
+msgstr "Nr. de Afiliação"
 
 #: lib/layouts/sn-jnl.layout:64
-#, fuzzy
 msgid "Author (Corresp.)"
-msgstr "Endereço do Autor"
+msgstr "Autor (Corresp.)"
 
 #: lib/layouts/sn-jnl.layout:67
-#, fuzzy
 msgid "Author (Corr.):"
-msgstr "Nota do Autor:"
+msgstr "Autor (Corr.):"
 
 #: lib/layouts/sn-jnl.layout:78
-#, fuzzy
 msgid "Affiliation (Corresp.)"
-msgstr "Afiliação (nenhuma)"
+msgstr "Afiliação (Corresp.)"
 
 #: lib/layouts/sn-jnl.layout:89
 #, fuzzy
@@ -19111,19 +18957,16 @@ msgid "Equal Contribution"
 msgstr "ContribuiçãoDoAutor"
 
 #: lib/layouts/sn-jnl.layout:138
-#, fuzzy
 msgid "Classification"
-msgstr "Códigos de Classificação"
+msgstr "Classificação"
 
 #: lib/layouts/sn-jnl.layout:140
-#, fuzzy
 msgid "Classification:"
-msgstr "Códigos de Classificação"
+msgstr "Classificação:"
 
 #: lib/layouts/sn-jnl.layout:143
-#, fuzzy
 msgid "Classification System"
-msgstr "Códigos de Classificação"
+msgstr "Sistema de Classificação"
 
 #: lib/layouts/sn-jnl.layout:144
 msgid "E.g., MSC, PACS, or JEL"
@@ -19150,7 +18993,7 @@ msgstr "Código-postal"
 
 #: lib/layouts/sn-jnl.layout:236
 msgid "----------- Begin Backmatter ----------"
-msgstr ""
+msgstr "----------- Início de Matéria Pós-Textual ----------"
 
 #: lib/layouts/sn-jnl.layout:246
 #, fuzzy
@@ -19158,9 +19001,8 @@ msgid "Backmatter heading"
 msgstr "Cabeçalhos de página"
 
 #: lib/layouts/sn-jnl.layout:277
-#, fuzzy
 msgid "Appendix \\Alph{appendix}"
-msgstr "Apêndice \\Alph{appendix}:"
+msgstr "Apêndice \\Alph{appendix}"
 
 #: lib/layouts/soul.module:2
 msgid "Hyphenatable Text Markup (Soul)"
@@ -19283,14 +19125,12 @@ msgid "in"
 msgstr "em"
 
 #: lib/layouts/stdciteformats.inc:32
-#, fuzzy
 msgid ", & [[separate name of last author in citation w/ ampersand]]"
-msgstr ", e [[separate name of last author in citation]]"
+msgstr ", & [[separate name of last author in citation w/ ampersand]]"
 
 #: lib/layouts/stdciteformats.inc:33
-#, fuzzy
 msgid " & [[separate two authors in citation w/ ampersand]]"
-msgstr " e [[separate two authors in citation]]"
+msgstr " & [[separate two authors in citation w/ ampersand]]"
 
 #: lib/layouts/stdcounters.inc:10
 msgid "\\Roman{part}"
@@ -19301,81 +19141,68 @@ msgid "Part ##"
 msgstr "Parte ##"
 
 #: lib/layouts/stdcounters.inc:11
-#, fuzzy
 msgid "part ##"
-msgstr "Parte ##"
+msgstr "parte ##"
 
 #: lib/layouts/stdcounters.inc:11
-#, fuzzy
 msgid "Parts ##"
-msgstr "Parte ##"
+msgstr "Partes ##"
 
 #: lib/layouts/stdcounters.inc:11
 msgid "parts ##"
-msgstr ""
+msgstr "partes ##"
 
 #: lib/layouts/stdcounters.inc:40 lib/layouts/stdcounters.inc:46
 msgid "Paragraph ##"
 msgstr "Parágrafo ##"
 
 #: lib/layouts/stdcounters.inc:40 lib/layouts/stdcounters.inc:46
-#, fuzzy
 msgid "paragraph ##"
-msgstr "Parágrafo ##"
+msgstr "parágrafo ##"
 
 #: lib/layouts/stdcounters.inc:40 lib/layouts/stdcounters.inc:46
-#, fuzzy
 msgid "Paragraphs ##"
-msgstr "Parágrafo ##"
+msgstr "Parágrafos ##"
 
 #: lib/layouts/stdcounters.inc:40 lib/layouts/stdcounters.inc:46
-#, fuzzy
 msgid "paragraphs ##"
-msgstr "Parágrafo ##"
+msgstr "parágrafos ##"
 
 #: lib/layouts/stdcounters.inc:51
 msgid "\\arabic{enumi}."
 msgstr "\\arabic{enumi}."
 
 #: lib/layouts/stdcounters.inc:52
-#, fuzzy
 msgid "Item \\arabic{enumi}"
-msgstr "\\arabic{enumi}."
+msgstr "Item \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:52
-#, fuzzy
 msgid "item \\arabic{enumi}"
-msgstr "\\arabic{enumi}."
+msgstr "item \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:52
-#, fuzzy
 msgid "Items \\arabic{enumi}"
-msgstr "\\arabic{enumi}."
+msgstr "Itens \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:52
-#, fuzzy
 msgid "items \\arabic{enumi}"
-msgstr "\\arabic{enumi}."
+msgstr "itens \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:59
-#, fuzzy
 msgid "Item \\arabic{enumi}\\alph{enumii}"
-msgstr "(\\arabic{enumiii})"
+msgstr "Item \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:59
-#, fuzzy
 msgid "item \\arabic{enumi}\\alph{enumii}"
-msgstr "(\\arabic{enumiii})"
+msgstr "item \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:59
-#, fuzzy
 msgid "Items \\arabic{enumi}\\alph{enumii}"
-msgstr "(\\arabic{enumiii})"
+msgstr "Itens \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:59
-#, fuzzy
 msgid "items \\arabic{enumi}\\alph{enumii}"
-msgstr "(\\arabic{enumiii})"
+msgstr "itens \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:65
 msgid "\\roman{enumiii}."
@@ -19383,19 +19210,19 @@ msgstr "\\roman{enumiii}."
 
 #: lib/layouts/stdcounters.inc:66
 msgid "Item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr ""
+msgstr "Item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:66
 msgid "item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr ""
+msgstr "item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:66
 msgid "Items \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr ""
+msgstr "Itens \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:66
 msgid "items \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr ""
+msgstr "itens \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:72
 msgid "\\Alph{enumiv}."
@@ -19403,59 +19230,51 @@ msgstr "\\Alph{enumiv}."
 
 #: lib/layouts/stdcounters.inc:73
 msgid "Item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
-msgstr ""
+msgstr "Item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
 
 #: lib/layouts/stdcounters.inc:73
 msgid "item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
-msgstr ""
+msgstr "item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
 
 #: lib/layouts/stdcounters.inc:73
 msgid "Items \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
-msgstr ""
+msgstr "Itens \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
 
 #: lib/layouts/stdcounters.inc:73
 msgid "items \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
-msgstr ""
+msgstr "itens \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
 
 #: lib/layouts/stdcounters.inc:82
-#, fuzzy
 msgid "Listing ##"
-msgstr "Listagem"
+msgstr "Listagem ##"
 
 #: lib/layouts/stdcounters.inc:82
-#, fuzzy
 msgid "listing ##"
-msgstr "Listagem"
+msgstr "listagem ##"
 
 #: lib/layouts/stdcounters.inc:82
-#, fuzzy
 msgid "Listings ##"
-msgstr "Listagem"
+msgstr "Listagens ##"
 
 #: lib/layouts/stdcounters.inc:82
-#, fuzzy
 msgid "listings ##"
-msgstr "Listagem"
+msgstr "listagens ##"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "Equation (##)"
-msgstr "Equação ##"
+msgstr "Equação (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "equation (##)"
-msgstr "Equação ##"
+msgstr "equação (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "Equations (##)"
-msgstr "Equação ##"
+msgstr "Equações (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "equations (##)"
-msgstr "Equação ##"
+msgstr "equações (##)"
 
 #: lib/layouts/stdcounters.inc:98
 msgid "\\fnsymbol{thanks}"
@@ -19513,9 +19332,8 @@ msgid "Margin"
 msgstr "Margem"
 
 #: lib/layouts/stdinsets.inc:52
-#, fuzzy
 msgid "Foot ##"
-msgstr "Nota de rodapé ##"
+msgstr "Pé ##"
 
 #: lib/layouts/stdinsets.inc:181
 msgid "Greyedout"
@@ -19571,9 +19389,8 @@ msgid "Sort this entry as specified in the inset"
 msgstr ""
 
 #: lib/layouts/stdinsets.inc:481
-#, fuzzy
 msgid "Description of the entry"
-msgstr "Oções de Description"
+msgstr "Descrição da entrada"
 
 #: lib/layouts/stdinsets.inc:493
 msgid "Unit"
@@ -19585,9 +19402,8 @@ msgid "Nomenclature unit"
 msgstr "Nomenclatura"
 
 #: lib/layouts/stdinsets.inc:499
-#, fuzzy
 msgid "Note[[nomencl]]"
-msgstr "página"
+msgstr "Nota[[nomencl]]"
 
 #: lib/layouts/stdinsets.inc:500
 #, fuzzy
@@ -19623,22 +19439,20 @@ msgid "Verbatim*"
 msgstr "Verbatim* (palavra por palavra)"
 
 #: lib/layouts/stdlists.inc:76
-#, fuzzy
 msgid "Item[[enumerate]]"
-msgstr "Enumerate"
+msgstr "Item[[enumerate]]"
 
 #: lib/layouts/stdlists.inc:76
-#, fuzzy
 msgid "item[[enumerate]]"
-msgstr "Enumerate"
+msgstr "item[[enumerate]]"
 
 #: lib/layouts/stdlists.inc:77
 msgid "Items[[enumerate]]"
-msgstr ""
+msgstr "Itens[[enumerate]]"
 
 #: lib/layouts/stdlists.inc:77
 msgid "items[[enumerate]]"
-msgstr ""
+msgstr "itens[[enumerate]]"
 
 #: lib/layouts/stdsections.inc:15 lib/layouts/svcommon.inc:128
 msgid "Part \\thepart"
@@ -19674,14 +19488,12 @@ msgid "Sub-Equation"
 msgstr "Subequações"
 
 #: lib/layouts/subequations.module:17
-#, fuzzy
 msgid "\\theequation\\alph{subequation}"
-msgstr "\\thesection.\\arabic{equation}"
+msgstr "\\theequation\\alph{subequation}"
 
 #: lib/layouts/subequations.module:25
-#, fuzzy
 msgid "Subequations (##)"
-msgstr "Subequações"
+msgstr "Subequações (##)"
 
 #: lib/layouts/svcommon.inc:125 lib/layouts/svmult.layout:117
 msgid "PartBacktext"
@@ -20087,16 +19899,14 @@ msgstr "Caixa Colorida Personalizada 5"
 #: lib/layouts/theorems-ams-bytype.inc:67
 #: lib/layouts/theorems-ams-chap-bytype.inc:110 lib/layouts/theorems-ams.inc:64
 #: lib/layouts/theorems-bytype.inc:61 lib/layouts/theorems.inc:64
-#, fuzzy
 msgid "theorem"
-msgstr "teoremas"
+msgstr "teorema"
 
 #: lib/layouts/theorems-ams-bytype.inc:68
 #: lib/layouts/theorems-ams-chap-bytype.inc:111 lib/layouts/theorems-ams.inc:65
 #: lib/layouts/theorems-bytype.inc:62 lib/layouts/theorems.inc:65
-#, fuzzy
 msgid "Theorems"
-msgstr "Teorema"
+msgstr "Teoremas"
 
 #: lib/layouts/theorems-ams-bytype.inc:68
 #: lib/layouts/theorems-ams-chap-bytype.inc:111 lib/layouts/theorems-ams.inc:65
@@ -20107,95 +19917,83 @@ msgstr "teoremas"
 #: lib/layouts/theorems-ams-bytype.inc:91
 #: lib/layouts/theorems-ams-chap-bytype.inc:135 lib/layouts/theorems-ams.inc:89
 #: lib/layouts/theorems-bytype.inc:84 lib/layouts/theorems.inc:89
-#, fuzzy
 msgid "corollary"
-msgstr "Corolário"
+msgstr "corolário"
 
 #: lib/layouts/theorems-ams-bytype.inc:92
 #: lib/layouts/theorems-ams-chap-bytype.inc:136 lib/layouts/theorems-ams.inc:90
 #: lib/layouts/theorems-bytype.inc:85 lib/layouts/theorems.inc:90
-#, fuzzy
 msgid "Corollaries"
-msgstr "Corolário"
+msgstr "Corolários"
 
 #: lib/layouts/theorems-ams-bytype.inc:92
 #: lib/layouts/theorems-ams-chap-bytype.inc:136 lib/layouts/theorems-ams.inc:90
 #: lib/layouts/theorems-bytype.inc:85 lib/layouts/theorems.inc:90
-#, fuzzy
 msgid "corollaries"
-msgstr "Corolário"
+msgstr "corolários"
 
 #: lib/layouts/theorems-ams-bytype.inc:114
 #: lib/layouts/theorems-ams-chap-bytype.inc:159
 #: lib/layouts/theorems-ams.inc:114 lib/layouts/theorems-bytype.inc:108
 #: lib/layouts/theorems.inc:114
-#, fuzzy
 msgid "lemma"
-msgstr "Lema"
+msgstr "lema"
 
 #: lib/layouts/theorems-ams-bytype.inc:115
 #: lib/layouts/theorems-ams-chap-bytype.inc:160
 #: lib/layouts/theorems-ams.inc:115 lib/layouts/theorems-bytype.inc:109
 #: lib/layouts/theorems.inc:115
-#, fuzzy
 msgid "Lemmas"
-msgstr "Lema"
+msgstr "Lemas"
 
 #: lib/layouts/theorems-ams-bytype.inc:115
 #: lib/layouts/theorems-ams-chap-bytype.inc:160
 #: lib/layouts/theorems-ams.inc:115 lib/layouts/theorems-bytype.inc:109
 #: lib/layouts/theorems.inc:115
-#, fuzzy
 msgid "lemmas"
-msgstr "Lema"
+msgstr "lemas"
 
 #: lib/layouts/theorems-ams-bytype.inc:138
 #: lib/layouts/theorems-ams-chap-bytype.inc:184
 #: lib/layouts/theorems-ams.inc:139 lib/layouts/theorems-bytype.inc:132
 #: lib/layouts/theorems.inc:140
-#, fuzzy
 msgid "proposition"
-msgstr "Proposição"
+msgstr "proposição"
 
 #: lib/layouts/theorems-ams-bytype.inc:139
 #: lib/layouts/theorems-ams-chap-bytype.inc:185
 #: lib/layouts/theorems-ams.inc:140 lib/layouts/theorems-bytype.inc:133
 #: lib/layouts/theorems.inc:141
-#, fuzzy
 msgid "Propositions"
-msgstr "Proposição"
+msgstr "Proposições"
 
 #: lib/layouts/theorems-ams-bytype.inc:139
 #: lib/layouts/theorems-ams-chap-bytype.inc:185
 #: lib/layouts/theorems-ams.inc:140 lib/layouts/theorems-bytype.inc:133
 #: lib/layouts/theorems.inc:141
-#, fuzzy
 msgid "propositions"
-msgstr "Proposição"
+msgstr "proposições"
 
 #: lib/layouts/theorems-ams-bytype.inc:161
 #: lib/layouts/theorems-ams-chap-bytype.inc:209
 #: lib/layouts/theorems-ams.inc:163 lib/layouts/theorems-bytype.inc:155
 #: lib/layouts/theorems.inc:164
-#, fuzzy
 msgid "conjecture"
-msgstr "Conjetura"
+msgstr "conjetura"
 
 #: lib/layouts/theorems-ams-bytype.inc:162
 #: lib/layouts/theorems-ams-chap-bytype.inc:210
 #: lib/layouts/theorems-ams.inc:164 lib/layouts/theorems-bytype.inc:156
 #: lib/layouts/theorems.inc:165
-#, fuzzy
 msgid "Conjectures"
-msgstr "Conjetura"
+msgstr "Conjeturas"
 
 #: lib/layouts/theorems-ams-bytype.inc:162
 #: lib/layouts/theorems-ams-chap-bytype.inc:210
 #: lib/layouts/theorems-ams.inc:164 lib/layouts/theorems-bytype.inc:156
 #: lib/layouts/theorems.inc:165
-#, fuzzy
 msgid "conjectures"
-msgstr "Conjetura"
+msgstr "conjeturas"
 
 #: lib/layouts/theorems-ams-bytype.inc:182
 #: lib/layouts/theorems-ams-chap-bytype.inc:229
@@ -20209,22 +20007,21 @@ msgstr "Fato \\thefact."
 #: lib/layouts/theorems-ams.inc:188 lib/layouts/theorems-bytype.inc:179
 #: lib/layouts/theorems.inc:189
 msgid "fact"
-msgstr ""
+msgstr "fato"
 
 #: lib/layouts/theorems-ams-bytype.inc:186
 #: lib/layouts/theorems-ams-chap-bytype.inc:234
 #: lib/layouts/theorems-ams.inc:189 lib/layouts/theorems-bytype.inc:180
 #: lib/layouts/theorems.inc:190
-#, fuzzy
 msgid "Facts"
-msgstr "Fato"
+msgstr "Fatos"
 
 #: lib/layouts/theorems-ams-bytype.inc:186
 #: lib/layouts/theorems-ams-chap-bytype.inc:234
 #: lib/layouts/theorems-ams.inc:189 lib/layouts/theorems-bytype.inc:180
 #: lib/layouts/theorems.inc:190
 msgid "facts"
-msgstr ""
+msgstr "fatos"
 
 #: lib/layouts/theorems-ams-bytype.inc:206
 #: lib/layouts/theorems-ams-chap-bytype.inc:254
@@ -20237,17 +20034,15 @@ msgstr "Definição \\thedefinition."
 #: lib/layouts/theorems-ams-chap-bytype.inc:267
 #: lib/layouts/theorems-ams.inc:222 lib/layouts/theorems-bytype.inc:212
 #: lib/layouts/theorems.inc:223
-#, fuzzy
 msgid "definition"
-msgstr "Definição"
+msgstr "definição"
 
 #: lib/layouts/theorems-ams-bytype.inc:219
 #: lib/layouts/theorems-ams-chap-bytype.inc:268
 #: lib/layouts/theorems-ams.inc:223 lib/layouts/theorems-bytype.inc:213
 #: lib/layouts/theorems.inc:224
-#, fuzzy
 msgid "definitions"
-msgstr "Definições"
+msgstr "definições"
 
 #: lib/layouts/theorems-ams-bytype.inc:238
 #: lib/layouts/theorems-ams-chap-bytype.inc:287
@@ -20260,17 +20055,15 @@ msgstr "Exemplo \\theexample."
 #: lib/layouts/theorems-ams-chap-bytype.inc:292
 #: lib/layouts/theorems-ams.inc:246 lib/layouts/theorems-bytype.inc:236
 #: lib/layouts/theorems.inc:247
-#, fuzzy
 msgid "example"
-msgstr "Exemplo"
+msgstr "exemplo"
 
 #: lib/layouts/theorems-ams-bytype.inc:243
 #: lib/layouts/theorems-ams-chap-bytype.inc:293
 #: lib/layouts/theorems-ams.inc:247 lib/layouts/theorems-bytype.inc:237
 #: lib/layouts/theorems.inc:248
-#, fuzzy
 msgid "examples"
-msgstr "Exemplos"
+msgstr "exemplos"
 
 #: lib/layouts/theorems-ams-bytype.inc:260
 #: lib/layouts/theorems-ams-chap-bytype.inc:310
@@ -20283,25 +20076,22 @@ msgstr "Problema \\theproblem."
 #: lib/layouts/theorems-ams-chap-bytype.inc:315
 #: lib/layouts/theorems-ams.inc:268 lib/layouts/theorems-bytype.inc:258
 #: lib/layouts/theorems.inc:270
-#, fuzzy
 msgid "problem"
-msgstr "Problema"
+msgstr "problema"
 
 #: lib/layouts/theorems-ams-bytype.inc:265
 #: lib/layouts/theorems-ams-chap-bytype.inc:316
 #: lib/layouts/theorems-ams.inc:269 lib/layouts/theorems-bytype.inc:259
 #: lib/layouts/theorems.inc:271
-#, fuzzy
 msgid "Problems"
-msgstr "Problema"
+msgstr "Problemas"
 
 #: lib/layouts/theorems-ams-bytype.inc:265
 #: lib/layouts/theorems-ams-chap-bytype.inc:316
 #: lib/layouts/theorems-ams.inc:269 lib/layouts/theorems-bytype.inc:259
 #: lib/layouts/theorems.inc:271
-#, fuzzy
 msgid "problems"
-msgstr "Problema"
+msgstr "problemas"
 
 #: lib/layouts/theorems-ams-bytype.inc:285
 #: lib/layouts/theorems-ams-chap-bytype.inc:336
@@ -20314,89 +20104,78 @@ msgstr "Exercício \\theexercise."
 #: lib/layouts/theorems-ams-chap-bytype.inc:342
 #: lib/layouts/theorems-ams.inc:294 lib/layouts/theorems-bytype.inc:284
 #: lib/layouts/theorems.inc:296
-#, fuzzy
 msgid "exercise"
-msgstr "Exercício"
+msgstr "exercício"
 
 #: lib/layouts/theorems-ams-bytype.inc:291
 #: lib/layouts/theorems-ams-chap-bytype.inc:343
 #: lib/layouts/theorems-ams.inc:295 lib/layouts/theorems-bytype.inc:285
 #: lib/layouts/theorems.inc:297
-#, fuzzy
 msgid "Exercises"
-msgstr "Exercício"
+msgstr "Exercícios"
 
 #: lib/layouts/theorems-ams-bytype.inc:291
 #: lib/layouts/theorems-ams-chap-bytype.inc:343
 #: lib/layouts/theorems-ams.inc:295 lib/layouts/theorems-bytype.inc:285
 #: lib/layouts/theorems.inc:297
-#, fuzzy
 msgid "exercises"
-msgstr "Exercício"
+msgstr "exercícios"
 
 #: lib/layouts/theorems-ams-bytype.inc:315
 #: lib/layouts/theorems-ams-chap-bytype.inc:368
 #: lib/layouts/theorems-ams.inc:319 lib/layouts/theorems-bytype.inc:309
 #: lib/layouts/theorems.inc:321
-#, fuzzy
 msgid "solution"
-msgstr "Solução"
+msgstr "solução"
 
 #: lib/layouts/theorems-ams-bytype.inc:316
 #: lib/layouts/theorems-ams-chap-bytype.inc:369
 #: lib/layouts/theorems-ams.inc:320 lib/layouts/theorems-bytype.inc:310
 #: lib/layouts/theorems.inc:322
-#, fuzzy
 msgid "Solutions"
-msgstr "Solução"
+msgstr "Soluções"
 
 #: lib/layouts/theorems-ams-bytype.inc:316
 #: lib/layouts/theorems-ams-chap-bytype.inc:369
 #: lib/layouts/theorems-ams.inc:320 lib/layouts/theorems-bytype.inc:310
 #: lib/layouts/theorems.inc:322
-#, fuzzy
 msgid "solutions"
-msgstr "Solução"
+msgstr "soluções"
 
 #: lib/layouts/theorems-ams-bytype.inc:348
 #: lib/layouts/theorems-ams-chap-bytype.inc:402
 #: lib/layouts/theorems-ams.inc:353 lib/layouts/theorems-bytype.inc:342
 #: lib/layouts/theorems.inc:355
-#, fuzzy
 msgid "remark"
-msgstr "Observação"
+msgstr "observação"
 
 #: lib/layouts/theorems-ams-bytype.inc:349
 #: lib/layouts/theorems-ams-chap-bytype.inc:403
 #: lib/layouts/theorems-ams.inc:354 lib/layouts/theorems-bytype.inc:343
 #: lib/layouts/theorems.inc:356
-#, fuzzy
 msgid "remarks"
-msgstr "Observações"
+msgstr "observações"
 
 #: lib/layouts/theorems-ams-bytype.inc:372
 #: lib/layouts/theorems-ams-chap-bytype.inc:427
 #: lib/layouts/theorems-ams.inc:377 lib/layouts/theorems-bytype.inc:366
 #: lib/layouts/theorems.inc:379
-#, fuzzy
 msgid "claim"
-msgstr "Afirmação"
+msgstr "afirmação"
 
 #: lib/layouts/theorems-ams-bytype.inc:373
 #: lib/layouts/theorems-ams-chap-bytype.inc:428
 #: lib/layouts/theorems-ams.inc:378 lib/layouts/theorems-bytype.inc:367
 #: lib/layouts/theorems.inc:380
-#, fuzzy
 msgid "Claims"
-msgstr "Afirmação"
+msgstr "Afirmações"
 
 #: lib/layouts/theorems-ams-bytype.inc:373
 #: lib/layouts/theorems-ams-chap-bytype.inc:428
 #: lib/layouts/theorems-ams.inc:378 lib/layouts/theorems-bytype.inc:367
 #: lib/layouts/theorems.inc:380
-#, fuzzy
 msgid "claims"
-msgstr "Afirmação"
+msgstr "afirmações"
 
 #: lib/layouts/theorems-ams-bytype.module:2
 msgid "AMS Theorems (Numbered by Type)"
@@ -20474,23 +20253,20 @@ msgstr "Critério \\thecriterion."
 #: lib/layouts/theorems-ams-extended-bytype.module:46
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:81
 #: lib/layouts/theorems-ams-extended.module:43
-#, fuzzy
 msgid "criterion"
-msgstr "Critério"
+msgstr "critério"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:47
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:82
 #: lib/layouts/theorems-ams-extended.module:44
-#, fuzzy
 msgid "Criteria"
-msgstr "Critério"
+msgstr "Critérios"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:47
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:82
 #: lib/layouts/theorems-ams-extended.module:44
-#, fuzzy
 msgid "criteria"
-msgstr "Escritor"
+msgstr "critérios"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:61
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:97
@@ -20512,16 +20288,14 @@ msgstr "Algoritmo \\thealgorithm."
 #: lib/layouts/theorems-ams-extended-bytype.module:87
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:124
 #: lib/layouts/theorems-ams-extended.module:85
-#, fuzzy
 msgid "algorithm"
-msgstr "Algoritmo"
+msgstr "algoritmo"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:88
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:125
 #: lib/layouts/theorems-ams-extended.module:86
-#, fuzzy
 msgid "algorithms"
-msgstr "Algoritmos"
+msgstr "algoritmos"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:105
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:142
@@ -20537,23 +20311,20 @@ msgstr "Axioma \\theaxiom."
 #: lib/layouts/theorems-ams-extended-bytype.module:127
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:165
 #: lib/layouts/theorems-ams-extended.module:126
-#, fuzzy
 msgid "axiom"
-msgstr "Axioma"
+msgstr "axioma"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:128
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:166
 #: lib/layouts/theorems-ams-extended.module:127
-#, fuzzy
 msgid "Axioms"
-msgstr "Axioma"
+msgstr "Axiomas"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:128
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:166
 #: lib/layouts/theorems-ams-extended.module:127
-#, fuzzy
 msgid "axioms"
-msgstr "Axioma"
+msgstr "axiomas"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:143
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:181
@@ -20575,23 +20346,20 @@ msgstr "Condição \\thecondition."
 #: lib/layouts/theorems-ams-extended-bytype.module:169
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:208
 #: lib/layouts/theorems-ams-extended.module:168
-#, fuzzy
 msgid "condition"
-msgstr "Condição"
+msgstr "condição"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:170
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:209
 #: lib/layouts/theorems-ams-extended.module:169
-#, fuzzy
 msgid "Conditions"
-msgstr "Condição"
+msgstr "Condições"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:170
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:209
 #: lib/layouts/theorems-ams-extended.module:169
-#, fuzzy
 msgid "conditions"
-msgstr "Condição"
+msgstr "condições"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:185
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:224
@@ -20620,16 +20388,14 @@ msgstr "nota"
 #: lib/layouts/theorems-ams-extended-bytype.module:213
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:253
 #: lib/layouts/theorems-ams-extended.module:212
-#, fuzzy
 msgid "Notes[[theorem]]"
-msgstr "Conclusão \\thetheorem."
+msgstr "Notas[[theorem]]"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:213
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:253
 #: lib/layouts/theorems-ams-extended.module:212
-#, fuzzy
 msgid "notes[[theorem]]"
-msgstr "Conclusão \\thetheorem."
+msgstr "notas[[theorem]]"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:226
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:266
@@ -20651,23 +20417,20 @@ msgstr "Notação \\thenotation."
 #: lib/layouts/theorems-ams-extended-bytype.module:252
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:293
 #: lib/layouts/theorems-ams-extended.module:251
-#, fuzzy
 msgid "notation"
-msgstr "Notação"
+msgstr "notação"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:253
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:294
 #: lib/layouts/theorems-ams-extended.module:252
-#, fuzzy
 msgid "Notations"
-msgstr "Notação"
+msgstr "Notações"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:253
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:294
 #: lib/layouts/theorems-ams-extended.module:252
-#, fuzzy
 msgid "notations"
-msgstr "Notação"
+msgstr "notações"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:268
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:309
@@ -20689,23 +20452,20 @@ msgstr "Resumo \\thesummary."
 #: lib/layouts/theorems-ams-extended-bytype.module:295
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:337
 #: lib/layouts/theorems-ams-extended.module:294
-#, fuzzy
 msgid "summary"
-msgstr "Resumo"
+msgstr "resumo"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:296
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:338
 #: lib/layouts/theorems-ams-extended.module:295
-#, fuzzy
 msgid "Summaries"
-msgstr "Resumo"
+msgstr "Resumos"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:296
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:338
 #: lib/layouts/theorems-ams-extended.module:295
-#, fuzzy
 msgid "summaries"
-msgstr "aries"
+msgstr "resumos"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:311
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:353
@@ -20727,23 +20487,20 @@ msgstr "Conclusão \\theconclusion."
 #: lib/layouts/theorems-ams-extended-bytype.module:338
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:381
 #: lib/layouts/theorems-ams-extended.module:337
-#, fuzzy
 msgid "conclusion"
-msgstr "Conclusão"
+msgstr "conclusão"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:339
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:382
 #: lib/layouts/theorems-ams-extended.module:338
-#, fuzzy
 msgid "Conclusions[[theorem]]"
-msgstr "Conclusão \\thetheorem."
+msgstr "Conclusões[[theorem]]"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:339
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:382
 #: lib/layouts/theorems-ams-extended.module:338
-#, fuzzy
 msgid "conclusions[[theorem]]"
-msgstr "Conclusão \\thetheorem."
+msgstr "conclusões[[theorem]]"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:354
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:397
@@ -20765,23 +20522,20 @@ msgstr "Suposição \\theassumption."
 #: lib/layouts/theorems-ams-extended-bytype.module:380
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:424
 #: lib/layouts/theorems-ams-extended.module:380
-#, fuzzy
 msgid "assumption"
-msgstr "Suposição"
+msgstr "suposição"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:381
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:425
 #: lib/layouts/theorems-ams-extended.module:381
-#, fuzzy
 msgid "Assumptions"
-msgstr "Suposição"
+msgstr "Suposições"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:381
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:425
 #: lib/layouts/theorems-ams-extended.module:381
-#, fuzzy
 msgid "assumptions"
-msgstr "Suposição"
+msgstr "suposições"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:396
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:440
@@ -20798,23 +20552,20 @@ msgstr "Suposição."
 #: lib/layouts/theorems-ams-extended-bytype.module:421
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:466
 #: lib/layouts/theorems-ams-extended.module:421
-#, fuzzy
 msgid "question"
-msgstr "Pergunta"
+msgstr "pergunta"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:422
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:467
 #: lib/layouts/theorems-ams-extended.module:422
-#, fuzzy
 msgid "Questions"
-msgstr "Pergunta"
+msgstr "Perguntas"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:422
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:467
 #: lib/layouts/theorems-ams-extended.module:422
-#, fuzzy
 msgid "questions"
-msgstr "Pergunta"
+msgstr "pergunta"
 
 #: lib/layouts/theorems-ams-extended-bytype.module:436
 #: lib/layouts/theorems-ams-extended-chap-bytype.module:481
@@ -20977,19 +20728,16 @@ msgid "Case \\arabic{casei}"
 msgstr "Caso \\arabic{casei}"
 
 #: lib/layouts/theorems-case.inc:13
-#, fuzzy
 msgid "case \\arabic{casei}"
-msgstr "Caso \\arabic{casei}"
+msgstr "caso \\arabic{casei}"
 
 #: lib/layouts/theorems-case.inc:13
-#, fuzzy
 msgid "Cases \\arabic{casei}"
-msgstr "Caso \\arabic{casei}"
+msgstr "Casos \\arabic{casei}"
 
 #: lib/layouts/theorems-case.inc:13
-#, fuzzy
 msgid "cases \\arabic{casei}"
-msgstr "Caso \\arabic{casei}"
+msgstr "casos \\arabic{casei}"
 
 #: lib/layouts/theorems-case.inc:14
 msgid "Case \\arabic{casei}."
@@ -21008,19 +20756,16 @@ msgid "Case \\roman{caseii}"
 msgstr "Caso \\roman{caseii}"
 
 #: lib/layouts/theorems-case.inc:20
-#, fuzzy
 msgid "case \\roman{caseii}"
-msgstr "Caso \\roman{caseii}"
+msgstr "caso \\roman{caseii}"
 
 #: lib/layouts/theorems-case.inc:20
-#, fuzzy
 msgid "Cases \\roman{caseii}"
-msgstr "Caso \\roman{caseii}"
+msgstr "Casos \\roman{caseii}"
 
 #: lib/layouts/theorems-case.inc:20
-#, fuzzy
 msgid "cases \\roman{caseii}"
-msgstr "Caso \\roman{caseii}"
+msgstr "casos \\roman{caseii}"
 
 #: lib/layouts/theorems-case.inc:23
 msgid "Case (Level 3)"
@@ -21035,19 +20780,16 @@ msgid "Case \\alph{caseiii}"
 msgstr "Caso \\alph{caseiii}"
 
 #: lib/layouts/theorems-case.inc:26
-#, fuzzy
 msgid "case \\alph{caseiii}"
-msgstr "Caso \\alph{caseiii}"
+msgstr "caso \\alph{caseiii}"
 
 #: lib/layouts/theorems-case.inc:26
-#, fuzzy
 msgid "Cases \\alph{caseiii}"
-msgstr "Caso \\alph{caseiii}"
+msgstr "Casos \\alph{caseiii}"
 
 #: lib/layouts/theorems-case.inc:26
-#, fuzzy
 msgid "cases \\alph{caseiii}"
-msgstr "Caso \\alph{caseiii}"
+msgstr "casos \\alph{caseiii}"
 
 #: lib/layouts/theorems-case.inc:29
 msgid "Case (Level 4)"
@@ -21058,19 +20800,16 @@ msgid "Case \\arabic{caseiv}"
 msgstr "Caso \\arabic{caseiv}"
 
 #: lib/layouts/theorems-case.inc:31
-#, fuzzy
 msgid "case \\arabic{caseiv}"
-msgstr "Caso \\arabic{caseiv}"
+msgstr "caso \\arabic{caseiv}"
 
 #: lib/layouts/theorems-case.inc:31
-#, fuzzy
 msgid "Cases \\arabic{caseiv}"
-msgstr "Caso \\arabic{caseiv}"
+msgstr "Casos \\arabic{caseiv}"
 
 #: lib/layouts/theorems-case.inc:31
-#, fuzzy
 msgid "cases \\arabic{caseiv}"
-msgstr "Caso \\arabic{caseiv}"
+msgstr "casos \\arabic{caseiv}"
 
 #: lib/layouts/theorems-case.inc:32
 msgid "Case \\arabic{caseiv}."
@@ -21110,304 +20849,244 @@ msgstr ""
 "possuem um environment chapter."
 
 #: lib/layouts/theorems-chap.module:19
-#, fuzzy
 msgid "Theorem \\thechapter.\\arabic{theorem}"
-msgstr "Teorema \\thechapter.\\thetheorem."
+msgstr "Teorema \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:19
-#, fuzzy
 msgid "theorem \\thechapter.\\arabic{theorem}"
-msgstr "Teorema \\thechapter.\\thetheorem."
+msgstr "teorema \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:19
-#, fuzzy
 msgid "Theorems \\thechapter.\\arabic{theorem}"
-msgstr "Teorema \\thechapter.\\thetheorem."
+msgstr "Teoremas \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:19
-#, fuzzy
 msgid "theorems \\thechapter.\\arabic{theorem}"
-msgstr "Teorema \\thechapter.\\thetheorem."
+msgstr "teoremas \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
-#, fuzzy
 msgid "Corollary \\thechapter.\\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "Corolário \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
-#, fuzzy
 msgid "corollary \\thechapter.\\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "corolário \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
-#, fuzzy
 msgid "Corollaries \\thechapter.\\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "Corolários \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
-#, fuzzy
 msgid "corollaries \\thechapter.\\arabic{theorem}"
-msgstr "Corolário \\arabic{theorem}"
+msgstr "corolários \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
-#, fuzzy
 msgid "Lemma \\thechapter.\\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "Lema \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
-#, fuzzy
 msgid "lemma \\thechapter.\\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "lema \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
-#, fuzzy
 msgid "Lemmas \\thechapter.\\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "Lemas \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
-#, fuzzy
 msgid "lemmas \\thechapter.\\arabic{theorem}"
-msgstr "Lema \\arabic{theorem}"
+msgstr "lemas \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
-#, fuzzy
 msgid "Proposition \\thechapter.\\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "Proposição \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
-#, fuzzy
 msgid "proposition \\thechapter.\\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "proposição \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
-#, fuzzy
 msgid "Propositions \\thechapter.\\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "Proposições \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
-#, fuzzy
 msgid "propositions \\thechapter.\\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "proposições \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:23
-#, fuzzy
 msgid "Conjecture \\thechapter.\\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "Conjetura \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:23
-#, fuzzy
 msgid "conjecture \\thechapter.\\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "conjetura \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:23
-#, fuzzy
 msgid "Conjectures \\thechapter.\\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "Conjeturas \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:23
-#, fuzzy
 msgid "conjectures \\thechapter.\\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "conjeturas \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:24
-#, fuzzy
 msgid "Definition \\thechapter.\\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "Definição \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:24
-#, fuzzy
 msgid "definition \\thechapter.\\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "definição \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:24
-#, fuzzy
 msgid "Definitions \\thechapter.\\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "Definições \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:24
-#, fuzzy
 msgid "definitions \\thechapter.\\arabic{theorem}"
-msgstr "Definição \\arabic{theorem}"
+msgstr "definições \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:25
-#, fuzzy
 msgid "Example \\thechapter.\\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "Exemplo \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:25
-#, fuzzy
 msgid "example \\thechapter.\\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "exemplo \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:25
-#, fuzzy
 msgid "Examples \\thechapter.\\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "Exemplos \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:25
-#, fuzzy
 msgid "examples \\thechapter.\\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "exemplos \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:26
-#, fuzzy
 msgid "Problem \\thechapter.\\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "Problema \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:26
-#, fuzzy
 msgid "problem \\thechapter.\\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "problema \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:26
-#, fuzzy
 msgid "Problems \\thechapter.\\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "Problemas \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:26
-#, fuzzy
 msgid "problems \\thechapter.\\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "problemas \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
-#, fuzzy
 msgid "Exercise \\thechapter.\\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "Exercício \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
-#, fuzzy
 msgid "exercise \\thechapter.\\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "exercício \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
-#, fuzzy
 msgid "Exercises \\thechapter.\\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "Exercícios \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
-#, fuzzy
 msgid "exercises \\thechapter.\\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "exercícios \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:28
-#, fuzzy
 msgid "Solution \\thechapter.\\arabic{theorem}"
-msgstr "Solução \\arabic{theorem}"
+msgstr "Solução \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:28
-#, fuzzy
 msgid "solution \\thechapter.\\arabic{theorem}"
-msgstr "Solução \\arabic{theorem}"
+msgstr "solução \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:28
-#, fuzzy
 msgid "Solutions \\thechapter.\\arabic{theorem}"
-msgstr "Solução \\arabic{theorem}"
+msgstr "Soluções \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:28
-#, fuzzy
 msgid "solutions \\thechapter.\\arabic{theorem}"
-msgstr "equação \\thechapter.\\arabic{equation}"
+msgstr "soluções \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:29
-#, fuzzy
 msgid "Remark \\thechapter.\\arabic{theorem}"
-msgstr "Observação \\thechapter.\\theremark."
+msgstr "Observação \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:29
-#, fuzzy
 msgid "remark \\thechapter.\\arabic{theorem}"
-msgstr "Observação \\thechapter.\\theremark."
+msgstr "observação \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:29
-#, fuzzy
 msgid "Remarks \\thechapter.\\arabic{theorem}"
-msgstr "Observação \\thechapter.\\theremark."
+msgstr "Observações \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:29
-#, fuzzy
 msgid "remarks \\thechapter.\\arabic{theorem}"
-msgstr "Observação \\thechapter.\\theremark."
+msgstr "observações \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:30
-#, fuzzy
 msgid "Claim \\thechapter.\\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "Afirmação \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:30
-#, fuzzy
 msgid "claim \\thechapter.\\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "afirmação \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:30
-#, fuzzy
 msgid "Claims \\thechapter.\\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "Afirmações \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:30
-#, fuzzy
 msgid "claims \\thechapter.\\arabic{theorem}"
-msgstr "Afirmação \\arabic{theorem}"
+msgstr "afirmações \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:31
-#, fuzzy
 msgid "Fact \\thechapter.\\arabic{theorem}"
-msgstr "Fato \\arabic{theorem}"
+msgstr "Fato \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:31
-#, fuzzy
 msgid "fact \\thechapter.\\arabic{theorem}"
-msgstr "\\thesection.\\arabic{equation}"
+msgstr "fato \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:31
-#, fuzzy
 msgid "Facts \\thechapter.\\arabic{theorem}"
-msgstr "Fato \\arabic{theorem}"
+msgstr "Fatos \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:31
-#, fuzzy
 msgid "facts \\thechapter.\\arabic{theorem}"
-msgstr "\\thesection.\\arabic{equation}"
+msgstr "fatos \\thesection.\\arabic{equation}"
 
 #: lib/layouts/theorems-chap.module:32
-#, fuzzy
 msgid "Criterion \\thechapter.\\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "Critério \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:32
-#, fuzzy
 msgid "criterion \\thechapter.\\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "critério \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:32
-#, fuzzy
 msgid "Criteria \\thechapter.\\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "Critérios \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:32
-#, fuzzy
 msgid "criteria \\thechapter.\\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "critérios \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:33
-#, fuzzy
 msgid "Algorithm \\thechapter.\\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "Algoritmo \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:33
-#, fuzzy
 msgid "algorithm \\thechapter.\\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "algoritmo \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:33
-#, fuzzy
 msgid "Algorithms \\thechapter.\\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "Algoritmos \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:33
-#, fuzzy
 msgid "algorithms \\thechapter.\\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "algoritmos \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-counters-bytype.inc:30
 #: lib/layouts/theorems-without-preamble.inc:209
@@ -21416,21 +21095,18 @@ msgstr "Fato ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:30
 #: lib/layouts/theorems-without-preamble.inc:209
-#, fuzzy
 msgid "fact ##"
-msgstr "Fato ##"
+msgstr "fato ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:30
 #: lib/layouts/theorems-without-preamble.inc:209
-#, fuzzy
 msgid "Facts ##"
-msgstr "Fato ##"
+msgstr "Fatos ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:30
 #: lib/layouts/theorems-without-preamble.inc:209
-#, fuzzy
 msgid "facts ##"
-msgstr "Fato"
+msgstr "fatos ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:35
 #: lib/layouts/theorems-without-preamble.inc:232
@@ -21439,21 +21115,18 @@ msgstr "Definição ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:35
 #: lib/layouts/theorems-without-preamble.inc:232
-#, fuzzy
 msgid "definition ##"
-msgstr "Definição ##"
+msgstr "definição ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:35
 #: lib/layouts/theorems-without-preamble.inc:232
-#, fuzzy
 msgid "Definitions ##"
-msgstr "Definição ##"
+msgstr "Definições ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:35
 #: lib/layouts/theorems-without-preamble.inc:232
-#, fuzzy
 msgid "definitions ##"
-msgstr "Definição ##"
+msgstr "definições ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:39
 #: lib/layouts/theorems-without-preamble.inc:263
@@ -21462,21 +21135,18 @@ msgstr "Exemplo ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:39
 #: lib/layouts/theorems-without-preamble.inc:263
-#, fuzzy
 msgid "example ##"
-msgstr "Exemplo ##"
+msgstr "exemplo ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:39
 #: lib/layouts/theorems-without-preamble.inc:263
-#, fuzzy
 msgid "Examples ##"
-msgstr "Exemplo ##"
+msgstr "Exemplos ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:39
 #: lib/layouts/theorems-without-preamble.inc:263
-#, fuzzy
 msgid "examples ##"
-msgstr "Exemplo ##"
+msgstr "exemplos ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:43
 #: lib/layouts/theorems-without-preamble.inc:285
@@ -21487,23 +21157,20 @@ msgstr "Problema ##"
 #: lib/layouts/theorems-counters-bytype.inc:43
 #: lib/layouts/theorems-without-preamble.inc:285
 #: lib/layouts/theorems-without-preamble.inc:311
-#, fuzzy
 msgid "problem ##"
-msgstr "Problema ##"
+msgstr "problema ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:43
 #: lib/layouts/theorems-without-preamble.inc:285
 #: lib/layouts/theorems-without-preamble.inc:311
-#, fuzzy
 msgid "Problems ##"
-msgstr "Problema ##"
+msgstr "Problemas ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:43
 #: lib/layouts/theorems-without-preamble.inc:285
 #: lib/layouts/theorems-without-preamble.inc:311
-#, fuzzy
 msgid "problems ##"
-msgstr "Problema ##"
+msgstr "problemas ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:48
 #: lib/layouts/theorems-without-preamble.inc:392
@@ -21512,81 +21179,66 @@ msgstr "Exercício ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:48
 #: lib/layouts/theorems-without-preamble.inc:392
-#, fuzzy
 msgid "exercise ##"
-msgstr "Exercício ##"
+msgstr "exercício ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:48
 #: lib/layouts/theorems-without-preamble.inc:392
-#, fuzzy
 msgid "Exercises ##"
-msgstr "Exercício ##"
+msgstr "Exercícios ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:48
 #: lib/layouts/theorems-without-preamble.inc:392
-#, fuzzy
 msgid "exercises ##"
-msgstr "Exercício ##"
+msgstr "exercícios ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:6
-#, fuzzy
 msgid "Criterion ##"
-msgstr "Critério #:"
+msgstr "Critério ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:6
-#, fuzzy
 msgid "criterion ##"
-msgstr "Critério"
+msgstr "critério ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:6
-#, fuzzy
 msgid "Criteria ##"
-msgstr "Critério"
+msgstr "Critérios ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:6
-#, fuzzy
 msgid "criteria ##"
-msgstr "Escritor"
+msgstr "critérios ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:16
-#, fuzzy
 msgid "Axiom ##"
-msgstr "Axioma #:"
+msgstr "Axioma ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:16
-#, fuzzy
 msgid "axiom ##"
-msgstr "Axioma"
+msgstr "axioma ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:16
-#, fuzzy
 msgid "Axioms ##"
-msgstr "Axioma #:"
+msgstr "Axiomas ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:16
-#, fuzzy
 msgid "axioms ##"
-msgstr "Axioma"
+msgstr "axiomas ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:20
-#, fuzzy
 msgid "Condition ##"
-msgstr "Condição"
+msgstr "Condição ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:20
-#, fuzzy
 msgid "condition ##"
-msgstr "Condição"
+msgstr "condição ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:20
-#, fuzzy
 msgid "Conditions ##"
-msgstr "Condição"
+msgstr "Condições ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:20
-#, fuzzy
 msgid "conditions ##"
-msgstr "Condição"
+msgstr "condições ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
@@ -21595,81 +21247,66 @@ msgstr "Nota ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
-#, fuzzy
 msgid "note ##"
-msgstr "Nota ##"
+msgstr "nota ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
-#, fuzzy
 msgid "Notes ##"
-msgstr "Nota ##"
+msgstr "Notas ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
-#, fuzzy
 msgid "notes ##"
-msgstr "Nota de fim##"
+msgstr "notas ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
-#, fuzzy
 msgid "Notation ##"
-msgstr "Notação #:"
+msgstr "Notação ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
-#, fuzzy
 msgid "notation ##"
-msgstr "Notação"
+msgstr "notação ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
-#, fuzzy
 msgid "Notations ##"
-msgstr "Notação #:"
+msgstr "Notações ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
-#, fuzzy
 msgid "notations ##"
-msgstr "Notação"
+msgstr "notações ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:36
-#, fuzzy
 msgid "Conclusion ##"
-msgstr "Conclusão"
+msgstr "Conclusão ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:36
-#, fuzzy
 msgid "conclusion ##"
-msgstr "Conclusão"
+msgstr "conclusão ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:36
-#, fuzzy
 msgid "Conclusions ##"
-msgstr "Conclusões"
+msgstr "Conclusões ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:36
-#, fuzzy
 msgid "conclusions ##"
-msgstr "Conclusão"
+msgstr "conclusões ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:40
-#, fuzzy
 msgid "Assumption ##"
-msgstr "Suposição"
+msgstr "Suposição ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:40
-#, fuzzy
 msgid "assumption ##"
-msgstr "Suposição"
+msgstr "suposição ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:40
-#, fuzzy
 msgid "Assumptions ##"
-msgstr "Suposição"
+msgstr "Suposições ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:40
-#, fuzzy
 msgid "assumptions ##"
-msgstr "Suposição"
+msgstr "suposições ##"
 
 #: lib/layouts/theorems-named.module:3
 msgid "Standard Theorems (Nameable)"
@@ -21747,184 +21384,148 @@ msgstr ""
 "cada seção)."
 
 #: lib/layouts/theorems-sec.module:21
-#, fuzzy
 msgid "Proposition \\thesection.\\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "Proposição \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:21
-#, fuzzy
 msgid "proposition \\thesection.\\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "proposição \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:21
-#, fuzzy
 msgid "Propositions \\thesection.\\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "Proposições \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:21
-#, fuzzy
 msgid "propositions \\thesection.\\arabic{theorem}"
-msgstr "Proposição \\arabic{theorem}"
+msgstr "proposições \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
-#, fuzzy
 msgid "Conjecture \\thesection.\\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "Conjetura \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
-#, fuzzy
 msgid "conjecture \\thesection.\\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "conjetura \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
-#, fuzzy
 msgid "Conjectures \\thesection.\\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "Conjeturas \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
-#, fuzzy
 msgid "conjectures \\thesection.\\arabic{theorem}"
-msgstr "Conjetura \\arabic{theorem}"
+msgstr "conjeturas \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:24
-#, fuzzy
 msgid "Example \\thesection.\\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "Exemplo \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:24
-#, fuzzy
 msgid "example \\thesection.\\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "exemplo \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:24
-#, fuzzy
 msgid "Examples \\thesection.\\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "Exemplos \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:24
-#, fuzzy
 msgid "examples \\thesection.\\arabic{theorem}"
-msgstr "Exemplo \\arabic{theorem}"
+msgstr "exemplos \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:25
-#, fuzzy
 msgid "Problem \\thesection.\\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "Problema \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:25
-#, fuzzy
 msgid "problem \\thesection.\\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "problema \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:25
-#, fuzzy
 msgid "Problems \\thesection.\\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "Problemas \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:25
-#, fuzzy
 msgid "problems \\thesection.\\arabic{theorem}"
-msgstr "Problema \\arabic{theorem}"
+msgstr "problemas \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:26
-#, fuzzy
 msgid "Exercise \\thesection.\\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "Exercício \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:26
-#, fuzzy
 msgid "exercise \\thesection.\\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "exercício \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:26
-#, fuzzy
 msgid "Exercises \\thesection.\\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "Exercícios \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:26
-#, fuzzy
 msgid "exercises \\thesection.\\arabic{theorem}"
-msgstr "Exercício \\arabic{theorem}"
+msgstr "exercícios \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:27
-#, fuzzy
 msgid "Solution \\thesection.\\arabic{theorem}"
-msgstr "Solução \\arabic{theorem}"
+msgstr "Solução \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:27
-#, fuzzy
 msgid "solution \\thesection.\\arabic{theorem}"
-msgstr "Solução \\arabic{theorem}"
+msgstr "solução \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:27
-#, fuzzy
 msgid "Solutions \\thesection.\\arabic{theorem}"
-msgstr "Solução \\arabic{theorem}"
+msgstr "Soluções \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:27
-#, fuzzy
 msgid "solutions \\thesection.\\arabic{theorem}"
-msgstr "Solução \\arabic{theorem}"
+msgstr "soluções \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:30
-#, fuzzy
 msgid "Fact \\thesection.\\arabic{theorem}"
-msgstr "Fato \\arabic{theorem}"
+msgstr "Fato \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:30
-#, fuzzy
 msgid "fact \\thesection.\\arabic{theorem}"
-msgstr "Pergunta \\arabic{theorem}"
+msgstr "fato \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:30
-#, fuzzy
 msgid "Facts \\thesection.\\arabic{theorem}"
-msgstr "Fato \\arabic{theorem}"
+msgstr "Fatos \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:30
-#, fuzzy
 msgid "facts \\thesection.\\arabic{theorem}"
-msgstr "Pergunta \\arabic{theorem}"
+msgstr "fatos \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:31
-#, fuzzy
 msgid "Criterion \\thesection.\\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "Critério \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:31
-#, fuzzy
 msgid "criterion \\thesection.\\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "critério \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:31
-#, fuzzy
 msgid "Criteria \\thesection.\\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "Critérios \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:31
-#, fuzzy
 msgid "criteria \\thesection.\\arabic{theorem}"
-msgstr "Critério \\arabic{theorem}"
+msgstr "critérios \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:32
-#, fuzzy
 msgid "Algorithm \\thesection.\\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "Algoritmo \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:32
-#, fuzzy
 msgid "algorithm \\thesection.\\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "algoritmo \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:32
-#, fuzzy
 msgid "Algorithms \\thesection.\\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "Algoritmos \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:32
-#, fuzzy
 msgid "algorithms \\thesection.\\arabic{theorem}"
-msgstr "Algoritmo \\arabic{theorem}"
+msgstr "algoritmos \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-starred.inc:146
 msgid "Conjecture."
@@ -22022,19 +21623,16 @@ msgid "Property ##"
 msgstr "Propriedade ##"
 
 #: lib/layouts/theorems-without-preamble.inc:482
-#, fuzzy
 msgid "property ##"
-msgstr "Propriedade ##"
+msgstr "propriedade ##"
 
 #: lib/layouts/theorems-without-preamble.inc:482
-#, fuzzy
 msgid "Properties ##"
-msgstr "Propriedade ##"
+msgstr "Propriedades ##"
 
 #: lib/layouts/theorems-without-preamble.inc:482
-#, fuzzy
 msgid "properties ##"
-msgstr "Propriedade ##"
+msgstr "propriedades ##"
 
 #: lib/layouts/theorems-without-preamble.inc:488
 msgid "Property \\theproperty."
@@ -22181,19 +21779,16 @@ msgid "Margin Figure ##"
 msgstr "Figura Marginal ##"
 
 #: lib/layouts/tufte-book.layout:258
-#, fuzzy
 msgid "margin figure ##"
-msgstr "Figura Marginal ##"
+msgstr "figura marginal ##"
 
 #: lib/layouts/tufte-book.layout:258
-#, fuzzy
 msgid "Margin Figures ##"
-msgstr "Figura Marginal ##"
+msgstr "Figuras Marginais ##"
 
 #: lib/layouts/tufte-book.layout:258
-#, fuzzy
 msgid "margin figures ##"
-msgstr "Figura Marginal ##"
+msgstr "figuras marginais ##"
 
 #: lib/layouts/tufte-book.layout:262
 msgid "Margin Table"
@@ -22204,19 +21799,16 @@ msgid "Margin Table ##"
 msgstr "Tabela Marginal ##"
 
 #: lib/layouts/tufte-book.layout:263
-#, fuzzy
 msgid "margin table ##"
-msgstr "Tabela Marginal ##"
+msgstr "tabela marginal ##"
 
 #: lib/layouts/tufte-book.layout:263
-#, fuzzy
 msgid "Margin Tables ##"
-msgstr "Tabela Marginal ##"
+msgstr "Tabelas Marginais ##"
 
 #: lib/layouts/tufte-book.layout:263
-#, fuzzy
 msgid "margin tables ##"
-msgstr "Tabela Marginal ##"
+msgstr "tabelas marginais ##"
 
 #: lib/layouts/tufte-book.layout:269
 msgid "MarginTable"
@@ -22551,9 +22143,8 @@ msgid "Kurdish (Kurmanji)"
 msgstr "Curdo (Kurmanji)"
 
 #: lib/languages:1080
-#, fuzzy
 msgid "Kurdish (Sorani)"
-msgstr "Curdo (Kurmanji)"
+msgstr "Curdo (Sorani)"
 
 #: lib/languages:1094 src/frontends/qt/GuiSymbols.cpp:76
 msgid "Lao"
@@ -22616,7 +22207,7 @@ msgstr "Inglês (Nova Zelândia)"
 
 #: lib/languages:1298
 msgid "N'Ko"
-msgstr ""
+msgstr "N'Ko"
 
 #: lib/languages:1311
 msgid "Norwegian (Bokmaal)"
@@ -22632,7 +22223,7 @@ msgstr "Occitano"
 
 #: lib/languages:1349
 msgid "Odia"
-msgstr ""
+msgstr "Odia"
 
 #: lib/languages:1361
 msgid "Russian (Petrine orthography)"
@@ -22652,7 +22243,7 @@ msgstr "Português (Portugal)"
 
 #: lib/languages:1415
 msgid "Punjabi"
-msgstr ""
+msgstr "Punjabi"
 
 #: lib/languages:1425
 msgid "Romanian"
@@ -22780,12 +22371,11 @@ msgstr "cinzaescuro"
 
 #: lib/latexcolors:61 lib/latexcolors:205 lib/latexcolors:894
 msgid "Gray"
-msgstr ""
+msgstr "Gray"
 
 #: lib/latexcolors:69
-#, fuzzy
 msgid "Light gray"
-msgstr "cinzaclaro"
+msgstr "Light gray"
 
 #: lib/latexcolors:77 lib/latexcolors:213 lib/latexcolors:977
 msgid "White"
@@ -22796,14 +22386,12 @@ msgid "Yellow"
 msgstr "Amarelo"
 
 #: lib/latexcolors:91 lib/latexcolors:795 lib/latexcolors:1201
-#, fuzzy
 msgid "Brown"
-msgstr "frown"
+msgstr "Brown"
 
 #: lib/latexcolors:99 lib/latexcolors:283 lib/latexcolors:1137
-#, fuzzy
 msgid "Orange"
-msgstr "laranja"
+msgstr "Orange"
 
 #: lib/latexcolors:107 lib/latexcolors:343 lib/latexcolors:1249
 msgid "Red"
@@ -22811,21 +22399,19 @@ msgstr "Vermelho"
 
 #: lib/latexcolors:114 lib/latexcolors:1401
 msgid "Pink"
-msgstr ""
+msgstr "Pink"
 
 #: lib/latexcolors:122 lib/latexcolors:397 lib/latexcolors:1433
 msgid "Magenta"
 msgstr "Magenta"
 
 #: lib/latexcolors:129 lib/latexcolors:511 lib/latexcolors:1489
-#, fuzzy
 msgid "Violet"
-msgstr "violeta"
+msgstr "Violet"
 
 #: lib/latexcolors:137 lib/latexcolors:491 lib/latexcolors:1521
-#, fuzzy
 msgid "Purple"
-msgstr "púrpura"
+msgstr "Purple"
 
 #: lib/latexcolors:145 lib/latexcolors:595 lib/latexcolors:1650
 msgid "Blue"
@@ -22837,20 +22423,19 @@ msgstr "Ciano"
 
 #: lib/latexcolors:159 lib/latexcolors:1858
 msgid "Teal"
-msgstr ""
+msgstr "Teal"
 
 #: lib/latexcolors:167 lib/latexcolors:1922
 msgid "Lime"
-msgstr ""
+msgstr "Lime"
 
 #: lib/latexcolors:175 lib/latexcolors:703 lib/latexcolors:1954
 msgid "Green"
 msgstr "Verde"
 
 #: lib/latexcolors:182 lib/latexcolors:1986
-#, fuzzy
 msgid "Olive"
-msgstr "verdeoliva"
+msgstr "Olive"
 
 #: lib/latexcolors:198 lib/latexcolors:208 lib/latexcolors:216
 #: lib/latexcolors:226 lib/latexcolors:236 lib/latexcolors:244
@@ -22880,249 +22465,223 @@ msgstr ""
 
 #: lib/latexcolors:233 lib/latexcolors:1153
 msgid "Goldenrod"
-msgstr ""
+msgstr "Goldenrod"
 
 #: lib/latexcolors:241
 msgid "Dandelion"
-msgstr ""
+msgstr "Dandelion"
 
 #: lib/latexcolors:249
 msgid "Apricot"
-msgstr ""
+msgstr "Apricot"
 
 #: lib/latexcolors:257
 msgid "Peach"
-msgstr ""
+msgstr "Peach"
 
 #: lib/latexcolors:265
 msgid "Melon"
-msgstr ""
+msgstr "Melon"
 
 #: lib/latexcolors:273
-#, fuzzy
 msgid "YellowOrange"
-msgstr "Amarelo"
+msgstr "YellowOrange"
 
 #: lib/latexcolors:291
 msgid "BurntOrange"
-msgstr ""
+msgstr "BurntOrange"
 
 #: lib/latexcolors:299
 msgid "Bittersweet"
-msgstr ""
+msgstr "Bittersweet"
 
 #: lib/latexcolors:307
-#, fuzzy
 msgid "RedOrange"
-msgstr "Extensão"
+msgstr "RedOrange"
 
 #: lib/latexcolors:315
 msgid "Mahogany"
-msgstr ""
+msgstr "Mahogany"
 
 #: lib/latexcolors:325 lib/latexcolors:1217
 msgid "Maroon"
-msgstr ""
+msgstr "Maroon"
 
 #: lib/latexcolors:333
 msgid "BrickRed"
-msgstr ""
+msgstr "BrickRed"
 
 #: lib/latexcolors:353 lib/latexcolors:1257
-#, fuzzy
 msgid "OrangeRed"
-msgstr "laranja"
+msgstr "OrangeRed"
 
 #: lib/latexcolors:361
 msgid "RubineRed"
-msgstr ""
+msgstr "RubineRed"
 
 #: lib/latexcolors:369
 msgid "WildStrawberry"
-msgstr ""
+msgstr "WildStrawberry"
 
 #: lib/latexcolors:379 lib/latexcolors:1281
 msgid "Salmon"
-msgstr ""
+msgstr "Salmon"
 
 #: lib/latexcolors:387
-#, fuzzy
 msgid "CarnationPink"
-msgstr "Variação"
+msgstr "CarnationPink"
 
 #: lib/latexcolors:407 lib/latexcolors:1505
-#, fuzzy
 msgid "VioletRed"
-msgstr "violeta"
+msgstr "VioletRed"
 
 #: lib/latexcolors:415
 msgid "Rhodamine"
-msgstr ""
+msgstr "Rhodamine"
 
 #: lib/latexcolors:423
 msgid "Mulberry"
-msgstr ""
+msgstr "Mulberry"
 
 #: lib/latexcolors:431
-#, fuzzy
 msgid "RedViolet"
-msgstr "violeta"
+msgstr "RedViolet"
 
 #: lib/latexcolors:441 lib/latexcolors:1425
 msgid "Fuchsia"
-msgstr ""
+msgstr "Fuchsia"
 
 #: lib/latexcolors:451 lib/latexcolors:1481
-#, fuzzy
 msgid "Lavender"
-msgstr "Sexo"
+msgstr "Lavender"
 
 #: lib/latexcolors:461 lib/latexcolors:1473
 msgid "Thistle"
-msgstr ""
+msgstr "Thistle"
 
 #: lib/latexcolors:471 lib/latexcolors:1497
 msgid "Orchid"
-msgstr ""
+msgstr "Orchid"
 
 #: lib/latexcolors:481 lib/latexcolors:1553
 msgid "DarkOrchid"
-msgstr ""
+msgstr "DarkOrchid"
 
 #: lib/latexcolors:501 lib/latexcolors:1465
 msgid "Plum"
-msgstr ""
+msgstr "Plum"
 
 #: lib/latexcolors:519
 msgid "RoyalPurple"
-msgstr ""
+msgstr "RoyalPurple"
 
 #: lib/latexcolors:527 lib/latexcolors:1537
-#, fuzzy
 msgid "BlueViolet"
-msgstr "violeta"
+msgstr "BlueViolet"
 
 #: lib/latexcolors:535
 msgid "Periwinkle"
-msgstr ""
+msgstr "Periwinkle"
 
 #: lib/latexcolors:545 lib/latexcolors:1866
-#, fuzzy
 msgid "CadetBlue"
-msgstr "Azul"
+msgstr "CadetBlue"
 
 #: lib/latexcolors:555 lib/latexcolors:1674
 msgid "CornflowerBlue"
-msgstr ""
+msgstr "CornflowerBlue"
 
 #: lib/latexcolors:565 lib/latexcolors:1609
 msgid "MidnightBlue"
-msgstr ""
+msgstr "MidnightBlue"
 
 #: lib/latexcolors:575 lib/latexcolors:1626
-#, fuzzy
 msgid "NavyBlue"
-msgstr "Azul"
+msgstr "NavyBlue"
 
 #: lib/latexcolors:585 lib/latexcolors:1658
-#, fuzzy
 msgid "RoyalBlue"
-msgstr "Azul"
+msgstr "RoyalBlue"
 
 #: lib/latexcolors:603
 msgid "Cerulean"
-msgstr ""
+msgstr "Cerulean"
 
 #: lib/latexcolors:621
-#, fuzzy
 msgid "ProcessBlue"
-msgstr "Conversor Finalizado à Força"
+msgstr "ProcessBlue"
 
 #: lib/latexcolors:631 lib/latexcolors:1706
-#, fuzzy
 msgid "SkyBlue"
-msgstr "Azul"
+msgstr "SkyBlue"
 
 #: lib/latexcolors:641 lib/latexcolors:1802
 msgid "Turquoise"
-msgstr ""
+msgstr "Turquoise"
 
 #: lib/latexcolors:649
-#, fuzzy
 msgid "TealBlue"
-msgstr "Azul"
+msgstr "TealBlue"
 
 #: lib/latexcolors:659 lib/latexcolors:1794
 msgid "Aquamarine"
-msgstr ""
+msgstr "Aquamarine"
 
 #: lib/latexcolors:667
-#, fuzzy
 msgid "BlueGreen"
-msgstr "Verde"
+msgstr "BlueGreen"
 
 #: lib/latexcolors:675
-#, fuzzy
 msgid "Emerald"
-msgstr "Enumerate"
+msgstr "Emerald"
 
 #: lib/latexcolors:683
-#, fuzzy
 msgid "JungleGreen"
-msgstr "Verde"
+msgstr "JungleGreen"
 
 #: lib/latexcolors:693 lib/latexcolors:1938
-#, fuzzy
 msgid "SeaGreen"
-msgstr "Verde"
+msgstr "SeaGreen"
 
 #: lib/latexcolors:713 lib/latexcolors:1946
-#, fuzzy
 msgid "ForestGreen"
-msgstr "Verde"
+msgstr "ForestGreen"
 
 #: lib/latexcolors:721
-#, fuzzy
 msgid "PineGreen"
-msgstr "Verde"
+msgstr "PineGreen"
 
 #: lib/latexcolors:731 lib/latexcolors:1930
-#, fuzzy
 msgid "LimeGreen"
-msgstr "Verde"
+msgstr "LimeGreen"
 
 #: lib/latexcolors:741 lib/latexcolors:2002
-#, fuzzy
 msgid "YellowGreen"
-msgstr "Amarelo"
+msgstr "YellowGreen"
 
 #: lib/latexcolors:751 lib/latexcolors:1914
-#, fuzzy
 msgid "SpringGreen"
-msgstr "Verde"
+msgstr "SpringGreen"
 
 #: lib/latexcolors:761 lib/latexcolors:2018
-#, fuzzy
 msgid "GreenYellow"
-msgstr "Amarelo"
+msgstr "GreenYellow"
 
 #: lib/latexcolors:769
-#, fuzzy
 msgid "OliveGreen"
-msgstr "Verde"
+msgstr "OliveGreen"
 
 #: lib/latexcolors:777
 msgid "RawSienna"
-msgstr ""
+msgstr "RawSienna"
 
 #: lib/latexcolors:785
 msgid "Sepia"
-msgstr ""
+msgstr "Sepia"
 
 #: lib/latexcolors:805 lib/latexcolors:1329
-#, fuzzy
 msgid "Tan"
-msgstr "e"
+msgstr "Tan"
 
 #: lib/latexcolors:821 lib/latexcolors:829 lib/latexcolors:846
 #: lib/latexcolors:863 lib/latexcolors:880 lib/latexcolors:897
@@ -23178,439 +22737,403 @@ msgstr "Nome do Estilo"
 
 #: lib/latexcolors:826
 msgid "DarkSlateGray"
-msgstr ""
+msgstr "DarkSlateGray"
 
 #: lib/latexcolors:843
 msgid "SlateGray"
-msgstr ""
+msgstr "SlateGray"
 
 #: lib/latexcolors:860
-#, fuzzy
 msgid "LightSlateGray"
-msgstr "cinzaclaro"
+msgstr "LightSlateGray"
 
 #: lib/latexcolors:877
 msgid "DimGray"
-msgstr ""
+msgstr "DimGray"
 
 #: lib/latexcolors:911
 msgid "DarkGray"
-msgstr ""
+msgstr "DarkGray"
 
 #: lib/latexcolors:928
 msgid "Silver"
-msgstr ""
+msgstr "Silver"
 
 #: lib/latexcolors:936
-#, fuzzy
 msgid "LightGray"
-msgstr "cinzaclaro"
+msgstr "LightGray"
 
 #: lib/latexcolors:953
 msgid "Gainsboro"
-msgstr ""
+msgstr "Gainsboro"
 
 #: lib/latexcolors:961
-#, fuzzy
 msgid "WhiteSmoke"
-msgstr "Branco"
+msgstr "WhiteSmoke"
 
 #: lib/latexcolors:969
-#, fuzzy
 msgid "GhostWhite"
-msgstr "Branco"
+msgstr "GhostWhite"
 
 #: lib/latexcolors:985
 msgid "Snow"
-msgstr ""
+msgstr "Snow"
 
 #: lib/latexcolors:993
 msgid "Ivory"
-msgstr ""
+msgstr "Ivory"
 
 #: lib/latexcolors:1001
-#, fuzzy
 msgid "FloralWhite"
-msgstr "Branco"
+msgstr "FloralWhite"
 
 #: lib/latexcolors:1009
 msgid "Seashell"
-msgstr ""
+msgstr "Seashell"
 
 #: lib/latexcolors:1017
 msgid "OldLace"
-msgstr ""
+msgstr "OldLace"
 
 #: lib/latexcolors:1025
-#, fuzzy
 msgid "Linen"
-msgstr "Linha 1"
+msgstr "Linen"
 
 #: lib/latexcolors:1033
 msgid "AntiqueWhite"
-msgstr ""
+msgstr "AntiqueWhite"
 
 #: lib/latexcolors:1041
 msgid "BlanchedAlmond"
-msgstr ""
+msgstr "BlanchedAlmond"
 
 #: lib/latexcolors:1049
 msgid "PapayaWhip"
-msgstr ""
+msgstr "PapayaWhip"
 
 #: lib/latexcolors:1057
 msgid "Beige"
-msgstr ""
+msgstr "Beige"
 
 #: lib/latexcolors:1065
 msgid "Cornsilk"
-msgstr ""
+msgstr "Cornsilk"
 
 #: lib/latexcolors:1073
 msgid "LightGoldenrodYellow"
-msgstr ""
+msgstr "LightGoldenrodYellow"
 
 #: lib/latexcolors:1081
-#, fuzzy
 msgid "LightYellow"
-msgstr "Amarelo"
+msgstr "LightYellow"
 
 #: lib/latexcolors:1089
 msgid "LemonChiffon"
-msgstr ""
+msgstr "LemonChiffon"
 
 #: lib/latexcolors:1097
 msgid "PaleGoldenrod"
-msgstr ""
+msgstr "PaleGoldenrod"
 
 #: lib/latexcolors:1105
 msgid "Khaki"
-msgstr ""
+msgstr "Khaki"
 
 #: lib/latexcolors:1121
 msgid "LightGoldenrod"
-msgstr ""
+msgstr "LightGoldenrod"
 
 #: lib/latexcolors:1129
 msgid "Gold"
-msgstr ""
+msgstr "Gold"
 
 #: lib/latexcolors:1145
-#, fuzzy
 msgid "DarkOrange"
-msgstr "varangle"
+msgstr "DarkOrange"
 
 #: lib/latexcolors:1161
 msgid "DarkGoldenrod"
-msgstr ""
+msgstr "DarkGoldenrod"
 
 #: lib/latexcolors:1169
 msgid "Peru"
-msgstr ""
+msgstr "Peru"
 
 #: lib/latexcolors:1177
-#, fuzzy
 msgid "Chocolate"
-msgstr "A&grupar"
+msgstr "Chocolate"
 
 #: lib/latexcolors:1185
 msgid "SaddleBrown"
-msgstr ""
+msgstr "SaddleBrown"
 
 #: lib/latexcolors:1193
 msgid "Sienna"
-msgstr ""
+msgstr "Sienna"
 
 #: lib/latexcolors:1209
 msgid "DarkRed"
-msgstr ""
+msgstr "DarkRed"
 
 #: lib/latexcolors:1225
 msgid "FireBrick"
-msgstr ""
+msgstr "FireBrick"
 
 #: lib/latexcolors:1233
 msgid "IndianRed"
-msgstr ""
+msgstr "IndianRed"
 
 #: lib/latexcolors:1241
-#, fuzzy
 msgid "Crimson[[color]]"
-msgstr "(Sem)[[color]]"
+msgstr "Crimson[[color]]"
 
 #: lib/latexcolors:1265
 msgid "Tomato"
-msgstr ""
+msgstr "Tomato"
 
 #: lib/latexcolors:1273
-#, fuzzy
 msgid "Coral"
-msgstr "forall"
+msgstr "Coral"
 
 #: lib/latexcolors:1289
-#, fuzzy
 msgid "LightCoral"
-msgstr "cinzaclaro"
+msgstr "LightCoral"
 
 #: lib/latexcolors:1297
 msgid "DarkSalmon"
-msgstr ""
+msgstr "DarkSalmon"
 
 #: lib/latexcolors:1305
-#, fuzzy
 msgid "LightSalmon"
-msgstr "rightmoon"
+msgstr "LightSalmon"
 
 #: lib/latexcolors:1313
 msgid "SandyBrown"
-msgstr ""
+msgstr "SandyBrown"
 
 #: lib/latexcolors:1321
 msgid "RosyBrown"
-msgstr ""
+msgstr "RosyBrown"
 
 #: lib/latexcolors:1337
 msgid "BurlyWood"
-msgstr ""
+msgstr "BurlyWood"
 
 #: lib/latexcolors:1345
 msgid "Wheat"
-msgstr ""
+msgstr "Wheat"
 
 #: lib/latexcolors:1353
 msgid "PeachPuff"
-msgstr ""
+msgstr "PeachPuff"
 
 #: lib/latexcolors:1361
 msgid "Moccasin"
-msgstr ""
+msgstr "Moccasin"
 
 #: lib/latexcolors:1369
-#, fuzzy
 msgid "NavajoWhite"
-msgstr "Branco"
+msgstr "NavajoWhite"
 
 #: lib/latexcolors:1377
-#, fuzzy
 msgid "Bisque"
-msgstr "Basco"
+msgstr "Bisque"
 
 #: lib/latexcolors:1385
 msgid "LavenderBlush"
-msgstr ""
+msgstr "LavenderBlush"
 
 #: lib/latexcolors:1393
 msgid "MistyRose"
-msgstr ""
+msgstr "MistyRose"
 
 #: lib/latexcolors:1409
-#, fuzzy
 msgid "LightPink"
-msgstr "lightning"
+msgstr "LightPink"
 
 #: lib/latexcolors:1417
 msgid "HotPink"
-msgstr ""
+msgstr "HotPink"
 
 #: lib/latexcolors:1441
 msgid "DeepPink"
-msgstr ""
+msgstr "DeepPink"
 
 #: lib/latexcolors:1449
 msgid "MediumVioletRed"
-msgstr ""
+msgstr "MediumVioletRed"
 
 #: lib/latexcolors:1457
 msgid "PaleVioletRed"
-msgstr ""
+msgstr "PaleVioletRed"
 
 #: lib/latexcolors:1513
-#, fuzzy
 msgid "DarkMagenta"
-msgstr "Magenta"
+msgstr "DarkMagenta"
 
 #: lib/latexcolors:1529
 msgid "Indigo"
-msgstr ""
+msgstr "Indigo"
 
 #: lib/latexcolors:1545
-#, fuzzy
 msgid "DarkViolet"
-msgstr "violeta"
+msgstr "DarkViolet"
 
 #: lib/latexcolors:1561
-#, fuzzy
 msgid "LightSlateBlue"
-msgstr "Valor de altura"
+msgstr "LightSlateBlue"
 
 #: lib/latexcolors:1569
-#, fuzzy
 msgid "MediumPurple"
-msgstr "Médio"
+msgstr "MediumPurple"
 
 #: lib/latexcolors:1577
-#, fuzzy
 msgid "MediumOrchid"
-msgstr "Médio"
+msgstr "MediumOrchid"
 
 #: lib/latexcolors:1585
-#, fuzzy
 msgid "MediumSlateBlue"
-msgstr "Espaço Médio|M"
+msgstr "MediumSlateBlue"
 
 #: lib/latexcolors:1593
-#, fuzzy
 msgid "SlateBlue"
-msgstr "Azul"
+msgstr "SlateBlue"
 
 #: lib/latexcolors:1601
 msgid "DarkSlateBlue"
-msgstr ""
+msgstr "DarkSlateBlue"
 
 #: lib/latexcolors:1634
-#, fuzzy
 msgid "DarkBlue"
-msgstr "Azul"
+msgstr "DarkBlue"
 
 #: lib/latexcolors:1642
-#, fuzzy
 msgid "MediumBlue"
-msgstr "Médio"
+msgstr "MediumBlue"
 
 #: lib/latexcolors:1666
-#, fuzzy
 msgid "SteelBlue"
-msgstr "Azul"
+msgstr "SteelBlue"
 
 #: lib/latexcolors:1682
 msgid "DodgerBlue"
-msgstr ""
+msgstr "DodgerBlue"
 
 #: lib/latexcolors:1690
 msgid "DeepSkyBlue"
-msgstr ""
+msgstr "DeepSkyBlue"
 
 #: lib/latexcolors:1698
 msgid "LightSkyBlue"
-msgstr ""
+msgstr "LightSkyBlue"
 
 #: lib/latexcolors:1714
 msgid "LightSteelBlue"
-msgstr ""
+msgstr "LightSteelBlue"
 
 #: lib/latexcolors:1722
-#, fuzzy
 msgid "LightBlue"
-msgstr "Valor de altura"
+msgstr "LightBlue"
 
 #: lib/latexcolors:1738
 msgid "Aqua"
-msgstr ""
+msgstr "Aqua"
 
 #: lib/latexcolors:1746
 msgid "PowderBlue"
-msgstr ""
+msgstr "PowderBlue"
 
 #: lib/latexcolors:1754
-#, fuzzy
 msgid "LightCyan"
-msgstr "Ciano"
+msgstr "LightCyan"
 
 #: lib/latexcolors:1762
-#, fuzzy
 msgid "AliceBlue"
-msgstr "Azul"
+msgstr "AliceBlue"
 
 #: lib/latexcolors:1770
 msgid "Azure"
-msgstr ""
+msgstr "Azure"
 
 #: lib/latexcolors:1778
 msgid "MintCream"
-msgstr ""
+msgstr "MintCream"
 
 #: lib/latexcolors:1786
 msgid "Honeydew"
-msgstr ""
+msgstr "Honeydew"
 
 #: lib/latexcolors:1810
 msgid "PaleTurquoise"
-msgstr ""
+msgstr "PaleTurquoise"
 
 #: lib/latexcolors:1818
 msgid "MediumTurquoise"
-msgstr ""
+msgstr "MediumTurquoise"
 
 #: lib/latexcolors:1826
 msgid "DarkTurquoise"
-msgstr ""
+msgstr "DarkTurquoise"
 
 #: lib/latexcolors:1834
 msgid "MediumAquamarine"
-msgstr ""
+msgstr "MediumAquamarine"
 
 #: lib/latexcolors:1842
 msgid "LightSeaGreen"
-msgstr ""
+msgstr "LightSeaGreen"
 
 #: lib/latexcolors:1850
-#, fuzzy
 msgid "DarkCyan"
-msgstr "Ciano"
+msgstr "DarkCyan"
 
 #: lib/latexcolors:1874
-#, fuzzy
 msgid "MediumSeaGreen"
-msgstr "Espaço Médio|M"
+msgstr "MediumSeaGreen"
 
 #: lib/latexcolors:1882
 msgid "DarkSeaGreen"
-msgstr ""
+msgstr "DarkSeaGreen"
 
 #: lib/latexcolors:1890
-#, fuzzy
 msgid "LightGreen"
-msgstr "Verde"
+msgstr "LightGreen"
 
 #: lib/latexcolors:1898
-#, fuzzy
 msgid "PaleGreen"
-msgstr "Verde"
+msgstr "PaleGreen"
 
 #: lib/latexcolors:1906
 msgid "MediumSpringGreen"
-msgstr ""
+msgstr "MediumSpringGreen"
 
 #: lib/latexcolors:1962
-#, fuzzy
 msgid "DarkGreen"
-msgstr "Verde"
+msgstr "DarkGreen"
 
 #: lib/latexcolors:1970
 msgid "OliveDrab"
-msgstr ""
+msgstr "OliveDrab"
 
 #: lib/latexcolors:1978
 msgid "DarkOliveGreen"
-msgstr ""
+msgstr "DarkOliveGreen"
 
 #: lib/latexcolors:1994
 msgid "DarkKhaki"
-msgstr ""
+msgstr "DarkKhaki"
 
 #: lib/latexcolors:2010
-#, fuzzy
 msgid "Chartreuse"
-msgstr "Diagramas"
+msgstr "Chartreuse"
 
 #: lib/latexcolors:2026
-#, fuzzy
 msgid "LawnGreen"
-msgstr "Verde"
+msgstr "LawnGreen"
 
 #: lib/latexcolors:2048
 msgid "Gray0"
-msgstr ""
+msgstr "Gray0"
 
 #: lib/latexcolors:2051 lib/latexcolors:2059 lib/latexcolors:2067
 #: lib/latexcolors:2075 lib/latexcolors:2083 lib/latexcolors:2091
@@ -23716,1351 +23239,1252 @@ msgstr ""
 #: lib/latexcolors:4476 lib/latexcolors:4484 lib/latexcolors:4492
 #: lib/latexcolors:4500 lib/latexcolors:4508 lib/latexcolors:4516
 #: lib/latexcolors:4524 lib/latexcolors:4532 lib/latexcolors:4540
-#, fuzzy
 msgid "X11 Names"
-msgstr "Nome"
+msgstr "X11 Names"
 
 #: lib/latexcolors:2056
 msgid "Snow1"
-msgstr ""
+msgstr "Snow1"
 
 #: lib/latexcolors:2064
 msgid "Snow2"
-msgstr ""
+msgstr "Snow2"
 
 #: lib/latexcolors:2072
 msgid "Snow3"
-msgstr ""
+msgstr "Snow3"
 
 #: lib/latexcolors:2080
 msgid "Snow4"
-msgstr ""
+msgstr "Snow4"
 
 #: lib/latexcolors:2088
 msgid "Seashell1"
-msgstr ""
+msgstr "Seashell1"
 
 #: lib/latexcolors:2096
 msgid "Seashell2"
-msgstr ""
+msgstr "Seashell2"
 
 #: lib/latexcolors:2104
 msgid "Seashell3"
-msgstr ""
+msgstr "Seashell3"
 
 #: lib/latexcolors:2112
 msgid "Seashell4"
-msgstr ""
+msgstr "Seashell4"
 
 #: lib/latexcolors:2120
 msgid "AntiqueWhite1"
-msgstr ""
+msgstr "AntiqueWhite1"
 
 #: lib/latexcolors:2128
 msgid "AntiqueWhite2"
-msgstr ""
+msgstr "AntiqueWhite2"
 
 #: lib/latexcolors:2136
 msgid "AntiqueWhite3"
-msgstr ""
+msgstr "AntiqueWhite3"
 
 #: lib/latexcolors:2144
 msgid "AntiqueWhite4"
-msgstr ""
+msgstr "AntiqueWhite4"
 
 #: lib/latexcolors:2152
-#, fuzzy
 msgid "Bisque1"
-msgstr "Basco"
+msgstr "Bisque1"
 
 #: lib/latexcolors:2160
-#, fuzzy
 msgid "Bisque2"
-msgstr "Basco"
+msgstr "Bisque2"
 
 #: lib/latexcolors:2168
-#, fuzzy
 msgid "Bisque3"
-msgstr "Basco"
+msgstr "Bisque3"
 
 #: lib/latexcolors:2176
-#, fuzzy
 msgid "Bisque4"
-msgstr "Basco"
+msgstr "Bisque4"
 
 #: lib/latexcolors:2184
 msgid "PeachPuff1"
-msgstr ""
+msgstr "PeachPuff1"
 
 #: lib/latexcolors:2192
 msgid "PeachPuff2"
-msgstr ""
+msgstr "PeachPuff2"
 
 #: lib/latexcolors:2200
 msgid "PeachPuff3"
-msgstr ""
+msgstr "PeachPuff3"
 
 #: lib/latexcolors:2208
 msgid "PeachPuff4"
-msgstr ""
+msgstr "PeachPuff4"
 
 #: lib/latexcolors:2216
 msgid "NavajoWhite1"
-msgstr ""
+msgstr "NavajoWhite1"
 
 #: lib/latexcolors:2224
 msgid "NavajoWhite2"
-msgstr ""
+msgstr "NavajoWhite2"
 
 #: lib/latexcolors:2232
 msgid "NavajoWhite3"
-msgstr ""
+msgstr "NavajoWhite3"
 
 #: lib/latexcolors:2240
 msgid "NavajoWhite4"
-msgstr ""
+msgstr "NavajoWhite4"
 
 #: lib/latexcolors:2248
 msgid "LemonChiffon1"
-msgstr ""
+msgstr "LemonChiffon1"
 
 #: lib/latexcolors:2256
 msgid "LemonChiffon2"
-msgstr ""
+msgstr "LemonChiffon2"
 
 #: lib/latexcolors:2264
 msgid "LemonChiffon3"
-msgstr ""
+msgstr "LemonChiffon3"
 
 #: lib/latexcolors:2272
 msgid "LemonChiffon4"
-msgstr ""
+msgstr "LemonChiffon4"
 
 #: lib/latexcolors:2280
 msgid "Cornsilk1"
-msgstr ""
+msgstr "Cornsilk1"
 
 #: lib/latexcolors:2288
 msgid "Cornsilk2"
-msgstr ""
+msgstr "Cornsilk2"
 
 #: lib/latexcolors:2296
 msgid "Cornsilk3"
-msgstr ""
+msgstr "Cornsilk3"
 
 #: lib/latexcolors:2304
 msgid "Cornsilk4"
-msgstr ""
+msgstr "Cornsilk4"
 
 #: lib/latexcolors:2312
 msgid "Ivory1"
-msgstr ""
+msgstr "Ivory1"
 
 #: lib/latexcolors:2320
 msgid "Ivory2"
-msgstr ""
+msgstr "Ivory2"
 
 #: lib/latexcolors:2328
 msgid "Ivory3"
-msgstr ""
+msgstr "Ivory3"
 
 #: lib/latexcolors:2336
 msgid "Ivory4"
-msgstr ""
+msgstr "Ivory4"
 
 #: lib/latexcolors:2344
 msgid "Honeydew1"
-msgstr ""
+msgstr "Honeydew1"
 
 #: lib/latexcolors:2352
 msgid "Honeydew2"
-msgstr ""
+msgstr "Honeydew2"
 
 #: lib/latexcolors:2360
 msgid "Honeydew3"
-msgstr ""
+msgstr "Honeydew3"
 
 #: lib/latexcolors:2368
 msgid "Honeydew4"
-msgstr ""
+msgstr "Honeydew4"
 
 #: lib/latexcolors:2376
 msgid "LavenderBlush1"
-msgstr ""
+msgstr "LavenderBlush1"
 
 #: lib/latexcolors:2384
 msgid "LavenderBlush2"
-msgstr ""
+msgstr "LavenderBlush2"
 
 #: lib/latexcolors:2392
 msgid "LavenderBlush3"
-msgstr ""
+msgstr "LavenderBlush3"
 
 #: lib/latexcolors:2400
 msgid "LavenderBlush4"
-msgstr ""
+msgstr "LavenderBlush4"
 
 #: lib/latexcolors:2408
 msgid "MistyRose1"
-msgstr ""
+msgstr "MistyRose1"
 
 #: lib/latexcolors:2416
 msgid "MistyRose2"
-msgstr ""
+msgstr "MistyRose2"
 
 #: lib/latexcolors:2424
 msgid "MistyRose3"
-msgstr ""
+msgstr "MistyRose3"
 
 #: lib/latexcolors:2432
 msgid "MistyRose4"
-msgstr ""
+msgstr "MistyRose4"
 
 #: lib/latexcolors:2440
 msgid "Azure1"
-msgstr ""
+msgstr "Azure1"
 
 #: lib/latexcolors:2448
 msgid "Azure2"
-msgstr ""
+msgstr "Azure2"
 
 #: lib/latexcolors:2456
 msgid "Azure3"
-msgstr ""
+msgstr "Azure3"
 
 #: lib/latexcolors:2464
 msgid "Azure4"
-msgstr ""
+msgstr "Azure4"
 
 #: lib/latexcolors:2472
 msgid "SlateBlue1"
-msgstr ""
+msgstr "SlateBlue1"
 
 #: lib/latexcolors:2480
 msgid "SlateBlue2"
-msgstr ""
+msgstr "SlateBlue2"
 
 #: lib/latexcolors:2488
 msgid "SlateBlue3"
-msgstr ""
+msgstr "SlateBlue3"
 
 #: lib/latexcolors:2496
 msgid "SlateBlue4"
-msgstr ""
+msgstr "SlateBlue4"
 
 #: lib/latexcolors:2504
 msgid "RoyalBlue1"
-msgstr ""
+msgstr "RoyalBlue1"
 
 #: lib/latexcolors:2512
 msgid "RoyalBlue2"
-msgstr ""
+msgstr "RoyalBlue2"
 
 #: lib/latexcolors:2520
 msgid "RoyalBlue3"
-msgstr ""
+msgstr "RoyalBlue3"
 
 #: lib/latexcolors:2528
 msgid "RoyalBlue4"
-msgstr ""
+msgstr "RoyalBlue4"
 
 #: lib/latexcolors:2536
-#, fuzzy
 msgid "Blue1"
-msgstr "Azul"
+msgstr "Blue1"
 
 #: lib/latexcolors:2544
-#, fuzzy
 msgid "Blue2"
-msgstr "Azul"
+msgstr "Blue2"
 
 #: lib/latexcolors:2552
-#, fuzzy
 msgid "Blue3"
-msgstr "Azul"
+msgstr "Blue3"
 
 #: lib/latexcolors:2560
-#, fuzzy
 msgid "Blue4"
-msgstr "Azul"
+msgstr "Blue4"
 
 #: lib/latexcolors:2568
 msgid "DodgerBlue1"
-msgstr ""
+msgstr "DodgerBlue1"
 
 #: lib/latexcolors:2576
 msgid "DodgerBlue2"
-msgstr ""
+msgstr "DodgerBlue2"
 
 #: lib/latexcolors:2584
 msgid "DodgerBlue3"
-msgstr ""
+msgstr "DodgerBlue3"
 
 #: lib/latexcolors:2592
 msgid "DodgerBlue4"
-msgstr ""
+msgstr "DodgerBlue4"
 
 #: lib/latexcolors:2600
 msgid "SteelBlue1"
-msgstr ""
+msgstr "SteelBlue1"
 
 #: lib/latexcolors:2608
 msgid "SteelBlue2"
-msgstr ""
+msgstr "SteelBlue2"
 
 #: lib/latexcolors:2616
 msgid "SteelBlue3"
-msgstr ""
+msgstr "SteelBlue3"
 
 #: lib/latexcolors:2624
 msgid "SteelBlue4"
-msgstr ""
+msgstr "SteelBlue4"
 
 #: lib/latexcolors:2632
 msgid "DeepSkyBlue1"
-msgstr ""
+msgstr "DeepSkyBlue1"
 
 #: lib/latexcolors:2640
 msgid "DeepSkyBlue2"
-msgstr ""
+msgstr "DeepSkyBlue2"
 
 #: lib/latexcolors:2648
 msgid "DeepSkyBlue3"
-msgstr ""
+msgstr "DeepSkyBlue3"
 
 #: lib/latexcolors:2656
 msgid "DeepSkyBlue4"
-msgstr ""
+msgstr "DeepSkyBlue4"
 
 #: lib/latexcolors:2664
-#, fuzzy
 msgid "SkyBlue1"
-msgstr "Azul"
+msgstr "SkyBlue1"
 
 #: lib/latexcolors:2672
-#, fuzzy
 msgid "SkyBlue2"
-msgstr "Azul"
+msgstr "SkyBlue2"
 
 #: lib/latexcolors:2680
-#, fuzzy
 msgid "SkyBlue3"
-msgstr "Azul"
+msgstr "SkyBlue3"
 
 #: lib/latexcolors:2688
-#, fuzzy
 msgid "SkyBlue4"
-msgstr "Azul"
+msgstr "SkyBlue4"
 
 #: lib/latexcolors:2696
 msgid "LightSkyBlue1"
-msgstr ""
+msgstr "LightSkyBlue1"
 
 #: lib/latexcolors:2704
 msgid "LightSkyBlue2"
-msgstr ""
+msgstr "LightSkyBlue2"
 
 #: lib/latexcolors:2712
 msgid "LightSkyBlue3"
-msgstr ""
+msgstr "LightSkyBlue3"
 
 #: lib/latexcolors:2720
 msgid "LightSkyBlue4"
-msgstr ""
+msgstr "LightSkyBlue4"
 
 #: lib/latexcolors:2728
 msgid "SlateGray1"
-msgstr ""
+msgstr "SlateGray1"
 
 #: lib/latexcolors:2736
 msgid "SlateGray2"
-msgstr ""
+msgstr "SlateGray2"
 
 #: lib/latexcolors:2744
 msgid "SlateGray3"
-msgstr ""
+msgstr "SlateGray3"
 
 #: lib/latexcolors:2752
 msgid "SlateGray4"
-msgstr ""
+msgstr "SlateGray4"
 
 #: lib/latexcolors:2760
 msgid "LightSteelBlue1"
-msgstr ""
+msgstr "LightSteelBlue1"
 
 #: lib/latexcolors:2768
 msgid "LightSteelBlue2"
-msgstr ""
+msgstr "LightSteelBlue2"
 
 #: lib/latexcolors:2776
 msgid "LightSteelBlue3"
-msgstr ""
+msgstr "LightSteelBlue3"
 
 #: lib/latexcolors:2784
 msgid "LightSteelBlue4"
-msgstr ""
+msgstr "LightSteelBlue4"
 
 #: lib/latexcolors:2792
-#, fuzzy
 msgid "LightBlue1"
-msgstr "Valor de altura"
+msgstr "LightBlue1"
 
 #: lib/latexcolors:2800
-#, fuzzy
 msgid "LightBlue2"
-msgstr "Valor de altura"
+msgstr "LightBlue2"
 
 #: lib/latexcolors:2808
-#, fuzzy
 msgid "LightBlue3"
-msgstr "Valor de altura"
+msgstr "LightBlue3"
 
 #: lib/latexcolors:2816
-#, fuzzy
 msgid "LightBlue4"
-msgstr "Valor de altura"
+msgstr "LightBlue4"
 
 #: lib/latexcolors:2824
 msgid "LightCyan1"
-msgstr ""
+msgstr "LightCyan1"
 
 #: lib/latexcolors:2832
 msgid "LightCyan2"
-msgstr ""
+msgstr "LightCyan2"
 
 #: lib/latexcolors:2840
 msgid "LightCyan3"
-msgstr ""
+msgstr "LightCyan3"
 
 #: lib/latexcolors:2848
 msgid "LightCyan4"
-msgstr ""
+msgstr "LightCyan4"
 
 #: lib/latexcolors:2856
 msgid "PaleTurquoise1"
-msgstr ""
+msgstr "PaleTurquoise1"
 
 #: lib/latexcolors:2864
 msgid "PaleTurquoise2"
-msgstr ""
+msgstr "PaleTurquoise2"
 
 #: lib/latexcolors:2872
 msgid "PaleTurquoise3"
-msgstr ""
+msgstr "PaleTurquoise3"
 
 #: lib/latexcolors:2880
 msgid "PaleTurquoise4"
-msgstr ""
+msgstr "PaleTurquoise4"
 
 #: lib/latexcolors:2888
 msgid "CadetBlue1"
-msgstr ""
+msgstr "CadetBlue1"
 
 #: lib/latexcolors:2896
 msgid "CadetBlue2"
-msgstr ""
+msgstr "CadetBlue2"
 
 #: lib/latexcolors:2904
 msgid "CadetBlue3"
-msgstr ""
+msgstr "CadetBlue3"
 
 #: lib/latexcolors:2912
 msgid "CadetBlue4"
-msgstr ""
+msgstr "CadetBlue4"
 
 #: lib/latexcolors:2920
 msgid "Turquoise1"
-msgstr ""
+msgstr "Turquoise1"
 
 #: lib/latexcolors:2928
 msgid "Turquoise2"
-msgstr ""
+msgstr "Turquoise2"
 
 #: lib/latexcolors:2936
 msgid "Turquoise3"
-msgstr ""
+msgstr "Turquoise3"
 
 #: lib/latexcolors:2944
 msgid "Turquoise4"
-msgstr ""
+msgstr "Turquoise4"
 
 #: lib/latexcolors:2952
-#, fuzzy
 msgid "Cyan1"
-msgstr "Ciano"
+msgstr "Cyan1"
 
 #: lib/latexcolors:2960
-#, fuzzy
 msgid "Cyan2"
-msgstr "Ciano"
+msgstr "Cyan2"
 
 #: lib/latexcolors:2968
-#, fuzzy
 msgid "Cyan3"
-msgstr "Ciano"
+msgstr "Cyan3"
 
 #: lib/latexcolors:2976
-#, fuzzy
 msgid "Cyan4"
-msgstr "Ciano"
+msgstr "Cyan4"
 
 #: lib/latexcolors:2984
 msgid "DarkSlateGray1"
-msgstr ""
+msgstr "DarkSlateGray1"
 
 #: lib/latexcolors:2992
 msgid "DarkSlateGray2"
-msgstr ""
+msgstr "DarkSlateGray2"
 
 #: lib/latexcolors:3000
 msgid "DarkSlateGray3"
-msgstr ""
+msgstr "DarkSlateGray3"
 
 #: lib/latexcolors:3008
 msgid "DarkSlateGray4"
-msgstr ""
+msgstr "DarkSlateGray4"
 
 #: lib/latexcolors:3016
 msgid "Aquamarine1"
-msgstr ""
+msgstr "Aquamarine1"
 
 #: lib/latexcolors:3024
 msgid "Aquamarine2"
-msgstr ""
+msgstr "Aquamarine2"
 
 #: lib/latexcolors:3032
 msgid "Aquamarine3"
-msgstr ""
+msgstr "Aquamarine3"
 
 #: lib/latexcolors:3040
 msgid "Aquamarine4"
-msgstr ""
+msgstr "Aquamarine4"
 
 #: lib/latexcolors:3048
 msgid "DarkSeaGreen1"
-msgstr ""
+msgstr "DarkSeaGreen1"
 
 #: lib/latexcolors:3056
 msgid "DarkSeaGreen2"
-msgstr ""
+msgstr "DarkSeaGreen2"
 
 #: lib/latexcolors:3064
 msgid "DarkSeaGreen3"
-msgstr ""
+msgstr "DarkSeaGreen3"
 
 #: lib/latexcolors:3072
 msgid "DarkSeaGreen4"
-msgstr ""
+msgstr "DarkSeaGreen4"
 
 #: lib/latexcolors:3080
-#, fuzzy
 msgid "SeaGreen1"
-msgstr "Verde"
+msgstr "SeaGreen1"
 
 #: lib/latexcolors:3088
-#, fuzzy
 msgid "SeaGreen2"
-msgstr "Verde"
+msgstr "SeaGreen2"
 
 #: lib/latexcolors:3096
-#, fuzzy
 msgid "SeaGreen3"
-msgstr "Verde"
+msgstr "SeaGreen3"
 
 #: lib/latexcolors:3104
-#, fuzzy
 msgid "SeaGreen4"
-msgstr "Verde"
+msgstr "SeaGreen4"
 
 #: lib/latexcolors:3112
-#, fuzzy
 msgid "PaleGreen1"
-msgstr "Verde"
+msgstr "PaleGreen1"
 
 #: lib/latexcolors:3120
-#, fuzzy
 msgid "PaleGreen2"
-msgstr "Verde"
+msgstr "PaleGreen2"
 
 #: lib/latexcolors:3128
-#, fuzzy
 msgid "PaleGreen3"
-msgstr "Verde"
+msgstr "PaleGreen3"
 
 #: lib/latexcolors:3136
-#, fuzzy
 msgid "PaleGreen4"
-msgstr "Verde"
+msgstr "PaleGreen4"
 
 #: lib/latexcolors:3144
 msgid "SpringGreen1"
-msgstr ""
+msgstr "SpringGreen1"
 
 #: lib/latexcolors:3152
 msgid "SpringGreen2"
-msgstr ""
+msgstr "SpringGreen2"
 
 #: lib/latexcolors:3160
 msgid "SpringGreen3"
-msgstr ""
+msgstr "SpringGreen3"
 
 #: lib/latexcolors:3168
 msgid "SpringGreen4"
-msgstr ""
+msgstr "SpringGreen4"
 
 #: lib/latexcolors:3176
-#, fuzzy
 msgid "Green0"
-msgstr "Verde"
+msgstr "Green0"
 
 #: lib/latexcolors:3184
-#, fuzzy
 msgid "Green1"
-msgstr "Verde"
+msgstr "Green1"
 
 #: lib/latexcolors:3192
-#, fuzzy
 msgid "Green2"
-msgstr "Verde"
+msgstr "Green2"
 
 #: lib/latexcolors:3200
-#, fuzzy
 msgid "Green3"
-msgstr "Verde"
+msgstr "Green3"
 
 #: lib/latexcolors:3208
-#, fuzzy
 msgid "Green4"
-msgstr "Verde"
+msgstr "Green4"
 
 #: lib/latexcolors:3216
-#, fuzzy
 msgid "Chartreuse1"
-msgstr "Diagramas"
+msgstr "Chartreuse1"
 
 #: lib/latexcolors:3224
-#, fuzzy
 msgid "Chartreuse2"
-msgstr "Diagramas"
+msgstr "Chartreuse2"
 
 #: lib/latexcolors:3232
-#, fuzzy
 msgid "Chartreuse3"
-msgstr "Diagramas"
+msgstr "Chartreuse3"
 
 #: lib/latexcolors:3240
-#, fuzzy
 msgid "Chartreuse4"
-msgstr "Diagramas"
+msgstr "Chartreuse4"
 
 #: lib/latexcolors:3248
 msgid "OliveDrab1"
-msgstr ""
+msgstr "OliveDrab1"
 
 #: lib/latexcolors:3256
 msgid "OliveDrab2"
-msgstr ""
+msgstr "OliveDrab2"
 
 #: lib/latexcolors:3264
 msgid "OliveDrab3"
-msgstr ""
+msgstr "OliveDrab3"
 
 #: lib/latexcolors:3272
 msgid "OliveDrab4"
-msgstr ""
+msgstr "OliveDrab4"
 
 #: lib/latexcolors:3280
 msgid "DarkOliveGreen1"
-msgstr ""
+msgstr "DarkOliveGreen1"
 
 #: lib/latexcolors:3288
 msgid "DarkOliveGreen2"
-msgstr ""
+msgstr "DarkOliveGreen2"
 
 #: lib/latexcolors:3296
 msgid "DarkOliveGreen3"
-msgstr ""
+msgstr "DarkOliveGreen3"
 
 #: lib/latexcolors:3304
 msgid "DarkOliveGreen4"
-msgstr ""
+msgstr "DarkOliveGreen4"
 
 #: lib/latexcolors:3312
 msgid "Khaki1"
-msgstr ""
+msgstr "Khaki1"
 
 #: lib/latexcolors:3320
 msgid "Khaki2"
-msgstr ""
+msgstr "Khaki2"
 
 #: lib/latexcolors:3328
 msgid "Khaki3"
-msgstr ""
+msgstr "Khaki3"
 
 #: lib/latexcolors:3336
 msgid "Khaki4"
-msgstr ""
+msgstr "Khaki4"
 
 #: lib/latexcolors:3344
 msgid "LightGoldenrod1"
-msgstr ""
+msgstr "LightGoldenrod1"
 
 #: lib/latexcolors:3352
 msgid "LightGoldenrod2"
-msgstr ""
+msgstr "LightGoldenrod2"
 
 #: lib/latexcolors:3360
 msgid "LightGoldenrod3"
-msgstr ""
+msgstr "LightGoldenrod3"
 
 #: lib/latexcolors:3368
 msgid "LightGoldenrod4"
-msgstr ""
+msgstr "LightGoldenrod4"
 
 #: lib/latexcolors:3376
-#, fuzzy
 msgid "LightYellow1"
-msgstr "Amarelo"
+msgstr "LightYellow1"
 
 #: lib/latexcolors:3384
-#, fuzzy
 msgid "LightYellow2"
-msgstr "Amarelo"
+msgstr "LightYellow2"
 
 #: lib/latexcolors:3392
-#, fuzzy
 msgid "LightYellow3"
-msgstr "Amarelo"
+msgstr "LightYellow3"
 
 #: lib/latexcolors:3400
-#, fuzzy
 msgid "LightYellow4"
-msgstr "Amarelo"
+msgstr "LightYellow4"
 
 #: lib/latexcolors:3408
-#, fuzzy
 msgid "Yellow1"
-msgstr "Amarelo"
+msgstr "Yellow1"
 
 #: lib/latexcolors:3416
-#, fuzzy
 msgid "Yellow2"
-msgstr "Amarelo"
+msgstr "Yellow2"
 
 #: lib/latexcolors:3424
-#, fuzzy
 msgid "Yellow3"
-msgstr "Amarelo"
+msgstr "Yellow3"
 
 #: lib/latexcolors:3432
-#, fuzzy
 msgid "Yellow4"
-msgstr "Amarelo"
+msgstr "Yellow4"
 
 #: lib/latexcolors:3440
 msgid "Gold1"
-msgstr ""
+msgstr "Gold1"
 
 #: lib/latexcolors:3448
 msgid "Gold2"
-msgstr ""
+msgstr "Gold2"
 
 #: lib/latexcolors:3456
 msgid "Gold3"
-msgstr ""
+msgstr "Gold3"
 
 #: lib/latexcolors:3464
 msgid "Gold4"
-msgstr ""
+msgstr "Gold4"
 
 #: lib/latexcolors:3472
 msgid "Goldenrod1"
-msgstr ""
+msgstr "Goldenrod1"
 
 #: lib/latexcolors:3480
 msgid "Goldenrod2"
-msgstr ""
+msgstr "Goldenrod2"
 
 #: lib/latexcolors:3488
 msgid "Goldenrod3"
-msgstr ""
+msgstr "Goldenrod3"
 
 #: lib/latexcolors:3496
 msgid "Goldenrod4"
-msgstr ""
+msgstr "Goldenrod4"
 
 #: lib/latexcolors:3504
 msgid "DarkGoldenrod1"
-msgstr ""
+msgstr "DarkGoldenrod1"
 
 #: lib/latexcolors:3512
 msgid "DarkGoldenrod2"
-msgstr ""
+msgstr "DarkGoldenrod2"
 
 #: lib/latexcolors:3520
 msgid "DarkGoldenrod3"
-msgstr ""
+msgstr "DarkGoldenrod3"
 
 #: lib/latexcolors:3528
 msgid "DarkGoldenrod4"
-msgstr ""
+msgstr "DarkGoldenrod4"
 
 #: lib/latexcolors:3536
 msgid "RosyBrown1"
-msgstr ""
+msgstr "RosyBrown1"
 
 #: lib/latexcolors:3544
 msgid "RosyBrown2"
-msgstr ""
+msgstr "RosyBrown2"
 
 #: lib/latexcolors:3552
 msgid "RosyBrown3"
-msgstr ""
+msgstr "RosyBrown3"
 
 #: lib/latexcolors:3560
 msgid "RosyBrown4"
-msgstr ""
+msgstr "RosyBrown4"
 
 #: lib/latexcolors:3568
 msgid "IndianRed1"
-msgstr ""
+msgstr "IndianRed1"
 
 #: lib/latexcolors:3576
 msgid "IndianRed2"
-msgstr ""
+msgstr "IndianRed2"
 
 #: lib/latexcolors:3584
 msgid "IndianRed3"
-msgstr ""
+msgstr "IndianRed3"
 
 #: lib/latexcolors:3592
 msgid "IndianRed4"
-msgstr ""
+msgstr "IndianRed4"
 
 #: lib/latexcolors:3600
 msgid "Sienna1"
-msgstr ""
+msgstr "Sienna1"
 
 #: lib/latexcolors:3608
 msgid "Sienna2"
-msgstr ""
+msgstr "Sienna2"
 
 #: lib/latexcolors:3616
 msgid "Sienna3"
-msgstr ""
+msgstr "Sienna3"
 
 #: lib/latexcolors:3624
 msgid "Sienna4"
-msgstr ""
+msgstr "Sienna4"
 
 #: lib/latexcolors:3632
-#, fuzzy
 msgid "Burlywood1"
-msgstr "Hollywood"
+msgstr "Burlywood1"
 
 #: lib/latexcolors:3640
-#, fuzzy
 msgid "Burlywood2"
-msgstr "Hollywood"
+msgstr "Burlywood2"
 
 #: lib/latexcolors:3648
-#, fuzzy
 msgid "Burlywood3"
-msgstr "Hollywood"
+msgstr "Burlywood3"
 
 #: lib/latexcolors:3656
-#, fuzzy
 msgid "Burlywood4"
-msgstr "Hollywood"
+msgstr "Burlywood4"
 
 #: lib/latexcolors:3664
 msgid "Wheat1"
-msgstr ""
+msgstr "Wheat1"
 
 #: lib/latexcolors:3672
 msgid "Wheat2"
-msgstr ""
+msgstr "Wheat2"
 
 #: lib/latexcolors:3680
 msgid "Wheat3"
-msgstr ""
+msgstr "Wheat3"
 
 #: lib/latexcolors:3688
 msgid "Wheat4"
-msgstr ""
+msgstr "Wheat4"
 
 #: lib/latexcolors:3696
 msgid "Tan1"
-msgstr ""
+msgstr "Tan1"
 
 #: lib/latexcolors:3704
 msgid "Tan2"
-msgstr ""
+msgstr "Tan2"
 
 #: lib/latexcolors:3712
 msgid "Tan3"
-msgstr ""
+msgstr "Tan3"
 
 #: lib/latexcolors:3720
 msgid "Tan4"
-msgstr ""
+msgstr "Tan4"
 
 #: lib/latexcolors:3728
-#, fuzzy
 msgid "Chocolate1"
-msgstr "A&grupar"
+msgstr "Chocolate1"
 
 #: lib/latexcolors:3736
-#, fuzzy
 msgid "Chocolate2"
-msgstr "A&grupar"
+msgstr "Chocolate2"
 
 #: lib/latexcolors:3744
-#, fuzzy
 msgid "Chocolate3"
-msgstr "A&grupar"
+msgstr "Chocolate3"
 
 #: lib/latexcolors:3752
-#, fuzzy
 msgid "Chocolate4"
-msgstr "A&grupar"
+msgstr "Chocolate4"
 
 #: lib/latexcolors:3760
 msgid "Firebrick1"
-msgstr ""
+msgstr "Firebrick1"
 
 #: lib/latexcolors:3768
 msgid "Firebrick2"
-msgstr ""
+msgstr "Firebrick2"
 
 #: lib/latexcolors:3776
 msgid "Firebrick3"
-msgstr ""
+msgstr "Firebrick3"
 
 #: lib/latexcolors:3784
 msgid "Firebrick4"
-msgstr ""
+msgstr "Firebrick4"
 
 #: lib/latexcolors:3792
-#, fuzzy
 msgid "Brown1"
-msgstr "frown"
+msgstr "Brown1"
 
 #: lib/latexcolors:3800
-#, fuzzy
 msgid "Brown2"
-msgstr "frown"
+msgstr "Brown2"
 
 #: lib/latexcolors:3808
-#, fuzzy
 msgid "Brown3"
-msgstr "frown"
+msgstr "Brown3"
 
 #: lib/latexcolors:3816
-#, fuzzy
 msgid "Brown4"
-msgstr "frown"
+msgstr "Brown4"
 
 #: lib/latexcolors:3824
 msgid "Salmon1"
-msgstr ""
+msgstr "Salmon1"
 
 #: lib/latexcolors:3832
 msgid "Salmon2"
-msgstr ""
+msgstr "Salmon2"
 
 #: lib/latexcolors:3840
 msgid "Salmon3"
-msgstr ""
+msgstr "Salmon3"
 
 #: lib/latexcolors:3848
 msgid "Salmon4"
-msgstr ""
+msgstr "Salmon4"
 
 #: lib/latexcolors:3856
-#, fuzzy
 msgid "LightSalmon1"
-msgstr "rightmoon"
+msgstr "LightSalmon1"
 
 #: lib/latexcolors:3864
-#, fuzzy
 msgid "LightSalmon2"
-msgstr "rightmoon"
+msgstr "LightSalmon2"
 
 #: lib/latexcolors:3872
-#, fuzzy
 msgid "LightSalmon3"
-msgstr "rightmoon"
+msgstr "LightSalmon3"
 
 #: lib/latexcolors:3880
-#, fuzzy
 msgid "LightSalmon4"
-msgstr "rightmoon"
+msgstr "LightSalmon4"
 
 #: lib/latexcolors:3888
-#, fuzzy
 msgid "Orange1"
-msgstr "laranja"
+msgstr "Orange1"
 
 #: lib/latexcolors:3896
-#, fuzzy
 msgid "Orange2"
-msgstr "laranja"
+msgstr "Orange2"
 
 #: lib/latexcolors:3904
-#, fuzzy
 msgid "Orange3"
-msgstr "laranja"
+msgstr "Orange3"
 
 #: lib/latexcolors:3912
-#, fuzzy
 msgid "Orange4"
-msgstr "laranja"
+msgstr "Orange4"
 
 #: lib/latexcolors:3920
-#, fuzzy
 msgid "Coral1"
-msgstr "forall"
+msgstr "Coral1"
 
 #: lib/latexcolors:3928
-#, fuzzy
 msgid "Coral2"
-msgstr "forall"
+msgstr "Coral2"
 
 #: lib/latexcolors:3936
-#, fuzzy
 msgid "Coral3"
-msgstr "forall"
+msgstr "Coral3"
 
 #: lib/latexcolors:3944
-#, fuzzy
 msgid "Coral4"
-msgstr "forall"
+msgstr "Coral4"
 
 #: lib/latexcolors:3952
 msgid "Tomato1"
-msgstr ""
+msgstr "Tomato1"
 
 #: lib/latexcolors:3960
 msgid "Tomato2"
-msgstr ""
+msgstr "Tomato2"
 
 #: lib/latexcolors:3968
 msgid "Tomato3"
-msgstr ""
+msgstr "Tomato3"
 
 #: lib/latexcolors:3976
 msgid "Tomato4"
-msgstr ""
+msgstr "Tomato4"
 
 #: lib/latexcolors:3984
-#, fuzzy
 msgid "OrangeRed1"
-msgstr "laranja"
+msgstr "OrangeRed1"
 
 #: lib/latexcolors:3992
-#, fuzzy
 msgid "OrangeRed2"
-msgstr "laranja"
+msgstr "OrangeRed2"
 
 #: lib/latexcolors:4000
-#, fuzzy
 msgid "OrangeRed3"
-msgstr "laranja"
+msgstr "OrangeRed3"
 
 #: lib/latexcolors:4008
-#, fuzzy
 msgid "OrangeRed4"
-msgstr "laranja"
+msgstr "OrangeRed4"
 
 #: lib/latexcolors:4016
 msgid "Red1"
-msgstr ""
+msgstr "Red1"
 
 #: lib/latexcolors:4024
 msgid "Red2"
-msgstr ""
+msgstr "Red2"
 
 #: lib/latexcolors:4032
 msgid "Red3"
-msgstr ""
+msgstr "Red3"
 
 #: lib/latexcolors:4040
 msgid "Red4"
-msgstr ""
+msgstr "Red4"
 
 #: lib/latexcolors:4048
 msgid "DeepPink1"
-msgstr ""
+msgstr "DeepPink1"
 
 #: lib/latexcolors:4056
 msgid "DeepPink2"
-msgstr ""
+msgstr "DeepPink2"
 
 #: lib/latexcolors:4064
 msgid "DeepPink3"
-msgstr ""
+msgstr "DeepPink3"
 
 #: lib/latexcolors:4072
 msgid "DeepPink4"
-msgstr ""
+msgstr "DeepPink4"
 
 #: lib/latexcolors:4080
 msgid "HotPink1"
-msgstr ""
+msgstr "HotPink1"
 
 #: lib/latexcolors:4088
 msgid "HotPink2"
-msgstr ""
+msgstr "HotPink2"
 
 #: lib/latexcolors:4096
 msgid "HotPink3"
-msgstr ""
+msgstr "HotPink3"
 
 #: lib/latexcolors:4104
 msgid "HotPink4"
-msgstr ""
+msgstr "HotPink4"
 
 #: lib/latexcolors:4112
 msgid "Pink1"
-msgstr ""
+msgstr "Pink1"
 
 #: lib/latexcolors:4120
 msgid "Pink2"
-msgstr ""
+msgstr "Pink2"
 
 #: lib/latexcolors:4128
 msgid "Pink3"
-msgstr ""
+msgstr "Pink3"
 
 #: lib/latexcolors:4136
 msgid "Pink4"
-msgstr ""
+msgstr "Pink4"
 
 #: lib/latexcolors:4144
-#, fuzzy
 msgid "LightPink1"
-msgstr "lightning"
+msgstr "LightPink1"
 
 #: lib/latexcolors:4152
-#, fuzzy
 msgid "LightPink2"
-msgstr "lightning"
+msgstr "LightPink2"
 
 #: lib/latexcolors:4160
-#, fuzzy
 msgid "LightPink3"
-msgstr "lightning"
+msgstr "LightPink3"
 
 #: lib/latexcolors:4168
-#, fuzzy
 msgid "LightPink4"
-msgstr "lightning"
+msgstr "LightPink4"
 
 #: lib/latexcolors:4176
 msgid "PaleVioletRed1"
-msgstr ""
+msgstr "PaleVioletRed1"
 
 #: lib/latexcolors:4184
 msgid "PaleVioletRed2"
-msgstr ""
+msgstr "PaleVioletRed2"
 
 #: lib/latexcolors:4192
 msgid "PaleVioletRed3"
-msgstr ""
+msgstr "PaleVioletRed3"
 
 #: lib/latexcolors:4200
 msgid "PaleVioletRed4"
-msgstr ""
+msgstr "PaleVioletRed4"
 
 #: lib/latexcolors:4208
 msgid "Maroon1"
-msgstr ""
+msgstr "Maroon1"
 
 #: lib/latexcolors:4216
 msgid "Maroon2"
-msgstr ""
+msgstr "Maroon2"
 
 #: lib/latexcolors:4224
 msgid "Maroon3"
-msgstr ""
+msgstr "Maroon3"
 
 #: lib/latexcolors:4232
 msgid "Maroon4"
-msgstr ""
+msgstr "Maroon4"
 
 #: lib/latexcolors:4240
 msgid "Maroon0"
-msgstr ""
+msgstr "Maroon0"
 
 #: lib/latexcolors:4248
-#, fuzzy
 msgid "VioletRed1"
-msgstr "violeta"
+msgstr "VioletRed1"
 
 #: lib/latexcolors:4256
-#, fuzzy
 msgid "VioletRed2"
-msgstr "violeta"
+msgstr "VioletRed2"
 
 #: lib/latexcolors:4264
-#, fuzzy
 msgid "VioletRed3"
-msgstr "violeta"
+msgstr "VioletRed3"
 
 #: lib/latexcolors:4272
-#, fuzzy
 msgid "VioletRed4"
-msgstr "violeta"
+msgstr "VioletRed4"
 
 #: lib/latexcolors:4280
-#, fuzzy
 msgid "Magenta1"
-msgstr "Magenta"
+msgstr "Magenta1"
 
 #: lib/latexcolors:4288
-#, fuzzy
 msgid "Magenta2"
-msgstr "Magenta"
+msgstr "Magenta2"
 
 #: lib/latexcolors:4296
-#, fuzzy
 msgid "Magenta3"
-msgstr "Magenta"
+msgstr "Magenta3"
 
 #: lib/latexcolors:4304
-#, fuzzy
 msgid "Magenta4"
-msgstr "Magenta"
+msgstr "Magenta4"
 
 #: lib/latexcolors:4312
 msgid "Orchid1"
-msgstr ""
+msgstr "Orchid1"
 
 #: lib/latexcolors:4320
 msgid "Orchid2"
-msgstr ""
+msgstr "Orchid2"
 
 #: lib/latexcolors:4328
 msgid "Orchid3"
-msgstr ""
+msgstr "Orchid3"
 
 #: lib/latexcolors:4336
 msgid "Orchid4"
-msgstr ""
+msgstr "Orchid4"
 
 #: lib/latexcolors:4344
 msgid "Plum1"
-msgstr ""
+msgstr "Plum1"
 
 #: lib/latexcolors:4352
 msgid "Plum2"
-msgstr ""
+msgstr "Plum2"
 
 #: lib/latexcolors:4360
 msgid "Plum3"
-msgstr ""
+msgstr "Plum3"
 
 #: lib/latexcolors:4368
 msgid "Plum4"
-msgstr ""
+msgstr "Plum4"
 
 #: lib/latexcolors:4376
-#, fuzzy
 msgid "MediumOrchid1"
-msgstr "Médio"
+msgstr "MediumOrchid1"
 
 #: lib/latexcolors:4384
-#, fuzzy
 msgid "MediumOrchid2"
-msgstr "Médio"
+msgstr "MediumOrchid2"
 
 #: lib/latexcolors:4392
-#, fuzzy
 msgid "MediumOrchid3"
-msgstr "Médio"
+msgstr "MediumOrchid3"
 
 #: lib/latexcolors:4400
-#, fuzzy
 msgid "MediumOrchid4"
-msgstr "Médio"
+msgstr "MediumOrchid4"
 
 #: lib/latexcolors:4408
 msgid "DarkOrchid1"
-msgstr ""
+msgstr "DarkOrchid1"
 
 #: lib/latexcolors:4416
 msgid "DarkOrchid2"
-msgstr ""
+msgstr "DarkOrchid2"
 
 #: lib/latexcolors:4424
 msgid "DarkOrchid3"
-msgstr ""
+msgstr "DarkOrchid3"
 
 #: lib/latexcolors:4432
 msgid "DarkOrchid4"
-msgstr ""
+msgstr "DarkOrchid4"
 
 #: lib/latexcolors:4440
-#, fuzzy
 msgid "Purple0"
-msgstr "púrpura"
+msgstr "Purple0"
 
 #: lib/latexcolors:4449
-#, fuzzy
 msgid "Purple1"
-msgstr "púrpura"
+msgstr "Purple1"
 
 #: lib/latexcolors:4457
-#, fuzzy
 msgid "Purple2"
-msgstr "púrpura"
+msgstr "Purple2"
 
 #: lib/latexcolors:4465
-#, fuzzy
 msgid "Purple3"
-msgstr "púrpura"
+msgstr "Purple3"
 
 #: lib/latexcolors:4473
-#, fuzzy
 msgid "Purple4"
-msgstr "púrpura"
+msgstr "Purple4"
 
 #: lib/latexcolors:4481
-#, fuzzy
 msgid "MediumPurple1"
-msgstr "Espaço médio"
+msgstr "MediumPurple1"
 
 #: lib/latexcolors:4489
-#, fuzzy
 msgid "MediumPurple2"
-msgstr "Espaço médio"
+msgstr "MediumPurple2"
 
 #: lib/latexcolors:4497
-#, fuzzy
 msgid "MediumPurple3"
-msgstr "Espaço médio"
+msgstr "MediumPurple3"
 
 #: lib/latexcolors:4505
-#, fuzzy
 msgid "MediumPurple4"
-msgstr "Espaço médio"
+msgstr "MediumPurple4"
 
 #: lib/latexcolors:4513
 msgid "Thistle1"
-msgstr ""
+msgstr "Thistle1"
 
 #: lib/latexcolors:4521
 msgid "Thistle2"
-msgstr ""
+msgstr "Thistle2"
 
 #: lib/latexcolors:4529
 msgid "Thistle3"
-msgstr ""
+msgstr "Thistle3"
 
 #: lib/latexcolors:4537
 msgid "Thistle4"
-msgstr ""
+msgstr "Thistle4"
 
 #: lib/latexfonts:94
 msgid "AE (Almost European)"
@@ -25919,9 +25343,8 @@ msgid "<Page>|P"
 msgstr "<Página>|P"
 
 #: lib/ui/stdcontext.inc:99 lib/ui/stdcontext.inc:121 lib/ui/stdcontext.inc:731
-#, fuzzy
 msgid "p. <Page>|."
-msgstr "<Página>|P"
+msgstr "p. <Página>|."
 
 #: lib/ui/stdcontext.inc:100 lib/ui/stdcontext.inc:122
 #: lib/ui/stdcontext.inc:732
@@ -27697,9 +27120,8 @@ msgid "LaTeX Log|L"
 msgstr "Log do LaTeX|X"
 
 #: lib/ui/stdmenus.inc:578
-#, fuzzy
 msgid "Processing Errors|r"
-msgstr "Erro no Processador de Índice"
+msgstr "Erros de Processamento|r"
 
 #: lib/ui/stdmenus.inc:579
 msgid "Start Appendix Here|x"
@@ -33272,9 +32694,8 @@ msgid "LyX 2.3.x"
 msgstr "LyX 2.3.x"
 
 #: lib/configure.py:861
-#, fuzzy
 msgid "LyX 2.4.x"
-msgstr "LyX 2.0.x"
+msgstr "LyX 2.4.x"
 
 #: lib/configure.py:862
 msgid "CJK LyX 1.4.x (big5)"
@@ -36140,9 +35561,9 @@ msgstr ""
 "Sinal SIGSEGV recebido!\n"
 "Desculpe, você achou um erro no LyX, esperamos que você não tenha perdido "
 "nenhum dado.\n"
-"Por favor, leia as instruções para relato de bugs em 'Ajuda->Introdução' "
-"(Help->Introduction) e envie um relatório sobre o bug, se necessário. "
-"Obrigado!\n"
+"Por favor, leia as instruções para relato de bugs em 'Ajuda-"
+">Introdução' (Help->Introduction) e envie um relatório sobre o bug, se "
+"necessário. Obrigado!\n"
 "Tchau."
 
 #: src/LyX.cpp:720
@@ -36200,8 +35621,8 @@ msgid ""
 "Failed to create directory. Perhaps wrong -userdir command-line option?\n"
 "Exiting."
 msgstr ""
-"Não foi possível criar pasta. Talvez erro na opção de linha de comando "
-"-userdir?\n"
+"Não foi possível criar pasta. Talvez erro na opção de linha de comando -"
+"userdir?\n"
 "Encerrando."
 
 #: src/LyX.cpp:1182
@@ -36435,11 +35856,11 @@ msgstr "Marque para verificar se os arquivos recentes ainda existem."
 
 #: src/LyXRC.cpp:3219
 msgid ""
-"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 "
-"-n38\" Refer to the ChkTeX documentation."
+"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 -"
+"n38\" Refer to the ChkTeX documentation."
 msgstr ""
-"Defina como rodar o chktex. Exemplo: \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 "
-"-n30 -n38\" Consulte a documentação ChkTeX."
+"Defina como rodar o chktex. Exemplo: \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -"
+"n30 -n38\" Consulte a documentação ChkTeX."
 
 #: src/LyXRC.cpp:3226
 msgid ""
@@ -36830,8 +36251,8 @@ msgid ""
 "This starts the lyxserver. The pipes get an additional extension \".in\" and "
 "\".out\". Only for advanced users."
 msgstr ""
-"Inicia o lyxserver. Os pipes recebem uma extensão adicional \".in\" e "
-"\".out\". Somente para usuários avançados."
+"Inicia o lyxserver. Os pipes recebem uma extensão adicional \".in\" e \"."
+"out\". Somente para usuários avançados."
 
 #: src/LyXRC.cpp:3507
 msgid "De-select if you don't want the startup banner."
@@ -37961,9 +37382,8 @@ msgid "Select Color"
 msgstr "&Restaurar Cor"
 
 #: src/frontends/qt/GuiApplication.cpp:786
-#, fuzzy
 msgid "Paragraph[[Sectioning]]"
-msgstr "Configurações de Parágrafo"
+msgstr "Parágrafo[[Sectioning]]"
 
 #: src/frontends/qt/GuiApplication.cpp:1300
 msgid "Nothing to do"
@@ -39059,9 +38479,8 @@ msgid "Appears in TOC"
 msgstr "Aparece no sumário"
 
 #: src/frontends/qt/GuiDocument.cpp:1556
-#, fuzzy
 msgid "Tabular"
-msgstr "Tabular|T"
+msgstr "Tabular"
 
 #: src/frontends/qt/GuiDocument.cpp:1562
 msgid "Package"
@@ -39228,9 +38647,8 @@ msgid "&Right:"
 msgstr "À direita"
 
 #: src/frontends/qt/GuiDocument.cpp:2048
-#, fuzzy
 msgid "&Left:"
-msgstr "À &esquerda"
+msgstr "&Esquerda:"
 
 #: src/frontends/qt/GuiDocument.cpp:2436
 msgid "Default margins"
@@ -39363,9 +38781,8 @@ msgid "Author-number"
 msgstr "Autor-número"
 
 #: src/frontends/qt/GuiDocument.cpp:3334
-#, fuzzy
 msgid "Notes and Bibliography"
-msgstr "Bibliografia"
+msgstr "Notas e Bibliografia"
 
 #: src/frontends/qt/GuiDocument.cpp:3368
 #, c-format
@@ -40508,9 +39925,8 @@ msgid "Such a color is not found"
 msgstr "A sequência alfanumérica buscada não foi localizada!"
 
 #: src/frontends/qt/GuiPrefs.cpp:2094
-#, fuzzy
 msgid "No[[bookmarks]]"
-msgstr "indicador"
+msgstr "Não[[bookmarks]]"
 
 #: src/frontends/qt/GuiPrefs.cpp:2095
 #, fuzzy
@@ -40643,7 +40059,7 @@ msgstr "Interface de Usuário"
 
 #: src/frontends/qt/GuiPrefs.cpp:3436
 msgid "Adwaita"
-msgstr ""
+msgstr "Adwaita"
 
 #: src/frontends/qt/GuiPrefs.cpp:3437
 msgid "Classic"
@@ -40797,14 +40213,12 @@ msgid "Identity"
 msgstr "Identidade"
 
 #: src/frontends/qt/GuiPrefs.h:380
-#, fuzzy
 msgid "Default[[sortkey]]"
-msgstr "Delete[[Key]]"
+msgstr "Padrão[[sortkey]]"
 
 #: src/frontends/qt/GuiPrefs.h:380
-#, fuzzy
 msgid "Default[[guiname]]"
-msgstr "Margens padrão"
+msgstr "Padrão[[guiname]]"
 
 #: src/frontends/qt/GuiPrefs.h:381
 msgid "Monochrome[[sortkey]]"
@@ -40828,14 +40242,12 @@ msgid "Light"
 msgstr "À direita"
 
 #: src/frontends/qt/GuiPrefs.h:386
-#, fuzzy
 msgid "Dark"
-msgstr "Azul"
+msgstr "Escuro"
 
 #: src/frontends/qt/GuiPrefs.h:386
-#, fuzzy
 msgid "Object/Element"
-msgstr "Nomeobjeto"
+msgstr "Objeto/Elemento"
 
 #: src/frontends/qt/GuiPrintNomencl.cpp:45
 #, fuzzy
@@ -40944,9 +40356,8 @@ msgid "Existing Labels"
 msgstr "Etiqueta de Equação|L"
 
 #: src/frontends/qt/GuiRef.cpp:595
-#, fuzzy
 msgid "page <page>"
-msgstr "na página <página>"
+msgstr "página <página>"
 
 #: src/frontends/qt/GuiRef.cpp:707
 msgid "&Go Back"
@@ -40966,9 +40377,8 @@ msgid "Available &Targets:"
 msgstr "Etiquetas Disponíveis:"
 
 #: src/frontends/qt/GuiRef.cpp:1000
-#, fuzzy
 msgid "All available targets"
-msgstr "Todas as etiquetas disponíveis"
+msgstr "Todos os alvos disponíveis"
 
 #: src/frontends/qt/GuiRef.cpp:1001
 #, fuzzy
@@ -41019,9 +40429,8 @@ msgid "Click here to change search options"
 msgstr "Clique aqui para mudar as opções de localização"
 
 #: src/frontends/qt/GuiSearch.cpp:597
-#, fuzzy
 msgid "Find and Replace"
-msgstr "Localizar e substituir"
+msgstr "Localizar e Substituir"
 
 #: src/frontends/qt/GuiSendto.cpp:37
 msgid "Export or Send Document"
@@ -46870,8 +46279,8 @@ msgstr "Usuário desconhecido"
 
 #~ msgid "Extension of printer program output file. Usually \".ps\"."
 #~ msgstr ""
-#~ "Extensão do arquivo de saída do programa de impressão. Normalmente "
-#~ "\".ps\"."
+#~ "Extensão do arquivo de saída do programa de impressão. Normalmente \"."
+#~ "ps\"."
 
 #~ msgid "The option to print only odd pages."
 #~ msgstr "A opção para imprimir apenas páginas ímpares."
@@ -47973,8 +47382,8 @@ msgstr "Usuário desconhecido"
 #~ msgid ""
 #~ "Specify an alternate personal dictionary file. E.g. \".ispell_english\"."
 #~ msgstr ""
-#~ "Especificar um ficheiro de dicionário pessoal alternativo. Ex "
-#~ "\".ispell_english\"."
+#~ "Especificar um ficheiro de dicionário pessoal alternativo. Ex \"."
+#~ "ispell_english\"."
 
 #~ msgid "What command runs the spellchecker?"
 #~ msgstr "Que comando corre o verificador ortográfico?"
