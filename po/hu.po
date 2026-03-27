@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 2.4svn\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-02-21 11:02-0500\n"
+"POT-Creation-Date: 2026-03-27 15:53-0400\n"
 "PO-Revision-Date: 2018-08-19 15:32+0200\n"
 "Last-Translator:  Szőke Sándor <mail@szokesandor.hu>\n"
 "Language-Team: LyX-hu <mail@szokesandor.hu>\n"
@@ -3861,7 +3861,7 @@ msgstr "&Kétoldalas dokumentum"
 msgid "Line &spacing"
 msgstr "Sor&köz"
 
-#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2186
+#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2195
 #: src/frontends/qt/GuiDocument.cpp:921
 msgid "Single"
 msgstr "Egyszeres"
@@ -3870,7 +3870,7 @@ msgstr "Egyszeres"
 msgid "1.5"
 msgstr "Másfélszeres"
 
-#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2192
+#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2201
 #: src/frontends/qt/GuiDocument.cpp:925
 msgid "Double"
 msgstr "Kétszeres"
@@ -4009,7 +4009,7 @@ msgid "&Both"
 msgstr "A&lsó:"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:125 lib/ui/stdtoolbars.inc:87
-#: src/BufferView.cpp:1597
+#: src/BufferView.cpp:1598
 msgid "Undo"
 msgstr "Visszavonás"
 
@@ -4019,7 +4019,7 @@ msgid "&Undo"
 msgstr "Visszavonás"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:141 lib/ui/stdtoolbars.inc:88
-#: src/BufferView.cpp:1618
+#: src/BufferView.cpp:1619
 msgid "Redo"
 msgstr "Mégis"
 
@@ -4799,7 +4799,7 @@ msgstr "&Engedélyezve"
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:252 src/insets/InsetInfo.cpp:909
+#: src/frontends/qt/ui/PrefInputUi.ui:252 src/insets/InsetInfo.cpp:916
 msgid "Shift"
 msgstr "Shift"
 
@@ -5398,7 +5398,7 @@ msgstr "&Felhasználóifelület-fájl:"
 #: src/frontends/qt/ui/PrefUi.ui:118
 msgid ""
 "You can override the system's color scheme here if the selected style "
-"supports multiple schemes."
+"supports multiple schemes and the platform theme supports mode switching."
 msgstr ""
 
 #: src/frontends/qt/ui/PrefUi.ui:128
@@ -7228,30 +7228,30 @@ msgstr "Rövid cím"
 #: lib/layouts/jasatex.layout:65 lib/layouts/jasatex.layout:94
 #: lib/layouts/jasatex.layout:119 lib/layouts/jasatex.layout:185
 #: lib/layouts/jasatex.layout:209 lib/layouts/jasatex.layout:240
-#: lib/layouts/jlreq-common.inc:99 lib/layouts/jlreq-common.inc:115
-#: lib/layouts/jss.layout:55 lib/layouts/jss.layout:94
-#: lib/layouts/kluwer.layout:115 lib/layouts/kluwer.layout:180
-#: lib/layouts/latex8.layout:93 lib/layouts/llncs.layout:110
-#: lib/layouts/llncs.layout:190 lib/layouts/llncs.layout:232
-#: lib/layouts/llncs.layout:259 lib/layouts/ltugboat.layout:144
-#: lib/layouts/ltugboat.layout:167 lib/layouts/lyxmacros.inc:48
-#: lib/layouts/lyxmacros.inc:71 lib/layouts/moderncv.layout:43
-#: lib/layouts/moderncv.layout:101 lib/layouts/moderncv.layout:140
-#: lib/layouts/moderncv.layout:593 lib/layouts/revtex4-x.inc:67
-#: lib/layouts/revtex4-x.inc:181 lib/layouts/revtex4-x.inc:218
-#: lib/layouts/revtex4.layout:111 lib/layouts/revtex4.layout:145
-#: lib/layouts/revtex4.layout:304 lib/layouts/sciposter.layout:41
-#: lib/layouts/siamltex.layout:297 lib/layouts/siamltex.layout:317
-#: lib/layouts/sigplanconf.layout:77 lib/layouts/sigplanconf.layout:154
-#: lib/layouts/sigplanconf.layout:211 lib/layouts/simplecv.layout:173
-#: lib/layouts/sn-jnl.layout:99 lib/layouts/stdstruct.inc:17
-#: lib/layouts/stdtitle.inc:16 lib/layouts/stdtitle.inc:40
-#: lib/layouts/stdtitle.inc:65 lib/layouts/svcommon.inc:386
-#: lib/layouts/svcommon.inc:415 lib/layouts/svcommon.inc:482
-#: lib/layouts/svcommon.inc:530 lib/layouts/svcommon.inc:552
-#: lib/layouts/svcommon.inc:579 lib/layouts/svcommon.inc:609
-#: lib/layouts/svmult.layout:54 lib/layouts/svmult.layout:109
-#: lib/layouts/tufte-handout.layout:56
+#: lib/layouts/jlreq-article.layout:24 lib/layouts/jlreq-common.inc:99
+#: lib/layouts/jlreq-report.layout:24 lib/layouts/jss.layout:55
+#: lib/layouts/jss.layout:94 lib/layouts/kluwer.layout:115
+#: lib/layouts/kluwer.layout:180 lib/layouts/latex8.layout:93
+#: lib/layouts/llncs.layout:110 lib/layouts/llncs.layout:190
+#: lib/layouts/llncs.layout:232 lib/layouts/llncs.layout:259
+#: lib/layouts/ltugboat.layout:144 lib/layouts/ltugboat.layout:167
+#: lib/layouts/lyxmacros.inc:48 lib/layouts/lyxmacros.inc:71
+#: lib/layouts/moderncv.layout:43 lib/layouts/moderncv.layout:101
+#: lib/layouts/moderncv.layout:140 lib/layouts/moderncv.layout:593
+#: lib/layouts/revtex4-x.inc:67 lib/layouts/revtex4-x.inc:181
+#: lib/layouts/revtex4-x.inc:218 lib/layouts/revtex4.layout:111
+#: lib/layouts/revtex4.layout:145 lib/layouts/revtex4.layout:304
+#: lib/layouts/sciposter.layout:41 lib/layouts/siamltex.layout:297
+#: lib/layouts/siamltex.layout:317 lib/layouts/sigplanconf.layout:77
+#: lib/layouts/sigplanconf.layout:154 lib/layouts/sigplanconf.layout:211
+#: lib/layouts/simplecv.layout:173 lib/layouts/sn-jnl.layout:99
+#: lib/layouts/stdstruct.inc:17 lib/layouts/stdtitle.inc:16
+#: lib/layouts/stdtitle.inc:40 lib/layouts/stdtitle.inc:65
+#: lib/layouts/svcommon.inc:386 lib/layouts/svcommon.inc:415
+#: lib/layouts/svcommon.inc:482 lib/layouts/svcommon.inc:530
+#: lib/layouts/svcommon.inc:552 lib/layouts/svcommon.inc:579
+#: lib/layouts/svcommon.inc:609 lib/layouts/svmult.layout:54
+#: lib/layouts/svmult.layout:109 lib/layouts/tufte-handout.layout:56
 msgid "FrontMatter"
 msgstr "Főtéma"
 
@@ -7355,23 +7355,24 @@ msgstr "Kulcsszavak:"
 #: lib/layouts/ijmpc.layout:239 lib/layouts/ijmpd.layout:250
 #: lib/layouts/iopart.layout:198 lib/layouts/iopart.layout:215
 #: lib/layouts/isprs.layout:26 lib/layouts/jasatex.layout:205
-#: lib/layouts/jasatex.layout:222 lib/layouts/jlreq-common.inc:98
-#: lib/layouts/jss.layout:54 lib/layouts/jss.layout:71
-#: lib/layouts/kluwer.layout:295 lib/layouts/latex8.layout:112
-#: lib/layouts/llncs.layout:258 lib/layouts/ltugboat.layout:188
-#: lib/layouts/ltugboat.layout:202 lib/layouts/maa-monthly.layout:34
-#: lib/layouts/paper.layout:155 lib/layouts/revtex.layout:141
-#: lib/layouts/revtex4-x.inc:61 lib/layouts/revtex4.layout:274
-#: lib/layouts/scrclass.inc:310 lib/layouts/siamltex.layout:269
-#: lib/layouts/sigplanconf.layout:207 lib/layouts/sigplanconf.layout:223
-#: lib/layouts/sn-jnl.layout:95 lib/layouts/sn-jnl.layout:111
-#: lib/layouts/spie.layout:85 lib/layouts/stdstruct.inc:13
-#: lib/layouts/stdstruct.inc:29 lib/layouts/svcommon.inc:481
-#: lib/layouts/svcommon.inc:487 lib/layouts/svglobal.layout:158
-#: lib/layouts/svjog.layout:156 lib/layouts/svmono.layout:24
-#: lib/layouts/svmult.layout:106 lib/layouts/svmult.layout:110
-#: lib/layouts/svprobth.layout:185 lib/layouts/tufte-handout.layout:52
-#: lib/layouts/tufte-handout.layout:67 src/output_plaintext.cpp:143
+#: lib/layouts/jasatex.layout:222 lib/layouts/jlreq-article.layout:23
+#: lib/layouts/jlreq-report.layout:23 lib/layouts/jss.layout:54
+#: lib/layouts/jss.layout:71 lib/layouts/kluwer.layout:295
+#: lib/layouts/latex8.layout:112 lib/layouts/llncs.layout:258
+#: lib/layouts/ltugboat.layout:188 lib/layouts/ltugboat.layout:202
+#: lib/layouts/maa-monthly.layout:34 lib/layouts/paper.layout:155
+#: lib/layouts/revtex.layout:141 lib/layouts/revtex4-x.inc:61
+#: lib/layouts/revtex4.layout:274 lib/layouts/scrclass.inc:310
+#: lib/layouts/siamltex.layout:269 lib/layouts/sigplanconf.layout:207
+#: lib/layouts/sigplanconf.layout:223 lib/layouts/sn-jnl.layout:95
+#: lib/layouts/sn-jnl.layout:111 lib/layouts/spie.layout:85
+#: lib/layouts/stdstruct.inc:13 lib/layouts/stdstruct.inc:29
+#: lib/layouts/svcommon.inc:481 lib/layouts/svcommon.inc:487
+#: lib/layouts/svglobal.layout:158 lib/layouts/svjog.layout:156
+#: lib/layouts/svmono.layout:24 lib/layouts/svmult.layout:106
+#: lib/layouts/svmult.layout:110 lib/layouts/svprobth.layout:185
+#: lib/layouts/tufte-handout.layout:52 lib/layouts/tufte-handout.layout:67
+#: src/output_plaintext.cpp:143
 msgid "Abstract"
 msgstr "Kivonat"
 
@@ -7417,9 +7418,9 @@ msgstr "Ábrák"
 #: lib/layouts/agutex.layout:33 lib/layouts/amsart.layout:33
 #: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:26
 #: lib/layouts/apax.inc:22 lib/layouts/beamer.layout:67
-#: lib/layouts/beamer.layout:1227 lib/layouts/beamer.layout:1254
-#: lib/layouts/beamer.layout:1281 lib/layouts/beamer.layout:1406
-#: lib/layouts/beamer.layout:1443 lib/layouts/broadway.layout:181
+#: lib/layouts/beamer.layout:1231 lib/layouts/beamer.layout:1258
+#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1410
+#: lib/layouts/beamer.layout:1447 lib/layouts/broadway.layout:181
 #: lib/layouts/cl2emult.layout:152 lib/layouts/db_stdclass.inc:17
 #: lib/layouts/dtk.layout:33 lib/layouts/egs.layout:20
 #: lib/layouts/elsart.layout:42 lib/layouts/elsarticle.layout:36
@@ -7461,7 +7462,7 @@ msgid "Text of a note in a figure"
 msgstr "Kép jegyzetének szövege"
 
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1455 lib/layouts/powerdot.layout:228
+#: lib/layouts/beamer.layout:1459 lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "Megjegyzés:"
 
@@ -7482,7 +7483,7 @@ msgstr " (nincs telepítve)"
 
 #: lib/layouts/AEA.layout:183 lib/layouts/IEEEtran.layout:50
 #: lib/layouts/acmart.layout:574 lib/layouts/acmart.layout:585
-#: lib/layouts/beamer.layout:1394 lib/layouts/econsocart.layout:169
+#: lib/layouts/beamer.layout:1398 lib/layouts/econsocart.layout:169
 #: lib/layouts/elsart.layout:297 lib/layouts/elsart.layout:313
 #: lib/layouts/foils.layout:249 lib/layouts/heb-article.layout:22
 #: lib/layouts/ijmpc.layout:425 lib/layouts/ijmpd.layout:432
@@ -7718,7 +7719,7 @@ msgid "Conjecture"
 msgstr "Feltevés"
 
 #: lib/layouts/AEA.layout:265 lib/layouts/acmart.layout:620
-#: lib/layouts/beamer.layout:1310 lib/layouts/econsocart.layout:221
+#: lib/layouts/beamer.layout:1314 lib/layouts/econsocart.layout:221
 #: lib/layouts/elsart.layout:393 lib/layouts/foils.layout:282
 #: lib/layouts/heb-article.layout:71 lib/layouts/ijmpc.layout:446
 #: lib/layouts/ijmpd.layout:463 lib/layouts/ijmpd.layout:467
@@ -7774,7 +7775,7 @@ msgid "Criterion"
 msgstr "Kritérium"
 
 #: lib/layouts/AEA.layout:284 lib/layouts/acmart.layout:648
-#: lib/layouts/beamer.layout:1348 lib/layouts/econsocart.layout:238
+#: lib/layouts/beamer.layout:1352 lib/layouts/econsocart.layout:238
 #: lib/layouts/elsart.layout:441 lib/layouts/foils.layout:296
 #: lib/layouts/heb-article.layout:93 lib/layouts/llncs.layout:367
 #: lib/layouts/siamltex.layout:128 lib/layouts/svmono.layout:34
@@ -7805,7 +7806,7 @@ msgid "Definition"
 msgstr "Definíció"
 
 #: lib/layouts/AEA.layout:293 lib/layouts/acmart.layout:662
-#: lib/layouts/beamer.layout:1360 lib/layouts/econsocart.layout:247
+#: lib/layouts/beamer.layout:1364 lib/layouts/econsocart.layout:247
 #: lib/layouts/elsart.layout:472 lib/layouts/llncs.layout:374
 #: lib/layouts/svmono.layout:74 lib/layouts/theorems-ams-bytype.inc:235
 #: lib/layouts/theorems-ams-bytype.inc:242
@@ -7864,7 +7865,7 @@ msgid "Exercise"
 msgstr "Gyakorlat"
 
 #: lib/layouts/AEA.layout:311 lib/layouts/acmart.layout:627
-#: lib/layouts/beamer.layout:1382 lib/layouts/econsocart.layout:196
+#: lib/layouts/beamer.layout:1386 lib/layouts/econsocart.layout:196
 #: lib/layouts/elsart.layout:381 lib/layouts/foils.layout:275
 #: lib/layouts/heb-article.layout:60 lib/layouts/ijmpc.layout:450
 #: lib/layouts/ijmpd.layout:472 lib/layouts/ijmpd.layout:476
@@ -8161,7 +8162,7 @@ msgid "Caption"
 msgstr "Felirat"
 
 #: lib/layouts/AEA.layout:407 lib/layouts/IEEEtran.layout:464
-#: lib/layouts/beamer.layout:1388 lib/layouts/econsocart.layout:271
+#: lib/layouts/beamer.layout:1392 lib/layouts/econsocart.layout:271
 #: lib/layouts/elsart.layout:348 lib/layouts/foils.layout:310
 #: lib/layouts/heb-article.layout:115 lib/layouts/ijmpc.layout:403
 #: lib/layouts/ijmpd.layout:409 lib/layouts/llncs.layout:408
@@ -8624,7 +8625,7 @@ msgstr "\\arabic{theorem}. algoritmus"
 #: lib/layouts/acmart.layout:147 lib/layouts/acmsiggraph-0-92.layout:165
 #: lib/layouts/acmsiggraph.layout:141 lib/layouts/agutex.layout:56
 #: lib/layouts/amsdefs.inc:27 lib/layouts/apa.layout:42 lib/layouts/apax.inc:38
-#: lib/layouts/beamer.layout:1002 lib/layouts/beamerposter.layout:21
+#: lib/layouts/beamer.layout:1006 lib/layouts/beamerposter.layout:21
 #: lib/layouts/broadway.layout:194 lib/layouts/cl2emult.layout:41
 #: lib/layouts/copernicus.layout:34 lib/layouts/docbook-book.layout:18
 #: lib/layouts/docbook-chapter.layout:14 lib/layouts/docbook-section.layout:14
@@ -8670,7 +8671,7 @@ msgstr "kisbetű"
 #: lib/layouts/acmart.layout:81 lib/layouts/acmsiggraph-0-92.layout:178
 #: lib/layouts/acmsiggraph.layout:154 lib/layouts/amsdefs.inc:57
 #: lib/layouts/apa.layout:139 lib/layouts/apax.inc:80
-#: lib/layouts/beamer.layout:1066 lib/layouts/beamerposter.layout:31
+#: lib/layouts/beamer.layout:1070 lib/layouts/beamerposter.layout:31
 #: lib/layouts/broadway.layout:212 lib/layouts/cl2emult.layout:63
 #: lib/layouts/copernicus.layout:61 lib/layouts/econsocart.layout:86
 #: lib/layouts/econsocart.layout:380 lib/layouts/econsocart.layout:383
@@ -8694,7 +8695,7 @@ msgstr "kisbetű"
 msgid "Author"
 msgstr "Szerző"
 
-#: lib/layouts/IEEEtran.layout:145 lib/layouts/beamer.layout:1079
+#: lib/layouts/IEEEtran.layout:145 lib/layouts/beamer.layout:1083
 #, fuzzy
 msgid "Short Author|S"
 msgstr "Gyorsbillentyűk|G"
@@ -8799,7 +8800,7 @@ msgstr "Függelékek"
 #: lib/layouts/acmsiggraph.layout:305 lib/layouts/agutex.layout:167
 #: lib/layouts/agutex.layout:177 lib/layouts/agutex.layout:197
 #: lib/layouts/agutex.layout:223 lib/layouts/amsdefs.inc:266
-#: lib/layouts/apa.layout:244 lib/layouts/beamer.layout:1187
+#: lib/layouts/apa.layout:244 lib/layouts/beamer.layout:1191
 #: lib/layouts/copernicus.layout:437 lib/layouts/egs.layout:596
 #: lib/layouts/egs.layout:645 lib/layouts/elsarticle.layout:333
 #: lib/layouts/europasscv.layout:540 lib/layouts/europecv.layout:381
@@ -8864,7 +8865,7 @@ msgstr ""
 #: lib/layouts/aapaper.layout:234 lib/layouts/aastex.layout:450
 #: lib/layouts/aguplus.inc:172 lib/layouts/aguplus.inc:174
 #: lib/layouts/agutex.layout:219 lib/layouts/amsbook.layout:121
-#: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1186
+#: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1190
 #: lib/layouts/book.layout:24 lib/layouts/book.layout:26
 #: lib/layouts/cl2emult.layout:115 lib/layouts/copernicus.layout:433
 #: lib/layouts/egs.layout:644 lib/layouts/elsarticle.layout:329
@@ -8890,7 +8891,7 @@ msgstr "Irodalomjegyzék"
 
 #: lib/layouts/IEEEtran.layout:405 lib/layouts/aastex.layout:464
 #: lib/layouts/aastex.layout:485 lib/layouts/agutex.layout:235
-#: lib/layouts/amsdefs.inc:281 lib/layouts/beamer.layout:1201
+#: lib/layouts/amsdefs.inc:281 lib/layouts/beamer.layout:1205
 #: lib/layouts/cl2emult.layout:130 lib/layouts/copernicus.layout:449
 #: lib/layouts/egs.layout:660 lib/layouts/elsarticle.layout:345
 #: lib/layouts/ijmpc.layout:545 lib/layouts/ijmpd.layout:576
@@ -8907,7 +8908,7 @@ msgstr "Hivatkozások"
 
 #: lib/layouts/IEEEtran.layout:414 lib/layouts/aastex.layout:474
 #: lib/layouts/agutex.layout:244 lib/layouts/amsdefs.inc:293
-#: lib/layouts/beamer.layout:1210 lib/layouts/cl2emult.layout:139
+#: lib/layouts/beamer.layout:1214 lib/layouts/cl2emult.layout:139
 #: lib/layouts/copernicus.layout:457 lib/layouts/egs.layout:668
 #: lib/layouts/elsarticle.layout:354 lib/layouts/ijmpc.layout:554
 #: lib/layouts/ijmpd.layout:585 lib/layouts/iopart.layout:346
@@ -8922,7 +8923,7 @@ msgstr "Előnézet kész"
 
 #: lib/layouts/IEEEtran.layout:415 lib/layouts/aastex.layout:475
 #: lib/layouts/agutex.layout:245 lib/layouts/amsdefs.inc:294
-#: lib/layouts/beamer.layout:1211 lib/layouts/cl2emult.layout:140
+#: lib/layouts/beamer.layout:1215 lib/layouts/cl2emult.layout:140
 #: lib/layouts/copernicus.layout:458 lib/layouts/egs.layout:669
 #: lib/layouts/elsarticle.layout:355 lib/layouts/ijmpc.layout:555
 #: lib/layouts/ijmpd.layout:586 lib/layouts/iopart.layout:347
@@ -8937,7 +8938,7 @@ msgstr "Irodalomjegyzék stílusa"
 
 #: lib/layouts/IEEEtran.layout:416 lib/layouts/aastex.layout:476
 #: lib/layouts/agutex.layout:246 lib/layouts/amsdefs.inc:295
-#: lib/layouts/beamer.layout:1212 lib/layouts/cl2emult.layout:141
+#: lib/layouts/beamer.layout:1216 lib/layouts/cl2emult.layout:141
 #: lib/layouts/copernicus.layout:459 lib/layouts/egs.layout:670
 #: lib/layouts/elsarticle.layout:356 lib/layouts/ijmpc.layout:556
 #: lib/layouts/ijmpd.layout:587 lib/layouts/iopart.layout:348
@@ -8992,7 +8993,7 @@ msgid "BiographyNoPhoto"
 msgstr "ÉletrajzNincsFénykép"
 
 #: lib/layouts/IEEEtran.layout:465 lib/layouts/acmart.layout:586
-#: lib/layouts/beamer.layout:1311 lib/layouts/elsart.layout:314
+#: lib/layouts/beamer.layout:1315 lib/layouts/elsart.layout:314
 #: lib/layouts/elsart.layout:349 lib/layouts/foils.layout:250
 #: lib/layouts/heb-article.layout:23 lib/layouts/heb-article.layout:116
 #: lib/layouts/ijmpc.layout:406 lib/layouts/ijmpd.layout:412
@@ -9018,7 +9019,7 @@ msgstr "Másik tagság (jábjegyzetjel):"
 msgid "An alternative proof string"
 msgstr "Másik tagság (jábjegyzetjel):"
 
-#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1391
+#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1395
 #: lib/layouts/foils.layout:313 lib/layouts/llncs.layout:411
 #: lib/layouts/siamltex.layout:176 lib/layouts/svcommon.inc:749
 #: lib/layouts/svmono.layout:103 lib/layouts/svmono.layout:107
@@ -9174,7 +9175,7 @@ msgstr ""
 
 #: lib/layouts/aa.layout:69 lib/layouts/aapaper.inc:9
 #: lib/layouts/aapaper.layout:81 lib/layouts/acm-sigs.inc:10
-#: lib/layouts/acmart.layout:162 lib/layouts/beamer.layout:1039
+#: lib/layouts/acmart.layout:162 lib/layouts/beamer.layout:1043
 #: lib/layouts/beamerposter.layout:26 lib/layouts/kluwer.layout:136
 #: lib/layouts/llncs.layout:135 lib/layouts/scrclass.inc:224
 #: lib/layouts/sigplanconf.layout:138 lib/layouts/svcommon.inc:357
@@ -9264,7 +9265,7 @@ msgstr "Alalszakasz"
 #: lib/layouts/aa.layout:256 lib/layouts/aapaper.layout:99
 #: lib/layouts/aapaper.layout:202 lib/layouts/aastex.layout:265
 #: lib/layouts/acmart.layout:135 lib/layouts/amsdefs.inc:82
-#: lib/layouts/beamer.layout:1138 lib/layouts/beamerposter.layout:41
+#: lib/layouts/beamer.layout:1142 lib/layouts/beamerposter.layout:41
 #: lib/layouts/dinbrief.layout:218 lib/layouts/egs.layout:558
 #: lib/layouts/foils.layout:170 lib/layouts/frletter.layout:24
 #: lib/layouts/g-brief.layout:202 lib/layouts/g-brief2.layout:57
@@ -9284,7 +9285,7 @@ msgstr "Dátum"
 msgid "institutemark"
 msgstr "Intézet jele"
 
-#: lib/layouts/aa.layout:276 lib/layouts/beamer.layout:1121
+#: lib/layouts/aa.layout:276 lib/layouts/beamer.layout:1125
 #, fuzzy
 msgid "Institute Mark"
 msgstr "IntézetJel"
@@ -9341,7 +9342,7 @@ msgstr ""
 msgid "Key words."
 msgstr "Kulcsszavak:"
 
-#: lib/layouts/aa.layout:401 lib/layouts/beamer.layout:1094
+#: lib/layouts/aa.layout:401 lib/layouts/beamer.layout:1098
 #: lib/layouts/beamerposter.layout:36 lib/layouts/cl2emult.layout:81
 #: lib/layouts/llncs.layout:231 lib/layouts/sciposter.layout:24
 #: lib/layouts/svcommon.inc:385
@@ -9445,7 +9446,7 @@ msgid "Altaffilation"
 msgstr "Másik tagság"
 
 #: lib/layouts/aastex.layout:201 lib/layouts/agutex.layout:132
-#: src/mathed/InsetMathHull.cpp:1996 src/mathed/InsetMathHull.cpp:2005
+#: src/mathed/InsetMathHull.cpp:1982 src/mathed/InsetMathHull.cpp:1991
 msgid "Number"
 msgstr "Szám"
 
@@ -9745,7 +9746,7 @@ msgstr ""
 #: lib/layouts/apa.layout:286 lib/layouts/apax.inc:385
 #: lib/layouts/beamer.layout:268 lib/layouts/beamer.layout:324
 #: lib/layouts/beamer.layout:389 lib/layouts/beamer.layout:453
-#: lib/layouts/beamer.layout:1016 lib/layouts/europecv.layout:201
+#: lib/layouts/beamer.layout:1020 lib/layouts/europecv.layout:201
 #: lib/layouts/iopart.layout:67 lib/layouts/jasatex.layout:75
 #: lib/layouts/memoir.layout:70 lib/layouts/revtex4-x.inc:248
 #: lib/layouts/scrclass.inc:149 lib/layouts/scrclass.inc:162
@@ -10292,7 +10293,7 @@ msgstr "Csak a fő dokumentum"
 msgid "Sub-Margin figure (sigchi-a only)"
 msgstr "Csak a fő dokumentum"
 
-#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1752
+#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
 #: lib/layouts/stdfloats.inc:34 lib/layouts/tufte-book.layout:293
 msgid "List of Figures"
@@ -10307,7 +10308,7 @@ msgstr ""
 msgid "Sub-Margin table (sigchi-a only)"
 msgstr "Csak a fő dokumentum"
 
-#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1738
+#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
 #: lib/layouts/stdfloats.inc:18 lib/layouts/tufte-book.layout:277
 msgid "List of Tables"
@@ -10321,7 +10322,7 @@ msgstr "Táblázatok listája"
 msgid "Definitions & Theorems"
 msgstr "\\thetheorem. definíció"
 
-#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1340
+#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1344
 #: lib/layouts/theorems-ams-bytype.inc:40
 #: lib/layouts/theorems-ams-chap-bytype.inc:82 lib/layouts/theorems-ams.inc:37
 #: lib/layouts/theorems-bytype.inc:35 lib/layouts/theorems-named.module:22
@@ -10330,7 +10331,7 @@ msgstr "\\thetheorem. definíció"
 msgid "Additional Theorem Text"
 msgstr "További LaTeX opciók"
 
-#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1341
+#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1345
 #: lib/layouts/theorems-ams-bytype.inc:41
 #: lib/layouts/theorems-ams-chap-bytype.inc:83 lib/layouts/theorems-ams.inc:38
 #: lib/layouts/theorems-bytype.inc:36 lib/layouts/theorems-named.module:23
@@ -10780,7 +10781,7 @@ msgstr "Planotable"
 msgid "Sub-Planotable"
 msgstr "Planotable"
 
-#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1733
+#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #: lib/ui/stdtoolbars.inc:157 src/insets/Inset.cpp:101
@@ -11220,10 +11221,10 @@ msgstr "Kapcsolat"
 msgid "SixAffiliations"
 msgstr "Kapcsolat"
 
-#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1678
+#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1682
 #: lib/layouts/econsocart.layout:338 lib/layouts/elsart.layout:504
 #: lib/layouts/fixme.module:108 lib/layouts/iopart.layout:106
-#: lib/layouts/jlreq-common.inc:204 lib/layouts/llncs.layout:394
+#: lib/layouts/jlreq-common.inc:188 lib/layouts/llncs.layout:394
 #: lib/layouts/powerdot.layout:215 lib/layouts/slides.layout:170
 #: lib/layouts/stdinsets.inc:164 lib/layouts/svmono.layout:94
 #: lib/layouts/theorems-ams-extended-bytype.module:205
@@ -11340,10 +11341,10 @@ msgstr "Bemutató"
 #: lib/layouts/beamer.layout:90 lib/layouts/beamer.layout:139
 #: lib/layouts/beamer.layout:200 lib/layouts/beamer.layout:519
 #: lib/layouts/beamer.layout:589 lib/layouts/beamer.layout:647
-#: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:893
-#: lib/layouts/beamer.layout:922 lib/layouts/beamer.layout:1245
-#: lib/layouts/beamer.layout:1270 lib/layouts/beamer.layout:1297
-#: lib/layouts/beamer.layout:1463
+#: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:895
+#: lib/layouts/beamer.layout:925 lib/layouts/beamer.layout:1249
+#: lib/layouts/beamer.layout:1274 lib/layouts/beamer.layout:1301
+#: lib/layouts/beamer.layout:1467
 #, fuzzy
 msgid "Overlay Specifications|v"
 msgstr "Kijelölés|s"
@@ -11362,9 +11363,9 @@ msgstr ""
 #: lib/layouts/beamer.layout:102 lib/layouts/beamer.layout:155
 #: lib/layouts/beamer.layout:222 lib/layouts/beamer.layout:646
 #: lib/layouts/beamer.layout:676 lib/layouts/beamer.layout:817
-#: lib/layouts/beamer.layout:892 lib/layouts/beamer.layout:921
-#: lib/layouts/beamer.layout:1244 lib/layouts/beamer.layout:1269
-#: lib/layouts/beamer.layout:1296 lib/layouts/beamer.layout:1462
+#: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:924
+#: lib/layouts/beamer.layout:1248 lib/layouts/beamer.layout:1273
+#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1466
 #: lib/layouts/powerdot.layout:305 lib/layouts/powerdot.layout:370
 #, fuzzy
 msgid "On Slide"
@@ -11495,13 +11496,13 @@ msgstr "Fólia"
 msgid "Frames"
 msgstr "Fóliák"
 
-#: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:955
-#: lib/layouts/beamer.layout:1332 lib/layouts/beamer.layout:1489
-#: lib/layouts/beamer.layout:1509 lib/layouts/beamer.layout:1529
-#: lib/layouts/beamer.layout:1549 lib/layouts/beamer.layout:1569
-#: lib/layouts/beamer.layout:1591 lib/layouts/beamer.layout:1613
-#: lib/layouts/beamer.layout:1635 lib/layouts/beamer.layout:1657
-#: lib/layouts/beamer.layout:1686 lib/layouts/pdfform.module:124
+#: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:959
+#: lib/layouts/beamer.layout:1336 lib/layouts/beamer.layout:1493
+#: lib/layouts/beamer.layout:1513 lib/layouts/beamer.layout:1533
+#: lib/layouts/beamer.layout:1553 lib/layouts/beamer.layout:1573
+#: lib/layouts/beamer.layout:1595 lib/layouts/beamer.layout:1617
+#: lib/layouts/beamer.layout:1639 lib/layouts/beamer.layout:1661
+#: lib/layouts/beamer.layout:1690 lib/layouts/pdfform.module:124
 #, fuzzy
 msgid "Action"
 msgstr "Szakasz"
@@ -11578,15 +11579,15 @@ msgid "FrameTitle"
 msgstr "Fólia alcím"
 
 #: lib/layouts/beamer.layout:648 lib/layouts/beamer.layout:678
-#: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:923
-#: lib/layouts/beamer.layout:957 lib/layouts/beamer.layout:1246
-#: lib/layouts/beamer.layout:1271 lib/layouts/beamer.layout:1298
-#: lib/layouts/beamer.layout:1334 lib/layouts/beamer.layout:1464
-#: lib/layouts/beamer.layout:1491 lib/layouts/beamer.layout:1511
-#: lib/layouts/beamer.layout:1531 lib/layouts/beamer.layout:1551
-#: lib/layouts/beamer.layout:1571 lib/layouts/beamer.layout:1593
-#: lib/layouts/beamer.layout:1615 lib/layouts/beamer.layout:1637
-#: lib/layouts/beamer.layout:1659 lib/layouts/beamer.layout:1688
+#: lib/layouts/beamer.layout:896 lib/layouts/beamer.layout:926
+#: lib/layouts/beamer.layout:961 lib/layouts/beamer.layout:1250
+#: lib/layouts/beamer.layout:1275 lib/layouts/beamer.layout:1302
+#: lib/layouts/beamer.layout:1338 lib/layouts/beamer.layout:1468
+#: lib/layouts/beamer.layout:1495 lib/layouts/beamer.layout:1515
+#: lib/layouts/beamer.layout:1535 lib/layouts/beamer.layout:1555
+#: lib/layouts/beamer.layout:1575 lib/layouts/beamer.layout:1597
+#: lib/layouts/beamer.layout:1619 lib/layouts/beamer.layout:1641
+#: lib/layouts/beamer.layout:1663 lib/layouts/beamer.layout:1692
 msgid "Specify the overlay settings (see beamer manual)"
 msgstr ""
 
@@ -11657,8 +11658,8 @@ msgid "Pause"
 msgstr "Szünet"
 
 #: lib/layouts/beamer.layout:767 lib/layouts/beamer.layout:795
-#: lib/layouts/beamer.layout:841 lib/layouts/beamer.layout:873
-#: lib/layouts/beamer.layout:902 lib/layouts/powerdot.layout:526
+#: lib/layouts/beamer.layout:841 lib/layouts/beamer.layout:875
+#: lib/layouts/beamer.layout:905 lib/layouts/powerdot.layout:526
 msgid "Overlays"
 msgstr "Átfedés"
 
@@ -11712,199 +11713,199 @@ msgstr "Átfedési terület"
 msgid "The width of the overlay area"
 msgstr "Állandó oszlopszélesség"
 
-#: lib/layouts/beamer.layout:865
+#: lib/layouts/beamer.layout:866
 #, fuzzy
 msgid "Overlay Area Height"
 msgstr "Átfedési terület"
 
-#: lib/layouts/beamer.layout:866 lib/layouts/graphicboxes.module:56
+#: lib/layouts/beamer.layout:867 lib/layouts/graphicboxes.module:56
 #: lib/layouts/moderncv.layout:288 src/frontends/qt/GuiBox.cpp:62
 msgid "Height"
 msgstr "Magasság"
 
-#: lib/layouts/beamer.layout:867
+#: lib/layouts/beamer.layout:868
 msgid "The height of the overlay area"
 msgstr ""
 
-#: lib/layouts/beamer.layout:872 lib/layouts/beamer.layout:1582
-#: lib/layouts/beamer.layout:1584 lib/layouts/powerdot.layout:674
+#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1586
+#: lib/layouts/beamer.layout:1588 lib/layouts/powerdot.layout:674
 msgid "Uncover"
 msgstr "Felfed"
 
-#: lib/layouts/beamer.layout:882
+#: lib/layouts/beamer.layout:884
 msgid "Uncovered on slides"
 msgstr "Felfedés fólián  "
 
-#: lib/layouts/beamer.layout:901 lib/layouts/beamer.layout:1560
-#: lib/layouts/beamer.layout:1562 lib/layouts/powerdot.layout:680
+#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1564
+#: lib/layouts/beamer.layout:1566 lib/layouts/powerdot.layout:680
 msgid "Only"
 msgstr "Csak"
 
-#: lib/layouts/beamer.layout:911
+#: lib/layouts/beamer.layout:914
 msgid "Only on slides"
 msgstr "Csak a fóliákon"
 
-#: lib/layouts/beamer.layout:935
+#: lib/layouts/beamer.layout:939
 msgid "Block"
 msgstr "Sorkizárt"
 
-#: lib/layouts/beamer.layout:936
+#: lib/layouts/beamer.layout:940
 msgid "Blocks"
 msgstr "Blokkok"
 
-#: lib/layouts/beamer.layout:945
+#: lib/layouts/beamer.layout:949
 #, fuzzy
 msgid "Block:"
 msgstr "Sorkizárt"
 
-#: lib/layouts/beamer.layout:956
+#: lib/layouts/beamer.layout:960
 #, fuzzy
 msgid "Action Specification|S"
 msgstr "Kijelölés|s"
 
-#: lib/layouts/beamer.layout:963
+#: lib/layouts/beamer.layout:967
 #, fuzzy
 msgid "Block Title"
 msgstr "Blokk elemek"
 
-#: lib/layouts/beamer.layout:964
+#: lib/layouts/beamer.layout:968
 msgid "Enter the block title here"
 msgstr ""
 
-#: lib/layouts/beamer.layout:979
+#: lib/layouts/beamer.layout:983
 msgid "ExampleBlock"
 msgstr "Példa-blokk"
 
-#: lib/layouts/beamer.layout:982
+#: lib/layouts/beamer.layout:986
 #, fuzzy
 msgid "Example Block:"
 msgstr "Példa-blokk"
 
-#: lib/layouts/beamer.layout:988
+#: lib/layouts/beamer.layout:992
 msgid "AlertBlock"
 msgstr "Figyelem blokk"
 
-#: lib/layouts/beamer.layout:991
+#: lib/layouts/beamer.layout:995
 #, fuzzy
 msgid "Alert Block:"
 msgstr "Figyelem blokk"
 
-#: lib/layouts/beamer.layout:1003 lib/layouts/beamer.layout:1040
-#: lib/layouts/beamer.layout:1067 lib/layouts/beamer.layout:1095
-#: lib/layouts/beamer.layout:1139 lib/layouts/beamer.layout:1162
+#: lib/layouts/beamer.layout:1007 lib/layouts/beamer.layout:1044
+#: lib/layouts/beamer.layout:1071 lib/layouts/beamer.layout:1099
+#: lib/layouts/beamer.layout:1143 lib/layouts/beamer.layout:1166
 msgid "Titling"
 msgstr "Címzés"
 
-#: lib/layouts/beamer.layout:1017
+#: lib/layouts/beamer.layout:1021
 msgid "Short title which appears in the sidebar/header"
 msgstr ""
 
-#: lib/layouts/beamer.layout:1031
+#: lib/layouts/beamer.layout:1035
 msgid "Title (Plain Frame)"
 msgstr "Cím (egyszerű fólia)"
 
-#: lib/layouts/beamer.layout:1053
+#: lib/layouts/beamer.layout:1057
 #, fuzzy
 msgid "Short Subtitle|S"
 msgstr "Rövid cím|d"
 
-#: lib/layouts/beamer.layout:1054
+#: lib/layouts/beamer.layout:1058
 msgid "Short subtitle which appears in the sidebar/header"
 msgstr ""
 
-#: lib/layouts/beamer.layout:1080
+#: lib/layouts/beamer.layout:1084
 msgid "Short author which appears in the sidebar/header"
 msgstr ""
 
-#: lib/layouts/beamer.layout:1107
+#: lib/layouts/beamer.layout:1111
 #, fuzzy
 msgid "Short Institute|S"
 msgstr "Rövid cím|d"
 
-#: lib/layouts/beamer.layout:1108
+#: lib/layouts/beamer.layout:1112
 msgid "Short institute which appears in the sidebar/header"
 msgstr ""
 
-#: lib/layouts/beamer.layout:1117
+#: lib/layouts/beamer.layout:1121
 msgid "InstituteMark"
 msgstr "IntézetJel"
 
-#: lib/layouts/beamer.layout:1151
+#: lib/layouts/beamer.layout:1155
 #, fuzzy
 msgid "Short Date|S"
 msgstr "Rövid cím|d"
 
-#: lib/layouts/beamer.layout:1152
+#: lib/layouts/beamer.layout:1156
 msgid "Short date which appears in the sidebar/header"
 msgstr ""
 
-#: lib/layouts/beamer.layout:1161 lib/layouts/beamerposter.layout:46
+#: lib/layouts/beamer.layout:1165 lib/layouts/beamerposter.layout:46
 msgid "TitleGraphic"
 msgstr "Cím grafika"
 
-#: lib/layouts/beamer.layout:1226 lib/layouts/egs.layout:105
+#: lib/layouts/beamer.layout:1230 lib/layouts/egs.layout:105
 #: lib/layouts/powerdot.layout:433 lib/layouts/stdlayouts.inc:34
 msgid "Quotation"
 msgstr "Idézet (hosszú)"
 
-#: lib/layouts/beamer.layout:1253 lib/layouts/egs.layout:124
+#: lib/layouts/beamer.layout:1257 lib/layouts/egs.layout:124
 #: lib/layouts/moderncv.layout:305 lib/layouts/powerdot.layout:455
 #: lib/layouts/stdlayouts.inc:12
 msgid "Quote"
 msgstr "Idézet"
 
-#: lib/layouts/beamer.layout:1278 lib/layouts/egs.layout:285
+#: lib/layouts/beamer.layout:1282 lib/layouts/egs.layout:285
 #: lib/layouts/powerdot.layout:475 lib/layouts/stdlayouts.inc:45
 msgid "Verse"
 msgstr "Vers"
 
-#: lib/layouts/beamer.layout:1320 lib/layouts/foils.layout:341
+#: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
 #: lib/layouts/theorems-starred.inc:83
 msgid "Corollary."
 msgstr "Következmény."
 
-#: lib/layouts/beamer.layout:1333 lib/layouts/beamer.layout:1490
-#: lib/layouts/beamer.layout:1510 lib/layouts/beamer.layout:1530
-#: lib/layouts/beamer.layout:1550 lib/layouts/beamer.layout:1570
-#: lib/layouts/beamer.layout:1592 lib/layouts/beamer.layout:1614
-#: lib/layouts/beamer.layout:1636 lib/layouts/beamer.layout:1658
-#: lib/layouts/beamer.layout:1687
+#: lib/layouts/beamer.layout:1337 lib/layouts/beamer.layout:1494
+#: lib/layouts/beamer.layout:1514 lib/layouts/beamer.layout:1534
+#: lib/layouts/beamer.layout:1554 lib/layouts/beamer.layout:1574
+#: lib/layouts/beamer.layout:1596 lib/layouts/beamer.layout:1618
+#: lib/layouts/beamer.layout:1640 lib/layouts/beamer.layout:1662
+#: lib/layouts/beamer.layout:1691
 #, fuzzy
 msgid "Action Specifications|S"
 msgstr "Kijelölés|s"
 
-#: lib/layouts/beamer.layout:1351 lib/layouts/foils.layout:355
+#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
 #: lib/layouts/theorems-starred.inc:189
 msgid "Definition."
 msgstr "Definíció."
 
-#: lib/layouts/beamer.layout:1354 lib/layouts/theorems-ams-bytype.inc:219
+#: lib/layouts/beamer.layout:1358 lib/layouts/theorems-ams-bytype.inc:219
 #: lib/layouts/theorems-ams-chap-bytype.inc:268
 #: lib/layouts/theorems-ams.inc:223 lib/layouts/theorems-bytype.inc:213
 #: lib/layouts/theorems.inc:224
 msgid "Definitions"
 msgstr "Definíciók"
 
-#: lib/layouts/beamer.layout:1357
+#: lib/layouts/beamer.layout:1361
 msgid "Definitions."
 msgstr "Definíciók."
 
-#: lib/layouts/beamer.layout:1363 lib/layouts/theorems-starred.inc:218
+#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:218
 msgid "Example."
 msgstr "Példa."
 
-#: lib/layouts/beamer.layout:1370 lib/layouts/theorems-ams-bytype.inc:243
+#: lib/layouts/beamer.layout:1374 lib/layouts/theorems-ams-bytype.inc:243
 #: lib/layouts/theorems-ams-chap-bytype.inc:293
 #: lib/layouts/theorems-ams.inc:247 lib/layouts/theorems-bytype.inc:237
 #: lib/layouts/theorems.inc:248
 msgid "Examples"
 msgstr "Példák"
 
-#: lib/layouts/beamer.layout:1373
+#: lib/layouts/beamer.layout:1377
 msgid "Examples."
 msgstr "Példák."
 
-#: lib/layouts/beamer.layout:1376 lib/layouts/econsocart.layout:204
+#: lib/layouts/beamer.layout:1380 lib/layouts/econsocart.layout:204
 #: lib/layouts/theorems-ams-bytype.inc:179
 #: lib/layouts/theorems-ams-bytype.inc:185
 #: lib/layouts/theorems-ams-bytype.inc:189
@@ -11930,50 +11931,50 @@ msgstr "Példák."
 msgid "Fact"
 msgstr "Tény"
 
-#: lib/layouts/beamer.layout:1379 lib/layouts/theorems-starred.inc:167
+#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:167
 msgid "Fact."
 msgstr "Tény."
 
-#: lib/layouts/beamer.layout:1385 lib/layouts/foils.layout:334
+#: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
 #: lib/layouts/theorems-starred.inc:104
 msgid "Lemma."
 msgstr "Segédtétel."
 
-#: lib/layouts/beamer.layout:1397 lib/layouts/foils.layout:327
+#: lib/layouts/beamer.layout:1401 lib/layouts/foils.layout:327
 #: lib/layouts/theorems-named.module:18 lib/layouts/theorems-starred.inc:35
 msgid "Theorem."
 msgstr "Tétel."
 
-#: lib/layouts/beamer.layout:1405 lib/layouts/egs.layout:738
+#: lib/layouts/beamer.layout:1409 lib/layouts/egs.layout:738
 #: lib/layouts/lyxmacros.inc:12
 msgid "LyX-Code"
 msgstr "LyX-kód"
 
-#: lib/layouts/beamer.layout:1442
+#: lib/layouts/beamer.layout:1446
 msgid "NoteItem"
 msgstr "Megjegyzés elem"
 
-#: lib/layouts/beamer.layout:1480 lib/layouts/beamer.layout:1482
+#: lib/layouts/beamer.layout:1484 lib/layouts/beamer.layout:1486
 #: src/FontInfo.cpp:48 src/frontends/qt/GuiCharacter.cpp:106
 #: src/frontends/qt/GuiIndex.cpp:45
 msgid "Bold"
 msgstr "Félkövér"
 
-#: lib/layouts/beamer.layout:1500 lib/layouts/econsocart.layout:136
+#: lib/layouts/beamer.layout:1504 lib/layouts/econsocart.layout:136
 #: lib/layouts/ectaart.layout:178
 msgid "Emphasize"
 msgstr "Kiemelés"
 
-#: lib/layouts/beamer.layout:1502
+#: lib/layouts/beamer.layout:1506
 #, fuzzy
 msgid "Emph."
 msgstr "Kiemelés (dőlt)"
 
-#: lib/layouts/beamer.layout:1520 lib/layouts/beamer.layout:1522
+#: lib/layouts/beamer.layout:1524 lib/layouts/beamer.layout:1526
 msgid "Alert"
 msgstr "Figyelem"
 
-#: lib/layouts/beamer.layout:1540 lib/layouts/beamer.layout:1542
+#: lib/layouts/beamer.layout:1544 lib/layouts/beamer.layout:1546
 #: lib/layouts/jlreq-book.layout:25 lib/layouts/jlreq-book.layout:52
 #: lib/layouts/jlreq-book.layout:59 lib/layouts/sn-jnl.layout:243
 #: lib/layouts/svcommon.inc:73 lib/layouts/svcommon.inc:100
@@ -11981,123 +11982,123 @@ msgstr "Figyelem"
 msgid "Structure"
 msgstr "Struktúra"
 
-#: lib/layouts/beamer.layout:1604 lib/layouts/beamer.layout:1606
+#: lib/layouts/beamer.layout:1608 lib/layouts/beamer.layout:1610
 #: lib/layouts/powerdot.layout:658
 msgid "Visible"
 msgstr "Látható"
 
-#: lib/layouts/beamer.layout:1626 lib/layouts/beamer.layout:1628
+#: lib/layouts/beamer.layout:1630 lib/layouts/beamer.layout:1632
 msgid "Invisible"
 msgstr "Láthatatlan"
 
-#: lib/layouts/beamer.layout:1648 lib/layouts/beamer.layout:1650
+#: lib/layouts/beamer.layout:1652 lib/layouts/beamer.layout:1654
 #, fuzzy
 msgid "Alternative"
 msgstr "Alternatív &nyelv:"
 
-#: lib/layouts/beamer.layout:1666
+#: lib/layouts/beamer.layout:1670
 #, fuzzy
 msgid "Default Text"
 msgstr "Alapérték|t"
 
-#: lib/layouts/beamer.layout:1667
+#: lib/layouts/beamer.layout:1671
 #, fuzzy
 msgid "Enter the default text here"
 msgstr "Az alapértelmezett nyomtató neve"
 
-#: lib/layouts/beamer.layout:1676
+#: lib/layouts/beamer.layout:1680
 #, fuzzy
 msgid "Beamer Note"
 msgstr "Új megjegyzés:"
 
-#: lib/layouts/beamer.layout:1694
+#: lib/layouts/beamer.layout:1698
 #, fuzzy
 msgid "Note Options"
 msgstr "Képlet beállítások"
 
-#: lib/layouts/beamer.layout:1695
+#: lib/layouts/beamer.layout:1699
 msgid "Specifiy note options (see beamer manual)"
 msgstr ""
 
-#: lib/layouts/beamer.layout:1700
+#: lib/layouts/beamer.layout:1704
 #, fuzzy
 msgid "ArticleMode"
 msgstr "Cikk"
 
-#: lib/layouts/beamer.layout:1706
+#: lib/layouts/beamer.layout:1710
 msgid "Article"
 msgstr "Cikk"
 
-#: lib/layouts/beamer.layout:1712
+#: lib/layouts/beamer.layout:1716
 #, fuzzy
 msgid "PresentationMode"
 msgstr "Bemutató"
 
-#: lib/layouts/beamer.layout:1718
+#: lib/layouts/beamer.layout:1722
 msgid "Presentation"
 msgstr "Bemutató"
 
-#: lib/layouts/beamer.layout:1733 lib/layouts/powerdot.layout:560
+#: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #, fuzzy
 msgid "Sub-Table"
 msgstr "Táblázat"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Table ##"
 msgstr "Táblázat"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "table ##"
 msgstr "Táblázat"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Tables ##"
 msgstr "Táblázat"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "tables ##"
 msgstr "Táblázat"
 
-#: lib/layouts/beamer.layout:1747 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
 #: lib/layouts/stdfloats.inc:29
 msgid "Figure"
 msgstr "Ábra"
 
-#: lib/layouts/beamer.layout:1747 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
 #, fuzzy
 msgid "Sub-Figure"
 msgstr "&Részábra"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figure ##"
 msgstr "Ábra"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figure ##"
 msgstr "Ábra"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figures ##"
 msgstr "Ábra"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figures ##"
@@ -13834,7 +13835,7 @@ msgstr "Végjegyzet"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/endnotes.module:29
 #: lib/layouts/enotez.module:16 lib/layouts/enotez.module:29
-#: lib/layouts/jlreq-common.inc:139 lib/layouts/memoir.layout:310
+#: lib/layouts/jlreq-common.inc:123 lib/layouts/memoir.layout:310
 #: lib/layouts/memoir.layout:323
 #, fuzzy
 msgid "Endnote ##"
@@ -13860,7 +13861,7 @@ msgstr "Végjegyzet"
 
 #: lib/layouts/endnotes.module:19 lib/layouts/enotez.module:19
 #: lib/layouts/foottoend.module:16 lib/layouts/foottoenotez.module:17
-#: lib/layouts/jlreq-common.inc:133 lib/layouts/memoir.layout:313
+#: lib/layouts/jlreq-common.inc:117 lib/layouts/memoir.layout:313
 msgid "Endnote"
 msgstr "Végjegyzet"
 
@@ -16174,6 +16175,11 @@ msgstr ""
 msgid "Japanese Article (JLReq Class)"
 msgstr "Kínai (tradícionális) (EUC-TW)"
 
+#: lib/layouts/jlreq-article.layout:20 lib/layouts/jlreq-report.layout:20
+#, fuzzy
+msgid "Abstract over Columns"
+msgstr "Oszlopok száma"
+
 #: lib/layouts/jlreq-book.layout:3
 #, fuzzy
 msgid "Japanese Book (JLReq Class)"
@@ -16251,80 +16257,75 @@ msgstr "Az eredményben a kép szélessége"
 msgid "Subtitle of the subsubsection"
 msgstr "\\alph{subsubsection}."
 
-#: lib/layouts/jlreq-common.inc:95
-#, fuzzy
-msgid "Abstract over Columns"
-msgstr "Oszlopok száma"
-
-#: lib/layouts/jlreq-common.inc:111 lib/layouts/jlreq-common.inc:117
+#: lib/layouts/jlreq-common.inc:95 lib/layouts/jlreq-common.inc:101
 msgid "JLReq Setup"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:174 lib/layouts/jlreq-common.inc:177
+#: lib/layouts/jlreq-common.inc:158 lib/layouts/jlreq-common.inc:161
 #: lib/layouts/tufte-book.layout:27 lib/layouts/tufte-book.layout:159
 msgid "Sidenote"
 msgstr "Oldaljegyzet"
 
-#: lib/layouts/jlreq-common.inc:205
+#: lib/layouts/jlreq-common.inc:189
 #, fuzzy
 msgid "Endnote contents"
 msgstr "Tartalomjegyzék"
 
-#: lib/layouts/jlreq-common.inc:206
+#: lib/layouts/jlreq-common.inc:190
 msgid ""
 "Contents of the sidenote. Only makes sense when "
 "\\jlreqsetup{sidenote_type=symbol} is specified in the preamble."
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:213 lib/layouts/jlreq-common.inc:216
+#: lib/layouts/jlreq-common.inc:197 lib/layouts/jlreq-common.inc:200
 msgid "Warichu"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:244 lib/layouts/jlreq-common.inc:247
+#: lib/layouts/jlreq-common.inc:228 lib/layouts/jlreq-common.inc:231
 msgid "Warichu*"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:281 lib/layouts/jlreq-common.inc:285
+#: lib/layouts/jlreq-common.inc:265 lib/layouts/jlreq-common.inc:269
 msgid "Tatechuyoko"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:289 lib/layouts/jlreq-common.inc:292
+#: lib/layouts/jlreq-common.inc:273 lib/layouts/jlreq-common.inc:276
 msgid "Jidori"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:294
+#: lib/layouts/jlreq-common.inc:278
 msgid "Length"
 msgstr "Egyedi méret"
 
-#: lib/layouts/jlreq-common.inc:295
+#: lib/layouts/jlreq-common.inc:279
 #, fuzzy
 msgid "Jidori Length|L"
 msgstr "Egyedi hossz|h"
 
-#: lib/layouts/jlreq-common.inc:296
+#: lib/layouts/jlreq-common.inc:280
 msgid "Length of Jidori. Contents is fit to this length."
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:302 lib/layouts/jlreq-common.inc:305
+#: lib/layouts/jlreq-common.inc:286 lib/layouts/jlreq-common.inc:289
 msgid "Akigumi"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:306
+#: lib/layouts/jlreq-common.inc:290
 #, fuzzy
 msgid "Akigumi (LuaLaTeX)"
 msgstr "PDF (LuaTeX)"
 
-#: lib/layouts/jlreq-common.inc:308
+#: lib/layouts/jlreq-common.inc:292
 #, fuzzy
 msgid "Char Space"
 msgstr "Négyszeres köz"
 
-#: lib/layouts/jlreq-common.inc:309
+#: lib/layouts/jlreq-common.inc:293
 #, fuzzy
 msgid "Char Space|D"
 msgstr "Keskeny köz|K"
 
-#: lib/layouts/jlreq-common.inc:310
+#: lib/layouts/jlreq-common.inc:294
 msgid "Distance between chars is set to this length."
 msgstr ""
 
@@ -26647,17 +26648,17 @@ msgid "Copy as Reference|R"
 msgstr "Hivatkozásként másol|H"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4985 src/mathed/InsetMathNest.cpp:870
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4994 src/mathed/InsetMathNest.cpp:870
 msgid "Cut"
 msgstr "Kivágás"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2663
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2664
 msgid "Copy"
 msgstr "Másolás"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4930
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4939
 #: src/frontends/qt/GuiToolbar.cpp:470 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
@@ -34499,15 +34500,15 @@ msgstr "HTML (MS Word)"
 msgid "LyXBlogger"
 msgstr "LyXBlogger"
 
-#: lib/configure.py:1255 lib/examples/Articles:0
+#: lib/configure.py:1259 lib/examples/Articles:0
 msgid "Gnuplot"
 msgstr ""
 
-#: lib/configure.py:1362
+#: lib/configure.py:1366
 msgid "LyX Archive (zip)"
 msgstr "LyX archívum (zip)"
 
-#: lib/configure.py:1365
+#: lib/configure.py:1369
 msgid "LyX Archive (tar.gz)"
 msgstr "LyX archívum (tar.gz)"
 
@@ -34538,6 +34539,20 @@ msgstr "Külső anyag"
 
 #: lib/examples/Articles:0
 #, fuzzy
+msgid "Computer Algebra Systems"
+msgstr "Számítógépes algebrai rendszer használata|h"
+
+#: lib/examples/Articles:0
+msgid "Feynman Diagrams"
+msgstr ""
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "Instant Preview"
+msgstr "Azo&nnali előnézet:"
+
+#: lib/examples/Articles:0
+#, fuzzy
 msgid "Itemize Bullets"
 msgstr "Felsorolás"
 
@@ -34547,12 +34562,9 @@ msgid "Minted File Listing"
 msgstr "&Beágyazott forráskód"
 
 #: lib/examples/Articles:0
-msgid "XY-Pic"
-msgstr ""
-
-#: lib/examples/Articles:0
-msgid "Feynman Diagrams"
-msgstr ""
+#, fuzzy
+msgid "Minted Listings"
+msgstr "Forráskódok listája"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34560,19 +34572,8 @@ msgid "XY-Figure"
 msgstr "Ábra"
 
 #: lib/examples/Articles:0
-#, fuzzy
-msgid "Minted Listings"
-msgstr "Forráskódok listája"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Computer Algebra Systems"
-msgstr "Számítógépes algebrai rendszer használata|h"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Instant Preview"
-msgstr "Azo&nnali előnézet:"
+msgid "XY-Pic"
+msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34589,13 +34590,13 @@ msgid "Mixing Japanese with other Languages (with CJKutf8)"
 msgstr ""
 
 #: lib/examples/Articles:0
+msgid "Mixing Japanese with other Languages (with platex)"
+msgstr ""
+
+#: lib/examples/Articles:0
 #, fuzzy
 msgid "Writing Armenian"
 msgstr "Örmény"
-
-#: lib/examples/Articles:0
-msgid "Mixing Japanese with other Languages (with platex)"
-msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34618,6 +34619,10 @@ msgid "Serial Letter 3"
 msgstr "Levél"
 
 #: lib/examples/Articles:0
+msgid "Hazard and Precautionary Statements"
+msgstr ""
+
+#: lib/examples/Articles:0
 #, fuzzy
 msgid "LilyPond Book"
 msgstr "LilyPond"
@@ -34628,17 +34633,13 @@ msgid "Multilingual Captions"
 msgstr "Tovább&i opciók"
 
 #: lib/examples/Articles:0
-msgid "Hazard and Precautionary Statements"
-msgstr ""
+#, fuzzy
+msgid "Noweb2LyX"
+msgstr "NoWeb"
 
 #: lib/examples/Articles:0
 msgid "Noweb Listerrors"
 msgstr ""
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Noweb2LyX"
-msgstr "NoWeb"
 
 #: lib/examples/Articles:0 src/frontends/qt/GuiDocument.cpp:1900
 msgid "Modules"
@@ -34646,8 +34647,8 @@ msgstr "Modulok"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Foils Landslide"
-msgstr "Fekvőfólia"
+msgid "Beamer (Complex)"
+msgstr "Új megjegyzés:"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34656,8 +34657,8 @@ msgstr "Fólia fej"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Beamer (Complex)"
-msgstr "Új megjegyzés:"
+msgid "Foils Landslide"
+msgstr "Fekvőfólia"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34670,8 +34671,13 @@ msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Mathematical Monthly"
-msgstr "Matematikai szimbólumok"
+msgid "Hebrew Article (KOMA-Script)"
+msgstr "Beamer Article (KOMA-Script)"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "IEEE Transactions Conference"
+msgstr "Átmenet"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34680,8 +34686,8 @@ msgstr "Átmenet"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "IEEE Transactions Conference"
-msgstr "Átmenet"
+msgid "Mathematical Monthly"
+msgstr "Matematikai szimbólumok"
 
 #: lib/examples/Articles:0
 msgid "Springers Global Journal Template (V. 3)"
@@ -34689,8 +34695,13 @@ msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Hebrew Article (KOMA-Script)"
-msgstr "Beamer Article (KOMA-Script)"
+msgid "00 Main File"
+msgstr "Hiányzó fájl"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "01 Dedication"
+msgstr "Ajánlás"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34699,13 +34710,8 @@ msgstr "Előszó"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "07 Part"
-msgstr "Rész"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "10 Glossary"
-msgstr "Szójegyzék"
+msgid "03 Preface"
+msgstr "Előszó"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34713,8 +34719,18 @@ msgid "04 Acknowledgements"
 msgstr "Köszönetnyilvánítások"
 
 #: lib/examples/Articles:0
+#, fuzzy
+msgid "05 Contributor List"
+msgstr "Közreműködők listája"
+
+#: lib/examples/Articles:0
 msgid "06 Acronym"
 msgstr ""
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "07 Part"
+msgstr "Rész"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34728,33 +34744,17 @@ msgstr "Függelék"
 
 #: lib/examples/Articles:0
 #, fuzzy
+msgid "10 Glossary"
+msgstr "Szójegyzék"
+
+#: lib/examples/Articles:0
+#, fuzzy
 msgid "11 References"
 msgstr "Hivatkozások"
 
 #: lib/examples/Articles:0
-#, fuzzy
-msgid "05 Contributor List"
-msgstr "Közreműködők listája"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "01 Dedication"
-msgstr "Ajánlás"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "00 Main File"
-msgstr "Hiányzó fájl"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "03 Preface"
-msgstr "Előszó"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "10 Solutions"
-msgstr "Megoldás"
+msgid "05 Acronym"
+msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34772,13 +34772,14 @@ msgid "08 Appendix"
 msgstr "Függelék"
 
 #: lib/examples/Articles:0
-msgid "05 Acronym"
-msgstr ""
-
-#: lib/examples/Articles:0
 #, fuzzy
 msgid "09 Glossary"
 msgstr "Szójegyzék"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "10 Solutions"
+msgstr "Megoldás"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34787,13 +34788,13 @@ msgstr "Amerikai"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Simple"
-msgstr "Szimpla keret|S"
+msgid "Colored"
+msgstr "Színes"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Colored"
-msgstr "Színes"
+msgid "Simple"
+msgstr "Szimpla keret|S"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34820,7 +34821,7 @@ msgid "Theses"
 msgstr "Szótár"
 
 #: lib/examples/Articles:0
-msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
+msgid "Japanese Article (Standard Class for LuaTeX%2C vertical Writing)"
 msgstr ""
 
 #: lib/examples/Articles:0
@@ -34829,7 +34830,7 @@ msgid "Japanese Book (Standard Class for LuaTeX%2C vertical Writing)"
 msgstr "Japán (CJK)"
 
 #: lib/examples/Articles:0
-msgid "Japanese Article (Standard Class for LuaTeX%2C vertical Writing)"
+msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
 msgstr ""
 
 #: lib/tabletemplates/Formal_with_Footline.lyx:0
@@ -35780,7 +35781,7 @@ msgstr ""
 "kimenet elkészítésére, hacsak kijavítja a szövegosztályt, a dokumentum "
 "beállítások dialógusablakban."
 
-#: src/BufferParams.cpp:3175 src/BufferView.cpp:1549 src/BufferView.cpp:1581
+#: src/BufferParams.cpp:3175 src/BufferView.cpp:1550 src/BufferView.cpp:1582
 msgid "Could not load class"
 msgstr "Osztály nem tölthető be"
 
@@ -35829,166 +35830,166 @@ msgstr "Nincs több betét"
 msgid "Save bookmark"
 msgstr "Könyvjelző mentése"
 
-#: src/BufferView.cpp:1222
+#: src/BufferView.cpp:1223
 msgid "Document is read-only"
 msgstr "Csak olvasható dokumentum"
 
-#: src/BufferView.cpp:1224
+#: src/BufferView.cpp:1225
 #, fuzzy
 msgid "Document has been modified externally"
 msgstr "Fájl szerkesztése külsőleg"
 
-#: src/BufferView.cpp:1233 src/insets/InsetTabular.cpp:4871
+#: src/BufferView.cpp:1234 src/insets/InsetTabular.cpp:4871
 msgid "This portion of the document is deleted."
 msgstr "A dokumentum ezen része törölve lett."
 
-#: src/BufferView.cpp:1276 src/BufferView.cpp:2648
+#: src/BufferView.cpp:1277 src/BufferView.cpp:2649
 #: src/frontends/qt/GuiView.cpp:4794 src/frontends/qt/GuiView.cpp:4891
 msgid "Absolute filename expected."
 msgstr "abszolút fájlnevet vártam."
 
-#: src/BufferView.cpp:1547 src/BufferView.cpp:1579
+#: src/BufferView.cpp:1548 src/BufferView.cpp:1580
 #, fuzzy, c-format
 msgid "The document class `%1$s' could not be loaded."
 msgstr "A %1$s dokumentum-osztályt nem lehet betölteni."
 
-#: src/BufferView.cpp:1605
+#: src/BufferView.cpp:1606
 msgid "No further undo information"
 msgstr "Nincs több visszavonás"
 
-#: src/BufferView.cpp:1626
+#: src/BufferView.cpp:1627
 msgid "No further redo information"
 msgstr "Minden visszavonás semlegesítve"
 
-#: src/BufferView.cpp:1888 src/BufferView.cpp:1903 src/BufferView.cpp:1936
+#: src/BufferView.cpp:1889 src/BufferView.cpp:1904 src/BufferView.cpp:1937
 #, fuzzy
 msgid "Search string not found!"
 msgstr "Nem találtam meg a szöveget."
 
-#: src/BufferView.cpp:1958 src/lyxfind.cpp:356
+#: src/BufferView.cpp:1959 src/lyxfind.cpp:356
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
 msgstr ""
 
-#: src/BufferView.cpp:1960 src/BufferView.cpp:1971
+#: src/BufferView.cpp:1961 src/BufferView.cpp:1972
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:361
 msgid "Wrap search?"
 msgstr ""
 
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&Yes"
 msgstr "&Igen"
 
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&No"
 msgstr "&Nem"
 
-#: src/BufferView.cpp:1969 src/lyxfind.cpp:359
+#: src/BufferView.cpp:1970 src/lyxfind.cpp:359
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
 msgstr ""
 
-#: src/BufferView.cpp:2078
+#: src/BufferView.cpp:2079
 msgid "Mark off"
 msgstr "Jel ki"
 
-#: src/BufferView.cpp:2084
+#: src/BufferView.cpp:2085
 msgid "Mark on"
 msgstr "Jel be"
 
-#: src/BufferView.cpp:2091
+#: src/BufferView.cpp:2092
 msgid "Mark removed"
 msgstr "Jel eltávolítva"
 
-#: src/BufferView.cpp:2094
+#: src/BufferView.cpp:2095
 msgid "Mark set"
 msgstr "Jel beállítva"
 
-#: src/BufferView.cpp:2197
+#: src/BufferView.cpp:2198
 msgid "Statistics for the selection:"
 msgstr "Statisztika a kijelölésre:"
 
-#: src/BufferView.cpp:2199
+#: src/BufferView.cpp:2200
 msgid "Statistics for the document:"
 msgstr "Dokumentum statisztikája:"
 
-#: src/BufferView.cpp:2202
+#: src/BufferView.cpp:2203
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d szó"
 
-#: src/BufferView.cpp:2204
+#: src/BufferView.cpp:2205
 msgid "One word"
 msgstr "Egy szó"
 
-#: src/BufferView.cpp:2207
+#: src/BufferView.cpp:2208
 #, fuzzy, c-format
 msgid "%1$d characters"
 msgstr "kódolhatatlan jel"
 
-#: src/BufferView.cpp:2209
+#: src/BufferView.cpp:2210
 #, fuzzy
 msgid "One character"
 msgstr "kódolhatatlan jel"
 
-#: src/BufferView.cpp:2212
+#: src/BufferView.cpp:2213
 #, fuzzy, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d karakter (szóközökkel)"
 
-#: src/BufferView.cpp:2214
+#: src/BufferView.cpp:2215
 #, fuzzy
 msgid "One character (no blanks)"
 msgstr "Egy karakter (szóközökkel)"
 
-#: src/BufferView.cpp:2216
+#: src/BufferView.cpp:2217
 msgid "Statistics"
 msgstr "Statisztika"
 
-#: src/BufferView.cpp:2484
+#: src/BufferView.cpp:2485
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr ""
 
-#: src/BufferView.cpp:2486
+#: src/BufferView.cpp:2487
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr ""
 
-#: src/BufferView.cpp:2494
+#: src/BufferView.cpp:2495
 msgid "Branch name"
 msgstr "Változatnév"
 
-#: src/BufferView.cpp:2501 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2502 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr "Változat már létezik"
 
-#: src/BufferView.cpp:3468
+#: src/BufferView.cpp:3469
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Dokumentum beszúrása %1$s..."
 
-#: src/BufferView.cpp:3485
+#: src/BufferView.cpp:3486
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Dokumentum: %1$s beszúrása megtörtént."
 
-#: src/BufferView.cpp:3487
+#: src/BufferView.cpp:3488
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "Nem tudom beszúrni a dokumentumot %1$s"
 
-#: src/BufferView.cpp:3992
+#: src/BufferView.cpp:4012
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -35999,11 +36000,11 @@ msgstr ""
 "nem olvasható,\n"
 "%2$s hiba miatt"
 
-#: src/BufferView.cpp:3994
+#: src/BufferView.cpp:4014
 msgid "Could not read file"
 msgstr "A fájl nem olvasható"
 
-#: src/BufferView.cpp:4001
+#: src/BufferView.cpp:4021
 #, c-format
 msgid ""
 "%1$s\n"
@@ -36012,17 +36013,17 @@ msgstr ""
 "%1$s\n"
 " nem olvasható.."
 
-#: src/BufferView.cpp:4002 src/frontends/qt/qt_helpers.cpp:323
+#: src/BufferView.cpp:4022 src/frontends/qt/qt_helpers.cpp:323
 #: src/frontends/qt/qt_helpers.cpp:330 src/frontends/qt/qt_helpers.cpp:396
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "A fájl nem nyitható meg"
 
-#: src/BufferView.cpp:4009
+#: src/BufferView.cpp:4029
 msgid "Reading not UTF-8 encoded file"
 msgstr "Nem UTF-8 kódolású fájl olvasása"
 
-#: src/BufferView.cpp:4010
+#: src/BufferView.cpp:4030
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -36814,15 +36815,15 @@ msgstr "A kimenet üres"
 msgid "No output file was generated."
 msgstr "Az eredmény fájl üres!"
 
-#: src/Cursor.cpp:418 src/Text.cpp:2209
+#: src/Cursor.cpp:418 src/Text.cpp:2218
 msgid ", Inset: "
 msgstr ", Betét: "
 
-#: src/Cursor.cpp:419 src/Text.cpp:2211
+#: src/Cursor.cpp:419 src/Text.cpp:2220
 msgid ", Cell: "
 msgstr ""
 
-#: src/Cursor.cpp:420 src/Text.cpp:2214
+#: src/Cursor.cpp:420 src/Text.cpp:2223
 msgid ", Position: "
 msgstr ", Pozíció: "
 
@@ -38184,154 +38185,154 @@ msgstr ""
 msgid "Unknown token"
 msgstr "Ismeretlen szimbólum"
 
-#: src/Text.cpp:993
+#: src/Text.cpp:1002
 msgid ""
 "You cannot insert a space at the beginning of a paragraph. Please read the "
 "Tutorial."
 msgstr "Bekezdés nem kezdődhet szóközzel. Kérem, olvassa el a Tankönyvet."
 
-#: src/Text.cpp:1002
+#: src/Text.cpp:1011
 msgid "You cannot type two spaces this way. Please read the Tutorial."
 msgstr ""
 "Két szóközt így nem üthet egymás mellé. Kérem, olvassa el a Tankönyvet."
 
-#: src/Text.cpp:1013
+#: src/Text.cpp:1022
 msgid "Character is uncodable in this verbatim context."
 msgstr ""
 
-#: src/Text.cpp:2154
+#: src/Text.cpp:2163
 msgid "[Change Tracking] "
 msgstr "[Változás követés]"
 
-#: src/Text.cpp:2162
+#: src/Text.cpp:2171
 #, c-format
 msgid "Changed by %1$s[[author]] on %2$s[[date]]. "
 msgstr ""
 
-#: src/Text.cpp:2172 src/mathed/InsetMathFont.cpp:214
+#: src/Text.cpp:2181 src/mathed/InsetMathFont.cpp:214
 #: src/mathed/InsetMathFontOld.cpp:111
 #, c-format
 msgid "Font: %1$s"
 msgstr "Betűkészlet: %1$s"
 
-#: src/Text.cpp:2177
+#: src/Text.cpp:2186
 #, c-format
 msgid ", Depth: %1$d"
 msgstr ", Mélység: %1$d"
 
-#: src/Text.cpp:2183
+#: src/Text.cpp:2192
 msgid ", Spacing: "
 msgstr ", sorköz: "
 
-#: src/Text.cpp:2189 src/frontends/qt/GuiDocument.cpp:923
+#: src/Text.cpp:2198 src/frontends/qt/GuiDocument.cpp:923
 msgid "OneHalf"
 msgstr "Másfél"
 
-#: src/Text.cpp:2195
+#: src/Text.cpp:2204
 msgid "Other ("
 msgstr "Egyéb ("
 
-#: src/Text.cpp:2206
+#: src/Text.cpp:2215
 #, fuzzy
 msgid ", Style: "
 msgstr "Betűméret"
 
-#: src/Text.cpp:2212
+#: src/Text.cpp:2221
 msgid ", Paragraph: "
 msgstr ", Bekezdés: "
 
-#: src/Text.cpp:2213
+#: src/Text.cpp:2222
 msgid ", Id: "
 msgstr ", Azon.: "
 
-#: src/Text.cpp:2223
+#: src/Text.cpp:2232
 msgid ", Char: 0x"
 msgstr ", Betű: 0x"
 
-#: src/Text.cpp:2225
+#: src/Text.cpp:2234
 msgid ", Boundary: "
 msgstr ", Határ: "
 
-#: src/Text.cpp:2838
+#: src/Text.cpp:2847
 msgid "No font change defined."
 msgstr "Nincs betűkészlet váltás megadva."
 
-#: src/Text.cpp:3515
+#: src/Text.cpp:3524
 msgid "Math editor mode"
 msgstr "Képletszerkesztő mód"
 
-#: src/Text.cpp:3517
+#: src/Text.cpp:3526
 msgid "No valid math formula"
 msgstr "Nincs érvényes képlet formula"
 
-#: src/Text.cpp:3525 src/mathed/InsetMathNest.cpp:1351
+#: src/Text.cpp:3534 src/mathed/InsetMathNest.cpp:1351
 #, fuzzy
 msgid "Already in regular expression mode"
 msgstr "Reguláris kifejez&és"
 
-#: src/Text.cpp:3538
+#: src/Text.cpp:3547
 #, fuzzy
 msgid "Regexp editor mode"
 msgstr "Képletszerkesztő mód"
 
-#: src/Text.cpp:3952
+#: src/Text.cpp:3961
 msgid "Action flattens document structure"
 msgstr ""
 
-#: src/Text.cpp:3953
+#: src/Text.cpp:3962
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
 "heading level. Continue still?"
 msgstr ""
 
-#: src/Text.cpp:3958
+#: src/Text.cpp:3967
 msgid "&Yes, continue nonetheless"
 msgstr ""
 
-#: src/Text.cpp:3959
+#: src/Text.cpp:3968
 msgid "&No, quit operation"
 msgstr ""
 
-#: src/Text.cpp:5019
+#: src/Text.cpp:5028
 msgid "Layout "
 msgstr "Elrendezés "
 
-#: src/Text.cpp:5020 src/Text.cpp:5569
+#: src/Text.cpp:5029 src/Text.cpp:5586
 msgid " not known"
 msgstr " ismeretlen"
 
-#: src/Text.cpp:5568
+#: src/Text.cpp:5585
 #, fuzzy
 msgid "Table Style "
 msgstr "Táblázat jegyzet"
 
-#: src/Text.cpp:5768 src/frontends/qt/GuiApplication.cpp:1907
+#: src/Text.cpp:5785 src/frontends/qt/GuiApplication.cpp:1903
 msgid "Missing argument"
 msgstr "Hiányzó paraméter"
 
-#: src/Text.cpp:5935
+#: src/Text.cpp:5952
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr ""
 
-#: src/Text.cpp:5939
+#: src/Text.cpp:5956
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr ""
 
-#: src/Text.cpp:5944 src/Text.cpp:5958
+#: src/Text.cpp:5961 src/Text.cpp:5975
 #, fuzzy, c-format
 msgid "Text properties applied: %1$s"
 msgstr "Szöveg tulajdonságok"
 
-#: src/Text.cpp:5960
+#: src/Text.cpp:5977
 msgid "Invalid argument of textstyle-update"
 msgstr ""
 
-#: src/Text.cpp:6117
+#: src/Text.cpp:6134
 msgid "Path to thesaurus directory not set!"
 msgstr ""
 
-#: src/Text.cpp:6118
+#: src/Text.cpp:6135
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -38339,7 +38340,7 @@ msgid ""
 "instructions."
 msgstr ""
 
-#: src/Text.cpp:6244 src/Text.cpp:6255
+#: src/Text.cpp:6261 src/Text.cpp:6272
 msgid "Paragraph layout set"
 msgstr "Bekezdés kinézetének beállítása"
 
@@ -38851,7 +38852,7 @@ msgid "This tab contains invalid input. Please fix!"
 msgstr ""
 
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2026 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2022 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "Mégse"
@@ -39204,73 +39205,78 @@ msgstr ""
 "Újra kell indítania a LyX-et az új beállítások\n"
 "használatba vételéhez."
 
-#: src/frontends/qt/GuiApplication.cpp:1824
+#: src/frontends/qt/GuiApplication.cpp:1814
 msgid "Exiting."
 msgstr "Kilépés."
 
-#: src/frontends/qt/GuiApplication.cpp:1919
+#: src/frontends/qt/GuiApplication.cpp:1816
+#, fuzzy
+msgid "Cancelled"
+msgstr "Törölve."
+
+#: src/frontends/qt/GuiApplication.cpp:1915
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "Súgófájl megnyitása %1$s..."
 
-#: src/frontends/qt/GuiApplication.cpp:1934
+#: src/frontends/qt/GuiApplication.cpp:1930
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1948
+#: src/frontends/qt/GuiApplication.cpp:1944
 #, fuzzy
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "Szintaxis: set-color <lyx_name> <x11_name>"
 
-#: src/frontends/qt/GuiApplication.cpp:1968
+#: src/frontends/qt/GuiApplication.cpp:1964
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr ""
 "Set-color \"%1$s\" sikertelen - a szín nincs meghatározva vagy nem lehet "
 "újradefiniálni"
 
-#: src/frontends/qt/GuiApplication.cpp:2074
+#: src/frontends/qt/GuiApplication.cpp:2070
 #, fuzzy, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "Ideiglenes könyvtár nem törölhető"
 
-#: src/frontends/qt/GuiApplication.cpp:2174
+#: src/frontends/qt/GuiApplication.cpp:2170
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2261
+#: src/frontends/qt/GuiApplication.cpp:2257
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "Dokumentum alapértékek mentése %1$s-ban."
 
-#: src/frontends/qt/GuiApplication.cpp:2265
+#: src/frontends/qt/GuiApplication.cpp:2261
 msgid "Unable to save document defaults"
 msgstr "Sikertelen mentése a dokumentum alapértékeknek"
 
-#: src/frontends/qt/GuiApplication.cpp:2540
-#: src/frontends/qt/GuiApplication.cpp:2555
+#: src/frontends/qt/GuiApplication.cpp:2536
+#: src/frontends/qt/GuiApplication.cpp:2551
 msgid "Unknown function."
 msgstr "Ismeretlen funkció."
 
-#: src/frontends/qt/GuiApplication.cpp:2789
+#: src/frontends/qt/GuiApplication.cpp:2785
 #, fuzzy
 msgid "partial draw"
 msgstr "partial"
 
-#: src/frontends/qt/GuiApplication.cpp:2792
+#: src/frontends/qt/GuiApplication.cpp:2788
 msgid "partial draw on backing store"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2795
+#: src/frontends/qt/GuiApplication.cpp:2791
 msgid "full draw"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3081
+#: src/frontends/qt/GuiApplication.cpp:3077
 msgid "The current document was closed."
 msgstr "Az aktuális dokumentum bezárva."
 
-#: src/frontends/qt/GuiApplication.cpp:3091
+#: src/frontends/qt/GuiApplication.cpp:3087
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -39282,12 +39288,12 @@ msgstr ""
 "\n"
 "Kivétel: "
 
-#: src/frontends/qt/GuiApplication.cpp:3095
-#: src/frontends/qt/GuiApplication.cpp:3101
+#: src/frontends/qt/GuiApplication.cpp:3091
+#: src/frontends/qt/GuiApplication.cpp:3097
 msgid "Software exception Detected"
 msgstr "Szoftveres kivétel történt"
 
-#: src/frontends/qt/GuiApplication.cpp:3099
+#: src/frontends/qt/GuiApplication.cpp:3095
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
@@ -39295,12 +39301,12 @@ msgstr ""
 "A LyX elkapott egy nagyon durva kivételt, meg fogja próbálni menteni a még "
 "mentetlen dokumentumokat és ki fog lépni."
 
-#: src/frontends/qt/GuiApplication.cpp:3405
-#: src/frontends/qt/GuiApplication.cpp:3417
+#: src/frontends/qt/GuiApplication.cpp:3401
+#: src/frontends/qt/GuiApplication.cpp:3413
 msgid "Could not find UI definition file"
 msgstr "Nem találom az UI definíciós fájlt"
 
-#: src/frontends/qt/GuiApplication.cpp:3406
+#: src/frontends/qt/GuiApplication.cpp:3402
 #, fuzzy, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -39311,11 +39317,11 @@ msgstr ""
 "include fájl olvasása közben.\n"
 "Ellenőrizze a program beállításait."
 
-#: src/frontends/qt/GuiApplication.cpp:3412
+#: src/frontends/qt/GuiApplication.cpp:3408
 msgid "Could not find default UI file"
 msgstr "Nem találom az alapértelmezett UI fájlt"
 
-#: src/frontends/qt/GuiApplication.cpp:3413
+#: src/frontends/qt/GuiApplication.cpp:3409
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -39323,7 +39329,7 @@ msgstr ""
 "A LyX nem találja az alapértelmezett UI fájlt!\n"
 "Ellenőrizze a program telepítettségét."
 
-#: src/frontends/qt/GuiApplication.cpp:3418
+#: src/frontends/qt/GuiApplication.cpp:3414
 #, fuzzy, c-format
 msgid ""
 "Error while reading the configuration file\n"
@@ -43359,56 +43365,56 @@ msgstr "Előnézet"
 msgid "%1[[preview format name]] Preview"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:1526
+#: src/frontends/qt/GuiWorkArea.cpp:1530
 msgid "Close File"
 msgstr "Fájl bezárása"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2176
+#: src/frontends/qt/GuiWorkArea.cpp:2180
 msgid "%1 (read only)"
 msgstr "%1  (csak olvasható)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2184
+#: src/frontends/qt/GuiWorkArea.cpp:2188
 #, fuzzy
 msgid "%1 (modified externally)"
 msgstr "Fájl szerkesztése külsőleg"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2206
+#: src/frontends/qt/GuiWorkArea.cpp:2210
 #, fuzzy
 msgid "&Hide Tab"
 msgstr "Fül elrejtése"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2215
 #, fuzzy
 msgid "&Close Tab"
 msgstr "Fül bezárása"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2215
+#: src/frontends/qt/GuiWorkArea.cpp:2219
 #, fuzzy
 msgid "Close &Other Tabs"
 msgstr "Fül bezárása"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2217
+#: src/frontends/qt/GuiWorkArea.cpp:2221
 msgid "Close Tabs to the &Right"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2219
+#: src/frontends/qt/GuiWorkArea.cpp:2223
 msgid "Close Tabs to the &Left"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2224
+#: src/frontends/qt/GuiWorkArea.cpp:2228
 msgid "Move Tab to &Start"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2226
+#: src/frontends/qt/GuiWorkArea.cpp:2230
 msgid "Move Tab to &End"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2231
+#: src/frontends/qt/GuiWorkArea.cpp:2235
 #, fuzzy
 msgid "Open Enclosing &Directory"
 msgstr "&Munkakönyvtár:"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2276
+#: src/frontends/qt/GuiWorkArea.cpp:2280
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr ""
 
@@ -44639,8 +44645,8 @@ msgstr "Fájlformátumok"
 msgid "Used text class"
 msgstr "szövegosztály"
 
-#: src/insets/InsetInfo.cpp:281 src/insets/InsetInfo.cpp:1179
-#: src/insets/InsetInfo.cpp:1340
+#: src/insets/InsetInfo.cpp:281 src/insets/InsetInfo.cpp:1194
+#: src/insets/InsetInfo.cpp:1358
 #, fuzzy
 msgid "No version control!"
 msgstr "Nincs verziókövetés"
@@ -44810,111 +44816,111 @@ msgstr "Automatikus frissítés"
 msgid "Missing \\end_inset at this point."
 msgstr "Hiányzó \\end_inset ennél a pontnál."
 
-#: src/insets/InsetInfo.cpp:841
+#: src/insets/InsetInfo.cpp:846
 #, fuzzy
 msgid "Unknown Info!"
 msgstr "Ismeretlen szó:"
 
-#: src/insets/InsetInfo.cpp:850 src/insets/InsetInfo.cpp:1051
-#: src/insets/InsetInfo.cpp:1441 src/insets/InsetInfo.cpp:1519
-#: src/insets/InsetInfo.cpp:1612 src/insets/InsetInfo.cpp:1684
+#: src/insets/InsetInfo.cpp:855 src/insets/InsetInfo.cpp:1064
+#: src/insets/InsetInfo.cpp:1459 src/insets/InsetInfo.cpp:1537
+#: src/insets/InsetInfo.cpp:1630 src/insets/InsetInfo.cpp:1702
 #, fuzzy, c-format
 msgid "Unknown action %1$s"
 msgstr "Ismeretlen művelet"
 
-#: src/insets/InsetInfo.cpp:856 src/insets/InsetInfo.cpp:966
-#: src/insets/InsetInfo.cpp:975 src/insets/InsetInfo.cpp:983
-#: src/insets/InsetInfo.cpp:1449 src/insets/InsetInfo.cpp:1527
-#: src/insets/InsetInfo.cpp:1574 src/insets/InsetInfo.cpp:1584
-#: src/insets/InsetInfo.cpp:1591
+#: src/insets/InsetInfo.cpp:862 src/insets/InsetInfo.cpp:974
+#: src/insets/InsetInfo.cpp:984 src/insets/InsetInfo.cpp:993
+#: src/insets/InsetInfo.cpp:1467 src/insets/InsetInfo.cpp:1545
+#: src/insets/InsetInfo.cpp:1592 src/insets/InsetInfo.cpp:1602
+#: src/insets/InsetInfo.cpp:1609
 msgid "undefined"
 msgstr "definiálatlan"
 
-#: src/insets/InsetInfo.cpp:879 src/insets/InsetInfo.cpp:929
+#: src/insets/InsetInfo.cpp:886 src/insets/InsetInfo.cpp:936
 msgid "Return[[Key]]"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:884
+#: src/insets/InsetInfo.cpp:891
 msgid "Tab[[Key]]"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:889
+#: src/insets/InsetInfo.cpp:896
 msgid "PgUp"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:894
+#: src/insets/InsetInfo.cpp:901
 #, fuzzy
 msgid "PgDown"
 msgstr "&Le"
 
-#: src/insets/InsetInfo.cpp:899
+#: src/insets/InsetInfo.cpp:906
 msgid "Backtab"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:904
+#: src/insets/InsetInfo.cpp:911
 #, fuzzy
 msgid "Tab"
 msgstr "Táblázat"
 
-#: src/insets/InsetInfo.cpp:914
+#: src/insets/InsetInfo.cpp:921
 msgid "CapsLock"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:919
+#: src/insets/InsetInfo.cpp:926
 #, fuzzy
 msgid "Control[[Key]]"
 msgstr "Működés"
 
-#: src/insets/InsetInfo.cpp:924
+#: src/insets/InsetInfo.cpp:931
 #, fuzzy
 msgid "Command[[Key]]"
 msgstr "Parancs-"
 
-#: src/insets/InsetInfo.cpp:934
+#: src/insets/InsetInfo.cpp:941
 #, fuzzy
 msgid "Option[[Key]]"
 msgstr "&Kapcsolók:"
 
-#: src/insets/InsetInfo.cpp:939
+#: src/insets/InsetInfo.cpp:946
 #, fuzzy
 msgid "Delete[[Key]]"
 msgstr "&Billentyű törlése"
 
-#: src/insets/InsetInfo.cpp:944
+#: src/insets/InsetInfo.cpp:951
 msgid "Fn+Del"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:949
+#: src/insets/InsetInfo.cpp:956
 #, fuzzy
 msgid "Esc"
 msgstr "csc"
 
-#: src/insets/InsetInfo.cpp:993
+#: src/insets/InsetInfo.cpp:1004
 #, fuzzy
 msgid "not set"
 msgstr "nincs hivatkozva"
 
-#: src/insets/InsetInfo.cpp:1018 src/insets/InsetInfo.cpp:1036
+#: src/insets/InsetInfo.cpp:1030 src/insets/InsetInfo.cpp:1048
 msgid "yes"
 msgstr "igen"
 
-#: src/insets/InsetInfo.cpp:1021 src/insets/InsetInfo.cpp:1039
+#: src/insets/InsetInfo.cpp:1033 src/insets/InsetInfo.cpp:1051
 msgid "no"
 msgstr "nem"
 
-#: src/insets/InsetInfo.cpp:1062 src/insets/InsetInfo.cpp:1627
-#: src/insets/InsetInfo.cpp:1699
+#: src/insets/InsetInfo.cpp:1075 src/insets/InsetInfo.cpp:1645
+#: src/insets/InsetInfo.cpp:1717
 #, c-format
 msgid "Can't determine menu entry for action %1$s in batch mode"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:1070 src/insets/InsetInfo.cpp:1635
-#: src/insets/InsetInfo.cpp:1707
+#: src/insets/InsetInfo.cpp:1083 src/insets/InsetInfo.cpp:1653
+#: src/insets/InsetInfo.cpp:1725
 #, fuzzy, c-format
 msgid "No menu entry for action %1$s"
 msgstr "Szakkifejezés elem"
 
-#: src/insets/InsetInfo.cpp:1198
+#: src/insets/InsetInfo.cpp:1213
 #, fuzzy, c-format
 msgid "%1$s[[vcs data]] unknown"
 msgstr "ismeretlen"
@@ -45723,7 +45729,7 @@ msgid "Match found."
 msgstr "Nincs meg a modul!"
 
 #: src/mathed/InsetMathAMSArray.cpp:136 src/mathed/InsetMathCases.cpp:91
-#: src/mathed/InsetMathHull.cpp:2301 src/mathed/InsetMathSplit.cpp:127
+#: src/mathed/InsetMathHull.cpp:2287 src/mathed/InsetMathSplit.cpp:127
 #: src/mathed/InsetMathSubstack.cpp:89
 #, c-format
 msgid "Can't add vertical grid lines in '%1$s'"
@@ -45754,28 +45760,28 @@ msgstr "&Dekoráció:"
 msgid "Environment: %1$s"
 msgstr "Gather környezet"
 
-#: src/mathed/InsetMathGrid.cpp:1731
+#: src/mathed/InsetMathGrid.cpp:1733
 #, fuzzy
 msgid "Cursor not in table"
 msgstr " (nincs telepítve)"
 
-#: src/mathed/InsetMathGrid.cpp:1736
+#: src/mathed/InsetMathGrid.cpp:1738
 msgid "Only one row"
 msgstr "Csak egy sor"
 
-#: src/mathed/InsetMathGrid.cpp:1742
+#: src/mathed/InsetMathGrid.cpp:1744
 msgid "Only one column"
 msgstr "Csak egy oszlop"
 
-#: src/mathed/InsetMathGrid.cpp:1750
+#: src/mathed/InsetMathGrid.cpp:1752
 msgid "No hline to delete"
 msgstr "Nincs törlendő vízszintes vonal"
 
-#: src/mathed/InsetMathGrid.cpp:1759
+#: src/mathed/InsetMathGrid.cpp:1761
 msgid "No vline to delete"
 msgstr "Nincs törlendő függőleges vonal"
 
-#: src/mathed/InsetMathGrid.cpp:1788
+#: src/mathed/InsetMathGrid.cpp:1790
 #, c-format
 msgid "Unknown tabular feature '%1$s'"
 msgstr "Ismeretlen táblázat jellemző '%1$s'"
@@ -45796,16 +45802,16 @@ msgid ""
 "Change the math formula type and try again."
 msgstr ""
 
-#: src/mathed/InsetMathHull.cpp:1996 src/mathed/InsetMathHull.cpp:2005
+#: src/mathed/InsetMathHull.cpp:1982 src/mathed/InsetMathHull.cpp:1991
 msgid "No number"
 msgstr "Nem szám"
 
-#: src/mathed/InsetMathHull.cpp:2284
+#: src/mathed/InsetMathHull.cpp:2270
 #, c-format
 msgid "Can't change number of rows in '%1$s'"
 msgstr "A sorok száma itt: '%1$s' nem változtatható"
 
-#: src/mathed/InsetMathHull.cpp:2294
+#: src/mathed/InsetMathHull.cpp:2280
 #, c-format
 msgid "Can't change number of columns in '%1$s'"
 msgstr "Az oszlopok száma itt: '%1$s' nem változtatható"
@@ -45930,12 +45936,12 @@ msgstr ""
 "A %1$s dokumentum\n"
 "nem nyitható meg ."
 
-#: src/output_latex.cpp:1729
+#: src/output_latex.cpp:1741
 #, fuzzy
 msgid "Error in latexParagraphs"
 msgstr "B&ekezdés behúzása"
 
-#: src/output_latex.cpp:1730
+#: src/output_latex.cpp:1742
 #, c-format
 msgid ""
 "You are using at least one layout (%1$s) intended for the title, after using "

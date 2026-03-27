@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.3.x\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-02-21 11:02-0500\n"
+"POT-Creation-Date: 2026-03-27 15:53-0400\n"
 "PO-Revision-Date: 2019-04-23 13:49+0300\n"
 "Last-Translator: V. Jeliazkov <vveesskkoo@google.com>\n"
 "Language-Team: Bulgarian <lyx-docs@lists.lyx.org>\n"
@@ -4473,7 +4473,7 @@ msgid "Line &spacing"
 msgstr "&Разстояние между редовете"
 
 # src/bufferview_funcs.C:280
-#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2186
+#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2195
 #: src/frontends/qt/GuiDocument.cpp:921
 msgid "Single"
 msgstr "eдинично"
@@ -4483,7 +4483,7 @@ msgid "1.5"
 msgstr "1.5"
 
 # src/bufferview_funcs.C:286
-#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2192
+#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2201
 #: src/frontends/qt/GuiDocument.cpp:925
 msgid "Double"
 msgstr "двойно"
@@ -4635,7 +4635,7 @@ msgstr "&Отдолу:"
 
 # src/BufferView2.C:435 src/LyXAction.C:406
 #: src/frontends/qt/ui/PrefColorsUi.ui:125 lib/ui/stdtoolbars.inc:87
-#: src/BufferView.cpp:1597
+#: src/BufferView.cpp:1598
 msgid "Undo"
 msgstr "Отмяна"
 
@@ -4648,7 +4648,7 @@ msgstr "Отмяна"
 # подсказка
 # src/BufferView2.C:456 src/LyXAction.C:357
 #: src/frontends/qt/ui/PrefColorsUi.ui:141 lib/ui/stdtoolbars.inc:88
-#: src/BufferView.cpp:1618
+#: src/BufferView.cpp:1619
 msgid "Redo"
 msgstr "Повторение"
 
@@ -5559,7 +5559,7 @@ msgid "Ctrl"
 msgstr "Ctrl"
 
 # src/lyxfont.C:56
-#: src/frontends/qt/ui/PrefInputUi.ui:252 src/insets/InsetInfo.cpp:909
+#: src/frontends/qt/ui/PrefInputUi.ui:252 src/insets/InsetInfo.cpp:916
 msgid "Shift"
 msgstr "Shift"
 
@@ -6252,7 +6252,7 @@ msgstr "&Файл за потребителския интерфейс:"
 #: src/frontends/qt/ui/PrefUi.ui:118
 msgid ""
 "You can override the system's color scheme here if the selected style "
-"supports multiple schemes."
+"supports multiple schemes and the platform theme supports mode switching."
 msgstr ""
 
 # src/frontends/xforms/FormPreferences.C:244
@@ -8286,30 +8286,30 @@ msgstr "Кратко заглавие"
 #: lib/layouts/jasatex.layout:65 lib/layouts/jasatex.layout:94
 #: lib/layouts/jasatex.layout:119 lib/layouts/jasatex.layout:185
 #: lib/layouts/jasatex.layout:209 lib/layouts/jasatex.layout:240
-#: lib/layouts/jlreq-common.inc:99 lib/layouts/jlreq-common.inc:115
-#: lib/layouts/jss.layout:55 lib/layouts/jss.layout:94
-#: lib/layouts/kluwer.layout:115 lib/layouts/kluwer.layout:180
-#: lib/layouts/latex8.layout:93 lib/layouts/llncs.layout:110
-#: lib/layouts/llncs.layout:190 lib/layouts/llncs.layout:232
-#: lib/layouts/llncs.layout:259 lib/layouts/ltugboat.layout:144
-#: lib/layouts/ltugboat.layout:167 lib/layouts/lyxmacros.inc:48
-#: lib/layouts/lyxmacros.inc:71 lib/layouts/moderncv.layout:43
-#: lib/layouts/moderncv.layout:101 lib/layouts/moderncv.layout:140
-#: lib/layouts/moderncv.layout:593 lib/layouts/revtex4-x.inc:67
-#: lib/layouts/revtex4-x.inc:181 lib/layouts/revtex4-x.inc:218
-#: lib/layouts/revtex4.layout:111 lib/layouts/revtex4.layout:145
-#: lib/layouts/revtex4.layout:304 lib/layouts/sciposter.layout:41
-#: lib/layouts/siamltex.layout:297 lib/layouts/siamltex.layout:317
-#: lib/layouts/sigplanconf.layout:77 lib/layouts/sigplanconf.layout:154
-#: lib/layouts/sigplanconf.layout:211 lib/layouts/simplecv.layout:173
-#: lib/layouts/sn-jnl.layout:99 lib/layouts/stdstruct.inc:17
-#: lib/layouts/stdtitle.inc:16 lib/layouts/stdtitle.inc:40
-#: lib/layouts/stdtitle.inc:65 lib/layouts/svcommon.inc:386
-#: lib/layouts/svcommon.inc:415 lib/layouts/svcommon.inc:482
-#: lib/layouts/svcommon.inc:530 lib/layouts/svcommon.inc:552
-#: lib/layouts/svcommon.inc:579 lib/layouts/svcommon.inc:609
-#: lib/layouts/svmult.layout:54 lib/layouts/svmult.layout:109
-#: lib/layouts/tufte-handout.layout:56
+#: lib/layouts/jlreq-article.layout:24 lib/layouts/jlreq-common.inc:99
+#: lib/layouts/jlreq-report.layout:24 lib/layouts/jss.layout:55
+#: lib/layouts/jss.layout:94 lib/layouts/kluwer.layout:115
+#: lib/layouts/kluwer.layout:180 lib/layouts/latex8.layout:93
+#: lib/layouts/llncs.layout:110 lib/layouts/llncs.layout:190
+#: lib/layouts/llncs.layout:232 lib/layouts/llncs.layout:259
+#: lib/layouts/ltugboat.layout:144 lib/layouts/ltugboat.layout:167
+#: lib/layouts/lyxmacros.inc:48 lib/layouts/lyxmacros.inc:71
+#: lib/layouts/moderncv.layout:43 lib/layouts/moderncv.layout:101
+#: lib/layouts/moderncv.layout:140 lib/layouts/moderncv.layout:593
+#: lib/layouts/revtex4-x.inc:67 lib/layouts/revtex4-x.inc:181
+#: lib/layouts/revtex4-x.inc:218 lib/layouts/revtex4.layout:111
+#: lib/layouts/revtex4.layout:145 lib/layouts/revtex4.layout:304
+#: lib/layouts/sciposter.layout:41 lib/layouts/siamltex.layout:297
+#: lib/layouts/siamltex.layout:317 lib/layouts/sigplanconf.layout:77
+#: lib/layouts/sigplanconf.layout:154 lib/layouts/sigplanconf.layout:211
+#: lib/layouts/simplecv.layout:173 lib/layouts/sn-jnl.layout:99
+#: lib/layouts/stdstruct.inc:17 lib/layouts/stdtitle.inc:16
+#: lib/layouts/stdtitle.inc:40 lib/layouts/stdtitle.inc:65
+#: lib/layouts/svcommon.inc:386 lib/layouts/svcommon.inc:415
+#: lib/layouts/svcommon.inc:482 lib/layouts/svcommon.inc:530
+#: lib/layouts/svcommon.inc:552 lib/layouts/svcommon.inc:579
+#: lib/layouts/svcommon.inc:609 lib/layouts/svmult.layout:54
+#: lib/layouts/svmult.layout:109 lib/layouts/tufte-handout.layout:56
 msgid "FrontMatter"
 msgstr "предни части"
 
@@ -8422,23 +8422,24 @@ msgstr "Ключови думи:"
 #: lib/layouts/ijmpc.layout:239 lib/layouts/ijmpd.layout:250
 #: lib/layouts/iopart.layout:198 lib/layouts/iopart.layout:215
 #: lib/layouts/isprs.layout:26 lib/layouts/jasatex.layout:205
-#: lib/layouts/jasatex.layout:222 lib/layouts/jlreq-common.inc:98
-#: lib/layouts/jss.layout:54 lib/layouts/jss.layout:71
-#: lib/layouts/kluwer.layout:295 lib/layouts/latex8.layout:112
-#: lib/layouts/llncs.layout:258 lib/layouts/ltugboat.layout:188
-#: lib/layouts/ltugboat.layout:202 lib/layouts/maa-monthly.layout:34
-#: lib/layouts/paper.layout:155 lib/layouts/revtex.layout:141
-#: lib/layouts/revtex4-x.inc:61 lib/layouts/revtex4.layout:274
-#: lib/layouts/scrclass.inc:310 lib/layouts/siamltex.layout:269
-#: lib/layouts/sigplanconf.layout:207 lib/layouts/sigplanconf.layout:223
-#: lib/layouts/sn-jnl.layout:95 lib/layouts/sn-jnl.layout:111
-#: lib/layouts/spie.layout:85 lib/layouts/stdstruct.inc:13
-#: lib/layouts/stdstruct.inc:29 lib/layouts/svcommon.inc:481
-#: lib/layouts/svcommon.inc:487 lib/layouts/svglobal.layout:158
-#: lib/layouts/svjog.layout:156 lib/layouts/svmono.layout:24
-#: lib/layouts/svmult.layout:106 lib/layouts/svmult.layout:110
-#: lib/layouts/svprobth.layout:185 lib/layouts/tufte-handout.layout:52
-#: lib/layouts/tufte-handout.layout:67 src/output_plaintext.cpp:143
+#: lib/layouts/jasatex.layout:222 lib/layouts/jlreq-article.layout:23
+#: lib/layouts/jlreq-report.layout:23 lib/layouts/jss.layout:54
+#: lib/layouts/jss.layout:71 lib/layouts/kluwer.layout:295
+#: lib/layouts/latex8.layout:112 lib/layouts/llncs.layout:258
+#: lib/layouts/ltugboat.layout:188 lib/layouts/ltugboat.layout:202
+#: lib/layouts/maa-monthly.layout:34 lib/layouts/paper.layout:155
+#: lib/layouts/revtex.layout:141 lib/layouts/revtex4-x.inc:61
+#: lib/layouts/revtex4.layout:274 lib/layouts/scrclass.inc:310
+#: lib/layouts/siamltex.layout:269 lib/layouts/sigplanconf.layout:207
+#: lib/layouts/sigplanconf.layout:223 lib/layouts/sn-jnl.layout:95
+#: lib/layouts/sn-jnl.layout:111 lib/layouts/spie.layout:85
+#: lib/layouts/stdstruct.inc:13 lib/layouts/stdstruct.inc:29
+#: lib/layouts/svcommon.inc:481 lib/layouts/svcommon.inc:487
+#: lib/layouts/svglobal.layout:158 lib/layouts/svjog.layout:156
+#: lib/layouts/svmono.layout:24 lib/layouts/svmult.layout:106
+#: lib/layouts/svmult.layout:110 lib/layouts/svprobth.layout:185
+#: lib/layouts/tufte-handout.layout:52 lib/layouts/tufte-handout.layout:67
+#: src/output_plaintext.cpp:143
 msgid "Abstract"
 msgstr "Резюме"
 
@@ -8487,9 +8488,9 @@ msgstr "Текст на изображение"
 #: lib/layouts/agutex.layout:33 lib/layouts/amsart.layout:33
 #: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:26
 #: lib/layouts/apax.inc:22 lib/layouts/beamer.layout:67
-#: lib/layouts/beamer.layout:1227 lib/layouts/beamer.layout:1254
-#: lib/layouts/beamer.layout:1281 lib/layouts/beamer.layout:1406
-#: lib/layouts/beamer.layout:1443 lib/layouts/broadway.layout:181
+#: lib/layouts/beamer.layout:1231 lib/layouts/beamer.layout:1258
+#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1410
+#: lib/layouts/beamer.layout:1447 lib/layouts/broadway.layout:181
 #: lib/layouts/cl2emult.layout:152 lib/layouts/db_stdclass.inc:17
 #: lib/layouts/dtk.layout:33 lib/layouts/egs.layout:20
 #: lib/layouts/elsart.layout:42 lib/layouts/elsarticle.layout:36
@@ -8533,7 +8534,7 @@ msgstr "Текст на бележка в изображение"
 # src/ext_l10n.h:291 src/insets/insetinfo.C:77 src/insets/insetinfo.C:102
 # src/insets/insetinfo.C:231
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1455 lib/layouts/powerdot.layout:228
+#: lib/layouts/beamer.layout:1459 lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "Бележка:"
 
@@ -8555,7 +8556,7 @@ msgstr "Текст на бележка в таблица"
 # src/ext_l10n.h:387
 #: lib/layouts/AEA.layout:183 lib/layouts/IEEEtran.layout:50
 #: lib/layouts/acmart.layout:574 lib/layouts/acmart.layout:585
-#: lib/layouts/beamer.layout:1394 lib/layouts/econsocart.layout:169
+#: lib/layouts/beamer.layout:1398 lib/layouts/econsocart.layout:169
 #: lib/layouts/elsart.layout:297 lib/layouts/elsart.layout:313
 #: lib/layouts/foils.layout:249 lib/layouts/heb-article.layout:22
 #: lib/layouts/ijmpc.layout:425 lib/layouts/ijmpd.layout:432
@@ -8802,7 +8803,7 @@ msgid "Conjecture"
 msgstr "Предположение"
 
 #: lib/layouts/AEA.layout:265 lib/layouts/acmart.layout:620
-#: lib/layouts/beamer.layout:1310 lib/layouts/econsocart.layout:221
+#: lib/layouts/beamer.layout:1314 lib/layouts/econsocart.layout:221
 #: lib/layouts/elsart.layout:393 lib/layouts/foils.layout:282
 #: lib/layouts/heb-article.layout:71 lib/layouts/ijmpc.layout:446
 #: lib/layouts/ijmpd.layout:463 lib/layouts/ijmpd.layout:467
@@ -8860,7 +8861,7 @@ msgstr "Признак"
 
 # src/ext_l10n.h:221
 #: lib/layouts/AEA.layout:284 lib/layouts/acmart.layout:648
-#: lib/layouts/beamer.layout:1348 lib/layouts/econsocart.layout:238
+#: lib/layouts/beamer.layout:1352 lib/layouts/econsocart.layout:238
 #: lib/layouts/elsart.layout:441 lib/layouts/foils.layout:296
 #: lib/layouts/heb-article.layout:93 lib/layouts/llncs.layout:367
 #: lib/layouts/siamltex.layout:128 lib/layouts/svmono.layout:34
@@ -8892,7 +8893,7 @@ msgstr "Определение"
 
 # src/ext_l10n.h:232
 #: lib/layouts/AEA.layout:293 lib/layouts/acmart.layout:662
-#: lib/layouts/beamer.layout:1360 lib/layouts/econsocart.layout:247
+#: lib/layouts/beamer.layout:1364 lib/layouts/econsocart.layout:247
 #: lib/layouts/elsart.layout:472 lib/layouts/llncs.layout:374
 #: lib/layouts/svmono.layout:74 lib/layouts/theorems-ams-bytype.inc:235
 #: lib/layouts/theorems-ams-bytype.inc:242
@@ -8953,7 +8954,7 @@ msgstr "Упражнение"
 
 # src/ext_l10n.h:271
 #: lib/layouts/AEA.layout:311 lib/layouts/acmart.layout:627
-#: lib/layouts/beamer.layout:1382 lib/layouts/econsocart.layout:196
+#: lib/layouts/beamer.layout:1386 lib/layouts/econsocart.layout:196
 #: lib/layouts/elsart.layout:381 lib/layouts/foils.layout:275
 #: lib/layouts/heb-article.layout:60 lib/layouts/ijmpc.layout:450
 #: lib/layouts/ijmpd.layout:472 lib/layouts/ijmpd.layout:476
@@ -9272,7 +9273,7 @@ msgstr "надпис"
 
 # src/ext_l10n.h:318
 #: lib/layouts/AEA.layout:407 lib/layouts/IEEEtran.layout:464
-#: lib/layouts/beamer.layout:1388 lib/layouts/econsocart.layout:271
+#: lib/layouts/beamer.layout:1392 lib/layouts/econsocart.layout:271
 #: lib/layouts/elsart.layout:348 lib/layouts/foils.layout:310
 #: lib/layouts/heb-article.layout:115 lib/layouts/ijmpc.layout:403
 #: lib/layouts/ijmpd.layout:409 lib/layouts/llncs.layout:408
@@ -9744,7 +9745,7 @@ msgstr "Алгоритъм \\arabic{theorem}"
 #: lib/layouts/acmart.layout:147 lib/layouts/acmsiggraph-0-92.layout:165
 #: lib/layouts/acmsiggraph.layout:141 lib/layouts/agutex.layout:56
 #: lib/layouts/amsdefs.inc:27 lib/layouts/apa.layout:42 lib/layouts/apax.inc:38
-#: lib/layouts/beamer.layout:1002 lib/layouts/beamerposter.layout:21
+#: lib/layouts/beamer.layout:1006 lib/layouts/beamerposter.layout:21
 #: lib/layouts/broadway.layout:194 lib/layouts/cl2emult.layout:41
 #: lib/layouts/copernicus.layout:34 lib/layouts/docbook-book.layout:18
 #: lib/layouts/docbook-chapter.layout:14 lib/layouts/docbook-section.layout:14
@@ -9792,7 +9793,7 @@ msgstr "малки бекви"
 #: lib/layouts/acmart.layout:81 lib/layouts/acmsiggraph-0-92.layout:178
 #: lib/layouts/acmsiggraph.layout:154 lib/layouts/amsdefs.inc:57
 #: lib/layouts/apa.layout:139 lib/layouts/apax.inc:80
-#: lib/layouts/beamer.layout:1066 lib/layouts/beamerposter.layout:31
+#: lib/layouts/beamer.layout:1070 lib/layouts/beamerposter.layout:31
 #: lib/layouts/broadway.layout:212 lib/layouts/cl2emult.layout:63
 #: lib/layouts/copernicus.layout:61 lib/layouts/econsocart.layout:86
 #: lib/layouts/econsocart.layout:380 lib/layouts/econsocart.layout:383
@@ -9817,7 +9818,7 @@ msgid "Author"
 msgstr "Автор"
 
 # src/ext_l10n.h:375
-#: lib/layouts/IEEEtran.layout:145 lib/layouts/beamer.layout:1079
+#: lib/layouts/IEEEtran.layout:145 lib/layouts/beamer.layout:1083
 #, fuzzy
 msgid "Short Author|S"
 msgstr "Подзаглавие"
@@ -9937,7 +9938,7 @@ msgstr "Приложения"
 #: lib/layouts/acmsiggraph.layout:305 lib/layouts/agutex.layout:167
 #: lib/layouts/agutex.layout:177 lib/layouts/agutex.layout:197
 #: lib/layouts/agutex.layout:223 lib/layouts/amsdefs.inc:266
-#: lib/layouts/apa.layout:244 lib/layouts/beamer.layout:1187
+#: lib/layouts/apa.layout:244 lib/layouts/beamer.layout:1191
 #: lib/layouts/copernicus.layout:437 lib/layouts/egs.layout:596
 #: lib/layouts/egs.layout:645 lib/layouts/elsarticle.layout:333
 #: lib/layouts/europasscv.layout:540 lib/layouts/europecv.layout:381
@@ -10007,7 +10008,7 @@ msgstr "Кратко заглавие на приложението"
 #: lib/layouts/aapaper.layout:234 lib/layouts/aastex.layout:450
 #: lib/layouts/aguplus.inc:172 lib/layouts/aguplus.inc:174
 #: lib/layouts/agutex.layout:219 lib/layouts/amsbook.layout:121
-#: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1186
+#: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1190
 #: lib/layouts/book.layout:24 lib/layouts/book.layout:26
 #: lib/layouts/cl2emult.layout:115 lib/layouts/copernicus.layout:433
 #: lib/layouts/egs.layout:644 lib/layouts/elsarticle.layout:329
@@ -10034,7 +10035,7 @@ msgstr "Литература"
 # src/ext_l10n.h:329
 #: lib/layouts/IEEEtran.layout:405 lib/layouts/aastex.layout:464
 #: lib/layouts/aastex.layout:485 lib/layouts/agutex.layout:235
-#: lib/layouts/amsdefs.inc:281 lib/layouts/beamer.layout:1201
+#: lib/layouts/amsdefs.inc:281 lib/layouts/beamer.layout:1205
 #: lib/layouts/cl2emult.layout:130 lib/layouts/copernicus.layout:449
 #: lib/layouts/egs.layout:660 lib/layouts/elsarticle.layout:345
 #: lib/layouts/ijmpc.layout:545 lib/layouts/ijmpd.layout:576
@@ -10052,7 +10053,7 @@ msgstr "Препратки"
 # src/frontends/xforms/form_preferences.C:896
 #: lib/layouts/IEEEtran.layout:414 lib/layouts/aastex.layout:474
 #: lib/layouts/agutex.layout:244 lib/layouts/amsdefs.inc:293
-#: lib/layouts/beamer.layout:1210 lib/layouts/cl2emult.layout:139
+#: lib/layouts/beamer.layout:1214 lib/layouts/cl2emult.layout:139
 #: lib/layouts/copernicus.layout:457 lib/layouts/egs.layout:668
 #: lib/layouts/elsarticle.layout:354 lib/layouts/ijmpc.layout:554
 #: lib/layouts/ijmpd.layout:585 lib/layouts/iopart.layout:346
@@ -10067,7 +10068,7 @@ msgstr "заглавна част на лит. списък"
 # src/ext_l10n.h:186
 #: lib/layouts/IEEEtran.layout:415 lib/layouts/aastex.layout:475
 #: lib/layouts/agutex.layout:245 lib/layouts/amsdefs.inc:294
-#: lib/layouts/beamer.layout:1211 lib/layouts/cl2emult.layout:140
+#: lib/layouts/beamer.layout:1215 lib/layouts/cl2emult.layout:140
 #: lib/layouts/copernicus.layout:458 lib/layouts/egs.layout:669
 #: lib/layouts/elsarticle.layout:355 lib/layouts/ijmpc.layout:555
 #: lib/layouts/ijmpd.layout:586 lib/layouts/iopart.layout:347
@@ -10081,7 +10082,7 @@ msgstr "Заглавна част на лит. списък"
 
 #: lib/layouts/IEEEtran.layout:416 lib/layouts/aastex.layout:476
 #: lib/layouts/agutex.layout:246 lib/layouts/amsdefs.inc:295
-#: lib/layouts/beamer.layout:1212 lib/layouts/cl2emult.layout:141
+#: lib/layouts/beamer.layout:1216 lib/layouts/cl2emult.layout:141
 #: lib/layouts/copernicus.layout:459 lib/layouts/egs.layout:670
 #: lib/layouts/elsarticle.layout:356 lib/layouts/ijmpc.layout:556
 #: lib/layouts/ijmpd.layout:587 lib/layouts/iopart.layout:348
@@ -10141,7 +10142,7 @@ msgstr "Биография без снимка"
 
 # src/ext_l10n.h:298
 #: lib/layouts/IEEEtran.layout:465 lib/layouts/acmart.layout:586
-#: lib/layouts/beamer.layout:1311 lib/layouts/elsart.layout:314
+#: lib/layouts/beamer.layout:1315 lib/layouts/elsart.layout:314
 #: lib/layouts/elsart.layout:349 lib/layouts/foils.layout:250
 #: lib/layouts/heb-article.layout:23 lib/layouts/heb-article.layout:116
 #: lib/layouts/ijmpc.layout:406 lib/layouts/ijmpd.layout:412
@@ -10167,7 +10168,7 @@ msgid "An alternative proof string"
 msgstr "Текст на алтернативно доказателство"
 
 # src/ext_l10n.h:318
-#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1391
+#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1395
 #: lib/layouts/foils.layout:313 lib/layouts/llncs.layout:411
 #: lib/layouts/siamltex.layout:176 lib/layouts/svcommon.inc:749
 #: lib/layouts/svmono.layout:103 lib/layouts/svmono.layout:107
@@ -10335,7 +10336,7 @@ msgstr "Астрономия и астрофизика"
 # src/ext_l10n.h:375
 #: lib/layouts/aa.layout:69 lib/layouts/aapaper.inc:9
 #: lib/layouts/aapaper.layout:81 lib/layouts/acm-sigs.inc:10
-#: lib/layouts/acmart.layout:162 lib/layouts/beamer.layout:1039
+#: lib/layouts/acmart.layout:162 lib/layouts/beamer.layout:1043
 #: lib/layouts/beamerposter.layout:26 lib/layouts/kluwer.layout:136
 #: lib/layouts/llncs.layout:135 lib/layouts/scrclass.inc:224
 #: lib/layouts/sigplanconf.layout:138 lib/layouts/svcommon.inc:357
@@ -10432,7 +10433,7 @@ msgstr "Подподраздел"
 #: lib/layouts/aa.layout:256 lib/layouts/aapaper.layout:99
 #: lib/layouts/aapaper.layout:202 lib/layouts/aastex.layout:265
 #: lib/layouts/acmart.layout:135 lib/layouts/amsdefs.inc:82
-#: lib/layouts/beamer.layout:1138 lib/layouts/beamerposter.layout:41
+#: lib/layouts/beamer.layout:1142 lib/layouts/beamerposter.layout:41
 #: lib/layouts/dinbrief.layout:218 lib/layouts/egs.layout:558
 #: lib/layouts/foils.layout:170 lib/layouts/frletter.layout:24
 #: lib/layouts/g-brief.layout:202 lib/layouts/g-brief2.layout:57
@@ -10454,7 +10455,7 @@ msgid "institutemark"
 msgstr "Знак на организацията"
 
 # src/LyXAction.C:354
-#: lib/layouts/aa.layout:276 lib/layouts/beamer.layout:1121
+#: lib/layouts/aa.layout:276 lib/layouts/beamer.layout:1125
 msgid "Institute Mark"
 msgstr "Знак на организацията"
 
@@ -10510,7 +10511,7 @@ msgid "Key words."
 msgstr "Ключови думи"
 
 # src/LyXAction.C:354
-#: lib/layouts/aa.layout:401 lib/layouts/beamer.layout:1094
+#: lib/layouts/aa.layout:401 lib/layouts/beamer.layout:1098
 #: lib/layouts/beamerposter.layout:36 lib/layouts/cl2emult.layout:81
 #: lib/layouts/llncs.layout:231 lib/layouts/sciposter.layout:24
 #: lib/layouts/svcommon.inc:385
@@ -10624,7 +10625,7 @@ msgstr "Предишна принадлежност"
 
 # src/mathed/formula.C:929
 #: lib/layouts/aastex.layout:201 lib/layouts/agutex.layout:132
-#: src/mathed/InsetMathHull.cpp:1996 src/mathed/InsetMathHull.cpp:2005
+#: src/mathed/InsetMathHull.cpp:1982 src/mathed/InsetMathHull.cpp:1991
 msgid "Number"
 msgstr "Номер"
 
@@ -10973,7 +10974,7 @@ msgstr "Американско химическо общество (ACS)"
 #: lib/layouts/apa.layout:286 lib/layouts/apax.inc:385
 #: lib/layouts/beamer.layout:268 lib/layouts/beamer.layout:324
 #: lib/layouts/beamer.layout:389 lib/layouts/beamer.layout:453
-#: lib/layouts/beamer.layout:1016 lib/layouts/europecv.layout:201
+#: lib/layouts/beamer.layout:1020 lib/layouts/europecv.layout:201
 #: lib/layouts/iopart.layout:67 lib/layouts/jasatex.layout:75
 #: lib/layouts/memoir.layout:70 lib/layouts/revtex4-x.inc:248
 #: lib/layouts/scrclass.inc:149 lib/layouts/scrclass.inc:162
@@ -11586,7 +11587,7 @@ msgid "Sub-Margin figure (sigchi-a only)"
 msgstr "само главния файл"
 
 # src/ext_l10n.h:244
-#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1752
+#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
 #: lib/layouts/stdfloats.inc:34 lib/layouts/tufte-book.layout:293
 msgid "List of Figures"
@@ -11604,7 +11605,7 @@ msgstr "само главния файл"
 # src/frontends/gnome/FormToc.C:108 src/frontends/gnome/FormToc.C:185
 # src/frontends/kde/FormToc.C:177 src/frontends/kde/FormToc.C:178
 # src/frontends/kde/tocdlg.C:30 src/insets/insettoc.C:28
-#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1738
+#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
 #: lib/layouts/stdfloats.inc:18 lib/layouts/tufte-book.layout:277
 msgid "List of Tables"
@@ -11619,7 +11620,7 @@ msgid "Definitions & Theorems"
 msgstr "Определения и теореми"
 
 # src/frontends/xforms/form_preferences.C:926
-#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1340
+#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1344
 #: lib/layouts/theorems-ams-bytype.inc:40
 #: lib/layouts/theorems-ams-chap-bytype.inc:82 lib/layouts/theorems-ams.inc:37
 #: lib/layouts/theorems-bytype.inc:35 lib/layouts/theorems-named.module:22
@@ -11627,7 +11628,7 @@ msgstr "Определения и теореми"
 msgid "Additional Theorem Text"
 msgstr "Допълнителен текст на теорема"
 
-#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1341
+#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1345
 #: lib/layouts/theorems-ams-bytype.inc:41
 #: lib/layouts/theorems-ams-chap-bytype.inc:83 lib/layouts/theorems-ams.inc:38
 #: lib/layouts/theorems-bytype.inc:36 lib/layouts/theorems-named.module:23
@@ -12158,7 +12159,7 @@ msgid "Sub-Planotable"
 msgstr "Таблица"
 
 # src/frontends/xforms/FormTabular.C:133
-#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1733
+#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #: lib/ui/stdtoolbars.inc:157 src/insets/Inset.cpp:101
@@ -12650,10 +12651,10 @@ msgstr "Дефиниция"
 
 # src/ext_l10n.h:291 src/insets/insetinfo.C:77 src/insets/insetinfo.C:102
 # src/insets/insetinfo.C:231
-#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1678
+#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1682
 #: lib/layouts/econsocart.layout:338 lib/layouts/elsart.layout:504
 #: lib/layouts/fixme.module:108 lib/layouts/iopart.layout:106
-#: lib/layouts/jlreq-common.inc:204 lib/layouts/llncs.layout:394
+#: lib/layouts/jlreq-common.inc:188 lib/layouts/llncs.layout:394
 #: lib/layouts/powerdot.layout:215 lib/layouts/slides.layout:170
 #: lib/layouts/stdinsets.inc:164 lib/layouts/svmono.layout:94
 #: lib/layouts/theorems-ams-extended-bytype.module:205
@@ -12782,10 +12783,10 @@ msgstr "Презентации"
 #: lib/layouts/beamer.layout:90 lib/layouts/beamer.layout:139
 #: lib/layouts/beamer.layout:200 lib/layouts/beamer.layout:519
 #: lib/layouts/beamer.layout:589 lib/layouts/beamer.layout:647
-#: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:893
-#: lib/layouts/beamer.layout:922 lib/layouts/beamer.layout:1245
-#: lib/layouts/beamer.layout:1270 lib/layouts/beamer.layout:1297
-#: lib/layouts/beamer.layout:1463
+#: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:895
+#: lib/layouts/beamer.layout:925 lib/layouts/beamer.layout:1249
+#: lib/layouts/beamer.layout:1274 lib/layouts/beamer.layout:1301
+#: lib/layouts/beamer.layout:1467
 msgid "Overlay Specifications|v"
 msgstr ""
 
@@ -12804,9 +12805,9 @@ msgstr ""
 #: lib/layouts/beamer.layout:102 lib/layouts/beamer.layout:155
 #: lib/layouts/beamer.layout:222 lib/layouts/beamer.layout:646
 #: lib/layouts/beamer.layout:676 lib/layouts/beamer.layout:817
-#: lib/layouts/beamer.layout:892 lib/layouts/beamer.layout:921
-#: lib/layouts/beamer.layout:1244 lib/layouts/beamer.layout:1269
-#: lib/layouts/beamer.layout:1296 lib/layouts/beamer.layout:1462
+#: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:924
+#: lib/layouts/beamer.layout:1248 lib/layouts/beamer.layout:1273
+#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1466
 #: lib/layouts/powerdot.layout:305 lib/layouts/powerdot.layout:370
 #, fuzzy
 msgid "On Slide"
@@ -12953,13 +12954,13 @@ msgid "Frames"
 msgstr "Рамки"
 
 # src/ext_l10n.h:344
-#: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:955
-#: lib/layouts/beamer.layout:1332 lib/layouts/beamer.layout:1489
-#: lib/layouts/beamer.layout:1509 lib/layouts/beamer.layout:1529
-#: lib/layouts/beamer.layout:1549 lib/layouts/beamer.layout:1569
-#: lib/layouts/beamer.layout:1591 lib/layouts/beamer.layout:1613
-#: lib/layouts/beamer.layout:1635 lib/layouts/beamer.layout:1657
-#: lib/layouts/beamer.layout:1686 lib/layouts/pdfform.module:124
+#: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:959
+#: lib/layouts/beamer.layout:1336 lib/layouts/beamer.layout:1493
+#: lib/layouts/beamer.layout:1513 lib/layouts/beamer.layout:1533
+#: lib/layouts/beamer.layout:1553 lib/layouts/beamer.layout:1573
+#: lib/layouts/beamer.layout:1595 lib/layouts/beamer.layout:1617
+#: lib/layouts/beamer.layout:1639 lib/layouts/beamer.layout:1661
+#: lib/layouts/beamer.layout:1690 lib/layouts/pdfform.module:124
 #, fuzzy
 msgid "Action"
 msgstr "Раздел"
@@ -13046,15 +13047,15 @@ msgid "FrameTitle"
 msgstr "Подзаглавие"
 
 #: lib/layouts/beamer.layout:648 lib/layouts/beamer.layout:678
-#: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:923
-#: lib/layouts/beamer.layout:957 lib/layouts/beamer.layout:1246
-#: lib/layouts/beamer.layout:1271 lib/layouts/beamer.layout:1298
-#: lib/layouts/beamer.layout:1334 lib/layouts/beamer.layout:1464
-#: lib/layouts/beamer.layout:1491 lib/layouts/beamer.layout:1511
-#: lib/layouts/beamer.layout:1531 lib/layouts/beamer.layout:1551
-#: lib/layouts/beamer.layout:1571 lib/layouts/beamer.layout:1593
-#: lib/layouts/beamer.layout:1615 lib/layouts/beamer.layout:1637
-#: lib/layouts/beamer.layout:1659 lib/layouts/beamer.layout:1688
+#: lib/layouts/beamer.layout:896 lib/layouts/beamer.layout:926
+#: lib/layouts/beamer.layout:961 lib/layouts/beamer.layout:1250
+#: lib/layouts/beamer.layout:1275 lib/layouts/beamer.layout:1302
+#: lib/layouts/beamer.layout:1338 lib/layouts/beamer.layout:1468
+#: lib/layouts/beamer.layout:1495 lib/layouts/beamer.layout:1515
+#: lib/layouts/beamer.layout:1535 lib/layouts/beamer.layout:1555
+#: lib/layouts/beamer.layout:1575 lib/layouts/beamer.layout:1597
+#: lib/layouts/beamer.layout:1619 lib/layouts/beamer.layout:1641
+#: lib/layouts/beamer.layout:1663 lib/layouts/beamer.layout:1692
 msgid "Specify the overlay settings (see beamer manual)"
 msgstr ""
 
@@ -13139,8 +13140,8 @@ msgstr "Залепи"
 
 # src/frontends/xforms/form_preferences.C:896
 #: lib/layouts/beamer.layout:767 lib/layouts/beamer.layout:795
-#: lib/layouts/beamer.layout:841 lib/layouts/beamer.layout:873
-#: lib/layouts/beamer.layout:902 lib/layouts/powerdot.layout:526
+#: lib/layouts/beamer.layout:841 lib/layouts/beamer.layout:875
+#: lib/layouts/beamer.layout:905 lib/layouts/powerdot.layout:526
 #, fuzzy
 msgid "Overlays"
 msgstr "обърнато"
@@ -13205,207 +13206,207 @@ msgid "The width of the overlay area"
 msgstr ""
 
 # src/frontends/xforms/form_preferences.C:896
-#: lib/layouts/beamer.layout:865
+#: lib/layouts/beamer.layout:866
 #, fuzzy
 msgid "Overlay Area Height"
 msgstr "обърнато"
 
 # src/form1.C:157 src/frontends/xforms/form_graphics.C:46
-#: lib/layouts/beamer.layout:866 lib/layouts/graphicboxes.module:56
+#: lib/layouts/beamer.layout:867 lib/layouts/graphicboxes.module:56
 #: lib/layouts/moderncv.layout:288 src/frontends/qt/GuiBox.cpp:62
 msgid "Height"
 msgstr "като височинaта"
 
-#: lib/layouts/beamer.layout:867
+#: lib/layouts/beamer.layout:868
 msgid "The height of the overlay area"
 msgstr ""
 
 # src/frontends/kde/dlg/paradlgdata.C:82
-#: lib/layouts/beamer.layout:872 lib/layouts/beamer.layout:1582
-#: lib/layouts/beamer.layout:1584 lib/layouts/powerdot.layout:674
+#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1586
+#: lib/layouts/beamer.layout:1588 lib/layouts/powerdot.layout:674
 #, fuzzy
 msgid "Uncover"
 msgstr "(&R)Въстанови"
 
 # src/ext_l10n.h:75
-#: lib/layouts/beamer.layout:882
+#: lib/layouts/beamer.layout:884
 #, fuzzy
 msgid "Uncovered on slides"
 msgstr "Изтрий колона(D)|D"
 
 # src/lyxfont.C:62
-#: lib/layouts/beamer.layout:901 lib/layouts/beamer.layout:1560
-#: lib/layouts/beamer.layout:1562 lib/layouts/powerdot.layout:680
+#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1564
+#: lib/layouts/beamer.layout:1566 lib/layouts/powerdot.layout:680
 #, fuzzy
 msgid "Only"
 msgstr "Вкл."
 
 # src/ext_l10n.h:75
-#: lib/layouts/beamer.layout:911
+#: lib/layouts/beamer.layout:914
 #, fuzzy
 msgid "Only on slides"
 msgstr "Изтрий колона(D)|D"
 
 # src/frontends/kde/dlg/parageneraldlgdata.C:94
-#: lib/layouts/beamer.layout:935
+#: lib/layouts/beamer.layout:939
 #, fuzzy
 msgid "Block"
 msgstr "Блок"
 
 # src/frontends/kde/dlg/parageneraldlgdata.C:94
-#: lib/layouts/beamer.layout:936
+#: lib/layouts/beamer.layout:940
 msgid "Blocks"
 msgstr "Блок"
 
 # src/frontends/kde/dlg/parageneraldlgdata.C:94
-#: lib/layouts/beamer.layout:945
+#: lib/layouts/beamer.layout:949
 msgid "Block:"
 msgstr "блок:"
 
 # src/LColor.C:64
-#: lib/layouts/beamer.layout:956
+#: lib/layouts/beamer.layout:960
 #, fuzzy
 msgid "Action Specification|S"
 msgstr "избор"
 
 # src/sp_form.C:86
-#: lib/layouts/beamer.layout:963
+#: lib/layouts/beamer.layout:967
 msgid "Block Title"
 msgstr "Заглавие на блок"
 
-#: lib/layouts/beamer.layout:964
+#: lib/layouts/beamer.layout:968
 msgid "Enter the block title here"
 msgstr "Въведете името на блока"
 
-#: lib/layouts/beamer.layout:979
+#: lib/layouts/beamer.layout:983
 #, fuzzy
 msgid "ExampleBlock"
 msgstr "Пример"
 
 # src/ext_l10n.h:232
-#: lib/layouts/beamer.layout:982
+#: lib/layouts/beamer.layout:986
 #, fuzzy
 msgid "Example Block:"
 msgstr "Пример"
 
 # src/frontends/kde/dlg/parageneraldlgdata.C:94
-#: lib/layouts/beamer.layout:988
+#: lib/layouts/beamer.layout:992
 #, fuzzy
 msgid "AlertBlock"
 msgstr "Блок"
 
 # src/frontends/kde/dlg/parageneraldlgdata.C:94
-#: lib/layouts/beamer.layout:991
+#: lib/layouts/beamer.layout:995
 #, fuzzy
 msgid "Alert Block:"
 msgstr "Блок"
 
 # src/ext_l10n.h:274
-#: lib/layouts/beamer.layout:1003 lib/layouts/beamer.layout:1040
-#: lib/layouts/beamer.layout:1067 lib/layouts/beamer.layout:1095
-#: lib/layouts/beamer.layout:1139 lib/layouts/beamer.layout:1162
+#: lib/layouts/beamer.layout:1007 lib/layouts/beamer.layout:1044
+#: lib/layouts/beamer.layout:1071 lib/layouts/beamer.layout:1099
+#: lib/layouts/beamer.layout:1143 lib/layouts/beamer.layout:1166
 #, fuzzy
 msgid "Titling"
 msgstr "Списък"
 
-#: lib/layouts/beamer.layout:1017
+#: lib/layouts/beamer.layout:1021
 msgid "Short title which appears in the sidebar/header"
 msgstr ""
 
-#: lib/layouts/beamer.layout:1031
+#: lib/layouts/beamer.layout:1035
 msgid "Title (Plain Frame)"
 msgstr ""
 
 # src/ext_l10n.h:375
-#: lib/layouts/beamer.layout:1053
+#: lib/layouts/beamer.layout:1057
 msgid "Short Subtitle|S"
 msgstr "Кратко подзаглавие"
 
-#: lib/layouts/beamer.layout:1054
+#: lib/layouts/beamer.layout:1058
 msgid "Short subtitle which appears in the sidebar/header"
 msgstr "Кратко подзаглавие, което се показва в полето/колинтитуля"
 
-#: lib/layouts/beamer.layout:1080
+#: lib/layouts/beamer.layout:1084
 msgid "Short author which appears in the sidebar/header"
 msgstr ""
 
 # src/ext_l10n.h:375
-#: lib/layouts/beamer.layout:1107
+#: lib/layouts/beamer.layout:1111
 #, fuzzy
 msgid "Short Institute|S"
 msgstr "Подзаглавие"
 
-#: lib/layouts/beamer.layout:1108
+#: lib/layouts/beamer.layout:1112
 msgid "Short institute which appears in the sidebar/header"
 msgstr ""
 
 # src/LyXAction.C:354
-#: lib/layouts/beamer.layout:1117
+#: lib/layouts/beamer.layout:1121
 #, fuzzy
 msgid "InstituteMark"
 msgstr "Вмъкни кавички"
 
 # src/ext_l10n.h:375
-#: lib/layouts/beamer.layout:1151
+#: lib/layouts/beamer.layout:1155
 #, fuzzy
 msgid "Short Date|S"
 msgstr "Подзаглавие"
 
-#: lib/layouts/beamer.layout:1152
+#: lib/layouts/beamer.layout:1156
 msgid "Short date which appears in the sidebar/header"
 msgstr ""
 
 # src/frontends/xforms/FormGraphics.C:36
 # src/frontends/xforms/FormGraphics.C:359
-#: lib/layouts/beamer.layout:1161 lib/layouts/beamerposter.layout:46
+#: lib/layouts/beamer.layout:1165 lib/layouts/beamerposter.layout:46
 #, fuzzy
 msgid "TitleGraphic"
 msgstr "Графика"
 
 # src/form1.C:165
-#: lib/layouts/beamer.layout:1226 lib/layouts/egs.layout:105
+#: lib/layouts/beamer.layout:1230 lib/layouts/egs.layout:105
 #: lib/layouts/powerdot.layout:433 lib/layouts/stdlayouts.inc:34
 msgid "Quotation"
 msgstr "Цитиране"
 
 # src/ext_l10n.h:291 src/insets/insetinfo.C:77 src/insets/insetinfo.C:102
 # src/insets/insetinfo.C:231
-#: lib/layouts/beamer.layout:1253 lib/layouts/egs.layout:124
+#: lib/layouts/beamer.layout:1257 lib/layouts/egs.layout:124
 #: lib/layouts/moderncv.layout:305 lib/layouts/powerdot.layout:455
 #: lib/layouts/stdlayouts.inc:12
 msgid "Quote"
 msgstr "Цитат"
 
 # src/lyxfunc.C:1125
-#: lib/layouts/beamer.layout:1278 lib/layouts/egs.layout:285
+#: lib/layouts/beamer.layout:1282 lib/layouts/egs.layout:285
 #: lib/layouts/powerdot.layout:475 lib/layouts/stdlayouts.inc:45
 msgid "Verse"
 msgstr "Стих"
 
-#: lib/layouts/beamer.layout:1320 lib/layouts/foils.layout:341
+#: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
 #: lib/layouts/theorems-starred.inc:83
 msgid "Corollary."
 msgstr "Следствие."
 
 # src/LColor.C:64
-#: lib/layouts/beamer.layout:1333 lib/layouts/beamer.layout:1490
-#: lib/layouts/beamer.layout:1510 lib/layouts/beamer.layout:1530
-#: lib/layouts/beamer.layout:1550 lib/layouts/beamer.layout:1570
-#: lib/layouts/beamer.layout:1592 lib/layouts/beamer.layout:1614
-#: lib/layouts/beamer.layout:1636 lib/layouts/beamer.layout:1658
-#: lib/layouts/beamer.layout:1687
+#: lib/layouts/beamer.layout:1337 lib/layouts/beamer.layout:1494
+#: lib/layouts/beamer.layout:1514 lib/layouts/beamer.layout:1534
+#: lib/layouts/beamer.layout:1554 lib/layouts/beamer.layout:1574
+#: lib/layouts/beamer.layout:1596 lib/layouts/beamer.layout:1618
+#: lib/layouts/beamer.layout:1640 lib/layouts/beamer.layout:1662
+#: lib/layouts/beamer.layout:1691
 #, fuzzy
 msgid "Action Specifications|S"
 msgstr "избор"
 
 # src/ext_l10n.h:221
-#: lib/layouts/beamer.layout:1351 lib/layouts/foils.layout:355
+#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
 #: lib/layouts/theorems-starred.inc:189
 msgid "Definition."
 msgstr "Определение."
 
 # src/ext_l10n.h:221
-#: lib/layouts/beamer.layout:1354 lib/layouts/theorems-ams-bytype.inc:219
+#: lib/layouts/beamer.layout:1358 lib/layouts/theorems-ams-bytype.inc:219
 #: lib/layouts/theorems-ams-chap-bytype.inc:268
 #: lib/layouts/theorems-ams.inc:223 lib/layouts/theorems-bytype.inc:213
 #: lib/layouts/theorems.inc:224
@@ -13413,17 +13414,17 @@ msgid "Definitions"
 msgstr "Определения"
 
 # src/ext_l10n.h:221
-#: lib/layouts/beamer.layout:1357
+#: lib/layouts/beamer.layout:1361
 msgid "Definitions."
 msgstr "Определения."
 
 # src/ext_l10n.h:232
-#: lib/layouts/beamer.layout:1363 lib/layouts/theorems-starred.inc:218
+#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:218
 msgid "Example."
 msgstr "Пример."
 
 # src/ext_l10n.h:232
-#: lib/layouts/beamer.layout:1370 lib/layouts/theorems-ams-bytype.inc:243
+#: lib/layouts/beamer.layout:1374 lib/layouts/theorems-ams-bytype.inc:243
 #: lib/layouts/theorems-ams-chap-bytype.inc:293
 #: lib/layouts/theorems-ams.inc:247 lib/layouts/theorems-bytype.inc:237
 #: lib/layouts/theorems.inc:248
@@ -13431,12 +13432,12 @@ msgid "Examples"
 msgstr "Примери"
 
 # src/ext_l10n.h:232
-#: lib/layouts/beamer.layout:1373
+#: lib/layouts/beamer.layout:1377
 msgid "Examples."
 msgstr "Примери."
 
 # src/ext_l10n.h:238
-#: lib/layouts/beamer.layout:1376 lib/layouts/econsocart.layout:204
+#: lib/layouts/beamer.layout:1380 lib/layouts/econsocart.layout:204
 #: lib/layouts/theorems-ams-bytype.inc:179
 #: lib/layouts/theorems-ams-bytype.inc:185
 #: lib/layouts/theorems-ams-bytype.inc:189
@@ -13463,60 +13464,60 @@ msgid "Fact"
 msgstr "Факт"
 
 # src/ext_l10n.h:238
-#: lib/layouts/beamer.layout:1379 lib/layouts/theorems-starred.inc:167
+#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:167
 msgid "Fact."
 msgstr "Факт."
 
 # src/ext_l10n.h:271
-#: lib/layouts/beamer.layout:1385 lib/layouts/foils.layout:334
+#: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
 #: lib/layouts/theorems-starred.inc:104
 msgid "Lemma."
 msgstr "Лема."
 
 # src/ext_l10n.h:387
-#: lib/layouts/beamer.layout:1397 lib/layouts/foils.layout:327
+#: lib/layouts/beamer.layout:1401 lib/layouts/foils.layout:327
 #: lib/layouts/theorems-named.module:18 lib/layouts/theorems-starred.inc:35
 msgid "Theorem."
 msgstr "Теорема."
 
 # src/ext_l10n.h:279
-#: lib/layouts/beamer.layout:1405 lib/layouts/egs.layout:738
+#: lib/layouts/beamer.layout:1409 lib/layouts/egs.layout:738
 #: lib/layouts/lyxmacros.inc:12
 msgid "LyX-Code"
 msgstr "LyX Код"
 
 # src/ext_l10n.h:291 src/insets/insetinfo.C:77 src/insets/insetinfo.C:102
 # src/insets/insetinfo.C:231
-#: lib/layouts/beamer.layout:1442
+#: lib/layouts/beamer.layout:1446
 #, fuzzy
 msgid "NoteItem"
 msgstr "Бележка"
 
 # src/lyxfont.C:47
-#: lib/layouts/beamer.layout:1480 lib/layouts/beamer.layout:1482
+#: lib/layouts/beamer.layout:1484 lib/layouts/beamer.layout:1486
 #: src/FontInfo.cpp:48 src/frontends/qt/GuiCharacter.cpp:106
 #: src/frontends/qt/GuiIndex.cpp:45
 msgid "Bold"
 msgstr "Получер"
 
 # src/ext_l10n.h:123
-#: lib/layouts/beamer.layout:1500 lib/layouts/econsocart.layout:136
+#: lib/layouts/beamer.layout:1504 lib/layouts/econsocart.layout:136
 #: lib/layouts/ectaart.layout:178
 msgid "Emphasize"
 msgstr "Открояване"
 
 # src/lyxfont.C:401
-#: lib/layouts/beamer.layout:1502
+#: lib/layouts/beamer.layout:1506
 msgid "Emph."
 msgstr "Открояване"
 
 # src/frontends/kde/dlg/parageneraldlgdata.C:94
-#: lib/layouts/beamer.layout:1520 lib/layouts/beamer.layout:1522
+#: lib/layouts/beamer.layout:1524 lib/layouts/beamer.layout:1526
 #, fuzzy
 msgid "Alert"
 msgstr "Блок"
 
-#: lib/layouts/beamer.layout:1540 lib/layouts/beamer.layout:1542
+#: lib/layouts/beamer.layout:1544 lib/layouts/beamer.layout:1546
 #: lib/layouts/jlreq-book.layout:25 lib/layouts/jlreq-book.layout:52
 #: lib/layouts/jlreq-book.layout:59 lib/layouts/sn-jnl.layout:243
 #: lib/layouts/svcommon.inc:73 lib/layouts/svcommon.inc:100
@@ -13525,147 +13526,147 @@ msgid "Structure"
 msgstr "Структура"
 
 # src/ext_l10n.h:259
-#: lib/layouts/beamer.layout:1604 lib/layouts/beamer.layout:1606
+#: lib/layouts/beamer.layout:1608 lib/layouts/beamer.layout:1610
 #: lib/layouts/powerdot.layout:658
 #, fuzzy
 msgid "Visible"
 msgstr "Игнорирай"
 
 # src/ext_l10n.h:259
-#: lib/layouts/beamer.layout:1626 lib/layouts/beamer.layout:1628
+#: lib/layouts/beamer.layout:1630 lib/layouts/beamer.layout:1632
 #, fuzzy
 msgid "Invisible"
 msgstr "Игнорирай"
 
 # src/frontends/xforms/form_preferences.C:278
-#: lib/layouts/beamer.layout:1648 lib/layouts/beamer.layout:1650
+#: lib/layouts/beamer.layout:1652 lib/layouts/beamer.layout:1654
 #, fuzzy
 msgid "Alternative"
 msgstr "Използвай алтернативен език"
 
 # src/frontends/xforms/form_graphics.C:61
 # src/frontends/xforms/form_graphics.C:82 src/lyxfont.C:411
-#: lib/layouts/beamer.layout:1666
+#: lib/layouts/beamer.layout:1670
 #, fuzzy
 msgid "Default Text"
 msgstr "Стандартно"
 
 # src/lyxrc.C:1838
-#: lib/layouts/beamer.layout:1667
+#: lib/layouts/beamer.layout:1671
 #, fuzzy
 msgid "Enter the default text here"
 msgstr "Укажете стандартния размер на хартията."
 
 # src/ext_l10n.h:136
-#: lib/layouts/beamer.layout:1676
+#: lib/layouts/beamer.layout:1680
 #, fuzzy
 msgid "Beamer Note"
 msgstr "Бележка(N)|N"
 
 # src/frontends/xforms/form_preferences.C:926
-#: lib/layouts/beamer.layout:1694
+#: lib/layouts/beamer.layout:1698
 #, fuzzy
 msgid "Note Options"
 msgstr "допълнителни опции"
 
-#: lib/layouts/beamer.layout:1695
+#: lib/layouts/beamer.layout:1699
 msgid "Specifiy note options (see beamer manual)"
 msgstr ""
 
 # src/frontends/xforms/form_paragraph.C:153
-#: lib/layouts/beamer.layout:1700
+#: lib/layouts/beamer.layout:1704
 #, fuzzy
 msgid "ArticleMode"
 msgstr "Вертикално разстояние"
 
 # src/frontends/xforms/form_paragraph.C:153
-#: lib/layouts/beamer.layout:1706
+#: lib/layouts/beamer.layout:1710
 msgid "Article"
 msgstr "Статия"
 
 # src/frontends/xforms/form_document.C:113
-#: lib/layouts/beamer.layout:1712
+#: lib/layouts/beamer.layout:1716
 #, fuzzy
 msgid "PresentationMode"
 msgstr "Ориентация"
 
 # src/frontends/xforms/form_document.C:113
-#: lib/layouts/beamer.layout:1718
+#: lib/layouts/beamer.layout:1722
 msgid "Presentation"
 msgstr "Презентация"
 
 # src/frontends/xforms/FormTabular.C:133
-#: lib/layouts/beamer.layout:1733 lib/layouts/powerdot.layout:560
+#: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #, fuzzy
 msgid "Sub-Table"
 msgstr "таблица"
 
 # src/frontends/xforms/FormTabular.C:133
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Table ##"
 msgstr "таблица"
 
 # src/frontends/xforms/FormTabular.C:133
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "table ##"
 msgstr "таблица"
 
 # src/frontends/xforms/FormTabular.C:133
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Tables ##"
 msgstr "таблица"
 
 # src/frontends/xforms/FormTabular.C:133
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "tables ##"
 msgstr "таблица"
 
 # src/ext_l10n.h:244
-#: lib/layouts/beamer.layout:1747 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
 #: lib/layouts/stdfloats.inc:29
 msgid "Figure"
 msgstr "Изображение"
 
 # src/ext_l10n.h:244
-#: lib/layouts/beamer.layout:1747 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
 #, fuzzy
 msgid "Sub-Figure"
 msgstr "Изображение"
 
 # src/ext_l10n.h:244
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figure ##"
 msgstr "Изображение"
 
 # src/ext_l10n.h:244
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figure ##"
 msgstr "Изображение"
 
 # src/ext_l10n.h:244
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figures ##"
 msgstr "Изображение"
 
 # src/ext_l10n.h:244
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figures ##"
@@ -15723,7 +15724,7 @@ msgstr "Бележки в края"
 # src/LColor.C:67
 #: lib/layouts/endnotes.module:16 lib/layouts/endnotes.module:29
 #: lib/layouts/enotez.module:16 lib/layouts/enotez.module:29
-#: lib/layouts/jlreq-common.inc:139 lib/layouts/memoir.layout:310
+#: lib/layouts/jlreq-common.inc:123 lib/layouts/memoir.layout:310
 #: lib/layouts/memoir.layout:323
 msgid "Endnote ##"
 msgstr "Бележка вкрая ##"
@@ -15752,7 +15753,7 @@ msgstr "Бележка вкрая ##"
 # src/LColor.C:67
 #: lib/layouts/endnotes.module:19 lib/layouts/enotez.module:19
 #: lib/layouts/foottoend.module:16 lib/layouts/foottoenotez.module:17
-#: lib/layouts/jlreq-common.inc:133 lib/layouts/memoir.layout:313
+#: lib/layouts/jlreq-common.inc:117 lib/layouts/memoir.layout:313
 msgid "Endnote"
 msgstr "Бележка в края"
 
@@ -18408,6 +18409,12 @@ msgstr "Американски геофизически съюз (AGUPLUS JGR)"
 msgid "Japanese Article (JLReq Class)"
 msgstr "Статия на японски (JS клас)"
 
+# src/frontends/kde/paraextradlg.C:41
+#: lib/layouts/jlreq-article.layout:20 lib/layouts/jlreq-report.layout:20
+#, fuzzy
+msgid "Abstract over Columns"
+msgstr "Брой колони"
+
 #: lib/layouts/jlreq-book.layout:3
 #, fuzzy
 msgid "Japanese Book (JLReq Class)"
@@ -18493,86 +18500,80 @@ msgstr "Ширина на раздела с рамка"
 msgid "Subtitle of the subsubsection"
 msgstr "\\alph{subsubsection}."
 
-# src/frontends/kde/paraextradlg.C:41
-#: lib/layouts/jlreq-common.inc:95
-#, fuzzy
-msgid "Abstract over Columns"
-msgstr "Брой колони"
-
-#: lib/layouts/jlreq-common.inc:111 lib/layouts/jlreq-common.inc:117
+#: lib/layouts/jlreq-common.inc:95 lib/layouts/jlreq-common.inc:101
 msgid "JLReq Setup"
 msgstr ""
 
 # src/LColor.C:67
-#: lib/layouts/jlreq-common.inc:174 lib/layouts/jlreq-common.inc:177
+#: lib/layouts/jlreq-common.inc:158 lib/layouts/jlreq-common.inc:161
 #: lib/layouts/tufte-book.layout:27 lib/layouts/tufte-book.layout:159
 msgid "Sidenote"
 msgstr "Странична бележка"
 
 # src/ext_l10n.h:78
-#: lib/layouts/jlreq-common.inc:205
+#: lib/layouts/jlreq-common.inc:189
 #, fuzzy
 msgid "Endnote contents"
 msgstr "Съдържание, които не може да се кодира"
 
-#: lib/layouts/jlreq-common.inc:206
+#: lib/layouts/jlreq-common.inc:190
 msgid ""
 "Contents of the sidenote. Only makes sense when "
 "\\jlreqsetup{sidenote_type=symbol} is specified in the preamble."
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:213 lib/layouts/jlreq-common.inc:216
+#: lib/layouts/jlreq-common.inc:197 lib/layouts/jlreq-common.inc:200
 msgid "Warichu"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:244 lib/layouts/jlreq-common.inc:247
+#: lib/layouts/jlreq-common.inc:228 lib/layouts/jlreq-common.inc:231
 msgid "Warichu*"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:281 lib/layouts/jlreq-common.inc:285
+#: lib/layouts/jlreq-common.inc:265 lib/layouts/jlreq-common.inc:269
 msgid "Tatechuyoko"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:289 lib/layouts/jlreq-common.inc:292
+#: lib/layouts/jlreq-common.inc:273 lib/layouts/jlreq-common.inc:276
 msgid "Jidori"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:294
+#: lib/layouts/jlreq-common.inc:278
 msgid "Length"
 msgstr ""
 
 # src/ext_l10n.h:202
-#: lib/layouts/jlreq-common.inc:295
+#: lib/layouts/jlreq-common.inc:279
 #, fuzzy
 msgid "Jidori Length|L"
 msgstr "Дължина от потребителя"
 
-#: lib/layouts/jlreq-common.inc:296
+#: lib/layouts/jlreq-common.inc:280
 msgid "Length of Jidori. Contents is fit to this length."
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:302 lib/layouts/jlreq-common.inc:305
+#: lib/layouts/jlreq-common.inc:286 lib/layouts/jlreq-common.inc:289
 msgid "Akigumi"
 msgstr ""
 
 # src/frontends/xforms/form_preferences.C:926
-#: lib/layouts/jlreq-common.inc:306
+#: lib/layouts/jlreq-common.inc:290
 #, fuzzy
 msgid "Akigumi (LuaLaTeX)"
 msgstr "PDF (LuaTeX)"
 
 # src/sp_form.C:86
-#: lib/layouts/jlreq-common.inc:308
+#: lib/layouts/jlreq-common.inc:292
 #, fuzzy
 msgid "Char Space"
 msgstr "Замести"
 
-#: lib/layouts/jlreq-common.inc:309
+#: lib/layouts/jlreq-common.inc:293
 #, fuzzy
 msgid "Char Space|D"
 msgstr "Полуинтервал"
 
-#: lib/layouts/jlreq-common.inc:310
+#: lib/layouts/jlreq-common.inc:294
 msgid "Distance between chars is set to this length."
 msgstr ""
 
@@ -29931,19 +29932,19 @@ msgstr "Копиране като препратка"
 
 # src/BufferView2.C:592 src/LyXAction.C:170 src/MenuBackend.C:431
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4985 src/mathed/InsetMathNest.cpp:870
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4994 src/mathed/InsetMathNest.cpp:870
 msgid "Cut"
 msgstr "Изрязване"
 
 # src/BufferView2.C:581 src/LyXAction.C:169 src/MenuBackend.C:432
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2663
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2664
 msgid "Copy"
 msgstr "Копиране"
 
 # src/BufferView2.C:601 src/LyXAction.C:346 src/MenuBackend.C:433
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4930
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4939
 #: src/frontends/qt/GuiToolbar.cpp:470 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
@@ -38615,15 +38616,15 @@ msgstr "MS Word"
 msgid "LyXBlogger"
 msgstr ""
 
-#: lib/configure.py:1255 lib/examples/Articles:0
+#: lib/configure.py:1259 lib/examples/Articles:0
 msgid "Gnuplot"
 msgstr "Gnuplot"
 
-#: lib/configure.py:1362
+#: lib/configure.py:1366
 msgid "LyX Archive (zip)"
 msgstr "LyX архив (zip)"
 
-#: lib/configure.py:1365
+#: lib/configure.py:1369
 msgid "LyX Archive (tar.gz)"
 msgstr "LyX архив (tar.gz)"
 
@@ -38654,6 +38655,20 @@ msgstr "Пример"
 msgid "External Material"
 msgstr "Материал външен формат"
 
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "Computer Algebra Systems"
+msgstr "Използване на алгебрична изчисл. система"
+
+#: lib/examples/Articles:0
+msgid "Feynman Diagrams"
+msgstr "Файнман диаграми"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "Instant Preview"
+msgstr "Непосредствен прадварителен преглед"
+
 # src/LyXAction.C:251
 #: lib/examples/Articles:0
 #, fuzzy
@@ -38666,13 +38681,11 @@ msgstr "Изброяване с водещи знаци"
 msgid "Minted File Listing"
 msgstr "&В реда"
 
+# src/ext_l10n.h:244
 #: lib/examples/Articles:0
-msgid "XY-Pic"
-msgstr ""
-
-#: lib/examples/Articles:0
-msgid "Feynman Diagrams"
-msgstr "Файнман диаграми"
+#, fuzzy
+msgid "Minted Listings"
+msgstr "Фигура"
 
 # src/ext_l10n.h:244
 #: lib/examples/Articles:0
@@ -38680,21 +38693,9 @@ msgstr "Файнман диаграми"
 msgid "XY-Figure"
 msgstr "Изображение"
 
-# src/ext_l10n.h:244
 #: lib/examples/Articles:0
-#, fuzzy
-msgid "Minted Listings"
-msgstr "Фигура"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Computer Algebra Systems"
-msgstr "Използване на алгебрична изчисл. система"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Instant Preview"
-msgstr "Непосредствен прадварителен преглед"
+msgid "XY-Pic"
+msgstr ""
 
 # src/frontends/xforms/FormGraphics.C:36
 # src/frontends/xforms/FormGraphics.C:359
@@ -38715,17 +38716,17 @@ msgstr "Ротация"
 msgid "Mixing Japanese with other Languages (with CJKutf8)"
 msgstr "допълнителни опции"
 
-# src/ext_l10n.h:423
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Writing Armenian"
-msgstr "американски"
-
 # src/frontends/xforms/form_preferences.C:926
 #: lib/examples/Articles:0
 #, fuzzy
 msgid "Mixing Japanese with other Languages (with platex)"
 msgstr "допълнителни опции"
+
+# src/ext_l10n.h:423
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "Writing Armenian"
+msgstr "американски"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -38751,6 +38752,10 @@ msgid "Serial Letter 3"
 msgstr "Държава"
 
 #: lib/examples/Articles:0
+msgid "Hazard and Precautionary Statements"
+msgstr ""
+
+#: lib/examples/Articles:0
 #, fuzzy
 msgid "LilyPond Book"
 msgstr "LilyPond"
@@ -38761,41 +38766,37 @@ msgstr "LilyPond"
 msgid "Multilingual Captions"
 msgstr "допълнителни опции"
 
-#: lib/examples/Articles:0
-msgid "Hazard and Precautionary Statements"
-msgstr ""
-
-#: lib/examples/Articles:0
-msgid "Noweb Listerrors"
-msgstr ""
-
 # src/frontends/kde/parageneraldlg.C:37 src/frontends/kde/parageneraldlg.C:44
 #: lib/examples/Articles:0
 #, fuzzy
 msgid "Noweb2LyX"
 msgstr "NoWeb"
 
+#: lib/examples/Articles:0
+msgid "Noweb Listerrors"
+msgstr ""
+
 # src/frontends/kde/dlg/paraextradlgdata.C:155
 #: lib/examples/Articles:0 src/frontends/qt/GuiDocument.cpp:1900
 msgid "Modules"
 msgstr "Модули"
-
-# src/frontends/xforms/form_preferences.C:920
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Foils Landslide"
-msgstr "пейзаж"
-
-# src/frontends/kde/dlg/printdlgdata.C:246
-#: lib/examples/Articles:0
-msgid "Foils"
-msgstr "Обтекаеми профили"
 
 # src/ext_l10n.h:136
 #: lib/examples/Articles:0
 #, fuzzy
 msgid "Beamer (Complex)"
 msgstr "Бележка(N)|N"
+
+# src/frontends/kde/dlg/printdlgdata.C:246
+#: lib/examples/Articles:0
+msgid "Foils"
+msgstr "Обтекаеми профили"
+
+# src/frontends/xforms/form_preferences.C:920
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "Foils Landslide"
+msgstr "пейзаж"
 
 # src/minibuffer.C:46 src/minibuffer.C:244
 #: lib/examples/Articles:0
@@ -38807,17 +38808,10 @@ msgstr "Добре дошли в LyX!"
 msgid "Writing Korean with CJK-ko"
 msgstr ""
 
-# src/mathed/math_panel.C:134
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Mathematical Monthly"
-msgstr "Матрица"
-
-# src/ext_l10n.h:400
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "IEEE Transactions Journal"
-msgstr "Преход"
+msgid "Hebrew Article (KOMA-Script)"
+msgstr "Статия за прожектор KOMA-скрипт"
 
 # src/ext_l10n.h:400
 #: lib/examples/Articles:0
@@ -38825,14 +38819,31 @@ msgstr "Преход"
 msgid "IEEE Transactions Conference"
 msgstr "Преход"
 
+# src/ext_l10n.h:400
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "IEEE Transactions Journal"
+msgstr "Преход"
+
+# src/mathed/math_panel.C:134
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "Mathematical Monthly"
+msgstr "Матрица"
+
 #: lib/examples/Articles:0
 msgid "Springers Global Journal Template (V. 3)"
 msgstr ""
 
+# src/lyxfunc.C:1105 src/lyxfunc.C:2550
 #: lib/examples/Articles:0
-#, fuzzy
-msgid "Hebrew Article (KOMA-Script)"
-msgstr "Статия за прожектор KOMA-скрипт"
+msgid "00 Main File"
+msgstr "00 Главен файл"
+
+# src/ext_l10n.h:219
+#: lib/examples/Articles:0
+msgid "01 Dedication"
+msgstr "01 Посвещение"
 
 # src/ext_l10n.h:262 src/frontends/gnome/FormIndex.C:89
 # src/frontends/xforms/form_index.C:28
@@ -38842,21 +38853,29 @@ msgstr "02 Предговор"
 
 # src/BufferView2.C:601 src/LyXAction.C:346 src/MenuBackend.C:433
 #: lib/examples/Articles:0
-msgid "07 Part"
-msgstr "07 Част"
-
-#: lib/examples/Articles:0
-msgid "10 Glossary"
-msgstr "10 Речник"
+msgid "03 Preface"
+msgstr "03 Корица"
 
 # src/ext_l10n.h:202
 #: lib/examples/Articles:0
 msgid "04 Acknowledgements"
 msgstr "04 Благодарности"
 
+# src/frontends/gnome/FormToc.C:108 src/frontends/gnome/FormToc.C:185
+# src/frontends/kde/FormToc.C:177 src/frontends/kde/FormToc.C:178
+# src/frontends/kde/tocdlg.C:30 src/insets/insettoc.C:28
+#: lib/examples/Articles:0
+msgid "05 Contributor List"
+msgstr "05 Списък със сътрудници"
+
 #: lib/examples/Articles:0
 msgid "06 Acronym"
 msgstr "06 Съкращения"
+
+# src/BufferView2.C:601 src/LyXAction.C:346 src/MenuBackend.C:433
+#: lib/examples/Articles:0
+msgid "07 Part"
+msgstr "07 Част"
 
 # src/ext_l10n.h:175
 #: lib/examples/Articles:0
@@ -38868,37 +38887,18 @@ msgstr "08 Автор"
 msgid "09 Appendix"
 msgstr "09 Приложение"
 
+#: lib/examples/Articles:0
+msgid "10 Glossary"
+msgstr "10 Речник"
+
 # src/ext_l10n.h:329
 #: lib/examples/Articles:0
 msgid "11 References"
 msgstr "11 Препратки"
 
-# src/frontends/gnome/FormToc.C:108 src/frontends/gnome/FormToc.C:185
-# src/frontends/kde/FormToc.C:177 src/frontends/kde/FormToc.C:178
-# src/frontends/kde/tocdlg.C:30 src/insets/insettoc.C:28
 #: lib/examples/Articles:0
-msgid "05 Contributor List"
-msgstr "05 Списък със сътрудници"
-
-# src/ext_l10n.h:219
-#: lib/examples/Articles:0
-msgid "01 Dedication"
-msgstr "01 Посвещение"
-
-# src/lyxfunc.C:1105 src/lyxfunc.C:2550
-#: lib/examples/Articles:0
-msgid "00 Main File"
-msgstr "00 Главен файл"
-
-# src/BufferView2.C:601 src/LyXAction.C:346 src/MenuBackend.C:433
-#: lib/examples/Articles:0
-msgid "03 Preface"
-msgstr "03 Корица"
-
-# src/ext_l10n.h:357
-#: lib/examples/Articles:0
-msgid "10 Solutions"
-msgstr "10 Решения"
+msgid "05 Acronym"
+msgstr "05 Съкращения"
 
 # src/BufferView2.C:601 src/LyXAction.C:346 src/MenuBackend.C:433
 #: lib/examples/Articles:0
@@ -38916,12 +38916,13 @@ msgid "08 Appendix"
 msgstr "08 Приложение"
 
 #: lib/examples/Articles:0
-msgid "05 Acronym"
-msgstr "05 Съкращения"
-
-#: lib/examples/Articles:0
 msgid "09 Glossary"
 msgstr "09 Речник"
+
+# src/ext_l10n.h:357
+#: lib/examples/Articles:0
+msgid "10 Solutions"
+msgstr "10 Решения"
 
 # src/ext_l10n.h:423
 #: lib/examples/Articles:0
@@ -38929,15 +38930,15 @@ msgstr "09 Речник"
 msgid "Econometrica"
 msgstr "Американски"
 
-# src/LColor.C:91
-#: lib/examples/Articles:0
-msgid "Simple"
-msgstr "Обикновен"
-
 # src/frontends/xforms/FormPreferences.C:244
 #: lib/examples/Articles:0
 msgid "Colored"
 msgstr "Цветен"
+
+# src/LColor.C:91
+#: lib/examples/Articles:0
+msgid "Simple"
+msgstr "Обикновен"
 
 # src/ext_l10n.h:194
 #: lib/examples/Articles:0
@@ -38965,8 +38966,8 @@ msgstr "Дисертация"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
-msgstr "Книга на япоски (стандартен клас, вертикално написана)"
+msgid "Japanese Article (Standard Class for LuaTeX%2C vertical Writing)"
+msgstr "Статия на японски (стандяртен клас: вертикално написана)"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -38975,8 +38976,8 @@ msgstr "Книга на япоски (стандартен клас, верти�
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Japanese Article (Standard Class for LuaTeX%2C vertical Writing)"
-msgstr "Статия на японски (стандяртен клас: вертикално написана)"
+msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
+msgstr "Книга на япоски (стандартен клас, вертикално написана)"
 
 # src/LColor.C:84
 #: lib/tabletemplates/Formal_with_Footline.lyx:0
@@ -39994,7 +39995,7 @@ msgstr ""
 "правилен краен документ."
 
 # src/converter.C:552 src/converter.C:645
-#: src/BufferParams.cpp:3175 src/BufferView.cpp:1549 src/BufferView.cpp:1581
+#: src/BufferParams.cpp:3175 src/BufferView.cpp:1550 src/BufferView.cpp:1582
 msgid "Could not load class"
 msgstr "Ве може да се зареди клас."
 
@@ -40058,45 +40059,45 @@ msgid "Save bookmark"
 msgstr "Долу(B)|#B"
 
 # src/lyxfunc.C:342
-#: src/BufferView.cpp:1222
+#: src/BufferView.cpp:1223
 msgid "Document is read-only"
 msgstr "Документът е само за четене."
 
-#: src/BufferView.cpp:1224
+#: src/BufferView.cpp:1225
 msgid "Document has been modified externally"
 msgstr "Документа е бил променен от външна програма."
 
-#: src/BufferView.cpp:1233 src/insets/InsetTabular.cpp:4871
+#: src/BufferView.cpp:1234 src/insets/InsetTabular.cpp:4871
 msgid "This portion of the document is deleted."
 msgstr "Тази част от документа е изтрита."
 
-#: src/BufferView.cpp:1276 src/BufferView.cpp:2648
+#: src/BufferView.cpp:1277 src/BufferView.cpp:2649
 #: src/frontends/qt/GuiView.cpp:4794 src/frontends/qt/GuiView.cpp:4891
 msgid "Absolute filename expected."
 msgstr "Очаква се абсолютен път на файл."
 
 # src/lyx_cb.C:263
-#: src/BufferView.cpp:1547 src/BufferView.cpp:1579
+#: src/BufferView.cpp:1548 src/BufferView.cpp:1580
 #, c-format
 msgid "The document class `%1$s' could not be loaded."
 msgstr "Неуспешно зареждане на клас документи „%1$s“."
 
 # src/BufferView2.C:440
-#: src/BufferView.cpp:1605
+#: src/BufferView.cpp:1606
 msgid "No further undo information"
 msgstr "Няма нищо повече за отменяне"
 
 # src/BufferView2.C:461
-#: src/BufferView.cpp:1626
+#: src/BufferView.cpp:1627
 msgid "No further redo information"
 msgstr "Няма нищо повече за повтаряне"
 
 # src/lyxfr1.C:192 src/lyxfr1.C:239
-#: src/BufferView.cpp:1888 src/BufferView.cpp:1903 src/BufferView.cpp:1936
+#: src/BufferView.cpp:1889 src/BufferView.cpp:1904 src/BufferView.cpp:1937
 msgid "Search string not found!"
 msgstr "Търсеният низ не е намерен."
 
-#: src/BufferView.cpp:1958 src/lyxfind.cpp:356
+#: src/BufferView.cpp:1959 src/lyxfind.cpp:356
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
@@ -40104,12 +40105,12 @@ msgstr ""
 "Достигнат е края на документа при търсене напред.\n"
 "Желяета ли да продължите търсенето от началото на документа?"
 
-#: src/BufferView.cpp:1960 src/BufferView.cpp:1971
+#: src/BufferView.cpp:1961 src/BufferView.cpp:1972
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:361
 msgid "Wrap search?"
 msgstr "Търсене отново?"
 
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
@@ -40117,129 +40118,129 @@ msgid "&Yes"
 msgstr "&Да"
 
 # src/lyxfont.C:407
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&No"
 msgstr "&Не"
 
-#: src/BufferView.cpp:1969 src/lyxfind.cpp:359
+#: src/BufferView.cpp:1970 src/lyxfind.cpp:359
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
 msgstr ""
 
 # src/lyxfunc.C:1949
-#: src/BufferView.cpp:2078
+#: src/BufferView.cpp:2079
 msgid "Mark off"
 msgstr "Маркиране изкл."
 
 # src/lyxfunc.C:1962
-#: src/BufferView.cpp:2084
+#: src/BufferView.cpp:2085
 msgid "Mark on"
 msgstr "Маркиране вкл."
 
 # src/lyxfunc.C:1839
-#: src/BufferView.cpp:2091
+#: src/BufferView.cpp:2092
 msgid "Mark removed"
 msgstr "Маркиране премахнато"
 
 # src/lyxfunc.C:1844
-#: src/BufferView.cpp:2094
+#: src/BufferView.cpp:2095
 msgid "Mark set"
 msgstr "Маркиране установено"
 
-#: src/BufferView.cpp:2197
+#: src/BufferView.cpp:2198
 msgid "Statistics for the selection:"
 msgstr "Статистика на избрания текст"
 
 # src/LyXAction.C:149
-#: src/BufferView.cpp:2199
+#: src/BufferView.cpp:2200
 msgid "Statistics for the document:"
 msgstr "Статистика за документа:"
 
 # src/converter.C:783 src/converter.C:853
-#: src/BufferView.cpp:2202
+#: src/BufferView.cpp:2203
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d думи"
 
 # src/ext_l10n.h:262 src/frontends/gnome/FormIndex.C:89
 # src/frontends/xforms/form_index.C:28
-#: src/BufferView.cpp:2204
+#: src/BufferView.cpp:2205
 msgid "One word"
 msgstr "Една дума"
 
 # src/ext_l10n.h:78
-#: src/BufferView.cpp:2207
+#: src/BufferView.cpp:2208
 #, fuzzy, c-format
 msgid "%1$d characters"
 msgstr "Символи, които не могат да се кодират"
 
 # src/ext_l10n.h:78
-#: src/BufferView.cpp:2209
+#: src/BufferView.cpp:2210
 #, fuzzy
 msgid "One character"
 msgstr "символ, които не може да се кодира"
 
-#: src/BufferView.cpp:2212
+#: src/BufferView.cpp:2213
 #, fuzzy, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d букви (с празните символи)"
 
-#: src/BufferView.cpp:2214
+#: src/BufferView.cpp:2215
 #, fuzzy
 msgid "One character (no blanks)"
 msgstr "Един знак (включително интервали)"
 
 # заглавие на диалогов прозорец
 # src/ext_l10n.h:362
-#: src/BufferView.cpp:2216
+#: src/BufferView.cpp:2217
 msgid "Statistics"
 msgstr "Статистика"
 
-#: src/BufferView.cpp:2484
+#: src/BufferView.cpp:2485
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr ""
 
-#: src/BufferView.cpp:2486
+#: src/BufferView.cpp:2487
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr ""
 
 # src/ext_l10n.h:441
-#: src/BufferView.cpp:2494
+#: src/BufferView.cpp:2495
 msgid "Branch name"
 msgstr "име на разклонение"
 
-#: src/BufferView.cpp:2501 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2502 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr "Разклонението вече съществува"
 
 # src/lyxfunc.C:3309
-#: src/BufferView.cpp:3468
+#: src/BufferView.cpp:3469
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Вмъкване на документ %1$s..."
 
 # src/exporter.C:89
-#: src/BufferView.cpp:3485
+#: src/BufferView.cpp:3486
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Документът %1$s e включен."
 
 # src/lyxfunc.C:3317
-#: src/BufferView.cpp:3487
+#: src/BufferView.cpp:3488
 #, fuzzy, c-format
 msgid "Could not insert document %1$s"
 msgstr "Неуспех при вмъкването"
 
 # src/lyxfunc.C:3185
-#: src/BufferView.cpp:3992
+#: src/BufferView.cpp:4012
 #, fuzzy, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -40248,13 +40249,13 @@ msgid ""
 msgstr "Неуспех при отварянето"
 
 # src/buffer.C:3331
-#: src/BufferView.cpp:3994
+#: src/BufferView.cpp:4014
 #, fuzzy
 msgid "Could not read file"
 msgstr "Недъзможна е работата с файл: "
 
 # src/frontends/xforms/FormDocument.C:437
-#: src/BufferView.cpp:4001
+#: src/BufferView.cpp:4021
 #, fuzzy, c-format
 msgid ""
 "%1$s\n"
@@ -40262,17 +40263,17 @@ msgid ""
 msgstr " абзаци не могат да бъдат конвертирани"
 
 # src/converter.C:165 src/converter.C:195
-#: src/BufferView.cpp:4002 src/frontends/qt/qt_helpers.cpp:323
+#: src/BufferView.cpp:4022 src/frontends/qt/qt_helpers.cpp:323
 #: src/frontends/qt/qt_helpers.cpp:330 src/frontends/qt/qt_helpers.cpp:396
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "Грешка при отваряне на файл."
 
-#: src/BufferView.cpp:4009
+#: src/BufferView.cpp:4029
 msgid "Reading not UTF-8 encoded file"
 msgstr "Четене на файл с различно от UTF-8 кодиране"
 
-#: src/BufferView.cpp:4010
+#: src/BufferView.cpp:4030
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -41172,16 +41173,16 @@ msgid "No output file was generated."
 msgstr "Не беше съставен изходен файл."
 
 # src/bufferview_funcs.C:271
-#: src/Cursor.cpp:418 src/Text.cpp:2209
+#: src/Cursor.cpp:418 src/Text.cpp:2218
 msgid ", Inset: "
 msgstr ", добавка: "
 
-#: src/Cursor.cpp:419 src/Text.cpp:2211
+#: src/Cursor.cpp:419 src/Text.cpp:2220
 msgid ", Cell: "
 msgstr ", клетка: "
 
 # src/ext_l10n.h:320
-#: src/Cursor.cpp:420 src/Text.cpp:2214
+#: src/Cursor.cpp:420 src/Text.cpp:2223
 msgid ", Position: "
 msgstr ", позиция: "
 
@@ -42658,7 +42659,7 @@ msgid "Unknown token"
 msgstr "Непознато действие"
 
 # src/text.C:2003
-#: src/Text.cpp:993
+#: src/Text.cpp:1002
 msgid ""
 "You cannot insert a space at the beginning of a paragraph. Please read the "
 "Tutorial."
@@ -42667,162 +42668,162 @@ msgstr ""
 "ръководството."
 
 # src/text.C:2005
-#: src/Text.cpp:1002
+#: src/Text.cpp:1011
 msgid "You cannot type two spaces this way. Please read the Tutorial."
 msgstr ""
 "Не може да се въвеждат последователно два или повече интервали! Проверете "
 "ръководството!"
 
-#: src/Text.cpp:1013
+#: src/Text.cpp:1022
 msgid "Character is uncodable in this verbatim context."
 msgstr "Има знак, който не може да се кодира в дословния контекст."
 
 # src/LyXAction.C:263
-#: src/Text.cpp:2154
+#: src/Text.cpp:2163
 msgid "[Change Tracking] "
 msgstr "[Проследяване на промените]"
 
-#: src/Text.cpp:2162
+#: src/Text.cpp:2171
 #, c-format
 msgid "Changed by %1$s[[author]] on %2$s[[date]]. "
 msgstr "Промяна от %1$s на %2$s."
 
 # src/bufferview_funcs.C:267
-#: src/Text.cpp:2172 src/mathed/InsetMathFont.cpp:214
+#: src/Text.cpp:2181 src/mathed/InsetMathFont.cpp:214
 #: src/mathed/InsetMathFontOld.cpp:111
 #, c-format
 msgid "Font: %1$s"
 msgstr "Шрифт: %1$s"
 
 # src/bufferview_funcs.C:271
-#: src/Text.cpp:2177
+#: src/Text.cpp:2186
 #, c-format
 msgid ", Depth: %1$d"
 msgstr ", Дълбочина: %1$d"
 
 # src/bufferview_funcs.C:277
-#: src/Text.cpp:2183
+#: src/Text.cpp:2192
 msgid ", Spacing: "
 msgstr ", Отместване: "
 
 # src/bufferview_funcs.C:283
-#: src/Text.cpp:2189 src/frontends/qt/GuiDocument.cpp:923
+#: src/Text.cpp:2198 src/frontends/qt/GuiDocument.cpp:923
 msgid "OneHalf"
 msgstr "eдна и половина"
 
 # src/bufferview_funcs.C:289
-#: src/Text.cpp:2195
+#: src/Text.cpp:2204
 msgid "Other ("
 msgstr "Друго ("
 
 # src/insets/insetbib.C:340
-#: src/Text.cpp:2206
+#: src/Text.cpp:2215
 msgid ", Style: "
 msgstr ", Стил: "
 
 # src/ext_l10n.h:303
-#: src/Text.cpp:2212
+#: src/Text.cpp:2221
 msgid ", Paragraph: "
 msgstr ", Абзац:"
 
 # src/bufferview_funcs.C:271
-#: src/Text.cpp:2213
+#: src/Text.cpp:2222
 msgid ", Id: "
 msgstr ", ИН: "
 
-#: src/Text.cpp:2223
+#: src/Text.cpp:2232
 msgid ", Char: 0x"
 msgstr ", Символ: 0x"
 
-#: src/Text.cpp:2225
+#: src/Text.cpp:2234
 msgid ", Boundary: "
 msgstr ", Граница: "
 
 # src/LyXAction.C:190
-#: src/Text.cpp:2838
+#: src/Text.cpp:2847
 #, fuzzy
 msgid "No font change defined."
 msgstr "Към следваща грешка"
 
 # src/lyxfunc.C:2565 src/mathed/formula.C:486
-#: src/Text.cpp:3515
+#: src/Text.cpp:3524
 msgid "Math editor mode"
 msgstr "Матем. редактор"
 
-#: src/Text.cpp:3517
+#: src/Text.cpp:3526
 msgid "No valid math formula"
 msgstr "Няма валидна мат. формула"
 
-#: src/Text.cpp:3525 src/mathed/InsetMathNest.cpp:1351
+#: src/Text.cpp:3534 src/mathed/InsetMathNest.cpp:1351
 msgid "Already in regular expression mode"
 msgstr "Вече е в режим на регулярни изрази"
 
 # src/lyxfunc.C:2565 src/mathed/formula.C:486
-#: src/Text.cpp:3538
+#: src/Text.cpp:3547
 msgid "Regexp editor mode"
 msgstr "Режим на редактор за регулярни изрази"
 
-#: src/Text.cpp:3952
+#: src/Text.cpp:3961
 msgid "Action flattens document structure"
 msgstr ""
 
-#: src/Text.cpp:3953
+#: src/Text.cpp:3962
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
 "heading level. Continue still?"
 msgstr ""
 
-#: src/Text.cpp:3958
+#: src/Text.cpp:3967
 msgid "&Yes, continue nonetheless"
 msgstr ""
 
-#: src/Text.cpp:3959
+#: src/Text.cpp:3968
 msgid "&No, quit operation"
 msgstr ""
 
 # src/insets/insettext.C:1036 src/lyxfunc.C:1260
-#: src/Text.cpp:5019
+#: src/Text.cpp:5028
 msgid "Layout "
 msgstr "Оформление "
 
 # src/insets/insettext.C:1036 src/lyxfunc.C:1261
-#: src/Text.cpp:5020 src/Text.cpp:5569
+#: src/Text.cpp:5029 src/Text.cpp:5586
 msgid " not known"
 msgstr " непознато"
 
 # src/LColor.C:97
-#: src/Text.cpp:5568
+#: src/Text.cpp:5585
 msgid "Table Style "
 msgstr "Стил на таблица"
 
 # src/lyxfunc.C:1105 src/lyxfunc.C:2550
-#: src/Text.cpp:5768 src/frontends/qt/GuiApplication.cpp:1907
+#: src/Text.cpp:5785 src/frontends/qt/GuiApplication.cpp:1903
 msgid "Missing argument"
 msgstr "Липсващ аргумент"
 
-#: src/Text.cpp:5935
+#: src/Text.cpp:5952
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr "Невалиден аргумент (броя превишава размера на стека!)"
 
-#: src/Text.cpp:5939
+#: src/Text.cpp:5956
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr "Невалиден аргумент (трябва да е неотрицателно число!)"
 
-#: src/Text.cpp:5944 src/Text.cpp:5958
+#: src/Text.cpp:5961 src/Text.cpp:5975
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr "Приложени настройки на текста: %1$s"
 
-#: src/Text.cpp:5960
+#: src/Text.cpp:5977
 msgid "Invalid argument of textstyle-update"
 msgstr ""
 
-#: src/Text.cpp:6117
+#: src/Text.cpp:6134
 msgid "Path to thesaurus directory not set!"
 msgstr "Пътя до директорията със синонимния речник не е зададен!"
 
-#: src/Text.cpp:6118
+#: src/Text.cpp:6135
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -42836,7 +42837,7 @@ msgstr ""
 
 # src/frontends/kde/FormParagraph.C:183
 # src/frontends/xforms/FormParagraph.C:148
-#: src/Text.cpp:6244 src/Text.cpp:6255
+#: src/Text.cpp:6261 src/Text.cpp:6272
 msgid "Paragraph layout set"
 msgstr "Оформяне на абзаци"
 
@@ -43369,7 +43370,7 @@ msgstr ""
 # src/frontends/xforms/FormBase.h:153 src/frontends/xforms/FormInset.h:31
 # src/frontends/xforms/FormInset.h:55 src/lyxfunc.C:744
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2026 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2022 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "Отказване"
@@ -43785,83 +43786,90 @@ msgstr ""
 "различните видове документи."
 
 # src/ext_l10n.h:16 src/ext_l10n.h:29
-#: src/frontends/qt/GuiApplication.cpp:1824
+#: src/frontends/qt/GuiApplication.cpp:1814
 msgid "Exiting."
 msgstr "Излизане."
 
+# src/lyxfunc.C:3061 src/lyxfunc.C:3088 src/lyxfunc.C:3165 src/lyxfunc.C:3223
+# src/lyxfunc.C:3251 src/lyxfunc.C:3261 src/lyxfunc.C:3297
+#: src/frontends/qt/GuiApplication.cpp:1816
+#, fuzzy
+msgid "Cancelled"
+msgstr "Прекъснат."
+
 # src/lyxfunc.C:1116
-#: src/frontends/qt/GuiApplication.cpp:1919
+#: src/frontends/qt/GuiApplication.cpp:1915
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "Отваряне на помощен файл %1$s..."
 
-#: src/frontends/qt/GuiApplication.cpp:1934
+#: src/frontends/qt/GuiApplication.cpp:1930
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr "Неправилен аргумент. Трябва да е „examples“ or „templates“."
 
-#: src/frontends/qt/GuiApplication.cpp:1948
+#: src/frontends/qt/GuiApplication.cpp:1944
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "Синтаксис: set-color <lyx_name> <x11_name> <x11_darkname>"
 
 # src/lyxfunc.C:2920
-#: src/frontends/qt/GuiApplication.cpp:1968
+#: src/frontends/qt/GuiApplication.cpp:1964
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr ""
 "Неуспех при команда „set-color %1$s“ - цветът не е дефиниран или предефиниран"
 
 # src/support/filetools.C:453
-#: src/frontends/qt/GuiApplication.cpp:2074
+#: src/frontends/qt/GuiApplication.cpp:2070
 #, fuzzy, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "Грешка! Не мога да създам временна директория: "
 
-#: src/frontends/qt/GuiApplication.cpp:2174
+#: src/frontends/qt/GuiApplication.cpp:2170
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr ""
 
 # src/lyx_cb.C:263
-#: src/frontends/qt/GuiApplication.cpp:2261
+#: src/frontends/qt/GuiApplication.cpp:2257
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "Настройките на документа по подразбиране за запазени в %1$s"
 
 # src/ext_l10n.h:130
-#: src/frontends/qt/GuiApplication.cpp:2265
+#: src/frontends/qt/GuiApplication.cpp:2261
 #, fuzzy
 msgid "Unable to save document defaults"
 msgstr "Запази оформлението като подразбиращо се(S)|S"
 
 # src/lyxfunc.C:328 src/lyxfunc.C:2996
-#: src/frontends/qt/GuiApplication.cpp:2540
-#: src/frontends/qt/GuiApplication.cpp:2555
+#: src/frontends/qt/GuiApplication.cpp:2536
+#: src/frontends/qt/GuiApplication.cpp:2551
 #, fuzzy
 msgid "Unknown function."
 msgstr "Непознато действие"
 
 # src/LColor.C:97
-#: src/frontends/qt/GuiApplication.cpp:2789
+#: src/frontends/qt/GuiApplication.cpp:2785
 #, fuzzy
 msgid "partial draw"
 msgstr "partial"
 
-#: src/frontends/qt/GuiApplication.cpp:2792
+#: src/frontends/qt/GuiApplication.cpp:2788
 msgid "partial draw on backing store"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2795
+#: src/frontends/qt/GuiApplication.cpp:2791
 msgid "full draw"
 msgstr ""
 
 # src/frontends/kde/dlg/printdlgdata.C:88
 # src/frontends/xforms/form_print.C:138
-#: src/frontends/qt/GuiApplication.cpp:3081
+#: src/frontends/qt/GuiApplication.cpp:3077
 #, fuzzy
 msgid "The current document was closed."
 msgstr "Печат на"
 
-#: src/frontends/qt/GuiApplication.cpp:3091
+#: src/frontends/qt/GuiApplication.cpp:3087
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -43869,25 +43877,25 @@ msgid ""
 "Exception: "
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3095
-#: src/frontends/qt/GuiApplication.cpp:3101
+#: src/frontends/qt/GuiApplication.cpp:3091
+#: src/frontends/qt/GuiApplication.cpp:3097
 msgid "Software exception Detected"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3099
+#: src/frontends/qt/GuiApplication.cpp:3095
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
 msgstr ""
 
 # src/buffer.C:3331
-#: src/frontends/qt/GuiApplication.cpp:3405
-#: src/frontends/qt/GuiApplication.cpp:3417
+#: src/frontends/qt/GuiApplication.cpp:3401
+#: src/frontends/qt/GuiApplication.cpp:3413
 #, fuzzy
 msgid "Could not find UI definition file"
 msgstr "Недъзможна е работата с файл: "
 
-#: src/frontends/qt/GuiApplication.cpp:3406
+#: src/frontends/qt/GuiApplication.cpp:3402
 #, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -43899,18 +43907,18 @@ msgstr ""
 "Моля, проверете вашата инсталация."
 
 # src/buffer.C:3331
-#: src/frontends/qt/GuiApplication.cpp:3412
+#: src/frontends/qt/GuiApplication.cpp:3408
 #, fuzzy
 msgid "Could not find default UI file"
 msgstr "Недъзможна е работата с файл: "
 
-#: src/frontends/qt/GuiApplication.cpp:3413
+#: src/frontends/qt/GuiApplication.cpp:3409
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3418
+#: src/frontends/qt/GuiApplication.cpp:3414
 #, c-format
 msgid ""
 "Error while reading the configuration file\n"
@@ -48405,23 +48413,23 @@ msgstr "%1[[preview format name]]"
 # src/frontends/xforms/FormBase.h:152 src/frontends/xforms/FormInset.h:30
 # src/frontends/xforms/FormInset.h:54 src/layout_forms.C:52 src/log_form.C:21
 # src/lyxvc.C:263 src/mathed/math_forms.C:177
-#: src/frontends/qt/GuiWorkArea.cpp:1526
+#: src/frontends/qt/GuiWorkArea.cpp:1530
 #, fuzzy
 msgid "Close File"
 msgstr "Затвори"
 
 # src/LyXView.C:372
-#: src/frontends/qt/GuiWorkArea.cpp:2176
+#: src/frontends/qt/GuiWorkArea.cpp:2180
 msgid "%1 (read only)"
 msgstr "%1 (само за четене)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2184
+#: src/frontends/qt/GuiWorkArea.cpp:2188
 msgid "%1 (modified externally)"
 msgstr "%1 (променен от външна програма)"
 
 # src/frontends/xforms/form_graphics.C:61
 # src/frontends/xforms/form_graphics.C:82 src/lyxfont.C:411
-#: src/frontends/qt/GuiWorkArea.cpp:2206
+#: src/frontends/qt/GuiWorkArea.cpp:2210
 #, fuzzy
 msgid "&Hide Tab"
 msgstr "Стандартно"
@@ -48431,7 +48439,7 @@ msgstr "Стандартно"
 # src/frontends/xforms/FormBase.h:152 src/frontends/xforms/FormInset.h:30
 # src/frontends/xforms/FormInset.h:54 src/layout_forms.C:52 src/log_form.C:21
 # src/lyxvc.C:263 src/mathed/math_forms.C:177
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2215
 #, fuzzy
 msgid "&Close Tab"
 msgstr "Затвори"
@@ -48441,34 +48449,34 @@ msgstr "Затвори"
 # src/frontends/xforms/FormBase.h:152 src/frontends/xforms/FormInset.h:30
 # src/frontends/xforms/FormInset.h:54 src/layout_forms.C:52 src/log_form.C:21
 # src/lyxvc.C:263 src/mathed/math_forms.C:177
-#: src/frontends/qt/GuiWorkArea.cpp:2215
+#: src/frontends/qt/GuiWorkArea.cpp:2219
 #, fuzzy
 msgid "Close &Other Tabs"
 msgstr "Затвори"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2217
+#: src/frontends/qt/GuiWorkArea.cpp:2221
 msgid "Close Tabs to the &Right"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2219
+#: src/frontends/qt/GuiWorkArea.cpp:2223
 msgid "Close Tabs to the &Left"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2224
+#: src/frontends/qt/GuiWorkArea.cpp:2228
 msgid "Move Tab to &Start"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2226
+#: src/frontends/qt/GuiWorkArea.cpp:2230
 msgid "Move Tab to &End"
 msgstr ""
 
 # src/lyx_main.C:575
-#: src/frontends/qt/GuiWorkArea.cpp:2231
+#: src/frontends/qt/GuiWorkArea.cpp:2235
 #, fuzzy
 msgid "Open Enclosing &Directory"
 msgstr "&Отваряне на директорията с журнала"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2276
+#: src/frontends/qt/GuiWorkArea.cpp:2280
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>Файлът %1 беше променен на диска.</b>"
 
@@ -49818,8 +49826,8 @@ msgid "Used text class"
 msgstr "Тема"
 
 # src/debug.C:44
-#: src/insets/InsetInfo.cpp:281 src/insets/InsetInfo.cpp:1179
-#: src/insets/InsetInfo.cpp:1340
+#: src/insets/InsetInfo.cpp:281 src/insets/InsetInfo.cpp:1194
+#: src/insets/InsetInfo.cpp:1358
 #, fuzzy
 msgid "No version control!"
 msgstr "Система за контрол на версиите"
@@ -50004,117 +50012,117 @@ msgid "Missing \\end_inset at this point."
 msgstr "Липсва „\\end_inset“ на това място."
 
 # src/lyxfunc.C:328 src/lyxfunc.C:2996
-#: src/insets/InsetInfo.cpp:841
+#: src/insets/InsetInfo.cpp:846
 msgid "Unknown Info!"
 msgstr "Непозната информация!"
 
 # src/lyxfunc.C:328 src/lyxfunc.C:2996
-#: src/insets/InsetInfo.cpp:850 src/insets/InsetInfo.cpp:1051
-#: src/insets/InsetInfo.cpp:1441 src/insets/InsetInfo.cpp:1519
-#: src/insets/InsetInfo.cpp:1612 src/insets/InsetInfo.cpp:1684
+#: src/insets/InsetInfo.cpp:855 src/insets/InsetInfo.cpp:1064
+#: src/insets/InsetInfo.cpp:1459 src/insets/InsetInfo.cpp:1537
+#: src/insets/InsetInfo.cpp:1630 src/insets/InsetInfo.cpp:1702
 #, c-format
 msgid "Unknown action %1$s"
 msgstr "Непознато действие %1$s"
 
 # src/lyxfont.C:404
-#: src/insets/InsetInfo.cpp:856 src/insets/InsetInfo.cpp:966
-#: src/insets/InsetInfo.cpp:975 src/insets/InsetInfo.cpp:983
-#: src/insets/InsetInfo.cpp:1449 src/insets/InsetInfo.cpp:1527
-#: src/insets/InsetInfo.cpp:1574 src/insets/InsetInfo.cpp:1584
-#: src/insets/InsetInfo.cpp:1591
+#: src/insets/InsetInfo.cpp:862 src/insets/InsetInfo.cpp:974
+#: src/insets/InsetInfo.cpp:984 src/insets/InsetInfo.cpp:993
+#: src/insets/InsetInfo.cpp:1467 src/insets/InsetInfo.cpp:1545
+#: src/insets/InsetInfo.cpp:1592 src/insets/InsetInfo.cpp:1602
+#: src/insets/InsetInfo.cpp:1609
 msgid "undefined"
 msgstr "неприсвоино"
 
-#: src/insets/InsetInfo.cpp:879 src/insets/InsetInfo.cpp:929
+#: src/insets/InsetInfo.cpp:886 src/insets/InsetInfo.cpp:936
 msgid "Return[[Key]]"
 msgstr "Нов ред"
 
-#: src/insets/InsetInfo.cpp:884
+#: src/insets/InsetInfo.cpp:891
 msgid "Tab[[Key]]"
 msgstr "Табулация"
 
-#: src/insets/InsetInfo.cpp:889
+#: src/insets/InsetInfo.cpp:896
 msgid "PgUp"
 msgstr "Станица нагоре"
 
-#: src/insets/InsetInfo.cpp:894
+#: src/insets/InsetInfo.cpp:901
 msgid "PgDown"
 msgstr "Страница надолу"
 
-#: src/insets/InsetInfo.cpp:899
+#: src/insets/InsetInfo.cpp:906
 msgid "Backtab"
 msgstr "Назад"
 
 # src/frontends/xforms/FormTabular.C:133
-#: src/insets/InsetInfo.cpp:904
+#: src/insets/InsetInfo.cpp:911
 msgid "Tab"
 msgstr "Табулация"
 
-#: src/insets/InsetInfo.cpp:914
+#: src/insets/InsetInfo.cpp:921
 msgid "CapsLock"
 msgstr "Главни букви"
 
 # src/frontends/xforms/FormDocument.C:279
 # src/frontends/xforms/FormParagraph.C:133
-#: src/insets/InsetInfo.cpp:919
+#: src/insets/InsetInfo.cpp:926
 msgid "Control[[Key]]"
 msgstr "Контрол"
 
 # src/frontends/xforms/form_preferences.C:887
-#: src/insets/InsetInfo.cpp:924
+#: src/insets/InsetInfo.cpp:931
 msgid "Command[[Key]]"
 msgstr "Команда"
 
 # src/form1.C:129 src/sp_form.C:58
-#: src/insets/InsetInfo.cpp:934
+#: src/insets/InsetInfo.cpp:941
 msgid "Option[[Key]]"
 msgstr "Опция"
 
 # src/frontends/xforms/form_preferences.C:600
 # src/frontends/xforms/form_preferences.C:687
-#: src/insets/InsetInfo.cpp:939
+#: src/insets/InsetInfo.cpp:946
 msgid "Delete[[Key]]"
 msgstr "Изтриване"
 
-#: src/insets/InsetInfo.cpp:944
+#: src/insets/InsetInfo.cpp:951
 msgid "Fn+Del"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:949
+#: src/insets/InsetInfo.cpp:956
 msgid "Esc"
 msgstr "Изход"
 
 # src/lyxfont.C:57
-#: src/insets/InsetInfo.cpp:993
+#: src/insets/InsetInfo.cpp:1004
 #, fuzzy
 msgid "not set"
 msgstr "все още неиздадена"
 
 # src/insets/insetbib.C:340
-#: src/insets/InsetInfo.cpp:1018 src/insets/InsetInfo.cpp:1036
+#: src/insets/InsetInfo.cpp:1030 src/insets/InsetInfo.cpp:1048
 msgid "yes"
 msgstr "да"
 
 # src/BufferView2.C:435 src/LyXAction.C:406
-#: src/insets/InsetInfo.cpp:1021 src/insets/InsetInfo.cpp:1039
+#: src/insets/InsetInfo.cpp:1033 src/insets/InsetInfo.cpp:1051
 msgid "no"
 msgstr "не"
 
-#: src/insets/InsetInfo.cpp:1062 src/insets/InsetInfo.cpp:1627
-#: src/insets/InsetInfo.cpp:1699
+#: src/insets/InsetInfo.cpp:1075 src/insets/InsetInfo.cpp:1645
+#: src/insets/InsetInfo.cpp:1717
 #, c-format
 msgid "Can't determine menu entry for action %1$s in batch mode"
 msgstr ""
 
 # src/converter.C:166
-#: src/insets/InsetInfo.cpp:1070 src/insets/InsetInfo.cpp:1635
-#: src/insets/InsetInfo.cpp:1707
+#: src/insets/InsetInfo.cpp:1083 src/insets/InsetInfo.cpp:1653
+#: src/insets/InsetInfo.cpp:1725
 #, fuzzy, c-format
 msgid "No menu entry for action %1$s"
 msgstr "Липсва информация за показване на "
 
 # src/insets/insettext.C:1036 src/lyxfunc.C:1261
-#: src/insets/InsetInfo.cpp:1198
+#: src/insets/InsetInfo.cpp:1213
 #, fuzzy, c-format
 msgid "%1$s[[vcs data]] unknown"
 msgstr " оформление"
@@ -51006,7 +51014,7 @@ msgid "Match found."
 msgstr "Низът не е намерен!"
 
 #: src/mathed/InsetMathAMSArray.cpp:136 src/mathed/InsetMathCases.cpp:91
-#: src/mathed/InsetMathHull.cpp:2301 src/mathed/InsetMathSplit.cpp:127
+#: src/mathed/InsetMathHull.cpp:2287 src/mathed/InsetMathSplit.cpp:127
 #: src/mathed/InsetMathSubstack.cpp:89
 #, c-format
 msgid "Can't add vertical grid lines in '%1$s'"
@@ -51042,30 +51050,30 @@ msgid "Environment: %1$s"
 msgstr "Среда: %1$s"
 
 # src/buffer.C:3331
-#: src/mathed/InsetMathGrid.cpp:1731
+#: src/mathed/InsetMathGrid.cpp:1733
 msgid "Cursor not in table"
 msgstr "Курсорът не е в таблицата"
 
-#: src/mathed/InsetMathGrid.cpp:1736
+#: src/mathed/InsetMathGrid.cpp:1738
 msgid "Only one row"
 msgstr "Само един ред"
 
 # src/ext_l10n.h:75
-#: src/mathed/InsetMathGrid.cpp:1742
+#: src/mathed/InsetMathGrid.cpp:1744
 msgid "Only one column"
 msgstr "Само една колона"
 
 # src/text2.C:456
-#: src/mathed/InsetMathGrid.cpp:1750
+#: src/mathed/InsetMathGrid.cpp:1752
 #, fuzzy
 msgid "No hline to delete"
 msgstr "Няма нищо за правене"
 
-#: src/mathed/InsetMathGrid.cpp:1759
+#: src/mathed/InsetMathGrid.cpp:1761
 msgid "No vline to delete"
 msgstr ""
 
-#: src/mathed/InsetMathGrid.cpp:1788
+#: src/mathed/InsetMathGrid.cpp:1790
 #, c-format
 msgid "Unknown tabular feature '%1$s'"
 msgstr ""
@@ -51090,17 +51098,17 @@ msgstr ""
 "Променете типа (средата) на мат. формула и пробвайте отново."
 
 # src/mathed/formula.C:929
-#: src/mathed/InsetMathHull.cpp:1996 src/mathed/InsetMathHull.cpp:2005
+#: src/mathed/InsetMathHull.cpp:1982 src/mathed/InsetMathHull.cpp:1991
 #, fuzzy
 msgid "No number"
 msgstr "Номериране"
 
-#: src/mathed/InsetMathHull.cpp:2284
+#: src/mathed/InsetMathHull.cpp:2270
 #, c-format
 msgid "Can't change number of rows in '%1$s'"
 msgstr "Не може да се промени броя на редовете в '%1$s'"
 
-#: src/mathed/InsetMathHull.cpp:2294
+#: src/mathed/InsetMathHull.cpp:2280
 #, c-format
 msgid "Can't change number of columns in '%1$s'"
 msgstr "Не може да се промени броя на колоните в '%1$s'"
@@ -51245,12 +51253,12 @@ msgid ""
 msgstr "Неуспех при отварянето"
 
 # src/buffer.C:323
-#: src/output_latex.cpp:1729
+#: src/output_latex.cpp:1741
 #, fuzzy
 msgid "Error in latexParagraphs"
 msgstr "Един абзац назад"
 
-#: src/output_latex.cpp:1730
+#: src/output_latex.cpp:1742
 #, c-format
 msgid ""
 "You are using at least one layout (%1$s) intended for the title, after using "

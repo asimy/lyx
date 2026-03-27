@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX-2.5\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-02-21 11:02-0500\n"
+"POT-Creation-Date: 2026-03-27 15:53-0400\n"
 "PO-Revision-Date: 2025-12-07 09:59+0000\n"
 "Last-Translator: Kornel Benko <kornel@lyx.org>\n"
 "Language-Team: Slovak <kornel@lyx.org>\n"
@@ -3803,7 +3803,7 @@ msgstr "&Dvojstranný dokument"
 msgid "Line &spacing"
 msgstr "Rozst&up riadkov"
 
-#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2186
+#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2195
 #: src/frontends/qt/GuiDocument.cpp:921
 msgid "Single"
 msgstr "Jednoduchý"
@@ -3812,7 +3812,7 @@ msgstr "Jednoduchý"
 msgid "1.5"
 msgstr "1.5"
 
-#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2192
+#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2201
 #: src/frontends/qt/GuiDocument.cpp:925
 msgid "Double"
 msgstr "Dvojitý"
@@ -3942,7 +3942,7 @@ msgid "&Both"
 msgstr "O&bidve"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:125 lib/ui/stdtoolbars.inc:87
-#: src/BufferView.cpp:1597
+#: src/BufferView.cpp:1598
 msgid "Undo"
 msgstr "Späť"
 
@@ -3951,7 +3951,7 @@ msgid "&Undo"
 msgstr "Sp&äť"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:141 lib/ui/stdtoolbars.inc:88
-#: src/BufferView.cpp:1618
+#: src/BufferView.cpp:1619
 msgid "Redo"
 msgstr "Opäť"
 
@@ -4723,7 +4723,7 @@ msgstr "Z&apnutá"
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:252 src/insets/InsetInfo.cpp:909
+#: src/frontends/qt/ui/PrefInputUi.ui:252 src/insets/InsetInfo.cpp:916
 msgid "Shift"
 msgstr "Shift"
 
@@ -5328,9 +5328,10 @@ msgid "User interface &style:"
 msgstr "&Štýl používateľského rozhrania:"
 
 #: src/frontends/qt/ui/PrefUi.ui:118
+#, fuzzy
 msgid ""
 "You can override the system's color scheme here if the selected style "
-"supports multiple schemes."
+"supports multiple schemes and the platform theme supports mode switching."
 msgstr ""
 "Tu môžte prepísať farebnú schému systému, ak vybraný štýl podporuje viacero "
 "schém."
@@ -7084,30 +7085,30 @@ msgstr "Krátky titul"
 #: lib/layouts/jasatex.layout:65 lib/layouts/jasatex.layout:94
 #: lib/layouts/jasatex.layout:119 lib/layouts/jasatex.layout:185
 #: lib/layouts/jasatex.layout:209 lib/layouts/jasatex.layout:240
-#: lib/layouts/jlreq-common.inc:99 lib/layouts/jlreq-common.inc:115
-#: lib/layouts/jss.layout:55 lib/layouts/jss.layout:94
-#: lib/layouts/kluwer.layout:115 lib/layouts/kluwer.layout:180
-#: lib/layouts/latex8.layout:93 lib/layouts/llncs.layout:110
-#: lib/layouts/llncs.layout:190 lib/layouts/llncs.layout:232
-#: lib/layouts/llncs.layout:259 lib/layouts/ltugboat.layout:144
-#: lib/layouts/ltugboat.layout:167 lib/layouts/lyxmacros.inc:48
-#: lib/layouts/lyxmacros.inc:71 lib/layouts/moderncv.layout:43
-#: lib/layouts/moderncv.layout:101 lib/layouts/moderncv.layout:140
-#: lib/layouts/moderncv.layout:593 lib/layouts/revtex4-x.inc:67
-#: lib/layouts/revtex4-x.inc:181 lib/layouts/revtex4-x.inc:218
-#: lib/layouts/revtex4.layout:111 lib/layouts/revtex4.layout:145
-#: lib/layouts/revtex4.layout:304 lib/layouts/sciposter.layout:41
-#: lib/layouts/siamltex.layout:297 lib/layouts/siamltex.layout:317
-#: lib/layouts/sigplanconf.layout:77 lib/layouts/sigplanconf.layout:154
-#: lib/layouts/sigplanconf.layout:211 lib/layouts/simplecv.layout:173
-#: lib/layouts/sn-jnl.layout:99 lib/layouts/stdstruct.inc:17
-#: lib/layouts/stdtitle.inc:16 lib/layouts/stdtitle.inc:40
-#: lib/layouts/stdtitle.inc:65 lib/layouts/svcommon.inc:386
-#: lib/layouts/svcommon.inc:415 lib/layouts/svcommon.inc:482
-#: lib/layouts/svcommon.inc:530 lib/layouts/svcommon.inc:552
-#: lib/layouts/svcommon.inc:579 lib/layouts/svcommon.inc:609
-#: lib/layouts/svmult.layout:54 lib/layouts/svmult.layout:109
-#: lib/layouts/tufte-handout.layout:56
+#: lib/layouts/jlreq-article.layout:24 lib/layouts/jlreq-common.inc:99
+#: lib/layouts/jlreq-report.layout:24 lib/layouts/jss.layout:55
+#: lib/layouts/jss.layout:94 lib/layouts/kluwer.layout:115
+#: lib/layouts/kluwer.layout:180 lib/layouts/latex8.layout:93
+#: lib/layouts/llncs.layout:110 lib/layouts/llncs.layout:190
+#: lib/layouts/llncs.layout:232 lib/layouts/llncs.layout:259
+#: lib/layouts/ltugboat.layout:144 lib/layouts/ltugboat.layout:167
+#: lib/layouts/lyxmacros.inc:48 lib/layouts/lyxmacros.inc:71
+#: lib/layouts/moderncv.layout:43 lib/layouts/moderncv.layout:101
+#: lib/layouts/moderncv.layout:140 lib/layouts/moderncv.layout:593
+#: lib/layouts/revtex4-x.inc:67 lib/layouts/revtex4-x.inc:181
+#: lib/layouts/revtex4-x.inc:218 lib/layouts/revtex4.layout:111
+#: lib/layouts/revtex4.layout:145 lib/layouts/revtex4.layout:304
+#: lib/layouts/sciposter.layout:41 lib/layouts/siamltex.layout:297
+#: lib/layouts/siamltex.layout:317 lib/layouts/sigplanconf.layout:77
+#: lib/layouts/sigplanconf.layout:154 lib/layouts/sigplanconf.layout:211
+#: lib/layouts/simplecv.layout:173 lib/layouts/sn-jnl.layout:99
+#: lib/layouts/stdstruct.inc:17 lib/layouts/stdtitle.inc:16
+#: lib/layouts/stdtitle.inc:40 lib/layouts/stdtitle.inc:65
+#: lib/layouts/svcommon.inc:386 lib/layouts/svcommon.inc:415
+#: lib/layouts/svcommon.inc:482 lib/layouts/svcommon.inc:530
+#: lib/layouts/svcommon.inc:552 lib/layouts/svcommon.inc:579
+#: lib/layouts/svcommon.inc:609 lib/layouts/svmult.layout:54
+#: lib/layouts/svmult.layout:109 lib/layouts/tufte-handout.layout:56
 msgid "FrontMatter"
 msgstr "Vstupná časť"
 
@@ -7210,23 +7211,24 @@ msgstr "Heslá:"
 #: lib/layouts/ijmpc.layout:239 lib/layouts/ijmpd.layout:250
 #: lib/layouts/iopart.layout:198 lib/layouts/iopart.layout:215
 #: lib/layouts/isprs.layout:26 lib/layouts/jasatex.layout:205
-#: lib/layouts/jasatex.layout:222 lib/layouts/jlreq-common.inc:98
-#: lib/layouts/jss.layout:54 lib/layouts/jss.layout:71
-#: lib/layouts/kluwer.layout:295 lib/layouts/latex8.layout:112
-#: lib/layouts/llncs.layout:258 lib/layouts/ltugboat.layout:188
-#: lib/layouts/ltugboat.layout:202 lib/layouts/maa-monthly.layout:34
-#: lib/layouts/paper.layout:155 lib/layouts/revtex.layout:141
-#: lib/layouts/revtex4-x.inc:61 lib/layouts/revtex4.layout:274
-#: lib/layouts/scrclass.inc:310 lib/layouts/siamltex.layout:269
-#: lib/layouts/sigplanconf.layout:207 lib/layouts/sigplanconf.layout:223
-#: lib/layouts/sn-jnl.layout:95 lib/layouts/sn-jnl.layout:111
-#: lib/layouts/spie.layout:85 lib/layouts/stdstruct.inc:13
-#: lib/layouts/stdstruct.inc:29 lib/layouts/svcommon.inc:481
-#: lib/layouts/svcommon.inc:487 lib/layouts/svglobal.layout:158
-#: lib/layouts/svjog.layout:156 lib/layouts/svmono.layout:24
-#: lib/layouts/svmult.layout:106 lib/layouts/svmult.layout:110
-#: lib/layouts/svprobth.layout:185 lib/layouts/tufte-handout.layout:52
-#: lib/layouts/tufte-handout.layout:67 src/output_plaintext.cpp:143
+#: lib/layouts/jasatex.layout:222 lib/layouts/jlreq-article.layout:23
+#: lib/layouts/jlreq-report.layout:23 lib/layouts/jss.layout:54
+#: lib/layouts/jss.layout:71 lib/layouts/kluwer.layout:295
+#: lib/layouts/latex8.layout:112 lib/layouts/llncs.layout:258
+#: lib/layouts/ltugboat.layout:188 lib/layouts/ltugboat.layout:202
+#: lib/layouts/maa-monthly.layout:34 lib/layouts/paper.layout:155
+#: lib/layouts/revtex.layout:141 lib/layouts/revtex4-x.inc:61
+#: lib/layouts/revtex4.layout:274 lib/layouts/scrclass.inc:310
+#: lib/layouts/siamltex.layout:269 lib/layouts/sigplanconf.layout:207
+#: lib/layouts/sigplanconf.layout:223 lib/layouts/sn-jnl.layout:95
+#: lib/layouts/sn-jnl.layout:111 lib/layouts/spie.layout:85
+#: lib/layouts/stdstruct.inc:13 lib/layouts/stdstruct.inc:29
+#: lib/layouts/svcommon.inc:481 lib/layouts/svcommon.inc:487
+#: lib/layouts/svglobal.layout:158 lib/layouts/svjog.layout:156
+#: lib/layouts/svmono.layout:24 lib/layouts/svmult.layout:106
+#: lib/layouts/svmult.layout:110 lib/layouts/svprobth.layout:185
+#: lib/layouts/tufte-handout.layout:52 lib/layouts/tufte-handout.layout:67
+#: src/output_plaintext.cpp:143
 msgid "Abstract"
 msgstr "Súhrn"
 
@@ -7271,9 +7273,9 @@ msgstr "Poznámky k obrázku"
 #: lib/layouts/agutex.layout:33 lib/layouts/amsart.layout:33
 #: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:26
 #: lib/layouts/apax.inc:22 lib/layouts/beamer.layout:67
-#: lib/layouts/beamer.layout:1227 lib/layouts/beamer.layout:1254
-#: lib/layouts/beamer.layout:1281 lib/layouts/beamer.layout:1406
-#: lib/layouts/beamer.layout:1443 lib/layouts/broadway.layout:181
+#: lib/layouts/beamer.layout:1231 lib/layouts/beamer.layout:1258
+#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1410
+#: lib/layouts/beamer.layout:1447 lib/layouts/broadway.layout:181
 #: lib/layouts/cl2emult.layout:152 lib/layouts/db_stdclass.inc:17
 #: lib/layouts/dtk.layout:33 lib/layouts/egs.layout:20
 #: lib/layouts/elsart.layout:42 lib/layouts/elsarticle.layout:36
@@ -7314,7 +7316,7 @@ msgid "Text of a note in a figure"
 msgstr "Text poznámky obrázka"
 
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1455 lib/layouts/powerdot.layout:228
+#: lib/layouts/beamer.layout:1459 lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "Poznámka:"
 
@@ -7332,7 +7334,7 @@ msgstr "Text poznámky v tabuľke"
 
 #: lib/layouts/AEA.layout:183 lib/layouts/IEEEtran.layout:50
 #: lib/layouts/acmart.layout:574 lib/layouts/acmart.layout:585
-#: lib/layouts/beamer.layout:1394 lib/layouts/econsocart.layout:169
+#: lib/layouts/beamer.layout:1398 lib/layouts/econsocart.layout:169
 #: lib/layouts/elsart.layout:297 lib/layouts/elsart.layout:313
 #: lib/layouts/foils.layout:249 lib/layouts/heb-article.layout:22
 #: lib/layouts/ijmpc.layout:425 lib/layouts/ijmpd.layout:432
@@ -7565,7 +7567,7 @@ msgid "Conjecture"
 msgstr "Domnienka"
 
 #: lib/layouts/AEA.layout:265 lib/layouts/acmart.layout:620
-#: lib/layouts/beamer.layout:1310 lib/layouts/econsocart.layout:221
+#: lib/layouts/beamer.layout:1314 lib/layouts/econsocart.layout:221
 #: lib/layouts/elsart.layout:393 lib/layouts/foils.layout:282
 #: lib/layouts/heb-article.layout:71 lib/layouts/ijmpc.layout:446
 #: lib/layouts/ijmpd.layout:463 lib/layouts/ijmpd.layout:467
@@ -7621,7 +7623,7 @@ msgid "Criterion"
 msgstr "Kritérium"
 
 #: lib/layouts/AEA.layout:284 lib/layouts/acmart.layout:648
-#: lib/layouts/beamer.layout:1348 lib/layouts/econsocart.layout:238
+#: lib/layouts/beamer.layout:1352 lib/layouts/econsocart.layout:238
 #: lib/layouts/elsart.layout:441 lib/layouts/foils.layout:296
 #: lib/layouts/heb-article.layout:93 lib/layouts/llncs.layout:367
 #: lib/layouts/siamltex.layout:128 lib/layouts/svmono.layout:34
@@ -7652,7 +7654,7 @@ msgid "Definition"
 msgstr "Definícia"
 
 #: lib/layouts/AEA.layout:293 lib/layouts/acmart.layout:662
-#: lib/layouts/beamer.layout:1360 lib/layouts/econsocart.layout:247
+#: lib/layouts/beamer.layout:1364 lib/layouts/econsocart.layout:247
 #: lib/layouts/elsart.layout:472 lib/layouts/llncs.layout:374
 #: lib/layouts/svmono.layout:74 lib/layouts/theorems-ams-bytype.inc:235
 #: lib/layouts/theorems-ams-bytype.inc:242
@@ -7711,7 +7713,7 @@ msgid "Exercise"
 msgstr "Cvičenie"
 
 #: lib/layouts/AEA.layout:311 lib/layouts/acmart.layout:627
-#: lib/layouts/beamer.layout:1382 lib/layouts/econsocart.layout:196
+#: lib/layouts/beamer.layout:1386 lib/layouts/econsocart.layout:196
 #: lib/layouts/elsart.layout:381 lib/layouts/foils.layout:275
 #: lib/layouts/heb-article.layout:60 lib/layouts/ijmpc.layout:450
 #: lib/layouts/ijmpd.layout:472 lib/layouts/ijmpd.layout:476
@@ -7996,7 +7998,7 @@ msgid "Caption"
 msgstr "Popis"
 
 #: lib/layouts/AEA.layout:407 lib/layouts/IEEEtran.layout:464
-#: lib/layouts/beamer.layout:1388 lib/layouts/econsocart.layout:271
+#: lib/layouts/beamer.layout:1392 lib/layouts/econsocart.layout:271
 #: lib/layouts/elsart.layout:348 lib/layouts/foils.layout:310
 #: lib/layouts/heb-article.layout:115 lib/layouts/ijmpc.layout:403
 #: lib/layouts/ijmpd.layout:409 lib/layouts/llncs.layout:408
@@ -8407,7 +8409,7 @@ msgstr "algoritmy \\arabic{theorem}"
 #: lib/layouts/acmart.layout:147 lib/layouts/acmsiggraph-0-92.layout:165
 #: lib/layouts/acmsiggraph.layout:141 lib/layouts/agutex.layout:56
 #: lib/layouts/amsdefs.inc:27 lib/layouts/apa.layout:42 lib/layouts/apax.inc:38
-#: lib/layouts/beamer.layout:1002 lib/layouts/beamerposter.layout:21
+#: lib/layouts/beamer.layout:1006 lib/layouts/beamerposter.layout:21
 #: lib/layouts/broadway.layout:194 lib/layouts/cl2emult.layout:41
 #: lib/layouts/copernicus.layout:34 lib/layouts/docbook-book.layout:18
 #: lib/layouts/docbook-chapter.layout:14 lib/layouts/docbook-section.layout:14
@@ -8452,7 +8454,7 @@ msgstr "malé písmená"
 #: lib/layouts/acmart.layout:81 lib/layouts/acmsiggraph-0-92.layout:178
 #: lib/layouts/acmsiggraph.layout:154 lib/layouts/amsdefs.inc:57
 #: lib/layouts/apa.layout:139 lib/layouts/apax.inc:80
-#: lib/layouts/beamer.layout:1066 lib/layouts/beamerposter.layout:31
+#: lib/layouts/beamer.layout:1070 lib/layouts/beamerposter.layout:31
 #: lib/layouts/broadway.layout:212 lib/layouts/cl2emult.layout:63
 #: lib/layouts/copernicus.layout:61 lib/layouts/econsocart.layout:86
 #: lib/layouts/econsocart.layout:380 lib/layouts/econsocart.layout:383
@@ -8476,7 +8478,7 @@ msgstr "malé písmená"
 msgid "Author"
 msgstr "Autor"
 
-#: lib/layouts/IEEEtran.layout:145 lib/layouts/beamer.layout:1079
+#: lib/layouts/IEEEtran.layout:145 lib/layouts/beamer.layout:1083
 msgid "Short Author|S"
 msgstr "Krátky autor|K"
 
@@ -8571,7 +8573,7 @@ msgstr "Prílohy"
 #: lib/layouts/acmsiggraph.layout:305 lib/layouts/agutex.layout:167
 #: lib/layouts/agutex.layout:177 lib/layouts/agutex.layout:197
 #: lib/layouts/agutex.layout:223 lib/layouts/amsdefs.inc:266
-#: lib/layouts/apa.layout:244 lib/layouts/beamer.layout:1187
+#: lib/layouts/apa.layout:244 lib/layouts/beamer.layout:1191
 #: lib/layouts/copernicus.layout:437 lib/layouts/egs.layout:596
 #: lib/layouts/egs.layout:645 lib/layouts/elsarticle.layout:333
 #: lib/layouts/europasscv.layout:540 lib/layouts/europecv.layout:381
@@ -8634,7 +8636,7 @@ msgstr "Krátky titul pre prílohu"
 #: lib/layouts/aapaper.layout:234 lib/layouts/aastex.layout:450
 #: lib/layouts/aguplus.inc:172 lib/layouts/aguplus.inc:174
 #: lib/layouts/agutex.layout:219 lib/layouts/amsbook.layout:121
-#: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1186
+#: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1190
 #: lib/layouts/book.layout:24 lib/layouts/book.layout:26
 #: lib/layouts/cl2emult.layout:115 lib/layouts/copernicus.layout:433
 #: lib/layouts/egs.layout:644 lib/layouts/elsarticle.layout:329
@@ -8660,7 +8662,7 @@ msgstr "Bibliografia"
 
 #: lib/layouts/IEEEtran.layout:405 lib/layouts/aastex.layout:464
 #: lib/layouts/aastex.layout:485 lib/layouts/agutex.layout:235
-#: lib/layouts/amsdefs.inc:281 lib/layouts/beamer.layout:1201
+#: lib/layouts/amsdefs.inc:281 lib/layouts/beamer.layout:1205
 #: lib/layouts/cl2emult.layout:130 lib/layouts/copernicus.layout:449
 #: lib/layouts/egs.layout:660 lib/layouts/elsarticle.layout:345
 #: lib/layouts/ijmpc.layout:545 lib/layouts/ijmpd.layout:576
@@ -8677,7 +8679,7 @@ msgstr "Referencie"
 
 #: lib/layouts/IEEEtran.layout:414 lib/layouts/aastex.layout:474
 #: lib/layouts/agutex.layout:244 lib/layouts/amsdefs.inc:293
-#: lib/layouts/beamer.layout:1210 lib/layouts/cl2emult.layout:139
+#: lib/layouts/beamer.layout:1214 lib/layouts/cl2emult.layout:139
 #: lib/layouts/copernicus.layout:457 lib/layouts/egs.layout:668
 #: lib/layouts/elsarticle.layout:354 lib/layouts/ijmpc.layout:554
 #: lib/layouts/ijmpd.layout:585 lib/layouts/iopart.layout:346
@@ -8691,7 +8693,7 @@ msgstr "Bib preambula"
 
 #: lib/layouts/IEEEtran.layout:415 lib/layouts/aastex.layout:475
 #: lib/layouts/agutex.layout:245 lib/layouts/amsdefs.inc:294
-#: lib/layouts/beamer.layout:1211 lib/layouts/cl2emult.layout:140
+#: lib/layouts/beamer.layout:1215 lib/layouts/cl2emult.layout:140
 #: lib/layouts/copernicus.layout:458 lib/layouts/egs.layout:669
 #: lib/layouts/elsarticle.layout:355 lib/layouts/ijmpc.layout:555
 #: lib/layouts/ijmpd.layout:586 lib/layouts/iopart.layout:347
@@ -8705,7 +8707,7 @@ msgstr "Preambula bibliografie"
 
 #: lib/layouts/IEEEtran.layout:416 lib/layouts/aastex.layout:476
 #: lib/layouts/agutex.layout:246 lib/layouts/amsdefs.inc:295
-#: lib/layouts/beamer.layout:1212 lib/layouts/cl2emult.layout:141
+#: lib/layouts/beamer.layout:1216 lib/layouts/cl2emult.layout:141
 #: lib/layouts/copernicus.layout:459 lib/layouts/egs.layout:670
 #: lib/layouts/elsarticle.layout:356 lib/layouts/ijmpc.layout:556
 #: lib/layouts/ijmpd.layout:587 lib/layouts/iopart.layout:348
@@ -8758,7 +8760,7 @@ msgid "BiographyNoPhoto"
 msgstr "Životopis bez fotky"
 
 #: lib/layouts/IEEEtran.layout:465 lib/layouts/acmart.layout:586
-#: lib/layouts/beamer.layout:1311 lib/layouts/elsart.layout:314
+#: lib/layouts/beamer.layout:1315 lib/layouts/elsart.layout:314
 #: lib/layouts/elsart.layout:349 lib/layouts/foils.layout:250
 #: lib/layouts/heb-article.layout:23 lib/layouts/heb-article.layout:116
 #: lib/layouts/ijmpc.layout:406 lib/layouts/ijmpd.layout:412
@@ -8781,7 +8783,7 @@ msgstr "Alternatívny reťazec dôkazu"
 msgid "An alternative proof string"
 msgstr "Alternatívny reťazec dôkazu"
 
-#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1391
+#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1395
 #: lib/layouts/foils.layout:313 lib/layouts/llncs.layout:411
 #: lib/layouts/siamltex.layout:176 lib/layouts/svcommon.inc:749
 #: lib/layouts/svmono.layout:103 lib/layouts/svmono.layout:107
@@ -8938,7 +8940,7 @@ msgstr "Astronómia a Astrofyzika"
 
 #: lib/layouts/aa.layout:69 lib/layouts/aapaper.inc:9
 #: lib/layouts/aapaper.layout:81 lib/layouts/acm-sigs.inc:10
-#: lib/layouts/acmart.layout:162 lib/layouts/beamer.layout:1039
+#: lib/layouts/acmart.layout:162 lib/layouts/beamer.layout:1043
 #: lib/layouts/beamerposter.layout:26 lib/layouts/kluwer.layout:136
 #: lib/layouts/llncs.layout:135 lib/layouts/scrclass.inc:224
 #: lib/layouts/sigplanconf.layout:138 lib/layouts/svcommon.inc:357
@@ -9028,7 +9030,7 @@ msgstr "Podpodsekcia"
 #: lib/layouts/aa.layout:256 lib/layouts/aapaper.layout:99
 #: lib/layouts/aapaper.layout:202 lib/layouts/aastex.layout:265
 #: lib/layouts/acmart.layout:135 lib/layouts/amsdefs.inc:82
-#: lib/layouts/beamer.layout:1138 lib/layouts/beamerposter.layout:41
+#: lib/layouts/beamer.layout:1142 lib/layouts/beamerposter.layout:41
 #: lib/layouts/dinbrief.layout:218 lib/layouts/egs.layout:558
 #: lib/layouts/foils.layout:170 lib/layouts/frletter.layout:24
 #: lib/layouts/g-brief.layout:202 lib/layouts/g-brief2.layout:57
@@ -9048,7 +9050,7 @@ msgstr "Dátum"
 msgid "institutemark"
 msgstr "znak inštitútu"
 
-#: lib/layouts/aa.layout:276 lib/layouts/beamer.layout:1121
+#: lib/layouts/aa.layout:276 lib/layouts/beamer.layout:1125
 msgid "Institute Mark"
 msgstr "Znak inštitútu"
 
@@ -9100,7 +9102,7 @@ msgstr "Výsledky vašej práce"
 msgid "Key words."
 msgstr "Heslá."
 
-#: lib/layouts/aa.layout:401 lib/layouts/beamer.layout:1094
+#: lib/layouts/aa.layout:401 lib/layouts/beamer.layout:1098
 #: lib/layouts/beamerposter.layout:36 lib/layouts/cl2emult.layout:81
 #: lib/layouts/llncs.layout:231 lib/layouts/sciposter.layout:24
 #: lib/layouts/svcommon.inc:385
@@ -9204,7 +9206,7 @@ msgid "Altaffilation"
 msgstr "Alt. príslušenstvo"
 
 #: lib/layouts/aastex.layout:201 lib/layouts/agutex.layout:132
-#: src/mathed/InsetMathHull.cpp:1996 src/mathed/InsetMathHull.cpp:2005
+#: src/mathed/InsetMathHull.cpp:1982 src/mathed/InsetMathHull.cpp:1991
 msgid "Number"
 msgstr "Číslo"
 
@@ -9489,7 +9491,7 @@ msgstr "Americká Spoločnosť pre Chémiu (ACS)"
 #: lib/layouts/apa.layout:286 lib/layouts/apax.inc:385
 #: lib/layouts/beamer.layout:268 lib/layouts/beamer.layout:324
 #: lib/layouts/beamer.layout:389 lib/layouts/beamer.layout:453
-#: lib/layouts/beamer.layout:1016 lib/layouts/europecv.layout:201
+#: lib/layouts/beamer.layout:1020 lib/layouts/europecv.layout:201
 #: lib/layouts/iopart.layout:67 lib/layouts/jasatex.layout:75
 #: lib/layouts/memoir.layout:70 lib/layouts/revtex4-x.inc:248
 #: lib/layouts/scrclass.inc:149 lib/layouts/scrclass.inc:162
@@ -9984,7 +9986,7 @@ msgstr "Okrajový obrázok (len sigchi-a)"
 msgid "Sub-Margin figure (sigchi-a only)"
 msgstr "Podokrajový obrázok (len sigchi-a)"
 
-#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1752
+#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
 #: lib/layouts/stdfloats.inc:34 lib/layouts/tufte-book.layout:293
 msgid "List of Figures"
@@ -9998,7 +10000,7 @@ msgstr "Okrajová tabuľka (len sigchi-a)"
 msgid "Sub-Margin table (sigchi-a only)"
 msgstr "Podokrajová tabuľka (len sigchi-a)"
 
-#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1738
+#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
 #: lib/layouts/stdfloats.inc:18 lib/layouts/tufte-book.layout:277
 msgid "List of Tables"
@@ -10011,7 +10013,7 @@ msgstr "Zoznam tabuliek"
 msgid "Definitions & Theorems"
 msgstr "Definície & teorémy"
 
-#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1340
+#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1344
 #: lib/layouts/theorems-ams-bytype.inc:40
 #: lib/layouts/theorems-ams-chap-bytype.inc:82 lib/layouts/theorems-ams.inc:37
 #: lib/layouts/theorems-bytype.inc:35 lib/layouts/theorems-named.module:22
@@ -10019,7 +10021,7 @@ msgstr "Definície & teorémy"
 msgid "Additional Theorem Text"
 msgstr "Dodatočný text teorémy"
 
-#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1341
+#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1345
 #: lib/layouts/theorems-ams-bytype.inc:41
 #: lib/layouts/theorems-ams-chap-bytype.inc:83 lib/layouts/theorems-ams.inc:38
 #: lib/layouts/theorems-bytype.inc:36 lib/layouts/theorems-named.module:23
@@ -10436,7 +10438,7 @@ msgstr "Plano-tabuľka"
 msgid "Sub-Planotable"
 msgstr "Podplano-tabuľka"
 
-#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1733
+#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #: lib/ui/stdtoolbars.inc:157 src/insets/Inset.cpp:101
@@ -10857,10 +10859,10 @@ msgstr "Päť príslušenstiev"
 msgid "SixAffiliations"
 msgstr "Šesť príslušenstiev"
 
-#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1678
+#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1682
 #: lib/layouts/econsocart.layout:338 lib/layouts/elsart.layout:504
 #: lib/layouts/fixme.module:108 lib/layouts/iopart.layout:106
-#: lib/layouts/jlreq-common.inc:204 lib/layouts/llncs.layout:394
+#: lib/layouts/jlreq-common.inc:188 lib/layouts/llncs.layout:394
 #: lib/layouts/powerdot.layout:215 lib/layouts/slides.layout:170
 #: lib/layouts/stdinsets.inc:164 lib/layouts/svmono.layout:94
 #: lib/layouts/theorems-ams-extended-bytype.module:205
@@ -10971,10 +10973,10 @@ msgstr "Prezentácie"
 #: lib/layouts/beamer.layout:90 lib/layouts/beamer.layout:139
 #: lib/layouts/beamer.layout:200 lib/layouts/beamer.layout:519
 #: lib/layouts/beamer.layout:589 lib/layouts/beamer.layout:647
-#: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:893
-#: lib/layouts/beamer.layout:922 lib/layouts/beamer.layout:1245
-#: lib/layouts/beamer.layout:1270 lib/layouts/beamer.layout:1297
-#: lib/layouts/beamer.layout:1463
+#: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:895
+#: lib/layouts/beamer.layout:925 lib/layouts/beamer.layout:1249
+#: lib/layouts/beamer.layout:1274 lib/layouts/beamer.layout:1301
+#: lib/layouts/beamer.layout:1467
 msgid "Overlay Specifications|v"
 msgstr "Špecifikácie prekrytia|p"
 
@@ -10992,9 +10994,9 @@ msgstr "Špecifikácie prekrytia objektu"
 #: lib/layouts/beamer.layout:102 lib/layouts/beamer.layout:155
 #: lib/layouts/beamer.layout:222 lib/layouts/beamer.layout:646
 #: lib/layouts/beamer.layout:676 lib/layouts/beamer.layout:817
-#: lib/layouts/beamer.layout:892 lib/layouts/beamer.layout:921
-#: lib/layouts/beamer.layout:1244 lib/layouts/beamer.layout:1269
-#: lib/layouts/beamer.layout:1296 lib/layouts/beamer.layout:1462
+#: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:924
+#: lib/layouts/beamer.layout:1248 lib/layouts/beamer.layout:1273
+#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1466
 #: lib/layouts/powerdot.layout:305 lib/layouts/powerdot.layout:370
 msgid "On Slide"
 msgstr "Na fólii"
@@ -11117,13 +11119,13 @@ msgstr "Rám"
 msgid "Frames"
 msgstr "Rámy"
 
-#: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:955
-#: lib/layouts/beamer.layout:1332 lib/layouts/beamer.layout:1489
-#: lib/layouts/beamer.layout:1509 lib/layouts/beamer.layout:1529
-#: lib/layouts/beamer.layout:1549 lib/layouts/beamer.layout:1569
-#: lib/layouts/beamer.layout:1591 lib/layouts/beamer.layout:1613
-#: lib/layouts/beamer.layout:1635 lib/layouts/beamer.layout:1657
-#: lib/layouts/beamer.layout:1686 lib/layouts/pdfform.module:124
+#: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:959
+#: lib/layouts/beamer.layout:1336 lib/layouts/beamer.layout:1493
+#: lib/layouts/beamer.layout:1513 lib/layouts/beamer.layout:1533
+#: lib/layouts/beamer.layout:1553 lib/layouts/beamer.layout:1573
+#: lib/layouts/beamer.layout:1595 lib/layouts/beamer.layout:1617
+#: lib/layouts/beamer.layout:1639 lib/layouts/beamer.layout:1661
+#: lib/layouts/beamer.layout:1690 lib/layouts/pdfform.module:124
 msgid "Action"
 msgstr "Akcia"
 
@@ -11192,15 +11194,15 @@ msgid "FrameTitle"
 msgstr "Titul rámu"
 
 #: lib/layouts/beamer.layout:648 lib/layouts/beamer.layout:678
-#: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:923
-#: lib/layouts/beamer.layout:957 lib/layouts/beamer.layout:1246
-#: lib/layouts/beamer.layout:1271 lib/layouts/beamer.layout:1298
-#: lib/layouts/beamer.layout:1334 lib/layouts/beamer.layout:1464
-#: lib/layouts/beamer.layout:1491 lib/layouts/beamer.layout:1511
-#: lib/layouts/beamer.layout:1531 lib/layouts/beamer.layout:1551
-#: lib/layouts/beamer.layout:1571 lib/layouts/beamer.layout:1593
-#: lib/layouts/beamer.layout:1615 lib/layouts/beamer.layout:1637
-#: lib/layouts/beamer.layout:1659 lib/layouts/beamer.layout:1688
+#: lib/layouts/beamer.layout:896 lib/layouts/beamer.layout:926
+#: lib/layouts/beamer.layout:961 lib/layouts/beamer.layout:1250
+#: lib/layouts/beamer.layout:1275 lib/layouts/beamer.layout:1302
+#: lib/layouts/beamer.layout:1338 lib/layouts/beamer.layout:1468
+#: lib/layouts/beamer.layout:1495 lib/layouts/beamer.layout:1515
+#: lib/layouts/beamer.layout:1535 lib/layouts/beamer.layout:1555
+#: lib/layouts/beamer.layout:1575 lib/layouts/beamer.layout:1597
+#: lib/layouts/beamer.layout:1619 lib/layouts/beamer.layout:1641
+#: lib/layouts/beamer.layout:1663 lib/layouts/beamer.layout:1692
 msgid "Specify the overlay settings (see beamer manual)"
 msgstr "Špecifikovať voľby prekrytia (viďte beamer manuál)"
 
@@ -11268,8 +11270,8 @@ msgid "Pause"
 msgstr "Pauza"
 
 #: lib/layouts/beamer.layout:767 lib/layouts/beamer.layout:795
-#: lib/layouts/beamer.layout:841 lib/layouts/beamer.layout:873
-#: lib/layouts/beamer.layout:902 lib/layouts/powerdot.layout:526
+#: lib/layouts/beamer.layout:841 lib/layouts/beamer.layout:875
+#: lib/layouts/beamer.layout:905 lib/layouts/powerdot.layout:526
 msgid "Overlays"
 msgstr "Prekrytia"
 
@@ -11319,189 +11321,189 @@ msgstr "Šírka plochy prekrytia"
 msgid "The width of the overlay area"
 msgstr "Šírka plochy prekrytia"
 
-#: lib/layouts/beamer.layout:865
+#: lib/layouts/beamer.layout:866
 msgid "Overlay Area Height"
 msgstr "Výška plochy prekrytia"
 
-#: lib/layouts/beamer.layout:866 lib/layouts/graphicboxes.module:56
+#: lib/layouts/beamer.layout:867 lib/layouts/graphicboxes.module:56
 #: lib/layouts/moderncv.layout:288 src/frontends/qt/GuiBox.cpp:62
 msgid "Height"
 msgstr "Výška"
 
-#: lib/layouts/beamer.layout:867
+#: lib/layouts/beamer.layout:868
 msgid "The height of the overlay area"
 msgstr "Výška plochy prekrytia"
 
-#: lib/layouts/beamer.layout:872 lib/layouts/beamer.layout:1582
-#: lib/layouts/beamer.layout:1584 lib/layouts/powerdot.layout:674
+#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1586
+#: lib/layouts/beamer.layout:1588 lib/layouts/powerdot.layout:674
 msgid "Uncover"
 msgstr "Odhaliť"
 
-#: lib/layouts/beamer.layout:882
+#: lib/layouts/beamer.layout:884
 msgid "Uncovered on slides"
 msgstr "Odhalené na fóliách"
 
-#: lib/layouts/beamer.layout:901 lib/layouts/beamer.layout:1560
-#: lib/layouts/beamer.layout:1562 lib/layouts/powerdot.layout:680
+#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1564
+#: lib/layouts/beamer.layout:1566 lib/layouts/powerdot.layout:680
 msgid "Only"
 msgstr "Len na fólii"
 
-#: lib/layouts/beamer.layout:911
+#: lib/layouts/beamer.layout:914
 msgid "Only on slides"
 msgstr "Len na fóliách"
 
-#: lib/layouts/beamer.layout:935
+#: lib/layouts/beamer.layout:939
 msgid "Block"
 msgstr "Blok"
 
-#: lib/layouts/beamer.layout:936
+#: lib/layouts/beamer.layout:940
 msgid "Blocks"
 msgstr "Bloky"
 
-#: lib/layouts/beamer.layout:945
+#: lib/layouts/beamer.layout:949
 msgid "Block:"
 msgstr "Blok:"
 
-#: lib/layouts/beamer.layout:956
+#: lib/layouts/beamer.layout:960
 msgid "Action Specification|S"
 msgstr "Špecifikácie akcie|k"
 
-#: lib/layouts/beamer.layout:963
+#: lib/layouts/beamer.layout:967
 msgid "Block Title"
 msgstr "Titul bloku"
 
-#: lib/layouts/beamer.layout:964
+#: lib/layouts/beamer.layout:968
 msgid "Enter the block title here"
 msgstr "Vložte sem titul bloku"
 
-#: lib/layouts/beamer.layout:979
+#: lib/layouts/beamer.layout:983
 msgid "ExampleBlock"
 msgstr "Príkladný blok"
 
-#: lib/layouts/beamer.layout:982
+#: lib/layouts/beamer.layout:986
 msgid "Example Block:"
 msgstr "Príkladný blok:"
 
-#: lib/layouts/beamer.layout:988
+#: lib/layouts/beamer.layout:992
 msgid "AlertBlock"
 msgstr "Výstražný blok"
 
-#: lib/layouts/beamer.layout:991
+#: lib/layouts/beamer.layout:995
 msgid "Alert Block:"
 msgstr "Výstražný blok:"
 
-#: lib/layouts/beamer.layout:1003 lib/layouts/beamer.layout:1040
-#: lib/layouts/beamer.layout:1067 lib/layouts/beamer.layout:1095
-#: lib/layouts/beamer.layout:1139 lib/layouts/beamer.layout:1162
+#: lib/layouts/beamer.layout:1007 lib/layouts/beamer.layout:1044
+#: lib/layouts/beamer.layout:1071 lib/layouts/beamer.layout:1099
+#: lib/layouts/beamer.layout:1143 lib/layouts/beamer.layout:1166
 msgid "Titling"
 msgstr "Titulovanie"
 
-#: lib/layouts/beamer.layout:1017
+#: lib/layouts/beamer.layout:1021
 msgid "Short title which appears in the sidebar/header"
 msgstr "Krátky titul ktorý sa zjaví na boku/hlavičke"
 
-#: lib/layouts/beamer.layout:1031
+#: lib/layouts/beamer.layout:1035
 msgid "Title (Plain Frame)"
 msgstr "Titul (prostý rám)"
 
-#: lib/layouts/beamer.layout:1053
+#: lib/layouts/beamer.layout:1057
 msgid "Short Subtitle|S"
 msgstr "Krátky podtitul|K"
 
-#: lib/layouts/beamer.layout:1054
+#: lib/layouts/beamer.layout:1058
 msgid "Short subtitle which appears in the sidebar/header"
 msgstr "Krátky podtitul ktorý sa zjaví na boku/hlavičke"
 
-#: lib/layouts/beamer.layout:1080
+#: lib/layouts/beamer.layout:1084
 msgid "Short author which appears in the sidebar/header"
 msgstr "Skratka autora ktorá sa zjaví na boku/hlavičke"
 
-#: lib/layouts/beamer.layout:1107
+#: lib/layouts/beamer.layout:1111
 msgid "Short Institute|S"
 msgstr "Skratka: Inštitút|k"
 
-#: lib/layouts/beamer.layout:1108
+#: lib/layouts/beamer.layout:1112
 msgid "Short institute which appears in the sidebar/header"
 msgstr "Skratka inštitútu ktorá sa zjaví na boku/hlavičke"
 
-#: lib/layouts/beamer.layout:1117
+#: lib/layouts/beamer.layout:1121
 msgid "InstituteMark"
 msgstr "Znak inštitútu"
 
-#: lib/layouts/beamer.layout:1151
+#: lib/layouts/beamer.layout:1155
 msgid "Short Date|S"
 msgstr "Krátky dátum|K"
 
-#: lib/layouts/beamer.layout:1152
+#: lib/layouts/beamer.layout:1156
 msgid "Short date which appears in the sidebar/header"
 msgstr "Skratka dátumu ktorá sa zjaví na boku/hlavičke"
 
-#: lib/layouts/beamer.layout:1161 lib/layouts/beamerposter.layout:46
+#: lib/layouts/beamer.layout:1165 lib/layouts/beamerposter.layout:46
 msgid "TitleGraphic"
 msgstr "Titulná grafika"
 
-#: lib/layouts/beamer.layout:1226 lib/layouts/egs.layout:105
+#: lib/layouts/beamer.layout:1230 lib/layouts/egs.layout:105
 #: lib/layouts/powerdot.layout:433 lib/layouts/stdlayouts.inc:34
 msgid "Quotation"
 msgstr "Citácia"
 
-#: lib/layouts/beamer.layout:1253 lib/layouts/egs.layout:124
+#: lib/layouts/beamer.layout:1257 lib/layouts/egs.layout:124
 #: lib/layouts/moderncv.layout:305 lib/layouts/powerdot.layout:455
 #: lib/layouts/stdlayouts.inc:12
 msgid "Quote"
 msgstr "Citát (krátky)"
 
-#: lib/layouts/beamer.layout:1278 lib/layouts/egs.layout:285
+#: lib/layouts/beamer.layout:1282 lib/layouts/egs.layout:285
 #: lib/layouts/powerdot.layout:475 lib/layouts/stdlayouts.inc:45
 msgid "Verse"
 msgstr "Verš"
 
-#: lib/layouts/beamer.layout:1320 lib/layouts/foils.layout:341
+#: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
 #: lib/layouts/theorems-starred.inc:83
 msgid "Corollary."
 msgstr "Dôsledok."
 
-#: lib/layouts/beamer.layout:1333 lib/layouts/beamer.layout:1490
-#: lib/layouts/beamer.layout:1510 lib/layouts/beamer.layout:1530
-#: lib/layouts/beamer.layout:1550 lib/layouts/beamer.layout:1570
-#: lib/layouts/beamer.layout:1592 lib/layouts/beamer.layout:1614
-#: lib/layouts/beamer.layout:1636 lib/layouts/beamer.layout:1658
-#: lib/layouts/beamer.layout:1687
+#: lib/layouts/beamer.layout:1337 lib/layouts/beamer.layout:1494
+#: lib/layouts/beamer.layout:1514 lib/layouts/beamer.layout:1534
+#: lib/layouts/beamer.layout:1554 lib/layouts/beamer.layout:1574
+#: lib/layouts/beamer.layout:1596 lib/layouts/beamer.layout:1618
+#: lib/layouts/beamer.layout:1640 lib/layouts/beamer.layout:1662
+#: lib/layouts/beamer.layout:1691
 msgid "Action Specifications|S"
 msgstr "Špecifikácie akcie|a"
 
-#: lib/layouts/beamer.layout:1351 lib/layouts/foils.layout:355
+#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
 #: lib/layouts/theorems-starred.inc:189
 msgid "Definition."
 msgstr "Definícia."
 
-#: lib/layouts/beamer.layout:1354 lib/layouts/theorems-ams-bytype.inc:219
+#: lib/layouts/beamer.layout:1358 lib/layouts/theorems-ams-bytype.inc:219
 #: lib/layouts/theorems-ams-chap-bytype.inc:268
 #: lib/layouts/theorems-ams.inc:223 lib/layouts/theorems-bytype.inc:213
 #: lib/layouts/theorems.inc:224
 msgid "Definitions"
 msgstr "Definície"
 
-#: lib/layouts/beamer.layout:1357
+#: lib/layouts/beamer.layout:1361
 msgid "Definitions."
 msgstr "Definície."
 
-#: lib/layouts/beamer.layout:1363 lib/layouts/theorems-starred.inc:218
+#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:218
 msgid "Example."
 msgstr "Príklad."
 
-#: lib/layouts/beamer.layout:1370 lib/layouts/theorems-ams-bytype.inc:243
+#: lib/layouts/beamer.layout:1374 lib/layouts/theorems-ams-bytype.inc:243
 #: lib/layouts/theorems-ams-chap-bytype.inc:293
 #: lib/layouts/theorems-ams.inc:247 lib/layouts/theorems-bytype.inc:237
 #: lib/layouts/theorems.inc:248
 msgid "Examples"
 msgstr "Príklady"
 
-#: lib/layouts/beamer.layout:1373
+#: lib/layouts/beamer.layout:1377
 msgid "Examples."
 msgstr "Príklady."
 
-#: lib/layouts/beamer.layout:1376 lib/layouts/econsocart.layout:204
+#: lib/layouts/beamer.layout:1380 lib/layouts/econsocart.layout:204
 #: lib/layouts/theorems-ams-bytype.inc:179
 #: lib/layouts/theorems-ams-bytype.inc:185
 #: lib/layouts/theorems-ams-bytype.inc:189
@@ -11527,49 +11529,49 @@ msgstr "Príklady."
 msgid "Fact"
 msgstr "Fakt"
 
-#: lib/layouts/beamer.layout:1379 lib/layouts/theorems-starred.inc:167
+#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:167
 msgid "Fact."
 msgstr "Fakt."
 
-#: lib/layouts/beamer.layout:1385 lib/layouts/foils.layout:334
+#: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
 #: lib/layouts/theorems-starred.inc:104
 msgid "Lemma."
 msgstr "Lemma."
 
-#: lib/layouts/beamer.layout:1397 lib/layouts/foils.layout:327
+#: lib/layouts/beamer.layout:1401 lib/layouts/foils.layout:327
 #: lib/layouts/theorems-named.module:18 lib/layouts/theorems-starred.inc:35
 msgid "Theorem."
 msgstr "Teorém."
 
-#: lib/layouts/beamer.layout:1405 lib/layouts/egs.layout:738
+#: lib/layouts/beamer.layout:1409 lib/layouts/egs.layout:738
 #: lib/layouts/lyxmacros.inc:12
 msgid "LyX-Code"
 msgstr "LyX-Kód"
 
-#: lib/layouts/beamer.layout:1442
+#: lib/layouts/beamer.layout:1446
 msgid "NoteItem"
 msgstr "Bod poznámky"
 
-#: lib/layouts/beamer.layout:1480 lib/layouts/beamer.layout:1482
+#: lib/layouts/beamer.layout:1484 lib/layouts/beamer.layout:1486
 #: src/FontInfo.cpp:48 src/frontends/qt/GuiCharacter.cpp:106
 #: src/frontends/qt/GuiIndex.cpp:45
 msgid "Bold"
 msgstr "Tučné"
 
-#: lib/layouts/beamer.layout:1500 lib/layouts/econsocart.layout:136
+#: lib/layouts/beamer.layout:1504 lib/layouts/econsocart.layout:136
 #: lib/layouts/ectaart.layout:178
 msgid "Emphasize"
 msgstr "Zdôraznenie"
 
-#: lib/layouts/beamer.layout:1502
+#: lib/layouts/beamer.layout:1506
 msgid "Emph."
 msgstr "Dôraz."
 
-#: lib/layouts/beamer.layout:1520 lib/layouts/beamer.layout:1522
+#: lib/layouts/beamer.layout:1524 lib/layouts/beamer.layout:1526
 msgid "Alert"
 msgstr "Výstrah"
 
-#: lib/layouts/beamer.layout:1540 lib/layouts/beamer.layout:1542
+#: lib/layouts/beamer.layout:1544 lib/layouts/beamer.layout:1546
 #: lib/layouts/jlreq-book.layout:25 lib/layouts/jlreq-book.layout:52
 #: lib/layouts/jlreq-book.layout:59 lib/layouts/sn-jnl.layout:243
 #: lib/layouts/svcommon.inc:73 lib/layouts/svcommon.inc:100
@@ -11577,107 +11579,107 @@ msgstr "Výstrah"
 msgid "Structure"
 msgstr "Štruktúra"
 
-#: lib/layouts/beamer.layout:1604 lib/layouts/beamer.layout:1606
+#: lib/layouts/beamer.layout:1608 lib/layouts/beamer.layout:1610
 #: lib/layouts/powerdot.layout:658
 msgid "Visible"
 msgstr "Viditeľný"
 
-#: lib/layouts/beamer.layout:1626 lib/layouts/beamer.layout:1628
+#: lib/layouts/beamer.layout:1630 lib/layouts/beamer.layout:1632
 msgid "Invisible"
 msgstr "Neviditeľný text"
 
-#: lib/layouts/beamer.layout:1648 lib/layouts/beamer.layout:1650
+#: lib/layouts/beamer.layout:1652 lib/layouts/beamer.layout:1654
 msgid "Alternative"
 msgstr "Alternatíva"
 
-#: lib/layouts/beamer.layout:1666
+#: lib/layouts/beamer.layout:1670
 msgid "Default Text"
 msgstr "Štandardný text"
 
-#: lib/layouts/beamer.layout:1667
+#: lib/layouts/beamer.layout:1671
 msgid "Enter the default text here"
 msgstr "Vložte sem štandardný text"
 
-#: lib/layouts/beamer.layout:1676
+#: lib/layouts/beamer.layout:1680
 msgid "Beamer Note"
 msgstr "Beamer poznámka"
 
-#: lib/layouts/beamer.layout:1694
+#: lib/layouts/beamer.layout:1698
 msgid "Note Options"
 msgstr "Voľby poznámky"
 
-#: lib/layouts/beamer.layout:1695
+#: lib/layouts/beamer.layout:1699
 msgid "Specifiy note options (see beamer manual)"
 msgstr "Špecifikovať voľby poznámky (viďte beamer manuál)"
 
-#: lib/layouts/beamer.layout:1700
+#: lib/layouts/beamer.layout:1704
 msgid "ArticleMode"
 msgstr "Mód článku"
 
-#: lib/layouts/beamer.layout:1706
+#: lib/layouts/beamer.layout:1710
 msgid "Article"
 msgstr "Článok"
 
-#: lib/layouts/beamer.layout:1712
+#: lib/layouts/beamer.layout:1716
 msgid "PresentationMode"
 msgstr "Mód prezentácie"
 
-#: lib/layouts/beamer.layout:1718
+#: lib/layouts/beamer.layout:1722
 msgid "Presentation"
 msgstr "Prezentácia"
 
-#: lib/layouts/beamer.layout:1733 lib/layouts/powerdot.layout:560
+#: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 msgid "Sub-Table"
 msgstr "Podtabuľka"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "Table ##"
 msgstr "Tabuľka ##"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "table ##"
 msgstr "tabuľka ##"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "Tables ##"
 msgstr "Tabuľky ##"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "tables ##"
 msgstr "tabuľky ##"
 
-#: lib/layouts/beamer.layout:1747 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
 #: lib/layouts/stdfloats.inc:29
 msgid "Figure"
 msgstr "Obrázok"
 
-#: lib/layouts/beamer.layout:1747 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
 msgid "Sub-Figure"
 msgstr "Podobrázok"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "Figure ##"
 msgstr "Obrázok ##"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "figure ##"
 msgstr "obrázok ##"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "Figures ##"
 msgstr "Obrázky ##"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "figures ##"
 msgstr "obrázky ##"
@@ -13318,7 +13320,7 @@ msgstr "Koncové poznámky"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/endnotes.module:29
 #: lib/layouts/enotez.module:16 lib/layouts/enotez.module:29
-#: lib/layouts/jlreq-common.inc:139 lib/layouts/memoir.layout:310
+#: lib/layouts/jlreq-common.inc:123 lib/layouts/memoir.layout:310
 #: lib/layouts/memoir.layout:323
 msgid "Endnote ##"
 msgstr "Koncová poznámka ##"
@@ -13340,7 +13342,7 @@ msgstr "koncové poznámky ##"
 
 #: lib/layouts/endnotes.module:19 lib/layouts/enotez.module:19
 #: lib/layouts/foottoend.module:16 lib/layouts/foottoenotez.module:17
-#: lib/layouts/jlreq-common.inc:133 lib/layouts/memoir.layout:313
+#: lib/layouts/jlreq-common.inc:117 lib/layouts/memoir.layout:313
 msgid "Endnote"
 msgstr "Koncová poznámka"
 
@@ -15512,6 +15514,10 @@ msgstr "Americká Únia pre Geofyziku (AGUPLUS JGR)"
 msgid "Japanese Article (JLReq Class)"
 msgstr "Japonský článok (Trieda JLReq)"
 
+#: lib/layouts/jlreq-article.layout:20 lib/layouts/jlreq-report.layout:20
+msgid "Abstract over Columns"
+msgstr "Súhrn stĺpcov"
+
 #: lib/layouts/jlreq-book.layout:3
 msgid "Japanese Book (JLReq Class)"
 msgstr "Japonská kniha (Trieda JLReq)"
@@ -15582,24 +15588,20 @@ msgstr "Podtitul tejto podsekcie"
 msgid "Subtitle of the subsubsection"
 msgstr "Podtitul tejto podpodsekcie"
 
-#: lib/layouts/jlreq-common.inc:95
-msgid "Abstract over Columns"
-msgstr "Súhrn stĺpcov"
-
-#: lib/layouts/jlreq-common.inc:111 lib/layouts/jlreq-common.inc:117
+#: lib/layouts/jlreq-common.inc:95 lib/layouts/jlreq-common.inc:101
 msgid "JLReq Setup"
 msgstr "JLReq-konfigurácia"
 
-#: lib/layouts/jlreq-common.inc:174 lib/layouts/jlreq-common.inc:177
+#: lib/layouts/jlreq-common.inc:158 lib/layouts/jlreq-common.inc:161
 #: lib/layouts/tufte-book.layout:27 lib/layouts/tufte-book.layout:159
 msgid "Sidenote"
 msgstr "Poznámka na okraji (číslovaná)"
 
-#: lib/layouts/jlreq-common.inc:205
+#: lib/layouts/jlreq-common.inc:189
 msgid "Endnote contents"
 msgstr "Obsah koncovej poznámky"
 
-#: lib/layouts/jlreq-common.inc:206
+#: lib/layouts/jlreq-common.inc:190
 msgid ""
 "Contents of the sidenote. Only makes sense when "
 "\\jlreqsetup{sidenote_type=symbol} is specified in the preamble."
@@ -15607,51 +15609,51 @@ msgstr ""
 "Obsah poznámky na okraji. Má len zmysel keď bude ' "
 "\\jlreqsetup{sidenote_type=symbol}' stanovené v preambule."
 
-#: lib/layouts/jlreq-common.inc:213 lib/layouts/jlreq-common.inc:216
+#: lib/layouts/jlreq-common.inc:197 lib/layouts/jlreq-common.inc:200
 msgid "Warichu"
 msgstr "Warichu"
 
-#: lib/layouts/jlreq-common.inc:244 lib/layouts/jlreq-common.inc:247
+#: lib/layouts/jlreq-common.inc:228 lib/layouts/jlreq-common.inc:231
 msgid "Warichu*"
 msgstr "Warichu*"
 
-#: lib/layouts/jlreq-common.inc:281 lib/layouts/jlreq-common.inc:285
+#: lib/layouts/jlreq-common.inc:265 lib/layouts/jlreq-common.inc:269
 msgid "Tatechuyoko"
 msgstr "Tatechuyoko"
 
-#: lib/layouts/jlreq-common.inc:289 lib/layouts/jlreq-common.inc:292
+#: lib/layouts/jlreq-common.inc:273 lib/layouts/jlreq-common.inc:276
 msgid "Jidori"
 msgstr "Jidori"
 
-#: lib/layouts/jlreq-common.inc:294
+#: lib/layouts/jlreq-common.inc:278
 msgid "Length"
 msgstr "Dĺžka"
 
-#: lib/layouts/jlreq-common.inc:295
+#: lib/layouts/jlreq-common.inc:279
 msgid "Jidori Length|L"
 msgstr "Jidori dĺžka|d"
 
-#: lib/layouts/jlreq-common.inc:296
+#: lib/layouts/jlreq-common.inc:280
 msgid "Length of Jidori. Contents is fit to this length."
 msgstr "Dĺžka tej jidori. Obsah bude prispôsobený dĺžke."
 
-#: lib/layouts/jlreq-common.inc:302 lib/layouts/jlreq-common.inc:305
+#: lib/layouts/jlreq-common.inc:286 lib/layouts/jlreq-common.inc:289
 msgid "Akigumi"
 msgstr "Akigumi"
 
-#: lib/layouts/jlreq-common.inc:306
+#: lib/layouts/jlreq-common.inc:290
 msgid "Akigumi (LuaLaTeX)"
 msgstr "Akigumi (LuaLaTeX)"
 
-#: lib/layouts/jlreq-common.inc:308
+#: lib/layouts/jlreq-common.inc:292
 msgid "Char Space"
 msgstr "Priestor znakov"
 
-#: lib/layouts/jlreq-common.inc:309
+#: lib/layouts/jlreq-common.inc:293
 msgid "Char Space|D"
 msgstr "Priestor znakov|P"
 
-#: lib/layouts/jlreq-common.inc:310
+#: lib/layouts/jlreq-common.inc:294
 msgid "Distance between chars is set to this length."
 msgstr "Odstup medzi znakmi sa tu môže naztaviť."
 
@@ -25021,17 +25023,17 @@ msgid "Copy as Reference|R"
 msgstr "Kopírovať ako referenciu|K"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4985 src/mathed/InsetMathNest.cpp:870
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4994 src/mathed/InsetMathNest.cpp:870
 msgid "Cut"
 msgstr "Vystrihnúť"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2663
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2664
 msgid "Copy"
 msgstr "Kopírovať"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4930
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4939
 #: src/frontends/qt/GuiToolbar.cpp:470 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
@@ -32508,15 +32510,15 @@ msgstr "HTML (MS Word)"
 msgid "LyXBlogger"
 msgstr "LyXBlogger"
 
-#: lib/configure.py:1255 lib/examples/Articles:0
+#: lib/configure.py:1259 lib/examples/Articles:0
 msgid "Gnuplot"
 msgstr "Gnuplot"
 
-#: lib/configure.py:1362
+#: lib/configure.py:1366
 msgid "LyX Archive (zip)"
 msgstr "LyX archív (zip)"
 
-#: lib/configure.py:1365
+#: lib/configure.py:1369
 msgid "LyX Archive (tar.gz)"
 msgstr "LyX archív (tar.gz)"
 
@@ -32542,6 +32544,18 @@ msgid "External Material"
 msgstr "Externý materiál"
 
 #: lib/examples/Articles:0
+msgid "Computer Algebra Systems"
+msgstr "Systémy počítačovej algebry"
+
+#: lib/examples/Articles:0
+msgid "Feynman Diagrams"
+msgstr "Feynman-diagramy"
+
+#: lib/examples/Articles:0
+msgid "Instant Preview"
+msgstr "Okamžitý náhľad"
+
+#: lib/examples/Articles:0
 msgid "Itemize Bullets"
 msgstr "Znaky pre položky"
 
@@ -32550,28 +32564,16 @@ msgid "Minted File Listing"
 msgstr "Minted výpis (súbor)"
 
 #: lib/examples/Articles:0
-msgid "XY-Pic"
-msgstr "XY-Pic"
-
-#: lib/examples/Articles:0
-msgid "Feynman Diagrams"
-msgstr "Feynman-diagramy"
+msgid "Minted Listings"
+msgstr "Minted výpisy"
 
 #: lib/examples/Articles:0
 msgid "XY-Figure"
 msgstr "XY-obrázok"
 
 #: lib/examples/Articles:0
-msgid "Minted Listings"
-msgstr "Minted výpisy"
-
-#: lib/examples/Articles:0
-msgid "Computer Algebra Systems"
-msgstr "Systémy počítačovej algebry"
-
-#: lib/examples/Articles:0
-msgid "Instant Preview"
-msgstr "Okamžitý náhľad"
+msgid "XY-Pic"
+msgstr "XY-Pic"
 
 #: lib/examples/Articles:0
 msgid "Graphics and Insets"
@@ -32586,12 +32588,12 @@ msgid "Mixing Japanese with other Languages (with CJKutf8)"
 msgstr "Miešať japončinu s druhými-jazykmi (pomocou CJKutf8)"
 
 #: lib/examples/Articles:0
-msgid "Writing Armenian"
-msgstr "Písať Arménsky"
-
-#: lib/examples/Articles:0
 msgid "Mixing Japanese with other Languages (with platex)"
 msgstr "Miešať japončinu s druhými-jazykmi (pomocou platex)"
+
+#: lib/examples/Articles:0
+msgid "Writing Armenian"
+msgstr "Písať Arménsky"
 
 #: lib/examples/Articles:0
 msgid "Language Support"
@@ -32610,6 +32612,10 @@ msgid "Serial Letter 3"
 msgstr "Sekvenčný list 3"
 
 #: lib/examples/Articles:0
+msgid "Hazard and Precautionary Statements"
+msgstr "Rizikové a Bezpečnostné Inštrukcie"
+
+#: lib/examples/Articles:0
 msgid "LilyPond Book"
 msgstr "LilyPond kniha"
 
@@ -32618,32 +32624,28 @@ msgid "Multilingual Captions"
 msgstr "Viac-jazykové popisy"
 
 #: lib/examples/Articles:0
-msgid "Hazard and Precautionary Statements"
-msgstr "Rizikové a Bezpečnostné Inštrukcie"
+msgid "Noweb2LyX"
+msgstr "Noweb2LyX"
 
 #: lib/examples/Articles:0
 msgid "Noweb Listerrors"
 msgstr "Noweb referát chýb"
-
-#: lib/examples/Articles:0
-msgid "Noweb2LyX"
-msgstr "Noweb2LyX"
 
 #: lib/examples/Articles:0 src/frontends/qt/GuiDocument.cpp:1900
 msgid "Modules"
 msgstr "Moduly"
 
 #: lib/examples/Articles:0
-msgid "Foils Landslide"
-msgstr "Fólie na šírku"
+msgid "Beamer (Complex)"
+msgstr "Beamer (komplex)"
 
 #: lib/examples/Articles:0
 msgid "Foils"
 msgstr "Fólie"
 
 #: lib/examples/Articles:0
-msgid "Beamer (Complex)"
-msgstr "Beamer (komplex)"
+msgid "Foils Landslide"
+msgstr "Fólie na šírku"
 
 #: lib/examples/Articles:0
 msgid "Welcome"
@@ -32654,44 +32656,56 @@ msgid "Writing Korean with CJK-ko"
 msgstr "Písať Kórejsky pomocou CJK-ko"
 
 #: lib/examples/Articles:0
-msgid "Mathematical Monthly"
-msgstr "Mesačník Matematiky"
-
-#: lib/examples/Articles:0
-msgid "IEEE Transactions Journal"
-msgstr "IEEE Transakcie Časopis"
+msgid "Hebrew Article (KOMA-Script)"
+msgstr "Hebrejský článok (KOMA-Script)"
 
 #: lib/examples/Articles:0
 msgid "IEEE Transactions Conference"
 msgstr "IEEE Transakcie (Konferencia)"
 
 #: lib/examples/Articles:0
+msgid "IEEE Transactions Journal"
+msgstr "IEEE Transakcie Časopis"
+
+#: lib/examples/Articles:0
+msgid "Mathematical Monthly"
+msgstr "Mesačník Matematiky"
+
+#: lib/examples/Articles:0
 msgid "Springers Global Journal Template (V. 3)"
 msgstr "Springer, Globálna šablóna pre časopisy (V. 3)"
 
 #: lib/examples/Articles:0
-msgid "Hebrew Article (KOMA-Script)"
-msgstr "Hebrejský článok (KOMA-Script)"
+msgid "00 Main File"
+msgstr "00 Hlavný súbor"
+
+#: lib/examples/Articles:0
+msgid "01 Dedication"
+msgstr "01 Venovanie"
 
 #: lib/examples/Articles:0
 msgid "02 Foreword"
 msgstr "02 Predhovor"
 
 #: lib/examples/Articles:0
-msgid "07 Part"
-msgstr "07 Časť"
-
-#: lib/examples/Articles:0
-msgid "10 Glossary"
-msgstr "10 Glosár"
+msgid "03 Preface"
+msgstr "03 Predslov"
 
 #: lib/examples/Articles:0
 msgid "04 Acknowledgements"
 msgstr "04 Poďakovania"
 
 #: lib/examples/Articles:0
+msgid "05 Contributor List"
+msgstr "05 Zoznam prispievateľov"
+
+#: lib/examples/Articles:0
 msgid "06 Acronym"
 msgstr "06 Akronymy"
+
+#: lib/examples/Articles:0
+msgid "07 Part"
+msgstr "07 Časť"
 
 #: lib/examples/Articles:0
 msgid "08 Author"
@@ -32702,28 +32716,16 @@ msgid "09 Appendix"
 msgstr "09 Príloha"
 
 #: lib/examples/Articles:0
+msgid "10 Glossary"
+msgstr "10 Glosár"
+
+#: lib/examples/Articles:0
 msgid "11 References"
 msgstr "11 Referencie"
 
 #: lib/examples/Articles:0
-msgid "05 Contributor List"
-msgstr "05 Zoznam prispievateľov"
-
-#: lib/examples/Articles:0
-msgid "01 Dedication"
-msgstr "01 Venovanie"
-
-#: lib/examples/Articles:0
-msgid "00 Main File"
-msgstr "00 Hlavný súbor"
-
-#: lib/examples/Articles:0
-msgid "03 Preface"
-msgstr "03 Predslov"
-
-#: lib/examples/Articles:0
-msgid "10 Solutions"
-msgstr "10 Riešenia"
+msgid "05 Acronym"
+msgstr "05 Akronymy"
 
 #: lib/examples/Articles:0
 msgid "06 Part"
@@ -32738,24 +32740,24 @@ msgid "08 Appendix"
 msgstr "08 Príloha"
 
 #: lib/examples/Articles:0
-msgid "05 Acronym"
-msgstr "05 Akronymy"
-
-#: lib/examples/Articles:0
 msgid "09 Glossary"
 msgstr "09 Glosár"
+
+#: lib/examples/Articles:0
+msgid "10 Solutions"
+msgstr "10 Riešenia"
 
 #: lib/examples/Articles:0
 msgid "Econometrica"
 msgstr "Econometrica"
 
 #: lib/examples/Articles:0
-msgid "Simple"
-msgstr "Jednoducho"
-
-#: lib/examples/Articles:0
 msgid "Colored"
 msgstr "Farebne"
+
+#: lib/examples/Articles:0
+msgid "Simple"
+msgstr "Jednoducho"
 
 #: lib/examples/Articles:0
 msgid "Chapter 1"
@@ -32778,16 +32780,16 @@ msgid "Theses"
 msgstr "Tézy"
 
 #: lib/examples/Articles:0
-msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
-msgstr "Japonský referát (Štandardná trieda pre LuaTeX%2C, vertikálne písanie)"
+msgid "Japanese Article (Standard Class for LuaTeX%2C vertical Writing)"
+msgstr "Japonský článok (Štandardná trieda pre LuaTeX%2C, vertikálne písanie)"
 
 #: lib/examples/Articles:0
 msgid "Japanese Book (Standard Class for LuaTeX%2C vertical Writing)"
 msgstr "Japonská kniha (Štandardná trieda pre LuaTeX%2C, vertikálne písanie)"
 
 #: lib/examples/Articles:0
-msgid "Japanese Article (Standard Class for LuaTeX%2C vertical Writing)"
-msgstr "Japonský článok (Štandardná trieda pre LuaTeX%2C, vertikálne písanie)"
+msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
+msgstr "Japonský referát (Štandardná trieda pre LuaTeX%2C, vertikálne písanie)"
 
 #: lib/tabletemplates/Formal_with_Footline.lyx:0
 msgid "Formal with Footline"
@@ -33745,7 +33747,7 @@ msgstr ""
 "trieda a schéma. LyX nebude schopný zrobiť\n"
 "správny výstup."
 
-#: src/BufferParams.cpp:3175 src/BufferView.cpp:1549 src/BufferView.cpp:1581
+#: src/BufferParams.cpp:3175 src/BufferView.cpp:1550 src/BufferView.cpp:1582
 msgid "Could not load class"
 msgstr "Nepodarilo sa nahrať triedu"
 
@@ -33799,41 +33801,41 @@ msgstr "Už nie je viac vložiek"
 msgid "Save bookmark"
 msgstr "Uložiť záložku"
 
-#: src/BufferView.cpp:1222
+#: src/BufferView.cpp:1223
 msgid "Document is read-only"
 msgstr "Dokument je iba na čítanie"
 
-#: src/BufferView.cpp:1224
+#: src/BufferView.cpp:1225
 msgid "Document has been modified externally"
 msgstr "Dokument bol externe upravený"
 
-#: src/BufferView.cpp:1233 src/insets/InsetTabular.cpp:4871
+#: src/BufferView.cpp:1234 src/insets/InsetTabular.cpp:4871
 msgid "This portion of the document is deleted."
 msgstr "Táto časť dokumentu je vymazaná."
 
-#: src/BufferView.cpp:1276 src/BufferView.cpp:2648
+#: src/BufferView.cpp:1277 src/BufferView.cpp:2649
 #: src/frontends/qt/GuiView.cpp:4794 src/frontends/qt/GuiView.cpp:4891
 msgid "Absolute filename expected."
 msgstr "Očakáva sa absolútna cesta súboru."
 
-#: src/BufferView.cpp:1547 src/BufferView.cpp:1579
+#: src/BufferView.cpp:1548 src/BufferView.cpp:1580
 #, c-format
 msgid "The document class `%1$s' could not be loaded."
 msgstr "Nepodarilo sa nahrať triedu dokumentu `%1$s'."
 
-#: src/BufferView.cpp:1605
+#: src/BufferView.cpp:1606
 msgid "No further undo information"
 msgstr "Ďalej sa nedá zrušovať"
 
-#: src/BufferView.cpp:1626
+#: src/BufferView.cpp:1627
 msgid "No further redo information"
 msgstr "Ďalej sa nedá opakovať"
 
-#: src/BufferView.cpp:1888 src/BufferView.cpp:1903 src/BufferView.cpp:1936
+#: src/BufferView.cpp:1889 src/BufferView.cpp:1904 src/BufferView.cpp:1937
 msgid "Search string not found!"
 msgstr "Hľadaný reťazec nebol nájdený!"
 
-#: src/BufferView.cpp:1958 src/lyxfind.cpp:356
+#: src/BufferView.cpp:1959 src/lyxfind.cpp:356
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
@@ -33841,26 +33843,26 @@ msgstr ""
 "Došlo ku koncu súboru hľadajúc dopredu.\n"
 "Pokračovať hľadaním od začiatku?"
 
-#: src/BufferView.cpp:1960 src/BufferView.cpp:1971
+#: src/BufferView.cpp:1961 src/BufferView.cpp:1972
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:361
 msgid "Wrap search?"
 msgstr "Od začiatku hľadať?"
 
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&Yes"
 msgstr "Án&o"
 
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&No"
 msgstr "&Nie"
 
-#: src/BufferView.cpp:1969 src/lyxfind.cpp:359
+#: src/BufferView.cpp:1970 src/lyxfind.cpp:359
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
@@ -33868,97 +33870,97 @@ msgstr ""
 "Došlo k začiatku súboru hľadajúc spätne.\n"
 "Pokračovať hľadaním od konca?"
 
-#: src/BufferView.cpp:2078
+#: src/BufferView.cpp:2079
 msgid "Mark off"
 msgstr "Značka vypnutá"
 
-#: src/BufferView.cpp:2084
+#: src/BufferView.cpp:2085
 msgid "Mark on"
 msgstr "Značka zapnutá"
 
-#: src/BufferView.cpp:2091
+#: src/BufferView.cpp:2092
 msgid "Mark removed"
 msgstr "Značka odstránená"
 
-#: src/BufferView.cpp:2094
+#: src/BufferView.cpp:2095
 msgid "Mark set"
 msgstr "Značka nastavená"
 
-#: src/BufferView.cpp:2197
+#: src/BufferView.cpp:2198
 msgid "Statistics for the selection:"
 msgstr "Štatistika výberu:"
 
-#: src/BufferView.cpp:2199
+#: src/BufferView.cpp:2200
 msgid "Statistics for the document:"
 msgstr "Štatistika pre dokument:"
 
-#: src/BufferView.cpp:2202
+#: src/BufferView.cpp:2203
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d slov"
 
-#: src/BufferView.cpp:2204
+#: src/BufferView.cpp:2205
 msgid "One word"
 msgstr "Jedno slovo"
 
-#: src/BufferView.cpp:2207
+#: src/BufferView.cpp:2208
 #, c-format
 msgid "%1$d characters"
 msgstr "%1$d (znakov)"
 
-#: src/BufferView.cpp:2209
+#: src/BufferView.cpp:2210
 msgid "One character"
 msgstr "Jeden znak"
 
-#: src/BufferView.cpp:2212
+#: src/BufferView.cpp:2213
 #, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d znakov (bez medzier)"
 
-#: src/BufferView.cpp:2214
+#: src/BufferView.cpp:2215
 msgid "One character (no blanks)"
 msgstr "Jeden znak (nie medzera)"
 
-#: src/BufferView.cpp:2216
+#: src/BufferView.cpp:2217
 msgid "Statistics"
 msgstr "Štatistika"
 
-#: src/BufferView.cpp:2484
+#: src/BufferView.cpp:2485
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr "`inset-forall' prerušené lebo počet akcií je väčší ako %1$d"
 
-#: src/BufferView.cpp:2486
+#: src/BufferView.cpp:2487
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr "Aplikované \"%1$s\" na %2$d vložkách"
 
-#: src/BufferView.cpp:2494
+#: src/BufferView.cpp:2495
 msgid "Branch name"
 msgstr "Meno vetvy"
 
-#: src/BufferView.cpp:2501 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2502 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr "Vetva už existuje"
 
-#: src/BufferView.cpp:3468
+#: src/BufferView.cpp:3469
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Vkladám dokument %1$s…"
 
-#: src/BufferView.cpp:3485
+#: src/BufferView.cpp:3486
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Dokument %1$s bol vložený."
 
-#: src/BufferView.cpp:3487
+#: src/BufferView.cpp:3488
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "Nie je možné vložiť dokument %1$s"
 
-#: src/BufferView.cpp:3992
+#: src/BufferView.cpp:4012
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -33969,11 +33971,11 @@ msgstr ""
 "%1$s\n"
 "sa kvôli chybe: %2$s nedá čítať"
 
-#: src/BufferView.cpp:3994
+#: src/BufferView.cpp:4014
 msgid "Could not read file"
 msgstr "Nemôžem čítať súbor"
 
-#: src/BufferView.cpp:4001
+#: src/BufferView.cpp:4021
 #, c-format
 msgid ""
 "%1$s\n"
@@ -33982,17 +33984,17 @@ msgstr ""
 "%1$s\n"
 "je nečitateľné."
 
-#: src/BufferView.cpp:4002 src/frontends/qt/qt_helpers.cpp:323
+#: src/BufferView.cpp:4022 src/frontends/qt/qt_helpers.cpp:323
 #: src/frontends/qt/qt_helpers.cpp:330 src/frontends/qt/qt_helpers.cpp:396
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "Nemôžem otvoriť súbor"
 
-#: src/BufferView.cpp:4009
+#: src/BufferView.cpp:4029
 msgid "Reading not UTF-8 encoded file"
 msgstr "Čítaný súbor nie je kódovaný v UTF-8"
 
-#: src/BufferView.cpp:4010
+#: src/BufferView.cpp:4030
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -34786,15 +34788,15 @@ msgstr "Výstup je prázdny"
 msgid "No output file was generated."
 msgstr "Výstupný súbor nebol generovaný."
 
-#: src/Cursor.cpp:418 src/Text.cpp:2209
+#: src/Cursor.cpp:418 src/Text.cpp:2218
 msgid ", Inset: "
 msgstr ", Vložka: "
 
-#: src/Cursor.cpp:419 src/Text.cpp:2211
+#: src/Cursor.cpp:419 src/Text.cpp:2220
 msgid ", Cell: "
 msgstr ", Bunka: "
 
-#: src/Cursor.cpp:420 src/Text.cpp:2214
+#: src/Cursor.cpp:420 src/Text.cpp:2223
 msgid ", Position: "
 msgstr ", Pozícia: "
 
@@ -36145,7 +36147,7 @@ msgstr ""
 msgid "Unknown token"
 msgstr "Neznámy token"
 
-#: src/Text.cpp:993
+#: src/Text.cpp:1002
 msgid ""
 "You cannot insert a space at the beginning of a paragraph. Please read the "
 "Tutorial."
@@ -36153,92 +36155,92 @@ msgstr ""
 "Nemôžte vložiť medzeru na začiatok odstavca. Prečítajte si prosím "
 "Príručku(tutorial)."
 
-#: src/Text.cpp:1002
+#: src/Text.cpp:1011
 msgid "You cannot type two spaces this way. Please read the Tutorial."
 msgstr ""
 "Nemôžte takýmto spôsobom vložiť dve medzery. Prečítajte si, prosím, príručku."
 
-#: src/Text.cpp:1013
+#: src/Text.cpp:1022
 msgid "Character is uncodable in this verbatim context."
 msgstr "Znak je v tomto doslovnom(verbatim) kontexte nekódovateľný."
 
-#: src/Text.cpp:2154
+#: src/Text.cpp:2163
 msgid "[Change Tracking] "
 msgstr "[Sledovanie zmien] "
 
-#: src/Text.cpp:2162
+#: src/Text.cpp:2171
 #, c-format
 msgid "Changed by %1$s[[author]] on %2$s[[date]]. "
 msgstr "Zmenené %2$s od %1$s. "
 
-#: src/Text.cpp:2172 src/mathed/InsetMathFont.cpp:214
+#: src/Text.cpp:2181 src/mathed/InsetMathFont.cpp:214
 #: src/mathed/InsetMathFontOld.cpp:111
 #, c-format
 msgid "Font: %1$s"
 msgstr "Písmo: %1$s"
 
-#: src/Text.cpp:2177
+#: src/Text.cpp:2186
 #, c-format
 msgid ", Depth: %1$d"
 msgstr ", Hĺbka: %1$d"
 
-#: src/Text.cpp:2183
+#: src/Text.cpp:2192
 msgid ", Spacing: "
 msgstr ", Rozstup: "
 
-#: src/Text.cpp:2189 src/frontends/qt/GuiDocument.cpp:923
+#: src/Text.cpp:2198 src/frontends/qt/GuiDocument.cpp:923
 msgid "OneHalf"
 msgstr "Polovičný"
 
-#: src/Text.cpp:2195
+#: src/Text.cpp:2204
 msgid "Other ("
 msgstr "Iné ("
 
-#: src/Text.cpp:2206
+#: src/Text.cpp:2215
 msgid ", Style: "
 msgstr ", Štýl: "
 
-#: src/Text.cpp:2212
+#: src/Text.cpp:2221
 msgid ", Paragraph: "
 msgstr ", Odstavec: "
 
-#: src/Text.cpp:2213
+#: src/Text.cpp:2222
 msgid ", Id: "
 msgstr ", Id: "
 
-#: src/Text.cpp:2223
+#: src/Text.cpp:2232
 msgid ", Char: 0x"
 msgstr ", Znak: 0x"
 
-#: src/Text.cpp:2225
+#: src/Text.cpp:2234
 msgid ", Boundary: "
 msgstr ", Okraj: "
 
-#: src/Text.cpp:2838
+#: src/Text.cpp:2847
 msgid "No font change defined."
 msgstr "Žiadna zmena fontu nie je definovaná."
 
-#: src/Text.cpp:3515
+#: src/Text.cpp:3524
 msgid "Math editor mode"
 msgstr "Režim matematického editoru"
 
-#: src/Text.cpp:3517
+#: src/Text.cpp:3526
 msgid "No valid math formula"
 msgstr "Neplatný matematický vzorec"
 
-#: src/Text.cpp:3525 src/mathed/InsetMathNest.cpp:1351
+#: src/Text.cpp:3534 src/mathed/InsetMathNest.cpp:1351
 msgid "Already in regular expression mode"
 msgstr "Už v postupe pre regulárny výraz"
 
-#: src/Text.cpp:3538
+#: src/Text.cpp:3547
 msgid "Regexp editor mode"
 msgstr "Režim editoru pre regulárny výraz"
 
-#: src/Text.cpp:3952
+#: src/Text.cpp:3961
 msgid "Action flattens document structure"
 msgstr "Akcia vyrovnáva štruktúru dokumentu"
 
-#: src/Text.cpp:3953
+#: src/Text.cpp:3962
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
@@ -36248,52 +36250,52 @@ msgstr ""
 "mať teraz tú istú, lebo niet nižšej alebo vyššej úrovne. Pokračovať napriek "
 "tomu?"
 
-#: src/Text.cpp:3958
+#: src/Text.cpp:3967
 msgid "&Yes, continue nonetheless"
 msgstr "&Áno, jednako pokračovať"
 
-#: src/Text.cpp:3959
+#: src/Text.cpp:3968
 msgid "&No, quit operation"
 msgstr "&Nie, zrušiť konanie"
 
-#: src/Text.cpp:5019
+#: src/Text.cpp:5028
 msgid "Layout "
 msgstr "Schéma "
 
-#: src/Text.cpp:5020 src/Text.cpp:5569
+#: src/Text.cpp:5029 src/Text.cpp:5586
 msgid " not known"
 msgstr " neznámy"
 
-#: src/Text.cpp:5568
+#: src/Text.cpp:5585
 msgid "Table Style "
 msgstr "Štýl tabuľky "
 
-#: src/Text.cpp:5768 src/frontends/qt/GuiApplication.cpp:1907
+#: src/Text.cpp:5785 src/frontends/qt/GuiApplication.cpp:1903
 msgid "Missing argument"
 msgstr "Chýbajúci parameter"
 
-#: src/Text.cpp:5935
+#: src/Text.cpp:5952
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr "Neplatný argument (číslo prekračuje rozsah skladu)!"
 
-#: src/Text.cpp:5939
+#: src/Text.cpp:5956
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr "Neplatný argument (musí byť nie-negatívne číslo)!"
 
-#: src/Text.cpp:5944 src/Text.cpp:5958
+#: src/Text.cpp:5961 src/Text.cpp:5975
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr "Vlastnosti textu aplikované: %1$s"
 
-#: src/Text.cpp:5960
+#: src/Text.cpp:5977
 msgid "Invalid argument of textstyle-update"
 msgstr "Neplatný argument aktualizácie štýlu textu 'master-buffer-forall'"
 
-#: src/Text.cpp:6117
+#: src/Text.cpp:6134
 msgid "Path to thesaurus directory not set!"
 msgstr "Cesta ku slovníkom tezauru nie je nastavená!"
 
-#: src/Text.cpp:6118
+#: src/Text.cpp:6135
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -36305,7 +36307,7 @@ msgstr ""
 "Pozrite sekciu 6.15.1 Užívateľskej príručky pre inštrukcie\n"
 "nastavenia."
 
-#: src/Text.cpp:6244 src/Text.cpp:6255
+#: src/Text.cpp:6261 src/Text.cpp:6272
 msgid "Paragraph layout set"
 msgstr "Formát odstavca je nastavený"
 
@@ -36821,7 +36823,7 @@ msgid "This tab contains invalid input. Please fix!"
 msgstr "Táto karta obsahuje neplatný vstup. Opravte to prosím!"
 
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2026 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2022 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "Zrušiť"
@@ -37171,71 +37173,76 @@ msgstr ""
 "Musíte reštartovať LyX, keď chcete použiť akúkoľvek z\n"
 "aktualizovaných nastavení tried dokumentov."
 
-#: src/frontends/qt/GuiApplication.cpp:1824
+#: src/frontends/qt/GuiApplication.cpp:1814
 msgid "Exiting."
 msgstr "Končím."
 
-#: src/frontends/qt/GuiApplication.cpp:1919
+#: src/frontends/qt/GuiApplication.cpp:1816
+#, fuzzy
+msgid "Cancelled"
+msgstr "Zrušené."
+
+#: src/frontends/qt/GuiApplication.cpp:1915
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "Otváram súbor s pomocníkom %1$s…"
 
-#: src/frontends/qt/GuiApplication.cpp:1934
+#: src/frontends/qt/GuiApplication.cpp:1930
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr "Neplatný argument. Platí len 'examples' alebo 'templates'."
 
-#: src/frontends/qt/GuiApplication.cpp:1948
+#: src/frontends/qt/GuiApplication.cpp:1944
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "Syntax: set-color <názov_v_lyx-e> <názov_v_x11> <tmavý_názov_v_x11>"
 
-#: src/frontends/qt/GuiApplication.cpp:1968
+#: src/frontends/qt/GuiApplication.cpp:1964
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr ""
 "Nepodarilo sa nastaviť farbu \"%1$s\" - alebo nie je definovaná alebo sa "
 "nedá predefinovať"
 
-#: src/frontends/qt/GuiApplication.cpp:2074
+#: src/frontends/qt/GuiApplication.cpp:2070
 #, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "Nemôžem iterovať viac ako %1$d krát"
 
-#: src/frontends/qt/GuiApplication.cpp:2174
+#: src/frontends/qt/GuiApplication.cpp:2170
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr "\"%1$s\" uplatnené pre %2$d dokument(y)"
 
-#: src/frontends/qt/GuiApplication.cpp:2261
+#: src/frontends/qt/GuiApplication.cpp:2257
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "Štandardy dokumentu uložené v %1$s"
 
-#: src/frontends/qt/GuiApplication.cpp:2265
+#: src/frontends/qt/GuiApplication.cpp:2261
 msgid "Unable to save document defaults"
 msgstr "Nedajú sa uložiť štandardné definície dokumentu"
 
-#: src/frontends/qt/GuiApplication.cpp:2540
-#: src/frontends/qt/GuiApplication.cpp:2555
+#: src/frontends/qt/GuiApplication.cpp:2536
+#: src/frontends/qt/GuiApplication.cpp:2551
 msgid "Unknown function."
 msgstr "Neznáma funkcia."
 
-#: src/frontends/qt/GuiApplication.cpp:2789
+#: src/frontends/qt/GuiApplication.cpp:2785
 msgid "partial draw"
 msgstr "neúplné kreslenie"
 
-#: src/frontends/qt/GuiApplication.cpp:2792
+#: src/frontends/qt/GuiApplication.cpp:2788
 msgid "partial draw on backing store"
 msgstr "neúplné kreslenie na záložnom sklade"
 
-#: src/frontends/qt/GuiApplication.cpp:2795
+#: src/frontends/qt/GuiApplication.cpp:2791
 msgid "full draw"
 msgstr "úplné kreslenie"
 
-#: src/frontends/qt/GuiApplication.cpp:3081
+#: src/frontends/qt/GuiApplication.cpp:3077
 msgid "The current document was closed."
 msgstr "Aktuálny dokument sa zavrel."
 
-#: src/frontends/qt/GuiApplication.cpp:3091
+#: src/frontends/qt/GuiApplication.cpp:3087
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -37247,12 +37254,12 @@ msgstr ""
 "\n"
 "Výnimka: "
 
-#: src/frontends/qt/GuiApplication.cpp:3095
-#: src/frontends/qt/GuiApplication.cpp:3101
+#: src/frontends/qt/GuiApplication.cpp:3091
+#: src/frontends/qt/GuiApplication.cpp:3097
 msgid "Software exception Detected"
 msgstr "Detekovaná softvérová výnimka"
 
-#: src/frontends/qt/GuiApplication.cpp:3099
+#: src/frontends/qt/GuiApplication.cpp:3095
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
@@ -37260,12 +37267,12 @@ msgstr ""
 "LyX zachytil záhadnú výnimku a teraz sa pokúsi uložiť všetky neuložené "
 "dokumenty a skončiť."
 
-#: src/frontends/qt/GuiApplication.cpp:3405
-#: src/frontends/qt/GuiApplication.cpp:3417
+#: src/frontends/qt/GuiApplication.cpp:3401
+#: src/frontends/qt/GuiApplication.cpp:3413
 msgid "Could not find UI definition file"
 msgstr "Nemôžem nájsť súbor definíc pre UI"
 
-#: src/frontends/qt/GuiApplication.cpp:3406
+#: src/frontends/qt/GuiApplication.cpp:3402
 #, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -37276,11 +37283,11 @@ msgstr ""
 "%1$s.\n"
 "Skontrolujte prosím vašu inštaláciu."
 
-#: src/frontends/qt/GuiApplication.cpp:3412
+#: src/frontends/qt/GuiApplication.cpp:3408
 msgid "Could not find default UI file"
 msgstr "Nemôžem nájsť predvolený UI-súbor"
 
-#: src/frontends/qt/GuiApplication.cpp:3413
+#: src/frontends/qt/GuiApplication.cpp:3409
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -37288,7 +37295,7 @@ msgstr ""
 "LyX nenašiel predvolený UI súbor!\n"
 "Skontrolujte prosím vašu inštaláciu."
 
-#: src/frontends/qt/GuiApplication.cpp:3418
+#: src/frontends/qt/GuiApplication.cpp:3414
 #, c-format
 msgid ""
 "Error while reading the configuration file\n"
@@ -41217,51 +41224,51 @@ msgstr "Náhľad kódu"
 msgid "%1[[preview format name]] Preview"
 msgstr "Náhľad: %1"
 
-#: src/frontends/qt/GuiWorkArea.cpp:1526
+#: src/frontends/qt/GuiWorkArea.cpp:1530
 msgid "Close File"
 msgstr "Zavrieť súbor"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2176
+#: src/frontends/qt/GuiWorkArea.cpp:2180
 msgid "%1 (read only)"
 msgstr "%1 (iba pre čítanie)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2184
+#: src/frontends/qt/GuiWorkArea.cpp:2188
 msgid "%1 (modified externally)"
 msgstr "%1 (externe upravený)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2206
+#: src/frontends/qt/GuiWorkArea.cpp:2210
 msgid "&Hide Tab"
 msgstr "Kartu &skryť"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2215
 msgid "&Close Tab"
 msgstr "Kartu &zavrieť"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2215
+#: src/frontends/qt/GuiWorkArea.cpp:2219
 msgid "Close &Other Tabs"
 msgstr "Zatvoriť všetky &iné karty"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2217
+#: src/frontends/qt/GuiWorkArea.cpp:2221
 msgid "Close Tabs to the &Right"
 msgstr "Zatvoriť karty v&pravo"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2219
+#: src/frontends/qt/GuiWorkArea.cpp:2223
 msgid "Close Tabs to the &Left"
 msgstr "Zatvoriť karty v&ľavo"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2224
+#: src/frontends/qt/GuiWorkArea.cpp:2228
 msgid "Move Tab to &Start"
 msgstr "Presunúť kartu na z&ačiatok"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2226
+#: src/frontends/qt/GuiWorkArea.cpp:2230
 msgid "Move Tab to &End"
 msgstr "Presunúť kartu na &koniec"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2231
+#: src/frontends/qt/GuiWorkArea.cpp:2235
 msgid "Open Enclosing &Directory"
 msgstr "&Otvoriť adresár editovaného dokumentu"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2276
+#: src/frontends/qt/GuiWorkArea.cpp:2280
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>Súbor %1 na disku je zmenený.</b>"
 
@@ -42462,8 +42469,8 @@ msgstr "Cesta súboru"
 msgid "Used text class"
 msgstr "Použitá trieda textu"
 
-#: src/insets/InsetInfo.cpp:281 src/insets/InsetInfo.cpp:1179
-#: src/insets/InsetInfo.cpp:1340
+#: src/insets/InsetInfo.cpp:281 src/insets/InsetInfo.cpp:1194
+#: src/insets/InsetInfo.cpp:1358
 msgid "No version control!"
 msgstr "Bez správy verzií!"
 
@@ -42611,102 +42618,102 @@ msgstr "Pevný čas"
 msgid "Missing \\end_inset at this point."
 msgstr "Tu chýba \\end_inset ."
 
-#: src/insets/InsetInfo.cpp:841
+#: src/insets/InsetInfo.cpp:846
 msgid "Unknown Info!"
 msgstr "Neznáme info!"
 
-#: src/insets/InsetInfo.cpp:850 src/insets/InsetInfo.cpp:1051
-#: src/insets/InsetInfo.cpp:1441 src/insets/InsetInfo.cpp:1519
-#: src/insets/InsetInfo.cpp:1612 src/insets/InsetInfo.cpp:1684
+#: src/insets/InsetInfo.cpp:855 src/insets/InsetInfo.cpp:1064
+#: src/insets/InsetInfo.cpp:1459 src/insets/InsetInfo.cpp:1537
+#: src/insets/InsetInfo.cpp:1630 src/insets/InsetInfo.cpp:1702
 #, c-format
 msgid "Unknown action %1$s"
 msgstr "Neznáma akcia %1$s"
 
-#: src/insets/InsetInfo.cpp:856 src/insets/InsetInfo.cpp:966
-#: src/insets/InsetInfo.cpp:975 src/insets/InsetInfo.cpp:983
-#: src/insets/InsetInfo.cpp:1449 src/insets/InsetInfo.cpp:1527
-#: src/insets/InsetInfo.cpp:1574 src/insets/InsetInfo.cpp:1584
-#: src/insets/InsetInfo.cpp:1591
+#: src/insets/InsetInfo.cpp:862 src/insets/InsetInfo.cpp:974
+#: src/insets/InsetInfo.cpp:984 src/insets/InsetInfo.cpp:993
+#: src/insets/InsetInfo.cpp:1467 src/insets/InsetInfo.cpp:1545
+#: src/insets/InsetInfo.cpp:1592 src/insets/InsetInfo.cpp:1602
+#: src/insets/InsetInfo.cpp:1609
 msgid "undefined"
 msgstr "nedefinované"
 
-#: src/insets/InsetInfo.cpp:879 src/insets/InsetInfo.cpp:929
+#: src/insets/InsetInfo.cpp:886 src/insets/InsetInfo.cpp:936
 msgid "Return[[Key]]"
 msgstr "Enter"
 
-#: src/insets/InsetInfo.cpp:884
+#: src/insets/InsetInfo.cpp:891
 msgid "Tab[[Key]]"
 msgstr "Tab"
 
-#: src/insets/InsetInfo.cpp:889
+#: src/insets/InsetInfo.cpp:896
 msgid "PgUp"
 msgstr "PgUp"
 
-#: src/insets/InsetInfo.cpp:894
+#: src/insets/InsetInfo.cpp:901
 msgid "PgDown"
 msgstr "PgDown"
 
-#: src/insets/InsetInfo.cpp:899
+#: src/insets/InsetInfo.cpp:906
 msgid "Backtab"
 msgstr "Backtab"
 
-#: src/insets/InsetInfo.cpp:904
+#: src/insets/InsetInfo.cpp:911
 msgid "Tab"
 msgstr "Tab"
 
-#: src/insets/InsetInfo.cpp:914
+#: src/insets/InsetInfo.cpp:921
 msgid "CapsLock"
 msgstr "CapsLock"
 
-#: src/insets/InsetInfo.cpp:919
+#: src/insets/InsetInfo.cpp:926
 msgid "Control[[Key]]"
 msgstr "Ctrl"
 
-#: src/insets/InsetInfo.cpp:924
+#: src/insets/InsetInfo.cpp:931
 msgid "Command[[Key]]"
 msgstr "Command"
 
-#: src/insets/InsetInfo.cpp:934
+#: src/insets/InsetInfo.cpp:941
 msgid "Option[[Key]]"
 msgstr "Option"
 
-#: src/insets/InsetInfo.cpp:939
+#: src/insets/InsetInfo.cpp:946
 msgid "Delete[[Key]]"
 msgstr "Delete"
 
-#: src/insets/InsetInfo.cpp:944
+#: src/insets/InsetInfo.cpp:951
 msgid "Fn+Del"
 msgstr "Fn+Delete"
 
-#: src/insets/InsetInfo.cpp:949
+#: src/insets/InsetInfo.cpp:956
 msgid "Esc"
 msgstr "Esc"
 
-#: src/insets/InsetInfo.cpp:993
+#: src/insets/InsetInfo.cpp:1004
 msgid "not set"
 msgstr "nenastavené"
 
-#: src/insets/InsetInfo.cpp:1018 src/insets/InsetInfo.cpp:1036
+#: src/insets/InsetInfo.cpp:1030 src/insets/InsetInfo.cpp:1048
 msgid "yes"
 msgstr "áno"
 
-#: src/insets/InsetInfo.cpp:1021 src/insets/InsetInfo.cpp:1039
+#: src/insets/InsetInfo.cpp:1033 src/insets/InsetInfo.cpp:1051
 msgid "no"
 msgstr "nie"
 
-#: src/insets/InsetInfo.cpp:1062 src/insets/InsetInfo.cpp:1627
-#: src/insets/InsetInfo.cpp:1699
+#: src/insets/InsetInfo.cpp:1075 src/insets/InsetInfo.cpp:1645
+#: src/insets/InsetInfo.cpp:1717
 #, c-format
 msgid "Can't determine menu entry for action %1$s in batch mode"
 msgstr "Neviem ako dostať záznam v menu pre akciu %1$s v dávkovom móde"
 
-#: src/insets/InsetInfo.cpp:1070 src/insets/InsetInfo.cpp:1635
-#: src/insets/InsetInfo.cpp:1707
+#: src/insets/InsetInfo.cpp:1083 src/insets/InsetInfo.cpp:1653
+#: src/insets/InsetInfo.cpp:1725
 #, c-format
 msgid "No menu entry for action %1$s"
 msgstr "Menu nemá záznam pre akciu %1$s"
 
-#: src/insets/InsetInfo.cpp:1198
+#: src/insets/InsetInfo.cpp:1213
 #, c-format
 msgid "%1$s[[vcs data]] unknown"
 msgstr "%1$s neznámy"
@@ -43487,7 +43494,7 @@ msgid "Match found."
 msgstr "Vhodný reťazec nájdený."
 
 #: src/mathed/InsetMathAMSArray.cpp:136 src/mathed/InsetMathCases.cpp:91
-#: src/mathed/InsetMathHull.cpp:2301 src/mathed/InsetMathSplit.cpp:127
+#: src/mathed/InsetMathHull.cpp:2287 src/mathed/InsetMathSplit.cpp:127
 #: src/mathed/InsetMathSubstack.cpp:89
 #, c-format
 msgid "Can't add vertical grid lines in '%1$s'"
@@ -43518,27 +43525,27 @@ msgstr "Dekorácia: %1$s"
 msgid "Environment: %1$s"
 msgstr "Prostredie: %1$s"
 
-#: src/mathed/InsetMathGrid.cpp:1731
+#: src/mathed/InsetMathGrid.cpp:1733
 msgid "Cursor not in table"
 msgstr "Kurzor nie je v tabuľke"
 
-#: src/mathed/InsetMathGrid.cpp:1736
+#: src/mathed/InsetMathGrid.cpp:1738
 msgid "Only one row"
 msgstr "Len jeden riadok"
 
-#: src/mathed/InsetMathGrid.cpp:1742
+#: src/mathed/InsetMathGrid.cpp:1744
 msgid "Only one column"
 msgstr "Len jeden stĺpec"
 
-#: src/mathed/InsetMathGrid.cpp:1750
+#: src/mathed/InsetMathGrid.cpp:1752
 msgid "No hline to delete"
 msgstr "Žiadna horizontálna línia na zmazanie"
 
-#: src/mathed/InsetMathGrid.cpp:1759
+#: src/mathed/InsetMathGrid.cpp:1761
 msgid "No vline to delete"
 msgstr "Žiadna vertikálna linka (vline) na zmazanie"
 
-#: src/mathed/InsetMathGrid.cpp:1788
+#: src/mathed/InsetMathGrid.cpp:1790
 #, c-format
 msgid "Unknown tabular feature '%1$s'"
 msgstr "Neznáma tabuľková vlastnosť '%1$s'"
@@ -43560,16 +43567,16 @@ msgstr ""
 "Výpočet sa pre mat. prostredie AMS nedá previezť.\n"
 "Zmeňte typ mat. formuly a skúste to ešte raz."
 
-#: src/mathed/InsetMathHull.cpp:1996 src/mathed/InsetMathHull.cpp:2005
+#: src/mathed/InsetMathHull.cpp:1982 src/mathed/InsetMathHull.cpp:1991
 msgid "No number"
 msgstr "Bez čísla"
 
-#: src/mathed/InsetMathHull.cpp:2284
+#: src/mathed/InsetMathHull.cpp:2270
 #, c-format
 msgid "Can't change number of rows in '%1$s'"
 msgstr "Nedá sa zmeniť počet riadkov v '%1$s'"
 
-#: src/mathed/InsetMathHull.cpp:2294
+#: src/mathed/InsetMathHull.cpp:2280
 #, c-format
 msgid "Can't change number of columns in '%1$s'"
 msgstr "Počet stĺpcov sa nedá zmeniť v '%1$s'"
@@ -43692,11 +43699,11 @@ msgstr ""
 "Nedá sa otvoriť špecifikovaný dokument\n"
 "%1$s."
 
-#: src/output_latex.cpp:1729
+#: src/output_latex.cpp:1741
 msgid "Error in latexParagraphs"
 msgstr "Chyba v latexParagraphs"
 
-#: src/output_latex.cpp:1730
+#: src/output_latex.cpp:1742
 #, c-format
 msgid ""
 "You are using at least one layout (%1$s) intended for the title, after using "

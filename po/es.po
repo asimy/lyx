@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.3\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-02-21 11:02-0500\n"
+"POT-Creation-Date: 2026-03-27 15:53-0400\n"
 "PO-Revision-Date: 2023-08-21 06:04+0200\n"
 "Last-Translator: Daniel <d3vf4n@tutanota.com>\n"
 "Language-Team: Spanish <lyx-docs@lists.lyx.org>\n"
@@ -3867,7 +3867,7 @@ msgstr "&Documento con dos caras"
 msgid "Line &spacing"
 msgstr "&Interlineado"
 
-#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2186
+#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2195
 #: src/frontends/qt/GuiDocument.cpp:921
 msgid "Single"
 msgstr "Sencillo"
@@ -3876,7 +3876,7 @@ msgstr "Sencillo"
 msgid "1.5"
 msgstr "1.5"
 
-#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2192
+#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2201
 #: src/frontends/qt/GuiDocument.cpp:925
 msgid "Double"
 msgstr "Doble"
@@ -4013,7 +4013,7 @@ msgid "&Both"
 msgstr "&Inferior:"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:125 lib/ui/stdtoolbars.inc:87
-#: src/BufferView.cpp:1597
+#: src/BufferView.cpp:1598
 msgid "Undo"
 msgstr "Deshacer"
 
@@ -4023,7 +4023,7 @@ msgid "&Undo"
 msgstr "Deshacer"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:141 lib/ui/stdtoolbars.inc:88
-#: src/BufferView.cpp:1618
+#: src/BufferView.cpp:1619
 msgid "Redo"
 msgstr "Rehacer"
 
@@ -4827,7 +4827,7 @@ msgstr "Acti&vado"
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:252 src/insets/InsetInfo.cpp:909
+#: src/frontends/qt/ui/PrefInputUi.ui:252 src/insets/InsetInfo.cpp:916
 msgid "Shift"
 msgstr "Mayúsculas"
 
@@ -5438,7 +5438,7 @@ msgstr "Archivo interfaz de &usuario:"
 #: src/frontends/qt/ui/PrefUi.ui:118
 msgid ""
 "You can override the system's color scheme here if the selected style "
-"supports multiple schemes."
+"supports multiple schemes and the platform theme supports mode switching."
 msgstr ""
 
 #: src/frontends/qt/ui/PrefUi.ui:128
@@ -7247,30 +7247,30 @@ msgstr "TítuloCorto"
 #: lib/layouts/jasatex.layout:65 lib/layouts/jasatex.layout:94
 #: lib/layouts/jasatex.layout:119 lib/layouts/jasatex.layout:185
 #: lib/layouts/jasatex.layout:209 lib/layouts/jasatex.layout:240
-#: lib/layouts/jlreq-common.inc:99 lib/layouts/jlreq-common.inc:115
-#: lib/layouts/jss.layout:55 lib/layouts/jss.layout:94
-#: lib/layouts/kluwer.layout:115 lib/layouts/kluwer.layout:180
-#: lib/layouts/latex8.layout:93 lib/layouts/llncs.layout:110
-#: lib/layouts/llncs.layout:190 lib/layouts/llncs.layout:232
-#: lib/layouts/llncs.layout:259 lib/layouts/ltugboat.layout:144
-#: lib/layouts/ltugboat.layout:167 lib/layouts/lyxmacros.inc:48
-#: lib/layouts/lyxmacros.inc:71 lib/layouts/moderncv.layout:43
-#: lib/layouts/moderncv.layout:101 lib/layouts/moderncv.layout:140
-#: lib/layouts/moderncv.layout:593 lib/layouts/revtex4-x.inc:67
-#: lib/layouts/revtex4-x.inc:181 lib/layouts/revtex4-x.inc:218
-#: lib/layouts/revtex4.layout:111 lib/layouts/revtex4.layout:145
-#: lib/layouts/revtex4.layout:304 lib/layouts/sciposter.layout:41
-#: lib/layouts/siamltex.layout:297 lib/layouts/siamltex.layout:317
-#: lib/layouts/sigplanconf.layout:77 lib/layouts/sigplanconf.layout:154
-#: lib/layouts/sigplanconf.layout:211 lib/layouts/simplecv.layout:173
-#: lib/layouts/sn-jnl.layout:99 lib/layouts/stdstruct.inc:17
-#: lib/layouts/stdtitle.inc:16 lib/layouts/stdtitle.inc:40
-#: lib/layouts/stdtitle.inc:65 lib/layouts/svcommon.inc:386
-#: lib/layouts/svcommon.inc:415 lib/layouts/svcommon.inc:482
-#: lib/layouts/svcommon.inc:530 lib/layouts/svcommon.inc:552
-#: lib/layouts/svcommon.inc:579 lib/layouts/svcommon.inc:609
-#: lib/layouts/svmult.layout:54 lib/layouts/svmult.layout:109
-#: lib/layouts/tufte-handout.layout:56
+#: lib/layouts/jlreq-article.layout:24 lib/layouts/jlreq-common.inc:99
+#: lib/layouts/jlreq-report.layout:24 lib/layouts/jss.layout:55
+#: lib/layouts/jss.layout:94 lib/layouts/kluwer.layout:115
+#: lib/layouts/kluwer.layout:180 lib/layouts/latex8.layout:93
+#: lib/layouts/llncs.layout:110 lib/layouts/llncs.layout:190
+#: lib/layouts/llncs.layout:232 lib/layouts/llncs.layout:259
+#: lib/layouts/ltugboat.layout:144 lib/layouts/ltugboat.layout:167
+#: lib/layouts/lyxmacros.inc:48 lib/layouts/lyxmacros.inc:71
+#: lib/layouts/moderncv.layout:43 lib/layouts/moderncv.layout:101
+#: lib/layouts/moderncv.layout:140 lib/layouts/moderncv.layout:593
+#: lib/layouts/revtex4-x.inc:67 lib/layouts/revtex4-x.inc:181
+#: lib/layouts/revtex4-x.inc:218 lib/layouts/revtex4.layout:111
+#: lib/layouts/revtex4.layout:145 lib/layouts/revtex4.layout:304
+#: lib/layouts/sciposter.layout:41 lib/layouts/siamltex.layout:297
+#: lib/layouts/siamltex.layout:317 lib/layouts/sigplanconf.layout:77
+#: lib/layouts/sigplanconf.layout:154 lib/layouts/sigplanconf.layout:211
+#: lib/layouts/simplecv.layout:173 lib/layouts/sn-jnl.layout:99
+#: lib/layouts/stdstruct.inc:17 lib/layouts/stdtitle.inc:16
+#: lib/layouts/stdtitle.inc:40 lib/layouts/stdtitle.inc:65
+#: lib/layouts/svcommon.inc:386 lib/layouts/svcommon.inc:415
+#: lib/layouts/svcommon.inc:482 lib/layouts/svcommon.inc:530
+#: lib/layouts/svcommon.inc:552 lib/layouts/svcommon.inc:579
+#: lib/layouts/svcommon.inc:609 lib/layouts/svmult.layout:54
+#: lib/layouts/svmult.layout:109 lib/layouts/tufte-handout.layout:56
 msgid "FrontMatter"
 msgstr "Preliminares"
 
@@ -7372,23 +7372,24 @@ msgstr "Palabras clave:"
 #: lib/layouts/ijmpc.layout:239 lib/layouts/ijmpd.layout:250
 #: lib/layouts/iopart.layout:198 lib/layouts/iopart.layout:215
 #: lib/layouts/isprs.layout:26 lib/layouts/jasatex.layout:205
-#: lib/layouts/jasatex.layout:222 lib/layouts/jlreq-common.inc:98
-#: lib/layouts/jss.layout:54 lib/layouts/jss.layout:71
-#: lib/layouts/kluwer.layout:295 lib/layouts/latex8.layout:112
-#: lib/layouts/llncs.layout:258 lib/layouts/ltugboat.layout:188
-#: lib/layouts/ltugboat.layout:202 lib/layouts/maa-monthly.layout:34
-#: lib/layouts/paper.layout:155 lib/layouts/revtex.layout:141
-#: lib/layouts/revtex4-x.inc:61 lib/layouts/revtex4.layout:274
-#: lib/layouts/scrclass.inc:310 lib/layouts/siamltex.layout:269
-#: lib/layouts/sigplanconf.layout:207 lib/layouts/sigplanconf.layout:223
-#: lib/layouts/sn-jnl.layout:95 lib/layouts/sn-jnl.layout:111
-#: lib/layouts/spie.layout:85 lib/layouts/stdstruct.inc:13
-#: lib/layouts/stdstruct.inc:29 lib/layouts/svcommon.inc:481
-#: lib/layouts/svcommon.inc:487 lib/layouts/svglobal.layout:158
-#: lib/layouts/svjog.layout:156 lib/layouts/svmono.layout:24
-#: lib/layouts/svmult.layout:106 lib/layouts/svmult.layout:110
-#: lib/layouts/svprobth.layout:185 lib/layouts/tufte-handout.layout:52
-#: lib/layouts/tufte-handout.layout:67 src/output_plaintext.cpp:143
+#: lib/layouts/jasatex.layout:222 lib/layouts/jlreq-article.layout:23
+#: lib/layouts/jlreq-report.layout:23 lib/layouts/jss.layout:54
+#: lib/layouts/jss.layout:71 lib/layouts/kluwer.layout:295
+#: lib/layouts/latex8.layout:112 lib/layouts/llncs.layout:258
+#: lib/layouts/ltugboat.layout:188 lib/layouts/ltugboat.layout:202
+#: lib/layouts/maa-monthly.layout:34 lib/layouts/paper.layout:155
+#: lib/layouts/revtex.layout:141 lib/layouts/revtex4-x.inc:61
+#: lib/layouts/revtex4.layout:274 lib/layouts/scrclass.inc:310
+#: lib/layouts/siamltex.layout:269 lib/layouts/sigplanconf.layout:207
+#: lib/layouts/sigplanconf.layout:223 lib/layouts/sn-jnl.layout:95
+#: lib/layouts/sn-jnl.layout:111 lib/layouts/spie.layout:85
+#: lib/layouts/stdstruct.inc:13 lib/layouts/stdstruct.inc:29
+#: lib/layouts/svcommon.inc:481 lib/layouts/svcommon.inc:487
+#: lib/layouts/svglobal.layout:158 lib/layouts/svjog.layout:156
+#: lib/layouts/svmono.layout:24 lib/layouts/svmult.layout:106
+#: lib/layouts/svmult.layout:110 lib/layouts/svprobth.layout:185
+#: lib/layouts/tufte-handout.layout:52 lib/layouts/tufte-handout.layout:67
+#: src/output_plaintext.cpp:143
 msgid "Abstract"
 msgstr "Resumen"
 
@@ -7433,9 +7434,9 @@ msgstr "Notas de figura"
 #: lib/layouts/agutex.layout:33 lib/layouts/amsart.layout:33
 #: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:26
 #: lib/layouts/apax.inc:22 lib/layouts/beamer.layout:67
-#: lib/layouts/beamer.layout:1227 lib/layouts/beamer.layout:1254
-#: lib/layouts/beamer.layout:1281 lib/layouts/beamer.layout:1406
-#: lib/layouts/beamer.layout:1443 lib/layouts/broadway.layout:181
+#: lib/layouts/beamer.layout:1231 lib/layouts/beamer.layout:1258
+#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1410
+#: lib/layouts/beamer.layout:1447 lib/layouts/broadway.layout:181
 #: lib/layouts/cl2emult.layout:152 lib/layouts/db_stdclass.inc:17
 #: lib/layouts/dtk.layout:33 lib/layouts/egs.layout:20
 #: lib/layouts/elsart.layout:42 lib/layouts/elsarticle.layout:36
@@ -7476,7 +7477,7 @@ msgid "Text of a note in a figure"
 msgstr "Text of a note in a figure"
 
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1455 lib/layouts/powerdot.layout:228
+#: lib/layouts/beamer.layout:1459 lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "Nota:"
 
@@ -7494,7 +7495,7 @@ msgstr "Texto de una nota en un cuadro"
 
 #: lib/layouts/AEA.layout:183 lib/layouts/IEEEtran.layout:50
 #: lib/layouts/acmart.layout:574 lib/layouts/acmart.layout:585
-#: lib/layouts/beamer.layout:1394 lib/layouts/econsocart.layout:169
+#: lib/layouts/beamer.layout:1398 lib/layouts/econsocart.layout:169
 #: lib/layouts/elsart.layout:297 lib/layouts/elsart.layout:313
 #: lib/layouts/foils.layout:249 lib/layouts/heb-article.layout:22
 #: lib/layouts/ijmpc.layout:425 lib/layouts/ijmpd.layout:432
@@ -7730,7 +7731,7 @@ msgid "Conjecture"
 msgstr "Conjetura"
 
 #: lib/layouts/AEA.layout:265 lib/layouts/acmart.layout:620
-#: lib/layouts/beamer.layout:1310 lib/layouts/econsocart.layout:221
+#: lib/layouts/beamer.layout:1314 lib/layouts/econsocart.layout:221
 #: lib/layouts/elsart.layout:393 lib/layouts/foils.layout:282
 #: lib/layouts/heb-article.layout:71 lib/layouts/ijmpc.layout:446
 #: lib/layouts/ijmpd.layout:463 lib/layouts/ijmpd.layout:467
@@ -7786,7 +7787,7 @@ msgid "Criterion"
 msgstr "Criterio"
 
 #: lib/layouts/AEA.layout:284 lib/layouts/acmart.layout:648
-#: lib/layouts/beamer.layout:1348 lib/layouts/econsocart.layout:238
+#: lib/layouts/beamer.layout:1352 lib/layouts/econsocart.layout:238
 #: lib/layouts/elsart.layout:441 lib/layouts/foils.layout:296
 #: lib/layouts/heb-article.layout:93 lib/layouts/llncs.layout:367
 #: lib/layouts/siamltex.layout:128 lib/layouts/svmono.layout:34
@@ -7817,7 +7818,7 @@ msgid "Definition"
 msgstr "Definición"
 
 #: lib/layouts/AEA.layout:293 lib/layouts/acmart.layout:662
-#: lib/layouts/beamer.layout:1360 lib/layouts/econsocart.layout:247
+#: lib/layouts/beamer.layout:1364 lib/layouts/econsocart.layout:247
 #: lib/layouts/elsart.layout:472 lib/layouts/llncs.layout:374
 #: lib/layouts/svmono.layout:74 lib/layouts/theorems-ams-bytype.inc:235
 #: lib/layouts/theorems-ams-bytype.inc:242
@@ -7876,7 +7877,7 @@ msgid "Exercise"
 msgstr "Ejercicio"
 
 #: lib/layouts/AEA.layout:311 lib/layouts/acmart.layout:627
-#: lib/layouts/beamer.layout:1382 lib/layouts/econsocart.layout:196
+#: lib/layouts/beamer.layout:1386 lib/layouts/econsocart.layout:196
 #: lib/layouts/elsart.layout:381 lib/layouts/foils.layout:275
 #: lib/layouts/heb-article.layout:60 lib/layouts/ijmpc.layout:450
 #: lib/layouts/ijmpd.layout:472 lib/layouts/ijmpd.layout:476
@@ -8173,7 +8174,7 @@ msgid "Caption"
 msgstr "Leyenda"
 
 #: lib/layouts/AEA.layout:407 lib/layouts/IEEEtran.layout:464
-#: lib/layouts/beamer.layout:1388 lib/layouts/econsocart.layout:271
+#: lib/layouts/beamer.layout:1392 lib/layouts/econsocart.layout:271
 #: lib/layouts/elsart.layout:348 lib/layouts/foils.layout:310
 #: lib/layouts/heb-article.layout:115 lib/layouts/ijmpc.layout:403
 #: lib/layouts/ijmpd.layout:409 lib/layouts/llncs.layout:408
@@ -8632,7 +8633,7 @@ msgstr "Algoritmo \\arabic{theorem}"
 #: lib/layouts/acmart.layout:147 lib/layouts/acmsiggraph-0-92.layout:165
 #: lib/layouts/acmsiggraph.layout:141 lib/layouts/agutex.layout:56
 #: lib/layouts/amsdefs.inc:27 lib/layouts/apa.layout:42 lib/layouts/apax.inc:38
-#: lib/layouts/beamer.layout:1002 lib/layouts/beamerposter.layout:21
+#: lib/layouts/beamer.layout:1006 lib/layouts/beamerposter.layout:21
 #: lib/layouts/broadway.layout:194 lib/layouts/cl2emult.layout:41
 #: lib/layouts/copernicus.layout:34 lib/layouts/docbook-book.layout:18
 #: lib/layouts/docbook-chapter.layout:14 lib/layouts/docbook-section.layout:14
@@ -8677,7 +8678,7 @@ msgstr "minúsculas"
 #: lib/layouts/acmart.layout:81 lib/layouts/acmsiggraph-0-92.layout:178
 #: lib/layouts/acmsiggraph.layout:154 lib/layouts/amsdefs.inc:57
 #: lib/layouts/apa.layout:139 lib/layouts/apax.inc:80
-#: lib/layouts/beamer.layout:1066 lib/layouts/beamerposter.layout:31
+#: lib/layouts/beamer.layout:1070 lib/layouts/beamerposter.layout:31
 #: lib/layouts/broadway.layout:212 lib/layouts/cl2emult.layout:63
 #: lib/layouts/copernicus.layout:61 lib/layouts/econsocart.layout:86
 #: lib/layouts/econsocart.layout:380 lib/layouts/econsocart.layout:383
@@ -8701,7 +8702,7 @@ msgstr "minúsculas"
 msgid "Author"
 msgstr "Autor"
 
-#: lib/layouts/IEEEtran.layout:145 lib/layouts/beamer.layout:1079
+#: lib/layouts/IEEEtran.layout:145 lib/layouts/beamer.layout:1083
 msgid "Short Author|S"
 msgstr "Nombre corto de autor|a"
 
@@ -8796,7 +8797,7 @@ msgstr "Apéndices"
 #: lib/layouts/acmsiggraph.layout:305 lib/layouts/agutex.layout:167
 #: lib/layouts/agutex.layout:177 lib/layouts/agutex.layout:197
 #: lib/layouts/agutex.layout:223 lib/layouts/amsdefs.inc:266
-#: lib/layouts/apa.layout:244 lib/layouts/beamer.layout:1187
+#: lib/layouts/apa.layout:244 lib/layouts/beamer.layout:1191
 #: lib/layouts/copernicus.layout:437 lib/layouts/egs.layout:596
 #: lib/layouts/egs.layout:645 lib/layouts/elsarticle.layout:333
 #: lib/layouts/europasscv.layout:540 lib/layouts/europecv.layout:381
@@ -8859,7 +8860,7 @@ msgstr "Título corto para el apéndice"
 #: lib/layouts/aapaper.layout:234 lib/layouts/aastex.layout:450
 #: lib/layouts/aguplus.inc:172 lib/layouts/aguplus.inc:174
 #: lib/layouts/agutex.layout:219 lib/layouts/amsbook.layout:121
-#: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1186
+#: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1190
 #: lib/layouts/book.layout:24 lib/layouts/book.layout:26
 #: lib/layouts/cl2emult.layout:115 lib/layouts/copernicus.layout:433
 #: lib/layouts/egs.layout:644 lib/layouts/elsarticle.layout:329
@@ -8885,7 +8886,7 @@ msgstr "Bibliografía"
 
 #: lib/layouts/IEEEtran.layout:405 lib/layouts/aastex.layout:464
 #: lib/layouts/aastex.layout:485 lib/layouts/agutex.layout:235
-#: lib/layouts/amsdefs.inc:281 lib/layouts/beamer.layout:1201
+#: lib/layouts/amsdefs.inc:281 lib/layouts/beamer.layout:1205
 #: lib/layouts/cl2emult.layout:130 lib/layouts/copernicus.layout:449
 #: lib/layouts/egs.layout:660 lib/layouts/elsarticle.layout:345
 #: lib/layouts/ijmpc.layout:545 lib/layouts/ijmpd.layout:576
@@ -8902,7 +8903,7 @@ msgstr "Referencias"
 
 #: lib/layouts/IEEEtran.layout:414 lib/layouts/aastex.layout:474
 #: lib/layouts/agutex.layout:244 lib/layouts/amsdefs.inc:293
-#: lib/layouts/beamer.layout:1210 lib/layouts/cl2emult.layout:139
+#: lib/layouts/beamer.layout:1214 lib/layouts/cl2emult.layout:139
 #: lib/layouts/copernicus.layout:457 lib/layouts/egs.layout:668
 #: lib/layouts/elsarticle.layout:354 lib/layouts/ijmpc.layout:554
 #: lib/layouts/ijmpd.layout:585 lib/layouts/iopart.layout:346
@@ -8917,7 +8918,7 @@ msgstr "Vista preliminar preámbulo"
 
 #: lib/layouts/IEEEtran.layout:415 lib/layouts/aastex.layout:475
 #: lib/layouts/agutex.layout:245 lib/layouts/amsdefs.inc:294
-#: lib/layouts/beamer.layout:1211 lib/layouts/cl2emult.layout:140
+#: lib/layouts/beamer.layout:1215 lib/layouts/cl2emult.layout:140
 #: lib/layouts/copernicus.layout:458 lib/layouts/egs.layout:669
 #: lib/layouts/elsarticle.layout:355 lib/layouts/ijmpc.layout:555
 #: lib/layouts/ijmpd.layout:586 lib/layouts/iopart.layout:347
@@ -8932,7 +8933,7 @@ msgstr "Estilo de bibliografía"
 
 #: lib/layouts/IEEEtran.layout:416 lib/layouts/aastex.layout:476
 #: lib/layouts/agutex.layout:246 lib/layouts/amsdefs.inc:295
-#: lib/layouts/beamer.layout:1212 lib/layouts/cl2emult.layout:141
+#: lib/layouts/beamer.layout:1216 lib/layouts/cl2emult.layout:141
 #: lib/layouts/copernicus.layout:459 lib/layouts/egs.layout:670
 #: lib/layouts/elsarticle.layout:356 lib/layouts/ijmpc.layout:556
 #: lib/layouts/ijmpd.layout:587 lib/layouts/iopart.layout:348
@@ -8985,7 +8986,7 @@ msgid "BiographyNoPhoto"
 msgstr "BiografíaSinFoto"
 
 #: lib/layouts/IEEEtran.layout:465 lib/layouts/acmart.layout:586
-#: lib/layouts/beamer.layout:1311 lib/layouts/elsart.layout:314
+#: lib/layouts/beamer.layout:1315 lib/layouts/elsart.layout:314
 #: lib/layouts/elsart.layout:349 lib/layouts/foils.layout:250
 #: lib/layouts/heb-article.layout:23 lib/layouts/heb-article.layout:116
 #: lib/layouts/ijmpc.layout:406 lib/layouts/ijmpd.layout:412
@@ -9008,7 +9009,7 @@ msgstr "Secuencia de demostración alternativa"
 msgid "An alternative proof string"
 msgstr "Una secuencia de demostración alternativa"
 
-#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1391
+#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1395
 #: lib/layouts/foils.layout:313 lib/layouts/llncs.layout:411
 #: lib/layouts/siamltex.layout:176 lib/layouts/svcommon.inc:749
 #: lib/layouts/svmono.layout:103 lib/layouts/svmono.layout:107
@@ -9159,7 +9160,7 @@ msgstr "Astronomy & Astrophysics"
 
 #: lib/layouts/aa.layout:69 lib/layouts/aapaper.inc:9
 #: lib/layouts/aapaper.layout:81 lib/layouts/acm-sigs.inc:10
-#: lib/layouts/acmart.layout:162 lib/layouts/beamer.layout:1039
+#: lib/layouts/acmart.layout:162 lib/layouts/beamer.layout:1043
 #: lib/layouts/beamerposter.layout:26 lib/layouts/kluwer.layout:136
 #: lib/layouts/llncs.layout:135 lib/layouts/scrclass.inc:224
 #: lib/layouts/sigplanconf.layout:138 lib/layouts/svcommon.inc:357
@@ -9249,7 +9250,7 @@ msgstr "Subsubsección"
 #: lib/layouts/aa.layout:256 lib/layouts/aapaper.layout:99
 #: lib/layouts/aapaper.layout:202 lib/layouts/aastex.layout:265
 #: lib/layouts/acmart.layout:135 lib/layouts/amsdefs.inc:82
-#: lib/layouts/beamer.layout:1138 lib/layouts/beamerposter.layout:41
+#: lib/layouts/beamer.layout:1142 lib/layouts/beamerposter.layout:41
 #: lib/layouts/dinbrief.layout:218 lib/layouts/egs.layout:558
 #: lib/layouts/foils.layout:170 lib/layouts/frletter.layout:24
 #: lib/layouts/g-brief.layout:202 lib/layouts/g-brief2.layout:57
@@ -9269,7 +9270,7 @@ msgstr "Fecha"
 msgid "institutemark"
 msgstr "marcainstitución"
 
-#: lib/layouts/aa.layout:276 lib/layouts/beamer.layout:1121
+#: lib/layouts/aa.layout:276 lib/layouts/beamer.layout:1125
 msgid "Institute Mark"
 msgstr "Marca de Institución"
 
@@ -9321,7 +9322,7 @@ msgstr "Resultados de trabajo"
 msgid "Key words."
 msgstr "Palabras clave."
 
-#: lib/layouts/aa.layout:401 lib/layouts/beamer.layout:1094
+#: lib/layouts/aa.layout:401 lib/layouts/beamer.layout:1098
 #: lib/layouts/beamerposter.layout:36 lib/layouts/cl2emult.layout:81
 #: lib/layouts/llncs.layout:231 lib/layouts/sciposter.layout:24
 #: lib/layouts/svcommon.inc:385
@@ -9425,7 +9426,7 @@ msgid "Altaffilation"
 msgstr "Afiliación_alt"
 
 #: lib/layouts/aastex.layout:201 lib/layouts/agutex.layout:132
-#: src/mathed/InsetMathHull.cpp:1996 src/mathed/InsetMathHull.cpp:2005
+#: src/mathed/InsetMathHull.cpp:1982 src/mathed/InsetMathHull.cpp:1991
 msgid "Number"
 msgstr "Número"
 
@@ -9724,7 +9725,7 @@ msgstr "American Chemical Society (ACS)"
 #: lib/layouts/apa.layout:286 lib/layouts/apax.inc:385
 #: lib/layouts/beamer.layout:268 lib/layouts/beamer.layout:324
 #: lib/layouts/beamer.layout:389 lib/layouts/beamer.layout:453
-#: lib/layouts/beamer.layout:1016 lib/layouts/europecv.layout:201
+#: lib/layouts/beamer.layout:1020 lib/layouts/europecv.layout:201
 #: lib/layouts/iopart.layout:67 lib/layouts/jasatex.layout:75
 #: lib/layouts/memoir.layout:70 lib/layouts/revtex4-x.inc:248
 #: lib/layouts/scrclass.inc:149 lib/layouts/scrclass.inc:162
@@ -10237,7 +10238,7 @@ msgstr "Solo archivo principal"
 msgid "Sub-Margin figure (sigchi-a only)"
 msgstr "Solo archivo principal"
 
-#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1752
+#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
 #: lib/layouts/stdfloats.inc:34 lib/layouts/tufte-book.layout:293
 msgid "List of Figures"
@@ -10252,7 +10253,7 @@ msgstr ""
 msgid "Sub-Margin table (sigchi-a only)"
 msgstr "Solo archivo principal"
 
-#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1738
+#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
 #: lib/layouts/stdfloats.inc:18 lib/layouts/tufte-book.layout:277
 msgid "List of Tables"
@@ -10266,7 +10267,7 @@ msgstr "Cuadros"
 msgid "Definitions & Theorems"
 msgstr "Definición \\thetheorem."
 
-#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1340
+#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1344
 #: lib/layouts/theorems-ams-bytype.inc:40
 #: lib/layouts/theorems-ams-chap-bytype.inc:82 lib/layouts/theorems-ams.inc:37
 #: lib/layouts/theorems-bytype.inc:35 lib/layouts/theorems-named.module:22
@@ -10274,7 +10275,7 @@ msgstr "Definición \\thetheorem."
 msgid "Additional Theorem Text"
 msgstr "Texto adicional"
 
-#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1341
+#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1345
 #: lib/layouts/theorems-ams-bytype.inc:41
 #: lib/layouts/theorems-ams-chap-bytype.inc:83 lib/layouts/theorems-ams.inc:38
 #: lib/layouts/theorems-bytype.inc:36 lib/layouts/theorems-named.module:23
@@ -10709,7 +10710,7 @@ msgstr "CuadroLargo"
 msgid "Sub-Planotable"
 msgstr "CuadroLargo"
 
-#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1733
+#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #: lib/ui/stdtoolbars.inc:157 src/insets/Inset.cpp:101
@@ -11144,10 +11145,10 @@ msgstr "CincoAfiliaciones"
 msgid "SixAffiliations"
 msgstr "SeisAfiliaciones"
 
-#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1678
+#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1682
 #: lib/layouts/econsocart.layout:338 lib/layouts/elsart.layout:504
 #: lib/layouts/fixme.module:108 lib/layouts/iopart.layout:106
-#: lib/layouts/jlreq-common.inc:204 lib/layouts/llncs.layout:394
+#: lib/layouts/jlreq-common.inc:188 lib/layouts/llncs.layout:394
 #: lib/layouts/powerdot.layout:215 lib/layouts/slides.layout:170
 #: lib/layouts/stdinsets.inc:164 lib/layouts/svmono.layout:94
 #: lib/layouts/theorems-ams-extended-bytype.module:205
@@ -11262,10 +11263,10 @@ msgstr "Presentaciones"
 #: lib/layouts/beamer.layout:90 lib/layouts/beamer.layout:139
 #: lib/layouts/beamer.layout:200 lib/layouts/beamer.layout:519
 #: lib/layouts/beamer.layout:589 lib/layouts/beamer.layout:647
-#: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:893
-#: lib/layouts/beamer.layout:922 lib/layouts/beamer.layout:1245
-#: lib/layouts/beamer.layout:1270 lib/layouts/beamer.layout:1297
-#: lib/layouts/beamer.layout:1463
+#: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:895
+#: lib/layouts/beamer.layout:925 lib/layouts/beamer.layout:1249
+#: lib/layouts/beamer.layout:1274 lib/layouts/beamer.layout:1301
+#: lib/layouts/beamer.layout:1467
 msgid "Overlay Specifications|v"
 msgstr "Especificación de superposición|s"
 
@@ -11283,9 +11284,9 @@ msgstr "Especificación de superposición de ítem"
 #: lib/layouts/beamer.layout:102 lib/layouts/beamer.layout:155
 #: lib/layouts/beamer.layout:222 lib/layouts/beamer.layout:646
 #: lib/layouts/beamer.layout:676 lib/layouts/beamer.layout:817
-#: lib/layouts/beamer.layout:892 lib/layouts/beamer.layout:921
-#: lib/layouts/beamer.layout:1244 lib/layouts/beamer.layout:1269
-#: lib/layouts/beamer.layout:1296 lib/layouts/beamer.layout:1462
+#: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:924
+#: lib/layouts/beamer.layout:1248 lib/layouts/beamer.layout:1273
+#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1466
 #: lib/layouts/powerdot.layout:305 lib/layouts/powerdot.layout:370
 msgid "On Slide"
 msgstr "En diapositiva"
@@ -11409,13 +11410,13 @@ msgstr "Marco"
 msgid "Frames"
 msgstr "Marcos"
 
-#: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:955
-#: lib/layouts/beamer.layout:1332 lib/layouts/beamer.layout:1489
-#: lib/layouts/beamer.layout:1509 lib/layouts/beamer.layout:1529
-#: lib/layouts/beamer.layout:1549 lib/layouts/beamer.layout:1569
-#: lib/layouts/beamer.layout:1591 lib/layouts/beamer.layout:1613
-#: lib/layouts/beamer.layout:1635 lib/layouts/beamer.layout:1657
-#: lib/layouts/beamer.layout:1686 lib/layouts/pdfform.module:124
+#: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:959
+#: lib/layouts/beamer.layout:1336 lib/layouts/beamer.layout:1493
+#: lib/layouts/beamer.layout:1513 lib/layouts/beamer.layout:1533
+#: lib/layouts/beamer.layout:1553 lib/layouts/beamer.layout:1573
+#: lib/layouts/beamer.layout:1595 lib/layouts/beamer.layout:1617
+#: lib/layouts/beamer.layout:1639 lib/layouts/beamer.layout:1661
+#: lib/layouts/beamer.layout:1690 lib/layouts/pdfform.module:124
 msgid "Action"
 msgstr "Acción"
 
@@ -11485,15 +11486,15 @@ msgid "FrameTitle"
 msgstr "TítuloMarco"
 
 #: lib/layouts/beamer.layout:648 lib/layouts/beamer.layout:678
-#: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:923
-#: lib/layouts/beamer.layout:957 lib/layouts/beamer.layout:1246
-#: lib/layouts/beamer.layout:1271 lib/layouts/beamer.layout:1298
-#: lib/layouts/beamer.layout:1334 lib/layouts/beamer.layout:1464
-#: lib/layouts/beamer.layout:1491 lib/layouts/beamer.layout:1511
-#: lib/layouts/beamer.layout:1531 lib/layouts/beamer.layout:1551
-#: lib/layouts/beamer.layout:1571 lib/layouts/beamer.layout:1593
-#: lib/layouts/beamer.layout:1615 lib/layouts/beamer.layout:1637
-#: lib/layouts/beamer.layout:1659 lib/layouts/beamer.layout:1688
+#: lib/layouts/beamer.layout:896 lib/layouts/beamer.layout:926
+#: lib/layouts/beamer.layout:961 lib/layouts/beamer.layout:1250
+#: lib/layouts/beamer.layout:1275 lib/layouts/beamer.layout:1302
+#: lib/layouts/beamer.layout:1338 lib/layouts/beamer.layout:1468
+#: lib/layouts/beamer.layout:1495 lib/layouts/beamer.layout:1515
+#: lib/layouts/beamer.layout:1535 lib/layouts/beamer.layout:1555
+#: lib/layouts/beamer.layout:1575 lib/layouts/beamer.layout:1597
+#: lib/layouts/beamer.layout:1619 lib/layouts/beamer.layout:1641
+#: lib/layouts/beamer.layout:1663 lib/layouts/beamer.layout:1692
 msgid "Specify the overlay settings (see beamer manual)"
 msgstr ""
 "Especificar la configuración de capas superpuestas  (véase el manual de "
@@ -11563,8 +11564,8 @@ msgid "Pause"
 msgstr "Pausa"
 
 #: lib/layouts/beamer.layout:767 lib/layouts/beamer.layout:795
-#: lib/layouts/beamer.layout:841 lib/layouts/beamer.layout:873
-#: lib/layouts/beamer.layout:902 lib/layouts/powerdot.layout:526
+#: lib/layouts/beamer.layout:841 lib/layouts/beamer.layout:875
+#: lib/layouts/beamer.layout:905 lib/layouts/powerdot.layout:526
 msgid "Overlays"
 msgstr "Capas superpuestas"
 
@@ -11614,190 +11615,190 @@ msgstr "Ancho del área de superposición"
 msgid "The width of the overlay area"
 msgstr "La anchura del área de superposición"
 
-#: lib/layouts/beamer.layout:865
+#: lib/layouts/beamer.layout:866
 msgid "Overlay Area Height"
 msgstr "Altura del área de superposición"
 
-#: lib/layouts/beamer.layout:866 lib/layouts/graphicboxes.module:56
+#: lib/layouts/beamer.layout:867 lib/layouts/graphicboxes.module:56
 #: lib/layouts/moderncv.layout:288 src/frontends/qt/GuiBox.cpp:62
 msgid "Height"
 msgstr "Alto"
 
-#: lib/layouts/beamer.layout:867
+#: lib/layouts/beamer.layout:868
 msgid "The height of the overlay area"
 msgstr "Altura del área de superposición"
 
-#: lib/layouts/beamer.layout:872 lib/layouts/beamer.layout:1582
-#: lib/layouts/beamer.layout:1584 lib/layouts/powerdot.layout:674
+#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1586
+#: lib/layouts/beamer.layout:1588 lib/layouts/powerdot.layout:674
 msgid "Uncover"
 msgstr "Descubrir"
 
-#: lib/layouts/beamer.layout:882
+#: lib/layouts/beamer.layout:884
 msgid "Uncovered on slides"
 msgstr "Descubrir en diapositivas"
 
-#: lib/layouts/beamer.layout:901 lib/layouts/beamer.layout:1560
-#: lib/layouts/beamer.layout:1562 lib/layouts/powerdot.layout:680
+#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1564
+#: lib/layouts/beamer.layout:1566 lib/layouts/powerdot.layout:680
 msgid "Only"
 msgstr "Solo"
 
-#: lib/layouts/beamer.layout:911
+#: lib/layouts/beamer.layout:914
 msgid "Only on slides"
 msgstr "Solo en diapositivas"
 
-#: lib/layouts/beamer.layout:935
+#: lib/layouts/beamer.layout:939
 msgid "Block"
 msgstr "Bloque"
 
-#: lib/layouts/beamer.layout:936
+#: lib/layouts/beamer.layout:940
 msgid "Blocks"
 msgstr "Bloques"
 
-#: lib/layouts/beamer.layout:945
+#: lib/layouts/beamer.layout:949
 msgid "Block:"
 msgstr "Bloque:"
 
-#: lib/layouts/beamer.layout:956
+#: lib/layouts/beamer.layout:960
 msgid "Action Specification|S"
 msgstr "Especificación de acción|E"
 
-#: lib/layouts/beamer.layout:963
+#: lib/layouts/beamer.layout:967
 msgid "Block Title"
 msgstr "Título del bloque"
 
-#: lib/layouts/beamer.layout:964
+#: lib/layouts/beamer.layout:968
 msgid "Enter the block title here"
 msgstr "Introducir aquí el título del bloque"
 
-#: lib/layouts/beamer.layout:979
+#: lib/layouts/beamer.layout:983
 msgid "ExampleBlock"
 msgstr "BloqueEjemplo"
 
-#: lib/layouts/beamer.layout:982
+#: lib/layouts/beamer.layout:986
 msgid "Example Block:"
 msgstr "Bloque Ejemplo:"
 
-#: lib/layouts/beamer.layout:988
+#: lib/layouts/beamer.layout:992
 msgid "AlertBlock"
 msgstr "BloqueAviso"
 
-#: lib/layouts/beamer.layout:991
+#: lib/layouts/beamer.layout:995
 msgid "Alert Block:"
 msgstr "Bloque Aviso:"
 
-#: lib/layouts/beamer.layout:1003 lib/layouts/beamer.layout:1040
-#: lib/layouts/beamer.layout:1067 lib/layouts/beamer.layout:1095
-#: lib/layouts/beamer.layout:1139 lib/layouts/beamer.layout:1162
+#: lib/layouts/beamer.layout:1007 lib/layouts/beamer.layout:1044
+#: lib/layouts/beamer.layout:1071 lib/layouts/beamer.layout:1099
+#: lib/layouts/beamer.layout:1143 lib/layouts/beamer.layout:1166
 msgid "Titling"
 msgstr "Titulación"
 
-#: lib/layouts/beamer.layout:1017
+#: lib/layouts/beamer.layout:1021
 msgid "Short title which appears in the sidebar/header"
 msgstr "Título corto que aparece en el lateral o en el encabezado"
 
-#: lib/layouts/beamer.layout:1031
+#: lib/layouts/beamer.layout:1035
 msgid "Title (Plain Frame)"
 msgstr "TítuloMarcoSencillo"
 
-#: lib/layouts/beamer.layout:1053
+#: lib/layouts/beamer.layout:1057
 msgid "Short Subtitle|S"
 msgstr "Subtítulo corto|S"
 
-#: lib/layouts/beamer.layout:1054
+#: lib/layouts/beamer.layout:1058
 msgid "Short subtitle which appears in the sidebar/header"
 msgstr "Subtítulo corto que aparece en el lateral o en el encabezado"
 
-#: lib/layouts/beamer.layout:1080
+#: lib/layouts/beamer.layout:1084
 msgid "Short author which appears in the sidebar/header"
 msgstr "Nombre corto de autor que aparece en el lateral o en el encabezado"
 
-#: lib/layouts/beamer.layout:1107
+#: lib/layouts/beamer.layout:1111
 msgid "Short Institute|S"
 msgstr "Nombre corto de institución|i"
 
-#: lib/layouts/beamer.layout:1108
+#: lib/layouts/beamer.layout:1112
 msgid "Short institute which appears in the sidebar/header"
 msgstr ""
 "Nombre corto de la institución que aparece en el lateral o en el encabezado"
 
-#: lib/layouts/beamer.layout:1117
+#: lib/layouts/beamer.layout:1121
 msgid "InstituteMark"
 msgstr "Marca de institución"
 
-#: lib/layouts/beamer.layout:1151
+#: lib/layouts/beamer.layout:1155
 msgid "Short Date|S"
 msgstr "Fecha corta|F"
 
-#: lib/layouts/beamer.layout:1152
+#: lib/layouts/beamer.layout:1156
 msgid "Short date which appears in the sidebar/header"
 msgstr "Fecha corta que aparece en el lateral o en el encabezado"
 
-#: lib/layouts/beamer.layout:1161 lib/layouts/beamerposter.layout:46
+#: lib/layouts/beamer.layout:1165 lib/layouts/beamerposter.layout:46
 msgid "TitleGraphic"
 msgstr "GráficoTítulo"
 
-#: lib/layouts/beamer.layout:1226 lib/layouts/egs.layout:105
+#: lib/layouts/beamer.layout:1230 lib/layouts/egs.layout:105
 #: lib/layouts/powerdot.layout:433 lib/layouts/stdlayouts.inc:34
 msgid "Quotation"
 msgstr "Cita"
 
-#: lib/layouts/beamer.layout:1253 lib/layouts/egs.layout:124
+#: lib/layouts/beamer.layout:1257 lib/layouts/egs.layout:124
 #: lib/layouts/moderncv.layout:305 lib/layouts/powerdot.layout:455
 #: lib/layouts/stdlayouts.inc:12
 msgid "Quote"
 msgstr "Citar"
 
-#: lib/layouts/beamer.layout:1278 lib/layouts/egs.layout:285
+#: lib/layouts/beamer.layout:1282 lib/layouts/egs.layout:285
 #: lib/layouts/powerdot.layout:475 lib/layouts/stdlayouts.inc:45
 msgid "Verse"
 msgstr "Verso"
 
-#: lib/layouts/beamer.layout:1320 lib/layouts/foils.layout:341
+#: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
 #: lib/layouts/theorems-starred.inc:83
 msgid "Corollary."
 msgstr "Corolario."
 
-#: lib/layouts/beamer.layout:1333 lib/layouts/beamer.layout:1490
-#: lib/layouts/beamer.layout:1510 lib/layouts/beamer.layout:1530
-#: lib/layouts/beamer.layout:1550 lib/layouts/beamer.layout:1570
-#: lib/layouts/beamer.layout:1592 lib/layouts/beamer.layout:1614
-#: lib/layouts/beamer.layout:1636 lib/layouts/beamer.layout:1658
-#: lib/layouts/beamer.layout:1687
+#: lib/layouts/beamer.layout:1337 lib/layouts/beamer.layout:1494
+#: lib/layouts/beamer.layout:1514 lib/layouts/beamer.layout:1534
+#: lib/layouts/beamer.layout:1554 lib/layouts/beamer.layout:1574
+#: lib/layouts/beamer.layout:1596 lib/layouts/beamer.layout:1618
+#: lib/layouts/beamer.layout:1640 lib/layouts/beamer.layout:1662
+#: lib/layouts/beamer.layout:1691
 msgid "Action Specifications|S"
 msgstr "Especificación de acción|E"
 
-#: lib/layouts/beamer.layout:1351 lib/layouts/foils.layout:355
+#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
 #: lib/layouts/theorems-starred.inc:189
 msgid "Definition."
 msgstr "Definición."
 
-#: lib/layouts/beamer.layout:1354 lib/layouts/theorems-ams-bytype.inc:219
+#: lib/layouts/beamer.layout:1358 lib/layouts/theorems-ams-bytype.inc:219
 #: lib/layouts/theorems-ams-chap-bytype.inc:268
 #: lib/layouts/theorems-ams.inc:223 lib/layouts/theorems-bytype.inc:213
 #: lib/layouts/theorems.inc:224
 msgid "Definitions"
 msgstr "Definiciones"
 
-#: lib/layouts/beamer.layout:1357
+#: lib/layouts/beamer.layout:1361
 msgid "Definitions."
 msgstr "Definiciones."
 
-#: lib/layouts/beamer.layout:1363 lib/layouts/theorems-starred.inc:218
+#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:218
 msgid "Example."
 msgstr "Ejemplo."
 
-#: lib/layouts/beamer.layout:1370 lib/layouts/theorems-ams-bytype.inc:243
+#: lib/layouts/beamer.layout:1374 lib/layouts/theorems-ams-bytype.inc:243
 #: lib/layouts/theorems-ams-chap-bytype.inc:293
 #: lib/layouts/theorems-ams.inc:247 lib/layouts/theorems-bytype.inc:237
 #: lib/layouts/theorems.inc:248
 msgid "Examples"
 msgstr "Ejemplos"
 
-#: lib/layouts/beamer.layout:1373
+#: lib/layouts/beamer.layout:1377
 msgid "Examples."
 msgstr "Ejemplos."
 
-#: lib/layouts/beamer.layout:1376 lib/layouts/econsocart.layout:204
+#: lib/layouts/beamer.layout:1380 lib/layouts/econsocart.layout:204
 #: lib/layouts/theorems-ams-bytype.inc:179
 #: lib/layouts/theorems-ams-bytype.inc:185
 #: lib/layouts/theorems-ams-bytype.inc:189
@@ -11823,49 +11824,49 @@ msgstr "Ejemplos."
 msgid "Fact"
 msgstr "Hecho"
 
-#: lib/layouts/beamer.layout:1379 lib/layouts/theorems-starred.inc:167
+#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:167
 msgid "Fact."
 msgstr "Hecho."
 
-#: lib/layouts/beamer.layout:1385 lib/layouts/foils.layout:334
+#: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
 #: lib/layouts/theorems-starred.inc:104
 msgid "Lemma."
 msgstr "Lema."
 
-#: lib/layouts/beamer.layout:1397 lib/layouts/foils.layout:327
+#: lib/layouts/beamer.layout:1401 lib/layouts/foils.layout:327
 #: lib/layouts/theorems-named.module:18 lib/layouts/theorems-starred.inc:35
 msgid "Theorem."
 msgstr "Teorema."
 
-#: lib/layouts/beamer.layout:1405 lib/layouts/egs.layout:738
+#: lib/layouts/beamer.layout:1409 lib/layouts/egs.layout:738
 #: lib/layouts/lyxmacros.inc:12
 msgid "LyX-Code"
 msgstr "Código-LyX"
 
-#: lib/layouts/beamer.layout:1442
+#: lib/layouts/beamer.layout:1446
 msgid "NoteItem"
 msgstr "ÍtemNota"
 
-#: lib/layouts/beamer.layout:1480 lib/layouts/beamer.layout:1482
+#: lib/layouts/beamer.layout:1484 lib/layouts/beamer.layout:1486
 #: src/FontInfo.cpp:48 src/frontends/qt/GuiCharacter.cpp:106
 #: src/frontends/qt/GuiIndex.cpp:45
 msgid "Bold"
 msgstr "Negrita"
 
-#: lib/layouts/beamer.layout:1500 lib/layouts/econsocart.layout:136
+#: lib/layouts/beamer.layout:1504 lib/layouts/econsocart.layout:136
 #: lib/layouts/ectaart.layout:178
 msgid "Emphasize"
 msgstr "Resaltado"
 
-#: lib/layouts/beamer.layout:1502
+#: lib/layouts/beamer.layout:1506
 msgid "Emph."
 msgstr "Énfasis"
 
-#: lib/layouts/beamer.layout:1520 lib/layouts/beamer.layout:1522
+#: lib/layouts/beamer.layout:1524 lib/layouts/beamer.layout:1526
 msgid "Alert"
 msgstr "Alerta"
 
-#: lib/layouts/beamer.layout:1540 lib/layouts/beamer.layout:1542
+#: lib/layouts/beamer.layout:1544 lib/layouts/beamer.layout:1546
 #: lib/layouts/jlreq-book.layout:25 lib/layouts/jlreq-book.layout:52
 #: lib/layouts/jlreq-book.layout:59 lib/layouts/sn-jnl.layout:243
 #: lib/layouts/svcommon.inc:73 lib/layouts/svcommon.inc:100
@@ -11873,116 +11874,116 @@ msgstr "Alerta"
 msgid "Structure"
 msgstr "Estructura"
 
-#: lib/layouts/beamer.layout:1604 lib/layouts/beamer.layout:1606
+#: lib/layouts/beamer.layout:1608 lib/layouts/beamer.layout:1610
 #: lib/layouts/powerdot.layout:658
 msgid "Visible"
 msgstr "Visible"
 
-#: lib/layouts/beamer.layout:1626 lib/layouts/beamer.layout:1628
+#: lib/layouts/beamer.layout:1630 lib/layouts/beamer.layout:1632
 msgid "Invisible"
 msgstr "Invisible"
 
-#: lib/layouts/beamer.layout:1648 lib/layouts/beamer.layout:1650
+#: lib/layouts/beamer.layout:1652 lib/layouts/beamer.layout:1654
 msgid "Alternative"
 msgstr "Alternativa"
 
-#: lib/layouts/beamer.layout:1666
+#: lib/layouts/beamer.layout:1670
 msgid "Default Text"
 msgstr "Texto predeterminado"
 
-#: lib/layouts/beamer.layout:1667
+#: lib/layouts/beamer.layout:1671
 msgid "Enter the default text here"
 msgstr "Introducir aquí el texto predeterminado"
 
-#: lib/layouts/beamer.layout:1676
+#: lib/layouts/beamer.layout:1680
 msgid "Beamer Note"
 msgstr "Nota beamer"
 
-#: lib/layouts/beamer.layout:1694
+#: lib/layouts/beamer.layout:1698
 msgid "Note Options"
 msgstr "Opciones de nota"
 
-#: lib/layouts/beamer.layout:1695
+#: lib/layouts/beamer.layout:1699
 msgid "Specifiy note options (see beamer manual)"
 msgstr "Especificar opciones de nota (véase manual de beamer)"
 
-#: lib/layouts/beamer.layout:1700
+#: lib/layouts/beamer.layout:1704
 msgid "ArticleMode"
 msgstr "Modo artículo"
 
-#: lib/layouts/beamer.layout:1706
+#: lib/layouts/beamer.layout:1710
 msgid "Article"
 msgstr "Artículo"
 
-#: lib/layouts/beamer.layout:1712
+#: lib/layouts/beamer.layout:1716
 msgid "PresentationMode"
 msgstr "Modo presentación"
 
-#: lib/layouts/beamer.layout:1718
+#: lib/layouts/beamer.layout:1722
 msgid "Presentation"
 msgstr "Presentación"
 
-#: lib/layouts/beamer.layout:1733 lib/layouts/powerdot.layout:560
+#: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #, fuzzy
 msgid "Sub-Table"
 msgstr "Cuadro"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Table ##"
 msgstr "Cuadro"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "table ##"
 msgstr "Cuadro"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Tables ##"
 msgstr "Cuadro"
 
-#: lib/layouts/beamer.layout:1742 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "tables ##"
 msgstr "Cuadro"
 
-#: lib/layouts/beamer.layout:1747 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
 #: lib/layouts/stdfloats.inc:29
 msgid "Figure"
 msgstr "Figura"
 
-#: lib/layouts/beamer.layout:1747 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
 #, fuzzy
 msgid "Sub-Figure"
 msgstr "Su&bfigura"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figure ##"
 msgstr "Figura"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figure ##"
 msgstr "Figura"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figures ##"
 msgstr "Figura"
 
-#: lib/layouts/beamer.layout:1756 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figures ##"
@@ -13691,7 +13692,7 @@ msgstr "Notas finales"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/endnotes.module:29
 #: lib/layouts/enotez.module:16 lib/layouts/enotez.module:29
-#: lib/layouts/jlreq-common.inc:139 lib/layouts/memoir.layout:310
+#: lib/layouts/jlreq-common.inc:123 lib/layouts/memoir.layout:310
 #: lib/layouts/memoir.layout:323
 msgid "Endnote ##"
 msgstr "Nota final ##"
@@ -13716,7 +13717,7 @@ msgstr "Nota final ##"
 
 #: lib/layouts/endnotes.module:19 lib/layouts/enotez.module:19
 #: lib/layouts/foottoend.module:16 lib/layouts/foottoenotez.module:17
-#: lib/layouts/jlreq-common.inc:133 lib/layouts/memoir.layout:313
+#: lib/layouts/jlreq-common.inc:117 lib/layouts/memoir.layout:313
 msgid "Endnote"
 msgstr "Nota final"
 
@@ -15954,6 +15955,11 @@ msgstr "American Geophysical Union (AGUPLUS JGR)"
 msgid "Japanese Article (JLReq Class)"
 msgstr "Japanese Article (jarticle)"
 
+#: lib/layouts/jlreq-article.layout:20 lib/layouts/jlreq-report.layout:20
+#, fuzzy
+msgid "Abstract over Columns"
+msgstr "Número de columnas"
+
 #: lib/layouts/jlreq-book.layout:3
 #, fuzzy
 msgid "Japanese Book (JLReq Class)"
@@ -16031,80 +16037,75 @@ msgstr "Anchura del marco de sección"
 msgid "Subtitle of the subsubsection"
 msgstr "\\thesubsubsection."
 
-#: lib/layouts/jlreq-common.inc:95
-#, fuzzy
-msgid "Abstract over Columns"
-msgstr "Número de columnas"
-
-#: lib/layouts/jlreq-common.inc:111 lib/layouts/jlreq-common.inc:117
+#: lib/layouts/jlreq-common.inc:95 lib/layouts/jlreq-common.inc:101
 msgid "JLReq Setup"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:174 lib/layouts/jlreq-common.inc:177
+#: lib/layouts/jlreq-common.inc:158 lib/layouts/jlreq-common.inc:161
 #: lib/layouts/tufte-book.layout:27 lib/layouts/tufte-book.layout:159
 msgid "Sidenote"
 msgstr "Nota lateral"
 
-#: lib/layouts/jlreq-common.inc:205
+#: lib/layouts/jlreq-common.inc:189
 #, fuzzy
 msgid "Endnote contents"
 msgstr "Caracteres no codificables"
 
-#: lib/layouts/jlreq-common.inc:206
+#: lib/layouts/jlreq-common.inc:190
 msgid ""
 "Contents of the sidenote. Only makes sense when "
 "\\jlreqsetup{sidenote_type=symbol} is specified in the preamble."
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:213 lib/layouts/jlreq-common.inc:216
+#: lib/layouts/jlreq-common.inc:197 lib/layouts/jlreq-common.inc:200
 msgid "Warichu"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:244 lib/layouts/jlreq-common.inc:247
+#: lib/layouts/jlreq-common.inc:228 lib/layouts/jlreq-common.inc:231
 msgid "Warichu*"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:281 lib/layouts/jlreq-common.inc:285
+#: lib/layouts/jlreq-common.inc:265 lib/layouts/jlreq-common.inc:269
 msgid "Tatechuyoko"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:289 lib/layouts/jlreq-common.inc:292
+#: lib/layouts/jlreq-common.inc:273 lib/layouts/jlreq-common.inc:276
 msgid "Jidori"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:294
+#: lib/layouts/jlreq-common.inc:278
 msgid "Length"
 msgstr "Longitud"
 
-#: lib/layouts/jlreq-common.inc:295
+#: lib/layouts/jlreq-common.inc:279
 #, fuzzy
 msgid "Jidori Length|L"
 msgstr "Personalizado|s"
 
-#: lib/layouts/jlreq-common.inc:296
+#: lib/layouts/jlreq-common.inc:280
 msgid "Length of Jidori. Contents is fit to this length."
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:302 lib/layouts/jlreq-common.inc:305
+#: lib/layouts/jlreq-common.inc:286 lib/layouts/jlreq-common.inc:289
 msgid "Akigumi"
 msgstr ""
 
-#: lib/layouts/jlreq-common.inc:306
+#: lib/layouts/jlreq-common.inc:290
 #, fuzzy
 msgid "Akigumi (LuaLaTeX)"
 msgstr "PDF (LuaTeX)"
 
-#: lib/layouts/jlreq-common.inc:308
+#: lib/layouts/jlreq-common.inc:292
 #, fuzzy
 msgid "Char Space"
 msgstr "Cuadratín"
 
-#: lib/layouts/jlreq-common.inc:309
+#: lib/layouts/jlreq-common.inc:293
 #, fuzzy
 msgid "Char Space|D"
 msgstr "Espacio fino|f"
 
-#: lib/layouts/jlreq-common.inc:310
+#: lib/layouts/jlreq-common.inc:294
 msgid "Distance between chars is set to this length."
 msgstr ""
 
@@ -26143,17 +26144,17 @@ msgid "Copy as Reference|R"
 msgstr "Copiar como Referencia|C"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4985 src/mathed/InsetMathNest.cpp:870
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4994 src/mathed/InsetMathNest.cpp:870
 msgid "Cut"
 msgstr "Cortar"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2663
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2664
 msgid "Copy"
 msgstr "Copiar"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4930
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4939
 #: src/frontends/qt/GuiToolbar.cpp:470 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
@@ -33759,16 +33760,16 @@ msgstr "HTML (MS Word)"
 msgid "LyXBlogger"
 msgstr "LyXBlogger"
 
-#: lib/configure.py:1255 lib/examples/Articles:0
+#: lib/configure.py:1259 lib/examples/Articles:0
 #, fuzzy
 msgid "Gnuplot"
 msgstr "gnuplot"
 
-#: lib/configure.py:1362
+#: lib/configure.py:1366
 msgid "LyX Archive (zip)"
 msgstr "Archivo LyX (zip)"
 
-#: lib/configure.py:1365
+#: lib/configure.py:1369
 msgid "LyX Archive (tar.gz)"
 msgstr "Archivo LyX (tar.gz)"
 
@@ -33799,6 +33800,21 @@ msgstr "Material externo"
 
 #: lib/examples/Articles:0
 #, fuzzy
+msgid "Computer Algebra Systems"
+msgstr "Usar Sistema de Álgebra Computacional (CAS)|U"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "Feynman Diagrams"
+msgstr "Diagrama Feynman|F"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "Instant Preview"
+msgstr "&Vista preliminar inmediata:"
+
+#: lib/examples/Articles:0
+#, fuzzy
 msgid "Itemize Bullets"
 msgstr "Marcas (enumeración*)"
 
@@ -33808,13 +33824,9 @@ msgid "Minted File Listing"
 msgstr "&Listado de código en línea"
 
 #: lib/examples/Articles:0
-msgid "XY-Pic"
-msgstr ""
-
-#: lib/examples/Articles:0
 #, fuzzy
-msgid "Feynman Diagrams"
-msgstr "Diagrama Feynman|F"
+msgid "Minted Listings"
+msgstr "Listados de código"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -33822,19 +33834,8 @@ msgid "XY-Figure"
 msgstr "Figura"
 
 #: lib/examples/Articles:0
-#, fuzzy
-msgid "Minted Listings"
-msgstr "Listados de código"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Computer Algebra Systems"
-msgstr "Usar Sistema de Álgebra Computacional (CAS)|U"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Instant Preview"
-msgstr "&Vista preliminar inmediata:"
+msgid "XY-Pic"
+msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -33852,13 +33853,13 @@ msgid "Mixing Japanese with other Languages (with CJKutf8)"
 msgstr "Leyendas multilingües|m"
 
 #: lib/examples/Articles:0
+msgid "Mixing Japanese with other Languages (with platex)"
+msgstr ""
+
+#: lib/examples/Articles:0
 #, fuzzy
 msgid "Writing Armenian"
 msgstr "Armenio"
-
-#: lib/examples/Articles:0
-msgid "Mixing Japanese with other Languages (with platex)"
-msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -33881,6 +33882,10 @@ msgid "Serial Letter 3"
 msgstr "Hebrew Letter"
 
 #: lib/examples/Articles:0
+msgid "Hazard and Precautionary Statements"
+msgstr "Declaraciones de peligro y protección"
+
+#: lib/examples/Articles:0
 msgid "LilyPond Book"
 msgstr "LilyPond Book"
 
@@ -33889,17 +33894,13 @@ msgid "Multilingual Captions"
 msgstr "Leyendas multilingües"
 
 #: lib/examples/Articles:0
-msgid "Hazard and Precautionary Statements"
-msgstr "Declaraciones de peligro y protección"
+#, fuzzy
+msgid "Noweb2LyX"
+msgstr "Noweb"
 
 #: lib/examples/Articles:0
 msgid "Noweb Listerrors"
 msgstr ""
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "Noweb2LyX"
-msgstr "Noweb"
 
 #: lib/examples/Articles:0 src/frontends/qt/GuiDocument.cpp:1900
 msgid "Modules"
@@ -33907,8 +33908,8 @@ msgstr "Módulos"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Foils Landslide"
-msgstr "DiapositivaApaisada"
+msgid "Beamer (Complex)"
+msgstr "Nota beamer"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -33917,8 +33918,8 @@ msgstr "FoilTeX"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Beamer (Complex)"
-msgstr "Nota beamer"
+msgid "Foils Landslide"
+msgstr "DiapositivaApaisada"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -33931,13 +33932,8 @@ msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Mathematical Monthly"
-msgstr "Símbolos matemáticos"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "IEEE Transactions Journal"
-msgstr "Transacciones IEEE"
+msgid "Hebrew Article (KOMA-Script)"
+msgstr "Beamer Artículo (KOMA-Script)"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -33946,13 +33942,28 @@ msgstr "IEEE Transactions Computer Society"
 
 #: lib/examples/Articles:0
 #, fuzzy
+msgid "IEEE Transactions Journal"
+msgstr "Transacciones IEEE"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "Mathematical Monthly"
+msgstr "Símbolos matemáticos"
+
+#: lib/examples/Articles:0
+#, fuzzy
 msgid "Springers Global Journal Template (V. 3)"
 msgstr "Springer SV Global (V. 3)"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Hebrew Article (KOMA-Script)"
-msgstr "Beamer Artículo (KOMA-Script)"
+msgid "00 Main File"
+msgstr "Archivo perdido"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "01 Dedication"
+msgstr "Dedicatoria"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -33961,13 +33972,8 @@ msgstr "Preámbulo"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "07 Part"
-msgstr "Parte"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "10 Glossary"
-msgstr "Glosa"
+msgid "03 Preface"
+msgstr "Prefacio"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -33975,8 +33981,18 @@ msgid "04 Acknowledgements"
 msgstr "Agradecimientos"
 
 #: lib/examples/Articles:0
+#, fuzzy
+msgid "05 Contributor List"
+msgstr "Lista de colaboradores"
+
+#: lib/examples/Articles:0
 msgid "06 Acronym"
 msgstr ""
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "07 Part"
+msgstr "Parte"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -33990,33 +34006,17 @@ msgstr "Apéndice"
 
 #: lib/examples/Articles:0
 #, fuzzy
+msgid "10 Glossary"
+msgstr "Glosa"
+
+#: lib/examples/Articles:0
+#, fuzzy
 msgid "11 References"
 msgstr "Referencias"
 
 #: lib/examples/Articles:0
-#, fuzzy
-msgid "05 Contributor List"
-msgstr "Lista de colaboradores"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "01 Dedication"
-msgstr "Dedicatoria"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "00 Main File"
-msgstr "Archivo perdido"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "03 Preface"
-msgstr "Prefacio"
-
-#: lib/examples/Articles:0
-#, fuzzy
-msgid "10 Solutions"
-msgstr "Solución"
+msgid "05 Acronym"
+msgstr ""
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34034,13 +34034,14 @@ msgid "08 Appendix"
 msgstr "Apéndice"
 
 #: lib/examples/Articles:0
-msgid "05 Acronym"
-msgstr ""
-
-#: lib/examples/Articles:0
 #, fuzzy
 msgid "09 Glossary"
 msgstr "Glosa"
+
+#: lib/examples/Articles:0
+#, fuzzy
+msgid "10 Solutions"
+msgstr "Solución"
 
 #: lib/examples/Articles:0
 msgid "Econometrica"
@@ -34048,13 +34049,13 @@ msgstr "Econometrica"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Simple"
-msgstr "Simple CV"
+msgid "Colored"
+msgstr "Color"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Colored"
-msgstr "Color"
+msgid "Simple"
+msgstr "Simple CV"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34082,8 +34083,8 @@ msgstr "Sinónimos"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
-msgstr "Japanese Book (Vertical Writing)"
+msgid "Japanese Article (Standard Class for LuaTeX%2C vertical Writing)"
+msgstr "Japanese Article (Vertical Writing)"
 
 #: lib/examples/Articles:0
 #, fuzzy
@@ -34092,8 +34093,8 @@ msgstr "Japanese Book (Vertical Writing)"
 
 #: lib/examples/Articles:0
 #, fuzzy
-msgid "Japanese Article (Standard Class for LuaTeX%2C vertical Writing)"
-msgstr "Japanese Article (Vertical Writing)"
+msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
+msgstr "Japanese Book (Vertical Writing)"
 
 #: lib/tabletemplates/Formal_with_Footline.lyx:0
 #, fuzzy
@@ -35051,7 +35052,7 @@ msgstr ""
 "predeterminada con formatos predefinidos.\n"
 "LyX no podrá generar una salida correcta."
 
-#: src/BufferParams.cpp:3175 src/BufferView.cpp:1549 src/BufferView.cpp:1581
+#: src/BufferParams.cpp:3175 src/BufferView.cpp:1550 src/BufferView.cpp:1582
 msgid "Could not load class"
 msgstr "No se pudo cargar la clase"
 
@@ -35100,43 +35101,43 @@ msgstr "No más recuadros"
 msgid "Save bookmark"
 msgstr "Guardar marcador"
 
-#: src/BufferView.cpp:1222
+#: src/BufferView.cpp:1223
 msgid "Document is read-only"
 msgstr "Documento es de solo-lectura"
 
-#: src/BufferView.cpp:1224
+#: src/BufferView.cpp:1225
 #, fuzzy
 msgid "Document has been modified externally"
 msgstr "Editar el archivo externamente"
 
-#: src/BufferView.cpp:1233 src/insets/InsetTabular.cpp:4871
+#: src/BufferView.cpp:1234 src/insets/InsetTabular.cpp:4871
 msgid "This portion of the document is deleted."
 msgstr "Esta porción del documento está borrada."
 
-#: src/BufferView.cpp:1276 src/BufferView.cpp:2648
+#: src/BufferView.cpp:1277 src/BufferView.cpp:2649
 #: src/frontends/qt/GuiView.cpp:4794 src/frontends/qt/GuiView.cpp:4891
 msgid "Absolute filename expected."
 msgstr "Se esperaba un nombre absoluto de archivo."
 
-#: src/BufferView.cpp:1547 src/BufferView.cpp:1579
+#: src/BufferView.cpp:1548 src/BufferView.cpp:1580
 #, c-format
 msgid "The document class `%1$s' could not be loaded."
 msgstr "La clase de documento `%1$s' no se ha podido cargar."
 
-#: src/BufferView.cpp:1605
+#: src/BufferView.cpp:1606
 msgid "No further undo information"
 msgstr "No hay más información de deshacer"
 
-#: src/BufferView.cpp:1626
+#: src/BufferView.cpp:1627
 msgid "No further redo information"
 msgstr "No hay más información de rehacer"
 
-#: src/BufferView.cpp:1888 src/BufferView.cpp:1903 src/BufferView.cpp:1936
+#: src/BufferView.cpp:1889 src/BufferView.cpp:1904 src/BufferView.cpp:1937
 #, fuzzy
 msgid "Search string not found!"
 msgstr "Secuencia no encontrada."
 
-#: src/BufferView.cpp:1958 src/lyxfind.cpp:356
+#: src/BufferView.cpp:1959 src/lyxfind.cpp:356
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
@@ -35144,26 +35145,26 @@ msgstr ""
 "Se ha llegado al final en la búsqueda hacia delante.\n"
 "¿Continuar buscando desde el principio?"
 
-#: src/BufferView.cpp:1960 src/BufferView.cpp:1971
+#: src/BufferView.cpp:1961 src/BufferView.cpp:1972
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:361
 msgid "Wrap search?"
 msgstr "¿Búsqueda recurrente?"
 
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&Yes"
 msgstr "&Sí"
 
-#: src/BufferView.cpp:1961 src/BufferView.cpp:1972 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1962 src/BufferView.cpp:1973 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:315 src/lyxfind.cpp:342
 #: src/lyxfind.cpp:362
 msgid "&No"
 msgstr "&No"
 
-#: src/BufferView.cpp:1969 src/lyxfind.cpp:359
+#: src/BufferView.cpp:1970 src/lyxfind.cpp:359
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
@@ -35171,100 +35172,100 @@ msgstr ""
 "Se ha llegado al principio en la búsqueda hacia atrás.\n"
 "¿Continuar buscando desde el final?"
 
-#: src/BufferView.cpp:2078
+#: src/BufferView.cpp:2079
 msgid "Mark off"
 msgstr "Marca desactivada"
 
-#: src/BufferView.cpp:2084
+#: src/BufferView.cpp:2085
 msgid "Mark on"
 msgstr "Marca activada"
 
-#: src/BufferView.cpp:2091
+#: src/BufferView.cpp:2092
 msgid "Mark removed"
 msgstr "Marca quitada"
 
-#: src/BufferView.cpp:2094
+#: src/BufferView.cpp:2095
 msgid "Mark set"
 msgstr "Marca puesta"
 
-#: src/BufferView.cpp:2197
+#: src/BufferView.cpp:2198
 msgid "Statistics for the selection:"
 msgstr "Estadísticas para la selección:"
 
-#: src/BufferView.cpp:2199
+#: src/BufferView.cpp:2200
 msgid "Statistics for the document:"
 msgstr "Estadísticas para el documento:"
 
-#: src/BufferView.cpp:2202
+#: src/BufferView.cpp:2203
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d palabras"
 
-#: src/BufferView.cpp:2204
+#: src/BufferView.cpp:2205
 msgid "One word"
 msgstr "Una palabra"
 
-#: src/BufferView.cpp:2207
+#: src/BufferView.cpp:2208
 #, fuzzy, c-format
 msgid "%1$d characters"
 msgstr "Caracteres no codificables"
 
-#: src/BufferView.cpp:2209
+#: src/BufferView.cpp:2210
 #, fuzzy
 msgid "One character"
 msgstr "carácter no codificable"
 
-#: src/BufferView.cpp:2212
+#: src/BufferView.cpp:2213
 #, fuzzy, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d caracteres (incluyendo espacios)"
 
-#: src/BufferView.cpp:2214
+#: src/BufferView.cpp:2215
 #, fuzzy
 msgid "One character (no blanks)"
 msgstr "Un carácter (incluyendo espacios)"
 
-#: src/BufferView.cpp:2216
+#: src/BufferView.cpp:2217
 msgid "Statistics"
 msgstr "Estadísticas"
 
-#: src/BufferView.cpp:2484
+#: src/BufferView.cpp:2485
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr ""
 "`inset-forall' interrumpido porque el número de acciones es mayor de %1$d"
 
-#: src/BufferView.cpp:2486
+#: src/BufferView.cpp:2487
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr "\"%1$s\" aplicado a %2$d inserciones"
 
-#: src/BufferView.cpp:2494
+#: src/BufferView.cpp:2495
 msgid "Branch name"
 msgstr "Nombre de Rama"
 
-#: src/BufferView.cpp:2501 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2502 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr "La rama ya existe"
 
-#: src/BufferView.cpp:3468
+#: src/BufferView.cpp:3469
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Insertando documento %1$s..."
 
-#: src/BufferView.cpp:3485
+#: src/BufferView.cpp:3486
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Documento %1$s insertado."
 
-#: src/BufferView.cpp:3487
+#: src/BufferView.cpp:3488
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "No se pudo insertar documento %1$s"
 
-#: src/BufferView.cpp:3992
+#: src/BufferView.cpp:4012
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -35275,11 +35276,11 @@ msgstr ""
 "%1$s\n"
 "debido al error: %2$s"
 
-#: src/BufferView.cpp:3994
+#: src/BufferView.cpp:4014
 msgid "Could not read file"
 msgstr "No se pudo leer archivo"
 
-#: src/BufferView.cpp:4001
+#: src/BufferView.cpp:4021
 #, c-format
 msgid ""
 "%1$s\n"
@@ -35288,17 +35289,17 @@ msgstr ""
 "%1$s\n"
 "no se pudo leer."
 
-#: src/BufferView.cpp:4002 src/frontends/qt/qt_helpers.cpp:323
+#: src/BufferView.cpp:4022 src/frontends/qt/qt_helpers.cpp:323
 #: src/frontends/qt/qt_helpers.cpp:330 src/frontends/qt/qt_helpers.cpp:396
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "No se pudo abrir el archivo"
 
-#: src/BufferView.cpp:4009
+#: src/BufferView.cpp:4029
 msgid "Reading not UTF-8 encoded file"
 msgstr "Leyendo archivo no codificado en UTF-8"
 
-#: src/BufferView.cpp:4010
+#: src/BufferView.cpp:4030
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -36089,15 +36090,15 @@ msgstr "La salida está vacía"
 msgid "No output file was generated."
 msgstr "No se ha generado archivo de salida."
 
-#: src/Cursor.cpp:418 src/Text.cpp:2209
+#: src/Cursor.cpp:418 src/Text.cpp:2218
 msgid ", Inset: "
 msgstr ", recuadro: "
 
-#: src/Cursor.cpp:419 src/Text.cpp:2211
+#: src/Cursor.cpp:419 src/Text.cpp:2220
 msgid ", Cell: "
 msgstr ", Celda: "
 
-#: src/Cursor.cpp:420 src/Text.cpp:2214
+#: src/Cursor.cpp:420 src/Text.cpp:2223
 msgid ", Position: "
 msgstr ", posición: "
 
@@ -37470,7 +37471,7 @@ msgstr ""
 msgid "Unknown token"
 msgstr "Símbolo desconocido"
 
-#: src/Text.cpp:993
+#: src/Text.cpp:1002
 msgid ""
 "You cannot insert a space at the beginning of a paragraph. Please read the "
 "Tutorial."
@@ -37478,148 +37479,148 @@ msgstr ""
 "No se puede insertar un espacio al principio de un párrafo. Por favor lee el "
 "Tutorial."
 
-#: src/Text.cpp:1002
+#: src/Text.cpp:1011
 msgid "You cannot type two spaces this way. Please read the Tutorial."
 msgstr ""
 "No se pueden introducir dos espacios de esa manera. Por favor lee el "
 "Tutorial."
 
-#: src/Text.cpp:1013
+#: src/Text.cpp:1022
 #, fuzzy
 msgid "Character is uncodable in this verbatim context."
 msgstr "Carácter no codificable en párrafos literales."
 
-#: src/Text.cpp:2154
+#: src/Text.cpp:2163
 msgid "[Change Tracking] "
 msgstr "[Registro de cambios ] "
 
-#: src/Text.cpp:2162
+#: src/Text.cpp:2171
 #, c-format
 msgid "Changed by %1$s[[author]] on %2$s[[date]]. "
 msgstr ""
 
-#: src/Text.cpp:2172 src/mathed/InsetMathFont.cpp:214
+#: src/Text.cpp:2181 src/mathed/InsetMathFont.cpp:214
 #: src/mathed/InsetMathFontOld.cpp:111
 #, c-format
 msgid "Font: %1$s"
 msgstr "Tipografía: %1$s"
 
-#: src/Text.cpp:2177
+#: src/Text.cpp:2186
 #, c-format
 msgid ", Depth: %1$d"
 msgstr ". Nivel de anidación: %1$d"
 
-#: src/Text.cpp:2183
+#: src/Text.cpp:2192
 msgid ", Spacing: "
 msgstr ". Espaciado: "
 
-#: src/Text.cpp:2189 src/frontends/qt/GuiDocument.cpp:923
+#: src/Text.cpp:2198 src/frontends/qt/GuiDocument.cpp:923
 msgid "OneHalf"
 msgstr "Uno y medio"
 
-#: src/Text.cpp:2195
+#: src/Text.cpp:2204
 msgid "Other ("
 msgstr "Otro ("
 
-#: src/Text.cpp:2206
+#: src/Text.cpp:2215
 #, fuzzy
 msgid ", Style: "
 msgstr "Estilo CV:"
 
-#: src/Text.cpp:2212
+#: src/Text.cpp:2221
 msgid ", Paragraph: "
 msgstr ". Párrafo: "
 
-#: src/Text.cpp:2213
+#: src/Text.cpp:2222
 msgid ", Id: "
 msgstr ", Id: "
 
-#: src/Text.cpp:2223
+#: src/Text.cpp:2232
 msgid ", Char: 0x"
 msgstr ", carácter: 0x"
 
-#: src/Text.cpp:2225
+#: src/Text.cpp:2234
 msgid ", Boundary: "
 msgstr ", frontera: "
 
-#: src/Text.cpp:2838
+#: src/Text.cpp:2847
 msgid "No font change defined."
 msgstr "Ningún cambio de tipografía definido."
 
-#: src/Text.cpp:3515
+#: src/Text.cpp:3524
 msgid "Math editor mode"
 msgstr "Modo del editor de ecuaciones"
 
-#: src/Text.cpp:3517
+#: src/Text.cpp:3526
 msgid "No valid math formula"
 msgstr "Fórmula matemática no válida"
 
-#: src/Text.cpp:3525 src/mathed/InsetMathNest.cpp:1351
+#: src/Text.cpp:3534 src/mathed/InsetMathNest.cpp:1351
 msgid "Already in regular expression mode"
 msgstr "Ya en modo expresión regular"
 
-#: src/Text.cpp:3538
+#: src/Text.cpp:3547
 msgid "Regexp editor mode"
 msgstr "Modo editor de regexp"
 
-#: src/Text.cpp:3952
+#: src/Text.cpp:3961
 msgid "Action flattens document structure"
 msgstr ""
 
-#: src/Text.cpp:3953
+#: src/Text.cpp:3962
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
 "heading level. Continue still?"
 msgstr ""
 
-#: src/Text.cpp:3958
+#: src/Text.cpp:3967
 msgid "&Yes, continue nonetheless"
 msgstr ""
 
-#: src/Text.cpp:3959
+#: src/Text.cpp:3968
 msgid "&No, quit operation"
 msgstr ""
 
-#: src/Text.cpp:5019
+#: src/Text.cpp:5028
 msgid "Layout "
 msgstr "Estilo "
 
-#: src/Text.cpp:5020 src/Text.cpp:5569
+#: src/Text.cpp:5029 src/Text.cpp:5586
 msgid " not known"
 msgstr " no conocido"
 
-#: src/Text.cpp:5568
+#: src/Text.cpp:5585
 #, fuzzy
 msgid "Table Style "
 msgstr "Nota de cuadro"
 
-#: src/Text.cpp:5768 src/frontends/qt/GuiApplication.cpp:1907
+#: src/Text.cpp:5785 src/frontends/qt/GuiApplication.cpp:1903
 msgid "Missing argument"
 msgstr "Falta argumento"
 
-#: src/Text.cpp:5935
+#: src/Text.cpp:5952
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr ""
 
-#: src/Text.cpp:5939
+#: src/Text.cpp:5956
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr ""
 
-#: src/Text.cpp:5944 src/Text.cpp:5958
+#: src/Text.cpp:5961 src/Text.cpp:5975
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr ""
 
-#: src/Text.cpp:5960
+#: src/Text.cpp:5977
 msgid "Invalid argument of textstyle-update"
 msgstr ""
 
-#: src/Text.cpp:6117
+#: src/Text.cpp:6134
 msgid "Path to thesaurus directory not set!"
 msgstr "¡Ruta a los diccionarios de sinónimos sin determinar!"
 
-#: src/Text.cpp:6118
+#: src/Text.cpp:6135
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -37631,7 +37632,7 @@ msgstr ""
 "Acude a la sección 6.15.1 de la Guía del usuario para.\n"
 "las instrucciones de configuración."
 
-#: src/Text.cpp:6244 src/Text.cpp:6255
+#: src/Text.cpp:6261 src/Text.cpp:6272
 msgid "Paragraph layout set"
 msgstr "Estilo de párrafo establecido"
 
@@ -38148,7 +38149,7 @@ msgid "This tab contains invalid input. Please fix!"
 msgstr ""
 
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2026 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2022 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "Cancelar"
@@ -38504,72 +38505,77 @@ msgstr ""
 "Necesita reiniciar LyX para hacer uso de cualquier\n"
 "especificación de clase de documento actualizada."
 
-#: src/frontends/qt/GuiApplication.cpp:1824
+#: src/frontends/qt/GuiApplication.cpp:1814
 msgid "Exiting."
 msgstr "Saliendo."
 
-#: src/frontends/qt/GuiApplication.cpp:1919
+#: src/frontends/qt/GuiApplication.cpp:1816
+#, fuzzy
+msgid "Cancelled"
+msgstr "Cancelado."
+
+#: src/frontends/qt/GuiApplication.cpp:1915
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "Abriendo archivo de ayuda %1$s..."
 
-#: src/frontends/qt/GuiApplication.cpp:1934
+#: src/frontends/qt/GuiApplication.cpp:1930
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1948
+#: src/frontends/qt/GuiApplication.cpp:1944
 #, fuzzy
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "Sintaxis: set-color <nombre_lyx> <nombre_x11>"
 
-#: src/frontends/qt/GuiApplication.cpp:1968
+#: src/frontends/qt/GuiApplication.cpp:1964
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr ""
 "Set-color \"%1$s\" falló - el color no está definido o no pudo ser redefinido"
 
-#: src/frontends/qt/GuiApplication.cpp:2074
+#: src/frontends/qt/GuiApplication.cpp:2070
 #, fuzzy, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "No se puede eliminar el índice estándar"
 
-#: src/frontends/qt/GuiApplication.cpp:2174
+#: src/frontends/qt/GuiApplication.cpp:2170
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr "\"%1$s\" aplicado a %2$d buffer(s)"
 
-#: src/frontends/qt/GuiApplication.cpp:2261
+#: src/frontends/qt/GuiApplication.cpp:2257
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "Predeterminados del documento guardados en %1$s"
 
-#: src/frontends/qt/GuiApplication.cpp:2265
+#: src/frontends/qt/GuiApplication.cpp:2261
 msgid "Unable to save document defaults"
 msgstr "No fue posible guardar los valores predeterminados del documento"
 
-#: src/frontends/qt/GuiApplication.cpp:2540
-#: src/frontends/qt/GuiApplication.cpp:2555
+#: src/frontends/qt/GuiApplication.cpp:2536
+#: src/frontends/qt/GuiApplication.cpp:2551
 msgid "Unknown function."
 msgstr "Función desconocida."
 
-#: src/frontends/qt/GuiApplication.cpp:2789
+#: src/frontends/qt/GuiApplication.cpp:2785
 #, fuzzy
 msgid "partial draw"
 msgstr "partial"
 
-#: src/frontends/qt/GuiApplication.cpp:2792
+#: src/frontends/qt/GuiApplication.cpp:2788
 msgid "partial draw on backing store"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2795
+#: src/frontends/qt/GuiApplication.cpp:2791
 msgid "full draw"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3081
+#: src/frontends/qt/GuiApplication.cpp:3077
 msgid "The current document was closed."
 msgstr "El documento actual se ha cerrado."
 
-#: src/frontends/qt/GuiApplication.cpp:3091
+#: src/frontends/qt/GuiApplication.cpp:3087
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -38581,12 +38587,12 @@ msgstr ""
 "\n"
 "Excepción: "
 
-#: src/frontends/qt/GuiApplication.cpp:3095
-#: src/frontends/qt/GuiApplication.cpp:3101
+#: src/frontends/qt/GuiApplication.cpp:3091
+#: src/frontends/qt/GuiApplication.cpp:3097
 msgid "Software exception Detected"
 msgstr "Detectada excepción del programa"
 
-#: src/frontends/qt/GuiApplication.cpp:3099
+#: src/frontends/qt/GuiApplication.cpp:3095
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
@@ -38594,12 +38600,12 @@ msgstr ""
 "LyX ha atrapado alguna excepción realmente rara, ahora intentará guardar "
 "todos los documentos no guardados y salir."
 
-#: src/frontends/qt/GuiApplication.cpp:3405
-#: src/frontends/qt/GuiApplication.cpp:3417
+#: src/frontends/qt/GuiApplication.cpp:3401
+#: src/frontends/qt/GuiApplication.cpp:3413
 msgid "Could not find UI definition file"
 msgstr "No se pudo encontrar archivo de definición de IU"
 
-#: src/frontends/qt/GuiApplication.cpp:3406
+#: src/frontends/qt/GuiApplication.cpp:3402
 #, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -38610,11 +38616,11 @@ msgstr ""
 "%1$s.\n"
 "Comprobar la instalación."
 
-#: src/frontends/qt/GuiApplication.cpp:3412
+#: src/frontends/qt/GuiApplication.cpp:3408
 msgid "Could not find default UI file"
 msgstr "No se pudo encontrar el archivo predeterminado de IU"
 
-#: src/frontends/qt/GuiApplication.cpp:3413
+#: src/frontends/qt/GuiApplication.cpp:3409
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -38623,7 +38629,7 @@ msgstr ""
 "%1$s.\n"
 "Comprobar su instalación."
 
-#: src/frontends/qt/GuiApplication.cpp:3418
+#: src/frontends/qt/GuiApplication.cpp:3414
 #, c-format
 msgid ""
 "Error while reading the configuration file\n"
@@ -42621,56 +42627,56 @@ msgstr "Vista previa"
 msgid "%1[[preview format name]] Preview"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:1526
+#: src/frontends/qt/GuiWorkArea.cpp:1530
 msgid "Close File"
 msgstr "Cerrar archivo"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2176
+#: src/frontends/qt/GuiWorkArea.cpp:2180
 msgid "%1 (read only)"
 msgstr "%1  (solo lectura)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2184
+#: src/frontends/qt/GuiWorkArea.cpp:2188
 #, fuzzy
 msgid "%1 (modified externally)"
 msgstr "Editar el archivo externamente"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2206
+#: src/frontends/qt/GuiWorkArea.cpp:2210
 #, fuzzy
 msgid "&Hide Tab"
 msgstr "Ocultar pestaña"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2215
 #, fuzzy
 msgid "&Close Tab"
 msgstr "Cerrar pestaña"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2215
+#: src/frontends/qt/GuiWorkArea.cpp:2219
 #, fuzzy
 msgid "Close &Other Tabs"
 msgstr "Cerrar pestaña"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2217
+#: src/frontends/qt/GuiWorkArea.cpp:2221
 msgid "Close Tabs to the &Right"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2219
+#: src/frontends/qt/GuiWorkArea.cpp:2223
 msgid "Close Tabs to the &Left"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2224
+#: src/frontends/qt/GuiWorkArea.cpp:2228
 msgid "Move Tab to &Start"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2226
+#: src/frontends/qt/GuiWorkArea.cpp:2230
 msgid "Move Tab to &End"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2231
+#: src/frontends/qt/GuiWorkArea.cpp:2235
 #, fuzzy
 msgid "Open Enclosing &Directory"
 msgstr "Abrir &directorio"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2276
+#: src/frontends/qt/GuiWorkArea.cpp:2280
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr ""
 
@@ -43896,8 +43902,8 @@ msgstr "Formatos de archivo"
 msgid "Used text class"
 msgstr "clase de texto"
 
-#: src/insets/InsetInfo.cpp:281 src/insets/InsetInfo.cpp:1179
-#: src/insets/InsetInfo.cpp:1340
+#: src/insets/InsetInfo.cpp:281 src/insets/InsetInfo.cpp:1194
+#: src/insets/InsetInfo.cpp:1358
 #, fuzzy
 msgid "No version control!"
 msgstr "No hay control de versiones"
@@ -44066,111 +44072,111 @@ msgstr "Actualización automática"
 msgid "Missing \\end_inset at this point."
 msgstr "Falta \\end_inset en este punto."
 
-#: src/insets/InsetInfo.cpp:841
+#: src/insets/InsetInfo.cpp:846
 #, fuzzy
 msgid "Unknown Info!"
 msgstr "Palabra desconocida:"
 
-#: src/insets/InsetInfo.cpp:850 src/insets/InsetInfo.cpp:1051
-#: src/insets/InsetInfo.cpp:1441 src/insets/InsetInfo.cpp:1519
-#: src/insets/InsetInfo.cpp:1612 src/insets/InsetInfo.cpp:1684
+#: src/insets/InsetInfo.cpp:855 src/insets/InsetInfo.cpp:1064
+#: src/insets/InsetInfo.cpp:1459 src/insets/InsetInfo.cpp:1537
+#: src/insets/InsetInfo.cpp:1630 src/insets/InsetInfo.cpp:1702
 #, fuzzy, c-format
 msgid "Unknown action %1$s"
 msgstr "Acción desconocida"
 
-#: src/insets/InsetInfo.cpp:856 src/insets/InsetInfo.cpp:966
-#: src/insets/InsetInfo.cpp:975 src/insets/InsetInfo.cpp:983
-#: src/insets/InsetInfo.cpp:1449 src/insets/InsetInfo.cpp:1527
-#: src/insets/InsetInfo.cpp:1574 src/insets/InsetInfo.cpp:1584
-#: src/insets/InsetInfo.cpp:1591
+#: src/insets/InsetInfo.cpp:862 src/insets/InsetInfo.cpp:974
+#: src/insets/InsetInfo.cpp:984 src/insets/InsetInfo.cpp:993
+#: src/insets/InsetInfo.cpp:1467 src/insets/InsetInfo.cpp:1545
+#: src/insets/InsetInfo.cpp:1592 src/insets/InsetInfo.cpp:1602
+#: src/insets/InsetInfo.cpp:1609
 msgid "undefined"
 msgstr "indefinido"
 
-#: src/insets/InsetInfo.cpp:879 src/insets/InsetInfo.cpp:929
+#: src/insets/InsetInfo.cpp:886 src/insets/InsetInfo.cpp:936
 msgid "Return[[Key]]"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:884
+#: src/insets/InsetInfo.cpp:891
 msgid "Tab[[Key]]"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:889
+#: src/insets/InsetInfo.cpp:896
 msgid "PgUp"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:894
+#: src/insets/InsetInfo.cpp:901
 #, fuzzy
 msgid "PgDown"
 msgstr "&Bajar"
 
-#: src/insets/InsetInfo.cpp:899
+#: src/insets/InsetInfo.cpp:906
 msgid "Backtab"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:904
+#: src/insets/InsetInfo.cpp:911
 #, fuzzy
 msgid "Tab"
 msgstr "Cuadro"
 
-#: src/insets/InsetInfo.cpp:914
+#: src/insets/InsetInfo.cpp:921
 msgid "CapsLock"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:919
+#: src/insets/InsetInfo.cpp:926
 #, fuzzy
 msgid "Control[[Key]]"
 msgstr "Control"
 
-#: src/insets/InsetInfo.cpp:924
+#: src/insets/InsetInfo.cpp:931
 #, fuzzy
 msgid "Command[[Key]]"
 msgstr "Comando-"
 
-#: src/insets/InsetInfo.cpp:934
+#: src/insets/InsetInfo.cpp:941
 #, fuzzy
 msgid "Option[[Key]]"
 msgstr "Opciones"
 
-#: src/insets/InsetInfo.cpp:939
+#: src/insets/InsetInfo.cpp:946
 #, fuzzy
 msgid "Delete[[Key]]"
 msgstr "Tecla &Suprimir"
 
-#: src/insets/InsetInfo.cpp:944
+#: src/insets/InsetInfo.cpp:951
 msgid "Fn+Del"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:949
+#: src/insets/InsetInfo.cpp:956
 #, fuzzy
 msgid "Esc"
 msgstr "csc"
 
-#: src/insets/InsetInfo.cpp:993
+#: src/insets/InsetInfo.cpp:1004
 #, fuzzy
 msgid "not set"
 msgstr "sin cita"
 
-#: src/insets/InsetInfo.cpp:1018 src/insets/InsetInfo.cpp:1036
+#: src/insets/InsetInfo.cpp:1030 src/insets/InsetInfo.cpp:1048
 msgid "yes"
 msgstr "sí"
 
-#: src/insets/InsetInfo.cpp:1021 src/insets/InsetInfo.cpp:1039
+#: src/insets/InsetInfo.cpp:1033 src/insets/InsetInfo.cpp:1051
 msgid "no"
 msgstr "no"
 
-#: src/insets/InsetInfo.cpp:1062 src/insets/InsetInfo.cpp:1627
-#: src/insets/InsetInfo.cpp:1699
+#: src/insets/InsetInfo.cpp:1075 src/insets/InsetInfo.cpp:1645
+#: src/insets/InsetInfo.cpp:1717
 #, c-format
 msgid "Can't determine menu entry for action %1$s in batch mode"
 msgstr ""
 
-#: src/insets/InsetInfo.cpp:1070 src/insets/InsetInfo.cpp:1635
-#: src/insets/InsetInfo.cpp:1707
+#: src/insets/InsetInfo.cpp:1083 src/insets/InsetInfo.cpp:1653
+#: src/insets/InsetInfo.cpp:1725
 #, fuzzy, c-format
 msgid "No menu entry for action %1$s"
 msgstr "Sin buffer para el archivo: %1$s."
 
-#: src/insets/InsetInfo.cpp:1198
+#: src/insets/InsetInfo.cpp:1213
 #, fuzzy, c-format
 msgid "%1$s[[vcs data]] unknown"
 msgstr "%1$s (desconocido)"
@@ -44974,7 +44980,7 @@ msgid "Match found."
 msgstr "¡Coincidencia encontrada!"
 
 #: src/mathed/InsetMathAMSArray.cpp:136 src/mathed/InsetMathCases.cpp:91
-#: src/mathed/InsetMathHull.cpp:2301 src/mathed/InsetMathSplit.cpp:127
+#: src/mathed/InsetMathHull.cpp:2287 src/mathed/InsetMathSplit.cpp:127
 #: src/mathed/InsetMathSubstack.cpp:89
 #, c-format
 msgid "Can't add vertical grid lines in '%1$s'"
@@ -45006,27 +45012,27 @@ msgstr "Decoración: %1$s"
 msgid "Environment: %1$s"
 msgstr "Entorno: %1$s"
 
-#: src/mathed/InsetMathGrid.cpp:1731
+#: src/mathed/InsetMathGrid.cpp:1733
 msgid "Cursor not in table"
 msgstr "El cursor no está en el cuadro"
 
-#: src/mathed/InsetMathGrid.cpp:1736
+#: src/mathed/InsetMathGrid.cpp:1738
 msgid "Only one row"
 msgstr "Solo una fila"
 
-#: src/mathed/InsetMathGrid.cpp:1742
+#: src/mathed/InsetMathGrid.cpp:1744
 msgid "Only one column"
 msgstr "Solo una columna"
 
-#: src/mathed/InsetMathGrid.cpp:1750
+#: src/mathed/InsetMathGrid.cpp:1752
 msgid "No hline to delete"
 msgstr "Ninguna línea horizontal para borrar"
 
-#: src/mathed/InsetMathGrid.cpp:1759
+#: src/mathed/InsetMathGrid.cpp:1761
 msgid "No vline to delete"
 msgstr "Ninguna línea vertical para borrar"
 
-#: src/mathed/InsetMathGrid.cpp:1788
+#: src/mathed/InsetMathGrid.cpp:1790
 #, c-format
 msgid "Unknown tabular feature '%1$s'"
 msgstr "Característica tabular desconocida '%1$s'"
@@ -45048,16 +45054,16 @@ msgstr ""
 "No se puede realizar computación para entornos de ecuaciones AMS.\n"
 "Cambia el tipo de ecuación y prueba de nuevo."
 
-#: src/mathed/InsetMathHull.cpp:1996 src/mathed/InsetMathHull.cpp:2005
+#: src/mathed/InsetMathHull.cpp:1982 src/mathed/InsetMathHull.cpp:1991
 msgid "No number"
 msgstr "Ningún número"
 
-#: src/mathed/InsetMathHull.cpp:2284
+#: src/mathed/InsetMathHull.cpp:2270
 #, c-format
 msgid "Can't change number of rows in '%1$s'"
 msgstr "No se puede cambiar el número de filas en '%1$s'"
 
-#: src/mathed/InsetMathHull.cpp:2294
+#: src/mathed/InsetMathHull.cpp:2280
 #, c-format
 msgid "Can't change number of columns in '%1$s'"
 msgstr "No se puede cambiar el número de columnas en '%1$s'"
@@ -45180,12 +45186,12 @@ msgstr ""
 "No se pudo abrir el documento especificado\n"
 "%1$s."
 
-#: src/output_latex.cpp:1729
+#: src/output_latex.cpp:1741
 #, fuzzy
 msgid "Error in latexParagraphs"
 msgstr "Párrafo actual"
 
-#: src/output_latex.cpp:1730
+#: src/output_latex.cpp:1742
 #, c-format
 msgid ""
 "You are using at least one layout (%1$s) intended for the title, after using "
