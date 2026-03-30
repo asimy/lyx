@@ -35,7 +35,6 @@
 
 #include "frontends/FontMetrics.h"
 #include "frontends/Application.h"
-#include "frontends/NullPainter.h"
 #include "frontends/Painter.h"
 
 #include "insets/InsetText.h"
@@ -51,7 +50,6 @@ using namespace std;
 
 namespace lyx {
 
-using frontend::NullPainter;
 using frontend::Painter;
 using frontend::FontMetrics;
 
@@ -149,6 +147,11 @@ void RowPainter::paintInsetRow(Row::Element const & e) const
 	Row const * irow = e.irow.get();
 	LASSERT(irow != nullptr, return);
 	RowPainter rpi(pi_, *e.inset->getText(0), *irow, x_, yo_);
+	rpi.paintSelection();
+	if (e.irow.first())
+		rpi.paintFirst();
+	if (e.irow.last())
+		rpi.paintLast();
 	rpi.paintAllElements();
 }
 
@@ -613,10 +616,19 @@ void RowPainter::paintElement(Row::Element const & e) const
 		break;
 
 	case Row::INSETROW: {
-		if (e.irow.rowidx() == 0) {
-			// remember the vertical position of the underlying paragraph.
+		if (e.irow.first()) {
 			TextMetrics & instm = pi_.base.bv->textMetrics(e.inset->getText(0));
+			// remember the vertical position of the flowing paragraph.
 			instm.parMetrics(0).setPosition(yo_);
+			if (pi_.pain.isNull()) {
+				// cache positions in the flowing paragraph.
+				e.inset->draw(pi_, x_, yo_);
+			} else {
+				// setup selection
+				instm.setSelectionAndMargins(0);
+				// and spellchecking marks
+				instm.spellCheckRows(pi_, 0);
+			}
 		}
 
 		// Some insets (eg InsetInfo) may want to avoid foreign language marks
@@ -626,13 +638,9 @@ void RowPainter::paintElement(Row::Element const & e) const
 		paintInsetRow(e);
 		break;
 	}
-	case Row::INSETBEGIN: {
+	case Row::INSETBEGIN:
 		pi_.pain.text(x_, yo_, e.isRTL() ? ']' : '[', e.font.fontInfo());
-		NullPainter np;
-		PainterInfo pi_ir(pi_.base.bv, np);
-		e.inset->draw(pi_ir, x_, yo_);
 		break;
-	}
 
 	case Row::INSETEND:
 		pi_.pain.text(x_, yo_, e.isRTL() ? '[' : ']', e.font.fontInfo());
@@ -717,7 +725,8 @@ void RowPainter::paintSelection() const
 			|| pi_.selected;
 		// all the text selected?
 		bool const all_sel = (e.pos >= row_.sel_beg && e.endpos < row_.sel_end)
-		        || (e.isVirtual() && e.pos == row_.endpos() && row_.end_margin_sel)
+		        || (e.pos >= row_.sel_beg && e.endpos == row_.sel_end
+				    && (e.endpos == row_.endpos() || row_.end_margin_sel))
 		        || pi_.selected;
 
 		if (all_sel) {
