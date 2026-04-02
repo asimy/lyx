@@ -9,10 +9,10 @@
 # Georger Araujo <georger_br@yahoo.com.br> 2015 - 2017 "
 msgid ""
 msgstr ""
-"Project-Id-Version: pt_BR 2.5.0\n"
+"Project-Id-Version: pt_BR 2.5.1\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
 "POT-Creation-Date: 2026-03-27 15:53-0400\n"
-"PO-Revision-Date: 2026-03-27 16:34-0300\n"
+"PO-Revision-Date: 2026-04-02 14:15-0300\n"
 "Last-Translator: Georger Araújo <georger underscore br at yahoo dot com dot "
 "br>\n"
 "Language-Team: Brazilian Portuguese <georger underscore br at yahoo dot com "
@@ -54,14 +54,12 @@ msgid "[[do]]O&pen"
 msgstr "[[do]]&Abrir"
 
 #: src/frontends/qt/ui/AboutUi.ui:222
-#, fuzzy
 msgid "Temporary directory"
-msgstr "Pasta &temporária:"
+msgstr "Pasta temporária"
 
 #: src/frontends/qt/ui/AboutUi.ui:253
-#, fuzzy
 msgid "Open temporary directory in file browser"
-msgstr "Abrir pasta de biblioteca no explorador de arquivos"
+msgstr "Abrir pasta temporária no explorador de arquivos"
 
 #: src/frontends/qt/ui/AboutUi.ui:301
 msgid "Credits"
@@ -322,11 +320,11 @@ msgstr "Adicionar &Local..."
 
 #: src/frontends/qt/ui/BibtexUi.ui:91
 msgid "Transfer an absolute local path to a relative one or vice versa"
-msgstr ""
+msgstr "Transferir um caminho local absoluto para um relativo ou vice-versa"
 
 #: src/frontends/qt/ui/BibtexUi.ui:94 src/frontends/qt/GuiBibtex.cpp:417
 msgid "&Make Relative"
-msgstr ""
+msgstr "Tornar Relativo"
 
 #: src/frontends/qt/ui/BibtexUi.ui:101
 msgid "Inherit bibliography databases from the master document"
@@ -761,7 +759,7 @@ msgstr "&Renomear..."
 
 #: src/frontends/qt/ui/BranchesUi.ui:146
 msgid "&New:[[branch]]"
-msgstr "&Novo:"
+msgstr "&Novo:[[branch]]"
 
 #: src/frontends/qt/ui/BranchesUi.ui:172
 msgid "Reset branch color to default (standard background)"
@@ -1208,9 +1206,8 @@ msgid "All aut&hors"
 msgstr "Todos os autores"
 
 #: src/frontends/qt/ui/ColorUi.ui:39
-#, fuzzy
 msgid "Alternating table row colors"
-msgstr "Alternativa no lugar de 'Anexos'"
+msgstr "Cores de linhas de tabela alternadas"
 
 #: src/frontends/qt/ui/ColorUi.ui:47 src/frontends/qt/ui/TabularUi.ui:1514
 msgid "O&dd rows:"
@@ -1222,26 +1219,24 @@ msgstr "Linhas &pares:"
 
 #: src/frontends/qt/ui/ColorUi.ui:104
 msgid "Start with r&ow:"
-msgstr ""
+msgstr "Começar com a &linha:"
 
 #: src/frontends/qt/ui/ColorUi.ui:152
 msgid "Background Colors"
 msgstr "Cores de Fundo"
 
 #: src/frontends/qt/ui/ColorUi.ui:163
-#, fuzzy
 msgid "Shaded bo&xes:"
 msgstr "Caixas sombreadas:"
 
 #: src/frontends/qt/ui/ColorUi.ui:173
 msgid "Pa&ge:"
-msgstr ""
+msgstr "Pá&gina:"
 
 #: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1278
 #: src/frontends/qt/GuiView.cpp:1310
-#, fuzzy
 msgid "Custom Colors"
-msgstr "Caixa Colorida Personalizada 1"
+msgstr "Cores Personalizadas"
 
 #: src/frontends/qt/ui/ColorUi.ui:244 src/frontends/qt/ui/IndicesUi.ui:158
 #: src/frontends/qt/ui/ProgressViewUi.ui:171
@@ -1249,65 +1244,56 @@ msgid "1"
 msgstr "1"
 
 #: src/frontends/qt/ui/ColorUi.ui:254
-#, fuzzy
 msgid "Remove the selected color"
-msgstr "Remover o ramo selecionado"
+msgstr "Remover a cor selecionada"
 
 #: src/frontends/qt/ui/ColorUi.ui:264
-#, fuzzy
 msgid "Rename the selected color"
-msgstr "Mudar a cor selecionada"
+msgstr "Renomear a cor selecionada"
 
 #: src/frontends/qt/ui/ColorUi.ui:267
-#, fuzzy
 msgid "Rena&me..."
-msgstr "&Renomear..."
+msgstr "Renomear..."
 
 #: src/frontends/qt/ui/ColorUi.ui:274 src/frontends/qt/ui/IndicesUi.ui:186
 msgid "Define or change button color"
 msgstr "Definir ou mudar cor do botão"
 
 #: src/frontends/qt/ui/ColorUi.ui:304
-#, fuzzy
 msgid "&New:[[color]]"
-msgstr "&Novo:"
+msgstr "&Nova:[[color]]"
 
 #: src/frontends/qt/ui/ColorUi.ui:314
-#, fuzzy
 msgid ""
 "Enter the name of the desired color (only ASCII characters and no space "
 "allowed) and hit \"Add\""
 msgstr ""
-"Digite o nome do índice desejado (p. ex. \"Índice de Nomes\") e clique "
-"\"Adicionar\""
+"Digite o nome da cor desejada (somente caracteres ASCII, e espaço não é "
+"permitido) e clique \"Adicionar\""
 
 #: src/frontends/qt/ui/ColorUi.ui:321
 msgid "Add a new color to the list"
 msgstr "Adicionar uma nova cor à lista"
 
 #: src/frontends/qt/ui/ColorUi.ui:333
-#, fuzzy
 msgid "A&vailable Custom Colors:"
-msgstr "Citações &Disponíveis:"
+msgstr "Cores Personalizadas Disponíveis:"
 
 #: src/frontends/qt/ui/ColorUi.ui:346
 msgid "Font Colors"
 msgstr "Cores de Fonte"
 
 #: src/frontends/qt/ui/ColorUi.ui:357
-#, fuzzy
 msgid "Ma&in text:"
 msgstr "Texto principal:"
 
 #: src/frontends/qt/ui/ColorUi.ui:367
-#, fuzzy
 msgid "Greyed-o&ut notes:"
 msgstr "Notas esmaecidas:"
 
 #: src/frontends/qt/ui/ColorUi.ui:430
-#, fuzzy
 msgid "Table &border color:"
-msgstr "Linhas de borda"
+msgstr "Cor da borda da tabela:"
 
 #: src/frontends/qt/ui/CompareHistoryUi.ui:23
 msgid "Compare Revisions"
@@ -1536,7 +1522,7 @@ msgstr "&Arquivo:"
 
 #: src/frontends/qt/ui/ExternalUi.ui:89 src/frontends/qt/ui/IncludeUi.ui:25
 msgid "Select a file"
-msgstr "Selecionar um arquivo"
+msgstr "Selecione um arquivo"
 
 #: src/frontends/qt/ui/ExternalUi.ui:99
 msgid "&Draft"
@@ -1676,13 +1662,12 @@ msgstr "TabWidget"
 
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:21
 msgid "Sear&ch"
-msgstr "&Localizar"
+msgstr "Localizar"
 
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:55
 #: src/frontends/qt/ui/SearchUi.ui:120
-#, fuzzy
 msgid "&Find what:"
-msgstr "&Localizar:"
+msgstr "Localizar o &quê:"
 
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:92
 msgid "Replace &with:"
@@ -1716,12 +1701,12 @@ msgstr "Sensível a maiúsculas/minúsculas"
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:205
 #: src/frontends/qt/FindAndReplace.cpp:717
 msgid "Find next occurrence (Enter, backwards: Shift+Enter)"
-msgstr "Encontrar próxima ocorrência (Enter, em sentido inverso: Shift+Enter)"
+msgstr "Localizar próxima ocorrência (Enter, em sentido inverso: Shift+Enter)"
 
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:208
 #: src/frontends/qt/ui/SearchUi.ui:190 src/frontends/qt/FindAndReplace.cpp:716
 msgid "Find &>"
-msgstr "Localizar &>"
+msgstr "Localizar >"
 
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:221
 #: src/frontends/qt/FindAndReplace.cpp:719
@@ -1733,7 +1718,7 @@ msgstr ""
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:224
 #: src/frontends/qt/FindAndReplace.cpp:718
 msgid "Rep&lace >"
-msgstr "S&ubstituir >"
+msgstr "Substituir >"
 
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:234
 msgid "Replace all occurrences at once"
@@ -1742,7 +1727,7 @@ msgstr "Substituir todas as ocorrências de uma só vez"
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:237
 #: src/frontends/qt/ui/SearchUi.ui:68
 msgid "Replace &All"
-msgstr "Substituir &Todas"
+msgstr "Substituir Todas"
 
 #: src/frontends/qt/ui/FindAndReplaceUi.ui:264
 msgid "Settin&gs"
@@ -1922,7 +1907,7 @@ msgstr "À &esquerda"
 
 #: src/frontends/qt/ui/FloatPlacementUi.ui:160
 msgid "Further Options"
-msgstr "Outras Opções"
+msgstr "Opções Adicionais"
 
 #: src/frontends/qt/ui/FloatPlacementUi.ui:169
 msgid "&Span columns"
@@ -2403,11 +2388,11 @@ msgstr "Tipo de link"
 
 #: src/frontends/qt/ui/HyperlinkUi.ui:136
 msgid ""
-"Link to the web or any other target with an \"authority\" component "
-"(i.e., :// in the URI)"
+"Link to the web or any other target with an \"authority\" component (i."
+"e., :// in the URI)"
 msgstr ""
-"Vincular à web ou a qualquer outro alvo com um componente \"autoridade\" "
-"(isto é, :// no URI)"
+"Vincular à web ou a qualquer outro alvo com um componente "
+"\"autoridade\" (isto é, :// no URI)"
 
 #: src/frontends/qt/ui/HyperlinkUi.ui:139
 msgid "&Web"
@@ -2596,7 +2581,7 @@ msgstr "&Usar múltiplos índices"
 
 #: src/frontends/qt/ui/IndicesUi.ui:115
 msgid "&New:[[index]]"
-msgstr "&Novo:"
+msgstr "&Novo:[[index]]"
 
 #: src/frontends/qt/ui/IndicesUi.ui:125
 msgid ""
@@ -2728,14 +2713,12 @@ msgid "Enter the name of the default master document"
 msgstr "Digite o nome do documento mestre padrão"
 
 #: src/frontends/qt/ui/LaTeXUi.ui:188
-#, fuzzy
 msgid "Formatted cross-references"
-msgstr "Referência formatada"
+msgstr "Referências-cruzadas formatadas"
 
 #: src/frontends/qt/ui/LaTeXUi.ui:196
-#, fuzzy
 msgid "&Format packages:"
-msgstr "Todos os pacotes:"
+msgstr "Pacotes de formato:"
 
 #: src/frontends/qt/ui/LaTeXUi.ui:224
 msgid ""
@@ -2818,9 +2801,8 @@ msgstr ""
 "\\usepackage{babel})"
 
 #: src/frontends/qt/ui/LanguageUi.ui:204
-#, fuzzy
 msgid "Language &Options"
-msgstr "Configurações de Idioma"
+msgstr "Opções de Idioma"
 
 #: src/frontends/qt/ui/LineUi.ui:23
 msgid "Of&fset:"
@@ -3370,19 +3352,16 @@ msgid "S&elected:"
 msgstr "&Selecionados:"
 
 #: src/frontends/qt/ui/NomenclUi.ui:24
-#, fuzzy
 msgid "Nomenclature St&yle:"
-msgstr "Símbolo de Nomenclatura: "
+msgstr "Estilo de Nomenclatura:"
 
 #: src/frontends/qt/ui/NomenclUi.ui:52
-#, fuzzy
 msgid "Add the nomenclature list to the table of contents"
-msgstr "Adicionar bibliografia ao sumário"
+msgstr "Adicionar a lista de nomenclatura ao sumário"
 
 #: src/frontends/qt/ui/NomenclUi.ui:55
-#, fuzzy
 msgid "Add to &table of contents"
-msgstr "Adicionar bibliografia ao sumário"
+msgstr "Adicionar ao sumário"
 
 #: src/frontends/qt/ui/NomenclUi.ui:62
 msgid ""
@@ -3390,11 +3369,12 @@ msgid ""
 "nomenclature where x is the number of the last equation in front of the "
 "corresponding nomenclature"
 msgstr ""
+"A frase \", veja equação (x)\" é acrescentada a cada entrada na nomenclatura "
+"onde x é o número da última equação à frente da nomenclatura correspondente"
 
 #: src/frontends/qt/ui/NomenclUi.ui:65
-#, fuzzy
 msgid "Add &equation references"
-msgstr "Referência indefinida"
+msgstr "Adicionar referências de &equações"
 
 #: src/frontends/qt/ui/NomenclUi.ui:72
 msgid ""
@@ -3402,33 +3382,32 @@ msgid ""
 "where x is the number of the page on which the corresponding nomenclature is "
 "used"
 msgstr ""
+"A frase \", veja página x\" é acrescentada a cada entrada na nomenclatura "
+"onde x é o número da página na qual a nomenclatura correspondente é usada"
 
 #: src/frontends/qt/ui/NomenclUi.ui:75
-#, fuzzy
 msgid "Add &page references"
-msgstr "todas as referências"
+msgstr "Adicionar referências de &páginas"
 
 #: src/frontends/qt/ui/NomenclUi.ui:82
 msgid ""
 "Use standard subgroups (Latin Letters, Greek Letters, ...) to structure the "
 "nomenclature list"
 msgstr ""
+"Usar subgrupos padrão (Letras Latinas, Letras Gregas, ...) para estruturar a "
+"lista de nomenclatura"
 
 #: src/frontends/qt/ui/NomenclUi.ui:85
 msgid "Use standard &subgroups"
-msgstr ""
+msgstr "Usar subgrupos padrão"
 
 #: src/frontends/qt/ui/NomenclUi.ui:94
-#, fuzzy
 msgid "&Other options:"
-msgstr "Outras Opções"
+msgstr "&Outras opções:"
 
 #: src/frontends/qt/ui/NomenclUi.ui:104
-#, fuzzy
 msgid "Insert additional options of the nomencl package here"
-msgstr ""
-"Aqui você pode digitar opções adicionais (conforme fornecidas pelo pacote de "
-"fonte)"
+msgstr "Insira opções adicionais do pacote nomencl aqui"
 
 #: src/frontends/qt/ui/NoteUi.ui:23 src/frontends/qt/ui/PhantomUi.ui:23
 msgid "Type"
@@ -3521,9 +3500,8 @@ msgid "De&fault output format:"
 msgstr "&Formato padrão de saída:"
 
 #: src/frontends/qt/ui/OutputUi.ui:145
-#, fuzzy
 msgid "Output Options"
-msgstr "Opções de Saída LaTeX"
+msgstr "Opções de Saída"
 
 #: src/frontends/qt/ui/OutputUi.ui:161
 msgid "&LaTeX"
@@ -3576,9 +3554,8 @@ msgid "Format to use for math output."
 msgstr "Formato de saída para expressões matemáticas."
 
 #: src/frontends/qt/ui/OutputUi.ui:302
-#, fuzzy
 msgid "MathML Core (default)"
-msgstr "Exterior (padrão)"
+msgstr "MathML Core (padrão)"
 
 #: src/frontends/qt/ui/OutputUi.ui:307 src/frontends/qt/ui/OutputUi.ui:436
 #: lib/configure.py:834
@@ -3625,18 +3602,16 @@ msgid "CALS"
 msgstr "CALS"
 
 #: src/frontends/qt/ui/OutputUi.ui:469
-#, fuzzy
 msgid "MathML &version:"
-msgstr "Versão do LyX"
+msgstr "Versão MathML:"
 
 #: src/frontends/qt/ui/OutputUi.ui:499
 msgid "MathML 3 (default)"
 msgstr "MathML 3 (padrão)"
 
 #: src/frontends/qt/ui/OutputUi.ui:504
-#, fuzzy
 msgid "MathML Core"
-msgstr "MathML"
+msgstr "MathML Core"
 
 #: src/frontends/qt/ui/OutputUi.ui:532
 msgid "&MathML namespace prefix:"
@@ -3665,13 +3640,15 @@ msgstr "mml"
 
 #: src/frontends/qt/ui/OutputUi.ui:604 src/frontends/qt/ui/OutputUi.ui:622
 msgid ""
-"Scaling factor for images that are generated for some LaTeX constructs "
-"(e.g., math formulae) in non-LaTeX output."
+"Scaling factor for images that are generated for some LaTeX constructs (e."
+"g., math formulae) in non-LaTeX output."
 msgstr ""
+"Fator de escala para imagens que são geradas para algumas construções LaTeX "
+"(p. ex., fórmulas matemáticas) em saída não-LaTeX."
 
 #: src/frontends/qt/ui/OutputUi.ui:607
 msgid "Scaling of generated &images:"
-msgstr ""
+msgstr "Fator de escala de &imagens geradas:"
 
 #: src/frontends/qt/ui/OutputUi.ui:659
 msgid ""
@@ -3751,6 +3728,7 @@ msgstr "Links sem quadros ao redor"
 #: src/frontends/qt/ui/PDFSupportUi.ui:285
 msgid "Mutually exclusive with frames around links, see manual."
 msgstr ""
+"Mutuamente exclusivo com molduras ao redor de links, consulte o manual."
 
 #: src/frontends/qt/ui/PDFSupportUi.ui:288
 msgid "C&olor links"
@@ -3768,19 +3746,19 @@ msgstr "Referências com Listas de Páginas:"
 
 #: src/frontends/qt/ui/PDFSupportUi.ui:327
 msgid "&Bookmarks"
-msgstr "&Indicadores"
+msgstr "&Marcadores"
 
 #: src/frontends/qt/ui/PDFSupportUi.ui:348
 msgid "G&enerate bookmarks (toc)"
-msgstr "G&erar indicadores (sumário)"
+msgstr "G&erar marcadores (sumário)"
 
 #: src/frontends/qt/ui/PDFSupportUi.ui:378
 msgid "&Numbered bookmarks"
-msgstr "Indicadores &numerados"
+msgstr "Marcadores &numerados"
 
 #: src/frontends/qt/ui/PDFSupportUi.ui:385
 msgid "&Open bookmark tree"
-msgstr "Ár&vore de indicadores aberta"
+msgstr "Ár&vore de marcadores aberta"
 
 #: src/frontends/qt/ui/PDFSupportUi.ui:419
 msgid "Number of levels"
@@ -3951,52 +3929,54 @@ msgid "Verti&cal Phantom"
 msgstr "Phantom &Vertical"
 
 #: src/frontends/qt/ui/PreambleUi.ui:24
-#, fuzzy
 msgid "LaTe&X"
-msgstr "LaTeX"
+msgstr "LaTe&X"
 
 #: src/frontends/qt/ui/PreambleUi.ui:41
-#, fuzzy
 msgid "&HTML"
-msgstr "&XHTML"
+msgstr "&HTML"
 
 #: src/frontends/qt/ui/PreambleUi.ui:61
 msgid "Find in preamble"
-msgstr "Encontrar no preâmbulo"
+msgstr "Localizar no preâmbulo"
 
 #: src/frontends/qt/ui/PreambleUi.ui:68
 msgid "&Find"
-msgstr "&Localizar"
+msgstr "Localizar"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:70
 msgid ""
 "Reset the light-mode color of the selected object/element to the last saved"
 msgstr ""
+"Redefinir a cor de modo claro do objeto/elemento selecionado para a última "
+"salva"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:73
-#, fuzzy
 msgid "Ligh&t"
-msgstr "Realce"
+msgstr "Claro"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:86
 msgid ""
 "Reset the dark-mode color of the selected object/element to the last saved"
 msgstr ""
+"Redefinir a cor de modo escuro do objeto/elemento selecionado para a última "
+"salva"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:89
 msgid "Dar&k"
-msgstr ""
+msgstr "Escuro"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:102
 msgid ""
 "Reset the light- and dark-mode colors of the selected object/element to the "
 "last saved"
 msgstr ""
+"Redefinir as cores de modo claro e escuro do objeto/elemento selecionado "
+"para as últimas salvas"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:105
-#, fuzzy
 msgid "&Both"
-msgstr "&Inferior:"
+msgstr "&Ambas"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:125 lib/ui/stdtoolbars.inc:87
 #: src/BufferView.cpp:1598
@@ -4004,9 +3984,8 @@ msgid "Undo"
 msgstr "Desfazer"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:128
-#, fuzzy
 msgid "&Undo"
-msgstr "Desfazer"
+msgstr "&Desfazer"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:141 lib/ui/stdtoolbars.inc:88
 #: src/BufferView.cpp:1619
@@ -4015,22 +3994,19 @@ msgstr "Refazer"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:144
 msgid "R&edo"
-msgstr ""
+msgstr "Refazer"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:153
-#, fuzzy
 msgid "&Themes:"
-msgstr "Esquemas"
+msgstr "&Temas:"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:172
-#, fuzzy
 msgid "Reset all colors in the table to the last saved"
-msgstr "Redefinir todas as cores para seus valores originais"
+msgstr "Redefinir todas as cores na tabela para as últimas salvas"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:175
-#, fuzzy
 msgid "Reset &All Colors"
-msgstr "&Restaurar Cor"
+msgstr "Redefinir Todas as Cores"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:182
 #: src/frontends/qt/GuiApplication.cpp:783 src/frontends/qt/GuiPrefs.h:387
@@ -4038,84 +4014,72 @@ msgid "Reset"
 msgstr "Herdar"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:192
-#, fuzzy
 msgid "Edit"
-msgstr "&Editar"
+msgstr "Editar"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:202
-#, fuzzy
 msgid "Apply changed colors immediately"
-msgstr "Aplicar modificações &imediatamente"
+msgstr "Aplicar cores modificadas imediatamente"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:205
 msgid "Apply &immediately"
 msgstr "Aplicar &imediatamente"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:212
-#, fuzzy
 msgid "Undo/Redo"
-msgstr "Mecanismo Desfazer/Refazer"
+msgstr "Desfazer/Refazer"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:222
-#, fuzzy
 msgid "&Color Settings:"
-msgstr "Configurações de Float"
+msgstr "Configurações de Cor:"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:241
 msgid "Use the color scheme of your Operating System/Desktop Environment"
 msgstr "Use o esquema de cores do seu Sistema Operacional/Ambiente de Desktop"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:244
-#, fuzzy
 msgid "Use &system colors"
 msgstr "&Usar as cores do sistema"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:262
-#, fuzzy
 msgid "Change the light-mode color of the selected object/element"
-msgstr "Renomear o ramo selecionado"
+msgstr "Mudar a cor de modo claro do objeto/elemento selecionado"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:265
-#, fuzzy
 msgid "&Light"
-msgstr "À direita"
+msgstr "Claro"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:278
-#, fuzzy
 msgid "Change the dark-mode color of the selected object/element"
-msgstr "Renomear o ramo selecionado"
+msgstr "Mudar a cor de modo escuro do objeto/elemento selecionado"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:281
 msgid "&Dark"
-msgstr ""
+msgstr "Escuro"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:351
 msgid "Clea&r[[colorPrefDialog]]"
-msgstr ""
+msgstr "Limpar[[colorPrefDialog]]"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:358
-#, fuzzy
 msgid "&By color"
-msgstr "Nenhuma cor"
+msgstr "Por cor"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:388
-#, fuzzy
 msgid "Enter a string to filter colors"
-msgstr "Digite uma sequência de caracteres para filtrar o conteúdo"
+msgstr "Digite uma sequência de caracteres para filtrar cores"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:391
-#, fuzzy
 msgid "by color name"
-msgstr "Digite o novo nome do ramo"
+msgstr "por nome de cor"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:466
 msgid "Add the current color set as a theme"
-msgstr ""
+msgstr "Adicionar o conjunto de cores atual como um tema"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:476
-#, fuzzy
 msgid "Remove a selected color theme"
-msgstr "Remover o ramo selecionado"
+msgstr "Remover um tema de cores selecionado"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:479
 #: src/frontends/qt/ui/PrefConvertersUi.ui:300
@@ -4126,7 +4090,7 @@ msgstr "&Remover"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:486
 msgid "Other menus to handle themes"
-msgstr ""
+msgstr "Outros menus para manejar temas"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:489
 msgid "&More..."
@@ -4386,13 +4350,13 @@ msgid "&Underline change tracking additions"
 msgstr "Sublinhar adições no controle de alterações"
 
 #: src/frontends/qt/ui/PrefDisplayUi.ui:145
-#, fuzzy
 msgid "Display &bookmarks:"
-msgstr "Salvar indicador"
+msgstr "Mostrar marcadores:"
 
 #: src/frontends/qt/ui/PrefDisplayUi.ui:155
 msgid "Select whether and how bookmarks should be visualized in the workarea"
 msgstr ""
+"Escolher se e como marcadores devem ser visualizados na área de trabalho"
 
 #: src/frontends/qt/ui/PrefDocHandlingUi.ui:26
 msgid "Session Handling"
@@ -4761,12 +4725,11 @@ msgid "&Primary:"
 msgstr "&Primário:"
 
 #: src/frontends/qt/ui/PrefInputUi.ui:101
-#, fuzzy
 msgid ""
 "macOS specific setting for use with emacs bindings. Takes effect next time "
 "LyX is launched."
 msgstr ""
-"Configuração específica de Mac OS X com combinações emacs. Faz efeito após "
+"Configuração específica de macOS com combinações emacs. Faz efeito após "
 "reiniciar o LyX."
 
 #: src/frontends/qt/ui/PrefInputUi.ui:104
@@ -4854,7 +4817,7 @@ msgstr "Sempre Babel"
 #: src/frontends/qt/ui/PrefLanguageUi.ui:92
 #: src/frontends/qt/GuiDocument.cpp:1113
 msgid "None[[language package]]"
-msgstr "Nenhum"
+msgstr "Nenhum[[language package]]"
 
 #: src/frontends/qt/ui/PrefLanguageUi.ui:100
 msgid ""
@@ -5185,8 +5148,8 @@ msgstr ""
 "expandidos com base na pasta de trabalho (PT). Para todos os caminho exceto "
 "o \"prefixo TEXINPUTS\" a PT é a pasta a partir da qual você inicia o LyX, e "
 "por isso pode mudar de uma sessão do LyX para outra. Para o caminho "
-"\"prefixo TEXINPUTS\" a PT é a pasta que contém o documento. O caminho \".\" "
-"(sem aspas) é um exemplo comum de caminho relativo e se refere à PT."
+"\"prefixo TEXINPUTS\" a PT é a pasta que contém o documento. O caminho \"."
+"\" (sem aspas) é um exemplo comum de caminho relativo e se refere à PT."
 
 #: src/frontends/qt/ui/PrefPathsUi.ui:30
 msgid "&PATH prefix:"
@@ -5427,11 +5390,13 @@ msgid ""
 "You can override the system's color scheme here if the selected style "
 "supports multiple schemes and the platform theme supports mode switching."
 msgstr ""
+"Você pode mudar o esquema de cores do sistema aqui se o estilo escolhido "
+"suportar múltiplos esquemas e o tema de plataforma suportar alternação de "
+"modo."
 
 #: src/frontends/qt/ui/PrefUi.ui:128
-#, fuzzy
 msgid "C&olor scheme:"
-msgstr "Esquema de Cor do CV:"
+msgstr "Esquema de cor:"
 
 #: src/frontends/qt/ui/PrefUi.ui:156
 msgid "Context Help"
@@ -5602,13 +5567,12 @@ msgid "&Clear automatically"
 msgstr "&Limpar automaticamente"
 
 #: src/frontends/qt/ui/RefUi.ui:25
-#, fuzzy
 msgid "&Select from:"
-msgstr "Selecionar tudo"
+msgstr "&Selecionar de:"
 
 #: src/frontends/qt/ui/RefUi.ui:40
 msgid "&In[[buffer]]:"
-msgstr "&Em:"
+msgstr "&Em[[buffer]]:"
 
 #: src/frontends/qt/ui/RefUi.ui:62
 msgid "The (sub-)document from which the available labels are displayed"
@@ -5619,9 +5583,8 @@ msgid "Available &Labels:"
 msgstr "Etiquetas Disponíveis:"
 
 #: src/frontends/qt/ui/RefUi.ui:118
-#, fuzzy
 msgid "Selected &Labels:"
-msgstr "Etiqueta Selecionada:"
+msgstr "&Etiquetas Selecionadas:"
 
 #: src/frontends/qt/ui/RefUi.ui:144 lib/layouts/econsocart.layout:422
 #: lib/layouts/econsocart.layout:441 src/insets/InsetRef.cpp:1060
@@ -5698,7 +5661,7 @@ msgstr "Somente etiqueta"
 
 #: src/frontends/qt/ui/RefUi.ui:402
 msgid "Handle t&wo labels as:"
-msgstr ""
+msgstr "Manejar duas etiquetas como:"
 
 #: src/frontends/qt/ui/RefUi.ui:438
 msgid ""
@@ -5709,9 +5672,8 @@ msgstr ""
 "formatadas, e somente se você estiver usando refstyle.)"
 
 #: src/frontends/qt/ui/RefUi.ui:441
-#, fuzzy
 msgid "&Plural"
-msgstr "Plural"
+msgstr "&Plural"
 
 #: src/frontends/qt/ui/RefUi.ui:448
 msgid ""
@@ -5722,27 +5684,24 @@ msgstr ""
 "referências formatadas, e somente se você estiver usando refstyle.)"
 
 #: src/frontends/qt/ui/RefUi.ui:451
-#, fuzzy
 msgid "&Capitalized"
-msgstr "Capitalizado"
+msgstr "&Capitalizado"
 
 #: src/frontends/qt/ui/RefUi.ui:458
 msgid "Do not output part of label before \":\""
 msgstr "Não escrever na saída a parte da etiqueta antes de \":\""
 
 #: src/frontends/qt/ui/RefUi.ui:461
-#, fuzzy
 msgid "No Prefi&x"
 msgstr "Sem Prefixo"
 
 #: src/frontends/qt/ui/RefUi.ui:468
-#, fuzzy
 msgid "No H&yperlink"
 msgstr "Sem Hiperlink"
 
 #: src/frontends/qt/ui/SearchUi.ui:52
 msgid "Find previous occurrence (Shift+Enter)"
-msgstr "Encontrar ocorrência anterior (Shift+Enter)"
+msgstr "Localizar ocorrência anterior (Shift+Enter)"
 
 #: src/frontends/qt/ui/SearchUi.ui:55 src/frontends/qt/FindAndReplace.cpp:711
 msgid "&< Find"
@@ -5770,7 +5729,7 @@ msgstr "Substituir e localizar próxima ocorrência"
 
 #: src/frontends/qt/ui/SearchUi.ui:161
 msgid "&Replace >"
-msgstr "S&ubstituir >"
+msgstr "Substituir >"
 
 #: src/frontends/qt/ui/SearchUi.ui:171
 msgid "Replace and find previous occurrence"
@@ -5782,7 +5741,7 @@ msgstr "< S&ubstituir"
 
 #: src/frontends/qt/ui/SearchUi.ui:184
 msgid "Find next occurrence (Enter)"
-msgstr "Encontrar próxima ocorrência (Enter)"
+msgstr "Localizar próxima ocorrência (Enter)"
 
 #: src/frontends/qt/ui/SearchUi.ui:228
 msgid "Treat uppercase/lowercase writing as distinct"
@@ -5802,7 +5761,7 @@ msgstr "Limitar localizar e substituir à seleção"
 
 #: src/frontends/qt/ui/SearchUi.ui:251 src/frontends/qt/GuiSearch.cpp:96
 msgid "Selection onl&y"
-msgstr "Apenas seleção|A"
+msgstr "&Apenas seleção"
 
 #: src/frontends/qt/ui/SearchUi.ui:258
 msgid "If this is checked, LyX will search forward immediately"
@@ -5926,7 +5885,7 @@ msgstr "Substituir palavra por opção atual"
 #: src/frontends/qt/ui/SpellcheckerUi.ui:129
 #: src/frontends/qt/ui/ThesaurusUi.ui:86
 msgid "&Replace"
-msgstr "S&ubstituir"
+msgstr "Substituir"
 
 #: src/frontends/qt/ui/SpellcheckerUi.ui:142
 msgid "S&uggestions:"
@@ -5939,7 +5898,7 @@ msgstr ""
 
 #: src/frontends/qt/ui/SpellcheckerUi.ui:155
 msgid "Re&place All"
-msgstr "Substituir &Todas"
+msgstr "Substituir Todas"
 
 #: src/frontends/qt/ui/SpellcheckerUi.ui:165
 msgid ""
@@ -5990,7 +5949,7 @@ msgstr "Marque para visualizar de uma só vez todos os caracteres disponíveis"
 
 #: src/frontends/qt/ui/SymbolsUi.ui:76
 msgid "&Display all"
-msgstr "&Visualizar todos"
+msgstr "&Mostrar todos"
 
 #: src/frontends/qt/ui/TabularCreateUi.ui:121
 msgid "&Style:"
@@ -6154,9 +6113,9 @@ msgid "Set Borders"
 msgstr "Aplicar Bordas"
 
 #: src/frontends/qt/ui/TabularUi.ui:1080
-#, fuzzy
 msgid "Click to set borders of the current (selected) cell(s)"
-msgstr "Aplica bordas à(s) célula(s) (selecionada(s))"
+msgstr ""
+"Clique para configurar as bordas da(s) célula(s) atual(is) (selecionada(s))"
 
 #: src/frontends/qt/ui/TabularUi.ui:1093
 msgid "All Borders"
@@ -6209,7 +6168,6 @@ msgid "Additional Space"
 msgstr "Espaço Adicional"
 
 #: src/frontends/qt/ui/TabularUi.ui:1192
-#, fuzzy
 msgid "To&p of row:"
 msgstr "&Parte superior da linha:"
 
@@ -6222,58 +6180,48 @@ msgid "Bet&ween rows:"
 msgstr "Entr&e linhas:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1338
-#, fuzzy
 msgid "C&olors"
 msgstr "Cores"
 
 #: src/frontends/qt/ui/TabularUi.ui:1356
-#, fuzzy
 msgid "Ri&ght Overhang:"
-msgstr "&Beiral:"
+msgstr "Beiral Direito:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1372
-#, fuzzy
 msgid "Col&umn color:"
-msgstr "Cor da fonte"
+msgstr "Cor da coluna:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1395
-#, fuzzy
 msgid "Right Overhan&g:"
-msgstr "&Beiral:"
+msgstr "Beiral Direito:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1405
-#, fuzzy
 msgid "Left Over&hang:"
-msgstr "&Beiral:"
+msgstr "Beiral Esquerdo:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1415
-#, fuzzy
 msgid "Ro&w color:"
-msgstr "Nenhuma cor"
+msgstr "Cor da linha:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1428
-#, fuzzy
 msgid "Left O&verhang:"
-msgstr "&Beiral:"
+msgstr "Beiral Esquerdo:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1448
-#, fuzzy
 msgid "C&ell color:"
-msgstr "&Cor:"
+msgstr "Cor da célula:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1468
-#, fuzzy
 msgid "&Border color:"
-msgstr "Borda inferior"
+msgstr "Cor da borda:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1506
-#, fuzzy
 msgid "Alternating row colors"
-msgstr "Alternativa no lugar de 'Anexos'"
+msgstr "Cores de linhas alternadas"
 
 #: src/frontends/qt/ui/TabularUi.ui:1571
 msgid "&Start with row:"
-msgstr ""
+msgstr "&Começar com a linha:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1607
 msgid "&Multi-Page Table"
@@ -6502,9 +6450,8 @@ msgid "Two-&column document"
 msgstr "Documento com &duas colunas"
 
 #: src/frontends/qt/ui/TextLayoutUi.ui:340
-#, fuzzy
 msgid "Use &justification in LyX work area:"
-msgstr "&Justificar o texto na área de edição"
+msgstr "&Justificar o texto na área de edição do LyX:"
 
 #: src/frontends/qt/ui/ThesaurusUi.ui:33
 msgid "Language of the thesaurus"
@@ -6800,22 +6747,19 @@ msgid "Key"
 msgstr "Chave"
 
 #: lib/citeengines/biblatex-chicago.citeengine:2
-#, fuzzy
 msgid "Biblatex (Chicago style)"
-msgstr "Estilos de citação BibLaTeX"
+msgstr "BibLaTeX (estilo Chicago)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:8
-#, fuzzy
 msgid ""
 "This Biblatex variety uses the biblatex-chicago package on top of biblatex "
 "to produce citations according to the Chicago Manual of Style. As with "
 "normal Biblatex, the use of 'biber' as Bibliography processor is advised."
 msgstr ""
-"Esta variedade BibLaTeX emula os comandos de citação Natbib e por isso se "
-"presta bem a migrar de Natbib (ou da solução alternativa BibLaTeX pré-LyX "
-"2.3) para BibLaTeX. O modo natbib suporta alguns estilos a mais, e levemente "
-"diferentes, que BibLaTeX normal. Assim como com BibLaTeX normal, é "
-"recomendado o uso de 'biber' como processador de Bibliografia."
+"Esta variedade BibLaTeX usa o pacote biblatex-chicago em conjunto com o "
+"biblatex para produzir citações de acordo com o Manual de Estilo de Chicago. "
+"Assim como com BibLaTeX normal, é recomendado o uso de 'biber' como "
+"processador de Bibliografia."
 
 #: lib/citeengines/biblatex-chicago.citeengine:151
 #: lib/citeengines/biblatex-natbib.citeengine:149
@@ -6835,13 +6779,13 @@ msgstr "Rodapé"
 #: lib/citeengines/biblatex.citeengine:141
 #: lib/citeengines/jurabib.citeengine:125
 msgid "bibliography entry"
-msgstr "entrada de bibliografia"
+msgstr "entrada bibliográfica"
 
 #: lib/citeengines/biblatex-chicago.citeengine:154
 #: lib/citeengines/biblatex-natbib.citeengine:152
 #: lib/citeengines/biblatex.citeengine:142 lib/layouts/tufte-book.layout:30
 msgid "Full bibliography entry."
-msgstr "Entrada de bibliografia completa."
+msgstr "Entrada bibliográfica completa."
 
 #: lib/citeengines/biblatex-chicago.citeengine:155
 #: lib/citeengines/biblatex-natbib.citeengine:153
@@ -6852,7 +6796,7 @@ msgstr "Autocite"
 #: lib/citeengines/biblatex-chicago.citeengine:158
 #: lib/citeengines/biblatex.citeengine:146
 msgid "S&horten author list[[Possible substitute to All aut&hors]]"
-msgstr "Encurtar lista de autores"
+msgstr "Encurtar lista de autores[[Possible substitute to All aut&hors]]"
 
 #: lib/citeengines/biblatex-chicago.citeengine:159
 #: lib/citeengines/biblatex.citeengine:147
@@ -6863,7 +6807,7 @@ msgstr "Forçar uma lista de autores curta (usando et al.)"
 #: lib/citeengines/biblatex-natbib.citeengine:156
 #: lib/citeengines/biblatex.citeengine:148
 msgid "F&orce full title[[Possible substitute to All aut&hors]]"
-msgstr "F&orçar título completo"
+msgstr "F&orçar título completo[[Possible substitute to All aut&hors]]"
 
 #: lib/citeengines/biblatex-chicago.citeengine:161
 #: lib/citeengines/biblatex-natbib.citeengine:157
@@ -6901,7 +6845,7 @@ msgstr " e [[separate two authors in citation]]"
 
 #: lib/citeengines/biblatex-chicago.citeengine:167
 msgid "'s[[genitive suffix for author names]]"
-msgstr ""
+msgstr "'s[[genitive suffix for author names]]"
 
 #: lib/citeengines/biblatex-chicago.citeengine:322
 #: lib/citeengines/biblatex-natbib.citeengine:332
@@ -6918,98 +6862,91 @@ msgstr "Sobrescrito"
 
 #: lib/citeengines/biblatex-chicago.citeengine:324
 msgid "+ footnote: full or abbr. bib. entry"
-msgstr ""
+msgstr "+ nota de rodapé: entr. bib. completa ou abrev."
 
 #: lib/citeengines/biblatex-chicago.citeengine:325
 msgid "full or abbr. bib. entry"
-msgstr ""
+msgstr "entr. bib. completa ou abrev."
 
 #: lib/citeengines/biblatex-chicago.citeengine:326
-#, fuzzy
 msgid "Full or abbreviated bibliography entry."
-msgstr "Entrada de bibliografia completa."
+msgstr "Entrada bibliográfica completa ou abreviada."
 
 #: lib/citeengines/biblatex-chicago.citeengine:327
 msgid "full or abbr. bib. entry w/o author"
-msgstr ""
+msgstr "entr. bib. completa ou abrev. s/ autor"
 
 #: lib/citeengines/biblatex-chicago.citeengine:328
-#, fuzzy
 msgid "Full or abbreviated bibliography entry without author."
-msgstr "Entrada de bibliografia completa."
+msgstr "Entrada bibliográfica completa ou abreviada sem autor."
 
 #: lib/citeengines/biblatex-chicago.citeengine:329
-#, fuzzy
 msgid "abbr. bib. entry"
-msgstr "entrada de bibliografia"
+msgstr "entrada bibl. abrev."
 
 #: lib/citeengines/biblatex-chicago.citeengine:330
-#, fuzzy
 msgid "Abbreviated bibliography entry."
-msgstr "entrada de bibliografia"
+msgstr "Entrada bibliográfica abreviada."
 
 #: lib/citeengines/biblatex-chicago.citeengine:331
 msgid "full bib. entry w/o author"
-msgstr ""
+msgstr "entr. bib. completa s/ autor"
 
 #: lib/citeengines/biblatex-chicago.citeengine:332
-#, fuzzy
 msgid "Full bibliography entry without author."
-msgstr "Entrada de bibliografia completa."
+msgstr "Entrada bibliográfica completa sem autor."
 
 #: lib/citeengines/biblatex-chicago.citeengine:333
 msgid "full or abbr. bib. entry w/o prenames"
-msgstr ""
+msgstr "entr. bib. completa ou abrev. s/ prenomes"
 
 #: lib/citeengines/biblatex-chicago.citeengine:334
 msgid "Full or abbreviated bibliography, omit prenames."
-msgstr ""
+msgstr "Bibliografia completa ou abreviada, omitir prenomes."
 
 #: lib/citeengines/biblatex-chicago.citeengine:335
-#, fuzzy
 msgid "No ibidem tracking"
-msgstr "Controle de alterações"
+msgstr "Sem rastreamento de ibidem"
 
 #: lib/citeengines/biblatex-chicago.citeengine:336
 msgid "No ibid."
-msgstr ""
+msgstr "Sem ibid."
 
 #: lib/citeengines/biblatex-chicago.citeengine:337
-#, fuzzy
 msgid "No &ibidem tracking[[Possible substitute to All aut&hors]]"
-msgstr "F&orçar título completo"
+msgstr "Sem rastreamento de ibidem[[Possible substitute to All aut&hors]]"
 
 #: lib/citeengines/biblatex-chicago.citeengine:338
 msgid "Disable ibidem tracking for this entry"
-msgstr ""
+msgstr "Desabilitar rastreamento de ibidem para esta entrada"
 
 #: lib/citeengines/biblatex-chicago.citeengine:339
-#, fuzzy
 msgid "No &back reference[[Possible substitute to All aut&hors]]"
-msgstr "F&orçar título completo"
+msgstr "Sem referência de retorno[[Possible substitute to All aut&hors]]"
 
 #: lib/citeengines/biblatex-chicago.citeengine:340
 msgid ""
 "Disable page tracking for this entry to prevent back references (with option "
 "noteref)"
 msgstr ""
+"Desabilitar rastreamento de página para esta entrada para prevenir "
+"referência de retorno (com opção noteref)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:341
 msgid "abbr. bib. entry w/ back ref."
-msgstr ""
+msgstr "entr. bib. abrev. c/ ref. de retorno"
 
 #: lib/citeengines/biblatex-chicago.citeengine:342
 msgid "Abbreviated bib. entry (enforce back reference)"
-msgstr ""
+msgstr "Entrada bib. abreviada (forçar referência de retorno)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:343
 msgid "(w/ back ref.)"
-msgstr ""
+msgstr "(c/ ref. de retorno)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:344
-#, fuzzy
 msgid "(enforce back reference)"
-msgstr "moldura de botão (referência quebrada)"
+msgstr "(forçar referência de retorno)"
 
 #: lib/citeengines/biblatex-chicago.citeengine:345
 msgid "??? (no shorthand!)"
@@ -7039,14 +6976,13 @@ msgstr ""
 
 #: lib/citeengines/biblatex-natbib.citeengine:158
 #: lib/citeengines/biblatex.citeengine:150
-#, fuzzy
 msgid "Omit aut&hors[[Possible substitute to All aut&hors]]"
-msgstr "Encurtar lista de autores"
+msgstr "Omitir autores[[Possible substitute to All aut&hors]]"
 
 #: lib/citeengines/biblatex-natbib.citeengine:159
 #: lib/citeengines/biblatex.citeengine:151
 msgid "Omit authors or editors in the citation"
-msgstr ""
+msgstr "Omitir autores ou editores na citação"
 
 #: lib/citeengines/biblatex.citeengine:2 src/insets/InsetBibtex.cpp:145
 msgid "Biblatex"
@@ -7080,7 +7016,7 @@ msgstr ""
 
 #: lib/citeengines/jurabib.citeengine:126
 msgid "Bibliography entry."
-msgstr "Entrada de bibliografia."
+msgstr "Entrada bibliográfica."
 
 #: lib/citeengines/jurabib.citeengine:127
 msgid "before"
@@ -9269,7 +9205,7 @@ msgstr "Dicionário de sinônimos não suportado em A&A recente:"
 
 #: lib/layouts/aapaper.layout:3 lib/layouts/aapaper.layout:14
 msgid "Astronomy & Astrophysics (V. 4, Obsolete)"
-msgstr "Astronomy & Astrophysics (V. 4, Obsoleta)"
+msgstr "Astronomy & Astrophysics (V. 4, Obsoleto)"
 
 #: lib/layouts/aapaper.layout:4 lib/layouts/acm-sigs-alt.layout:4
 #: lib/layouts/acm-sigs.layout:4 lib/layouts/acmsiggraph-0-92.layout:4
@@ -9704,9 +9640,8 @@ msgid "Scheme"
 msgstr "Esquema"
 
 #: lib/layouts/achemso.layout:210
-#, fuzzy
 msgid "Sub-Scheme"
-msgstr "Esquema"
+msgstr "Sub-Esquema"
 
 #: lib/layouts/achemso.layout:216
 msgid "List of Schemes"
@@ -9721,9 +9656,8 @@ msgid "Chart"
 msgstr "Gráfico"
 
 #: lib/layouts/achemso.layout:234
-#, fuzzy
 msgid "Sub-Chart"
-msgstr "Gráfico"
+msgstr "Sub-Gráfico"
 
 #: lib/layouts/achemso.layout:240
 msgid "List of Charts"
@@ -9731,20 +9665,19 @@ msgstr "Lista de Gráficos"
 
 #: lib/layouts/achemso.layout:254
 msgid "Graphs[[mathematical]]"
-msgstr "Grafos"
+msgstr "Grafos[[mathematical]]"
 
 #: lib/layouts/achemso.layout:260 lib/layouts/achemso.layout:272
 msgid "Graph[[mathematical]]"
-msgstr "Grafo"
+msgstr "Grafo[[mathematical]]"
 
 #: lib/layouts/achemso.layout:260
-#, fuzzy
 msgid "Sub-Graph[[mathematical]]"
-msgstr "Grafo"
+msgstr "Sub-Grafo[[mathematical]]"
 
 #: lib/layouts/achemso.layout:266
 msgid "List of Graphs[[mathematical]]"
-msgstr "Lista de Grafos"
+msgstr "Lista de Grafos[[mathematical]]"
 
 #: lib/layouts/achemso.layout:302
 msgid "SupplementalInfo"
@@ -10116,18 +10049,16 @@ msgid "Sidebar (sigchi-a only)"
 msgstr "Barra lateral (somente sigchi-a)"
 
 #: lib/layouts/acmart.layout:537
-#, fuzzy
 msgid "Sub-Sidebar (sigchi-a only)"
-msgstr "Barra lateral (somente sigchi-a)"
+msgstr "Sub-Barra lateral (somente sigchi-a)"
 
 #: lib/layouts/acmart.layout:547
 msgid "Margin figure (sigchi-a only)"
 msgstr "Figura marginal (somente sigchi-a)"
 
 #: lib/layouts/acmart.layout:547
-#, fuzzy
 msgid "Sub-Margin figure (sigchi-a only)"
-msgstr "Figura marginal (somente sigchi-a)"
+msgstr "Sub-Figura marginal (somente sigchi-a)"
 
 #: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
@@ -10140,9 +10071,8 @@ msgid "Margin table (sigchi-a only)"
 msgstr "Tabela marginal (somente sigchi-a)"
 
 #: lib/layouts/acmart.layout:560
-#, fuzzy
 msgid "Sub-Margin table (sigchi-a only)"
-msgstr "Tabela marginal (somente sigchi-a)"
+msgstr "Sub-Tabela marginal (somente sigchi-a)"
 
 #: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
@@ -10409,7 +10339,7 @@ msgstr "Email"
 
 #: lib/layouts/acmsiggraph.layout:3
 msgid "ACM SIGGRAPH (older than 0.91, obsolete)"
-msgstr "ACM SIGGRAPH (mais antiga que 0.91, obsoleta)"
+msgstr "ACM SIGGRAPH (mais antigo que 0.91, obsoleto)"
 
 #: lib/layouts/acmsiggraph.layout:106
 msgid "TOG project URL"
@@ -10571,18 +10501,16 @@ msgid "Plate"
 msgstr "Lâmina"
 
 #: lib/layouts/aguplus.inc:189
-#, fuzzy
 msgid "Sub-Plate"
-msgstr "Lâmina"
+msgstr "Sub-Lâmina"
 
 #: lib/layouts/aguplus.inc:200
 msgid "Planotable"
 msgstr "TabelaLongaPlanotable"
 
 #: lib/layouts/aguplus.inc:200
-#, fuzzy
 msgid "Sub-Planotable"
-msgstr "TabelaLongaPlanotable"
+msgstr "Sub-TabelaLongaPlanotable"
 
 #: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
@@ -10643,9 +10571,8 @@ msgstr ""
 #: lib/layouts/algorithm2e.module:19 lib/layouts/powerdot.layout:596
 #: lib/layouts/revtex4-x.inc:311 lib/layouts/sciposter.layout:89
 #: lib/layouts/stdfloats.inc:45
-#, fuzzy
 msgid "Sub-Algorithm"
-msgstr "Algoritmo"
+msgstr "Subalgoritmo"
 
 #: lib/layouts/algorithm2e.module:26 lib/layouts/powerdot.layout:603
 #: lib/layouts/revtex4-x.inc:319 lib/layouts/stdfloats.inc:50
@@ -11780,9 +11707,8 @@ msgstr "Apresentação"
 
 #: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
-#, fuzzy
 msgid "Sub-Table"
-msgstr "Tabela"
+msgstr "Sub-Tabela"
 
 #: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
@@ -11812,9 +11738,8 @@ msgstr "Figura"
 
 #: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
-#, fuzzy
 msgid "Sub-Figure"
-msgstr "Figura"
+msgstr "Sub-Figura"
 
 #: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
@@ -13024,9 +12949,8 @@ msgid "Die TeXnische Komoedie"
 msgstr "Die TeXnische Komoedie"
 
 #: lib/layouts/econsocart.layout:3 lib/examples/Articles:0
-#, fuzzy
 msgid "Econometric Society Journals"
-msgstr "Econometrica"
+msgstr "Periódicos Econometric Society"
 
 #: lib/layouts/econsocart.layout:34 lib/layouts/ectaart.layout:25
 msgid "RunTitle"
@@ -13061,24 +12985,20 @@ msgid "Keyword"
 msgstr "Palavra-chave"
 
 #: lib/layouts/econsocart.layout:120
-#, fuzzy
 msgid "Funding"
-msgstr "Codificação"
+msgstr "Fundos"
 
 #: lib/layouts/econsocart.layout:125
-#, fuzzy
 msgid "Funding:"
-msgstr "Manejo:"
+msgstr "Fundos:"
 
 #: lib/layouts/econsocart.layout:128
-#, fuzzy
 msgid "Coeditor"
-msgstr "Para editores"
+msgstr "Coeditor"
 
 #: lib/layouts/econsocart.layout:133
-#, fuzzy
 msgid "Coeditor:"
-msgstr "&Editor:"
+msgstr "Coeditor:"
 
 #: lib/layouts/econsocart.layout:213
 #: lib/layouts/theorems-ams-extended-bytype.module:374
@@ -13147,7 +13067,7 @@ msgstr "Etiqueta de Endereço"
 
 #: lib/layouts/econsocart.layout:387
 msgid "Label to be used to relate an author and his/her address"
-msgstr ""
+msgstr "Etiqueta a usar para relacionar um(a) autor(a) e seu endereço"
 
 #: lib/layouts/econsocart.layout:394 lib/layouts/ectaart.layout:224
 msgid "Name (First Name)"
@@ -13164,40 +13084,36 @@ msgid "Name (Surname)"
 msgstr "Nome (Sobrenome)"
 
 #: lib/layouts/econsocart.layout:418
-#, fuzzy
 msgid "Email Address"
-msgstr "Endereço de email: "
+msgstr "Endereço de Email"
 
 #: lib/layouts/econsocart.layout:423
-#, fuzzy
 msgid "Label of this e-mail address"
-msgstr "Link para um endereço de email"
+msgstr "Etiqueta deste endereço de email"
 
 #: lib/layouts/econsocart.layout:442
 msgid "Label of this address to relate it to authors"
-msgstr ""
+msgstr "Etiqueta deste endereço para relacioná-lo com autores(as)"
 
 #: lib/layouts/econsocart.layout:453
 msgid "Address Division"
 msgstr "Divisão de Endereço"
 
 #: lib/layouts/econsocart.layout:456
-#, fuzzy
 msgid "Organization Division"
-msgstr "Transição"
+msgstr "Divisão da Organização"
 
 #: lib/layouts/econsocart.layout:462
 msgid "Address Organization"
 msgstr "Organização de Endereço"
 
 #: lib/layouts/econsocart.layout:465
-#, fuzzy
 msgid "Organization Name"
-msgstr "Transição"
+msgstr "Nome da Organização"
 
 #: lib/layouts/ectaart.layout:3
 msgid "Econometrica (ectaart, obsolete)"
-msgstr ""
+msgstr "Econometrica (ectaart, obsoleto)"
 
 #: lib/layouts/ectaart.layout:81 lib/layouts/elsart.layout:154
 msgid "Address Option"
@@ -13487,22 +13403,22 @@ msgstr "Notas de Fim"
 #: lib/layouts/jlreq-common.inc:123 lib/layouts/memoir.layout:310
 #: lib/layouts/memoir.layout:323
 msgid "Endnote ##"
-msgstr "Nota de fim##"
+msgstr "Nota de fim ##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
 #: lib/layouts/memoir.layout:310
 msgid "endnote ##"
-msgstr "nota de fim##"
+msgstr "nota de fim ##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
 #: lib/layouts/memoir.layout:310
 msgid "Endnotes ##"
-msgstr "Notas de fim##"
+msgstr "Notas de fim ##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
 #: lib/layouts/memoir.layout:310
 msgid "endnotes ##"
-msgstr "notas de fim##"
+msgstr "notas de fim ##"
 
 #: lib/layouts/endnotes.module:19 lib/layouts/enotez.module:19
 #: lib/layouts/foottoend.module:16 lib/layouts/foottoenotez.module:17
@@ -14422,7 +14338,7 @@ msgstr "Carta Francesa (frletter)"
 
 #: lib/layouts/g-brief.layout:3 lib/examples/Articles:0
 msgid "G-Brief (V. 1, Obsolete)"
-msgstr "G-Brief (V. 1, Obsoleta)"
+msgstr "G-Brief (V. 1, Obsoleto)"
 
 #: lib/layouts/g-brief.layout:34 lib/layouts/g-brief2.layout:77
 msgid "Letter:"
@@ -15950,9 +15866,9 @@ msgid ""
 "it depends on R >= 2.14.1. For more info see http://yihui.name/knitr"
 msgstr ""
 "Usa o pacote knitr do R para gerar relatórios dinamicamente. Este pacote do "
-"R deve ser instalado para que o módulo possa funcionar: "
-"install.packages('knitr'). Nota: exige R >= 2.14.1. Para mais informações, "
-"consulte http://yihui.name/knitr"
+"R deve ser instalado para que o módulo possa funcionar: install."
+"packages('knitr'). Nota: exige R >= 2.14.1. Para mais informações, consulte "
+"http://yihui.name/knitr"
 
 #: lib/layouts/knitr.module:14 lib/layouts/litinsets.inc:12
 #: lib/layouts/sweave.module:14
@@ -16541,9 +16457,8 @@ msgid "Tableau"
 msgstr "Tableau"
 
 #: lib/layouts/linguistics.module:569
-#, fuzzy
 msgid "Sub-Tableau"
-msgstr "Tableau"
+msgstr "Sub-Tableau"
 
 #: lib/layouts/linguistics.module:575
 msgid "List of Tableaux"
@@ -17763,7 +17678,7 @@ msgstr "MenuDeOpções"
 
 #: lib/layouts/pdfform.module:90
 msgid "Label[[Form]]"
-msgstr ""
+msgstr "Etiqueta[[Form]]"
 
 #: lib/layouts/pdfform.module:93
 msgid "Insert the label here"
@@ -18143,9 +18058,8 @@ msgid "Video"
 msgstr "Vídeo"
 
 #: lib/layouts/revtex4-x.inc:329
-#, fuzzy
 msgid "Sub-Video"
-msgstr "Vídeo"
+msgstr "Sub-Vídeo"
 
 #: lib/layouts/revtex4-x.inc:332
 msgid "List of Videos"
@@ -18213,7 +18127,7 @@ msgstr "Número PACS:"
 
 #: lib/layouts/rsphrase.module:2
 msgid "Chemistry: Risk and Safety Statements (Obsolete)"
-msgstr "Química: Declarações de Risco e Segurança (Obsoleta)"
+msgstr "Química: Declarações de Risco e Segurança (Obsoleto)"
 
 #: lib/layouts/rsphrase.module:8
 msgid ""
@@ -18447,7 +18361,7 @@ msgstr "O autor deste dito"
 
 #: lib/layouts/scrlettr.layout:3
 msgid "KOMA-Script Letter (V. 1, Obsolete)"
-msgstr "Carta KOMA-Script (V. 1, Obsoleta)"
+msgstr "Carta KOMA-Script (V. 1, Obsoleto)"
 
 #: lib/layouts/scrlettr.layout:55
 msgid "L"
@@ -18932,9 +18846,8 @@ msgid "<Visible Text Follows>"
 msgstr "<Texto Visível Segue>"
 
 #: lib/layouts/sn-jnl.layout:3 lib/examples/Articles:0
-#, fuzzy
 msgid "Springer Nature Journals"
-msgstr "Springer SV Jour/Jog"
+msgstr "Periódicos Springer Nature"
 
 #: lib/layouts/sn-jnl.layout:60 lib/layouts/sn-jnl.layout:74
 msgid "Affiliation Nr."
@@ -18953,9 +18866,8 @@ msgid "Affiliation (Corresp.)"
 msgstr "Afiliação (Corresp.)"
 
 #: lib/layouts/sn-jnl.layout:89
-#, fuzzy
 msgid "Equal Contribution"
-msgstr "ContribuiçãoDoAutor"
+msgstr "Contribuição Igual"
 
 #: lib/layouts/sn-jnl.layout:138
 msgid "Classification"
@@ -18971,20 +18883,17 @@ msgstr "Sistema de Classificação"
 
 #: lib/layouts/sn-jnl.layout:144
 msgid "E.g., MSC, PACS, or JEL"
-msgstr ""
+msgstr "P.ex., MSC, PACS, ou JEL"
 
 #: lib/layouts/sn-jnl.layout:175 lib/layouts/sn-jnl.layout:178
-#, fuzzy
 msgid "Organization"
-msgstr "Transição"
+msgstr "Organização"
 
 #: lib/layouts/sn-jnl.layout:181 lib/layouts/sn-jnl.layout:184
-#, fuzzy
 msgid "Org. Address"
-msgstr "Endereço"
+msgstr "Endereço da Org."
 
 #: lib/layouts/sn-jnl.layout:199
-#, fuzzy
 msgid "Post Code"
 msgstr "Código Postal"
 
@@ -18997,9 +18906,8 @@ msgid "----------- Begin Backmatter ----------"
 msgstr "----------- Início de Matéria Pós-Textual ----------"
 
 #: lib/layouts/sn-jnl.layout:246
-#, fuzzy
 msgid "Backmatter heading"
-msgstr "Cabeçalhos de página"
+msgstr "Cabeçalho de matéria pós-textual"
 
 #: lib/layouts/sn-jnl.layout:277
 msgid "Appendix \\Alph{appendix}"
@@ -19347,7 +19255,7 @@ msgstr "ERT"
 
 #: lib/layouts/stdinsets.inc:300 lib/layouts/stdinsets.inc:306
 msgid "Listings[[List of Listings]]"
-msgstr "Listagens"
+msgstr "Listagens[[List of Listings]]"
 
 #: lib/layouts/stdinsets.inc:323 lib/layouts/stdinsets.inc:329
 #: src/insets/InsetTOC.cpp:77
@@ -19357,7 +19265,7 @@ msgstr "Lista de Listagens"
 #: lib/layouts/stdinsets.inc:357 src/frontends/qt/GuiDocument.cpp:1916
 #: src/frontends/qt/GuiDocument.cpp:5196
 msgid "Listings[[inset]]"
-msgstr "Listagens"
+msgstr "Listagens[[inset]]"
 
 #: lib/layouts/stdinsets.inc:411
 msgid "Idx"
@@ -19381,13 +19289,12 @@ msgid "Subentry"
 msgstr "Subentrada"
 
 #: lib/layouts/stdinsets.inc:459
-#, fuzzy
 msgid "Nom"
-msgstr "Não"
+msgstr "Nom"
 
 #: lib/layouts/stdinsets.inc:477
 msgid "Sort this entry as specified in the inset"
-msgstr ""
+msgstr "Classificar esta entrada como especificado no inset"
 
 #: lib/layouts/stdinsets.inc:481
 msgid "Description of the entry"
@@ -19395,21 +19302,19 @@ msgstr "Descrição da entrada"
 
 #: lib/layouts/stdinsets.inc:493
 msgid "Unit"
-msgstr ""
+msgstr "Unidade"
 
 #: lib/layouts/stdinsets.inc:494
-#, fuzzy
 msgid "Nomenclature unit"
-msgstr "Nomenclatura"
+msgstr "Unidade de nomenclatura"
 
 #: lib/layouts/stdinsets.inc:499
 msgid "Note[[nomencl]]"
 msgstr "Nota[[nomencl]]"
 
 #: lib/layouts/stdinsets.inc:500
-#, fuzzy
 msgid "Nomenclature note"
-msgstr "Entradas de Nomenclatura"
+msgstr "Nota de nomenclatura"
 
 #: lib/layouts/stdinsets.inc:690
 msgid "Argument"
@@ -19425,15 +19330,15 @@ msgstr "Previsualização"
 
 #: lib/layouts/stdinsets.inc:838 lib/layouts/stdinsets.inc:846
 msgid "see equation[[nomencl]]"
-msgstr "veja equação"
+msgstr "veja equação[[nomencl]]"
 
 #: lib/layouts/stdinsets.inc:839 lib/layouts/stdinsets.inc:847
 msgid "page[[nomencl]]"
-msgstr "página"
+msgstr "página[[nomencl]]"
 
 #: lib/layouts/stdinsets.inc:840 lib/layouts/stdinsets.inc:848
 msgid "Nomenclature[[output]]"
-msgstr "Nomenclatura"
+msgstr "Nomenclatura[[output]]"
 
 #: lib/layouts/stdlayouts.inc:94 src/insets/InsetInclude.cpp:420
 msgid "Verbatim*"
@@ -19484,9 +19389,8 @@ msgstr ""
 "informações, consulte o manual de Matemática."
 
 #: lib/layouts/subequations.module:15
-#, fuzzy
 msgid "Sub-Equation"
-msgstr "Subequações"
+msgstr "Subequação"
 
 #: lib/layouts/subequations.module:17
 msgid "\\theequation\\alph{subequation}"
@@ -21733,7 +21637,7 @@ msgstr "notalateral"
 
 #: lib/layouts/tufte-book.layout:29
 msgid "bibl. entry"
-msgstr "entrada de bibliografia"
+msgstr "entrada bibl."
 
 #: lib/layouts/tufte-book.layout:184
 msgid "Marginnote"
@@ -21816,18 +21720,16 @@ msgid "MarginTable"
 msgstr "TabelaMarginal"
 
 #: lib/layouts/tufte-book.layout:269
-#, fuzzy
 msgid "Sub-MarginTable"
-msgstr "TabelaMarginal"
+msgstr "Sub-TabelaMarginal"
 
 #: lib/layouts/tufte-book.layout:285
 msgid "MarginFigure"
 msgstr "FiguraMarginal"
 
 #: lib/layouts/tufte-book.layout:285
-#, fuzzy
 msgid "Sub-MarginFigure"
-msgstr "FiguraMarginal"
+msgstr "Sub-FiguraMarginal"
 
 #: lib/layouts/tufte-handout.layout:3 lib/examples/Articles:0
 msgid "Tufte Handout"
@@ -21908,14 +21810,12 @@ msgid "Greek (ancient)"
 msgstr "Grego (antigo)"
 
 #: lib/languages:249
-#, fuzzy
 msgid "Arabic (ArabTeX, only with TeX fonts)"
-msgstr "Arábico (ArabTeX)"
+msgstr "Arábico (ArabTeX, somente com fontes TeX)"
 
 #: lib/languages:261
-#, fuzzy
 msgid "Arabic (Arabi or non-TeX fonts)"
-msgstr "Arábico (ArabTeX)"
+msgstr "Arábico (fontes Arabi ou não-TeX)"
 
 #: lib/languages:296 src/frontends/qt/GuiSymbols.cpp:63
 msgid "Armenian"
@@ -22121,7 +22021,7 @@ msgstr "Japonês"
 
 #: lib/languages:1002
 msgid "Japanese (CJK, only with TeX fonts)"
-msgstr ""
+msgstr "Japonês (CJK, somente com fontes TeX)"
 
 #: lib/languages:1013 src/frontends/qt/GuiSymbols.cpp:73
 msgid "Kannada"
@@ -22152,23 +22052,20 @@ msgid "Lao"
 msgstr "Lao"
 
 #: lib/languages:1107
-#, fuzzy
 msgid "Latin (Modern)"
-msgstr "Latin Modern Sans"
+msgstr "Latim (Moderno)"
 
 #: lib/languages:1120
-#, fuzzy
 msgid "Latin (Classic)"
-msgstr "Classic"
+msgstr "Latim (Clássico)"
 
 #: lib/languages:1133
 msgid "Latin (Ecclesiastic)"
-msgstr ""
+msgstr "Latim (Eclesiástico)"
 
 #: lib/languages:1146
-#, fuzzy
 msgid "Latin (Medieval)"
-msgstr "Latin Modern Sans"
+msgstr "Latim (Medieval)"
 
 #: lib/languages:1163
 msgid "Latvian"
@@ -22267,9 +22164,8 @@ msgid "Sanskrit"
 msgstr "Sânscrito"
 
 #: lib/languages:1489
-#, fuzzy
 msgid "Scottish Gaelic"
-msgstr "Escocês"
+msgstr "Gaélico Escocês"
 
 #: lib/languages:1506
 msgid "Serbian"
@@ -22341,7 +22237,7 @@ msgstr "Urdu"
 
 #: lib/languages:1759
 msgid "Uyghur"
-msgstr ""
+msgstr "Uigur"
 
 #: lib/languages:1772
 msgid "Vietnamese"
@@ -22353,7 +22249,7 @@ msgstr "Galês"
 
 #: lib/latexcolors:46 lib/latexcolors:195 lib/latexcolors:818
 msgid "Black"
-msgstr "Preto"
+msgstr "Black"
 
 #: lib/latexcolors:48 lib/latexcolors:55 lib/latexcolors:63 lib/latexcolors:71
 #: lib/latexcolors:79 lib/latexcolors:86 lib/latexcolors:93 lib/latexcolors:101
@@ -22361,14 +22257,12 @@ msgstr "Preto"
 #: lib/latexcolors:131 lib/latexcolors:139 lib/latexcolors:147
 #: lib/latexcolors:154 lib/latexcolors:161 lib/latexcolors:169
 #: lib/latexcolors:177 lib/latexcolors:184
-#, fuzzy
 msgid "LaTeX Base Colors"
-msgstr "classes LaTeX"
+msgstr "Cores Base LaTeX"
 
 #: lib/latexcolors:53
-#, fuzzy
 msgid "Dark gray"
-msgstr "cinzaescuro"
+msgstr "Dark gray"
 
 #: lib/latexcolors:61 lib/latexcolors:205 lib/latexcolors:894
 msgid "Gray"
@@ -22380,11 +22274,11 @@ msgstr "Light gray"
 
 #: lib/latexcolors:77 lib/latexcolors:213 lib/latexcolors:977
 msgid "White"
-msgstr "Branco"
+msgstr "White"
 
 #: lib/latexcolors:84 lib/latexcolors:223 lib/latexcolors:1113
 msgid "Yellow"
-msgstr "Amarelo"
+msgstr "Yellow"
 
 #: lib/latexcolors:91 lib/latexcolors:795 lib/latexcolors:1201
 msgid "Brown"
@@ -22396,7 +22290,7 @@ msgstr "Orange"
 
 #: lib/latexcolors:107 lib/latexcolors:343 lib/latexcolors:1249
 msgid "Red"
-msgstr "Vermelho"
+msgstr "Red"
 
 #: lib/latexcolors:114 lib/latexcolors:1401
 msgid "Pink"
@@ -22416,11 +22310,11 @@ msgstr "Purple"
 
 #: lib/latexcolors:145 lib/latexcolors:595 lib/latexcolors:1650
 msgid "Blue"
-msgstr "Azul"
+msgstr "Blue"
 
 #: lib/latexcolors:152 lib/latexcolors:613 lib/latexcolors:1730
 msgid "Cyan"
-msgstr "Ciano"
+msgstr "Cyan"
 
 #: lib/latexcolors:159 lib/latexcolors:1858
 msgid "Teal"
@@ -22432,7 +22326,7 @@ msgstr "Lime"
 
 #: lib/latexcolors:175 lib/latexcolors:703 lib/latexcolors:1954
 msgid "Green"
-msgstr "Verde"
+msgstr "Green"
 
 #: lib/latexcolors:182 lib/latexcolors:1986
 msgid "Olive"
@@ -22462,7 +22356,7 @@ msgstr "Olive"
 #: lib/latexcolors:772 lib/latexcolors:780 lib/latexcolors:788
 #: lib/latexcolors:798 lib/latexcolors:808
 msgid "DVIPS Names"
-msgstr ""
+msgstr "Nomes DVIPS"
 
 #: lib/latexcolors:233 lib/latexcolors:1153
 msgid "Goldenrod"
@@ -22732,9 +22626,8 @@ msgstr "Tan"
 #: lib/latexcolors:1973 lib/latexcolors:1981 lib/latexcolors:1989
 #: lib/latexcolors:1997 lib/latexcolors:2005 lib/latexcolors:2013
 #: lib/latexcolors:2021 lib/latexcolors:2029
-#, fuzzy
 msgid "SVG Names"
-msgstr "Nome do Estilo"
+msgstr "Nomes SVG"
 
 #: lib/latexcolors:826
 msgid "DarkSlateGray"
@@ -23241,7 +23134,7 @@ msgstr "Gray0"
 #: lib/latexcolors:4500 lib/latexcolors:4508 lib/latexcolors:4516
 #: lib/latexcolors:4524 lib/latexcolors:4532 lib/latexcolors:4540
 msgid "X11 Names"
-msgstr "X11 Names"
+msgstr "Nomes X11"
 
 #: lib/latexcolors:2056
 msgid "Snow1"
@@ -25320,10 +25213,9 @@ msgstr "Usar Sistema de Álgebra Computacional|S"
 
 #: lib/ui/stdcontext.inc:92 lib/ui/stdcontext.inc:114
 msgid "Next Cross-Reference or Label with the Same Target|N"
-msgstr ""
+msgstr "Próxima Referência-Cruzada ou Etiqueta com o Mesmo Alvo|P"
 
 #: lib/ui/stdcontext.inc:93 lib/ui/stdcontext.inc:115
-#, fuzzy
 msgid "Next Cross-Reference|C"
 msgstr "Próxima Referência-Cruzada|P"
 
@@ -25406,9 +25298,8 @@ msgid "No Hyperlink"
 msgstr "Sem Hiperlink"
 
 #: lib/ui/stdcontext.inc:140
-#, fuzzy
 msgid "Next Cross-Reference that Points to This Label|N"
-msgstr "Próxima Referência-Cruzada|P"
+msgstr "Próxima Referência-Cruzada que Aponta para Este Alvo|A"
 
 #: lib/ui/stdcontext.inc:141
 msgid "Go Back|G"
@@ -25484,7 +25375,6 @@ msgid "Comment|m"
 msgstr "Comentário|m"
 
 #: lib/ui/stdcontext.inc:241
-#, fuzzy
 msgid "Greyed Out|y"
 msgstr "Esmaecida|E"
 
@@ -25737,20 +25627,18 @@ msgid "End Editing Externally"
 msgstr "Finalizar Edição Externa"
 
 #: lib/ui/stdcontext.inc:385
-#, fuzzy
 msgid "Split Inset|i"
-msgstr "Dividir Inset|A"
+msgstr "Dividir Inset|i"
 
 #: lib/ui/stdcontext.inc:387
 msgid "Jump Back to Saved Bookmark|B"
-msgstr "Voltar para Indicador Salvo|V"
+msgstr "Voltar para Marcador Salvo|V"
 
 #: lib/ui/stdcontext.inc:388 lib/ui/stdmenus.inc:613
 msgid "Forward Search|F"
 msgstr "Localizar Adiante|L"
 
 #: lib/ui/stdcontext.inc:390 lib/ui/stdmenus.inc:120
-#, fuzzy
 msgid "Move Paragraph Up|h"
 msgstr "Mover Parágrafo para Cima|C"
 
@@ -25791,9 +25679,8 @@ msgid "Text Properties|x"
 msgstr "Propriedades de Texto"
 
 #: lib/ui/stdcontext.inc:406
-#, fuzzy
 msgid "Custom Text Styles|y"
-msgstr "Estilo Personalizado de Texto"
+msgstr "Estilos de Texto Personalizados"
 
 #: lib/ui/stdcontext.inc:407 lib/ui/stdmenus.inc:123
 msgid "Paragraph Settings...|P"
@@ -26018,9 +25905,8 @@ msgstr "Inserir Referência na Posição do Cursor"
 
 #: lib/ui/stdcontext.inc:592 lib/ui/stdcontext.inc:601
 #: lib/ui/stdcontext.inc:619 lib/ui/stdcontext.inc:747
-#, fuzzy
 msgid "Insert Cross-Reference to this Item|C"
-msgstr "Inserir referência-cruzada"
+msgstr "Inserir Referência-Cruzada para este Item|C"
 
 #: lib/ui/stdcontext.inc:642
 msgid "Insert Copy at Cursor Position|I"
@@ -26063,7 +25949,6 @@ msgid "Custom Page Formatting...|u"
 msgstr "Formatação de Página Personalizada...|P"
 
 #: lib/ui/stdcontext.inc:668
-#, fuzzy
 msgid "Insert Subentry|n"
 msgstr "Inserir Subentrada"
 
@@ -26072,7 +25957,6 @@ msgid "Insert Sortkey|k"
 msgstr "Inserir Chave de Ordenação"
 
 #: lib/ui/stdcontext.inc:670
-#, fuzzy
 msgid "Insert See Reference|cf"
 msgstr "Inserir Referência Ver"
 
@@ -26170,11 +26054,11 @@ msgstr "Contagem de Caracteres (Sem Brancos)"
 
 #: lib/ui/stdcontext.inc:808
 msgid "Start Statistics Relative to Current Count|R"
-msgstr ""
+msgstr "Iniciar Estatísticas Relativas à Contagem Atual|R"
 
 #: lib/ui/stdcontext.inc:809
 msgid "Reset to Absolute Statistics Count|A"
-msgstr ""
+msgstr "Redefinir para Contagem Absoluta de Estatísticas|A"
 
 #: lib/ui/stdmenus.inc:30
 msgid "File|F"
@@ -26282,7 +26166,7 @@ msgstr "Fechar Janela|l"
 
 #: lib/ui/stdmenus.inc:67
 msgid "Exit|x"
-msgstr "Encerrar"
+msgstr "Sair"
 
 #: lib/ui/stdmenus.inc:75
 msgid "Register...|R"
@@ -26502,16 +26386,15 @@ msgstr "Capitalizar|C"
 
 #: lib/ui/stdmenus.inc:191
 msgid "Uppercase|U"
-msgstr "Maiúsculas|a"
+msgstr "Maiúsculas"
 
 #: lib/ui/stdmenus.inc:192
 msgid "Lowercase|L"
-msgstr "Minúsculas|i"
+msgstr "Minúsculas"
 
 #: lib/ui/stdmenus.inc:193
-#, fuzzy
 msgid "Invert Case|I"
-msgstr "Inverter Inset|I"
+msgstr "Inverter Maiúscula/Minúscula"
 
 #: lib/ui/stdmenus.inc:197
 msgid "Dissolve Text Style"
@@ -26811,7 +26694,7 @@ msgstr "Arquivo|A"
 
 #: lib/ui/stdmenus.inc:388
 msgid "Box[[Menu]]|x"
-msgstr "Caixa|x"
+msgstr "Caixa[[Menu]]|x"
 
 #: lib/ui/stdmenus.inc:389
 msgid "Regular Expression"
@@ -26834,9 +26717,8 @@ msgid "Index Properties"
 msgstr "Propriedades de Índice"
 
 #: lib/ui/stdmenus.inc:397
-#, fuzzy
 msgid "Nomenclature Entry|y"
-msgstr "Entrada de Nomenclatura..."
+msgstr "Entrada de Nomenclatura"
 
 #: lib/ui/stdmenus.inc:399
 msgid "Table...|T"
@@ -26864,7 +26746,7 @@ msgstr "Nota Marginal|M"
 
 #: lib/ui/stdmenus.inc:405
 msgid "Program Listing[[Menu]]"
-msgstr "Listagem de Programa"
+msgstr "Listagem de Programa[[Menu]]"
 
 #: lib/ui/stdmenus.inc:411 src/insets/Inset.cpp:92
 msgid "TeX Code"
@@ -26887,14 +26769,12 @@ msgid "End of Sentence|E"
 msgstr "Fim de Sentença|F"
 
 #: lib/ui/stdmenus.inc:419
-#, fuzzy
 msgid "Plain Double Quotation Mark|Q"
-msgstr "Aspa Simples"
+msgstr "Aspa Dupla Comum"
 
 #: lib/ui/stdmenus.inc:420
-#, fuzzy
 msgid "Plain Single Quotation Mark|S"
-msgstr "Aspa Simples"
+msgstr "Aspa Simples Comum"
 
 #: lib/ui/stdmenus.inc:421
 msgid "Inner Quotation Mark|n"
@@ -26930,7 +26810,7 @@ msgstr "Data (Atual)|D"
 
 #: lib/ui/stdmenus.inc:432
 msgid "Date (Last Modification of Document)|L"
-msgstr "Date (Última Alteração do Documento)|L"
+msgstr "Data (Última Alteração do Documento)"
 
 #: lib/ui/stdmenus.inc:433
 msgid "Date (Fixed)|F"
@@ -27174,16 +27054,15 @@ msgstr "Rejeitar Todas as Alterações (incl. Mestre/Filhos/Irmãos)|R"
 
 #: lib/ui/stdmenus.inc:600
 msgid "Show Changes in Output|S"
-msgstr "Mostrar Alterações no Resultado|R"
+msgstr "Mostrar Alterações no Resultado"
 
 #: lib/ui/stdmenus.inc:607
 msgid "Bookmarks|B"
-msgstr "Indicadores|I"
+msgstr "Marcadores|M"
 
 #: lib/ui/stdmenus.inc:608
-#, fuzzy
 msgid "Next Error|E"
-msgstr "Próximo &Erro"
+msgstr "Próximo Erro|E"
 
 #: lib/ui/stdmenus.inc:609
 msgid "Next Note|N"
@@ -27203,27 +27082,27 @@ msgstr "Ir para Etiqueta|q"
 
 #: lib/ui/stdmenus.inc:619
 msgid "Save Bookmark 1|S"
-msgstr "Salvar Indicador 1|1"
+msgstr "Salvar Marcador 1|S"
 
 #: lib/ui/stdmenus.inc:620
 msgid "Save Bookmark 2"
-msgstr "Salvar Indicador 2|2"
+msgstr "Salvar Marcador 2"
 
 #: lib/ui/stdmenus.inc:621
 msgid "Save Bookmark 3"
-msgstr "Salvar Indicador 3|3"
+msgstr "Salvar Marcador 3"
 
 #: lib/ui/stdmenus.inc:622
 msgid "Save Bookmark 4"
-msgstr "Salvar Indicador 4|4"
+msgstr "Salvar Marcador 4"
 
 #: lib/ui/stdmenus.inc:623
 msgid "Save Bookmark 5"
-msgstr "Salvar Indicador 5|5"
+msgstr "Salvar Marcador 5"
 
 #: lib/ui/stdmenus.inc:624
 msgid "Clear Bookmarks|C"
-msgstr "Limpar Indicadores|L"
+msgstr "Limpar Marcadores|L"
 
 #: lib/ui/stdmenus.inc:626
 msgid "Navigate Back|B"
@@ -27466,9 +27345,8 @@ msgid "Update master document"
 msgstr "Atualizar documento mestre"
 
 #: lib/ui/stdtoolbars.inc:117
-#, fuzzy
 msgid "Export"
-msgstr "Exportar|E"
+msgstr "Exportar"
 
 #: lib/ui/stdtoolbars.inc:119
 msgid "Enable Forward/Reverse Search"
@@ -27907,7 +27785,7 @@ msgstr "Buffer de Comandos"
 
 #: lib/ui/stdtoolbars.inc:271
 msgid "Review[[Toolbar]]"
-msgstr "Revisão"
+msgstr "Revisão[[Toolbar]]"
 
 #: lib/ui/stdtoolbars.inc:272
 msgid "Track changes"
@@ -28390,37 +28268,35 @@ msgstr "Formal Script\t\\mathscr"
 
 #: lib/ui/stdtoolbars.inc:462
 msgid "Basic Text\t\\mbox"
-msgstr ""
+msgstr "Texto Básico\t\\mbox"
 
 #: lib/ui/stdtoolbars.inc:463
 msgid "Framed Text\t\\fbox"
-msgstr ""
+msgstr "Texto Emoldurado\t\\fbox"
 
 #: lib/ui/stdtoolbars.inc:464
 msgid "Framed Text (Adjustable)\t\\framebox"
-msgstr ""
+msgstr "Texto Emoldurado (Ajustável)\t\\framebox"
 
 #: lib/ui/stdtoolbars.inc:465
 msgid "Adapting Text (AMS)\t\\text"
-msgstr ""
+msgstr "Texto Adaptativo (AMS)\t\\text"
 
 #: lib/ui/stdtoolbars.inc:466
-#, fuzzy
 msgid "Roman Text\t\\textrm"
-msgstr "Modo texto normal\t\\textrm"
+msgstr "Texto Romano\t\\textrm"
 
 #: lib/ui/stdtoolbars.inc:467
-#, fuzzy
 msgid "Normal Font Text\t\\textnormal"
-msgstr "Modo texto normal\t\\textrm"
+msgstr "Texto em Fonte Normal\t\\textnormal"
 
 #: lib/ui/stdtoolbars.inc:468
 msgid "Intertext\t\\intertext"
-msgstr ""
+msgstr "Intertexto\t\\intertext"
 
 #: lib/ui/stdtoolbars.inc:469
 msgid "Short Intertext\t\\shortintertext"
-msgstr ""
+msgstr "Intertexto Curto\t\\shortintertext"
 
 #: lib/ui/stdtoolbars.inc:473
 msgid "ldots"
@@ -28968,7 +28844,7 @@ msgstr "neq"
 
 #: lib/ui/stdtoolbars.inc:636
 msgid "in[[math relation]]"
-msgstr "in"
+msgstr "in[[math relation]]"
 
 #: lib/ui/stdtoolbars.inc:637
 msgid "ni"
@@ -32295,9 +32171,8 @@ msgid "An Xfig figure.\n"
 msgstr "Uma figura Xfig.\n"
 
 #: lib/configure.py:707
-#, fuzzy
 msgid "Tgif"
-msgstr "tgo|Tgif"
+msgstr "Tgif"
 
 #: lib/configure.py:710
 msgid "FIG"
@@ -32308,9 +32183,8 @@ msgid "DIA"
 msgstr "DIA"
 
 #: lib/configure.py:716
-#, fuzzy
 msgid "OpenDocument drawing"
-msgstr "OpenDocument (Pandoc)"
+msgstr "Desenho OpenDocument"
 
 #: lib/configure.py:719
 msgid "Grace"
@@ -32715,9 +32589,8 @@ msgid "LyX Preview"
 msgstr "Previsualização LyX"
 
 #: lib/configure.py:866
-#, fuzzy
 msgid "PDFTEX"
-msgstr "pdf_tex|PDFTEX"
+msgstr "PDFTEX"
 
 #: lib/configure.py:867
 msgid "Program"
@@ -32777,9 +32650,8 @@ msgid "External Material"
 msgstr "Material Externo"
 
 #: lib/examples/Articles:0
-#, fuzzy
 msgid "Computer Algebra Systems"
-msgstr "Usar Sistema de Álgebra Computacional|S"
+msgstr "Sistemas de Álgebra Computacional"
 
 #: lib/examples/Articles:0
 msgid "Feynman Diagrams"
@@ -33048,7 +32920,7 @@ msgstr "Grade Simples"
 #: src/Author.cpp:56
 #, c-format
 msgid "%1$s[[name]] (%2$s[[email]])"
-msgstr "%1$s (%2$s)"
+msgstr "%1$s[[name]] (%2$s[[email]])"
 
 #: src/BiblioInfo.cpp:791 src/BiblioInfo.cpp:841 src/BiblioInfo.cpp:852
 #: src/BiblioInfo.cpp:907 src/BiblioInfo.cpp:911
@@ -33153,6 +33025,9 @@ msgid ""
 "which means that it is probably corrupted.\n"
 "You can find the converted file at %2$s while LyX is running."
 msgstr ""
+"A versão convertida de %1$s para o formato atual do LyX terminou "
+"inesperadamente, o que significa que provavelmente está corrompida.\n"
+"Você pode encontrar o arquivo convertido em %2$s enquanto o LyX está rodando."
 
 #: src/Buffer.cpp:1284 src/Buffer.cpp:1355
 msgid "Document format failure"
@@ -33756,7 +33631,7 @@ msgid "File deleted from disk"
 msgstr "Arquivo excluído do disco"
 
 #: src/Buffer.cpp:5791
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The file\n"
 "  %1$s\n"
@@ -33765,7 +33640,8 @@ msgid ""
 msgstr ""
 "O arquivo\n"
 "  %1$s\n"
-"foi excluído do disco!"
+"foi excluído do disco!\n"
+"Ele será marcado como modificado agora."
 
 #: src/BufferParams.cpp:543
 msgid ""
@@ -34051,7 +33927,7 @@ msgstr "Não há mais insets"
 
 #: src/BufferView.cpp:942
 msgid "Save bookmark"
-msgstr "Salvar indicador"
+msgstr "Salvar marcador"
 
 #: src/BufferView.cpp:1223
 msgid "Document is read-only"
@@ -34317,27 +34193,27 @@ msgstr "nenhum"
 
 #: src/Color.cpp:244
 msgid "black"
-msgstr "preto"
+msgstr "black"
 
 #: src/Color.cpp:245
 msgid "white"
-msgstr "branco"
+msgstr "white"
 
 #: src/Color.cpp:246
 msgid "blue"
-msgstr "azul"
+msgstr "blue"
 
 #: src/Color.cpp:247
 msgid "brown"
-msgstr "marrom"
+msgstr "brown"
 
 #: src/Color.cpp:248
 msgid "cyan"
-msgstr "ciano"
+msgstr "cyan"
 
 #: src/Color.cpp:249
 msgid "darkgray"
-msgstr "cinzaescuro"
+msgstr "darkgray"
 
 #: src/Color.cpp:250
 msgid "gray"
@@ -34345,7 +34221,7 @@ msgstr "cinza"
 
 #: src/Color.cpp:251
 msgid "green"
-msgstr "verde"
+msgstr "green"
 
 #: src/Color.cpp:252
 msgid "lightgray"
@@ -34361,11 +34237,11 @@ msgstr "magenta"
 
 #: src/Color.cpp:255
 msgid "olive"
-msgstr "verdeoliva"
+msgstr "olive"
 
 #: src/Color.cpp:256
 msgid "orange"
-msgstr "laranja"
+msgstr "orange"
 
 #: src/Color.cpp:257
 msgid "pink"
@@ -34373,23 +34249,23 @@ msgstr "rosado"
 
 #: src/Color.cpp:258
 msgid "purple"
-msgstr "púrpura"
+msgstr "purple"
 
 #: src/Color.cpp:259
 msgid "red"
-msgstr "vermelho"
+msgstr "red"
 
 #: src/Color.cpp:260
 msgid "teal"
-msgstr "verdeazulado"
+msgstr "teal"
 
 #: src/Color.cpp:261
 msgid "violet"
-msgstr "violeta"
+msgstr "violet"
 
 #: src/Color.cpp:262
 msgid "yellow"
-msgstr "amarelo"
+msgstr "yellow"
 
 #: src/Color.cpp:263
 msgid "cursor"
@@ -34416,24 +34292,20 @@ msgid "selected text"
 msgstr "texto selecionado"
 
 #: src/Color.cpp:269
-#, fuzzy
 msgid "preedit focus background"
-msgstr "plano de fundo esmaecido de inset"
+msgstr "plano de fundo de pré-edição em foco"
 
 #: src/Color.cpp:270
-#, fuzzy
 msgid "preedit focus text"
-msgstr "texto esmaecido de inset"
+msgstr "texto de pré-edição em foco"
 
 #: src/Color.cpp:271
-#, fuzzy
 msgid "preedit background"
-msgstr "plano de fundo esmaecido de inset"
+msgstr "plano de fundo de pré-edição"
 
 #: src/Color.cpp:272
-#, fuzzy
 msgid "preedit text"
-msgstr "texto esmaecido de inset"
+msgstr "texto de pré-edição"
 
 #: src/Color.cpp:273
 msgid "LaTeX text"
@@ -34520,9 +34392,8 @@ msgid "margin note label"
 msgstr "etiqueta de nota marginal"
 
 #: src/Color.cpp:296
-#, fuzzy
 msgid "nomenclature label"
-msgstr "Nomenclatura"
+msgstr "etiqueta de nomenclatura"
 
 #: src/Color.cpp:297
 msgid "URL label"
@@ -34750,7 +34621,7 @@ msgstr "moldura de regexp"
 
 #: src/Color.cpp:354
 msgid "bookmark"
-msgstr "indicador"
+msgstr "marcador"
 
 #: src/Color.cpp:355
 msgid "inherit"
@@ -35293,9 +35164,8 @@ msgid "Cannot edit file"
 msgstr "Não é possível editar arquivo"
 
 #: src/Format.cpp:736
-#, fuzzy
 msgid "LinkBack files can only be edited on macOS."
-msgstr "Arquivos LinkBack só podem ser editados no Apple Mac OSX."
+msgstr "Arquivos LinkBack só podem ser editados no macOS."
 
 #: src/Format.cpp:749
 #, c-format
@@ -35417,17 +35287,18 @@ msgstr ""
 
 #: src/LaTeXPackages.cpp:88
 msgid "Invalid package list format!"
-msgstr ""
+msgstr "Formato de lista de pacotes inválido!"
 
 #: src/LaTeXPackages.cpp:89
 msgid ""
 "The format of your LaTeX packages list is wrong. Please file a bug report."
 msgstr ""
+"O formato da sua lista de pacotes LaTeX está errado. Por favor abra um "
+"relato de bug."
 
 #: src/LaTeXPackages.cpp:97 src/LaTeXPackages.cpp:103
-#, fuzzy
 msgid "Outdated configuration script detected!"
-msgstr "Não foi possível ler o arquivo de configuração"
+msgstr "Script de configuração desatualizado detectado!"
 
 #: src/LaTeXPackages.cpp:98
 msgid ""
@@ -35435,6 +35306,10 @@ msgid ""
 "The script has been renamed to 'chkconfig.ltx.bak'.\n"
 "If you did not copy the script there by purpose, you can safely delete it."
 msgstr ""
+"Nós detectamos um script 'chkconfig.ltx' desatualizado na sua pasta de "
+"usuário.\n"
+"O script foi renomeado para 'chkconfig.ltx.bak'.\n"
+"Se você não tiver copiado o arquivo para lá de propósito, é seguro excluí-lo."
 
 #: src/LaTeXPackages.cpp:104
 #, c-format
@@ -35443,6 +35318,10 @@ msgid ""
 "(%1$s).\n"
 "Please delete or update this file!"
 msgstr ""
+"Nós detectamos um script 'chkconfig.ltx' desatualizado na sua pasta de "
+"usuário\n"
+"(%1$s).\n"
+"Por favor exclua ou atualize esse arquivo!"
 
 #: src/LyX.cpp:132
 msgid "Could not read configuration file"
@@ -35562,8 +35441,8 @@ msgstr ""
 "Sinal SIGSEGV recebido!\n"
 "Desculpe, você achou um erro no LyX, esperamos que você não tenha perdido "
 "nenhum dado.\n"
-"Por favor, leia as instruções para relato de bugs em 'Ajuda->Introdução' "
-"(Help->Introduction) e envie um relatório sobre o bug, se necessário. "
+"Por favor, leia as instruções para relato de bugs em 'Ajuda-"
+">Introdução' (Help->Introduction) e nos relate o bug, se necessário. "
 "Obrigado!\n"
 "Tchau."
 
@@ -35622,8 +35501,8 @@ msgid ""
 "Failed to create directory. Perhaps wrong -userdir command-line option?\n"
 "Exiting."
 msgstr ""
-"Não foi possível criar pasta. Talvez erro na opção de linha de comando "
-"-userdir?\n"
+"Não foi possível criar pasta. Talvez erro na opção de linha de comando -"
+"userdir?\n"
 "Encerrando."
 
 #: src/LyX.cpp:1182
@@ -35857,11 +35736,11 @@ msgstr "Marque para verificar se os arquivos recentes ainda existem."
 
 #: src/LyXRC.cpp:3219
 msgid ""
-"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 "
-"-n38\" Refer to the ChkTeX documentation."
+"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 -"
+"n38\" Refer to the ChkTeX documentation."
 msgstr ""
-"Defina como rodar o chktex. Exemplo: \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 "
-"-n30 -n38\" Consulte a documentação ChkTeX."
+"Defina como rodar o chktex. Exemplo: \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -"
+"n30 -n38\" Consulte a documentação ChkTeX."
 
 #: src/LyXRC.cpp:3226
 msgid ""
@@ -35909,9 +35788,8 @@ msgid "Make Apple key act as Meta and Control key as Ctrl."
 msgstr "Fazer com que a tecla Apple atue como Meta e Control como Ctrl."
 
 #: src/LyXRC.cpp:3253
-#, fuzzy
 msgid "Use the macOS conventions for cursor movement"
-msgstr "Usar as convenções do Mac OS X para o movimento do cursor"
+msgstr "Usar as convenções do macOS para o movimento do cursor"
 
 #: src/LyXRC.cpp:3257
 msgid ""
@@ -35924,10 +35802,11 @@ msgstr ""
 #: src/LyXRC.cpp:3261
 msgid "Possibility to enforce a particular color scheme (system|dark|light)"
 msgstr ""
+"Possibilidade de forçar um esquema de cores particular (sistema|escuro|claro)"
 
 #: src/LyXRC.cpp:3265
 msgid "Current UI theme if it has a name, otherwise empty"
-msgstr ""
+msgstr "Tema de IU atual se tiver um nome, caso contrário vazio"
 
 #: src/LyXRC.cpp:3269
 msgid ""
@@ -36209,7 +36088,7 @@ msgid ""
 "wrong, override the setting here."
 msgstr ""
 "A métrica DPI (dots per inch) do seu monitor é detectada automaticamente "
-"pelo LyX. Em caso de erro, substitura essa configuração aqui."
+"pelo LyX. Em caso de erro, substitua essa configuração aqui."
 
 #: src/LyXRC.cpp:3474
 msgid "The screen fonts used to display the text while editing."
@@ -36252,8 +36131,8 @@ msgid ""
 "This starts the lyxserver. The pipes get an additional extension \".in\" and "
 "\".out\". Only for advanced users."
 msgstr ""
-"Inicia o lyxserver. Os pipes recebem uma extensão adicional \".in\" e "
-"\".out\". Somente para usuários avançados."
+"Inicia o lyxserver. Os pipes recebem uma extensão adicional \".in\" e \"."
+"out\". Somente para usuários avançados."
 
 #: src/LyXRC.cpp:3507
 msgid "De-select if you don't want the startup banner."
@@ -36453,7 +36332,7 @@ msgstr "[Controle de Alterações] "
 #: src/Text.cpp:2171
 #, c-format
 msgid "Changed by %1$s[[author]] on %2$s[[date]]. "
-msgstr "Alterado por %1$s em %2$s. "
+msgstr "Alterado por %1$s[[author]] em %2$s[[date]]. "
 
 #: src/Text.cpp:2181 src/mathed/InsetMathFont.cpp:214
 #: src/mathed/InsetMathFontOld.cpp:111
@@ -36492,7 +36371,7 @@ msgstr ", Id: "
 
 #: src/Text.cpp:2232
 msgid ", Char: 0x"
-msgstr ", Char: 0x"
+msgstr ", Caractere: 0x"
 
 #: src/Text.cpp:2234
 msgid ", Boundary: "
@@ -36570,9 +36449,8 @@ msgid "Text properties applied: %1$s"
 msgstr "Propriedades de texto aplicadas: %1$s"
 
 #: src/Text.cpp:5977
-#, fuzzy
 msgid "Invalid argument of textstyle-update"
-msgstr "Argumento inválido de master-buffer-forall"
+msgstr "Argumento inválido de textstyle-update"
 
 #: src/Text.cpp:6134
 msgid "Path to thesaurus directory not set!"
@@ -36605,10 +36483,12 @@ msgid ""
 "The layout file %1$s has a version unknown to LyX and could thus not be "
 "converted."
 msgstr ""
+"O arquivo de layout %1$s tem uma versão desconhecida para o LyX e assim não "
+"pôde ser convertido."
 
 #: src/TextClass.cpp:364 src/TextClass.cpp:394
 msgid "Layout Conversion Error"
-msgstr ""
+msgstr "Erro de Conversão de Layout"
 
 #: src/TextClass.cpp:395
 msgid ""
@@ -36616,6 +36496,9 @@ msgid ""
 "not be converted.\n"
 "Please check Document > Settings > Local Layouts!"
 msgstr ""
+"Um layout local deste documento tem uma versão desconhecida para o LyX e "
+"assim não pôde ser convertido.\n"
+"Por favor verifique Documento > Configurações > Layout Local!"
 
 #: src/TextClass.cpp:960
 msgid "Missing File"
@@ -37083,7 +36966,7 @@ msgstr "Não foi possível ler modelo"
 
 #: src/frontends/qt/BulletsModule.cpp:58
 msgid "Standard[[Bullets]]"
-msgstr "Padrão"
+msgstr "Padrão[[Bullets]]"
 
 #: src/frontends/qt/BulletsModule.cpp:60
 msgid "Dings 1"
@@ -37135,12 +37018,11 @@ msgstr "Sem categoria"
 #: src/frontends/qt/ColorsCombo.cpp:186
 #, c-format
 msgid "%1$s (= Default[[color]])"
-msgstr ""
+msgstr "%1$s (= Padrão[[color]])"
 
 #: src/frontends/qt/ColorsCombo.cpp:384
-#, fuzzy
 msgid "Type on the list to filter on color names."
-msgstr "Digite uma sequência de caracteres para filtrar o conteúdo"
+msgstr "Digite na lista para filtrar por nomes de cores."
 
 #: src/frontends/qt/FileDialog.cpp:206
 msgid "Directories"
@@ -37163,22 +37045,22 @@ msgid "Manuals"
 msgstr "Manuais"
 
 #: src/frontends/qt/FindAndReplace.cpp:299
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The end was reached while searching forward.\n"
 "Continue searching from the beginning? (Scope:%1$s)"
 msgstr ""
-"%1$s: o LyX chegou ao fim ao localizar adiante.\n"
-"Continuar a localizar a partir do começo?"
+"O LyX chegou ao fim ao localizar adiante.\n"
+"Continuar a localizar a partir do começo? (Escopo:%1$s)"
 
 #: src/frontends/qt/FindAndReplace.cpp:302
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The beginning was reached while searching backward.\n"
 "Continue searching from the end? (Scope:%1$s)"
 msgstr ""
-"%1$s: o LyX chegou ao começo ao localizar para trás.\n"
-"Continuar a localizar começando pelo fim?"
+"O LyX chegou ao começo ao localizar para trás.\n"
+"Continuar a localizar começando pelo fim? (Escopo:%1$s)"
 
 #: src/frontends/qt/FindAndReplace.cpp:325
 msgid "Advanced search in progress (press ESC to cancel) . . ."
@@ -37202,7 +37084,7 @@ msgstr "Localizar e Substituir Avançado"
 
 #: src/frontends/qt/FindAndReplace.cpp:712
 msgid "Find previous occurrence (Shift+Enter, forwards: Enter)"
-msgstr "Encontrar ocorrência anterior (Shift+Enter, adiante: Enter)"
+msgstr "Localizar ocorrência anterior (Shift+Enter, adiante: Enter)"
 
 #: src/frontends/qt/FindAndReplace.cpp:713
 msgid "< Rep&lace"
@@ -37318,17 +37200,17 @@ msgstr "Compilado do commit git de hash "
 #: src/frontends/qt/GuiAbout.cpp:287
 #, c-format
 msgid "Qt Version (run-time): %1$s on platform %2$s"
-msgstr "Versão Qt (run-time): %1$s na platforma %2$s"
+msgstr "Versão Qt (em tempo de execução): %1$s na platforma %2$s"
 
 #: src/frontends/qt/GuiAbout.cpp:292
 #, c-format
 msgid "Qt Version (compile-time): %1$s"
-msgstr "Qt Version (compile-time): %1$s"
+msgstr "Versão Qt (em tempo de compilação): %1$s"
 
 #: src/frontends/qt/GuiAbout.cpp:297
 #, c-format
 msgid "OS Version (run-time): %1$s"
-msgstr "Versão do SO (run-time): %1$s"
+msgstr "Versão do SO (em tempo de execução): %1$s"
 
 #: src/frontends/qt/GuiAbout.cpp:303
 #, c-format
@@ -37338,7 +37220,7 @@ msgstr "Python detectado: %1$s"
 #: src/frontends/qt/GuiAbout.cpp:308
 #, c-format
 msgid "Draw strategy: %1$s"
-msgstr ""
+msgstr "Estratégia de desenho: %1$s"
 
 #: src/frontends/qt/GuiAbout.cpp:345
 msgid "About LyX"
@@ -37378,9 +37260,8 @@ msgid "Open"
 msgstr "Abrir"
 
 #: src/frontends/qt/GuiApplication.cpp:785
-#, fuzzy
 msgid "Select Color"
-msgstr "&Restaurar Cor"
+msgstr "Selecionar Cor"
 
 #: src/frontends/qt/GuiApplication.cpp:786
 msgid "Paragraph[[Sectioning]]"
@@ -37459,12 +37340,11 @@ msgstr ""
 
 #: src/frontends/qt/GuiApplication.cpp:1814
 msgid "Exiting."
-msgstr "Encerrando."
+msgstr "Saindo."
 
 #: src/frontends/qt/GuiApplication.cpp:1816
-#, fuzzy
 msgid "Cancelled"
-msgstr "Cancelado."
+msgstr "Cancelado"
 
 #: src/frontends/qt/GuiApplication.cpp:1915
 #, c-format
@@ -37510,17 +37390,16 @@ msgid "Unknown function."
 msgstr "Função desconhecida."
 
 #: src/frontends/qt/GuiApplication.cpp:2785
-#, fuzzy
 msgid "partial draw"
-msgstr "partial"
+msgstr "desenho parcial"
 
 #: src/frontends/qt/GuiApplication.cpp:2788
 msgid "partial draw on backing store"
-msgstr ""
+msgstr "desenho parcial no armazenamento auxiliar"
 
 #: src/frontends/qt/GuiApplication.cpp:2791
 msgid "full draw"
-msgstr ""
+msgstr "desenho completo"
 
 #: src/frontends/qt/GuiApplication.cpp:3077
 msgid "The current document was closed."
@@ -37603,12 +37482,11 @@ msgid "Author &Names:"
 msgstr "Nomes dos Autores:"
 
 #: src/frontends/qt/GuiBibitem.cpp:61
-#, fuzzy
 msgid ""
 "Insert the author name(s) for the author-number reference here. If you use "
 "an abbreviated list (with `et al.'), the full list can go below."
 msgstr ""
-"Insira o(s) nome(s) do(s) autor(es) para a referência ano-autor aqui. Se "
+"Insira aqui o(s) nome(s) do(s) autor(es) para a referência autor-número. Se "
 "você usar uma lista abreviada (com `et al.'), a lista completa pode entrar "
 "abaixo."
 
@@ -37617,7 +37495,7 @@ msgid ""
 "Insert the author name(s) for the author-year reference here. If you use an "
 "abbreviated list (with `et al.'), the full list can go below."
 msgstr ""
-"Insira o(s) nome(s) do(s) autor(es) para a referência ano-autor aqui. Se "
+"Insira aqui o(s) nome(s) do(s) autor(es) para a referência autor-ano. Se "
 "você usar uma lista abreviada (com `et al.'), a lista completa pode entrar "
 "abaixo."
 
@@ -37659,7 +37537,7 @@ msgstr "Codificação do Documento"
 
 #: src/frontends/qt/GuiBibtex.cpp:421
 msgid "&Make Absolute"
-msgstr ""
+msgstr "Tornar Absoluto"
 
 #: src/frontends/qt/GuiBibtex.cpp:441
 msgid "General Encoding"
@@ -37819,9 +37697,9 @@ msgid "No"
 msgstr "Não"
 
 #: src/frontends/qt/GuiBranches.cpp:189
-#, fuzzy, c-format
+#, c-format
 msgid "A branch with the name \"%1$s\" already exists."
-msgstr "Já existe um grupo de gráficos com o nome '%1$s'."
+msgstr "Já existe um ramo com o nome '%1$s'."
 
 #: src/frontends/qt/GuiBranches.cpp:246
 msgid "Enter new branch name"
@@ -38008,7 +37886,7 @@ msgid ""
 "Hit Ctrl-Enter to add and close the dialog."
 msgstr ""
 "Todas as referências disponíveis para citação.\n"
-"Para incluir a selecionada, pressione Incluir, tecle Enter ou dê duplo "
+"Para incluir a selecionada, pressione Incluir, tecle Enter ou faça duplo "
 "clique.\n"
 "Tecle Ctrl-Enter para incluir e fechar a caixa de diálogo."
 
@@ -38152,19 +38030,19 @@ msgstr "Contadores"
 
 #: src/frontends/qt/GuiDelimiter.cpp:59
 msgid "big[[delimiter size]]"
-msgstr "big"
+msgstr "big[[delimiter size]]"
 
 #: src/frontends/qt/GuiDelimiter.cpp:60
 msgid "Big[[delimiter size]]"
-msgstr "Big"
+msgstr "Big[[delimiter size]]"
 
 #: src/frontends/qt/GuiDelimiter.cpp:61
 msgid "bigg[[delimiter size]]"
-msgstr "bigg"
+msgstr "bigg[[delimiter size]]"
 
 #: src/frontends/qt/GuiDelimiter.cpp:62
 msgid "Bigg[[delimiter size]]"
-msgstr "Bigg"
+msgstr "Bigg[[delimiter size]]"
 
 #: src/frontends/qt/GuiDelimiter.cpp:211
 msgid "Math Delimiter"
@@ -38472,9 +38350,8 @@ msgid "Page Margins"
 msgstr "Margens de Página"
 
 #: src/frontends/qt/GuiDocument.cpp:1426
-#, fuzzy
 msgid "Double-click on an item to change its color"
-msgstr "Clique para mudar a cor"
+msgstr "Faça duplo clique em um item para mudar sua cor"
 
 #: src/frontends/qt/GuiDocument.cpp:1455
 msgid "Numbered"
@@ -38528,23 +38405,23 @@ msgstr "Opções Matemáticas"
 
 #: src/frontends/qt/GuiDocument.cpp:1711
 msgid "Cleveref and varioref"
-msgstr ""
+msgstr "Cleveref e varioref"
 
 #: src/frontends/qt/GuiDocument.cpp:1712
 msgid "Prettyref (unlocalized) and varioref"
-msgstr ""
+msgstr "Prettyref (sem localização) e varioref"
 
 #: src/frontends/qt/GuiDocument.cpp:1713
 msgid "Prettyref and varioref"
-msgstr ""
+msgstr "Prettyref e varioref"
 
 #: src/frontends/qt/GuiDocument.cpp:1714
 msgid "Refstyle and varioref"
-msgstr ""
+msgstr "Refstyle e varioref"
 
 #: src/frontends/qt/GuiDocument.cpp:1715
 msgid "Zref-clever and zref-vario"
-msgstr ""
+msgstr "Zref-clever e zref-vario"
 
 #: src/frontends/qt/GuiDocument.cpp:1732 src/frontends/qt/GuiDocument.cpp:3092
 #, c-format
@@ -38643,14 +38520,12 @@ msgid "&Switch Back"
 msgstr "&Voltar"
 
 #: src/frontends/qt/GuiDocument.cpp:2043
-#, fuzzy
 msgid "&Outer:"
-msgstr "E&xterior:"
+msgstr "Exterior:"
 
 #: src/frontends/qt/GuiDocument.cpp:2047
-#, fuzzy
 msgid "&Right:"
-msgstr "À direita"
+msgstr "&Direita:"
 
 #: src/frontends/qt/GuiDocument.cpp:2048
 msgid "&Left:"
@@ -38960,25 +38835,25 @@ msgid "<b>Note:</b> Some requirements for this module are missing!"
 msgstr "<b>Nota:</b> Alguns requisitos para esse módulo estão ausentes!"
 
 #: src/frontends/qt/GuiDocument.cpp:5662
-#, fuzzy
 msgid "Color naming failed"
-msgstr "Falha ao renomear"
+msgstr "Falha ao nomear cor"
 
 #: src/frontends/qt/GuiDocument.cpp:5663
-#, fuzzy, c-format
+#, c-format
 msgid "The color name `%1$s' is already taken."
-msgstr "O idioma %1$s somente é suportado pelo Babel."
+msgstr "O nome de cor `%1$s' já está em uso."
 
 #: src/frontends/qt/GuiDocument.cpp:5724
-#, fuzzy
 msgid "Enter new color name"
-msgstr "Digite o novo nome do ramo"
+msgstr "Digite o novo nome de cor"
 
 #: src/frontends/qt/GuiDocument.cpp:5732
 msgid ""
 "The color could not be renamed since the new name consists of non-ASCII "
 "characters or blanks."
 msgstr ""
+"A cor não pôde ser renomeada porque o novo nome consiste de caracteres não-"
+"ASCII ou brancos."
 
 #: src/frontends/qt/GuiERT.h:33
 msgid "TeX Mode Inset Settings"
@@ -39141,7 +39016,7 @@ msgstr "mm"
 
 #: src/frontends/qt/GuiGraphics.cpp:510 src/support/lengthcommon.cpp:41
 msgid "in[[unit of measure]]"
-msgstr "in"
+msgstr "in[[unit of measure]]"
 
 #: src/frontends/qt/GuiGraphics.cpp:824
 msgid "Select graphics file"
@@ -39842,107 +39717,94 @@ msgid "Screen Fonts"
 msgstr "Fontes de Tela"
 
 #: src/frontends/qt/GuiPrefs.cpp:1426
-#, fuzzy
 msgid "Export a color theme"
-msgstr "Exportação cancelada"
+msgstr "Exportar um esquema de cores"
 
 #: src/frontends/qt/GuiPrefs.cpp:1460
-#, fuzzy
 msgid "Enter the name of the color theme."
-msgstr "Digite o nome do documento mestre padrão"
+msgstr "Digite o nome do tema de cores."
 
 #: src/frontends/qt/GuiPrefs.cpp:1461
-#, fuzzy
 msgid "Enter the name of the new color theme to save."
-msgstr "Digite o nome do documento mestre padrão"
+msgstr "Digite o nome do novo tema de cores para salvar."
 
 #: src/frontends/qt/GuiPrefs.cpp:1465
-#, fuzzy
 msgid "Name the color theme"
-msgstr "Nome da conferência"
+msgstr "Nomeie o tema de cores"
 
 #: src/frontends/qt/GuiPrefs.cpp:1467
 msgid "New theme name"
-msgstr ""
+msgstr "Novo nome de tema"
 
 #: src/frontends/qt/GuiPrefs.cpp:1489
 msgid "A user color theme with the same name exists."
-msgstr ""
+msgstr "Já existe um tema de cores de usuário com o mesmo nome."
 
 #: src/frontends/qt/GuiPrefs.cpp:1490
-#, fuzzy
 msgid "Do you want to overwrite the theme?"
-msgstr "Arquivo %1$s já existe, gostaria de sobrescrevê-lo?"
+msgstr "Deseja sobrescrever o tema?"
 
 #: src/frontends/qt/GuiPrefs.cpp:1533
 msgid "Import a color theme"
-msgstr ""
+msgstr "Importar um tema de cores"
 
 #: src/frontends/qt/GuiPrefs.cpp:1657
-#, fuzzy
 msgid "Select a user theme"
-msgstr "Selecionar documento mestre"
+msgstr "Selecionar um tema de usuário"
 
 #: src/frontends/qt/GuiPrefs.cpp:1658
 msgid "Please select a user theme to remove from the \"Themes\" list menu."
 msgstr ""
+"Por favor escolha um tema de usuário para remover da lista do menu \"Temas\"."
 
 #: src/frontends/qt/GuiPrefs.cpp:1670
 msgid "Not a user theme"
-msgstr ""
+msgstr "Não é um tema de usuário"
 
 #: src/frontends/qt/GuiPrefs.cpp:1671
-#, fuzzy
 msgid "The selected theme is a system theme. It cannot be removed."
-msgstr "O índice padrão não pode ser removido."
+msgstr "O tema selecionado é um tema de sistema. Não pode ser removido."
 
 #: src/frontends/qt/GuiPrefs.cpp:1681
 msgid "Confirm the removal"
-msgstr ""
+msgstr "Confirmar a remoção"
 
 #: src/frontends/qt/GuiPrefs.cpp:1682
 #, c-format
 msgid "Do you really want to remove the theme \"%1$s\"?"
-msgstr ""
+msgstr "Deseja realmente remover o tema \"%1$s\"?"
 
 #: src/frontends/qt/GuiPrefs.cpp:1820
-#, fuzzy
 msgid "&Export..."
-msgstr "Exportando ..."
+msgstr "&Exportar..."
 
 #: src/frontends/qt/GuiPrefs.cpp:1821
-#, fuzzy
 msgid "&Import..."
-msgstr "Importar|I"
+msgstr "&Importar..."
 
 #: src/frontends/qt/GuiPrefs.cpp:1851
-#, fuzzy
 msgid "Click here to change the color in the light mode"
-msgstr "Clique para mudar a cor"
+msgstr "Clique aqui para mudar a cor no modo claro"
 
 #: src/frontends/qt/GuiPrefs.cpp:1853
-#, fuzzy
 msgid "Click here to change the color in the dark mode"
-msgstr "Clique para mudar a cor"
+msgstr "Clique aqui para mudar a cor no modo escuro"
 
 #: src/frontends/qt/GuiPrefs.cpp:2025
-#, fuzzy
 msgid "Such a color is not found"
-msgstr "A sequência alfanumérica buscada não foi localizada!"
+msgstr "Tal cor não foi localizada"
 
 #: src/frontends/qt/GuiPrefs.cpp:2094
 msgid "No[[bookmarks]]"
 msgstr "Não[[bookmarks]]"
 
 #: src/frontends/qt/GuiPrefs.cpp:2095
-#, fuzzy
 msgid "Inline"
-msgstr "Inline|l"
+msgstr "Inline"
 
 #: src/frontends/qt/GuiPrefs.cpp:2096
-#, fuzzy
 msgid "In Margin"
-msgstr "Margem"
+msgstr "Na Margem"
 
 #: src/frontends/qt/GuiPrefs.cpp:2188
 msgid "Paths"
@@ -40076,14 +39938,12 @@ msgid "Oxygen"
 msgstr "Oxygen"
 
 #: src/frontends/qt/GuiPrefs.cpp:3442
-#, fuzzy
 msgid "Light Mode"
-msgstr "MovimentoCavalo"
+msgstr "Modo Claro"
 
 #: src/frontends/qt/GuiPrefs.cpp:3443
-#, fuzzy
 msgid "Dark Mode"
-msgstr "Modo de Página PDF"
+msgstr "Modo Escuro"
 
 #: src/frontends/qt/GuiPrefs.cpp:3471
 msgid "Restart needed"
@@ -40228,24 +40088,23 @@ msgstr "Padrão[[guiname]]"
 
 #: src/frontends/qt/GuiPrefs.h:381
 msgid "Monochrome[[sortkey]]"
-msgstr ""
+msgstr "Monocromático[[sortkey]]"
 
 #: src/frontends/qt/GuiPrefs.h:381
 msgid "Monochrome[[guiname]]"
-msgstr ""
+msgstr "Monocromático[[guiname]]"
 
 #: src/frontends/qt/GuiPrefs.h:382
 msgid "Solarized[[sortkey]]"
-msgstr ""
+msgstr "Solarized[[sortkey]]"
 
 #: src/frontends/qt/GuiPrefs.h:382
 msgid "Solarized[[guiname]]"
-msgstr ""
+msgstr "Solarized[[guiname]]"
 
 #: src/frontends/qt/GuiPrefs.h:386
-#, fuzzy
 msgid "Light"
-msgstr "À direita"
+msgstr "Claro"
 
 #: src/frontends/qt/GuiPrefs.h:386
 msgid "Dark"
@@ -40256,14 +40115,12 @@ msgid "Object/Element"
 msgstr "Objeto/Elemento"
 
 #: src/frontends/qt/GuiPrintNomencl.cpp:45
-#, fuzzy
 msgid "Longest label width (guessed)"
-msgstr "Largura da etiqueta mais longa"
+msgstr "Largura mais longa de etiqueta (adivinhada)"
 
 #: src/frontends/qt/GuiPrintNomencl.cpp:47
-#, fuzzy
 msgid "Longest label width (set)"
-msgstr "Largura da etiqueta mais longa"
+msgstr "Largura mais longa de etiqueta (configurada)"
 
 #: src/frontends/qt/GuiPrintNomencl.h:40
 msgid "Nomenclature List Settings"
@@ -40325,41 +40182,40 @@ msgstr "Alfabeticamente (diferenciando maiúsculas/minúsculas)"
 
 #: src/frontends/qt/GuiRef.cpp:80
 msgid "list (1 and 2)"
-msgstr ""
+msgstr "lista (1 e 2)"
 
 #: src/frontends/qt/GuiRef.cpp:81
 msgid "range (1 to 2)"
-msgstr ""
+msgstr "intervalo (1 a 2)"
 
 #: src/frontends/qt/GuiRef.cpp:84
 msgid "Update the label list"
 msgstr "Atualizar a lista de etiquetas"
 
 #: src/frontends/qt/GuiRef.cpp:241
-#, fuzzy
 msgid "Unsupported setting!"
-msgstr "Inclusão Não-suportada"
+msgstr "Configuração não suportada!"
 
 #: src/frontends/qt/GuiRef.cpp:242
 msgid "The reference type you selected allows for maximally two target labels."
 msgstr ""
+"O tipo de referência que você escolheu permite no máximo duas etiquetas alvo."
 
 #: src/frontends/qt/GuiRef.cpp:462
 msgid "Label creation error!"
-msgstr ""
+msgstr "Erro de criação de etiqueta!"
 
 #: src/frontends/qt/GuiRef.cpp:463
-#, fuzzy
 msgid ""
 "Could not auto-generate label for this target.\n"
 "Please insert a label manually."
 msgstr ""
-"Selecione uma etiqueta da lista acima ou digite uma etiqueta manualmente"
+"Não foi possível gerar uma etiqueta para este alvo automaticamente.\n"
+"Por favor insira uma etiqueta manualmente."
 
 #: src/frontends/qt/GuiRef.cpp:557
-#, fuzzy
 msgid "Existing Labels"
-msgstr "Etiqueta de Equação|L"
+msgstr "Etiquetas Existentes"
 
 #: src/frontends/qt/GuiRef.cpp:595
 msgid "page <page>"
@@ -40378,25 +40234,21 @@ msgid "<No prefix>"
 msgstr "<Sem prefixo>"
 
 #: src/frontends/qt/GuiRef.cpp:999
-#, fuzzy
 msgid "Available &Targets:"
-msgstr "Etiquetas Disponíveis:"
+msgstr "&Alvos Disponíveis:"
 
 #: src/frontends/qt/GuiRef.cpp:1000
 msgid "All available targets"
 msgstr "Todos os alvos disponíveis"
 
 #: src/frontends/qt/GuiRef.cpp:1001
-#, fuzzy
 msgid "Enter string to filter the list of available targets"
 msgstr ""
-"Digite uma sequência alfanumérica para filtrar a lista de etiquetas "
-"disponíveis"
+"Digite uma sequência alfanumérica para filtrar a lista de alvos disponíveis"
 
 #: src/frontends/qt/GuiRef.cpp:1097
-#, fuzzy
 msgid "Unknown[[ref target]]"
-msgstr "Argumento Desconhecido"
+msgstr "Desconhecido[[ref target]]"
 
 #: src/frontends/qt/GuiSearch.cpp:200
 msgid "Ex&pand"
@@ -40797,7 +40649,7 @@ msgstr "Símbolos"
 
 #: src/frontends/qt/GuiTabular.cpp:64
 msgid "Adjust the horizontal overhang of the coloring here if needed."
-msgstr ""
+msgstr "Ajuste o beiral horizontal da coloração aqui se necessário."
 
 #: src/frontends/qt/GuiTabular.h:48
 msgid "Tabular Settings"
@@ -40956,9 +40808,8 @@ msgid "Conversion cancelled while previewing format: %1$s"
 msgstr "Conversão cancelada ao previsualizar formato: %1$s"
 
 #: src/frontends/qt/GuiView.cpp:1271
-#, fuzzy
 msgid "None[[color]]"
-msgstr "Nenhuma cor"
+msgstr "Nenhuma[[color]]"
 
 #: src/frontends/qt/GuiView.cpp:1272
 msgid "(Without)[[color]]"
@@ -40966,7 +40817,7 @@ msgstr "(Sem)[[color]]"
 
 #: src/frontends/qt/GuiView.cpp:1420
 msgid "Exit LyX"
-msgstr "Encerrar o LyX"
+msgstr "Sair do LyX"
 
 #: src/frontends/qt/GuiView.cpp:1421
 msgid "LyX could not be closed because documents are being processed by LyX."
@@ -41486,7 +41337,7 @@ msgstr "Exportando ..."
 
 #: src/frontends/qt/GuiView.cpp:4717
 msgid "Preparing externally referenced file ..."
-msgstr ""
+msgstr "Preparando arquivo referenciado externamente ..."
 
 #: src/frontends/qt/GuiView.cpp:4739
 msgid "Previewing ..."
@@ -41583,7 +41434,7 @@ msgstr "Previsualização de Código"
 
 #: src/frontends/qt/GuiViewSource.cpp:470
 msgid "%1[[preview format name]] Preview"
-msgstr "Previsualização %1"
+msgstr "%1[[preview format name]] Previsualização"
 
 #: src/frontends/qt/GuiWorkArea.cpp:1530
 msgid "Close File"
@@ -41606,30 +41457,28 @@ msgid "&Close Tab"
 msgstr "Fechar Aba"
 
 #: src/frontends/qt/GuiWorkArea.cpp:2219
-#, fuzzy
 msgid "Close &Other Tabs"
-msgstr "Fechar Aba"
+msgstr "Fechar &Outras Abas"
 
 #: src/frontends/qt/GuiWorkArea.cpp:2221
 msgid "Close Tabs to the &Right"
-msgstr ""
+msgstr "Fechar Abas à &Direita"
 
 #: src/frontends/qt/GuiWorkArea.cpp:2223
 msgid "Close Tabs to the &Left"
-msgstr ""
+msgstr "Fechar Abas à &Esquerda"
 
 #: src/frontends/qt/GuiWorkArea.cpp:2228
 msgid "Move Tab to &Start"
-msgstr ""
+msgstr "Mover Aba para &Fim"
 
 #: src/frontends/qt/GuiWorkArea.cpp:2230
 msgid "Move Tab to &End"
-msgstr ""
+msgstr "Mover Aba para &Início"
 
 #: src/frontends/qt/GuiWorkArea.cpp:2235
-#, fuzzy
 msgid "Open Enclosing &Directory"
-msgstr "Abrir Pasta"
+msgstr "Abrir Pasta do Documento"
 
 #: src/frontends/qt/GuiWorkArea.cpp:2280
 msgid "<b>The file %1 changed on disk.</b>"
@@ -41674,24 +41523,20 @@ msgid "More Spelling Suggestions"
 msgstr "Mais Sugestões de Ortografia"
 
 #: src/frontends/qt/Menus.cpp:960
-#, fuzzy
 msgid "Add to personal dictionary|r"
-msgstr "Adicionar ao dicionário particular|n"
+msgstr "Adicionar ao dicionário particular"
 
 #: src/frontends/qt/Menus.cpp:962
-#, fuzzy
 msgid "Ignore this occurrence|o"
-msgstr "Ignorar esta ocorrência"
+msgstr "Ignorar esta ocorrência|o"
 
 #: src/frontends/qt/Menus.cpp:964
-#, fuzzy
 msgid "Ignore all for this session|t"
-msgstr "Ignorar todas por toda esta sessão"
+msgstr "Ignorar todas por toda esta sessão|s"
 
 #: src/frontends/qt/Menus.cpp:966
-#, fuzzy
 msgid "Ignore all in this document|u"
-msgstr "Ignorar todas neste documento"
+msgstr "Ignorar todas neste documento|d"
 
 #: src/frontends/qt/Menus.cpp:974
 msgid "Remove from personal dictionary|r"
@@ -41702,7 +41547,6 @@ msgid "Remove from document dictionary|r"
 msgstr "Excluir do dicionário do documento|x"
 
 #: src/frontends/qt/Menus.cpp:1011
-#, fuzzy
 msgid "Switch Language...|w"
 msgstr "Alternar Idioma..."
 
@@ -41724,7 +41568,7 @@ msgstr "(Nenhum Documento Aberto)"
 
 #: src/frontends/qt/Menus.cpp:1168
 msgid "(No Bookmarks Saved Yet)"
-msgstr "(Nenhum Indicador Salvo Ainda)"
+msgstr "(Nenhum Marcador Salvo Ainda)"
 
 #: src/frontends/qt/Menus.cpp:1208
 msgid "View (Other Formats)|F"
@@ -41865,11 +41709,11 @@ msgstr "Usar aspas dinâmicas (%1$s)|d"
 
 #: src/frontends/qt/Menus.cpp:2056
 msgid "dynamic[[Quotes]]"
-msgstr "dinâmicas"
+msgstr "dinâmicas[[Quotes]]"
 
 #: src/frontends/qt/Menus.cpp:2056 src/frontends/qt/Menus.cpp:2066
 msgid "static[[Quotes]]"
-msgstr "estáticas"
+msgstr "estáticas[[Quotes]]"
 
 #: src/frontends/qt/Menus.cpp:2058
 #, c-format
@@ -42066,7 +41910,7 @@ msgstr "O script `%1$s' falhou."
 
 #: src/insets/Inset.cpp:89
 msgid "Bibliography Entry"
-msgstr "Entrada de Bibliografia"
+msgstr "Entrada Bibliográfica"
 
 #: src/insets/Inset.cpp:95
 msgid "Float"
@@ -42111,7 +41955,7 @@ msgid ""
 "The %1$s[[BibTeX/Biblatex]] inset includes %2$s databases.\n"
 "If you proceed, all of them will be opened."
 msgstr ""
-"O inset %1$s inclui %2$s bases de dados.\n"
+"O inset %1$s[[BibTeX/Biblatex]] inclui %2$s bases de dados.\n"
 "Se continuar, todas serão abertas."
 
 #: src/insets/InsetBibtex.cpp:149
@@ -42821,7 +42665,7 @@ msgstr "Nenhum formato curto de data (idioma desconhecido)!"
 
 #: src/insets/InsetInfo.cpp:233
 msgid "Please select a valid type!"
-msgstr "Por favor selecione um tipo válido!"
+msgstr "Por favor escolha um tipo válido!"
 
 #: src/insets/InsetInfo.cpp:273
 msgid "File name (with extension)"
@@ -43467,12 +43311,12 @@ msgstr "vphantom"
 #: src/insets/InsetQuotes.cpp:521
 #, c-format
 msgid "%1$souter%2$s and %3$sinner%4$s[[quotation marks]]"
-msgstr "%1$sexterna%2$s e %3$sinterna%4$s"
+msgstr "%1$sexterna%2$s e %3$sinterna%4$s[[quotation marks]]"
 
 #: src/insets/InsetQuotes.cpp:531
 #, c-format
 msgid "%1$s[[quot. mark description]] (language default)"
-msgstr "%1$s (padrão do idioma)"
+msgstr "%1$s[[quot. mark description]] (padrão do idioma)"
 
 #: src/insets/InsetQuotes.cpp:544
 #, c-format
@@ -43487,22 +43331,21 @@ msgstr "texto%1$s"
 #: src/insets/InsetRef.cpp:435 src/insets/InsetRef.cpp:609
 #: src/insets/InsetRef.cpp:769 src/insets/InsetRef.cpp:793
 msgid "[[reference 1]] and [[reference2]]"
-msgstr ""
+msgstr "[[reference 1]] e [[reference2]]"
 
 #: src/insets/InsetRef.cpp:437 src/insets/InsetRef.cpp:611
 #: src/insets/InsetRef.cpp:771 src/insets/InsetRef.cpp:795
 msgid "[[reference 1, ...]], and [[reference n]]"
-msgstr ""
+msgstr "[[reference 1, ...]], e [[reference n]]"
 
 #: src/insets/InsetRef.cpp:439 src/insets/InsetRef.cpp:613
 #: src/insets/InsetRef.cpp:773 src/insets/InsetRef.cpp:797
 msgid "[[reference 1]], [[reference2, ...]]"
-msgstr ""
+msgstr "[[reference 1]], [[reference2, ...]]"
 
 #: src/insets/InsetRef.cpp:454
-#, fuzzy
 msgid "Invalid label!"
-msgstr "Nome de arquivo inválido"
+msgstr "Etiqueta inválida!"
 
 #: src/insets/InsetRef.cpp:455
 #, c-format
@@ -43511,10 +43354,13 @@ msgid ""
 "formatted references with prettyref.\n"
 "You will most likely run into a LaTeX error."
 msgstr ""
+"A etiqueta `%1$s' não tem um prefixo (p.ex., `sec:'), que é necessário para "
+"referências formatadas com prettyref.\n"
+"Você provavelmente vai se deparar com um erro LaTeX."
 
 #: src/insets/InsetRef.cpp:735
 msgid "elsewhere"
-msgstr ""
+msgstr "outro lugar"
 
 #: src/insets/InsetRef.cpp:1052
 msgid "Ref"
@@ -43529,14 +43375,12 @@ msgid "Page Number"
 msgstr "Número de Página"
 
 #: src/insets/InsetRef.cpp:1055 src/mathed/InsetMathRef.cpp:412
-#, fuzzy
 msgid "Prefixed Page Number"
-msgstr "Número Textual de Página"
+msgstr "Número de Página Prefixado"
 
 #: src/insets/InsetRef.cpp:1055
-#, fuzzy
 msgid "PrefPage"
-msgstr "Prefácio"
+msgstr "PrefPage"
 
 #: src/insets/InsetRef.cpp:1056 src/mathed/InsetMathRef.cpp:413
 msgid "Textual Page Number"
@@ -43544,7 +43388,7 @@ msgstr "Número Textual de Página"
 
 #: src/insets/InsetRef.cpp:1056
 msgid "TextPage"
-msgstr "PáginaTextual"
+msgstr "PáginaTexto"
 
 #: src/insets/InsetRef.cpp:1057 src/mathed/InsetMathRef.cpp:414
 msgid "Standard+Textual Page"
@@ -43575,9 +43419,8 @@ msgid "Label Only"
 msgstr "Somente Etiqueta"
 
 #: src/insets/InsetRef.cpp:1153
-#, fuzzy
 msgid "Unknown external file!"
-msgstr "Selecione arquivo externo"
+msgstr "Arquivo externo desconhecido!"
 
 #: src/insets/InsetRef.cpp:1154
 #, c-format
@@ -43586,6 +43429,9 @@ msgid ""
 "(`%2$s')\n"
 "which could not be found. Output will be broken!"
 msgstr ""
+"A etiqueta `%1$s' se refere a um arquivo externo\n"
+"(`%2$s')\n"
+"que não pôde ser encontrado. A saída estará quebrada!"
 
 #: src/insets/InsetScript.cpp:327
 msgid "subscript"
@@ -44014,7 +43860,7 @@ msgstr "Não é possível aplicar %1$s aqui."
 
 #: src/mathed/InsetMathRef.cpp:409
 msgid "Standard[[mathref]]"
-msgstr "Padrão"
+msgstr "Padrão[[mathref]]"
 
 #: src/mathed/InsetMathRef.cpp:409
 msgid "Ref: "
@@ -44029,9 +43875,8 @@ msgid "Page: "
 msgstr "Página: "
 
 #: src/mathed/InsetMathRef.cpp:412
-#, fuzzy
 msgid "PrefPage: "
-msgstr "Prefácio:"
+msgstr "PrefPage: "
 
 #: src/mathed/InsetMathRef.cpp:413
 msgid "TextPage: "
@@ -44394,7 +44239,7 @@ msgstr "Exceção Fatal!"
 
 #: src/support/lengthcommon.cpp:40
 msgid "cc[[unit of measure]]"
-msgstr "cc"
+msgstr "cc[[unit of measure]]"
 
 #: src/support/lengthcommon.cpp:40
 msgid "dd"
@@ -44410,7 +44255,7 @@ msgstr "ex"
 
 #: src/support/lengthcommon.cpp:41
 msgid "mu[[unit of measure]]"
-msgstr "mu"
+msgstr "mu[[unit of measure]]"
 
 #: src/support/lengthcommon.cpp:41
 msgid "pc"
@@ -46285,8 +46130,8 @@ msgstr "Usuário desconhecido"
 
 #~ msgid "Extension of printer program output file. Usually \".ps\"."
 #~ msgstr ""
-#~ "Extensão do arquivo de saída do programa de impressão. Normalmente "
-#~ "\".ps\"."
+#~ "Extensão do arquivo de saída do programa de impressão. Normalmente \"."
+#~ "ps\"."
 
 #~ msgid "The option to print only odd pages."
 #~ msgstr "A opção para imprimir apenas páginas ímpares."
@@ -47388,8 +47233,8 @@ msgstr "Usuário desconhecido"
 #~ msgid ""
 #~ "Specify an alternate personal dictionary file. E.g. \".ispell_english\"."
 #~ msgstr ""
-#~ "Especificar um ficheiro de dicionário pessoal alternativo. Ex "
-#~ "\".ispell_english\"."
+#~ "Especificar um ficheiro de dicionário pessoal alternativo. Ex \"."
+#~ "ispell_english\"."
 
 #~ msgid "What command runs the spellchecker?"
 #~ msgstr "Que comando corre o verificador ortográfico?"
