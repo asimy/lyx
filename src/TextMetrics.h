@@ -83,6 +83,9 @@ public:
 	ParagraphMetrics const & parMetrics(pit_type pit) const;
 	/// Reset the metrics of paragraph \c pit to an empty one.
 	ParagraphMetrics & resetParMetrics(pit_type pit);
+	/// Set position of paragraph metrics and of contained flowing
+	/// paragraphs.
+	void setPositionRecursive(ParagraphMetrics & pm, int position) const;
 
 	///
 	void newParMetricsDown();

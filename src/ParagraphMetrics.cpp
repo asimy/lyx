@@ -58,6 +58,13 @@ void ParagraphMetrics::reset(Paragraph const & par)
 
 int ParagraphMetrics::position() const
 {
+	if (!hasPosition()) {
+		if (rows_.empty())
+			LYXERR0("NO POSITION -- NO ROWS");
+		else
+			LYXERR0("NO POSITION" << _v_(rows_.front()));
+	}
+
 	LASSERT(hasPosition(), return pm_npos);
 	return position_;
 }

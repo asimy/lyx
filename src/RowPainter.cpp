@@ -617,13 +617,11 @@ void RowPainter::paintElement(Row::Element const & e) const
 
 	case Row::INSETROW: {
 		if (e.irow.first()) {
-			TextMetrics & instm = pi_.base.bv->textMetrics(e.inset->getText(0));
-			// remember the vertical position of the flowing paragraph.
-			instm.parMetrics(0).setPosition(yo_);
 			if (pi_.pain.isNull()) {
 				// cache positions in the flowing paragraph.
 				e.inset->draw(pi_, x_, yo_);
 			} else {
+				TextMetrics & instm = pi_.base.bv->textMetrics(e.inset->getText(0));
 				// setup selection
 				instm.setSelectionAndMargins(0);
 				// and spellchecking marks

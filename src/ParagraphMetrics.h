@@ -82,6 +82,11 @@ public:
 
 	/// The vertical position of the baseline of the first line of the paragraph
 	int position() const;
+	/** Set vertical position of the baseline of the first line of the
+	 * paragraph. Note that it is probably better to use
+	 * TextMetrics::setPosition, which also sets the position of
+	 * enclosed flowing insets' paragraphs.
+	 */
 	void setPosition(int position);
 	/// Set position to unknown
 	void resetPosition();

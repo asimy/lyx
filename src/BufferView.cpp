@@ -3394,7 +3394,7 @@ bool BufferView::singleParUpdate()
 	// may have to update it. See ticket #11601 for an example where
 	// the height does not change but the ascent does.
 	if (pm.hasPosition())
-		pm.setPosition(pm.position() - old_dim.ascent() + pm.ascent());
+		tm.setPositionRecursive(pm, pm.position() - old_dim.ascent() + pm.ascent());
 	else
 		LYXERR0("SinglePar optimization succeeded, but no position to update");
 

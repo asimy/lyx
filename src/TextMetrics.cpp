@@ -203,6 +203,25 @@ ParagraphMetrics & TextMetrics::resetParMetrics(pit_type pit)
 }
 
 
+void TextMetrics::setPositionRecursive(ParagraphMetrics & pm, int position) const
+{
+	// FIXME: find a way to avoid direct invocation of PM::setPosition
+	pm.setPosition(position);
+	int y = position - (pm.rows().empty() ? 0 : pm.rows().front().ascent());
+	for (auto const & row : pm.rows()) {
+		y += row.ascent();
+		for (auto const & e : row) {
+			if (e.type == Row::INSETROW && e.irow.first()) {
+				TextMetrics & instm = bv_->textMetrics(e.inset->getText(0));
+				// remember the vertical position of the flowing paragraph.
+				instm.setPositionRecursive(instm.parMetrics(0), y);
+			}
+		}
+		y+= row.descent();
+	}
+}
+
+
 void TextMetrics::newParMetricsDown()
 {
 	pair<pit_type, ParagraphMetrics> const & last = *par_metrics_.rbegin();
@@ -212,7 +231,7 @@ void TextMetrics::newParMetricsDown()
 
 	// do it and update its position.
 	redoParagraph(pit);
-	par_metrics_[pit].setPosition(last.second.bottom() + par_metrics_[pit].ascent());
+	setPositionRecursive(par_metrics_[pit], last.second.bottom() + par_metrics_[pit].ascent());
 	updatePosCache(pit);
 }
 
@@ -226,7 +245,7 @@ void TextMetrics::newParMetricsUp()
 	pit_type const pit = first.first - 1;
 	// do it and update its position.
 	redoParagraph(pit);
-	par_metrics_[pit].setPosition(first.second.top() - par_metrics_[pit].descent());
+	setPositionRecursive(par_metrics_[pit], first.second.top() - par_metrics_[pit].descent());
 	updatePosCache(pit);
 }
 
@@ -244,7 +263,7 @@ void TextMetrics::updateMetrics(pit_type const anchor_pit, int const anchor_ypos
 		// Rebreak anchor paragraph.
 		redoParagraph(anchor_pit);
 	ParagraphMetrics & anchor_pm = parMetrics(anchor_pit);
-	anchor_pm.setPosition(anchor_ypos);
+	setPositionRecursive(anchor_pm, anchor_ypos);
 
 	// Redo paragraphs above anchor if necessary.
 	int y1 = anchor_ypos - anchor_pm.ascent();
@@ -256,7 +275,7 @@ void TextMetrics::updateMetrics(pit_type const anchor_pit, int const anchor_ypos
 		ParagraphMetrics & pm = parMetrics(pit1);
 		y1 -= pm.descent();
 		// Save the paragraph position in the cache.
-		pm.setPosition(y1);
+		setPositionRecursive(pm, y1);
 		y1 -= pm.ascent();
 	}
 
@@ -271,7 +290,7 @@ void TextMetrics::updateMetrics(pit_type const anchor_pit, int const anchor_ypos
 		ParagraphMetrics & pm = parMetrics(pit2);
 		y2 += pm.ascent();
 		// Save the paragraph position in the cache.
-		pm.setPosition(y2);
+		setPositionRecursive(pm, y2);
 		y2 += pm.descent();
 	}
 
@@ -2194,7 +2213,7 @@ void TextMetrics::draw(PainterInfo & pi, int x, int y) const
 		ParagraphMetrics & pm = pm_pair.second;
 		y += pm.ascent();
 		// Save the paragraph position in the cache.
-		pm.setPosition(y);
+		setPositionRecursive(pm, y);
 		drawParagraph(pi, pit, x, y);
 		y += pm.descent();
 	}
