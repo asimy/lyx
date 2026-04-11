@@ -3349,12 +3349,12 @@ Cursor const & BufferView::cursor() const
 bool BufferView::singleParUpdate()
 {
 	// Find the first paragraph that is not in a flowing inset.
-	CursorSlice const & its = d->cursor_.innerTextSlice();
-	// FIXME : make SinglePar update work for flowing insets.
-	if (its.inset().isFlowing(*this)) {
-		LYXERR(Debug::PAINTING, "SinglePar optimization failed: flowing inset.");
-		return false;
-	}
+	auto not_flowing_insettext =
+		[this] (CursorSlice const & sl) -> bool
+			{ return sl.text() && !sl.inset().isFlowing(*this); };
+	CursorSlice const & its = d->cursor_.innerSlice(not_flowing_insettext);
+	LASSERT(not_flowing_insettext(its), return false);
+
 	pit_type const pit = its.pit();
 	TextMetrics & tm = textMetrics(its.text());
 	Dimension const old_dim = tm.parMetrics(pit).dim();

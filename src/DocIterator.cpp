@@ -210,6 +210,24 @@ CursorSlice const & DocIterator::innerTextSlice() const
 }
 
 
+CursorSlice const & DocIterator::innerSlice(function<bool(CursorSlice const &)> func) const
+{
+	LBUFERR(!empty());
+	// go up until first non-0 text is hit
+	// (innermost text is 0 in mathed)
+	for (int i = depth() - 1; i >= 0; --i)
+		if (func(slices_[i]))
+			return slices_[i];
+
+	// This case is in principle not possible. We _must_
+	// be inside a Text.
+	LBUFERR(false);
+	// Squash warning
+	static const CursorSlice c;
+	return c;
+}
+
+
 docstring DocIterator::paragraphGotoArgument(bool const nopos) const
 {
 	CursorSlice const & s = innerTextSlice();

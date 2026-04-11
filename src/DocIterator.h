@@ -14,8 +14,9 @@
 
 #include "CursorSlice.h"
 
-#include <vector>
 #include <algorithm> // std::min in MSVC 2017
+#include <functional> // std::function
+#include <vector>
 
 namespace lyx {
 
@@ -171,6 +172,8 @@ public:
 	Paragraph & innerParagraph() const;
 	/// return the inner text slice.
 	CursorSlice const & innerTextSlice() const;
+	/// return the inner slice that satisfies func(CursorSlice);
+	CursorSlice const & innerSlice(std::function<bool(CursorSlice const &)> func) const;
 	/// convert a DocIterator into an argument to LFUN_PARAGRAPH_GOTO
 	/// \p nopos determines whether the cursor position is returned
 	docstring paragraphGotoArgument(bool const nopos = false) const;
