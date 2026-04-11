@@ -611,22 +611,9 @@ public:
 		itbeg_->irow = RowPtr(bv_, inset_, pm_.rows().size() - 1);
 		itbeg_->dim = itbeg_->irow.get()->dim();
 		itbeg_->extra = 0.0;
-		// Remember to update its metrics later
-		insetrows_.push_back(&*itbeg_);
 		// Return updated iterator because elements have been deleted
 		return next(itbeg_);
 
-	}
-	//
-	void setInsetMetrics()
-	{
-		tm_.setRowsMetrics(pm_);
-		pm_.setDimension();
-		bv_.coordCache().insets().add(inset_, pm_.dim());
-		for (auto & pelt : insetrows_) {
-			LATTEST(pelt->type == Row::INSETROW);
-			pelt->dim = pelt->irow.get()->dim();
-		}
 	}
 
 private:
@@ -645,8 +632,6 @@ private:
 	TextMetrics & tm_;
 	//
 	ParagraphMetrics & pm_;
-	// all the INSETROW elements that have been added
-	list<Row::Element *> insetrows_;
 };
 
 
@@ -684,7 +669,6 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 				// ParagraphMetrics and insert an INSETROW element
 				// instead.
 				it = lst.front().collectInsetRow(row, it);
-				lst.front().setInsetMetrics();
 				// it has been updated an still points to the right place
 				LATTEST(it->type == Row::INSETEND);
 				// this inset is done.
@@ -994,6 +978,46 @@ void TextMetrics::setRowHeight(Row & row) const
 			// add leading space
 			+ lfm.maxHeight() * (spacing_val - 1)));
 		maxdes = max(maxdes, int(ldim.descent()));
+	}
+
+	// Equalize ascent and descent of flowing insets elements if any
+	map<Inset const *, Dimension> insetdim;
+	// collect max ascent/descent by inset
+	for (auto & e : row) {
+		switch(e.type) {
+		case Row::INSETBEGIN:
+		case Row::INSETEND: {
+			FontMetrics const & ifm = theFontMetrics(e.font);
+			e.dim.asc = ifm.maxAscent() + e.inset->topOffset(bv_);
+			e.dim.des = ifm.maxDescent() + e.inset->bottomOffset(bv_);
+			insetdim[e.inset] += e.dim;
+			break;
+		}
+		case Row::INSETROW: {
+			TextMetrics & itm = bv_->textMetrics(e.inset->getText(0));
+			ParagraphMetrics & ipm = itm.parMetrics(0);
+			if (e.irow.first()) {
+				itm.setRowsMetrics(ipm);
+				ipm.setDimension();
+				bv_->coordCache().insets().add(e.inset, ipm.dim());
+			}
+			e.dim = e.irow.get()->dim();
+			e.dim.asc += e.inset->topOffset(bv_);
+			e.dim.des += e.inset->bottomOffset(bv_);
+			insetdim[e.inset] += e.dim;
+			break;
+		}
+		default:
+			break;
+		}
+	}
+
+	// give the same ascent/descent to all inset elements
+	for (auto & e : row) {
+		if (e.type == Row::INSETBEGIN || e.type == Row::INSETEND || e.type == Row::INSETROW) {
+			e.dim.asc = insetdim[e.inset].asc;
+			e.dim.des = insetdim[e.inset].des;
+		}
 	}
 
 	// Find the ascent/descent of the row contents
