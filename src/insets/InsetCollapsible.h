@@ -70,6 +70,12 @@ public:
 	///
 	void metrics(MetricsInfo &, Dimension &) const override;
 	///
+	void drawSideDecoration(PainterInfo & pi, int x, int y,
+		Dimension const & dim, bool left) const override;
+	/// draw the decoration on left or right.
+	void drawContentsDecoration(PainterInfo & pi, int x, int y,
+		Dimension const & dim) const override;
+	///
 	void draw(PainterInfo & pi, int x, int y) const override;
 	///
 	void drawBackground(PainterInfo &, int, int) const override {}

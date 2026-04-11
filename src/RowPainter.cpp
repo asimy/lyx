@@ -634,14 +634,15 @@ void RowPainter::paintElement(Row::Element const & e) const
 			changeVar(lyxrc.mark_foreign_language, e.inset->asInsetText()->markForeignLanguage());
 
 		paintInsetRow(e);
+		e.inset->drawContentsDecoration(pi_, x_, yo_, e.dim);
 		break;
 	}
 	case Row::INSETBEGIN:
-		pi_.pain.text(x_, yo_, e.isRTL() ? ']' : '[', e.font.fontInfo());
+		e.inset->drawSideDecoration(pi_, x_, yo_, e.dim, !e.isRTL());
 		break;
 
 	case Row::INSETEND:
-		pi_.pain.text(x_, yo_, e.isRTL() ? '[' : ']', e.font.fontInfo());
+		e.inset->drawSideDecoration(pi_, x_, yo_, e.dim, e.isRTL());
 		break;
 
 	case Row::SPACE:

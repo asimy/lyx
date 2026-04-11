@@ -221,6 +221,12 @@ public:
 	                      Font const & f, bool rtl, Change const & ch) const;
 	/// compute the size of the object returned in dim
 	virtual void metrics(MetricsInfo & mi, Dimension & dim) const = 0;
+	/// draw the decoration on left or right.
+	virtual void drawSideDecoration(PainterInfo & /*pi*/, int /*x*/, int /*y*/,
+		Dimension const & /*dim*/, bool /*left*/) const {};
+	/// draw the decoration of contents
+	virtual void drawContentsDecoration(PainterInfo &  /*pi*/, int /*x*/, int /*y*/,
+		Dimension const & /*dim*/) const {};
 	/// draw inset and update (xo, yo)-cache
 	virtual void draw(PainterInfo & pi, int x, int y) const = 0;
 	/// draw inset selection if necessary

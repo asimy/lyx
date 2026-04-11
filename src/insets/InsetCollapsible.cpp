@@ -342,6 +342,56 @@ ColorCode InsetCollapsible::labelColor() const
 }
 
 
+void InsetCollapsible::drawSideDecoration(PainterInfo & pi, int x, int y,
+	Dimension const & dim, bool left) const
+{
+	int const corner_size = 4;
+	BufferView const & bv = *pi.base.bv;
+	bool const cur_inside = bv.cursor().isInside(this);
+	view_[&bv].auto_open_ = cur_inside;
+
+	Geometry g = geometry(bv);
+	LATTEST(g == Corners || g == SubLabel);
+
+	int const xx = x + (left ? dim.wid - 1 : 0);
+	int const hdir = left ? 1 : -1;
+	// Color the frame according to the change type. (Like for tables.)
+	Color const color = pi.change.changed() ? pi.change.color() : Color_foreground;
+	pi.pain.line(xx, y + dim.des - corner_size, xx, y + dim.des, color);
+	if (g == Corners)
+		pi.pain.line(xx, y + dim.des, xx + hdir * corner_size, y + dim.des, color);
+
+	// a visual cue when the cursor is inside the inset
+	if (cur_inside) {
+		int const yy = y - dim.asc - 1;
+		pi.pain.line(xx, yy, xx, yy + corner_size, color);
+		pi.pain.line(xx, yy, xx + hdir * corner_size, yy, color);
+	}
+}
+
+
+void InsetCollapsible::drawContentsDecoration(PainterInfo & pi, int x, int y,
+	Dimension const & dim) const
+{
+	BufferView const & bv = *pi.base.bv;
+	bool const cur_inside = bv.cursor().isInside(this);
+	view_[&bv].auto_open_ = cur_inside;
+	Geometry g = geometry(bv);
+	LATTEST(g == Corners || g == SubLabel);
+
+	// Color the frame according to the change type. (Like for tables.)
+	Color const color = pi.change.changed() ? pi.change.color() : Color_foreground;
+	// Underline contents if needed
+	if (g == SubLabel)
+		pi.pain.line(x, y + dim.des, x + dim.wid, y + dim.des, color);
+
+	// Strike through the inset if deleted and not already handled by
+	// RowPainter.
+	if (pi.change.deleted() && canPaintChange(bv))
+		pi.change.paintCue(pi, x, y - dim.asc + 3, x + dim.wid, y + dim.des);
+}
+
+
 void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 {
 	BufferView const & bv = *pi.base.bv;
@@ -369,7 +419,7 @@ void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 		labelfont.realize(pi.base.font);
 		pi.pain.buttonText(x, y, buttonLabel(bv), labelfont,
 		                   view_[&bv].mouse_hover_ ? Color_buttonhoverbg : Color_buttonbg,
-		                   Color_buttonframe, Inset::textOffset(pi.base.bv));
+		                   Color_buttonframe, Inset::textOffset(&bv));
 		// Draw the change tracking cue on the label, unless RowPainter already
 		// takes care of it.
 		if (canPaintChange(bv))
@@ -391,7 +441,7 @@ void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 		if (g == LeftButton) {
 			// correct for spacing added before the frame in
 			// InsetText::draw. We want the button to touch the frame.
-			textx = x + dimc.width() - leftOffset(pi.base.bv) / 2;
+			textx = x + dimc.width() - leftOffset(&bv) / 2;
 			texty = baseline;
 		} else {
 			textx = x;
@@ -430,22 +480,12 @@ void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 		// Colour the frame according to the change type. (Like for tables.)
 		Color colour = pi.change.changed() ? pi.change.color()
 		                                    : Color_foreground;
-		const int xx1 = x + leftOffset(pi.base.bv) - 1;
-		const int xx2 = x + textdim.wid - rightOffset(pi.base.bv) + 1;
-		pi.pain.line(xx1, y + desc - 4,
-		             xx1, y + desc, colour);
-		if (status_ == Open)
-			pi.pain.line(xx1, y + desc,
-			             xx2, y + desc, colour);
-		else {
-			// Make status_ value visible:
-			pi.pain.line(xx1, y + desc,
-			             xx1 + 4, y + desc, colour);
-			pi.pain.line(xx2 - 4, y + desc,
-			             xx2, y + desc, colour);
-		}
-		pi.pain.line(x + textdim.wid - 3, y + desc, x + textdim.wid - 3,
-		             y + desc - 4, colour);
+		drawSideDecoration(pi, x, y, textdim, true);
+		Dimension contdim = textdim;
+		contdim.wid -= leftOffset(&bv) + rightOffset(&bv);
+		drawContentsDecoration(pi, x + leftOffset(&bv), y, contdim);
+		drawSideDecoration(pi, x + leftOffset(&bv) + contdim.wid + 1, y,
+		                   textdim, false);
 
 		// the label below the text. Can be toggled.
 		if (g == SubLabel) {
@@ -465,19 +505,6 @@ void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 			                 buttonLabel(bv), font, col, Color_none);
 		}
 
-		int const y1 = y - textdim.asc + 3;
-		// a visual cue when the cursor is inside the inset
-		Cursor const & cur = bv.cursor();
-		if (cur.isInside(this)) {
-			pi.pain.line(xx1, y1 + 4, xx1, y1, colour);
-			pi.pain.line(xx1 + 4, y1, xx1, y1, colour);
-			pi.pain.line(xx2, y1 + 4, xx2, y1, colour);
-			pi.pain.line(xx2 - 4, y1, xx2, y1, colour);
-		}
-		// Strike through the inset if deleted and not already handled by
-		// RowPainter.
-		if (pi.change.deleted() && canPaintChange(bv))
-			pi.change.paintCue(pi, xx1, y1, xx2, y + desc);
 		break;
 	}
 }
@@ -516,7 +543,7 @@ bool InsetCollapsible::editable() const
 {
 	if (tempfile_)
 		return false;
-	
+
 	switch (decoration()) {
 	case InsetDecoration::CLASSIC:
 	case InsetDecoration::MINIMALISTIC:

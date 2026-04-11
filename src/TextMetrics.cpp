@@ -554,7 +554,7 @@ void setRowMargins(Row & row, TextMetrics const & tm, pos_type pos)
 	// but not the right_margin.
 	row.dim().wid = row.left_margin;
 	for (auto const & e : row)
-		row.dim().wid += e.dim.wid;
+		row.dim().wid += e.full_width();
 }
 
 
