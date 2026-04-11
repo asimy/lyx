@@ -127,6 +127,9 @@ public:
 	bool isRTLBoundary(pit_type pit, pos_type pos, Font const & font) const;
 
 
+	// Set the metrics of this list of rows (uses the above methods)
+	void setRowsMetrics(ParagraphMetrics & pm, bool align_rows);
+
 	/// Rebreaks the given paragraph.
 	/// \retval true if a full screen redraw is needed.
 	/// \retval false if a single paragraph redraw is enough.
@@ -170,9 +173,6 @@ public:
 
 private:
 
-	/// the minimum space a manual label needs on the screen in pixels
-	int labelFill(Row const & row) const;
-
 	// Turn paragraph oh index \c pit into a single row
 	Row tokenizeParagraph(pit_type pit) const;
 
@@ -185,6 +185,8 @@ private:
 
 	// Expands the alignment of row \param row in paragraph \param par
 	LyXAlignment getAlign(Paragraph const & par, Row const & row) const;
+	/// the minimum space a manual label needs on the screen in pixels
+	int labelFill(Row const & row) const;
 	/// Aligns properly the row contents (computes spaces and fills)
 	void setRowAlignment(Row & row, int width) const;
 

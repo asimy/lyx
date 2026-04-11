@@ -489,6 +489,37 @@ bool TextMetrics::isRTLBoundary(pit_type pit, pos_type pos,
 }
 
 
+namespace {
+
+// Initialize row margins and width (without alignement)
+void setRowMargins(Row & row, TextMetrics const & tm, pos_type pos)
+{
+	row.left_margin = tm.leftMargin(row.pit(), pos);
+	row.right_margin = tm.rightMargin(row.pit());
+	if (row.isRTL())
+		swap(row.left_margin, row.right_margin);
+	// Remember that the row width takes into account the left_margin
+	// but not the right_margin.
+	row.dim().wid = row.left_margin;
+	for (auto const & e : row)
+		row.dim().wid += e.dim.wid;
+}
+
+
+Row newRow(TextMetrics const & tm, pit_type pit, pos_type pos, bool is_rtl,
+           size_type shift = 0)
+{
+	Row nrow;
+	nrow.pit(pit);
+	nrow.pos(pos);
+	nrow.setRTL(is_rtl);
+	setRowMargins(nrow, tm, pos + shift);
+	return nrow;
+}
+
+}
+
+
 bool TextMetrics::redoParagraph(pit_type const pit, bool const align_rows)
 {
 	Paragraph const & par = text_->getPar(pit);
@@ -497,12 +528,7 @@ bool TextMetrics::redoParagraph(pit_type const pit, bool const align_rows)
 	ParagraphMetrics & pm = par_metrics_[pit];
 	pm.reset(par);
 
-	Buffer & buffer = bv_->buffer();
 	bool changed = false;
-
-	// Optimisation: this is used in the next two loops
-	// so better to calculate that once here.
-	int const right_margin = rightMargin(pm);
 
 	// FIXME: contents should not be modified, move elsewhere.
 	const_cast<Paragraph &>(par).setBeginOfBody();
@@ -511,73 +537,8 @@ bool TextMetrics::redoParagraph(pit_type const pit, bool const align_rows)
 	// Split the row in several rows fitting in available width
 	pm.rows() = breakParagraph(bigrow);
 
-	/* If there is more than one row, expand the text to the full
-	 * allowable width. This setting here is needed for the
-	 * setRowAlignment() below. We do nothing when tight insets are
-	 * requested or when the first row of two is empty due to
-	 * AlwaysBreakBefore flag.
-	 */
-	if (!tight_ && dim_.wid < max_width_
-	    && (pm.rows().size() > 2
-	        || (pm.rows().size() == 2 && !pm.rows().front().empty())))
-		dim_.wid = max_width_;
-
-	// Compute height and alignment of the rows.
-	for (Row & row : pm.rows()) {
-		setRowHeight(row);
-		if (align_rows)
-			setRowAlignment(row, max(dim_.wid, row.width()));
-
-		pm.dim().wid = max(pm.dim().wid, row.width() + row.right_margin);
-		pm.dim().des += row.height();
-	}
-
-	// This type of margin can only be handled at the global paragraph level
-	if (par.layout().margintype == MARGIN_RIGHT_ADDRESS_BOX) {
-		int offset = 0;
-		if (par.isRTL(buffer.params())) {
-			// globally align the paragraph to the left.
-			int minleft = max_width_;
-			for (Row const & row : pm.rows())
-				minleft = min(minleft, row.left_margin);
-			offset = right_margin - minleft;
-		} else {
-			// globally align the paragraph to the right.
-			int maxwid = 0;
-			for (Row const & row : pm.rows())
-				maxwid = max(maxwid, row.width());
-			offset = max_width_ - right_margin - maxwid;
-		}
-
-		for (Row & row : pm.rows()) {
-			row.left_margin += offset;
-			row.dim().wid += offset;
-		}
-	}
-
-	// The space above and below the paragraph.
-	int top = parTopSpacing(pit);
-	int bottom = parBottomSpacing(pit);
-
-	// Top and bottom margin of the document (only at top-level)
-	// FIXME: It might be better to move this in another method
-	// specially tailored for the main text.
-	if (text_->isMainText()) {
-		if (pit == 0)
-			top += bv_->topMargin();
-		if (pit + 1 == pit_type(text_->paragraphs().size())) {
-			bottom += bv_->bottomMargin();
-		}
-	}
-
-	// Add the top/bottom space to rows and paragraph metrics
-	pm.rows().front().dim().asc += top;
-	pm.rows().back().dim().des += bottom;
-	pm.dim().des += top + bottom;
-
-	// Move the pm ascent to be the same as the first row ascent
-	pm.dim().asc += pm.rows().front().ascent();
-	pm.dim().des -= pm.rows().front().ascent();
+	// Add proper spacing and alignment to rows
+	setRowsMetrics(pm, align_rows);
 
 	// Tell the input method about pm
 	// Note that initial value of im_ is a nullptr, since TextMetrics is
@@ -586,6 +547,7 @@ bool TextMetrics::redoParagraph(pit_type const pit, bool const align_rows)
 	LBUFERR(im_ != nullptr);
 	im_->setParagraphMetrics(pm);
 
+	pm.setDimension();
 	changed |= old_dim.height() != pm.dim().height();
 
 	return changed;
@@ -642,6 +604,31 @@ LyXAlignment TextMetrics::getAlign(Paragraph const & par, Row const & row) const
 	}
 
 	return align;
+}
+
+
+int TextMetrics::labelFill(Row const & row) const
+{
+	Paragraph const & par = text_->getPar(row.pit());
+	LBUFERR(par.beginOfBody() > 0 || par.isEnvSeparator(0) || par.isNewline(0));
+
+	int w = 0;
+	// iterate over elements before main body (except the last one,
+	// which is extra space).
+	for (Row::Element const & e : row) {
+		if (e.endpos >= par.beginOfBody())
+			break;
+		w += e.dim.wid;
+	}
+
+	docstring const & label = par.params().labelWidthString();
+	if (label.empty())
+		return 0;
+
+	FontMetrics const & fm
+		= theFontMetrics(text_->labelFont(par));
+
+	return max(0, fm.width(label) - w);
 }
 
 
@@ -762,28 +749,143 @@ void TextMetrics::setRowAlignment(Row & row, int width) const
 }
 
 
-int TextMetrics::labelFill(Row const & row) const
+void TextMetrics::setRowHeight(Row & row) const
 {
 	Paragraph const & par = text_->getPar(row.pit());
-	LBUFERR(par.beginOfBody() > 0 || par.isEnvSeparator(0) || par.isNewline(0));
+	Layout const & layout = par.layout();
+	// leading space (line spacing) factor based on current paragraph
+	double spacing_val = layout.spacing.getValue() * text_->spacing(par);
 
-	int w = 0;
-	// iterate over elements before main body (except the last one,
-	// which is extra space).
-	for (Row::Element const & e : row) {
-		if (e.endpos >= par.beginOfBody())
-			break;
-		w += e.dim.wid;
+	// if this is the first row but not the first paragraph, take into
+	// account the spacing of the previous paragraph.
+	if (row.pos() == 0 && row.pit() > 0) {
+		// for the first row in the paragraph,
+		// use previous paragraphs line spacing if it is larger
+		Paragraph const & previousPar = text_->getPar(row.pit() - 1);
+		Layout const & previousLayout = previousPar.layout();
+		// leading space factor based on previous paragraph
+		double const previous_spacing_val
+			= previousLayout.spacing.getValue() * text_->spacing(previousPar);
+		if (previous_spacing_val > spacing_val)
+			spacing_val = previous_spacing_val;
 	}
 
-	docstring const & label = par.params().labelWidthString();
-	if (label.empty())
-		return 0;
+	// Initial value for ascent (useful if row is empty).
+	Font const font = displayFont(row.pit(), row.pos());
+	FontMetrics const & fm = theFontMetrics(font);
+	int maxasc = int(fm.maxAscent()
+		// add leading space
+		+ fm.maxHeight() * (spacing_val - 1));
+	int maxdes = int(fm.maxDescent());
 
-	FontMetrics const & fm
-		= theFontMetrics(text_->labelFont(par));
+	// Take label string into account (useful if labelfont is large)
+	if (row.pos() == 0 && layout.labelIsInline()) {
+		FontInfo const labelfont = text_->labelFont(par);
+		FontMetrics const & lfm = theFontMetrics(labelfont);
+		Dimension const ldim = lfm.dimension(par.labelString());
+		maxasc = max(maxasc, int(ldim.ascent()
+			// add leading space
+			+ lfm.maxHeight() * (spacing_val - 1)));
+		maxdes = max(maxdes, int(ldim.descent()));
+	}
 
-	return max(0, fm.width(label) - w);
+	// Find the ascent/descent of the row contents
+	for (Row::Element const & e : row) {
+		if (e.inset) {
+			maxasc = max(maxasc, e.dim.ascent());
+			maxdes = max(maxdes, e.dim.descent());
+		} else {
+			FontMetrics const & fm2 = theFontMetrics(e.font);
+			maxasc = max(maxasc, e.dim.ascent()
+				// FIXME: is this right (or shall we use a real height) ??
+				// add leading space
+				+ int(fm2.maxHeight() * (spacing_val - 1)));
+			maxdes = max(maxdes, e.dim.descent());
+		}
+	}
+
+	// This is nicer with box insets
+	++maxasc;
+	++maxdes;
+
+	row.dim().asc = maxasc;
+	row.dim().des = maxdes;
+
+	// This is useful for selections
+	row.contents_dim() = row.dim();
+}
+
+
+void TextMetrics::setRowsMetrics(ParagraphMetrics & pm, bool align_rows)
+{
+	if (pm.rows().empty())
+		return;
+
+	Buffer const & buffer = pm.par().inInset().buffer();
+	pit_type const pit = pm.rows().front().pit();
+
+	/* If there is more than one row, expand the text to the full
+	 * allowable width. This setting here is needed for the
+	 * setRowAlignment() below. We do nothing when tight insets are
+	 * requested or when the first row of two is empty due to
+	 * AlwaysBreakBefore flag. This is skipped for breakable insets.
+	 */
+	if (!tight_ && dim_.wid < max_width_
+	     && (pm.rows().size() > 2
+	         || (pm.rows().size() == 2 && !pm.rows().front().empty()))
+		// FIXME Check this
+		/*&& !text_->inset().isFlowing(*bv_)*/)
+		dim_.wid = max_width_;
+
+	// Compute height and alignment of the rows.
+	for (Row & row : pm.rows()) {
+		setRowHeight(row);
+		if (align_rows)
+			setRowAlignment(row, max(dim_.wid, row.width()));
+	}
+
+	// This type of margin can only be handled at the global paragraph level
+	if (pm.par().layout().margintype == MARGIN_RIGHT_ADDRESS_BOX) {
+		int const right_margin = rightMargin(pm);
+		int offset = 0;
+		if (pm.par().isRTL(buffer.params())) {
+			// globally align the paragraph to the left.
+			int minleft = max_width_;
+			for (Row const & row : pm.rows())
+				minleft = min(minleft, row.left_margin);
+			offset = right_margin - minleft;
+		} else {
+			// globally align the paragraph to the right.
+			int maxwid = 0;
+			for (Row const & row : pm.rows())
+				maxwid = max(maxwid, row.width());
+			offset = max_width_ - right_margin - maxwid;
+		}
+
+		for (Row & row : pm.rows()) {
+			row.left_margin += offset;
+			row.dim().wid += offset;
+		}
+	}
+
+	// The space above and below the paragraph.
+	int top = parTopSpacing(pit);
+	int bottom = parBottomSpacing(pit);
+
+	// Top and bottom margin of the document (only at top-level)
+	// FIXME: It might be better to move this in another method
+	// specially tailored for the main text.
+	if (text_->isMainText()) {
+		if (pit == 0)
+			top += bv_->topMargin();
+		if (pit + 1 == pit_type(text_->paragraphs().size())) {
+			bottom += bv_->bottomMargin();
+		}
+	}
+
+	// Add the top/bottom space to rows and paragraph metrics
+	pm.rows().front().dim().asc += top;
+	pm.rows().back().dim().des += bottom;
 }
 
 
@@ -1068,24 +1170,6 @@ private:
 	// Iterator to the current extra element
 	typename list<value_type>::const_iterator xit_;
 };
-
-
-Row newRow(TextMetrics const & tm, pit_type pit, pos_type pos, bool is_rtl,
-           size_type shift = 0)
-{
-	Row nrow;
-	nrow.pit(pit);
-	nrow.pos(pos);
-	nrow.left_margin = tm.leftMargin(pit, pos + shift);
-	nrow.right_margin = tm.rightMargin(pit);
-	nrow.setRTL(is_rtl);
-	if (is_rtl)
-		swap(nrow.left_margin, nrow.right_margin);
-	// Remember that the row width takes into account the left_margin
-	// but not the right_margin.
-	nrow.dim().wid = nrow.left_margin;
-	return nrow;
-}
 
 
 void cleanupRow(Row & row, bool at_end)
@@ -1422,73 +1506,6 @@ int TextMetrics::parBottomSpacing(pit_type const pit) const
 	}
 
 	return int(layoutdesc * 2 / (2 + pars[pit].getDepth()));
-}
-
-
-void TextMetrics::setRowHeight(Row & row) const
-{
-	Paragraph const & par = text_->getPar(row.pit());
-	Layout const & layout = par.layout();
-	// leading space (line spacing) factor based on current paragraph
-	double spacing_val = layout.spacing.getValue() * text_->spacing(par);
-
-	// if this is the first row but not the first paragraph, take into
-	// account the spacing of the previous paragraph.
-	if (row.pos() == 0 && row.pit() > 0) {
-		// for the first row in the paragraph,
-		// use previous paragraphs line spacing if it is larger
-		Paragraph const & previousPar = text_->getPar(row.pit() - 1);
-		Layout const & previousLayout = previousPar.layout();
-		// leading space factor based on previous paragraph
-		double const previous_spacing_val
-			= previousLayout.spacing.getValue() * text_->spacing(previousPar);
-		if (previous_spacing_val > spacing_val)
-			spacing_val = previous_spacing_val;
-	}
-
-	// Initial value for ascent (useful if row is empty).
-	Font const font = displayFont(row.pit(), row.pos());
-	FontMetrics const & fm = theFontMetrics(font);
-	int maxasc = int(fm.maxAscent()
-		// add leading space
-		+ fm.maxHeight() * (spacing_val - 1));
-	int maxdes = int(fm.maxDescent());
-
-	// Take label string into account (useful if labelfont is large)
-	if (row.pos() == 0 && layout.labelIsInline()) {
-		FontInfo const labelfont = text_->labelFont(par);
-		FontMetrics const & lfm = theFontMetrics(labelfont);
-		Dimension const ldim = lfm.dimension(par.labelString());
-		maxasc = max(maxasc, int(ldim.ascent()
-			// add leading space
-			+ lfm.maxHeight() * (spacing_val - 1)));
-		maxdes = max(maxdes, int(ldim.descent()));
-	}
-
-	// Find the ascent/descent of the row contents
-	for (Row::Element const & e : row) {
-		if (e.inset) {
-			maxasc = max(maxasc, e.dim.ascent());
-			maxdes = max(maxdes, e.dim.descent());
-		} else {
-			FontMetrics const & fm2 = theFontMetrics(e.font);
-			maxasc = max(maxasc, e.dim.ascent()
-				// FIXME: is this right (or shall we use a real height) ??
-				// add leading space
-				+ int(fm2.maxHeight() * (spacing_val - 1)));
-			maxdes = max(maxdes, e.dim.descent());
-		}
-	}
-
-	// This is nicer with box insets
-	++maxasc;
-	++maxdes;
-
-	row.dim().asc = maxasc;
-	row.dim().des = maxdes;
-
-	// This is useful for selections
-	row.contents_dim() = row.dim();
 }
 
 

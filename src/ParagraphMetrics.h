@@ -49,7 +49,9 @@ public:
 	///
 	size_t getRowIndex(pos_type pos, bool boundary) const;
 
-	/// TextMetrics::redoParagraph updates this
+	/// Compute paragraph dimension from rows metrics
+	void setDimension();
+	///
 	Dimension const & dim() const { return dim_; }
 	Dimension & dim() { return dim_; }
 	/// total height of paragraph

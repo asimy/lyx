@@ -81,6 +81,20 @@ bool ParagraphMetrics::hasPosition() const
 }
 
 
+void ParagraphMetrics::setDimension()
+{
+	dim_.clear();
+	for (Row const & row : rows_) {
+		dim_.wid = max(dim_.wid, row.width() + row.right_margin);
+		dim_.des += row.height();
+	}
+
+	// Move the pm ascent to be the same as the first row ascent
+	dim_.asc  = rows_.front().ascent();
+	dim_.des -= rows_.front().ascent();
+}
+
+
 size_t ParagraphMetrics::getRowIndex(pos_type pos, bool boundary) const
 {
 	LBUFERR(!rows().empty());
