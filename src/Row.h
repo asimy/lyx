@@ -383,7 +383,11 @@ public:
 	iterator erase(const_iterator first, const_iterator last) {
 		return elements_.erase(first, last);
 	}
-	/// remove elements from \c first to \c last (not included).
+	/// insert a copy of element \c value at position \c it.
+	iterator insert(const_iterator it, Row::Element const & value ) {
+		return elements_.insert(it, value);
+	}
+	/// insert elements from \c first to \c last (not included) after \c it.
 	iterator insert(const_iterator it, const_iterator first, const_iterator last) {
 		return elements_.insert(it, first, last);
 	}

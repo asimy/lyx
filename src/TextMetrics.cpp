@@ -590,8 +590,6 @@ public:
 		pos_type const ipos = (itbeg_ != itend) ? itbeg_->pos : 0;
 		// FIXME: what to do for PREEDIT?
 		pm_.rows().push_back(newRow(tm_, 0, ipos, inset_->getText(0)->isRTL(0)/*, shift=0*/));
-		if (itbeg_ == itend)
-			return itend;
 		Row & rb = pm_.rows().back();
 		// move elements in the newly created row
 		// FIXME: use std::make_move_iterator
@@ -600,17 +598,16 @@ public:
 		rb.reverseRTL();
 		rb.endpos(rb.empty() ? rb.pos() :rb.back().endpos);
 		setRowMargins(rb, tm_, itbeg_->pos);
-		row.erase(next(itbeg_), itend);
 		// replace them with a single INSETROW element
-		itbeg_->pos = pos_;
-		itbeg_->endpos = pos_;
-		itbeg_->str.clear();
-		itbeg_->type = Row::INSETROW;
-		itbeg_->inset = inset_;
-		itbeg_->row_flags = NoCursorBefore | NoCursorAfter;
-		itbeg_->irow = RowPtr(bv_, inset_, pm_.rows().size() - 1);
-		itbeg_->dim = itbeg_->irow.get()->dim();
-		itbeg_->extra = 0.0;
+		auto begidx = itbeg_ - row.begin();
+		row.erase(itbeg_, itend);
+		Row::Element irelt(Row::INSETROW, pos_, Font(), rtl_, Change());
+		irelt.endpos = pos_;
+		irelt.inset = inset_;
+		irelt.row_flags = NoCursorBefore | NoCursorAfter;
+		irelt.irow = RowPtr(bv_, inset_, pm_.rows().size() - 1);
+		irelt.dim = irelt.irow.get()->dim();
+		itbeg_ = row.insert(row.begin() + begidx, irelt);
 		// Return updated iterator because elements have been deleted
 		return next(itbeg_);
 
