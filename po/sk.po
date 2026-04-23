@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX-2.5\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-04-23 18:29+0200\n"
-"PO-Revision-Date: 2026-04-23 16:40+0000\n"
+"POT-Creation-Date: 2026-04-23 19:00+0200\n"
+"PO-Revision-Date: 2026-04-23 17:03+0000\n"
 "Last-Translator: Kornel Benko <kornel@lyx.org>\n"
 "Language-Team: Slovak <kornel@lyx.org>\n"
 "Language: sk\n"
@@ -33688,6 +33688,21 @@ msgstr ""
 "\n"
 "Vyberte vhodné kódovanie dokumentu (napr. utf8)\n"
 "alebo zmeňte primerane triedne voľby."
+
+#: src/BufferParams.cpp:2829
+#, c-format
+msgid ""
+"A layout definition sets the catcode of '@' to 12 ('other') in a context "
+"where it should remain 11 ('letter'):\n"
+"%1$sPlease fix or report!"
+msgstr ""
+"Definícia schémy nastavuje kód (catcode) od „@“ na 12 („iné“) v kontexte, "
+"kde by mal zostať 11 („písmeno“):\n"
+"%1$s Prosím, opravte alebo nahláste!"
+
+#: src/BufferParams.cpp:2833
+msgid "Catcode mismatch"
+msgstr "Catcode nesúhlad"
 
 #: src/BufferParams.cpp:2815
 msgid "Uncodable character in user preamble"
