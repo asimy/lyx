@@ -1,6 +1,6 @@
 -*- text -*-
 
-This file describes what has been done in the preparation of LyX 2.5.1.
+This file describes what has been done in the preparation of LyX 2.5.2.
 All comments are welcome.
 
 We try to group things by topic and in decreasing order of importance.
@@ -15,7 +15,6 @@ What's new
 
 * DOCUMENT INPUT/OUTPUT
 
-- Support the Sioyek PDF viewer.
 
 
 * MISCELLANEOUS
@@ -28,23 +27,15 @@ What's new
 
 * USER INTERFACE
 
--  Enable dark/light mode preference setting on Linux.
-   This is supported at least for QT_QPA_PLATFORMTHEME=gtk3 (bug 12224).
 
 
 * DOCUMENTATION AND LOCALIZATION
 
-- Update the KOMA-Letter (v. 2) template.
 
-- Add a German KOMA-Letter (v. 2) template.
-
-- Update Brazilian Portuguese, Czech, Dutch, German, Italian, Japanese, and
-  Slovak translations.
 
 
 * BUILD/INSTALLATION
 
-- Accept macos SDKs with version 20 and higher to build bundle package.
 
 
 
@@ -53,50 +44,12 @@ What's new
 
 * DOCUMENT INPUT/OUTPUT
 
-- Fix an assertion caused by the new Input Method implementation in relation to
-  the change of work area.
 
-- Properly resolve font in insets that do not inherit font (bug 13278).
-
-- Fix switch of text direction with verbatim content (bug 6373).
-
-- Fix several cases where language beging/end commands have not been
-  properly nested when "Set document language explicitly" or
-  "Unset document language explicitly" have been selected in preferences.
-
-- Fix old docbook layouts.
 
 
 * USER INTERFACE
 
-- Fix crash in mathed when using cursor right to end the input of
-  macro names like \alpha.
 
-- Fix crash when quitting LyX on recent macOS versions.
-
-- Fix cross-references dialog in mathed (bug 13285).
-
-- Fix pasting of partial math grids (bug 13277).
-
-- Fix logic of auto-insertion to argument insets (part of 12364).
-
-- Automatically insert overlay argument of beamer layouts (part of 12364).
-
-- Fix empty paragraph check in pasting (bug 13281).
-
-- Do not allow to split InsetArgument which does not make sense.
-
-- Fix initial value of custom color dialog.
-
-- Build InsetInfo info also when inset is hidden in collapsible (bug 13280).
-
-- Fix computer algebra system bug: converting the displayed math
-  into eqnarray* environment (bug 13247).
-
-- Fix PDF->PNG conversion problem on macOS. Now gs takes priority over sips
-  on that os (bug 12632).
-
-- Reintroduce a proper version of a broken optimization that was removed for 2.5.0.
 
 * INTERNALS
 
@@ -112,7 +65,7 @@ What's new
 
 * TEX2LYX
 
-- Update tex2lyx support for babel-german.
+
 
 * LYXHTML
 
