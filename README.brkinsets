@@ -19,3 +19,13 @@ What does not work:
     * visual cursor navigation at row end
     * up/down navigation
     * input methods (probably)
+
+
+What will be done only later (after this is stabilized):
+    * layout tag to inhibit flowing (not difficult, but let's wait for
+      a use case) and/or pref to inhibit it.
+    * flowing insets with classic decoration (the drawing of the frame
+      depends on the previous and next row).
+    * flowing command inset
+    * examine what can be done if the inset has margins or a
+      LabelString. Do we even want to handle that?
