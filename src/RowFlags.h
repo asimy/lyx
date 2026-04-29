@@ -61,8 +61,12 @@ enum RowFlags {
 	NoCursorAfter = 1 << 15,
 	// A display element breaks row at both ends
 	Display = FlushBefore | BreakBefore | BreakAfter,
+	// Flags that concern breaking before element
+	BeforeFlags = AlwaysBreakBefore | BreakBefore | CanBreakBefore | NoBreakBefore
+	              | NoCursorBefore | FlushBefore,
 	// Flags that concern breaking after element
 	AfterFlags = AlwaysBreakAfter | BreakAfter | CanBreakAfter | NoBreakAfter
+	             | NoCursorAfter | NoEndBoundary
 };
 
 } // namespace lyx

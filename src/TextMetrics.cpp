@@ -606,6 +606,13 @@ public:
 		irelt.endpos = pos_;
 		irelt.inset = inset_;
 		irelt.row_flags = NoCursorBefore | NoCursorAfter;
+		if (!row.empty()) {
+			if ((irelt.row_flags & Display) == Display)
+				irelt.row_flags |= row.front().row_flags & (Display | AlignLeft | AlignRight);
+			irelt.row_flags |= row.front().row_flags & BeforeFlags;
+			irelt.row_flags |= row.back().row_flags & AfterFlags;
+		}
+
 		irelt.irow = RowPtr(bv_, inset_, pm_.rows().size() - 1);
 		irelt.dim = irelt.irow.get()->dim();
 		itbeg_ = row.insert(row.begin() + begidx, irelt);
@@ -764,17 +771,14 @@ LyXAlignment TextMetrics::getAlign(Paragraph const & par, Row const & row) const
 		break;
 	}
 
-	// Display-style insets should always be on a centered row
-	if (Inset const * inset = par.getInset(row.pos())) {
-		// If we are in empty row, alignment of inset does not apply (it is in next row)
-		if (!row.empty() && inset->rowFlags() & Display) {
-			if (inset->rowFlags() & AlignLeft)
-				align = LYX_ALIGN_LEFT;
-			else if (inset->rowFlags() & AlignRight)
-				align = LYX_ALIGN_RIGHT;
-			else
-				align = LYX_ALIGN_CENTER;
-		}
+	// Handle display-style insets
+	if (!row.empty() && (row.front().row_flags & Display) == Display) {
+		if (row.front().row_flags & AlignLeft)
+			align = LYX_ALIGN_LEFT;
+		else if (row.front().row_flags & AlignRight)
+			align = LYX_ALIGN_RIGHT;
+		else
+			align = LYX_ALIGN_CENTER;
 	}
 
 	if (align == LYX_ALIGN_BLOCK) {
