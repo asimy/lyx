@@ -135,8 +135,10 @@ public:
 
 	// Turn paragraph of index \c pit into a single row
 	Row tokenizeParagraph(pit_type pit) const;
-	// Set the metrics of this list of rows (uses the above methods)
-	void setRowsMetrics(ParagraphMetrics & pm);
+	// Set the horizontal metrics of this paragraph (uses the above methods)
+	void setHorizontalMetrics(ParagraphMetrics & pm);
+	// Set the vertical metrics of this paragraph (uses the above methods)
+	void setVerticalMetrics(ParagraphMetrics & pm);
 
 	/// Rebreaks the given paragraph.
 	/// \retval true if a full screen redraw is needed.

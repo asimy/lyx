@@ -318,7 +318,7 @@ bool TextMetrics::metrics(MetricsInfo const & mi, Dimension & dim, int min_width
 	dim_.wid = min_width;
 	pit_type const npar = text_->paragraphs().size();
 	if (npar > 1 && !tight_)
-		// If there is more than one row, expand the text to
+		// If there is more than one paragraph, expand the text to
 		// the full allowable width.
 		dim_.wid = max_width_;
 
@@ -348,14 +348,15 @@ bool TextMetrics::metrics(MetricsInfo const & mi, Dimension & dim, int min_width
 	int h = 0;
 	for (pit_type pit = 0; pit != npar; ++pit) {
 		ParagraphMetrics & pm = par_metrics_[pit];
-		for (Row & row : pm.rows())
-			setRowAlignment(row, dim_.wid);
+
+		// Set the horizontal metrics before collecting INSETROWs
+		setHorizontalMetrics(pm);
 
 		// Factor out the flowing insets if necessary
 		collectInsetRows(pm.rows(), *bv_);
 
 		// Add proper spacing and alignment to rows
-		setRowsMetrics(pm);
+		setVerticalMetrics(pm);
 
 		// Tell the input method about pm
 		im_->setParagraphMetrics(pm);
@@ -708,25 +709,24 @@ bool TextMetrics::redoParagraph(pit_type const pit)
 	ParagraphMetrics & pm = par_metrics_[pit];
 	pm.reset(par);
 
-	bool changed = false;
-
 	// FIXME: contents should not be modified, move elsewhere.
 	const_cast<Paragraph &>(par).setBeginOfBody();
 	// Transform the paragraph into a single row containing all the elements.
 	Row const bigrow = tokenizeParagraph(pit);
 	// Split the row in several rows fitting in available width
 	pm.rows() = breakParagraph(bigrow);
+	pm.setDimension();
 
-	// Do the row alignment before collecting INSETROWs
-	//if (align_rows)
-	for (Row & row : pm.rows())
-		setRowAlignment(row, dim_.wid);
+	// Set the horizontal metrics before collecting INSETROWs
+	setHorizontalMetrics(pm);
 
 	// Factor out the flowing insets if necessary
 	collectInsetRows(pm.rows(), *bv_);
 
-	// Add proper spacing and alignment to rows
-	setRowsMetrics(pm);
+	// Add proper vertical spacing to rows
+	setVerticalMetrics(pm);
+
+	pm.setDimension();
 
 	// Tell the input method about pm
 	// Note that initial value of im_ is a nullptr, since TextMetrics is
@@ -735,10 +735,7 @@ bool TextMetrics::redoParagraph(pit_type const pit)
 	LBUFERR(im_ != nullptr);
 	im_->setParagraphMetrics(pm);
 
-	pm.setDimension();
-	changed |= old_dim.height() != pm.dim().height();
-
-	return changed;
+	return old_dim.height() != pm.dim().height();
 }
 
 
@@ -994,7 +991,7 @@ void TextMetrics::setRowHeight(Row & row) const
 			TextMetrics & itm = bv_->textMetrics(e.inset->getText(0));
 			ParagraphMetrics & ipm = itm.parMetrics(0);
 			if (e.irow.first()) {
-				itm.setRowsMetrics(ipm);
+				itm.setVerticalMetrics(ipm);
 				ipm.setDimension();
 				bv_->coordCache().insets().add(e.inset, ipm.dim());
 			}
@@ -1044,13 +1041,9 @@ void TextMetrics::setRowHeight(Row & row) const
 }
 
 
-void TextMetrics::setRowsMetrics(ParagraphMetrics & pm)
+void TextMetrics::setHorizontalMetrics(ParagraphMetrics & pm)
 {
-	if (pm.rows().empty())
-		return;
-
 	Buffer const & buffer = pm.par().inInset().buffer();
-	pit_type const pit = pm.rows().front().pit();
 
 	/* If there is more than one row, expand the text to the full
 	 * allowable width. This setting here is needed for the
@@ -1073,10 +1066,6 @@ void TextMetrics::setRowsMetrics(ParagraphMetrics & pm)
 				row.dim().wid += e.full_width();
 		}
 	}
-
-	// Compute height and alignment of the rows.
-	for (Row & row : pm.rows())
-		setRowHeight(row);
 
 	// This type of margin can only be handled at the global paragraph level
 	if (pm.par().layout().margintype == MARGIN_RIGHT_ADDRESS_BOX) {
@@ -1101,6 +1090,23 @@ void TextMetrics::setRowsMetrics(ParagraphMetrics & pm)
 			row.dim().wid += offset;
 		}
 	}
+
+	// Finally, set rows allignment
+	for (Row & row : pm.rows())
+		setRowAlignment(row, dim_.wid);
+}
+
+
+void TextMetrics::setVerticalMetrics(ParagraphMetrics & pm)
+{
+	if (pm.rows().empty())
+		return;
+
+	pit_type const pit = pm.rows().front().pit();
+
+	// Compute height and alignment of the rows.
+	for (Row & row : pm.rows())
+		setRowHeight(row);
 
 	// The space above and below the paragraph.
 	int top = parTopSpacing(pit);
