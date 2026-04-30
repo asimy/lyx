@@ -1644,7 +1644,7 @@ void Tabular::setCellColor(idx_type cell, std::string const & color)
 
 std::string Tabular::cellColor(idx_type cell) const
 {
-	return cellInfo(cell).color;
+	return cellInfo(cell).color.empty() ? "default" : cellInfo(cell).color;
 }
 
 void Tabular::setColumnColor(col_type column, std::string const & color)
@@ -1656,7 +1656,7 @@ void Tabular::setColumnColor(col_type column, std::string const & color)
 
 std::string Tabular::columnColor(col_type column) const
 {
-	return column_info[column].color;
+	return column_info[column].color.empty() ? "default" : column_info[column].color;
 }
 
 void Tabular::setRowColor(row_type row, std::string const & color)
@@ -1668,7 +1668,7 @@ void Tabular::setRowColor(row_type row, std::string const & color)
 
 std::string Tabular::rowColor(row_type r) const
 {
-	return row_info[r].color;
+	return row_info[r].color.empty() ? "default" : row_info[r].color;
 }
 
 
@@ -4758,7 +4758,8 @@ void Tabular::validate(LaTeXFeatures & features) const
 		if (columnColor(col) != "default")
 			used_colors.push_back(columnColor(col));
 	}
-	if (getOddRowColor() != "default" || getEvenRowColor() != "default") {
+	if ((!getOddRowColor().empty() && getOddRowColor() != "default")
+	    || (!getEvenRowColor().empty() && getEvenRowColor() != "default")) {
 		if (!features.isAvailableAtLeastFrom("colortbl", 2022, 6, 20)) {
 			// previous to this colortbl version, the feature
 			// was part of xcolor
