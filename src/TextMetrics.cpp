@@ -2148,9 +2148,4 @@ void TextMetrics::completionPosAndDim(Cursor const & cur, int & x, int & y,
 	//lyxerr << " wordstart=" << wordStart << " bvcur=" << bvcur << " cur=" << cur << std::endl;
 }
 
-int defaultRowHeight()
-{
-	return int(theFontMetrics(sane_font).maxHeight() *  1.2);
-}
-
 } // namespace lyx

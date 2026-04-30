@@ -14,6 +14,7 @@
 #include "InsetTextbreak.h"
 
 #include "Buffer.h"
+#include "BufferView.h"
 #include "Cursor.h"
 #include "FuncRequest.h"
 #include "FuncStatus.h"
@@ -22,7 +23,6 @@
 #include "Text.h"
 #include "xml.h"
 #include "texstream.h"
-#include "TextMetrics.h"
 
 #include "frontends/FontMetrics.h"
 #include "frontends/Painter.h"

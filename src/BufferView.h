@@ -484,6 +484,9 @@ inline int nestMargin() { return 15; }
 /// margin for changebar
 inline int changebarMargin() { return 12; }
 
+/// return the default height of a row in pixels, considering font zoom
+int defaultRowHeight();
+
 } // namespace lyx
 
 #endif // BUFFERVIEW_H

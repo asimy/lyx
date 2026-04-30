@@ -286,9 +286,6 @@ public:
 	mutable Font font_;
 };
 
-/// return the default height of a row in pixels, considering font zoom
-int defaultRowHeight();
-
 } // namespace lyx
 
 #endif // TEXT_METRICS_H

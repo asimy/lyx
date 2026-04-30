@@ -4189,4 +4189,10 @@ bool BufferView::stats_update_trigger()
 	return false;
 }
 
+
+int defaultRowHeight()
+{
+	return int(theFontMetrics(sane_font).maxHeight() *  1.2);
+}
+
 } // namespace lyx
