@@ -57,12 +57,6 @@ ParagraphMetrics const & RowPtr::pm() const
 }
 
 
-bool RowPtr::last() const
-{
-	return rowidx_ + 1 == pm().rows().size();
-}
-
-
 Row const * RowPtr::get() const
 {
 	LATTEST(rowidx_ < pm().rows().size());

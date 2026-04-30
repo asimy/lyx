@@ -211,7 +211,7 @@ void TextMetrics::setPositionRecursive(ParagraphMetrics & pm, int position) cons
 	for (auto const & row : pm.rows()) {
 		y += row.ascent();
 		for (auto const & e : row) {
-			if (e.type == Row::INSETROW && e.irow.first()) {
+			if (e.type == Row::INSETROW && e.irow->first()) {
 				TextMetrics & instm = bv_->textMetrics(e.inset->getText(0));
 				// remember the vertical position of the flowing paragraph.
 				instm.setPositionRecursive(instm.parMetrics(0), y);
@@ -614,11 +614,18 @@ public:
 		}
 
 		irelt.irow = RowPtr(bv_, inset_, pm_.rows().size() - 1);
-		irelt.dim = irelt.irow.get()->dim();
+		irelt.dim = irelt.irow->dim();
 		itbeg_ = row.insert(row.begin() + begidx, irelt);
 		// Return updated iterator because elements have been deleted
 		return next(itbeg_);
 
+	}
+
+	void setFirstLast() {
+		if (!pm_.rows().empty()) {
+			pm_.rows().front().first(true);
+			pm_.rows().back().last(true);
+		}
 	}
 
 private:
@@ -677,6 +684,7 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 				// it has been updated an still points to the right place
 				LATTEST(it->type == Row::INSETEND);
 				// this inset is done.
+				lst.front().setFirstLast();
 				lst.pop_front();
 				break;
 			}
@@ -994,12 +1002,12 @@ void TextMetrics::setRowHeight(Row & row) const
 		case Row::INSETROW: {
 			TextMetrics & itm = bv_->textMetrics(e.inset->getText(0));
 			ParagraphMetrics & ipm = itm.parMetrics(0);
-			if (e.irow.first()) {
+			if (e.irow->first()) {
 				itm.setVerticalMetrics(ipm);
 				ipm.setDimension();
 				bv_->coordCache().insets().add(e.inset, ipm.dim());
 			}
-			e.dim = e.irow.get()->dim();
+			e.dim = e.irow->dim();
 			e.dim.asc += e.inset->topOffset(bv_);
 			e.dim.des += e.inset->bottomOffset(bv_);
 			insetdim[e.inset] += e.dim;
@@ -1650,6 +1658,9 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 		// Last row in paragraph is flushed
 		rows.back().flushed(true);
 		cleanupRow(rows.back(), true);
+		// Set first and last row
+		rows.front().first(true);
+		rows.back().last(true);
 	}
 
 	// Set start_boundary to be equal to the previous row's end boundary
@@ -2363,11 +2374,10 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 	BookmarksSection::BookmarkPosList bpl =
 		theSession().bookmarks().bookmarksInPar(bv_->buffer().fileName(), pm.id());
 
-	for (size_t i = 0; i != nrows; ++i) {
-		Row const & row = pm.rows()[i];
+	for (Row const & row : pm.rows()) {
 		// Adapt to cursor row scroll offset if applicable.
 		int row_x = x - bv_->horizScrollOffset(text_, pit, row.pos());
-		if (i)
+		if (!row.first())
 			y += row.ascent();
 
 		// It is not needed to draw on screen if we are not inside.
@@ -2405,13 +2415,13 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 			                      width(), row.height(), pi.background_color);
 		}
 
-		// Instrumentation for testing row cache (see also
-		// 12 lines lower):
+		// Instrumentation for testing row cache (see also 12 lines lower):
 		if (lyxerr.debugging(Debug::PAINTING)
 		    && (row.selection() || pi.full_repaint || row.changed())) {
 			string const foreword = text_->isMainText() ? "main  text redraw "
 				: "inset text redraw ";
-			LYXERR0(foreword << "@(" << row_x << "," << y << ") " << "pit=" << pit << " row=" << i
+			LYXERR0(foreword << "@(" << row_x << "," << y << ") " << "pit=" << pit
+					<< " row=" << &row - &pm.rows().front()
 			        << (row.selection() ? " row_selection": "")
 			        << (pi.full_repaint ? " full_repaint" : "")
 			        << (row.changed() ? " row.changed" : ""));
@@ -2427,9 +2437,9 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 		rp.paintDepthBar();
 		if (row.needsChangeBar())
 			rp.paintChangeBar();
-		if (i == 0)
+		if (row.first())
 			rp.paintFirst();
-		if (i == nrows - 1)
+		if (row.last())
 			rp.paintLast();
 		rp.paintAllElements();
 		rp.paintTooLargeMarks(

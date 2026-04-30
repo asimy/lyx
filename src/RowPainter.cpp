@@ -145,12 +145,11 @@ void RowPainter::paintInset(Row::Element const & e) const
 void RowPainter::paintInsetRow(Row::Element const & e) const
 {
 	Row const * irow = e.irow.get();
-	LASSERT(irow != nullptr, return);
 	RowPainter rpi(pi_, *e.inset->getText(0), *irow, x_, yo_);
 	rpi.paintSelection();
-	if (e.irow.first())
+	if (irow->first())
 		rpi.paintFirst();
-	if (e.irow.last())
+	if (irow->last())
 		rpi.paintLast();
 	rpi.paintAllElements();
 }
@@ -616,7 +615,7 @@ void RowPainter::paintElement(Row::Element const & e) const
 		break;
 
 	case Row::INSETROW: {
-		if (e.irow.first()) {
+		if (e.irow->first()) {
 			if (pi_.pain.isNull()) {
 				// cache positions in the flowing paragraph.
 				e.inset->draw(pi_, x_, yo_);

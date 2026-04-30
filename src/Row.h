@@ -50,9 +50,7 @@ public:
 	///
 	Row const * get() const;
 	///
-	bool first() const { return rowidx_ == 0; }
-	///
-	bool last() const;
+	Row const * operator->() const { return get(); }
 	///
 	size_type rowidx() const { return rowidx_; }
 
@@ -283,6 +281,14 @@ public:
 	void flushed(bool b) { flushed_ = b; }
 	///
 	bool flushed() const { return flushed_; }
+	///
+	void first(bool b) { first_ = b; }
+	///
+	bool first() const { return first_; }
+	///
+	void last(bool b) { last_ = b; }
+	///
+	bool last() const { return last_; }
 
 	///
 	Dimension const & dim() const { return dim_; }
@@ -491,6 +497,10 @@ private:
 	bool rtl_ = false;
 	/// true when a changebar should be drawn in the margin
 	bool changebar_ = false;
+	/// true when the row is the first of the paragraph
+	bool first_ = false;
+	// true when the row is the last of the paragraph
+	bool last_ = false;
 };
 
 std::ostream & operator<<(std::ostream & os, Row::Elements const & elts);
