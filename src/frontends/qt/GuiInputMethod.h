@@ -12,10 +12,6 @@
 #ifndef GUIINPUTMETHOD_H
 #define GUIINPUTMETHOD_H
 
-#include "BufferView.h"
-#include "GuiWorkArea.h"
-#include "ParagraphMetrics.h"
-
 #include "frontends/InputMethod.h"
 #include "support/docstring.h"
 
@@ -26,7 +22,15 @@
 #include <QString>
 
 namespace lyx {
+
+class BufferView;
+class Cursor;
+class ParagraphMetrics;
+class Point;
+
 namespace frontend {
+
+class GuiWorkArea;
 
 class GuiInputMethod : public QObject, public InputMethod
 {

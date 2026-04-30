@@ -14,6 +14,7 @@
 #include "GuiInputMethod.h"
 
 #include "Buffer.h"
+#include "BufferView.h"
 #include "ColorCache.h"
 #include "Cursor.h"
 #include "CutAndPaste.h"
