@@ -92,6 +92,9 @@ GuiTabularCreate::GuiTabularCreate(GuiView & lv)
 	connect(columnsSB, SIGNAL(valueChanged(int)),
 		this, SLOT(columnsChanged(int)));
 
+	connect(longtableCB, SIGNAL(clicked()),
+		this, SLOT(longtableChanged()));
+
 	bc().setPolicy(ButtonPolicy::OkApplyCancelReadOnlyPolicy);
 	bc().setOK(buttonBox->button(QDialogButtonBox::Ok));
 	bc().setApply(buttonBox->button(QDialogButtonBox::Apply));
@@ -123,6 +126,12 @@ void GuiTabularCreate::rowsChanged(int)
 }
 
 
+void GuiTabularCreate::longtableChanged()
+{
+	captionCB->setEnabled(longtableCB->isChecked());
+}
+
+
 void GuiTabularCreate::applyView()
 {
 	params_.first = ulong(rowsSB->value());
@@ -135,6 +144,7 @@ bool GuiTabularCreate::initialiseParams(string const &)
 	params_.first  = 5;
 	params_.second = 5;
 	style_ = styleCO->itemData(styleCO->currentIndex()).toString();
+	longtableChanged();
 	changed();
 	return true;
 }
@@ -153,6 +163,11 @@ void GuiTabularCreate::dispatchParams()
 	if (style_ != "default")
 		sdata = fromqstr(style_) + ' ';
 	sdata += convert<string>(params().first) + ' ' + convert<string>(params().second);
+	if (longtableCB->isChecked()) {
+		sdata += " longtable";
+		if (captionCB->isChecked())
+			sdata += "-caption";
+	}
 	dispatch(FuncRequest(getLfun(), sdata));
 }
 
@@ -160,7 +175,7 @@ void GuiTabularCreate::dispatchParams()
 FuncCode GuiTabularCreate::getLfun() const
 {
 	if (style_.isEmpty() || style_ == "default")
-		return  LFUN_TABULAR_INSERT;
+		return LFUN_TABULAR_INSERT;
 	
 	return LFUN_TABULAR_STYLE_INSERT;
 }

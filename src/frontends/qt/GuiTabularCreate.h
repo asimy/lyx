@@ -32,6 +32,7 @@ private Q_SLOTS:
 	void columnsChanged(int);
 	void rowsChanged(int);
 	void on_styleCO_activated(int);
+	void longtableChanged();
 
 private:
 	/// Apply changes

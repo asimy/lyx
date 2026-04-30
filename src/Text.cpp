@@ -5570,11 +5570,15 @@ void Text::dispatch(Cursor & cur, FuncRequest & cmd)
 		if (cmd.argument().empty()) {
 			bv->showDialog("tabularcreate");
 			break;
-		} else if (cur.buffer()->masterParams().tablestyle != "default"
-			   || bv->buffer().params().documentClass().tablestyle() != "default") {
+		}
+		string const extras = cmd.getArg(2);
+		if (!extras.empty() || cur.buffer()->masterParams().tablestyle != "default"
+		    || bv->buffer().params().documentClass().tablestyle() != "default") {
 			string tabstyle = cur.buffer()->masterParams().tablestyle;
 			if (tabstyle == "default")
 				tabstyle = bv->buffer().params().documentClass().tablestyle();
+			if (tabstyle == "default")
+				tabstyle = "Grid_with_Head";
 			if (!libFileSearch("tabletemplates", tabstyle + ".lyx").empty()) {
 				FuncRequest fr(LFUN_TABULAR_STYLE_INSERT,
 					       tabstyle + " " + to_ascii(cmd.argument()));
@@ -5597,6 +5601,7 @@ void Text::dispatch(Cursor & cur, FuncRequest & cmd)
 		string const style = cmd.getArg(0);
 		string const rows = cmd.getArg(1);
 		string const cols = cmd.getArg(2);
+		string const extras = cmd.getArg(3);
 		if (cols.empty() || !isStrInt(cols)
 		    || rows.empty() || !isStrInt(rows))
 			break;
@@ -5638,6 +5643,15 @@ void Text::dispatch(Cursor & cur, FuncRequest & cmd)
 		if (r > 1)
 			// go to first cell
 			cur.up();
+		if (extras == "longtable") {
+				FuncRequest fr(LFUN_TABULAR_FEATURE, "set-longtabular");
+				lyx::dispatch(fr);
+		} else if (extras == "longtable-caption") {
+			FuncRequest fr(LFUN_COMMAND_SEQUENCE, "tabular-feature set-longtabular;"
+							      "tabular-feature append-row;"
+							      "tabular-feature set-ltcaption");
+			lyx::dispatch(fr);
+		}
 		break;
 	}
 

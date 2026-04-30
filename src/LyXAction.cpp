@@ -4046,8 +4046,9 @@ void LyXAction::init()
  * \li Action: Inserts table into the document.
  * \li Notion: See #LFUN_TABULAR_FEATURE for some more details
                about tabular modifications.
- * \li Syntax: tabular-insert [<ROWS> <COLUMNS>]
+ * \li Syntax: tabular-insert [<ROWS> <COLUMNS> <EXTRAS>]
  * \li Params: In case no arguments are given show insert dialog.
+ *             EXTRAS can be "longtable" or "longtable-caption" currently.
  * \li Origin: Jug, 12 Apr 2000
  * \endvar
  */
@@ -4058,9 +4059,10 @@ void LyXAction::init()
  * \li Action: Inserts table of a given style into the document.
  * \li Notion: See #LFUN_TABULAR_FEATURE for some more details
 	       about tabular modifications.
- * \li Syntax: tabular-style-insert <style> <ROWS> <COLUMNS>
+ * \li Syntax: tabular-style-insert <style> <ROWS> <COLUMNS> <EXTRAS>
  * \li Params: Valid styles are the names of the files in lib/tabletemplates,
  *             minus _1x<n> and .lyx suffix.
+ *             EXTRAS can be "longtable" or "longtable-caption" currently.
  * \li Origin: spitz, 25 Mar 2019
  * \endvar
  */
