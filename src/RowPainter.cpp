@@ -735,8 +735,8 @@ void RowPainter::paintSelection() const
 		} else if (some_sel) {
 			pos_type const from = min(max(row_.sel_beg, e.pos), e.endpos);
 			pos_type const to = max(min(row_.sel_end, e.endpos), e.pos);
-			double x1 = e.pos2x(from);
-			double x2 = e.pos2x(to);
+			double x1 = e.pos2x(from, from == e.endpos);
+			double x2 = e.pos2x(to, to == e.endpos);
 			if (x1 > x2)
 				swap(x1, x2);
 			// the 3rd argument is written like that to avoid rounding issues

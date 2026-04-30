@@ -136,9 +136,9 @@ public:
 		void setExtra(double extra_per_em);
 
 		/** Return position in pixels (from the left) of position
-		 * \param i in the row element.
+		 * \param i in the row element with \param boundary.
 		 */
-		double pos2x(pos_type const i) const;
+		double pos2x(pos_type const i, bool boundary) const;
 		/** Return character position that is the closest to pixel
 		 *  position \param x. The value \param x is adjusted to the
 		 *  actual pixel position.
@@ -210,6 +210,8 @@ public:
 		bool final = false;
 		// properties with respect to row breaking (made of RowFlag enumerators)
 		int row_flags = Inline;
+		// The element trailing space has been removed.
+		bool trimmed = false;
 
 		friend std::ostream & operator<<(std::ostream & os, Element const & row);
 	};
@@ -468,9 +470,6 @@ private:
 	///   Offset is negative if no allowed position is found on the row.
 	std::pair<const_iterator const, double>
 	findElementHelper(pos_type pos, bool boundary) const;
-
-	// Return true it is not possible to set cursor on the left of element \c *it
-	bool noCursorAtLeft(Row::const_iterator it) const;
 
 	///
 	Elements elements_;

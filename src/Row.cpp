@@ -106,26 +106,22 @@ void Row::Element::setExtra(double extra_per_em)
 }
 
 
-double Row::Element::pos2x(pos_type const i) const
+double Row::Element::pos2x(pos_type const i, bool const boundary) const
 {
-	// This can happen with inline completion when clicking on the
-	// row after the completion.
-	// currently INSETEND has endpos = pos + 1 (some element has to hold this +1)
-	if (i < pos || i > endpos || pos == endpos || (!isRTL() && type == INSETEND))
-		return 0;
+	// not this element
+	if (i < pos || i > endpos
+	    || (i == endpos && (i != pos && !boundary && !trimmed)))
+		return -1;
 
-	double w = 0;
 	//handle first the two bounds of the element
-	if (i == endpos)
-		w = isRTL() ? 0 : full_width();
-	else if (i == pos || type != STRING)
-		w = isRTL() ? full_width() : 0;
+	if (i == pos)
+		return isRTL() ? full_width() : 0;
+	else if (i == endpos)
+		return isRTL() ? 0 : full_width();
 	else {
 		FontMetrics const & fm = theFontMetrics(font);
-		w = fm.pos2x(str, i - pos, isRTL(), extra);
+		return fm.pos2x(str, i - pos, isRTL(), extra);
 	}
-
-	return w;
 }
 
 
@@ -274,7 +270,7 @@ bool Row::Element::splitAt(int const width, int next_width, SplitType split_type
 
 void Row::Element::rtrim()
 {
-	if (type != STRING || str.empty() || !isSpace(str.back()))
+	if (type != STRING || str.empty() || trimmed || !isSpace(str.back()))
 		return;
 	/* This is intended for strings that have been created by splitAt.
 	 * If There is a trailing space, we remove it and decrease endpos,
@@ -283,6 +279,7 @@ void Row::Element::rtrim()
 	str.pop_back();
 	endpos = pos + str.length();
 	dim.wid = nspc_wid;
+	trimmed = true;
 }
 
 
@@ -861,31 +858,13 @@ void Row::reverseRTL()
 }
 
 
-bool Row::noCursorAtLeft(Row::const_iterator it) const
-{
-	return (it != end()
-	        && ((it->isRTL() && (it->row_flags & NoCursorAfter))
-	            || (!it->isRTL() && (it->row_flags & NoCursorBefore))))
-	       || (it != begin()
-	           && ((prev(it)->isRTL() && (prev(it)->row_flags & NoCursorBefore))
-	               || (!prev(it)->isRTL() && (prev(it)->row_flags & NoCursorAfter))));
-}
-
-
 std::pair<Row::const_iterator const, double>
-Row::findElementHelper(pos_type const pos, bool const boundary) const
+Row::findElementHelper(pos_type const i, bool boundary) const
 {
-	/**
-	 * When boundary is true, position i is in the row element (pos, endpos)
-	 * if
-	 *    pos < i <= endpos
-	 * whereas, when boundary is false, the test is
-	 *    pos <= i < endpos
-	 * The correction below allows to handle both cases.
-	*/
-	int const pos_corr = pos - (boundary && pos > 0);
-
 	double x = left_margin;
+	// To handle cursor at the end of paragraph, pretend boundary is true.
+	if (i == endpos() && last())
+		boundary = true;
 
 	/** Early return in trivial cases
 	 * 1) the row is empty
@@ -894,34 +873,29 @@ Row::findElementHelper(pos_type const pos, bool const boundary) const
 	 * (end-of-par marker for example), then we have to look
 	 * closer
 	 */
-	if (empty()
-	    || (pos == begin()->left_pos() && !boundary
-			&& !begin()->isVirtual()))
+	if (empty()) {
+		if (boundary)
+			return { begin(), x };
+		else
+			return { end(), -1 };
+	}
+
+	if (i == begin()->left_pos() && boundary == begin()->isRTL()
+	     && !begin()->noCursorLeft())
 		return { begin(), x };
 
 	for (const_iterator cit = begin() ; cit != end() ; ++cit) {
-		// Look whether the cursor is inside the element's span.
-		if (pos_corr > cit->pos && pos_corr < cit->endpos) {
-			// FIXME: shall we use `pos + boundary_corr' here?
-			x += cit->pos2x(pos);
-			return { cit, x };
-		}
-		// If the cursor is at the same position as the start of
-		// element, check whether the location is allowed.
-		if (pos_corr == cit->pos
-			 && ((!cit->isRTL() && !noCursorAtLeft(cit))
-				 || (cit->isRTL() && !noCursorAtLeft(next(cit))))) {
-			if (cit->isRTL())
-				x += cit->full_width();
-			return { cit, x };
-		}
+		if (i == cit->pos && !boundary && (cit->row_flags & NoCursorBefore))
+			continue;
+		if (i == cit->endpos && boundary && (cit->row_flags & NoCursorAfter))
+			continue;
+		double const p2x = cit->pos2x(i, boundary);
+		if (p2x != -1)
+			return { cit, x + p2x };
 		x += cit->full_width();
 	}
 
-	if (pos_corr == back().right_pos() && !noCursorAtLeft(end()))
-		return { end(), x };
-	else
-		return { end(), -1 };
+	return { end(), -1 };
 }
 
 
