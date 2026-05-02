@@ -3048,7 +3048,7 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 		}
 	} else if (useNonTeXFonts && features.isRequired("japanese")
 		   && features.usePrefTULangPack()
-		   && features.runparams().flavor != Flavor::XeTeX
+		   && features.runparams().flavor == Flavor::LuaTeX
 		   && !features.isProvided("luatexja"))
 		os << "\\usepackage{luatexja}\n";
 
