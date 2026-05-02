@@ -950,7 +950,8 @@ int MathData::pos2x(BufferView const * bv, size_type pos) const
 		const_iterator it = begin() + i;
 		//lyxerr << "char: " << (*it)->getChar()
 		//	<< "width: " << (*it)->width() << endl;
-		x += coords.dim((*it).nucleus()).wid;
+		if (coords.hasDim((*it).nucleus()))
+			x += coords.dim((*it).nucleus()).wid;
 	}
 	return x;
 }
