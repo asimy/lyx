@@ -2351,19 +2351,23 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 		os << from_ascii(ams);
 
 	if (useNonTeXFonts) {
+		// We need fontspec if a non-default font or quotes are requested
+		bool const default_fonts = fontsRoman() == "default"
+				&& fontsSans() == "default"
+				&& fontsTypewriter() == "default";
+		// These need fontspec features
+		bool const fontspec_features =
+				features.isRequired("textquotesinglep")
+				|| features.isRequired("textquotedblp");
 		// Babel (as of 2017/11/03) loads fontspec itself
 		// However, it does so only if a non-default font is requested via \babelfont
 		// Thus load fontspec if this is not the case and we need fontspec features
 		bool const babel_needfontspec =
 				!features.isAvailableAtLeastFrom("babel", 2017, 11, 3)
-				|| (fontsRoman() == "default"
-				    && fontsSans() == "default"
-				    && fontsTypewriter() == "default"
-				    // these need fontspec features
-				    && (features.isRequired("textquotesinglep")
-					|| features.isRequired("textquotedblp")));
+				|| (default_fonts && fontspec_features);
 		if (!features.isProvided("fontspec")
-		    && (!features.useBabel() || babel_needfontspec))
+		    && (!features.useBabel() || babel_needfontspec)
+		    && (!features.usePrefTULangPack() || !default_fonts || fontspec_features))
 			os << "\\usepackage{fontspec}\n";
 		if (features.mustProvide("unicode-math")
 		    && features.isAvailable("unicode-math"))
@@ -3042,7 +3046,11 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 			os << "\\setotherlanguage";
 			os << "{" << from_ascii(pl) << "}\n";
 		}
-	}
+	} else if (useNonTeXFonts && features.isRequired("japanese")
+		   && features.usePrefTULangPack()
+		   && features.runparams().flavor != Flavor::XeTeX
+		   && !features.isProvided("luatexja"))
+		os << "\\usepackage{luatexja}\n";
 
 	// ... but before biblatex (see #7065)
 	if ((features.mustProvide("biblatex")

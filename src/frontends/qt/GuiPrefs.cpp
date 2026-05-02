@@ -3275,6 +3275,8 @@ PrefLanguage::PrefLanguage(GuiPreferences * form)
 	languagePackageCO->addItem(
 		qt_("Always Babel"), toqstr("babel"));
 	languagePackageCO->addItem(
+		qt_("Polyglossia if Possible"), toqstr("polyglossia"));
+	languagePackageCO->addItem(
 		qt_("Custom"), toqstr("custom"));
 	languagePackageCO->addItem(
 		qt_("None[[language package]]"), toqstr("none"));

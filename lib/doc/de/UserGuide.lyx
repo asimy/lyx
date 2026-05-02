@@ -50073,7 +50073,9 @@ polyglossia
 \series bold
 babel
 \series default
- verwendet.
+ verwendet,
+ außer in Fällen,
+ in denen für eine bestimmte Sprache ein anderes (oder kein) Paket als Präferenz festgelegt wurde.
 \end_layout
 
 \begin_layout Description
@@ -50091,6 +50093,25 @@ babel
 polyglossia
 \series default
  besser geeignet wäre.
+\end_layout
+
+\begin_layout Description
+Polyglossia
+\begin_inset space ~
+\end_inset
+
+wenn
+\begin_inset space ~
+\end_inset
+
+möglich verwendet 
+\series bold
+polyglossia
+\series default
+ mit Xe\SpecialChar TeX
+ oder Lua\SpecialChar TeX
+ und Nicht-TeX-Schriften auch dann,
+ wenn für eine bestimmte Sprache andere Präferenzen festgelegt wurden.
 \end_layout
 
 \begin_layout Description

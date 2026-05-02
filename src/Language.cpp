@@ -157,6 +157,7 @@ bool Language::readLanguage(Lexer & lex)
 		LA_LANG_VARIETY,
 		LA_POLYGLOSSIANAME,
 		LA_POLYGLOSSIAOPTS,
+		LA_PREFERTULANGPACK,
 		LA_XINDYNAME,
 		LA_POSTBABELPREAMBLE,
 		LA_PREBABELPREAMBLE,
@@ -195,6 +196,7 @@ bool Language::readLanguage(Lexer & lex)
 		{ "polyglossiaopts",      LA_POLYGLOSSIAOPTS },
 		{ "postbabelpreamble",    LA_POSTBABELPREAMBLE },
 		{ "prebabelpreamble",     LA_PREBABELPREAMBLE },
+		{ "prefertulangpack",     LA_PREFERTULANGPACK },
 		{ "provides",             LA_PROVIDES },
 		{ "quotestyle",           LA_QUOTESTYLE },
 		{ "requires",             LA_REQUIRES },
@@ -245,6 +247,9 @@ bool Language::readLanguage(Lexer & lex)
 			break;
 		case LA_POLYGLOSSIAOPTS:
 			lex >> polyglossia_opts_;
+			break;
+		case LA_PREFERTULANGPACK:
+			lex >> prefer_TU_lang_pack_;
 			break;
 		case LA_XINDYNAME:
 			lex >> xindy_;

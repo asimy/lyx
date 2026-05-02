@@ -185,6 +185,7 @@ logicalmkup
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author -712698321 "Jürgen Spitzmüller"
 \end_header
 
 \begin_body
@@ -51267,8 +51268,15 @@ polyglossia
  this package will be used instead of 
 \series bold
 babel
+\change_inserted -712698321 1777472602
+
 \series default
+,
+ except for cases where a different package (or no package) is predefined as preferred for a specific language.
+\change_deleted -712698321 1777472570
 .
+\change_unchanged
+
 \end_layout
 
 \begin_layout Description
@@ -51285,6 +51293,31 @@ babel
 polyglossia
 \series default
  would be more appropriate.
+\change_inserted -712698321 1777472607
+
+\end_layout
+
+\begin_layout Description
+
+\change_inserted -712698321 1777472679
+Polyglossia
+\begin_inset space ~
+\end_inset
+
+if
+\begin_inset space ~
+\end_inset
+
+Possible uses 
+\series bold
+polyglossia
+\series default
+ when using Xe\SpecialChar TeX
+ or Lua\SpecialChar TeX
+ and non-\SpecialChar TeX
+ fonts even for languages with different preferences.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Description

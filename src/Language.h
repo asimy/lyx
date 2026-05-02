@@ -59,6 +59,8 @@ public:
 	/// polyglossia language options
 	std::string const polyglossiaOpts() const { return polyglossia_opts_; }
 	/// polyglossia language options
+	std::string const preferTULangPack() const { return prefer_TU_lang_pack_; }
+	/// polyglossia language options
 	std::string const xindy() const { return xindy_; }
 	/// Is this language only supported by polyglossia?
 	bool isPolyglossiaExclusive() const;
@@ -148,6 +150,8 @@ private:
 	trivstring polyglossia_name_;
 	///
 	trivstring polyglossia_opts_;
+	///
+	trivstring prefer_TU_lang_pack_;
 	///
 	trivstring xindy_;
 	///
