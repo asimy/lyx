@@ -109,9 +109,6 @@ Style Theorem
 	TheoremZRefName       theorem
 	TheoremCrossRefName   Theorem
 	TheoremCrossRefPluralName Theorems
-	LangPreamble
-		\providecommand{\theoremname}{_(Theorem)}
-	EndLangPreamble
 	BabelPreamble
 		\addto\captions$$lang{\renewcommand{\theoremname}{_(Theorem)}}
 	EndBabelPreamble
@@ -134,9 +131,6 @@ Style Corollary
 	LabelCounter          corollary
 	TheoremCrossRefName   Corollary
 	TheoremCrossRefPluralName Corollaries
-	LangPreamble
-		\providecommand{\corollaryname}{_(Corollary)}
-	EndLangPreamble
 	BabelPreamble
 		\addto\captions$$lang{\renewcommand{\corollaryname}{_(Corollary)}}
 	EndBabelPreamble
@@ -158,9 +152,6 @@ Style Lemma
 	TheoremZRefName       lemma
 	TheoremCrossRefName   Lemma
 	TheoremCrossRefPluralName Lemmas
-	LangPreamble
-	  \providecommand{\lemmaname}{_(Lemma)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\lemmaname}{_(Lemma)}}
 	EndBabelPreamble
@@ -183,9 +174,6 @@ Style Proposition
 	TheoremZRefName       proposition
 	TheoremCrossRefName   Proposition
 	TheoremCrossRefPluralName Propositions
-	LangPreamble
-	  \providecommand{\propositionname}{_(Proposition)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\propositionname}{_(Proposition)}}
 	EndBabelPreamble
@@ -208,9 +196,6 @@ Style Conjecture
 	TheoremZRefName       none
 	TheoremCrossRefName   Conjecture
 	TheoremCrossRefPluralName Conjectures
-	LangPreamble
-	  \providecommand{\conjecturename}{_(Conjecture)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\conjecturename}{_(Conjecture)}}
 	EndBabelPreamble
@@ -233,9 +218,6 @@ Style Fact
 	TheoremCrossRefName   Fact
 	TheoremCrossRefPluralName  Facts
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\factname}{_(Fact)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\factname}{_(Fact)}}
 	EndBabelPreamble
@@ -266,9 +248,6 @@ Style Definition
 	TheoremZRefName       definition
 	TheoremCrossRefName   Definition
 	TheoremCrossRefPluralName Definitions
-	LangPreamble
-	  \providecommand{\definitionname}{_(Definition)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\definitionname}{_(Definition)}}
 	EndBabelPreamble
@@ -291,9 +270,6 @@ Style Example
 	TheoremParentCounter  chapter
 	TheoremCrossRefName   Example
 	TheoremCrossRefPluralName Examples
-	LangPreamble
-	  \providecommand{\examplename}{_(Example)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\examplename}{_(Example)}}
 	EndBabelPreamble
@@ -317,9 +293,6 @@ Style Problem
 	TheoremCrossRefName   Problem
 	TheoremCrossRefPluralName  Problems
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\problemname}{_(Problem)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\problemname}{_(Problem)}}
 	EndBabelPreamble
@@ -343,9 +316,6 @@ Style Exercise
 	TheoremZRefName       exercise
 	TheoremCrossRefName   Exercise
 	TheoremCrossRefPluralName Exercises
-	LangPreamble
-	  \providecommand{\exercisename}{_(Exercise)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\exercisename}{_(Exercise)}}
 	EndBabelPreamble
@@ -369,9 +339,6 @@ Style Solution
 	TheoremZRefName       solution
 	TheoremCrossRefName   Solution
 	TheoremCrossRefPluralName Solutions
-	LangPreamble
-		\providecommand{\solutionname}{_(Solution)}
-	EndLangPreamble
 	BabelPreamble
 		\addto\captions$$lang{\renewcommand{\solutionname}{_(Solution)}}
 	EndBabelPreamble
@@ -403,9 +370,6 @@ Style Remark
 	TheoremZRefName       remark
 	TheoremCrossRefName   Remark
 	TheoremCrossRefPluralName Remarks
-	LangPreamble
-	  \providecommand{\remarkname}{_(Remark)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\remarkname}{_(Remark)}}
 	EndBabelPreamble
@@ -429,9 +393,6 @@ Style Claim
 	TheoremCrossRefName   Claim
 	TheoremCrossRefPluralName  Claims
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\claimname}{_(Claim)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\claimname}{_(Claim)}}
 	EndBabelPreamble

@@ -81,9 +81,6 @@ Style Criterion
 	TheoremCrossRefName   Criterion
 	TheoremCrossRefPluralName Criteria
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\criterionname}{_(Criterion)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\criterionname}{_(Criterion)}}
 	EndBabelPreamble
@@ -101,9 +98,6 @@ Style Criterion*
 	TheoremName           criterion*
 	TheoremCounter        none
 	TheoremLaTeXName      criterionname
-	LangPreamble
-	  \providecommand{\criterionname}{_(Criterion)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\criterionname}{_(Criterion)}}
 	EndBabelPreamble
@@ -123,9 +117,6 @@ Style Algorithm
 	TheoremZRefName       algorithm
 	TheoremCrossRefName   Algorithm
 	TheoremCrossRefPluralName Algorithms
-	LangPreamble
-	  \providecommand{\algorithmname}{_(Algorithm)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\algorithmname}{_(Algorithm)}}
 	EndBabelPreamble
@@ -143,9 +134,6 @@ Style Algorithm*
 	TheoremName           lyxalgorithm*
 	TheoremCounter        none
 	TheoremLaTeXName      algorithmname
-	LangPreamble
-	  \providecommand{\algorithmname}{_(Algorithm)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\algorithmname}{_(Algorithm)}}
 	EndBabelPreamble
@@ -165,9 +153,6 @@ Style Axiom
 	TheoremCrossRefName   Axiom
 	TheoremCrossRefPluralName Axioms
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\axiomname}{_(Axiom)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\axiomname}{_(Axiom)}}
 	EndBabelPreamble
@@ -185,9 +170,6 @@ Style Axiom*
 	TheoremName           ax*
 	TheoremCounter        none
 	TheoremLaTeXName      axiomname
-	LangPreamble
-	  \providecommand{\axiomname}{_(Axiom)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\axiomname}{_(Axiom)}}
 	EndBabelPreamble
@@ -208,9 +190,6 @@ Style Condition
 	TheoremCrossRefName   Condition
 	TheoremCrossRefPluralName Conditions
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\conditionname}{_(Condition)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\conditionname}{_(Condition)}}
 	EndBabelPreamble
@@ -229,9 +208,6 @@ Style Condition*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      conditionname
-	LangPreamble
-	  \providecommand{\conditionname}{_(Condition)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\conditionname}{_(Condition)}}
 	EndBabelPreamble
@@ -251,9 +227,6 @@ Style Note
 	TheoremParentCounter  chapter
 	TheoremCrossRefName   Note
 	TheoremCrossRefPluralName Notes[[theorem]]
-	LangPreamble
-	  \providecommand{\notename}{_(Note)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\notename}{_(Note)}}
 	EndBabelPreamble
@@ -271,9 +244,6 @@ Style Note*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      notename
-	LangPreamble
-	  \providecommand{\notename}{_(Note)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\notename}{_(Note)}}
 	EndBabelPreamble
@@ -293,9 +263,6 @@ Style Notation
 	TheoremCrossRefName   Notation
 	TheoremCrossRefPluralName Notations
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\notationname}{_(Notation)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\notationname}{_(Notation)}}
 	EndBabelPreamble
@@ -314,9 +281,6 @@ Style Notation*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      notationname
-	LangPreamble
-	  \providecommand{\notationname}{_(Notation)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\notationname}{_(Notation)}}
 	EndBabelPreamble
@@ -337,9 +301,6 @@ Style Summary
 	TheoremCrossRefName   Summary
 	TheoremCrossRefPluralName Summaries
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\summaryname}{_(Summary)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\summaryname}{_(Summary)}}
 	EndBabelPreamble
@@ -358,9 +319,6 @@ Style Summary*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      summaryname
-	LangPreamble
-	  \providecommand{\summaryname}{_(Summary)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\summaryname}{_(Summary)}}
 	EndBabelPreamble
@@ -381,9 +339,6 @@ Style Conclusion
 	TheoremCrossRefName   Conclusion
 	TheoremCrossRefPluralName Conclusions[[theorem]]
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\conclusionname}{_(Conclusion)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\conclusionname}{_(Conclusion)}}
 	EndBabelPreamble
@@ -402,9 +357,6 @@ Style Conclusion*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      conclusionname
-	LangPreamble
-	  \providecommand{\conclusionname}{_(Conclusion)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\conclusionname}{_(Conclusion)}}
 	EndBabelPreamble
@@ -424,9 +376,6 @@ Style Assumption
 	TheoremCrossRefName   Assumption
 	TheoremCrossRefPluralName Assumptions
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\assumptionname}{_(Assumption)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\assumptionname}{_(Assumption)}}
 	EndBabelPreamble
@@ -444,9 +393,6 @@ Style Assumption*
 	TheoremName           assumption*
 	TheoremCounter        none
 	TheoremLaTeXName      assumptionname
-	LangPreamble
-	  \providecommand{\assumptionname}{_(Assumption)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\assumptionname}{_(Assumption)}}
 	EndBabelPreamble
@@ -466,9 +412,6 @@ Style Question
 	TheoremCrossRefName   Question
 	TheoremCrossRefPluralName Questions
 	TheoremZRefName       none
-	LangPreamble
-	  \providecommand{\questionname}{_(Question)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\questionname}{_(Question)}}
 	EndBabelPreamble
@@ -485,9 +428,6 @@ Style Question*
 	TheoremName           question*
 	TheoremCounter        none
 	TheoremLaTeXName      questionname
-	LangPreamble
-	  \providecommand{\questionname}{_(Question)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\questionname}{_(Question)}}
 	EndBabelPreamble

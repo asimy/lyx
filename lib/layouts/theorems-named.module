@@ -42,9 +42,9 @@ ProvideStyle Theorem*
 	TheoremName           thm*
 	TheoremCounter        none
 	TheoremLaTeXName      theoremname
-	LangPreamble
-	  \providecommand{\theoremname}{_(Theorem)}
-	EndLangPreamble
+	TheoremZRefName       theorem
+	TheoremCrossRefName   Theorem
+	TheoremCrossRefPluralName Theorems
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\theoremname}{_(Theorem)}}
 	EndBabelPreamble

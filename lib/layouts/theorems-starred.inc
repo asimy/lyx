@@ -62,9 +62,6 @@ Style Theorem*
 	TheoremName           thm*
 	TheoremCounter        none
 	TheoremLaTeXName      theoremname
-	LangPreamble
-	  \providecommand{\theoremname}{_(Theorem)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\theoremname}{_(Theorem)}}
 	EndBabelPreamble
@@ -84,9 +81,6 @@ Style Corollary*
 	TheoremName           cor*
 	TheoremCounter        none
 	TheoremLaTeXName      corollaryname
-	LangPreamble
-	  \providecommand{\corollaryname}{_(Corollary)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\corollaryname}{_(Corollary)}}
 	EndBabelPreamble
@@ -105,9 +99,6 @@ Style Lemma*
 	TheoremName           lem*
 	TheoremCounter        none
 	TheoremLaTeXName      lemmaname
-	LangPreamble
-	  \providecommand{\lemmaname}{_(Lemma)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\lemmaname}{_(Lemma)}}
 	EndBabelPreamble
@@ -126,9 +117,6 @@ Style Proposition*
 	TheoremName           prop*
 	TheoremCounter        none
 	TheoremLaTeXName      propositionname
-	LangPreamble
-	  \providecommand{\propositionname}{_(Proposition)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\propositionname}{_(Proposition)}}
 	EndBabelPreamble
@@ -147,9 +135,6 @@ Style Conjecture*
 	TheoremName           conjecture*
 	TheoremCounter        none
 	TheoremLaTeXName      conjecturename
-	LangPreamble
-	  \providecommand{\conjecturename}{_(Conjecture)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\conjecturename}{_(Conjecture)}}
 	EndBabelPreamble
@@ -168,9 +153,6 @@ Style Fact*
 	TheoremName           fact*
 	TheoremCounter        none
 	TheoremLaTeXName      factname
-	LangPreamble
-	  \providecommand{\factname}{_(Fact)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\factname}{_(Fact)}}
 	EndBabelPreamble
@@ -198,9 +180,6 @@ Style Definition*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      definitionname
-	LangPreamble
-	  \providecommand{\definitionname}{_(Definition)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\definitionname}{_(Definition)}}
 	EndBabelPreamble
@@ -220,9 +199,6 @@ Style Example*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      examplename
-	LangPreamble
-	  \providecommand{\examplename}{_(Example)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\examplename}{_(Example)}}
 	EndBabelPreamble
@@ -240,9 +216,6 @@ Style Problem*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      problemname
-	LangPreamble
-	  \providecommand{\problemname}{_(Problem)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\problemname}{_(Problem)}}
 	EndBabelPreamble
@@ -262,9 +235,6 @@ Style Exercise*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      exercisename
-	LangPreamble
-	  \providecommand{\exercisename}{_(Exercise)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\exercisename}{_(Exercise)}}
 	EndBabelPreamble
@@ -284,9 +254,6 @@ Style Solution*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      solutionname
-	LangPreamble
-	  \providecommand{\solutionname}{_(Solution)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\solutionname}{_(Solution)}}
 	EndBabelPreamble
@@ -314,9 +281,6 @@ Style Remark*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      remarkname
-	LangPreamble
-	  \providecommand{\remarkname}{_(Remark)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\remarkname}{_(Remark)}}
 	EndBabelPreamble
@@ -336,9 +300,6 @@ Style Claim*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      claimname
-	LangPreamble
-	  \providecommand{\claimname}{_(Claim)}
-	EndLangPreamble
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\claimname}{_(Claim)}}
 	EndBabelPreamble
