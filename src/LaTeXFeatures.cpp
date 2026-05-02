@@ -700,6 +700,7 @@ void LaTeXFeatures::useLayout(docstring const & layoutname, int level)
 			thm.counter = layout.thmCounter();
 			thm.parent_counter = layout.thmParentCounter();
 			thm.style = layout.thmStyle();
+			thm.xrefname = layout.thmXRefName();
 			thm.zrefname = layout.thmZRefName();
 			thm.refprefix = to_ascii(layout.refprefix);
 			// check if this theorem has already
@@ -2023,7 +2024,14 @@ string const LaTeXFeatures::getThmDefinitions() const
 	ostringstream tmp;
 
 	string laststyle;
+	vector<string> providedcmds;
 	for (auto const & thm : usedTheorems_) {
+		// define latexname if not already done
+		if (find(providedcmds.begin(), providedcmds.end(), thm.latexname) == providedcmds.end()) {
+			tmp << "\\providecommand\\" << thm.latexname
+			    << "{" << to_utf8(buffer().B_(thm.xrefname)) << "}\n";
+			providedcmds.push_back(thm.latexname);
+		}
 		if (isProvided("newtheorem:" + thm.name))
 			continue;
 		if (thm.style != laststyle) {

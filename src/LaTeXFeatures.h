@@ -39,6 +39,7 @@ struct ThmInfo {
 	std::string counter;
 	std::string parent_counter;
 	std::string style;
+	std::string xrefname;
 	std::string zrefname;
 	std::string refprefix;
 };
