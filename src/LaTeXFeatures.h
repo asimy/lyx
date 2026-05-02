@@ -25,6 +25,7 @@ namespace lyx {
 
 class Buffer;
 class BufferParams;
+class Encoding;
 class Floating;
 class InsetLayout;
 class Language;
@@ -83,7 +84,7 @@ public:
 	/// Extra preamble code after babel is called
 	docstring const getBabelPostsettings() const;
 	/// get theorem definitions
-	std::string const getThmDefinitions() const;
+	std::string const getThmDefinitions(bool const use_polyglossia) const;
 	/// get theorem extra (package specific) definitions
 	std::string const getThmExtraDefinitions() const;
 	/// Load AMS packages when appropriate
@@ -238,6 +239,10 @@ private:
 			    std::set<std::string> const & ncd) const;
 	///
 	bool refPrefixUsed(docstring const & pr) const;
+	///
+	docstring const prepareI18nPreamble(docstring const & templ, Language const * lang,
+					    Encoding const & enc, bool const polyglossia,
+					    bool const need_fixedwidth) const;
 	///
 	std::list<docstring> usedLayouts_;
 	///

@@ -2948,7 +2948,7 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 
 	// theorem definitions: Must be loaded after user preamble
 	// but before babel
-	os << features.getThmDefinitions();
+	os << features.getThmDefinitions(use_polyglossia);
 
 	// We try to load babel late, in case it interferes with other packages.
 	// Jurabib, hyperref, varioref, bicaption, menukeys and listings (bug 8995)
