@@ -2681,6 +2681,15 @@ docstring const LaTeXFeatures::getTClassI18nPreamble(bool use_babel,
 		}
 		// commands for language changing (for multilanguage documents)
 		if ((use_babel || use_polyglossia) && !UsedLanguages_.empty()) {
+            // language-dependent theorem captions
+            if (!tclass[*cit].thmLaTeXName().empty() && !tclass[*cit].thmXRefName().empty()) {
+                snippets.insert(i18npreamble("\\addto\\captions$$lang{\\renewcommand{\\"
+                                             + from_ascii(tclass[*cit].thmLaTeXName()) + "}"
+                                             + "{_(" + from_utf8(tclass[*cit].thmXRefName()) + ")}}\n",
+                                 buffer().language(),
+                                 buffer().params().encoding(),
+                                 use_polyglossia, false));
+            }
 			snippets.insert(i18npreamble(
 						tclass[*cit].babelpreamble(),
 						buffer().language(),
@@ -2697,6 +2706,15 @@ docstring const LaTeXFeatures::getTClassI18nPreamble(bool use_babel,
 							     buffer().params().encoding(),
 							     use_polyglossia, false));
 			for (lang_it lit = lbeg; lit != lend; ++lit) {
+                // language-dependent theorem captions
+                if (!tclass[*cit].thmLaTeXName().empty() && !tclass[*cit].thmXRefName().empty()) {
+                    snippets.insert(i18npreamble("\\addto\\captions$$lang{\\renewcommand{\\"
+                                                 + from_ascii(tclass[*cit].thmLaTeXName()) + "}"
+                                                 + "{_(" + from_utf8(tclass[*cit].thmXRefName()) + ")}}\n",
+                                     *lit,
+                                     buffer().params().encoding(),
+                                     use_polyglossia, false));
+                }
 				thmxref = getThmI18nDefs(tclass[*cit],
 							 !(*lit)->supportedBy(xref_package));
 				if (!thmxref.empty()) {

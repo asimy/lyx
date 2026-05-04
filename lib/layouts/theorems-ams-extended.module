@@ -43,9 +43,6 @@ Style Criterion
 	TheoremCrossRefName   Criterion
 	TheoremCrossRefPluralName  Criteria
 	TheoremZRefName       none
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\criterionname}{_(Criterion)}}
-	EndBabelPreamble
 	DocBookTag            para
 	DocBookAttr           role='criterion'
 	DocBookItemTag        ""
@@ -58,9 +55,7 @@ Style Criterion*
 	TheoremName           criterion*
 	TheoremCounter        none
 	TheoremLaTeXName      criterionname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\criterionname}{_(Criterion)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Criterion
 	DocBookTag            para
 	DocBookAttr           role='criterion'
 	DocBookItemTag        ""
@@ -78,9 +73,6 @@ Style Algorithm
 	TheoremZRefName       algorithm
 	TheoremCrossRefName   Algorithm
 	TheoremCrossRefPluralName Algorithms
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\algorithmname}{_(Algorithm)}}
-	EndBabelPreamble
 	DocBookTag            para
 	DocBookAttr           role='algorithm'
 	DocBookItemTag        ""
@@ -94,9 +86,7 @@ Style Algorithm*
 	TheoremName           lyxalgorithm*
 	TheoremCounter        none
 	TheoremLaTeXName      algorithmname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\algorithmname}{_(Algorithm)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Algorithm
 	DocBookTag            para
 	DocBookAttr           role='algorithm'
 	DocBookItemTag        ""
@@ -114,9 +104,6 @@ Style Axiom
 	TheoremCrossRefName   Axiom
 	TheoremCrossRefPluralName  Axioms
 	TheoremZRefName       none
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\axiomname}{_(Axiom)}}
-	EndBabelPreamble
 	DocBookTag            para
 	DocBookAttr           role='axiom'
 	DocBookItemTag        ""
@@ -130,9 +117,7 @@ Style Axiom*
 	TheoremName           ax*
 	TheoremCounter        none
 	TheoremLaTeXName      axiomname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\axiomname}{_(Axiom)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Axiom
 	DocBookTag            para
 	DocBookAttr           role='axiom'
 	DocBookItemTag        ""
@@ -150,9 +135,6 @@ Style Condition
 	TheoremCrossRefName   Condition
 	TheoremCrossRefPluralName  Conditions
 	TheoremZRefName       none
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\conditionname}{_(Condition)}}
-	EndBabelPreamble
 	DocBookTag            para
 	DocBookAttr           role='condition'
 	DocBookItemTag        ""
@@ -167,9 +149,7 @@ Style Condition*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      conditionname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\conditionname}{_(Condition)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Condition
 	DocBookTag            para
 	DocBookAttr           role='condition'
 	DocBookItemTag        ""
@@ -186,9 +166,6 @@ Style Note
 	TheoremLaTeXName      notename
 	TheoremCrossRefName   Note
 	TheoremCrossRefPluralName Notes[[theorem]]
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\notename}{_(Note)}}
-	EndBabelPreamble
 	DocBookTag            note
 	DocBookItemTag        para
 End
@@ -202,9 +179,7 @@ Style Note*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      notename
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\notename}{_(Note)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Note
 	DocBookTag            note
 	DocBookItemTag        para
 End
@@ -221,9 +196,6 @@ Style Notation
 	TheoremCrossRefName   Notation
 	TheoremCrossRefPluralName  Notations
 	TheoremZRefName       none
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\notationname}{_(Notation)}}
-	EndBabelPreamble
 	DocBookTag            para
 	DocBookAttr           role='notation'
 	DocBookItemTag        ""
@@ -238,9 +210,7 @@ Style Notation*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      notationname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\notationname}{_(Notation)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Notation
 	DocBookTag            para
 	DocBookAttr           role='notation'
 	DocBookItemTag        ""
@@ -258,9 +228,6 @@ Style Summary
 	TheoremCrossRefName   Summary
 	TheoremCrossRefPluralName  Summaries
 	TheoremZRefName       none
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\summaryname}{_(Summary)}}
-	EndBabelPreamble
 	DocBookTag            para
 	DocBookAttr           role='summary'
 	DocBookItemTag        ""
@@ -275,9 +242,7 @@ Style Summary*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      summaryname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\summaryname}{_(Summary)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Summary
 	DocBookTag            para
 	DocBookAttr           role='summary'
 	DocBookItemTag        ""
@@ -295,9 +260,6 @@ Style Conclusion
 	TheoremCrossRefName   Conclusion
 	TheoremCrossRefPluralName  Conclusions[[theorem]]
 	TheoremZRefName       none
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\conclusionname}{_(Conclusion)}}
-	EndBabelPreamble
 	DocBookTag            para
 	DocBookAttr           role='conclusion'
 	DocBookItemTag        ""
@@ -312,9 +274,7 @@ Style Conclusion*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      conclusionname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\conclusionname}{_(Conclusion)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Conclusion
 	DocBookTag            para
 	DocBookAttr           role='conclusion'
 	DocBookItemTag        ""
@@ -323,7 +283,7 @@ End
 
 Style Assumption
 	CopyStyle             Theorem
-	DependsOn	            Theorem
+	DependsOn	      Theorem
 	LatexName             assumption
 	LabelString           "Assumption \thetheorem."
 	TheoremName           assumption
@@ -332,9 +292,6 @@ Style Assumption
 	TheoremCrossRefName   Assumption
 	TheoremCrossRefPluralName  Assumptions
 	TheoremZRefName       none
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\assumptionname}{_(Assumption)}}
-	EndBabelPreamble
 	DocBookTag            para
 	DocBookAttr           role='assumption'
 	DocBookItemTag        ""
@@ -348,9 +305,7 @@ Style Assumption*
 	TheoremName           assumption*
 	TheoremCounter        none
 	TheoremLaTeXName      assumptionname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\assumptionname}{_(Assumption)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Assumption
 	DocBookTag            para
 	DocBookAttr           role='assumption'
 	DocBookItemTag        ""
@@ -367,9 +322,6 @@ Style Question
 	TheoremCrossRefName   Question
 	TheoremCrossRefPluralName  Questions
 	TheoremZRefName       none
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\questionname}{_(Question)}}
-	EndBabelPreamble
 	DocBookTag            para
 	DocBookAttr           role='question'
 	DocBookItemTag        ""
@@ -382,9 +334,7 @@ Style Question*
 	TheoremName           question*
 	TheoremCounter        none
 	TheoremLaTeXName      questionname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\questionname}{_(Question)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Question
 	DocBookTag            para
 	DocBookAttr           role='question'
 	DocBookItemTag        ""

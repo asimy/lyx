@@ -62,9 +62,7 @@ Style Theorem*
 	TheoremName           thm*
 	TheoremCounter        none
 	TheoremLaTeXName      theoremname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\theoremname}{_(Theorem)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Theorem
 	Requires              amsthm
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='theorem'
@@ -81,9 +79,7 @@ Style Corollary*
 	TheoremName           cor*
 	TheoremCounter        none
 	TheoremLaTeXName      corollaryname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\corollaryname}{_(Corollary)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Corrolary
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='corollary'
 	DocBookTag            para
@@ -99,9 +95,7 @@ Style Lemma*
 	TheoremName           lem*
 	TheoremCounter        none
 	TheoremLaTeXName      lemmaname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\lemmaname}{_(Lemma)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Lemma
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='lemma'
 	DocBookTag            para
@@ -117,9 +111,7 @@ Style Proposition*
 	TheoremName           prop*
 	TheoremCounter        none
 	TheoremLaTeXName      propositionname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\propositionname}{_(Proposition)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Proposition
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='proposition'
 	DocBookTag            para
@@ -135,9 +127,7 @@ Style Conjecture*
 	TheoremName           conjecture*
 	TheoremCounter        none
 	TheoremLaTeXName      conjecturename
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\conjecturename}{_(Conjecture)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Conjecture
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='conjecture'
 	DocBookTag            para
@@ -153,9 +143,7 @@ Style Fact*
 	TheoremName           fact*
 	TheoremCounter        none
 	TheoremLaTeXName      factname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\factname}{_(Fact)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Fact
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='fact'
 	DocBookTag            para
@@ -180,9 +168,7 @@ Style Definition*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      definitionname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\definitionname}{_(Definition)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Definition
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='definition'
 	DocBookTag            para
@@ -199,9 +185,7 @@ Style Example*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      examplename
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\examplename}{_(Example)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Example
 	DocBookWrapperTag     example
 	DocBookTag            para
 	DocBookAttr           ""
@@ -216,9 +200,7 @@ Style Problem*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      problemname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\problemname}{_(Problem)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Problem
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='problem'
 	DocBookTag            para
@@ -235,9 +217,7 @@ Style Exercise*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      exercisename
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\exercisename}{_(Exercise)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Exercise
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='exercise'
 	DocBookTag            para
@@ -254,9 +234,7 @@ Style Solution*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      solutionname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\solutionname}{_(Solution)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Solution
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='solution'
 	DocBookTag            para
@@ -281,9 +259,7 @@ Style Remark*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      remarkname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\remarkname}{_(Remark)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Remark
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='remark'
 	DocBookTag            para
@@ -300,9 +276,7 @@ Style Claim*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      claimname
-	BabelPreamble
-	  \addto\captions$$lang{\renewcommand{\claimname}{_(Claim)}}
-	EndBabelPreamble
+	TheoremCrossRefName   Claim
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='claim'
 	DocBookTag            para

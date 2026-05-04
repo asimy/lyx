@@ -15692,10 +15692,24 @@ TheoremCrossRefName
 
 \end_inset
 
- Der Name,
+ Der (englische) Name,
  der in der Marke formatierter Querverweise zu diesem Theorem verwendet wird.
- Dies wird nur in den Fällen verwendet,
- in denen das entsprechende Querverweis-Paket keine Definition für dieses spezifische Theorem bietet.
+ Dies wird in den Fällen verwendet,
+ in denen das entsprechende Querverweis-Paket keine Definition für dieses spezifische Theorem bietet und wird automatisch in andere verwendete Sprachen übersetzt.
+ Unabhängig von Querverweisen wird der hier definierte Name aber auch für die Definition des im Dokument ausgegebenen Namens (
+\begin_inset Quotes gld
+\end_inset
+
+
+\lang english
+caption
+\lang ngerman
+
+\begin_inset Quotes grd
+\end_inset
+
+) dieses Theorems verwendet (und bei Bedarf übersetzt).
+ Er sollte also immer spezifiziert werden.
  Verwenden Sie hier stets Anfangsgroßschreibung (bspw.
  
 \begin_inset Quotes gld

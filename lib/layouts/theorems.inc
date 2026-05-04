@@ -63,9 +63,6 @@ Style Theorem
 	TheoremZRefName       theorem
 	TheoremCrossRefName   Theorem
 	TheoremCrossRefPluralName Theorems
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\theoremname}{_(Theorem)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='theorem'
 	DocBookTag            para
@@ -85,9 +82,6 @@ Style Corollary
 	TheoremZRefName       corollary
 	TheoremCrossRefName   Corollary
 	TheoremCrossRefPluralName Corollaries
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\corollaryname}{_(Corollary)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='corollary'
 	DocBookTag            para
@@ -107,9 +101,6 @@ Style Lemma
 	TheoremZRefName       lemma
 	TheoremCrossRefName   Lemma
 	TheoremCrossRefPluralName Lemmas
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\lemmaname}{_(Lemma)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='lemma'
 	DocBookTag            para
@@ -130,9 +121,6 @@ Style Proposition
 	TheoremZRefName       proposition
 	TheoremCrossRefName   Proposition
 	TheoremCrossRefPluralName Propositions
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\propositionname}{_(Proposition)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='proposition'
 	DocBookTag            para
@@ -152,9 +140,6 @@ Style Conjecture
 	TheoremCrossRefName   Conjecture
 	TheoremCrossRefPluralName  Conjectures
 	TheoremZRefName       none
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\conjecturename}{_(Conjecture)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='conjecture'
 	DocBookTag            para
@@ -174,9 +159,6 @@ Style Fact
 	TheoremCrossRefName   Fact
 	TheoremCrossRefPluralName  Facts
 	TheoremZRefName       none
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\factname}{_(Fact)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='fact'
 	DocBookTag            para
@@ -204,9 +186,6 @@ Style Definition
 	TheoremZRefName       definition
 	TheoremCrossRefName   Definition
 	TheoremCrossRefPluralName Definitions
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\definitionname}{_(Definition)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='definition'
 	DocBookTag            para
@@ -226,9 +205,6 @@ Style Example
 	TheoremCrossRefName   Example
 	TheoremCrossRefPluralName Examples
 	TheoremZRefName       none
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\examplename}{_(Example)}}
-	EndBabelPreamble
 	DocBookWrapperTag     example
 	DocBookTag            para
 	DocBookAttr           ""
@@ -246,9 +222,6 @@ Style Problem
 	TheoremCrossRefName   Problem
 	TheoremCrossRefPluralName  Problems
 	TheoremZRefName       none
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\problemname}{_(Problem)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='problem'
 	DocBookTag            para
@@ -268,9 +241,6 @@ Style Exercise
 	TheoremZRefName       exercise
 	TheoremCrossRefName   Exercise
 	TheoremCrossRefPluralName Exercises
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\exercisename}{_(Exercise)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='exercise'
 	DocBookTag            para
@@ -290,9 +260,6 @@ Style Solution
 	TheoremZRefName       solution
 	TheoremCrossRefName   Solution
 	TheoremCrossRefPluralName Solutions
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\solutionname}{_(Solution)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='solution'
 	DocBookTag            para
@@ -321,9 +288,6 @@ Style Remark
 	TheoremZRefName       remark
 	TheoremCrossRefName   Remark
 	TheoremCrossRefPluralName Remarks
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\remarkname}{_(Remark)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='remark'
 	DocBookTag            para
@@ -343,9 +307,6 @@ Style Claim
 	TheoremCrossRefName   Claim
 	TheoremCrossRefPluralName  Claims
 	TheoremZRefName       none
-	BabelPreamble
-		\addto\captions$$lang{\renewcommand{\claimname}{_(Claim)}}
-	EndBabelPreamble
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='claim'
 	DocBookTag            para
