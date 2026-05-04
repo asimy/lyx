@@ -946,6 +946,23 @@ void TextMetrics::setRowAlignment(Row & row, int width) const
 }
 
 
+namespace {
+
+// Give to each contained INSETROW the ascent and descent of the rows.
+// Act recursively. This ensures correct vertical placement of caret.
+void propagateVerticalMetrics(Row & row)
+{
+	for (auto & e : row)
+		if (e.type == Row::INSETROW) {
+			e.irow->dim().asc = row.ascent();
+			e.irow->dim().des = row.descent();
+			propagateVerticalMetrics(*e.irow.get());
+		}
+}
+
+}
+
+
 void TextMetrics::setRowHeight(Row & row) const
 {
 	Paragraph const & par = text_->getPar(row.pit());
@@ -1047,6 +1064,10 @@ void TextMetrics::setRowHeight(Row & row) const
 
 	row.dim().asc = maxasc;
 	row.dim().des = maxdes;
+
+	// Propagate full height of the main row to the contained flowing
+	// insets.
+	propagateVerticalMetrics(row);
 
 	// This is useful for selections
 	row.contents_dim() = row.dim();
