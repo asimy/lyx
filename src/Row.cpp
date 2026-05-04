@@ -46,21 +46,25 @@ using frontend::FontMetrics;
 static double const MAX_SPACE_STRETCH = 1.5; //em
 
 
-ParagraphMetrics const & RowPtr::pm() const
+Row const * RowPtr::get() const
 {
-	Text const * text = inset_->getText(idx_);
+	Text const * text = inset_->getText(0);
 	TextMetrics const & tm = bv_->textMetrics(text);
-	LATTEST(tm.contains(pit_));
-	ParagraphMetrics const & pm = tm.parMetrics(pit_);
-	return pm;
-
+	LATTEST(tm.contains(0));
+	ParagraphMetrics const & pm = tm.parMetrics(0);
+	LATTEST(rowidx_ < pm.rows().size());
+	return &pm.rows()[rowidx_];
 }
 
 
-Row const * RowPtr::get() const
+Row * RowPtr::get()
 {
-	LATTEST(rowidx_ < pm().rows().size());
-	return &pm().rows()[rowidx_];
+	Text * text = inset_->getText(0);
+	TextMetrics & tm = bv_->textMetrics(text);
+	LATTEST(tm.contains(0));
+	ParagraphMetrics & pm = tm.parMetrics(0);
+	LATTEST(rowidx_ < pm.rows().size());
+	return &pm.rows()[rowidx_];
 }
 
 

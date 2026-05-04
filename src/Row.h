@@ -40,11 +40,7 @@ public:
 	///
 	RowPtr() = default;
 	///
-	RowPtr(BufferView const & bv, Inset const * inset,
-	       idx_type idx, pit_type pit, size_type rowidx)
-		: bv_(&bv), inset_(inset), idx_(idx), pit_(pit), rowidx_(rowidx) {}
-	///
-	RowPtr(BufferView const & bv, Inset const * inset, size_type rowidx)
+	RowPtr(BufferView & bv, Inset const * inset, size_type rowidx)
 		: bv_(&bv), inset_(inset), rowidx_(rowidx) {}
 
 	///
@@ -52,19 +48,17 @@ public:
 	///
 	Row const * operator->() const { return get(); }
 	///
+	Row * get();
+	///
+	Row * operator->() { return get(); }
+	///
 	size_type rowidx() const { return rowidx_; }
 
 private:
 	///
-	ParagraphMetrics const & pm() const;
-	///
-	BufferView const * bv_;
+	BufferView * bv_ = nullptr;
 	///
 	Inset const * inset_ = nullptr;
-	///
-	idx_type idx_ = 0;
-	///
-	pit_type pit_ = 0;
 	///
 	size_type rowidx_ = 0;
 };
