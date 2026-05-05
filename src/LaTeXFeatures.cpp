@@ -2408,7 +2408,8 @@ docstring const LaTeXFeatures::getThmI18nDefs(Layout const & lay, bool const for
 		    << "name-pl = _(" << lowercase(tnp) << ")"
 		    << "}\n";
 		return ods.str();
-	} else if (params_.xref_package == "refstyle" && !lay.thmXRefName().empty() && isRequired("refstyle")) {
+    } else if (params_.xref_package == "refstyle" && lay.thmCounter() != "none"
+               && !lay.thmXRefName().empty() && isRequired("refstyle")) {
 		docstring const tn = from_utf8(lay.thmXRefName());
 		docstring const tnp = from_utf8(lay.thmXRefNamePl());
 		odocstringstream ods;
@@ -2418,7 +2419,8 @@ docstring const LaTeXFeatures::getThmI18nDefs(Layout const & lay, bool const for
 		    << "\\def\\RS" << capitalize(thmname) << "txt{_(" << tn << ")~}\n"
 		    << "\\def\\RS" << capitalize(thmname) << "stxt{_(" << tnp << ")~}\n";
 		return ods.str();
-	} else if (params_.xref_package == "cleveref" && !lay.thmXRefName().empty() && isRequired("cleveref")) {
+    } else if (params_.xref_package == "cleveref" && lay.thmCounter() != "none"
+               && !lay.thmXRefName().empty() && isRequired("cleveref")) {
 		docstring const tn = from_utf8(lay.thmXRefName());
 		docstring const tnp = from_utf8(lay.thmXRefNamePl());
 		odocstringstream ods;
@@ -2426,7 +2428,8 @@ docstring const LaTeXFeatures::getThmI18nDefs(Layout const & lay, bool const for
 		ods << "\\crefname{" << thmname << "}{_(" << lowercase(tn) << ")}{_(" << lowercase(tnp) << ")}\n"
 		    << "\\Crefname{" << thmname << "}{_(" << tn << ")}{_(" << tnp << ")}\n";
 		return ods.str();
-	} else if (params_.xref_package == "prettyref-l7n" && !lay.thmXRefName().empty() && isRequired("prettyref")) {
+    } else if (params_.xref_package == "prettyref-l7n" && lay.thmCounter() != "none"
+               && !lay.thmXRefName().empty() && isRequired("prettyref")) {
 		odocstringstream ods;
 		docstring const thmname = from_utf8(lay.thmName());
 		ods << "\\newrefformat{" << lay.refprefix << "}{_(" << from_utf8(lay.thmXRefName()) << ") \\ref{#1}}\n";
