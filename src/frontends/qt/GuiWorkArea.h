@@ -116,8 +116,6 @@ Q_SIGNALS:
 	/// send key event to CompressorProxy
 	void compressKeySym(KeySymbol const & sym, KeyModifier mod, bool isAutoRepeat);
 	///
-	void preeditChanged(QInputMethodEvent * ev);
-	///
 	void keyCommandStateSet();
 
 private Q_SLOTS:

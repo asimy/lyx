@@ -186,8 +186,6 @@ void GuiWorkArea::init()
 {
 	// Setup the signals
 	connect(&d->caret_timeout_, SIGNAL(timeout()), this, SLOT(toggleCaret()));
-	connect(this, &GuiWorkArea::preeditChanged,
-	        d->im_, &GuiInputMethod::processPreedit);
 	connect(d->im_, &GuiInputMethod::preeditProcessed,
 	        this, &GuiWorkArea::flagPreedit);
 	connect(d->im_, &GuiInputMethod::queryProcessed,
@@ -1391,7 +1389,8 @@ void GuiWorkArea::inputMethodEvent(QInputMethodEvent * ev)
 {
 	// LYXERR0("preeditString: " << ev->preeditString()
 	// 	   << " commitString: " << ev->commitString());
-	Q_EMIT preeditChanged(ev);
+	d->im_->processPreedit(ev);
+	ev->accept();
 }
 
 
