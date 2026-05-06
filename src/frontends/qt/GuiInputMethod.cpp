@@ -178,7 +178,7 @@ void GuiInputMethod::setHint(Hint hint)
  * *        Preedit
  * */
 
-void GuiInputMethod::processPreedit(QInputMethodEvent* ev)
+void GuiInputMethod::inputMethodEvent(QInputMethodEvent* ev)
 {
 	// Linux can call this function even when IM is not used
 	if (ev->preeditString().isEmpty() && ev->commitString().isEmpty()
@@ -904,7 +904,7 @@ int GuiInputMethod::shiftFromCaretToSegmentHead()
 /* *
  * *        Input Method Query
  * */
-void GuiInputMethod::processQuery(Qt::InputMethodQuery query)
+void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 {
 	// input method is not ready yet
 	if (d->buffer_view_->inputMethod() == nullptr) {

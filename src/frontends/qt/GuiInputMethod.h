@@ -126,9 +126,9 @@ Q_SIGNALS:
 
 public Q_SLOTS:
 	/// Process incoming preedit string
-	void processPreedit(QInputMethodEvent* ev);
+	void inputMethodEvent(QInputMethodEvent* ev);
 	/// Process incoming input method query
-	void processQuery(Qt::InputMethodQuery query);
+	void inputMethodQuery(Qt::InputMethodQuery query);
 	/// Turn off IM in math mode and command phase and turn it on otherwise
 	void toggleInputMethodAcceptance() override;
 	/// Enable the input method

@@ -1389,7 +1389,7 @@ void GuiWorkArea::inputMethodEvent(QInputMethodEvent * ev)
 {
 	// LYXERR0("preeditString: " << ev->preeditString()
 	// 	   << " commitString: " << ev->commitString());
-	d->im_->processPreedit(ev);
+	d->im_->inputMethodEvent(ev);
 	ev->accept();
 }
 
@@ -1397,7 +1397,7 @@ void GuiWorkArea::inputMethodEvent(QInputMethodEvent * ev)
 QVariant GuiWorkArea::inputMethodQuery(Qt::InputMethodQuery query) const
 {
 	// ask a query
-	d->im_->processQuery(query);
+	d->im_->inputMethodQuery(query);
 
 	// wait for the response and return
 	clock_t start = clock();
