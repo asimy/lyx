@@ -17,6 +17,7 @@
 #include "tex2lyx.h"
 
 #include "Encoding.h"
+#include "LaTeXColors.h"
 #include "LaTeXPackages.h"
 #include "LayoutFile.h"
 #include "TextClass.h"
@@ -3630,7 +3631,14 @@ void Preamble::parse(Parser & p, string const & forceclass,
 				h_backgroundcolor = getLyXColor(color2, true);
 			else if (color1 == "shadecolor")
 				h_boxbgcolor = getLyXColor(color2, true);
-			else {
+			else if (theLaTeXColors().isLaTeXColor(color2)) {
+				for (auto const & cc : theLaTeXColors().getLaTeXColors()) {
+					if (cc.first == color2) {
+						h_custom_colors[color1] = ltrim(cc.second.hexname(), "#");
+						break;
+					}
+				}
+			} else {
 				h_preamble << "\\colorlet{" << color1
 				           << "}{" << color2 << '}';
 			}
