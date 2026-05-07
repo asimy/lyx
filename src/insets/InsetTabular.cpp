@@ -1333,7 +1333,7 @@ int Tabular::cellWidth(idx_type cell) const
 	int w = 0;
 	col_type const span = columnSpan(cell);
 	col_type const col = cellColumn(cell);
-	for(col_type c = col; c < col + span ; ++c)
+	for (col_type c = col; c < col + span ; ++c)
 		w += column_info[c].width;
 	return w;
 }
@@ -4978,7 +4978,29 @@ void InsetTableCell::draw(PainterInfo & pi, int x, int y) const
 	int const w = width;
 	int const h = mr_rows * (tm.height() + 2 * topOffset(pi.base.bv) + bottomOffset(pi.base.bv) + Painter::thin_line);
 	int const yframe = y - mr_rows * (tm.ascent()) - mr_rows * (Painter::thin_line) - topOffset(pi.base.bv);
-	int const xframe = (isVarwidth) ? x : x - (w - tm.width()) / 2 + leftOffset(pi.base.bv);
+	// xframe depends on alignment if not varwidth
+	int xframe = x;
+	switch (contentAlign) {
+	case LYX_ALIGN_CENTER:
+		xframe = (isVarwidth) ? x
+				      : x - text_h_offset;
+		break;
+	case LYX_ALIGN_NONE:
+	case LYX_ALIGN_BLOCK:
+	case LYX_ALIGN_LEFT:
+		xframe = x - leftOffset(pi.base.bv);
+		break;
+	case LYX_ALIGN_RIGHT:
+		xframe = (isVarwidth) ? x + rightOffset(pi.base.bv) + Painter::thin_line
+				      : x - text_h_offset;
+		break;
+	case LYX_ALIGN_DECIMAL:
+		xframe = x - text_h_offset;
+		break;
+	case LYX_ALIGN_LAYOUT:
+	case LYX_ALIGN_SPECIAL:
+		break;
+	}
 
 	if (pi.full_repaint)
 		pi.pain.fillRectangle(xframe, yframe, w, h,
@@ -5340,6 +5362,7 @@ void InsetTabular::draw(PainterInfo & pi, int x, int y) const
 			drawCellLines(pi, nx, yy, r, idx);
 			nx += tabular.cellWidth(idx);
 			pi.selected = original_selection_state;
+			tabular.cell_info[r][c].inset->setTextHOffset(tabular.textHOffset(tabular.cellIndex(r, c)));
 			tabular.cell_info[r][c].inset->setWidth(tabular.cellWidth(tabular.cellIndex(r, c)));
 		}
 
