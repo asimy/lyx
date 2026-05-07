@@ -100,7 +100,7 @@ string const Length::asLatexString() const
 		break;
 	default:
 		os << formatFPNumber(val_) << unit_name[unit_];
-	  break;
+		break;
 	}
 	return os.str();
 }
@@ -170,12 +170,13 @@ int Length::inPixels(int text_width, int em_width_base) const
 	// is the same as on paper.
 
 	double const text_width_in = text_width / (zoom * dpi);
-	double const result = zoom * dpi * inInch(text_width_in, em_width_in);
+	double const margin = 40 / (zoom * dpi);
+	double const result = zoom * dpi * inInch(text_width_in, em_width_in, margin);
 	return support::iround(result);
 }
 
 
-double Length::inInch(double text_width, double em_width) const
+double Length::inInch(double text_width, double em_width, double margin) const
 {
 	double result = 0.0;
 
@@ -236,8 +237,7 @@ double Length::inInch(double text_width, double em_width) const
 		result = val_ * text_width / 100;
 		break;
 	case Length::PPW:
-		// paperwidth/textwidth is 1.7 for A4 paper with default margins
-		result = val_ * text_width * 1.7 / 100;
+		result = val_ * (text_width + margin) / 100;
 		break;
 	case Length::PTH:
 		result = val_ * text_width * 1.787 / 100;
@@ -266,7 +266,8 @@ int Length::inBP() const
 
 	double const text_width_in = 210.0 / 2.54; // assume A4
 	double const em_width_in = 10.0 / 72.27;
-	double const result = 72.0 * inInch(text_width_in, em_width_in);
+	double const margin = 40.0 / 72.27;
+	double const result = 72.0 * inInch(text_width_in, em_width_in, margin);
 	return support::iround(result);
 }
 

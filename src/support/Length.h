@@ -109,7 +109,7 @@ public:
 
 private:
 	/// Convert value to inch for text width and em width given in inch
-	double inInch(double text_width, double em_width) const;
+	double inInch(double text_width, double em_width, double margin) const;
 	///
 	double val_ = 0;
 	///
