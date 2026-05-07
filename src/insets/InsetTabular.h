@@ -84,6 +84,8 @@ public:
 	///
 	void setWidth(int i) { width = i; }
 	///
+	void setTextHOffset(int i) { text_h_offset = i; }
+	///
 	void setContentAlignment(LyXAlignment al) { contentAlign = al; }
 	///
 	void setBackgroundColor(std::string const & col) { background_color = col; }
@@ -150,6 +152,8 @@ private:
 	int mr_rows = 1;
 	///
 	int width = 0;
+	///
+	int text_h_offset = 0;
 	///
 	bool isCaptionRow = false;
 	///
