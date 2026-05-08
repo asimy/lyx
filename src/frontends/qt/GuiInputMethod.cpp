@@ -904,13 +904,12 @@ int GuiInputMethod::shiftFromCaretToSegmentHead()
 /* *
  * *        Input Method Query
  * */
-void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
+QVariant GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 {
 	// input method is not ready yet
 	if (d->buffer_view_->inputMethod() == nullptr) {
 		QVariant null_answer;
-		Q_EMIT queryProcessed(null_answer);
-		return;
+		return null_answer;
 	}
 
 	docstring msg = "Responded to query " +
@@ -922,7 +921,7 @@ void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 			LYXERR(Debug::KEY, msg << "\"true\"");
 		else
 			LYXERR(Debug::KEY, msg << "\"false\"");
-		Q_EMIT queryProcessed(d->im_state_.enabled_);
+		return d->im_state_.enabled_;
 		break;
 	}
 	// this is the CJK-specific composition window position and
@@ -942,12 +941,12 @@ void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 
 		LYXERR(Debug::KEY, msg << " x:" << rect->x() << " y:" << rect->y()
 		       << " w:" << rect->width() << " h:" << rect->height());
-		Q_EMIT queryProcessed(*rect);
+		return *rect;
 		break;
 	}
 	case Qt::ImCurrentSelection: {
 		LYXERR(Debug::KEY, msg << d->cur_->selectionAsString(false));
-		Q_EMIT queryProcessed(toqstr(d->cur_->selectionAsString(false)));
+		return toqstr(d->cur_->selectionAsString(false));
 		break;
 	}
 	// plain text around the input area, for example the current paragraph
@@ -960,7 +959,7 @@ void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 		else
 			LYXERR(Debug::KEY, msg << "\"" <<
 			       d->im_state_.surrounding_text_.substr(0, 20) << "...\"");
-		Q_EMIT queryProcessed(toqstr(d->im_state_.surrounding_text_));
+		return toqstr(d->im_state_.surrounding_text_);
 		break;
 	}
 	// logical position of the cursor within the entire document
@@ -969,7 +968,7 @@ void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 		// change in the document
 		setAbsolutePosition(*d->cur_);
 		LYXERR(Debug::KEY, msg << std::dec << d->abs_pos_);
-		Q_EMIT queryProcessed((qlonglong)d->abs_pos_);
+		return (qlonglong)d->abs_pos_;
 		break;
 	}
 	// plain text before the cursor
@@ -983,7 +982,7 @@ void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 			LYXERR(Debug::KEY, msg << "\"..." <<
 			       d->im_state_.text_before_.substr(0, 20) << "\"");
 		QVariant str(toqstr(d->im_state_.text_before_));
-		Q_EMIT queryProcessed(str);
+		return str;
 		break;
 	}
 	// plain text after the cursor
@@ -997,21 +996,21 @@ void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 			LYXERR(Debug::KEY, msg << "\"..." <<
 			       d->im_state_.text_after_.substr(0, 20) << "\"");
 		QVariant str(toqstr(d->im_state_.text_after_));
-		Q_EMIT queryProcessed(str);
+		return str;
 		break;
 	}
 	// logical position of the cursor within the text surrounding the input area
 	case Qt::ImCursorPosition: {
 		updatePosAndSurroundingText();
 		LYXERR(Debug::KEY, msg << std::dec << d->cur_->pos());
-		Q_EMIT queryProcessed((qlonglong)d->cur_->pos());
+		return (qlonglong)d->cur_->pos();
 		break;
 	}
 	// position of the selection anchor
 	case Qt::ImAnchorPosition: {
 		updatePosAndSurroundingText();
 		LYXERR(Debug::KEY, msg << std::dec << (unsigned int)d->anchor_pos_);
-		Q_EMIT queryProcessed(QVariant((unsigned int)d->anchor_pos_));
+		return QVariant((unsigned int)d->anchor_pos_);
 		break;
 	}
 	case Qt::ImInputItemClipRectangle: {
@@ -1022,7 +1021,7 @@ void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 		LYXERR(Debug::KEY, msg << "(x,y,w,h) = " <<
 		       viewport.x() << ", " << viewport.y() << ", " <<
 		       viewport.width() << ", " << viewport.height() << ")");
-		Q_EMIT queryProcessed(viewport);
+		return viewport;
 		break;
 	}
 	// hints for input method on expected input
@@ -1030,7 +1029,7 @@ void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 		LYXERR(Debug::KEY, msg << "0x" << std::hex
 		                         << d->work_area_->inputMethodHints()
 		                         << std::dec);
-		Q_EMIT queryProcessed((qlonglong)d->work_area_->inputMethodHints());
+		return (qlonglong)d->work_area_->inputMethodHints();
 		break;
 	}
 	//
@@ -1038,7 +1037,7 @@ void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 		QLocale locale(toqstr(d->cur_->getFont().language()->code()));
 		QString lang = locale.languageToString(locale.language());
 		LYXERR(Debug::KEY, msg << lang);
-		Q_EMIT queryProcessed(lang);
+		return lang;
 		break;
 	}
 	// Qt::ImAnchorRectangle holds the selection rectangle in preedit.
@@ -1049,14 +1048,14 @@ void GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 		       << " y:" << d->im_state_.anchor_rect_.y()
 		       << " w:" << d->im_state_.anchor_rect_.width()
 		       << " h:" << d->im_state_.anchor_rect_.height());
-		Q_EMIT queryProcessed(d->im_state_.anchor_rect_);
+		return d->im_state_.anchor_rect_;
 		break;
 	}
 	default: {
 		QVariant null;
 		LYXERR(Debug::KEY, "Unsupported query by LyX came in: " <<
 		       inputMethodQueryFlagsAsString(query));
-		Q_EMIT queryProcessed(null);
+		return null;
 	}
 	}
 }

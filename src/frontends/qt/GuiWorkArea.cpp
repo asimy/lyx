@@ -188,8 +188,6 @@ void GuiWorkArea::init()
 	connect(&d->caret_timeout_, SIGNAL(timeout()), this, SLOT(toggleCaret()));
 	connect(d->im_, &GuiInputMethod::preeditProcessed,
 	        this, &GuiWorkArea::flagPreedit);
-	connect(d->im_, &GuiInputMethod::queryProcessed,
-	        this, &GuiWorkArea::receiveIMQueryResponse);
 	connect(guiApp, &GuiApplication::keyCommandStateSet,
 			this, &GuiWorkArea::onKeyCommandStateSet);
 	connect(this, &GuiWorkArea::keyCommandStateSet,
@@ -1396,18 +1394,7 @@ void GuiWorkArea::inputMethodEvent(QInputMethodEvent * ev)
 
 QVariant GuiWorkArea::inputMethodQuery(Qt::InputMethodQuery query) const
 {
-	// ask a query
-	d->im_->inputMethodQuery(query);
-
-	// wait for the response and return
-	clock_t start = clock();
-	while (!d->im_query_responded_) {
-		// time out in one second
-		if ((clock() - start)/CLOCKS_PER_SEC >= 1) break;
-	}
-	d->im_query_responded_ = false;
-
-	return d->im_query_response_;
+	return d->im_->inputMethodQuery(query);
 }
 
 
@@ -1455,12 +1442,6 @@ void GuiWorkArea::flagPreedit(QInputMethodEvent* ev)
 	ev->accept();
 }
 
-
-void GuiWorkArea::receiveIMQueryResponse(QVariant response) {
-	d->im_query_response_ = response;
-	// notify the response
-	d->im_query_responded_ = true;
-}
 
 GuiCompleter & GuiWorkArea::completer()
 {
