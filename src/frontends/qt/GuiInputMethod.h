@@ -116,7 +116,6 @@ public:
 	bool canWrapAnywhere(pos_type const) override;
 Q_SIGNALS:
 	void preeditProcessed(QInputMethodEvent* ev);
-	void queryProcessed(QVariant response);
 	void inputMethodStateChanged(Qt::InputMethodQueries);
 	void cursorPositionChanged();
 
@@ -124,7 +123,7 @@ public Q_SLOTS:
 	/// Process incoming preedit string
 	void processPreedit(QInputMethodEvent* ev);
 	/// Process incoming input method query
-	void processQuery(Qt::InputMethodQuery query);
+	QVariant inputMethodQuery(Qt::InputMethodQuery query);
 	/// Turn off IM in math mode and command phase and turn it on otherwise
 	void toggleInputMethodAcceptance() override;
 	/// Enable the input method

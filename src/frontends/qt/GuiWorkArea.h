@@ -138,7 +138,6 @@ private Q_SLOTS:
 	void fixVerticalScrollBar();
 
 	void flagPreedit(QInputMethodEvent* ev);
-	void receiveIMQueryResponse(QVariant);
 
 private:
 	/// Update window titles of all users.
