@@ -263,7 +263,7 @@ ColorSet::ColorSet()
 	{ Color_cursor, N_("cursor"), "cursor", black, Linen, "cursor" },
 	{ Color_background, N_("background"), "background", Linen, black, "background" },
 	{ Color_foreground, N_("text"), "foreground", black, Linen, "foreground" },
-	{ Color_foreground_inverted, N_("text"), "foreground_inverted", Linen, black, "foreground_inverted" },
+	{ Color_foreground_inverted, N_("text (inverted background)"), "foreground_inverted", Linen, black, "foreground_inverted" },
 	{ Color_selection, N_("selection"), "selection", "#add8e6", "#add8e6", "selection" },
 	{ Color_selectionmath, N_("selected math"), "selectionmath", "#00008B", "#00008B", "selectionmath" },
 	{ Color_selectiontext, N_("selected text"), "selectiontext", black, black, "selectiontext" },
