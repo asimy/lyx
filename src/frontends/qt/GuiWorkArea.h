@@ -78,9 +78,7 @@ public:
 	/// coordinates to the system input method
 	void queryInputItemGeometry();
 	/// Restore coordinate transformation information
-	void resetInputItemGeometry();
-	/// Restore coordinate transformation information
-	void resetInputItemGeometry(bool is_new_view);
+	void resetInputItemGeometry(bool is_new_view = false);
 
 	bool inDialogMode() const;
 	void setDialogMode(bool mode);

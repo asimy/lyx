@@ -1241,11 +1241,6 @@ void GuiWorkArea::queryInputItemGeometry()
 }
 
 
-void GuiWorkArea::resetInputItemGeometry()
-{
-	resetInputItemGeometry(false);
-}
-
 void GuiWorkArea::resetInputItemGeometry(bool is_new_view)
 {
 	if (d->item_geom_needs_reset_) {
