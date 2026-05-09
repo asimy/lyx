@@ -126,15 +126,17 @@ public:
 	 * text direction is enforced by the \c Font.
 	 */
 	void text(int x, int y, docstring const & str, Font const & f,
-                      double wordspacing, double textwidth) override;
+	          double wordspacing, double textwidth,
+	          bool const invert = false) override;
 
 	/** draw a string at position x, y (y is the baseline), but
 	 * make sure that the part between \c from and \c to is in
 	 * \c other color. The text direction is enforced by the \c Font.
 	 */
 	void text(int x, int y, docstring const & str, Font const & f,
-	                  Color other, size_type from, size_type to,
-                      double wordspacing, double textwidth) override;
+	          Color other, size_type from, size_type to,
+	          double wordspacing, double textwidth,
+	          bool const invert = false) override;
 
 	/// draw a char at position x, y (y is the baseline) using input method
 	/// char_format_index specifies preedit format
@@ -200,8 +202,9 @@ private:
 
 	// Real text() method
 	void text(int x, int y, docstring const & s,
-              FontInfo const & f, Direction const dir,
-              double const wordspacing, double tw);
+		  FontInfo const & f, Direction const dir,
+		  double const wordspacing, double tw,
+		  bool const invert = false);
 
 	QColor current_color_;
 	Painter::line_style current_ls_;

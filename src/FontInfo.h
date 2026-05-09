@@ -112,7 +112,7 @@ public:
 
 	/// The real color of the font. This can be the color that is
 	/// set for painting, the color of the font or a default color.
-	Color realColor() const;
+	Color realColor(bool const invert = false) const;
 	/// Sets the color which is used during painting
 	void setPaintColor(Color c) { paint_color_ = c; }
 

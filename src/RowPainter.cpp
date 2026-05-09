@@ -14,6 +14,7 @@
 #include "RowPainter.h"
 
 #include "Buffer.h"
+#include "ColorSet.h"
 #include "CoordCache.h"
 #include "Cursor.h"
 #include "BufferParams.h"
@@ -32,6 +33,7 @@
 #include "TextMetrics.h"
 
 #include "frontends/FontMetrics.h"
+#include "frontends/Application.h"
 #include "frontends/Painter.h"
 
 #include "support/debug.h"
@@ -39,6 +41,7 @@
 #include "support/lassert.h"
 
 #include <algorithm>
+#include <cmath>
 
 using namespace std;
 
@@ -245,6 +248,37 @@ void RowPainter::paintMisspelledMark(Row::Element const & e) const
 }
 
 
+namespace {
+
+// check whether a color is relatively light (i.e., needs
+// a dark one as contrast) depending on relative luminance
+// (cf. https://www.w3.org/TR/WCAG20/#relativeluminancedef)
+bool isLightColor(RGBColor const & rgb)
+{
+	// RGB to sRGB
+	double r = rgb.r / 255.0;
+	if (r <= 0.04045)
+		r = r / 12.92;
+	else
+		r = pow((r + 0.055) / 1.055, 2.4);
+	double g = rgb.g / 255.0;
+	if (g <= 0.04045)
+		g = g / 12.92;
+	else
+		g = pow((g + 0.055) / 1.055, 2.4);
+	double b = rgb.b / 255.0;
+	if (b <= 0.04045)
+		b = b / 12.92;
+	else
+		b = pow((b + 0.055) / 1.055, 2.4);
+	// Calculate luminance
+	double L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+	return (L + 0.05) / (0.0 + 0.05) > (1.0 + 0.05) / (L + 0.05);
+}
+} // namespace anon
+
+
 void RowPainter::paintStringAndSel(Row::Element const & e) const
 {
 	// at least part of text selected?
@@ -254,6 +288,11 @@ void RowPainter::paintStringAndSel(Row::Element const & e) const
 	bool const all_sel = (e.pos >= row_.sel_beg && e.endpos < row_.sel_end)
 		|| pi_.selected;
 
+	bool invert = false;
+	if (theApp() && theApp()->isInDarkMode()
+	    && isLightColor(rgbFromHexName(lcolor.getX11HexName(pi_.background_color, true))))
+		invert = true;
+
 	if (e.type == Row::PREEDIT) {
 		// the case of the preedit element
 		pi_.pain.text(int(x_), yo_, e.str, e.im, e.char_format_index);
@@ -262,14 +301,14 @@ void RowPainter::paintStringAndSel(Row::Element const & e) const
 		Color const col = e.change.changed() ? e.change.color()
 		                                     : Color_selectiontext;
 		copy.fontInfo().setPaintColor(col);
-		pi_.pain.text(int(x_), yo_, e.str, copy, e.extra, e.full_width());
+		pi_.pain.text(int(x_), yo_, e.str, copy, e.extra, e.full_width(), invert);
 	} else if (!some_sel) {
-		pi_.pain.text(int(x_), yo_, e.str, e.font, e.extra, e.full_width());
+		pi_.pain.text(int(x_), yo_, e.str, e.font, e.extra, e.full_width(), invert);
 	} else {
 		pi_.pain.text(int(x_), yo_, e.str, e.font, Color_selectiontext,
 		              max(row_.sel_beg, e.pos) - e.pos,
 		              min(row_.sel_end, e.endpos) - e.pos,
-		              e.extra, e.full_width());
+		              e.extra, e.full_width(), invert);
 	}
 }
 

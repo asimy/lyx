@@ -296,7 +296,8 @@ void GuiPainter::text(int x, int y, docstring const & s, FontInfo const & f, Dir
 
 void GuiPainter::text(int x, int y, docstring const & s,
                       FontInfo const & f, Direction const dir,
-                      double const wordspacing, double const tw)
+                      double const wordspacing, double const tw,
+                      bool const invert)
 {
 	//LYXERR0("text: x=" << x << ", s=" << s);
 	if (s.empty())
@@ -329,7 +330,7 @@ void GuiPainter::text(int x, int y, docstring const & s,
 
 	textDecoration(f, x, y, textwidth);
 
-	setQPainterPen(computeColor(f.realColor()));
+	setQPainterPen(computeColor(f.realColor(invert)));
 	if (dir != Auto) {
 		auto ptl = fm.getTextLayout(s, dir == RtL, wordspacing);
 		QTextLine const & tline = ptl->lineForTextPosition(0);
@@ -391,16 +392,16 @@ void GuiPainter::text(int x, int y, docstring const & s,
 }
 
 void GuiPainter::text(int x, int y, docstring const & str, Font const & f,
-                      double const wordspacing, double const tw)
+                      double const wordspacing, double const tw, bool const invert)
 {
 	text(x, y, str, f.fontInfo(), f.isVisibleRightToLeft() ? RtL : LtR,
-	     wordspacing, tw);
+	     wordspacing, tw, invert);
 }
 
 
 void GuiPainter::text(int x, int y, docstring const & str, Font const & f,
                       Color other, size_type const from, size_type const to,
-                      double const wordspacing, double const tw)
+                      double const wordspacing, double const tw, bool const invert)
 {
 	GuiFontMetrics const & fm = getFontMetrics(f.fontInfo());
 	FontInfo fi = f.fontInfo();
@@ -413,17 +414,17 @@ void GuiPainter::text(int x, int y, docstring const & str, Font const & f,
 	int xmax = fm.pos2x(str, to, dir == RtL, wordspacing);
 	// Avoid this case, since it would make the `other' text spill in some cases
 	if (xmin == xmax) {
-		text(x, y, str, fi, dir, wordspacing, tw);
+		text(x, y, str, fi, dir, wordspacing, tw, invert);
 		return;
 	} else if (xmin > xmax)
 		swap(xmin, xmax);
 
 	// First the part in other color
-	Color const orig = fi.realColor();
+	Color const orig = fi.realColor(invert);
 	fi.setPaintColor(other);
 	QRegion const clip(x + xmin, y - ascent, xmax - xmin, height);
 	setClipRegion(clip);
-	text(x, y, str, fi, dir, wordspacing, tw);
+	text(x, y, str, fi, dir, wordspacing, tw, invert);
 
 	// Then the part in normal color
 	// Note that in Qt5, it is not possible to use Qt::UniteClip,
@@ -431,7 +432,7 @@ void GuiPainter::text(int x, int y, docstring const & str, Font const & f,
 	fi.setPaintColor(orig);
 	QRegion region(viewport());
 	setClipRegion(region - clip);
-	text(x, y, str, fi, dir, wordspacing, tw);
+	text(x, y, str, fi, dir, wordspacing, tw, invert);
 	setClipping(false);
 }
 

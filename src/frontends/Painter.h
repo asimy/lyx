@@ -150,15 +150,17 @@ public:
 	 * text direction is enforced by the \c Font.
 	 */
 	virtual void text(int x, int y, docstring const & str, Font const & f,
-                      double wordspacing, double textwidth) = 0;
+			  double wordspacing, double textwidth,
+			  bool const invert = false) = 0;
 
 	/** draw a string at position x, y (y is the baseline), but
 	 * make sure that the part between \c from and \c to is in
 	 * \c other color. The text direction is enforced by the \c Font.
 	 */
 	virtual void text(int x, int y, docstring const & str, Font const & f,
-	                  Color other, size_type from, size_type to,
-                      double wordspacing, double textwidth) = 0;
+			  Color other, size_type from, size_type to,
+			  double wordspacing, double textwidth,
+			  bool const invert = false) = 0;
 
 	/// draw a char at position x, y (y is the baseline) using input method
 	/// f is used to get the font size in the text mode of mathed

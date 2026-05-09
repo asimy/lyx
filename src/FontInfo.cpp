@@ -450,12 +450,12 @@ bool FontInfo::resolved() const
 }
 
 
-Color FontInfo::realColor() const
+Color FontInfo::realColor(bool const invert) const
 {
 	if (paint_color_ != Color_none)
 		return paint_color_;
 	if (color_ == Color_none)
-		return Color_foreground;
+		return invert ? Color_foreground_inverted : Color_foreground;
 	return color_;
 }
 

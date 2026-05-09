@@ -71,11 +71,11 @@ public:
 	void text(int, int, char_type, FontInfo const &, Direction const = Auto) override {}
 
 	/// draw a string
-	void text(int, int, docstring const &, Font const &, double, double) override {}
+	void text(int, int, docstring const &, Font const &, double, double, bool) override {}
 
 	///
 	void text(int, int, docstring const &, Font const &,
-	          Color, size_type, size_type, double, double) override {}
+		  Color, size_type, size_type, double, double, bool) override {}
 
 	/// draw a char with input method, FontInfo is used in mathed
 	void text(int, int, char_type, InputMethod const *, pos_type const,
