@@ -79,7 +79,7 @@ Style Corollary*
 	TheoremName           cor*
 	TheoremCounter        none
 	TheoremLaTeXName      corollaryname
-	TheoremCrossRefName   Corrolary
+	TheoremCrossRefName   Corollary
 	DocBookWrapperTag     figure
 	DocBookWrapperAttr    role='corollary'
 	DocBookTag            para
