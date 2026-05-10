@@ -967,10 +967,10 @@ void InsetMathNest::doDispatch(Cursor & cur, FuncRequest & cmd)
 			else
 				forward = !right;
 
-			if (right)
-				finish_lfun = LFUN_FINISHED_RIGHT;
+			if (forward)
+				finish_lfun = LFUN_FINISHED_FORWARD;
 			else
-				finish_lfun = LFUN_FINISHED_LEFT;
+				finish_lfun = LFUN_FINISHED_BACKWARD;
 		}
 		// Now that we know exactly what we want to do, let's do it!
 		cur.selHandle(select);
