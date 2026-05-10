@@ -226,7 +226,7 @@ public:
 		Dimension const & /*dim*/, bool /*left*/) const {};
 	/// draw the decoration of contents
 	virtual void drawContentsDecoration(PainterInfo &  /*pi*/, int /*x*/, int /*y*/,
-		Dimension const & /*dim*/) const {};
+		Dimension const & /*dim*/, bool /*label*/) const {};
 	/// draw inset and update (xo, yo)-cache
 	virtual void draw(PainterInfo & pi, int x, int y) const = 0;
 	/// draw inset selection if necessary

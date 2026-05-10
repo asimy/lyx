@@ -193,8 +193,22 @@ int InsetCollapsible::bottomOffset(BufferView const * bv) const
 {
 	switch (geometry(*bv)) {
 	case Corners:
-	case SubLabel:
 		return InsetText::bottomOffset(bv) / 4;
+	case SubLabel: {
+		int bo = InsetText::bottomOffset(bv) / 4;
+		if (isFlowing(*bv)) {
+			FontInfo font(getLabelfont());
+			font.realize(sane_font);
+			font.decSize();
+			font.decSize();
+			int w = 0;
+			int a = 0;
+			int d = 0;
+			theFontMetrics(font).rectText(buttonLabel(*bv), w, a, d);
+			bo += a + d;
+		}
+		return bo;
+	}
 	default:
 		return InsetText::bottomOffset(bv);
 	}
@@ -355,23 +369,37 @@ void InsetCollapsible::drawSideDecoration(PainterInfo & pi, int x, int y,
 
 	int const xx = x + (left ? dim.wid - 1 : 0);
 	int const hdir = left ? 1 : -1;
+
+	int yb = y + dim.des;
+	if (g == SubLabel /*&& label*/) {
+		FontInfo font(getLabelfont());
+		font.realize(sane_font);
+		font.decSize();
+		font.decSize();
+		int w = 0;
+		int a = 0;
+		int d = 0;
+		theFontMetrics(font).rectText(buttonLabel(bv), w, a, d);
+		yb -= a + d;
+	}
+
 	// Color the frame according to the change type. (Like for tables.)
 	Color const color = pi.change.changed() ? pi.change.color() : Color_foreground;
-	pi.pain.line(xx, y + dim.des - corner_size, xx, y + dim.des, color);
+	pi.pain.line(xx, yb - corner_size, xx, yb, color);
 	if (g == Corners)
-		pi.pain.line(xx, y + dim.des, xx + hdir * corner_size, y + dim.des, color);
+		pi.pain.line(xx, yb, xx + hdir * corner_size, yb, color);
 
 	// a visual cue when the cursor is inside the inset
 	if (cur_inside) {
-		int const yy = y - dim.asc - 1;
-		pi.pain.line(xx, yy, xx, yy + corner_size, color);
-		pi.pain.line(xx, yy, xx + hdir * corner_size, yy, color);
+		int const yt = y - dim.asc - 1;
+		pi.pain.line(xx, yt, xx, yt + corner_size, color);
+		pi.pain.line(xx, yt, xx + hdir * corner_size, yt, color);
 	}
 }
 
 
 void InsetCollapsible::drawContentsDecoration(PainterInfo & pi, int x, int y,
-	Dimension const & dim) const
+	Dimension const & dim, bool label) const
 {
 	BufferView const & bv = *pi.base.bv;
 	bool const cur_inside = bv.cursor().isInside(this);
@@ -379,16 +407,39 @@ void InsetCollapsible::drawContentsDecoration(PainterInfo & pi, int x, int y,
 	Geometry g = geometry(bv);
 	LATTEST(g == Corners || g == SubLabel);
 
+	int yy = y + dim.des;
+	if (g == SubLabel && label) {
+		// Colour the label according to the change type. (Like for tables.)
+		Color colour = pi.change.changed() ? pi.change.color()
+		                                    : Color_foreground;
+		FontInfo font(getLabelfont());
+		if (pi.change.changed())
+			font.setPaintColor(colour);
+		font.realize(sane_font);
+		font.decSize();
+		font.decSize();
+		int w = 0;
+		int a = 0;
+		int d = 0;
+		Color const col = pi.full_repaint ? Color_none : pi.backgroundColor();
+		theFontMetrics(font).rectText(buttonLabel(bv), w, a, d);
+		int const ww = max(dim.wid, w);
+		pi.pain.rectText(x + (ww - w) / 2, yy - d,
+						 buttonLabel(bv), font, col, Color_none);
+		yy -= a + d;
+	}
+
 	// Color the frame according to the change type. (Like for tables.)
 	Color const color = pi.change.changed() ? pi.change.color() : Color_foreground;
 	// Underline contents if needed
 	if (g == SubLabel)
-		pi.pain.line(x, y + dim.des, x + dim.wid, y + dim.des, color);
+		pi.pain.line(x, yy, x + dim.wid, yy, color);
 
 	// Strike through the inset if deleted and not already handled by
 	// RowPainter.
 	if (pi.change.deleted() && canPaintChange(bv))
-		pi.change.paintCue(pi, x, y - dim.asc + 3, x + dim.wid, y + dim.des);
+		pi.change.paintCue(pi, x, y - dim.asc + 3, x + dim.wid, yy);
+
 }
 
 
@@ -475,35 +526,12 @@ void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 			const_cast<InsetCollapsible *>(this)->setDrawFrame(true);
 		}
 
-		int desc = textdim.descent();
-
-		// Colour the frame according to the change type. (Like for tables.)
-		Color colour = pi.change.changed() ? pi.change.color()
-		                                    : Color_foreground;
 		drawSideDecoration(pi, x, y, textdim, true);
 		Dimension contdim = textdim;
 		contdim.wid -= leftOffset(&bv) + rightOffset(&bv);
-		drawContentsDecoration(pi, x + leftOffset(&bv), y, contdim);
+		drawContentsDecoration(pi, x + leftOffset(&bv), y, contdim, true);
 		drawSideDecoration(pi, x + leftOffset(&bv) + contdim.wid + 1, y,
 		                   textdim, false);
-
-		// the label below the text. Can be toggled.
-		if (g == SubLabel) {
-			FontInfo font(getLabelfont());
-			if (pi.change.changed())
-				font.setPaintColor(colour);
-			font.realize(sane_font);
-			font.decSize();
-			font.decSize();
-			int w = 0;
-			int a = 0;
-			int d = 0;
-			Color const col = pi.full_repaint ? Color_none : pi.backgroundColor();
-			theFontMetrics(font).rectText(buttonLabel(bv), w, a, d);
-			int const ww = max(textdim.wid, w);
-			pi.pain.rectText(x + (ww - w) / 2, y + desc + a,
-			                 buttonLabel(bv), font, col, Color_none);
-		}
 
 		break;
 	}

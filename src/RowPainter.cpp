@@ -633,7 +633,7 @@ void RowPainter::paintElement(Row::Element const & e) const
 			changeVar(lyxrc.mark_foreign_language, e.inset->asInsetText()->markForeignLanguage());
 
 		paintInsetRow(e);
-		e.inset->drawContentsDecoration(pi_, x_, yo_, e.dim);
+		e.inset->drawContentsDecoration(pi_, x_, yo_, e.dim, true);
 		break;
 	}
 	case Row::INSETBEGIN:
