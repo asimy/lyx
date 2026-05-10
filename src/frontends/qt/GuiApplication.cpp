@@ -3091,6 +3091,12 @@ bool GuiApplication::isInDarkMode()
 }
 
 
+bool GuiApplication::isLightColor(RGBColor const & rgb)
+{
+	return colorCache().isLightColor(rgb);
+}
+
+
 bool GuiApplication::getRgbColor(ColorCode col, RGBColor & rgbcol)
 {
 	QColor const & qcol = d->color_cache_.get(col);

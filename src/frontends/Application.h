@@ -214,6 +214,12 @@ public:
 	 */
 	virtual bool isInDarkMode() = 0;
 
+	/**
+	 * @return true this is a relatively light color
+	 * depending on relative luminance
+	 */
+	virtual bool isLightColor(RGBColor const & rgb) = 0;
+
 	/** Eg, passing Color_black returns "000000",
 	*      passing Color_white returns "ffffff".
 	*/

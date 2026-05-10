@@ -47,6 +47,13 @@ public:
 	/// guess whether we are in dark mode
 	bool isDarkMode() const;
 
+	/**
+	 * check whether a color is relatively light (i.e., needs
+	 * a dark one as contrast) depending on relative luminance
+	 * (cf. https://www.w3.org/TR/WCAG20/#relativeluminancedef)
+	*/
+	bool isLightColor(RGBColor const & rgb);
+
 	/// change the undelying palette
 	void setPalette(QPalette const pal) { pal_ = pal; clear(); }
 

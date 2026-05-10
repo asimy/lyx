@@ -75,6 +75,7 @@ public:
 	bool event(QEvent * e) override;
 	bool getRgbColor(ColorCode col, RGBColor & rgbcol) override;
 	bool isInDarkMode() override;
+	bool isLightColor(RGBColor const & rgb) override;
 	std::string const hexName(ColorCode col) override;
 	void registerSocketCallback(int fd, SocketCallback func) override;
 	void unregisterSocketCallback(int fd) override;
