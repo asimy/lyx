@@ -38,7 +38,6 @@ QPalette::ColorRole role(ColorCode col)
 		break;
 
 	case Color_foreground:
-	case Color_foreground_inverted:
 	case Color_cursor:
 	case Color_preview:
 	case Color_tabularline:
