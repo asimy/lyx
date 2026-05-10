@@ -578,6 +578,10 @@ bool TextMetrics::redoParagraph(pit_type const pit, bool const align_rows)
 	pm.dim().des -= pm.rows().front().ascent();
 
 	// Tell the input method about pm
+	// Note that initial value of im_ is a nullptr, since TextMetrics is
+	// constructed in the initialization of BufferView before GuiInputMethod
+	// is constructed. Don't call this function too early.
+	LBUFERR(im_ != nullptr);
 	im_->setParagraphMetrics(pm);
 
 	changed |= old_dim.height() != pm.dim().height();
@@ -859,6 +863,10 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 	if (ic_it.inTexted() && ic_it.text() == text_ && ic_it.pit() == pit)
 		ic_pos = ic_it.pos();
 
+	// Note that initial value of im_ is a nullptr, since TextMetrics is
+	// constructed in the initialization of BufferView before GuiInputMethod
+	// is constructed. Don't call this function too early.
+	LBUFERR(im_ != nullptr);
 	docstring & preedit = im_->preeditString();
 
 	// Now we iterate through until we reach the right margin
