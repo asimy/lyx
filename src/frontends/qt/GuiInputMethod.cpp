@@ -15,6 +15,7 @@
 
 #include "Buffer.h"
 #include "BufferView.h"
+#include "CaretGeometry.h"
 #include "ColorCache.h"
 #include "Cursor.h"
 #include "CutAndPaste.h"
@@ -283,6 +284,11 @@ void GuiInputMethod::inputMethodEvent(QInputMethodEvent* ev)
 
 	// if preedit string is not empty, we are still working on it
 	d->im_state_.preediting_ = d->preedit_str_.empty() ? false : true;
+
+	if (!d->im_state_.preediting_) {
+		d->im_state_.anchor_rect_ = QRectF();
+		d->im_state_.cursor_rect_ = QRectF();
+	}
 
 	// notify the completion to both im and app itself
 	Q_EMIT inputMethodStateChanged(Qt::ImQueryInput);
@@ -927,22 +933,39 @@ QVariant GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 	// this is the CJK-specific composition window position and
 	// the context menu position when the menu key is pressed.
 	case Qt::ImCursorRectangle: {
-		QRectF * rect;
-		if (d->im_state_.composing_mode_) {
-			// in the editing mode, cursor_rect_ follows the position of the
-			// virtual caret, but the drop down of predicted candidates wants
-			// the starting point of the preedit, so respond with anchor_rect_
-			// that points the starting point during the editing mode
-			rect = &d->im_state_.anchor_rect_;
-		} else
-			rect = &d->im_state_.cursor_rect_;
+		if (d->im_state_.anchor_rect_.isNull()) {
+			// This is the case when the query came in before we have any
+			// preedit strings
+			QRectF rect;
+			CaretGeometry const & cg = d->buffer_view_->caretGeometry();
+			rect.setRect(cg.left, cg.top, cg.width(), cg.height());
 
-		LYXERR(Debug::KEY, msg << " x:" << rect->x() << " y:" << rect->y()
-		       << " w:" << rect->width() << " h:" << rect->height());
-		if (d->im_state_.composing_mode_)
-			LYXERR(Debug::KEY,
-			       "     (Composing mode: use anchor_rect_ for ImCursorRectangle)");
-		return *rect;
+			LYXERR(Debug::KEY, msg << " x:" << rect.x() << " y:" << rect.y()
+				   << " w:" << rect.width() << " h:" << rect.height());
+
+			return rect;
+		} else {
+			QRectF * rect_ptr;
+			if (d->im_state_.composing_mode_) {
+				// in the editing mode, cursor_rect_ follows the position of
+				// the virtual caret, but the drop down of predicted candidates
+				// wants the starting point of the preedit, so respond with
+				// anchor_rect_ that points the starting point during the
+				// editing mode
+				rect_ptr = &d->im_state_.anchor_rect_;
+			} else
+				rect_ptr = &d->im_state_.cursor_rect_;
+
+			LYXERR(Debug::KEY, msg << " x:" << rect_ptr->x() <<
+			       " y:" << rect_ptr->y() <<
+			       " w:" << rect_ptr->width() <<
+			       " h:" << rect_ptr->height());
+			if (d->im_state_.composing_mode_)
+				LYXERR(Debug::KEY, "     (Composing mode: use anchor_rect_"
+				       " for ImCursorRectangle)");
+
+			return *rect_ptr;
+		}
 		break;
 	}
 	case Qt::ImCurrentSelection: {
