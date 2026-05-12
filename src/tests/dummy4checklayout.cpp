@@ -41,8 +41,8 @@ using namespace support;
 
 LaTeXColors & theLaTeXColors()
 {
-	LaTeXColors * lc = new LaTeXColors;
-	return * lc;
+	static LaTeXColors lc;
+	return lc;
 }
 
 //

@@ -60,9 +60,10 @@ LyXRC lyxrc;
 
 LaTeXColors & theLaTeXColors()
 {
-	LaTeXColors * lc = new LaTeXColors;
-	return * lc;
+	static LaTeXColors lc;
+	return lc;
 }
+
 
 //
 // Dummy definitions needed by Language
@@ -70,14 +71,16 @@ LaTeXColors & theLaTeXColors()
 
 LaTeXFonts & theLaTeXFonts()
 {
-	LaTeXFonts * lc = new LaTeXFonts;
-	return * lc;
+	static LaTeXFonts lc;
+	return lc;
 }
+
 
 LaTeXFont LaTeXFonts::getLaTeXFont(docstring const &)
 {
 	return LaTeXFont();
 }
+
 
 bool LaTeXFont::hasFontenc(std::string const &) const
 {
