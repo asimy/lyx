@@ -5,7 +5,7 @@ Name=LyX@program_suffix@
 GenericName=Document Processor
 Comment=High level LaTeX frontend
 Keywords=WYSIWYG;WYSIWYM;TeX;LaTeX;GUI;frontend;editor;
-Exec=lyx@program_suffix@ %F
+Exec=env QT_QPA_PLATFORM=xcb lyx@program_suffix@ %F
 TryExec=lyx@program_suffix@
 Icon=lyx@program_suffix@
 StartupNotify=false
