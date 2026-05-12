@@ -895,7 +895,7 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 				// loop for differently presented segments of preedit string
 				// note that a sequence of preedit segments should have the
 				// same position since they have zero length
-				for (size_type j=0; j < im_->segmentSize(); j++) {
+				for (size_type j=0; j < im_->segmentsSize(); j++) {
 					row.addPreedit(
 					    i, preedit.substr(im_->segmentStart(j), im_->segmentLength(j)),
 					    *fi, im_, (pos_type)j, Change());
@@ -2004,7 +2004,6 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 		theSession().bookmarks().bookmarksInPar(bv_->buffer().fileName(), pm.id());
 
 	for (size_t i = 0; i != nrows; ++i) {
-
 		Row const & row = pm.rows()[i];
 		// Adapt to cursor row scroll offset if applicable.
 		int row_x = x - bv_->horizScrollOffset(text_, pit, row.pos());
@@ -2122,7 +2121,6 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 
 		row.changed(false);
 	}
-
 	//LYXERR(Debug::PAINTING, ".");
 }
 

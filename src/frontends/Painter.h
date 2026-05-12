@@ -164,13 +164,13 @@ public:
 
 	/// draw a char at position x, y (y is the baseline) using input method
 	/// f is used to get the font size in the text mode of mathed
-	virtual void text(int, int, char_type, InputMethod const *, pos_type const,
+	virtual void text(int, int, char_type, InputMethod *, pos_type const,
 	                  FontInfo const * = nullptr, Direction const = Auto) = 0;
 
 	/// draw a string at position x, y (y is the baseline) using input method.
 	/// f is used to get the font size in the text mode of mathed
 	virtual void text(int x, int y, docstring const & str,
-	                  InputMethod const * im, pos_type const char_format_index,
+	                  InputMethod * im, pos_type const char_format_index,
 	                  FontInfo const * f = nullptr, Direction const dir = Auto) = 0;
 
 	// Returns true if the painter does not actually paint.

@@ -573,12 +573,6 @@ void GuiWorkArea::Private::hideCaret()
  */
 void GuiWorkArea::Private::drawCaret(QPainter & painter, int horiz_offset) const
 {
-	drawCaret(painter, horiz_offset, 0);
-}
-
-void GuiWorkArea::Private::drawCaret(QPainter & painter, int horiz_offset,
-                                     int vert_offset) const
-{
 	if (buffer_view_->caretGeometry().shapes.empty())
 		return;
 
@@ -590,10 +584,41 @@ void GuiWorkArea::Private::drawCaret(QPainter & painter, int horiz_offset,
 		QPainterPath path;
 		for (Point const & pt : shape) {
 			if (first) {
-				path.moveTo(pt.x - horiz_offset, pt.y - vert_offset);
+				path.moveTo(pt.x - horiz_offset, pt.y);
 				first = false;
 			} else
-				path.lineTo(pt.x - horiz_offset, pt.y - vert_offset);
+				path.lineTo(pt.x - horiz_offset, pt.y);
+		}
+		painter.fillPath(path, color);
+	}
+	painter.setRenderHint(QPainter::Antialiasing, false);
+}
+
+
+void GuiWorkArea::Private::drawPreeditCaret(GuiPainter & painter) const
+{
+	if (buffer_view_->caretGeometry().shapes.empty())
+		return;
+
+	QColor const color = guiApp->colorCache().get(Color_cursor);
+	painter.setPen(color);
+	painter.setRenderHint(QPainter::Antialiasing, true);
+
+	int const & abs_x = im_->caretRectangle().x();
+	int const & abs_y = im_->caretRectangle().y();
+
+	for (auto const & shape : buffer_view_->caretGeometry().shapes) {
+		bool first = true;
+		QPainterPath path;
+		int first_x, first_y;
+		for (Point const & pt : shape) {
+			if (first) {
+				path.moveTo(abs_x, abs_y);
+				first_x = pt.x;
+				first_y = pt.y;
+				first = false;
+			} else
+				path.lineTo(pt.x - first_x + abs_x, pt.y - first_y + abs_y);
 		}
 		painter.fillPath(path, color);
 	}
@@ -1356,22 +1381,23 @@ void GuiWorkArea::paintEvent(QPaintEvent * ev)
 
 	GuiPainter pain(d->screenDevice(), pixelRatio(), d->lyx_view_->develMode());
 
+	d->im_->clearElemsCoordinates();
+
 	d->buffer_view_->draw(pain, d->caret_visible_);
 
 	// draw the caret
 	// FIXME: the code would be a little bit simpler if caret geometry
 	// was updated unconditionally. Some profiling is required to see
 	// how expensive this is (especially when idle).
-	if ((d->im_->preeditString().empty() && d->caret_visible_) ||
-	        (!d->im_->preeditString().empty() && d->im_->isCaretVisible())) {
-		if (d->needs_caret_geometry_update_)
-			d->updateCaretGeometry();
-		d->drawCaret(pain,
-		             d->buffer_view_->horizScrollOffset()
-		             - d->im_->preeditCaretOffset()[0],
-		             - d->im_->preeditCaretOffset()[1]);
+	if (d->needs_caret_geometry_update_)
+		d->updateCaretGeometry();
+	if (d->im_->preeditString().empty() && d->caret_visible_) {
+		d->drawCaret(pain, d->buffer_view_->horizScrollOffset());
+	} else if (!d->im_->preeditString().empty()) {
+		d->im_->setCaretRectangle();
+		if (d->im_->isCaretVisible())
+			d->drawPreeditCaret(pain);
 	}
-
 	d->updateScreen(ev->rect());
 
 	ev->accept();

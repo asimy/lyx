@@ -218,7 +218,7 @@ void PainterInfo::draw(int x, int y, docstring const & str)
 
 
 void PainterInfo::draw(int x, int y, char_type c,
-                       frontend::InputMethod const * im,
+                       frontend::InputMethod * im,
                        pos_type const char_format_index, FontInfo const * f)
 {
 	pain.text(x, y, c, im, char_format_index, f);

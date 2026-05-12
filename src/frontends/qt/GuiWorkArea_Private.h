@@ -91,8 +91,8 @@ struct GuiWorkArea::Private
 	 * has been horizontal scrolling in current row
 	 */
 	void drawCaret(QPainter & painter, int horiz_offset) const;
-	/// virtual preedits can require vertical offset when contines to next row
-	void drawCaret(QPainter & painter, int horiz_offset, int vert_offset) const;
+	///
+	void drawPreeditCaret(GuiPainter & painter) const;
 	/// Set the range and value of the scrollbar and connect to its valueChanged
 	/// signal.
 	void updateScrollbar();

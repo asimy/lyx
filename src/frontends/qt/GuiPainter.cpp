@@ -345,7 +345,7 @@ void GuiPainter::text(int x, int y, docstring const & s,
 }
 
 
-void GuiPainter::text(int x, int y, char_type c, InputMethod const * im,
+void GuiPainter::text(int x, int y, char_type c, InputMethod * im,
                       pos_type const char_format_index, FontInfo const * f,
                       Direction const dir)
 {
@@ -354,7 +354,7 @@ void GuiPainter::text(int x, int y, char_type c, InputMethod const * im,
 
 
 void GuiPainter::text(int x, int y, docstring const & s,
-                      InputMethod const * im, pos_type const char_format_index,
+                      InputMethod * im, pos_type const char_format_index,
                       FontInfo const * f, Direction const dir)
 {
 	if (s.empty())
@@ -379,6 +379,12 @@ void GuiPainter::text(int x, int y, docstring const & s,
 		qfont.setPointSize(fsize);
 	}
 	setFont(qfont);
+	QFontMetrics qfm(qfont);
+
+	// we raise the caret by its height here, not in
+	// GuiInputMethod::caretOffset() since offset is also used for
+	// determination of candidate menu coords
+	im->setElemsCoordinates(x, y - qfm.ascent());
 
 	LYXERR(Debug::GUI, "Drawing preedit segment " << char_format_index <<
 	       ": fg = " <<

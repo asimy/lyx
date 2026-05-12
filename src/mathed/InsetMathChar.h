@@ -28,8 +28,8 @@ public:
 	///
 	void draw(PainterInfo & pi, int x, int y) const override;
 	///
-	void draw(PainterInfo & pi, int x, int y, frontend::InputMethod const * im,
-	          pos_type const char_format_index) const;
+	void draw(PainterInfo & pi, int x, int y,
+	          frontend::InputMethod * im, pos_type const char_format_index) const;
 	///
 	void metricsT(TextMetricsInfo const & mi, Dimension & dim) const override;
 	///

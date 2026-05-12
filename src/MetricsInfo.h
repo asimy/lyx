@@ -128,7 +128,7 @@ public:
 	void draw(int x, int y, docstring const & str);
 	/// Draw preedit char using char_format_index for format
 	/// f is used to get the font size in the text mode of mathed
-	void draw(int x, int y, char_type c, frontend::InputMethod const * im,
+	void draw(int x, int y, char_type c, frontend::InputMethod * im,
 	          pos_type const char_format_index, FontInfo const * f = nullptr);
 
 	/// Determines the background color based on the

@@ -75,12 +75,23 @@ struct GuiInputMethod::Private
 	Rows::iterator rows_;
 	size_type rows_size_;
 
+	/// position of the cursor
 	pos_type cur_pos_ = 0;
+	/// the index of the cursor row
 	pos_type cur_row_idx_;
+	/// the row index of the end of preedit
+	pos_type preedit_end_row_idx_;
+	/// position of the caret
 	pos_type caret_pos_;
+	/// the row index and pos of the caret
+	PreeditElement caret_row_;
+	/// caret index and pos in preedit elements
+	PreeditElement caret_elem_;
 
 	pos_type anchor_pos_ = 0;
 	pos_type abs_pos_;
+
+	std::vector<std::array<int,2>> elems_coords_;
 
 	bool real_boundary_    = false;
 	bool virtual_boundary_ = false;
@@ -88,8 +99,6 @@ struct GuiInputMethod::Private
 
 	Point init_point_;
 	Dimension cur_dim_;
-	/// pixel offset of the caret within preedit text
-	std::array<int, 2> caret_offset_ = {0, 0};
 };
 
 
@@ -242,7 +251,6 @@ void GuiInputMethod::inputMethodEvent(QInputMethodEvent* ev)
 		d->cur_->undoAction();
 		d->cur_->endUndoGroup();
 		d->has_selection_ = false;
-		d->im_state_.preediting_ = false;
 	}
 
 	d->preedit_str_ = qstring_to_ucs4(ev->preeditString());
@@ -256,31 +264,12 @@ void GuiInputMethod::inputMethodEvent(QInputMethodEvent* ev)
 	d->init_point_ =
 		initializeCaretCoords(d->cur_row_idx_ + d->real_boundary_,
 				      d->real_boundary_ && !d->im_state_.composing_mode_);
+	setElemsCoordinates(d->init_point_.x, d->init_point_.y);
 
 	// Push preedit texts into row elements, which can shift the anchor
 	// point of the preedit texts in a centered or right-flushed row.
 	// Check such a shift immediately below.
 	updateMetrics(d->cur_);
-
-	/*
-	 *          Draw caret
-	 */
-
-	// set offset of the virtual preedit caret from the real position
-	d->caret_offset_ = setCaretOffset(d->caret_pos_);
-
-	// set graphical geometry of the caret
-	d->im_state_.cursor_rect_.setCoords(
-	            d->init_point_.x + d->caret_offset_[0],
-	            d->init_point_.y + d->caret_offset_[1],
-	            d->init_point_.x + d->caret_offset_[0] + d->cur_dim_.width(),
-	            d->init_point_.y + d->caret_offset_[1] + d->cur_dim_.height());
-	// while preedit exists, this is just coords of real cursor
-	d->im_state_.anchor_rect_.setCoords(
-	            d->init_point_.x,
-	            d->init_point_.y,
-	            d->init_point_.x + d->cur_dim_.width(),
-	            d->init_point_.y + d->cur_dim_.height());
 
 	// if preedit string is not empty, we are still working on it
 	d->im_state_.preediting_ = d->preedit_str_.empty() ? false : true;
@@ -722,21 +711,98 @@ void GuiInputMethod::setParagraphMetrics(ParagraphMetrics & pm)
 	d->pm_ptr_ = &pm;
 }
 
-std::array<int,2> GuiInputMethod::setCaretOffset(pos_type caret_pos)
+void GuiInputMethod::setCaretRectangle()
 {
-	// Note that preedit elements are virtual and not counted in pos().
-	// pos: 0 1 2 3 4 5 6 7 8 | 8 8 8 8 8 8 8 8 8 8 | 9 10 11 ...
-	//      <-  non-virtual ->|<- preedit element ->|<- non-virtual
-	//
-	// This is also true for next_row_pos.
-	// On the other hand d->caret_pos_ counts preedit elements.
-
-	if (d->preedit_str_.empty() || d->cur_->reverseDirectionNeeded() ||
-	        d->cur_->inMathed()) {
-		// reset shift of the virtual caret as the preedit string is cancelled
-		// this part is also visited right before starting preedit input
-		return {0, 0};
+	d->caret_elem_ = setCaretPreeditElement();
+	int x,y;
+	if (d->im_state_.composing_mode_) {
+		x = d->elems_coords_[d->caret_elem_.index][0] + preeditCaretOffset();
+		y = d->elems_coords_[d->caret_elem_.index][1];
+	} else {
+		x = d->elems_coords_[d->caret_elem_.index][0];
+		y = d->elems_coords_[d->caret_elem_.index][1];
 	}
+	d->im_state_.anchor_rect_.setRect(d->elems_coords_[0][0],
+	                                  d->elems_coords_[0][1],
+	                                  d->cur_dim_.width(),
+	                                  d->cur_dim_.height());
+	d->im_state_.cursor_rect_.setRect(x, y, d->cur_dim_.width(),
+	                                  d->cur_dim_.height());
+	QGuiApplication::inputMethod()->update(Qt::ImQueryInput);
+}
+
+QRectF GuiInputMethod::caretRectangle()
+{
+	if (d->im_state_.composing_mode_)
+		return d->im_state_.cursor_rect_;
+	else
+		return d->im_state_.anchor_rect_;
+}
+
+GuiInputMethod::PreeditElement GuiInputMethod::setCaretPreeditElement()
+{
+	int caret_elem_idx = 0;
+	int elem_pos = -1;
+	docstring elem_str;
+
+	if (d->cur_->inMathed()) {
+		// in mathed, each char ocuppies an element
+		elem_pos = d->caret_pos_;
+		if (d->im_state_.composing_mode_)
+			caret_elem_idx = d->caret_pos_ - d->cur_pos_ - 1;
+		else
+			caret_elem_idx = d->caret_pos_ - d->cur_pos_;
+	} else {
+		TextMetrics & tm = d->cur_->bv().textMetrics(d->cur_->innerText());
+		ParagraphMetrics & pm = tm.parMetrics(d->cur_->top().pit());
+
+		Rows & cur_rows = pm.rows();
+		bool break_all = false;
+		for (auto&& row : cur_rows) {
+			for (auto&& elem : row) {
+				if (elem.type != Row::Type::PREEDIT)
+					continue;
+				// element type is preedit
+				if (elem_pos == -1)
+					elem_pos = elem.pos;
+				// note that caret is at the end of the element in the composing
+				// mode whereas it is at the start in the completing mode
+				if ((d->im_state_.composing_mode_ &&
+				     elem_pos + (int)elem.str.length() >= d->caret_pos_) ||
+				    (!d->im_state_.composing_mode_ && elem_pos >= d->caret_pos_))
+				{
+					elem_str = elem.str;
+					break_all = true;
+					break;
+				}
+				elem_pos += elem.str.length();
+				++caret_elem_idx;
+			}
+			if (break_all)
+				break;
+		}
+	}
+	return {caret_elem_idx, elem_pos, elem_str};
+}
+
+
+void GuiInputMethod::setElemsCoordinates(int x, int y)
+{
+	d->elems_coords_.push_back({x,y});
+}
+
+
+void GuiInputMethod::clearElemsCoordinates()
+{
+	d->elems_coords_.clear();
+}
+
+
+int GuiInputMethod::preeditCaretOffset()
+{
+	if (d->preedit_str_.empty() || d->cur_->reverseDirectionNeeded())
+		return 0;
+
 	// when preedit cursor is available, string fonts are all common
 	// so pick up the last one
 	QTextCharFormat qtcf;
@@ -745,103 +811,17 @@ std::array<int,2> GuiInputMethod::setCaretOffset(pos_type caret_pos)
 	else
 		conformToSurroundingFont(qtcf);
 	QFontMetrics qfm(qtcf.font());
-	QString str_before_caret = "";
 
-#if defined(Q_OS_MACOS) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	if (d->im_state_.composing_mode_)
-		str_before_caret =
-		    toqstr(d->preedit_str_.substr(0, caret_pos - d->cur_pos_));
+	docstring line;
+	if (d->cur_->inMathed())
+		// texts in math text mode cannot be accessed via preedit elements,
+		// so that d->caret_elem_ becomes empty.
+		// accessing it via d->preedit_str_
+		line = d->preedit_str_.substr(d->preedit_str_.length()-1, 1);
 	else
-		// adjust for the reported caret position in the completion mode in Qt5
-		str_before_caret = toqstr(
-		            d->preedit_str_.substr(0, caret_pos - d->cur_pos_ -
-		                                   shiftFromCaretToSegmentHead()));
-#else
-	str_before_caret =
-		toqstr(d->preedit_str_.substr(0, caret_pos - d->cur_pos_));
-#endif
+		line = d->caret_elem_.str.substr(0, d->caret_pos_ - d->caret_elem_.pos);
 
-	// process line wrapping
-	//
-	// NOTE:
-	// preedits added on boundary goes to the beginning of the next line
-	//         -> real_boundary = true   virtual_boundary = false
-	// preedits added on boundary is appended to the same line
-	//         -> real_boundary = false   virtual_boundary = true
-
-	PreeditRow caret_row = getCaretInfo();
-	std::array<int,2> caret_offset {};
-
-	// caret_row.index doesn't decrease with virtual_boundary
-	// has multiple preedit rows
-	if (caret_row.index > d->cur_row_idx_ || d->real_boundary_) {
-		QString lastline_str;
-
-		if (d->real_boundary_ && caret_row.index == d->cur_row_idx_ + d->real_boundary_)
-			lastline_str = str_before_caret;
-		else
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-			lastline_str = str_before_caret.sliced(
-			    caret_row.pos - d->cur_pos_,
-			    d->cur_pos_ + str_before_caret.length() - caret_row.pos);
-#else
-			lastline_str = str_before_caret.mid(
-			    caret_row.pos - d->cur_pos_,
-			    d->cur_pos_ + str_before_caret.length() - caret_row.pos);
-#endif
-		//
-		// calculate left margin
-		//
-		int left_margin;
-		int inset_offset;
-		if (d->cur_->depth() > 1) {
-			left_margin = d->cur_->inset().leftOffset(&d->cur_->bv());
-			inset_offset =  d->cur_->inset().xo(d->cur_->bv());
-		} else {
-			left_margin = d->rows_[caret_row.index].left_margin;
-			inset_offset = 0;
-		}
-#if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
-		if (d->real_boundary_ && !d->im_state_.composing_mode_)
-			caret_offset[0] = qfm.horizontalAdvance(lastline_str);
-		else
-			caret_offset[0] = - d->init_point_.x + left_margin
-			        + inset_offset + qfm.horizontalAdvance(lastline_str);
-#else
-		if (d->real_boundary_ && !d->im_state_.composing_mode_)
-			caret_offset[0] = qfm.width(lastline_str);
-		else
-			caret_offset[0] = - d->init_point_.x + left_margin
-			        + inset_offset + qfm.width(lastline_str);
-#endif
-	} else {
-		int left_margin_diff = d->rows_[caret_row.index].left_margin -
-		        d->rows_[d->cur_row_idx_].left_margin;
-		// the case in which the preedit caret is in the first row of the preedit
-#if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
-		caret_offset[0] =
-		        left_margin_diff + qfm.horizontalAdvance(str_before_caret);
-#else
-		caret_offset[0] =
-		        left_margin_diff + qfm.width(str_before_caret);
-#endif
-	}
-
-	// vertical offset only applicable to main text
-	caret_offset[1] = 0;
-	for (pos_type i = d->cur_row_idx_ +
-	                  (d->real_boundary_ && !d->im_state_.composing_mode_);
-	     i < caret_row.index; ++i)
-		caret_offset[1] += d->rows_[i].descent() + d->rows_[i+1].ascent();
-
-	return caret_offset;
-}
-
-
-// returns (x_offset, y_offset) array
-std::array<int, 2> GuiInputMethod::preeditCaretOffset() const
-{
-	return d->caret_offset_;
+	return qfm.horizontalAdvance(toqstr(line));
 }
 
 
@@ -947,14 +927,15 @@ QVariant GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 		} else {
 			QRectF * rect_ptr;
 			if (d->im_state_.composing_mode_) {
-				// in the editing mode, cursor_rect_ follows the position of
+				// in the composing mode, cursor_rect_ follows the position of
 				// the virtual caret, but the drop down of predicted candidates
 				// wants the starting point of the preedit, so respond with
 				// anchor_rect_ that points the starting point during the
-				// editing mode
+				// composing mode
 				rect_ptr = &d->im_state_.anchor_rect_;
-			} else
+			} else {
 				rect_ptr = &d->im_state_.cursor_rect_;
+			}
 
 			LYXERR(Debug::KEY, msg << " x:" << rect_ptr->x() <<
 			       " y:" << rect_ptr->y() <<
@@ -1042,7 +1023,7 @@ QVariant GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 		                d->work_area_->viewport()->y(),
 		                d->work_area_->viewport()->width(),
 		                d->work_area_->viewport()->height());
-		LYXERR(Debug::KEY, msg << "(x,y,w,h) = " <<
+		LYXERR(Debug::KEY, msg << "(x,y,w,h) = (" <<
 		       viewport.x() << ", " << viewport.y() << ", " <<
 		       viewport.width() << ", " << viewport.height() << ")");
 		return viewport;
@@ -1132,6 +1113,8 @@ pos_type GuiInputMethod::initializePositions(Cursor * cur)
 	// position of the real cursor (also the start of the preedit)
 	updatePosAndSurroundingText();
 
+	d->preedit_end_row_idx_ = d->pm_ptr_->getRowIndex(d->cur_pos_, false);
+
 	// Note that getRowIndex(., false) gives the row index *after* preedit
 	// strings since they are virtual, so it increases as preedit strings go
 	// over multiple rows. To fix it at the starting point, getRowIndex(., true)
@@ -1206,14 +1189,13 @@ pos_type GuiInputMethod::initializePositions(Cursor * cur)
 	LYXERR(Debug::KEY, "========== BEGIN: initializePositions ==========");
 	LYXERR(Debug::KEY, "cur_row_idx   = " << cur_row_idx <<
 	        "\treal_boundary    = " << real_boundary);
-	LYXERR(Debug::KEY, "                      " <<
+	LYXERR(Debug::KEY, "                " <<
 	        "\tvirtual_boundary = " << virtual_boundary);
-	LYXERR(Debug::KEY, "max width     = " << std::dec <<
-	        d->buffer_view_->textMetrics(
-	            cur->innerText()).maxWidth()
-	             - d->rows_[cur_row_idx].right_margin);
-	LYXERR(Debug::KEY, "row width     = " << std::dec <<
-			d->rows_[cur_row_idx].width());
+	LYXERR(Debug::KEY, "preedit_end_row_idx_ = " << d->preedit_end_row_idx_);
+	LYXERR(Debug::KEY, "max width     = " <<
+	       d->buffer_view_->textMetrics(cur->innerText()).maxWidth()
+	       - d->rows_[cur_row_idx].right_margin);
+	LYXERR(Debug::KEY, "row width     = " << d->rows_[cur_row_idx].width());
 	if (d->preedit_str_.empty())
 		LYXERR(Debug::KEY, "wchar width   = " <<
 		       horizontalAdvance(from_utf8("あ")));
@@ -1266,9 +1248,12 @@ void GuiInputMethod::updateMetrics(Cursor * cur)
 
 ParagraphMetrics * GuiInputMethod::resetParagraphMetrics(Cursor * cur)
 {
+	d->buffer_view_->updateMetrics();
+
 	// paragraph metrics of the par we are in
 	ParagraphMetrics * pm_ptr =
 	    &cur->bv().textMetrics(cur->innerText()).parMetrics(cur->top().pit());
+
 	d->rows_ = pm_ptr->rows().begin();
 	d->rows_size_ = pm_ptr->rows().size();
 	// ID of the row in which the current real cursor resides
@@ -1286,15 +1271,22 @@ pos_type GuiInputMethod::getCaretPos(size_type preedit_length)
 }
 
 
-GuiInputMethod::PreeditRow GuiInputMethod::getCaretInfo()
+GuiInputMethod::PreeditElement GuiInputMethod::getCaretInfo()
 {
-	// the virtual boundary case has the real cusor on the second row of
-	// the preedit inputs
+	PreeditElement caret_row{};
+
+	// math text doesn't break
+	if (d->cur_->inMathed()) {
+
+		caret_row.index = d->cur_row_idx_;
+		caret_row.pos = d->cur_pos_;
+
+		return caret_row;
+	}
 
 	// row index of the preedit's second row in a paragraph (rows)
 	const pos_type second_row_idx =
 	        d->cur_row_idx_ + 1 + d->real_boundary_ - d->virtual_boundary_;
-
 	LASSERT(d->cur_row_idx_ < (pos_type)d->rows_size_ &&
 	        d->cur_row_idx_ >= 0, return {});
 
@@ -1315,8 +1307,6 @@ GuiInputMethod::PreeditRow GuiInputMethod::getCaretInfo()
 	     eit < d->rows_[visual_row_idx_].end(); ++eit)
 		second_row_pos += eit->str.length();
 
-	PreeditRow caret_row{};
-
 	// when d->real_boundary_ is true, cursor position is at the beginning of the
 	// new line, while the caret on screen stays at the end of one line above
 	// below is the starting point to calculate caret_row.pos
@@ -1325,8 +1315,9 @@ GuiInputMethod::PreeditRow GuiInputMethod::getCaretInfo()
 	LASSERT(caret_row.pos >= 0, return {});
 
 	// if the preedit caret is on the second row or later, count the second row
-	caret_row.index = d->caret_pos_ > second_row_pos ?
-	            second_row_idx + d->virtual_boundary_ : d->cur_row_idx_ + d->real_boundary_;
+	caret_row.index = (d->caret_pos_ >= second_row_pos ?
+	            second_row_idx + d->virtual_boundary_ :
+	                       d->cur_row_idx_ + d->real_boundary_);
 
 	// the second row exists and begins with the preedit
 	if (d->cur_row_idx_ + 1 < (pos_type)d->rows_size_ &&
@@ -1334,6 +1325,8 @@ GuiInputMethod::PreeditRow GuiInputMethod::getCaretInfo()
 
 		for (pos_type i = d->cur_row_idx_+1; i < (pos_type)d->rows_size_; i++) {
 			if (d->rows_[i].front().isPreedit()) {
+				// accumulate element lengths to get the row length except for
+				// the last row; used to judge break time
 				int row_length = 0;
 				for (const Row::Element & elm : d->rows_[i])
 					row_length += elm.str.length();
@@ -1425,7 +1418,7 @@ size_type & GuiInputMethod::segmentLength(size_type seg_id) const
 }
 
 
-size_type GuiInputMethod::segmentSize() const
+size_type GuiInputMethod::segmentsSize() const
 {
 	return d->style_.segments_.size();
 }

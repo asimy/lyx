@@ -64,7 +64,7 @@ public:
 	/// Lengths of each preedit snippet
 	virtual size_type & segmentLength(size_type seg_id) const = 0;
 
-	virtual size_type segmentSize() const = 0;
+	virtual size_type segmentsSize() const = 0;
 
 	/// the index in char_formats_ vector for given pos in preedit string
 	virtual pos_type charFormatIndex(pos_type pos) const = 0;
@@ -83,6 +83,10 @@ public:
 	virtual void enableInputMethod() = 0;
 	///
 	virtual void disableInputMethod() = 0;
+	///
+	virtual void setElemsCoordinates(int x, int y) = 0;
+	///
+	virtual void clearElemsCoordinates() = 0;
 #ifdef Q_DEBUG
 	///
 	virtual void setHint(Hint) = 0;

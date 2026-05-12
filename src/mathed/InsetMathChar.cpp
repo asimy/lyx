@@ -192,7 +192,7 @@ void InsetMathChar::draw(PainterInfo & pi, int x, int y) const
 
 
 void InsetMathChar::draw(PainterInfo & pi, int x, int y,
-                         frontend::InputMethod const * im,
+                         frontend::InputMethod * im,
                          pos_type const char_format_index) const
 {
 	pi.draw(x, y, char_, im, char_format_index, &pi.base.font);

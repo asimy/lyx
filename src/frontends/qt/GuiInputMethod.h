@@ -62,10 +62,12 @@ public:
 		QString ruby_;
 	};
 
-	/// pair of row's \p index and its first char \p pos in a paragraph
-	struct PreeditRow {
-		pos_type pos;
-		pos_type index;
+	/// preedit element's \p index and its first char \p pos in a paragraph
+	/// and string in the element
+	struct PreeditElement {
+		pos_type  index;
+		pos_type  pos;
+		docstring str;
 	};
 
 	struct InputMethodState {
@@ -88,21 +90,22 @@ public:
 
 	/// Starting position of preedit segments
 	pos_type & segmentStart(size_type seg_id) const override;
-
-	/// Lengths of each preedit segment
+	/// Length of each preedit segment
 	size_type & segmentLength(size_type seg_id) const override;
-
-	size_type segmentSize() const override;
+	/// Number of segments in preedit
+	size_type segmentsSize() const override;
 
 	/// Character format of the given index in the char_formats_ vector
 	QTextCharFormat & charFormat(pos_type index) const;
 	/// the index in char_formats_ vector for given pos in preedit string
 	pos_type charFormatIndex(pos_type pos) const override;
 
-	/// Sets pixel offsets of the caret from real cursor position
-	std::array<int,2> setCaretOffset(pos_type caret_pos);
-	/// Returns pixel offsets of the caret from real cursor position
-	std::array<int,2> preeditCaretOffset() const;
+	/// Sets caret rectangle
+	void setCaretRectangle();
+	/// Returns coordinates of the preedit caret
+	QRectF caretRectangle();
+	/// Returns horizontal pixel offsets of the caret from real cursor position
+	int preeditCaretOffset();
 	///
 	void setParagraphMetrics(ParagraphMetrics &) override;
 	/// Sets surrounding text of the cursor within the paragraph
@@ -119,6 +122,8 @@ public:
 	int horizontalAdvance(docstring const &);
 	/// Whether the segment contains language that allows wrapping anywhere
 	bool canWrapAnywhere(pos_type const) override;
+	void setElemsCoordinates(int x, int y) override;
+	void clearElemsCoordinates() override;
 Q_SIGNALS:
 	void preeditProcessed(QInputMethodEvent* ev);
 	void inputMethodStateChanged(Qt::InputMethodQueries);
@@ -166,8 +171,10 @@ private:
 	pos_type focusedSegmentIndex();
 	/// x shift factor from the caret to the selection segment's head
 	int shiftFromCaretToSegmentHead();
+	/// get caret index in preedit elements
+	PreeditElement setCaretPreeditElement();
 	///
-	PreeditRow getCaretInfo();
+	PreeditElement getCaretInfo();
 	/// Pick up next segment from the turnout if there is a match and return
 	/// the next segment position to be filled
 	/// If the second argument is given, it is merged before filling the segment
