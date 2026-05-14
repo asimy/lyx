@@ -231,7 +231,8 @@ bool SortLocaleAware(QString const & lhs, QString const & rhs)
 
 bool ColorSorter(ColorCode lhs, ColorCode rhs)
 {
-	return compare_no_case(lcolor.getGUIName(lhs), lcolor.getGUIName(rhs)) < 0;
+	return QString::localeAwareCompare(toqstr(lcolor.getGUIName(lhs)),
+					   toqstr(lcolor.getGUIName(rhs))) < 0;
 }
 
 
