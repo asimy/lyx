@@ -821,7 +821,11 @@ int GuiInputMethod::preeditCaretOffset()
 	else
 		line = d->caret_elem_.str.substr(0, d->caret_pos_ - d->caret_elem_.pos);
 
+#if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
 	return qfm.horizontalAdvance(toqstr(line));
+#else
+	return qfm.width(toqstr(line));
+#endif
 }
 
 
