@@ -1270,7 +1270,7 @@ def checkConverterEntries():
             #needs empty record otherwise default converter will be issued
             addToRC(r'''\converter png        eps        ""	""''')
             logger.info('ImageMagick seems to ban conversions to EPS. Disabling direct PNG->EPS.')
-            
+
     if not have_png2eps:
         #try inkscape instead.
         if inkscape_stable:
