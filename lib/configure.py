@@ -1247,11 +1247,38 @@ def checkConverterEntries():
             removeFiles(['mock.eps'])
             #needs empty record otherwise default converter will be issued
             addToRC(r'''\converter eps        png        ""	""
-\converter png        eps        ""	""
 \converter jpg        tiff        "convert $$i $$o"	""
 \converter png        tiff        "convert $$i $$o"	""''')
             logger.info('ImageMagick seems to ban conversions from EPS. Disabling direct EPS->PNG.')
             pdftopng.append('pdftoppm -r 72 -png -singlefile $$i >  $$o')
+    #
+    # Same for png to eps
+    _, cmd = checkProg('a PNG -> EPS converter', ['magick', 'convert'])
+    have_png2eps = False
+    if cmd:
+        from PIL import Image
+        img = Image.new('RGB', (5, 5))
+        img.save("mock.png", "PNG")
+        try:
+            subprocess.check_call([cmd, "mock.png", "mock.eps"])
+            removeFiles(['mock.eps', 'mock.png'])
+            rc_entry = r'\converter png        eps        "%s $$i[0] $$o"	""'
+            addToRC(rc_entry % cmd)
+            have_png2eps = True
+        except:
+            removeFiles(['mock.png'])
+            #needs empty record otherwise default converter will be issued
+            addToRC(r'''\converter png        eps        ""	""''')
+            logger.info('ImageMagick seems to ban conversions to EPS. Disabling direct PNG->EPS.')
+            
+    if not have_png2eps:
+        #try inkscape instead.
+        if inkscape_stable:
+            checkProg('an alternative PNG -> EPS converter', [inkscape_cl + ' $$i --export-area-drawing --export-filename=$$o'],
+                rc_entry = [ r'\converter png        eps        "%%"	""'])
+        else:
+            checkProg('an alternative PNG -> EPS converter', [inkscape_cl + ' --file=$$i --export-area-drawing --without-gui --export-eps=$$o'],
+                rc_entry = [ r'\converter png        eps        "%%"	""'])
     #
     # PDF -> PNG: sips (mac), IM convert (windows, linux), pdftoppm (linux with IM ban)
     # sips:Define a converter from pdf6 to png for Macs where pdftops is missing.
