@@ -517,6 +517,7 @@ dist_presentationexamples_DATA = \
 	examples/Presentations/Beamer_%28Complex%29.lyx \
 	examples/Presentations/Foils.lyx \
 	examples/Presentations/Foils_Landslide.lyx \
+	examples/Presentations/LTX-Talk.lyx \
 	examples/Presentations/Powerdot.lyx \
 	examples/Presentations/Seminar.lyx
 
@@ -3057,6 +3058,7 @@ dist_layouts_DATA =\
 	layouts/ltjtbook.layout \
 	layouts/ltjtreport.layout \
 	layouts/ltugboat.layout \
+	layouts/ltx-talk.layout \
 	layouts/lyxmacros.inc \
 	layouts/maa-monthly.layout \
 	layouts/memoir.layout \
@@ -3274,7 +3276,8 @@ dist_arpresentationtemplates_DATA = \
 
 depresentationtemplatesdir = $(pkgdatadir)/templates/de/Presentations
 dist_depresentationtemplates_DATA = \
-	templates/de/Presentations/Beamer.lyx
+	templates/de/Presentations/Beamer.lyx \
+	templates/de/Presentations/LTX-Talk.lyx
 
 espresentationtemplatesdir = $(pkgdatadir)/templates/es/Presentations
 dist_espresentationtemplates_DATA = \
@@ -3358,6 +3361,7 @@ dist_posteraztemplates_DATA = \
 presentationtemplatesdir = $(pkgdatadir)/templates/Presentations
 dist_presentationtemplates_DATA = \
 	templates/Presentations/Beamer.lyx \
+	templates/Presentations/LTX-Talk.lyx \
 	templates/Presentations/Slides.lyx
 
 scriptstemplatesdir = $(pkgdatadir)/templates/Scripts

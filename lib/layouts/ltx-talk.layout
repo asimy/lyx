@@ -1,0 +1,1709 @@
+#% Do not delete the line below; configure depends on this
+#  \DeclareLaTeXClass[ltx-talk]{LTX-Talk}
+#  \DeclareCategory{Presentations}
+# Derived from the beamer layout by Jürgen Spitzmüller <spitz@lyx.org>
+
+
+Format 116
+
+#
+# GLOBAL SETTINGS
+#
+
+# Includes
+Input stdcounters.inc
+Input stdinsets.inc
+
+# General textclass parameters
+Columns            1
+Sides              1
+SecNumDepth        2
+TocDepth           2
+DefaultStyle       Standard
+
+# \DocumentMetadata must be given even if empty
+Requires DocumentMetadata
+
+# Pre-loaded packages
+Provides amsmath   1
+Provides mathtools 1
+Provides hyperref  1
+Provides geometry  1
+Provides graphicx  1
+Provides xcolor    1
+
+# Default font layout
+DefaultFont
+  Family           Sans
+  Series           Medium
+  Shape            Up
+  Size             Normal
+  Color            None
+EndFont
+
+#
+# STANDARD STYLE
+#
+
+Style Standard
+  Category         MainText
+  Margin           Static
+  LatexType        Paragraph
+  LatexName        dummy
+  ParIndent        MM
+  ParSkip          0.4
+  Align            Left
+  AlignPossible    Block, Left, Right, Center
+  LabelType        No_Label
+  DocBookTag       para
+End
+
+
+#
+# LISTS
+#
+
+Style Itemize
+  Category         List
+  Margin           Static
+  LatexType        Item_Environment
+  LatexName        itemize
+  Argument 1
+    LabelString    "Overlay Specifications|v"
+    Tooltip        "Overlay specifications for this list"
+    LeftDelim      [<
+    RightDelim     >]
+    PassThru       1
+  EndArgument
+  Argument item:1
+    LabelString   "Custom Item|s"
+    Tooltip       "A customized item string"
+  EndArgument
+  Argument item:2
+    MenuString    "Item Overlay Specifications"
+    LabelString   "On Slide"
+    Tooltip       "Overlay specifications for this item"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument listpreamble:1
+    LabelString    "List preamble"
+    MenuString     "List Preamble"
+    Tooltip        "LaTeX code to be inserted before the first item"
+    PassThru       1
+    Font
+      Family typewriter
+      Color latex
+    EndFont
+  EndArgument
+  NextNoIndent     1
+  ToggleIndent     Never
+  LeftMargin       MMN
+  LabelSep         xx
+  ItemSep          0.2
+  TopSep           0.7
+  BottomSep        0.7
+  ParSep           0.3
+  Align            Left
+  LabelType        Itemize
+  DocBookTag            itemizedlist
+  DocBookItemTag        listitem
+  DocBookItemInnerTag   para
+End
+
+Style Enumerate
+  Category         List
+  Margin           Static
+  LatexType        Item_Environment
+  LatexName        enumerate
+  Argument 1
+    LabelString    "Overlay Specifications|v"
+    Tooltip        "Overlay specifications for this list"
+    LeftDelim      [<
+    RightDelim     >]
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Mini Template"
+    Tooltip        "Mini template for this list (see ltx-talk manual for details)"
+  EndArgument
+  Argument item:1
+    LabelString   "Custom Item|s"
+    Tooltip       "A customized item string"
+  EndArgument
+  Argument item:2
+    MenuString    "Item Overlay Specifications"
+    LabelString   "On Slide"
+    Tooltip       "Overlay specifications for this item"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument listpreamble:1
+    LabelString    "List preamble"
+    MenuString     "List Preamble"
+    Tooltip        "LaTeX code to be inserted before the first item"
+    PassThru       1
+    Font
+      Family typewriter
+      Color latex
+    EndFont
+  EndArgument
+  NextNoIndent     1
+  ToggleIndent     Never
+  LeftMargin       MMN
+  LabelSep         xx
+  ParSkip          0.0
+  ItemSep          0.2
+  TopSep           0.7
+  BottomSep        0.7
+  ParSep           0.3
+  Align            Left
+  LabelType        Enumerate
+  RefPrefix        enu
+  CrossrefNeedDef       refstyle,prettyref
+  DocBookTag            orderedlist
+  DocBookItemTag        listitem
+  DocBookItemInnerTag   para
+  HTMLStyle
+      ol.enumi   { list-style-type: decimal; }
+      ol.enumii  { list-style-type: lower-latin; }
+      ol.enumiii { list-style-type: lower-roman; }
+      ol.enumiv  { list-style-type: upper-latin; }
+  EndHTMLStyle
+End
+
+Style Description
+  Category         List
+  Margin           First_Dynamic
+  LatexType        Item_environment
+  LatexName        description
+  Argument 1
+    LabelString    "Overlay Specifications|v"
+    Tooltip        "Overlay specifications for this list"
+    LeftDelim      [<
+    RightDelim     >]
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Longest label|s"
+    Tooltip        "The longest label in this list (to determine the indendation width)"
+  EndArgument
+  Argument listpreamble:1
+    LabelString    "List preamble"
+    MenuString     "List Preamble"
+    Tooltip        "LaTeX code to be inserted before the first item"
+    PassThru       1
+    Font
+      Family typewriter
+      Color latex
+    EndFont
+  EndArgument
+  Argument item:1
+    MenuString    "Item Overlay Specifications"
+    LabelString   "On Slide"
+    Tooltip       "Overlay specifications for this item"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  NextNoIndent     1
+  LeftMargin       MM
+  LabelSep         xx
+  ParSkip          0.4
+  ItemSep          0.2
+  TopSep           0.7
+  BottomSep        0.7
+  ParSep           0.3
+  Align            Left
+  LabelType        Manual
+  LabelFont
+    Series         Bold
+  EndFont
+  DocBookTag            variablelist
+  DocBookItemWrapperTag varlistentry
+  DocBookItemTag        listitem
+  DocBookItemInnerTag   para
+  DocBookItemLabelTag   term
+  DocBookItemLabelTagType   paragraph
+End
+
+
+#
+# SECTIONING
+#
+
+Style Part
+  Category         Sectioning
+  Margin           Dynamic
+  LatexType        Command
+  LatexName        part
+  Argument 1
+    LabelString    "Mode"
+    MenuString     "Mode Specification|S"
+    Tooltip        "Specify in which mode (article, projector etc.) this header appears"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Short Title|S"
+    Tooltip        "The part as it appears in the table of contents/running headers"
+    InsertCotext   1
+    IsTocCaption   1
+  EndArgument
+  NeedProtect      1
+  NextNoIndent     1
+  ToggleIndent     Never
+  Labelsep         xx
+  ParSkip          0.4
+  TopSep           4
+  BottomSep        4
+  ParSep           0.8
+  Align            Center
+  LabelType        Static
+  LabelString      "Part"
+  RefPrefix        part
+  CrossrefNeedDef   prettyref
+  Font
+    Family         Roman
+    Series         Bold
+    Size           Huge
+  EndFont
+  LabelFont
+    Color          Latex
+  EndFont
+  TocLevel         -1
+  HTMLTag          h2
+End
+
+# FIXME not implemented yet!
+NoStyle Part
+
+Style Section
+  Category         Sectioning
+  Margin           First_Dynamic
+  LatexType        Command
+  LatexName        section
+  NeedProtect      1
+  NextNoIndent     1
+  ToggleIndent     Never
+  LabelSep         xx
+  ParSkip          0.4
+  TopSep           2
+  BottomSep        0.25
+  ParSep           0.7
+  Align            Left
+  LabelType        Static
+  LabelCounter     section
+  LabelString      "Section \arabic{section}"
+  RefPrefix        sec
+  CrossrefNeedDef   prettyref
+  Argument 1
+    LabelString    "Mode"
+    MenuString     "Mode Specification|S"
+    Tooltip        "Specify in which mode (article, projector etc.) this header appears"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Short Title|S"
+    Tooltip        "The section as it appears in the table of contents/running headers"
+    InsertCotext   1
+    IsTocCaption   1
+  EndArgument
+  Font
+    Family         Roman
+    Series         Bold
+    Size           huge
+  EndFont
+  LabelFont
+    Color          latex
+  EndFont
+  LabelStringAppendix "\Alph{section}"
+  TocLevel         1
+  HTMLTag          h3
+End
+
+Style Section*
+  CopyStyle        Section
+  Category         Unnumbered
+  Margin           Static
+  LatexName        section*
+  LabelType        No_Label
+  ResetArgs        1
+  Argument 1
+    LabelString    "Mode"
+    MenuString     "Mode Specification|S"
+    Tooltip        "Specify in which mode (article, projector etc.) this header appears"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  HTMLInToc        0
+  HTMLTag          h3
+End
+
+Style Subsection
+  Category         Sectioning
+  Margin           First_Dynamic
+  LatexType        Command
+  LatexName        subsection
+  NeedProtect      1
+  NextNoIndent     1
+  ToggleIndent     Never
+  LabelSep         xx
+  ParSkip          0.4
+  TopSep           2
+  BottomSep        0.25
+  ParSep           0.5
+  Align            Left
+  LabelType        Static
+  LabelCounter     subsection
+  LabelString      "Subsection \arabic{section}.\arabic{subsection}"
+  RefPrefix        subsec
+  CrossrefNeedDef    prettyref
+  Argument 1
+    LabelString    "Mode"
+    MenuString     "Mode Specification|S"
+    Tooltip        "Specify in which mode (article, projector etc.) this header appears"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Short Title|S"
+    Tooltip        "The subsection as it appears in the table of contents/running headers"
+    InsertCotext   1
+    IsTocCaption   1
+  EndArgument
+  Font
+    Family         Roman
+    Series         Bold
+    Size           larger
+  EndFont
+  LabelFont
+    Color          latex
+  EndFont
+  LabelStringAppendix "\arabic{section}.\arabic{subsection}"
+  TocLevel         2
+  HTMLTag          h4
+End
+
+Style Subsection*
+  CopyStyle        Subsection
+  Category         Unnumbered
+  Margin           Static
+  LatexName        subsection*
+  LabelType        No_Label
+  ResetArgs        1
+  Argument 1
+    LabelString    "Mode"
+    MenuString     "Mode Specification|S"
+    Tooltip        "Specify in which mode (article, projector etc.) this header appears"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  HTMLInToc        0
+End
+
+Style Subsubsection
+  Category         Sectioning
+  Margin           First_Dynamic
+  LatexType        Command
+  LatexName        subsubsection
+  NeedProtect      1
+  NextNoIndent     1
+  ToggleIndent     Never
+  LabelSep         xx
+  ParSkip          0.4
+  TopSep           2
+  BottomSep        0.25
+  ParSep           0.5
+  Align            Left
+  LabelType        Static
+  LabelCounter     subsubsection
+  LabelString      "Subsubsection \arabic{section}.\arabic{subsection}.\arabic{subsubsection}"
+  RefPrefix        sub
+  CrossrefNeedDef  prettyref
+  Argument 1
+    LabelString    "Mode"
+    MenuString     "Mode Specification|S"
+    Tooltip        "Specify in which mode (article, projector etc.) this header appears"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Short Title|S"
+    Tooltip        "The subsubsection as it appears in the table of contents/running headers"
+    InsertCotext   1
+    IsTocCaption   1
+  EndArgument
+  Font
+    Family         Roman
+    Series         Bold
+    Size           large
+  EndFont
+  LabelFont
+    Color          latex
+  EndFont
+  LabelStringAppendix "\arabic{section}.\arabic{subsection}.\arabic{subsubsection}"
+  TocLevel         3
+End
+
+Style Subsubsection*
+  CopyStyle        Subsubsection
+  Category         Unnumbered
+  Margin           Static
+  LatexName        subsubsection*
+  LabelType        No_Label
+  ResetArgs        1
+  Argument 1
+    LabelString    "Mode"
+    MenuString     "Mode Specification|S"
+    Tooltip        "Specify in which mode (article, projector etc.) this header appears"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  HTMLInToc        0
+End
+
+
+#
+# FRAMES
+#
+
+# ltx-talk frames currently do not have a title argument by default.
+# A mandatory title argument is provided with class option frame-title-arg
+# We create a \frametitle here for beamer compatibility instead
+Style Frame
+  Category         Frames
+  Margin           First_Dynamic
+  LeftMargin       xx
+  LatexType        Environment
+  LatexName        frame
+  LabelString      "Frame"
+  TocLevel         4
+  KeepEmpty        1
+  NextNoIndent     1
+  Align            Left
+  LabelType        Static
+  LabelSep         xx
+  ParSkip          0.5
+  TopSep           1
+  BottomSep        1
+  ParSep           0
+  HTMLLabel        NONE
+  LabelFont
+    Size           largest
+    Family         Roman
+    Color          latex
+  EndFont
+  Argument 1
+    LabelString     "Action"
+    MenuString      "Overlay Specifications|v"
+    Tooltip         "Overlay specifications for this frame"
+    LeftDelim       <
+    RightDelim      >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString     "Default Overlay Specifications"
+    Tooltip         "Default overlay specifications within this frame. Do not use together with 'Frame Options'!"
+    LeftDelim       [<
+    RightDelim      >]
+    PassThru        1
+  EndArgument
+  Argument 3
+    MenuString      "Frame Options"
+    LabelString     "Options"
+    Tooltip         "Frame options (see ltx-talk manual)"
+  EndArgument
+  Argument 4
+    LabelString    "Frame Title"
+    Tooltip        "Enter the frame title here"
+    LeftDelim      <br/>\frametitle{
+    RightDelim     }
+    Decoration     conglomerate
+    Font
+      Color        textlabel1
+      Size         largest
+    EndFont
+    AutoInsert     1
+    IsTocCaption   1
+  EndArgument
+  BreakCommand      framebreak "Frame Break"
+  AutoNests 
+	Standard,Itemize,Enumerate,Description,FrameTitle,FrameSubtitle,Column,
+	Columns,ColumnsCenterAligned,ColumnsTopAligned,Pause,Overprint,OverlayArea,Only,Block,AlertBlock,ExampleBlock
+	Bibliography,Quotation,Quote,Verse,LyX-Code
+  EndAutoNests
+  NeedCProtect    -1
+End
+
+Style PlainFrame
+  CopyStyle         Frame
+  LabelString       "Frame (plain)"
+  Argument 3
+    MenuString      "Frame Options"
+    LabelString     "Options"
+    Tooltip         "Frame options (see ltx-talk manual)"
+    PresetArg       "plain"
+  EndArgument
+End
+
+# FIXME Not (yet) implemented
+NoStyle PlainFrame
+
+Style FragileFrame
+  CopyStyle         Frame
+  LabelString       "Frame (fragile)"
+  LaTeXName         frame*
+  NeedCProtect      0
+End
+
+Style Re-Use_Frame
+  Category          Frames
+  KeepEmpty         0
+  LatexType         Command
+  LatexName         reuseframe
+  Argument 1
+    LabelString     "Slide"
+    MenuString      "Overlay Specifications|v"
+    Tooltip         "Overlay specifications for this frame"
+    LeftDelim       <
+    RightDelim      >
+    PassThru       1
+  EndArgument
+  Argument 2
+    MenuString      "Frame Options"
+    LabelString     "Options"
+    Tooltip         "Frame options (see ltx-talk manual)"
+  EndArgument
+  Margin            First_Dynamic
+  NextNoIndent      1
+  ParSkip           0
+  TopSep            3
+  BottomSep         3
+  ParSep            0
+  LabelType         Static
+  LabelBottomSep    0
+  LeftMargin        M
+  LabelSep          xx
+  LabelString       "Re-use frame with name"
+  Font
+    Color           latex
+  EndFont
+  LabelFont
+    Family          Roman
+    Color           latex
+    Size            Largest
+  EndFont
+  TocLevel          4
+End
+
+# For beamer compatibility
+Style AgainFrame
+  ObsoletedBy      Re-Use_Frame
+End
+
+Style FrameTitle
+  Category         Frames
+  Margin           Static
+  LatexType        Command
+  LatexName        frametitle
+  ParSkip          0.4
+  ItemSep          0
+  TopSep           0
+  BottomSep        1
+  ParSep           1
+  Align            Block
+  LabelType        No_Label
+  Font
+    Color          textlabel1
+    Size           Largest
+  EndFont
+  Argument 1
+    LabelString    "On Slide"
+    MenuString     "Overlay Specifications|v"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Short Frame Title|S"
+    Tooltip        "A short form of the frame title used in some themes"
+    InsertCotext   1
+  EndArgument
+End
+
+Style FrameSubtitle
+  Category         Frames
+  Margin           Static
+  LatexType        Command
+  LatexName        framesubtitle
+  ParSkip          0.4
+  ItemSep          0
+  TopSep           0
+  BottomSep        1
+  ParSep           1
+  Align            Block
+  LabelType        No_Label
+  Font
+    Color          textlabel1
+  EndFont
+  Argument 1
+    LabelString    "On Slide"
+    MenuString     "Overlay Specifications|v"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+End
+
+
+#
+# COLUMNS
+#
+
+Style Column
+  Category         Columns
+  Margin           Dynamic
+  LatexType        Environment
+  LatexName        column
+  ParSkip          0.5
+  TopSep           1
+  BottomSep        1
+  ParSep           0
+  ParIndent        MM
+  Align            Left
+  LabelType        Static
+  LabelSep         xx
+  LabelString      "Start column (increase depth!)"
+  ToggleIndent     Never
+  Argument 1
+    LabelString    "On Slide"
+    MenuString     "Overlay Specifications|v"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Column Placement Options"
+    Tooltip        "Column placement options (t, T, c, b)"
+  EndArgument
+  Argument 3
+    LabelString    "Width"
+    Tooltip        "Column width"
+    Mandatory      1
+    DefaultArg     \\textwidth
+    PassThru       1
+    AutoInsert     1
+  EndArgument
+  LabelFont
+    Family         Roman
+    Color          latex
+  EndFont
+End
+
+Style Columns
+  Category         Columns
+  KeepEmpty        1
+  Margin           First_Dynamic
+  LatexType        Environment
+  NextNoIndent     1
+  ParIndent        MM
+  Align            Left
+  LabelType        Static
+  LabelSep         xx
+  LatexName        columns
+  LabelString      "Columns"
+  Argument 1
+    LabelString    "On Slide"
+    MenuString     "Overlay Specifications|v"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Column Options"
+    Tooltip        "Column options (see ltx-talk manual)"
+  EndArgument
+  ParSkip          0.5
+  TopSep           1
+  BottomSep        1
+  ParSep           0
+  LabelFont
+    Family         Roman
+    Color          latex
+  EndFont
+  AutoNests 
+	Standard,Column,Itemize,Enumerate,Description,Pause,Overprint,OverlayArea,Only,Block,AlertBlock,ExampleBlock,
+	Bibliography,Quotation,Quote,Verse,LyX-Code
+  EndAutoNests
+End
+
+Style ColumnsCenterAligned
+  CopyStyle        Columns
+  LatexParam       [vertical-alignment=center]
+  LabelString      "Columns (center aligned)"
+  ResetArgs        1
+End
+
+Style ColumnsTopAligned
+  CopyStyle        Columns
+  LatexParam       [vertical-alignment=top]
+  LabelString      "Columns (top aligned)"
+  ResetArgs        1
+End
+
+
+#
+# OVERLAYS
+#
+
+Style Pause
+  Category         Overlays
+  KeepEmpty        1
+  LatexType        Command
+  LatexName        pause
+  Margin           First_Dynamic
+  Argument 1
+    LabelString    "Pause number"
+    Tooltip        "Number of slide where the context below the pause gets visible"
+  EndArgument
+  NextNoIndent     1
+  ParSkip          0
+  TopSep           0
+  BottomSep        0.25
+  ParSep           0
+  Align            Center
+  LabelType        Static
+  LabelBottomSep   0
+  LeftMargin       MMMMM
+  LabelString      "_ _ _ _ _ _ _ _ _ _ _ _ _ _"
+  LabelFont
+    Family         typewriter
+    Series         Medium
+    Size           Normal
+    Color          latex
+  EndFont
+End
+
+Style Overprint
+  Category         Overlays
+  Margin           Static
+  LatexType        Item_Environment
+  LatexName        overprint
+  ItemCommand      onslide
+  Argument 1
+    MenuString     "Overprint Area Width"
+    LabelString    "Width"
+    Tooltip        "The width of the overprint area (default: text width)"
+  EndArgument
+  Argument listpreamble:1
+    LabelString    "List preamble"
+    MenuString     "List Preamble"
+    Tooltip        "LaTeX code to be inserted before the first item"
+    PassThru       1
+    Font
+      Family typewriter
+      Color latex
+    EndFont
+  EndArgument
+  Argument item:1
+    MenuString    "Item Overlay Specifications"
+    LabelString   "On Slide"
+    Tooltip       "Overlay specifications for this item"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+    AutoInsert     1
+  EndArgument
+  NextNoIndent     1
+  LeftMargin       MMMMMMMMN
+  LabelSep         xx
+  ItemSep          0.2
+  TopSep           0.7
+  BottomSep        0.7
+  ParSep           0.3
+  Align            Left
+  LabelType        Itemize
+  LabelString      "Overprint"
+  LabelFont
+    Family         Roman
+    Color          latex
+  EndFont
+End
+
+Style OverlayArea
+  Category         Overlays
+  Margin           First_Dynamic
+  LatexType        Environment
+  NextNoIndent     0
+  ParIndent        MM
+  Align            Left
+  LabelType        Static
+  LabelSep         xx
+  LatexName        overlayarea
+  LabelString      "Overlayarea"
+  ParSkip          0.5
+  TopSep           1
+  BottomSep        1
+  ParSep           0
+  LabelFont
+    Family         Roman
+    Color          latex
+  EndFont
+  Argument 1
+    LabelString    "Overlay Area Width"
+    Tooltip        "The width of the overlay area"
+    Mandatory      1
+    AutoInsert     1
+  EndArgument
+  Argument 2
+    MenuString     "Overlay Area Height"
+    LabelString    "Height"
+    Tooltip        "The height of the overlay area"
+    Mandatory      1
+    AutoInsert     1
+  EndArgument
+End
+
+Style Uncover
+  Category         Overlays
+  Margin           First_Dynamic
+  LatexType        Environment
+  NextNoIndent     0
+  ParIndent        MM
+  Align            Left
+  LabelType        Static
+  LatexName        uncoverenv
+  LabelSep         xx
+  LabelString      "Uncovered on slides"
+  ParSkip          0.5
+  TopSep           1
+  BottomSep        1
+  ParSep           0
+  LabelFont
+    Family         Roman
+    Color          Latex
+  EndFont
+  Argument 1
+    LabelString    "On Slide"
+    MenuString     "Overlay Specifications|v"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+    AutoInsert     1
+  EndArgument
+End
+
+Style Only
+  Category         Overlays
+  Margin           First_Dynamic
+  LatexType        Environment
+  NextNoIndent     0
+  ParIndent        MM
+  Align            Left
+  LabelType        Static
+  LatexName        onlyenv
+  LabelSep         xx
+  LabelString      "Only on slides"
+  ParSkip          0.5
+  TopSep           1
+  BottomSep        1
+  ParSep           0
+  LabelFont
+    Family         Roman
+    Color          Latex
+  EndFont
+  Argument 1
+    LabelString    "On Slide"
+    MenuString     "Overlay Specifications|v"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+    AutoInsert     1
+  EndArgument
+End
+
+
+#
+# BLOCKS
+#
+
+Style Block
+  Category         Blocks
+  Margin           Dynamic
+  LatexType        Environment
+  NextNoIndent     1
+  KeepEmpty        1
+  Align            Left
+  LabelType        Static
+  LabelSep         xx
+  LatexName        block
+  LabelString      "Block:"
+  ParSkip          0.5
+  TopSep           1
+  BottomSep        1
+  ParSep           0
+  LabelFont
+    Family         Roman
+    Color          latex
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specification|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Block Title"
+    Tooltip        "Enter the block title here"
+    Mandatory      1
+    Decoration     conglomerate
+    Font
+      Color        textlabel1
+      Size         large
+    EndFont
+    AutoInsert     1
+  EndArgument
+  AutoNests 
+	Standard,Itemize,Enumerate,Description,Pause,Overprint,OverlayArea,Only,Quotation,
+	Quote,Verse,LyX-Code
+  EndAutoNests
+End
+
+# FIXME: not yet implemented
+Style ExampleBlock
+  CopyStyle        Block
+#  LatexName        exampleblock
+  LabelString      "Example Block:"
+  Font
+    Color          textlabel2
+  EndFont
+End
+
+Style AlertBlock
+  CopyStyle        Block
+#  LatexName        alertblock
+  LabelString      "Alert Block:"
+  Font
+    Color          error
+  EndFont
+End
+
+
+#
+# TITLING
+#
+
+Style Title
+  Category         Titling
+  Margin           Static
+  LatexType        Command
+  InTitle          1
+  LatexName        title
+  ParSkip          0.4
+  ItemSep          0
+  TopSep           0
+  BottomSep        1
+  ParSep           1
+  Align            Center
+  LabelType        No_Label
+  NeedProtect      1
+  Argument 1
+    LabelString   "Short Title|S"
+    Tooltip       "Short title which appears in the sidebar/header"
+    InsertCotext   1
+	# TODO: In DocBook, output it in a titleabbrev outside this title.
+  EndArgument
+  Font
+    Size           Huge
+    Series         Bold
+    Color          textlabel1
+  EndFont
+  DocBookTag       title
+  DocBookTagType   paragraph
+  DocBookInInfo    maybe
+End
+
+Style Title_(Plain_Frame)
+  ObsoletedBy      Title
+End
+
+Style Subtitle
+  Category         Titling
+  Margin           Static
+  LatexType        Command
+  InTitle          1
+  LatexName        subtitle
+  ParSkip          0.4
+  ItemSep          0
+  TopSep           0
+  BottomSep        1
+  ParSep           1
+  Align            Center
+  LabelType        No_Label
+  NeedProtect      1
+  Argument 1
+    LabelString   "Short Subtitle|S"
+    Tooltip       "Short subtitle which appears in the sidebar/header"
+    InsertCotext   1
+  EndArgument
+  Font
+    Size           Large
+    Series         Bold
+    Color          textlabel1
+  EndFont
+  DocBookTag       subtitle
+  DocBookInInfo    maybe
+End
+
+Style Author
+  Category         Titling
+  Margin           Static
+  LatexType        Command
+  InTitle          1
+  LatexName        author
+  ParSkip          0.4
+  TopSep           1.3
+  BottomSep        0.7
+  ParSep           0.7
+  Align            Center
+  LabelType        No_Label
+  NeedProtect      1
+  Argument 1
+    LabelString   "Short Author|S"
+    Tooltip       "Short author which appears in the sidebar/header"
+    InsertCotext   1
+  EndArgument
+  Font
+    Size           Largest
+    Color          textlabel1
+  EndFont
+  DocBookTag            personname
+  DocBookTagType        paragraph
+  DocBookWrapperTag     author
+  DocBookWrapperTagType inline
+  DocBookInInfo         always
+End
+
+Style Institute
+  Category         Titling
+  Margin           Dynamic
+  LatexType        Command
+  InTitle          1
+  LatexName        institute
+  ParSkip          0.4
+  TopSep           0.9
+  BottomSep        0.5
+  ParSep           1
+  Align            Center
+  LabelType        No_Label
+  NeedProtect      1
+  Argument 1
+    LabelString   "Short Institute|S"
+    Tooltip       "Short institute which appears in the sidebar/header"
+    InsertCotext   1
+  EndArgument
+  Font
+    Size           Large
+    Color          textlabel1
+  EndFont
+End
+
+InsetLayout "Flex:InstituteMark"
+  LyxType          custom
+  LatexType        command
+  LatexName        inst
+  LabelString      "Institute Mark"
+  Font
+    Color          foreground
+    Size           Small
+    Family         Roman
+    Shape          Up
+    Series         Medium
+    Misc           No_Emph
+    Misc           No_Noun
+    Misc           No_Bar
+  EndFont
+  LabelFont
+    Color          textlabel1
+    Size           Small
+  EndFont
+End
+
+# FIXME not implemented yet!
+NoInsetLayout "Flex:InstituteMark"
+
+Style Date
+  Category         Titling
+  Margin           Dynamic
+  LatexType        Command
+  InTitle          1
+  LatexName        date
+  ParSkip          0.4
+  TopSep           0.9
+  BottomSep        0.5
+  ParSep           1
+  Align            Center
+  LabelType        No_Label
+  NeedProtect      1
+  Argument 1
+    LabelString   "Short Date|S"
+    Tooltip       "Short date which appears in the sidebar/header"
+    InsertCotext   1
+  EndArgument
+  Font
+    Size           Largest
+    Color          textlabel1
+  EndFont
+End
+
+Style TitleGraphic
+  Category         Titling
+  Margin           Static
+  LatexType        Command
+  InTitle          1
+  LatexName        titlegraphic
+  ParSkip          0.4
+  ItemSep          0
+  TopSep           0
+  BottomSep        1
+  ParSep           1
+  Align            Center
+  LabelType        No_Label
+  Font
+    Size           Huge
+    Series         Bold
+    Color          textlabel1
+  EndFont
+End
+
+# FIXME not implemented yet!
+NoStyle TitleGraphic
+
+
+#
+# BACK MATTER
+#
+
+Style Bibliography
+  Category         BackMatter
+  Margin           First_Dynamic
+  LatexType        Bib_Environment
+  LatexName        thebibliography
+  NextNoIndent     1
+  ToggleIndent     Never
+  LeftMargin       MM
+  ParSkip          0.4
+  ItemSep          0
+  TopSep           0.7
+  BottomSep        0.7
+  ParSep           0.5
+  Align            Left
+  LabelType        Bibliography
+  LabelString      "References"
+  LabelBottomSep   0.7
+  LabelFont
+    Series         Bold
+    Size           Larger
+  EndFont
+  TocLevel         1
+  IsTocCaption     0
+  Argument listpreamble:1
+    LabelString    "Bib preamble"
+    MenuString     "Bibliography Preamble"
+    Tooltip        "LaTeX code to be inserted before the first bibliography item"
+    PassThru       1
+    Font
+      Family typewriter
+      Color latex
+    EndFont
+  EndArgument
+End
+
+# FIXME Not (yet) implemented
+NoStyle Bibliography
+
+
+#
+# QUOTATION
+#
+
+Style Quotation
+  Category         MainText
+  Margin           Static
+  LatexType        Environment
+  LatexName        quotation
+  NextNoIndent     1
+  ToggleIndent     Always
+  LeftMargin       MMM
+  RightMargin      MMM
+  ParIndent        MM
+  ParSkip          0
+  ItemSep          0
+  TopSep           0.5
+  BottomSep        0.5
+  ParSep           0
+  Align            Block
+  AlignPossible    Block, Left, Right, Center
+  Argument 1
+    LabelString    "On Slide"
+    MenuString     "Overlay Specifications|v"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+End
+
+Style Quote
+  Category         MainText
+  Margin           Static
+  LatexType        Environment
+  LatexName        quote
+  NextNoIndent     1
+  ToggleIndent     Never
+  LeftMargin       MMM
+  RightMargin      MMM
+  TopSep           0.5
+  ParSep           0.5
+  BottomSep        0.5
+  Align            Block
+  AlignPossible    Block, Left, Right, Center
+  LabelType        No_Label
+  Argument 1
+    LabelString    "On Slide"
+    MenuString     "Overlay Specifications|v"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+End
+
+Style Verse
+  # LaTeX type is first dynamic because of LaTeX implementation.
+  # In LyX this does not make sense.
+  Category         MainText
+  LatexType        Environment
+  LatexName        verse
+  Margin           First_Dynamic
+  NextNoIndent     1
+  LeftMargin       MMMM
+  LabelIndent      MMMM
+  ParSkip          0.4
+  TopSep           0.7
+  BottomSep        0.7
+  ParSep           0.5
+  Align            Block
+  AlignPossible    Block, Left
+  LabelType        No_Label
+  Argument 1
+    LabelString    "On Slide"
+    MenuString     "Overlay Specifications|v"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+End
+
+
+#
+# MISC.
+#
+
+Style LyX-Code
+  Category         MainText
+  Margin           Static
+  LatexType        Environment
+  LatexName        lyxcode
+  NextNoIndent     1
+  LeftMargin       MMM
+  RightMargin      MMM
+  TopSep           0.5
+  BottomSep        0.5
+  Align            Left
+  AlignPossible    Block, Left, Right, Center
+  LabelType        No_Label
+  FreeSpacing      1
+  Preamble
+  \newenvironment{lyxcode}
+    {\par\begin{list}{}{
+      \setlength{\rightmargin}{\leftmargin}
+      \setlength{\listparindent}{0pt}% needed for AMS classes
+      \raggedright
+      \setlength{\itemsep}{0pt}
+      \setlength{\parsep}{0pt}
+      \normalfont\ttfamily}%
+     \def\{{\char`\{}
+     \def\}{\char`\}}
+     \def\textasciitilde{\char`\~}
+     \item[]}
+    {\end{list}}
+  EndPreamble
+  Font
+    Family         Typewriter
+  EndFont
+  DocBookTag            programlisting
+  DocBookTagType        paragraph
+  DocBookAttr		language='lyx'
+End
+ 
+Style NoteItem
+  Category         MainText
+  Margin           Static
+  LatexType        Command
+  LatexName        note
+  LatexParam       [item]
+  ParSkip          0.5
+  TopSep           1
+  BottomSep        1
+  ParSep           0
+  Align            Left
+  LabelType        Static
+  LabelSep         xx
+  LabelString      "Note:"
+  LeftMargin       "Note:xx"
+  LabelFont
+    Family         Roman
+    Color          latex
+  EndFont
+  Argument 1
+    LabelString    "On Slide"
+    MenuString     "Overlay Specifications|v"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  IsAutoNestedBy
+    Itemize,Enumerate
+  EndIsAutoNestedBy
+End
+
+# FIXME not implemented yet!
+NoStyle NoteItem
+ 
+
+#
+# CHARSTYLES
+#
+
+
+InsetLayout Flex:Bold
+  LyXType          charstyle
+  LabelString      Bold
+  LatexType        command
+  LatexName        textbf
+  Font
+    Series         bold
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specifications|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  ResetsFont       true
+  CustomPars       false
+End
+
+InsetLayout Flex:Emphasize
+  LyXType          charstyle
+  LabelString      Emph.
+  LatexType        command
+  LatexName        emph
+  Font
+    Shape          italic
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specifications|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  ResetsFont       true
+  CustomPars       false
+End
+
+InsetLayout Flex:Alert
+  LyXType          charstyle
+  LabelString      Alert
+  LatexType        command
+  LatexName        alert
+  Font
+    Color          error
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specifications|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  ResetsFont       true
+  CustomPars       false
+End
+
+InsetLayout Flex:Colored
+  LyXType          charstyle
+  LabelString      Colored
+  LatexType        command
+  LatexName        textcolor
+  Font
+    Color          textlabel1
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specifications|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Color"
+    Tooltip        "Specify the color here"
+    Mandatory      1
+    DefaultArg     structure
+  EndArgument
+  ResetsFont       true
+  CustomPars       false
+End
+
+# Beamer compat.
+InsetLayout Flex:Structure
+  ObsoletedBy Flex:Colored
+End
+
+InsetLayout Flex:Only
+  LyXType          charstyle
+  LabelString      Only
+  LatexType        command
+  LatexName        only
+  Font
+    Color          textlabel3
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specifications|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+    AutoInsert     1
+  EndArgument
+  ResetsFont       true
+  CustomPars       false
+  NeedCProtect     -1
+End
+
+InsetLayout Flex:Uncover
+  LyXType          charstyle
+  LabelString      Uncover
+  LatexType        command
+  LatexName        uncover
+  Font
+    Color          textlabel3
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specifications|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+    AutoInsert     1
+  EndArgument
+  ResetsFont       true
+  CustomPars       false
+  NeedCProtect     -1
+End
+
+InsetLayout Flex:Visible
+  LyXType          charstyle
+  LabelString      Visible
+  LatexType        command
+  LatexName        visible
+  Font
+    Color          textlabel3
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specifications|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+    AutoInsert     1
+  EndArgument
+  ResetsFont       true
+  CustomPars       false
+  NeedCProtect     -1
+End
+
+InsetLayout Flex:Invisible
+  LyXType          charstyle
+  LabelString      Invisible
+  LatexType        command
+  LatexName        invisible
+  Font
+    Color          textlabel3
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specifications|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+    AutoInsert     1
+  EndArgument
+  ResetsFont       true
+  CustomPars       false
+  NeedCProtect     -1
+End
+
+InsetLayout Flex:Alternative
+  LyXType          charstyle
+  LabelString      Alternative
+  LatexType        command
+  LatexName        alt
+  Font
+    Color          textlabel3
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specifications|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+    AutoInsert     1
+  EndArgument
+  Argument 2
+    LabelString    "Default Text"
+    Tooltip        "Enter the default text here"
+    Mandatory      1
+    AutoInsert     1
+  EndArgument
+  ResetsFont       true
+  CustomPars       false
+  NeedCProtect     -1
+End
+
+InsetLayout Flex:Beamer_Note
+  LyXType          custom
+  LabelString      Note
+  LatexType        command
+  LatexName        note
+  Decoration       Classic
+  Font
+    Color          textlabel1
+  EndFont
+  Argument 1
+    LabelString    "Action"
+    MenuString     "Action Specifications|S"
+    Tooltip        "Specify the overlay settings (see ltx-talk manual)"
+    LeftDelim      <
+    RightDelim     >
+    PassThru       1
+  EndArgument
+  Argument 2
+    LabelString    "Note Options"
+    Tooltip        "Specifiy note options (see ltx-talk manual)"
+  EndArgument
+  ResetsFont       true
+End
+
+# FIXME not implemented yet!
+NoInsetLayout Flex:Beamer_Note
+
+InsetLayout Flex:ArticleMode
+   LyXType         custom
+   LatexName       mode
+   LatexParam      <article>
+   LatexType       command
+   Decoration      classic
+   LabelString     Article
+   MultiPar        true
+   ResetsFont      true
+   NeedCProtect    -1
+End
+
+InsetLayout Flex:ProjectorMode
+   LyXType         custom
+   LatexName       mode
+   LatexParam      <projector>
+   LatexType       command
+   Decoration      classic
+   LabelString     Projector
+   MultiPar        true
+   ResetsFont      true
+   NeedCProtect    -1
+End
+
+# Beamer compat.
+InsetLayout Flex:PresentationMode
+  ObsoletedBy Flex:ProjectorMode
+End
+
+
+#
+# FLOATS
+#
+
+Input stdfloatnames.inc
+
+Float
+  Type             table
+  GuiName          Table
+  Placement        tbp
+  Extension        lot
+  NumberWithin     none
+  Style            plain
+  ListName         "List of Tables"
+  IsPredefined     true
+  UsesFloatPkg     false
+  ListCommand      listoftables
+  PrettyFormat     "Table|Tables ##"
+  CrossrefNeedDef  prettyref
+End
+
+Float
+  Type             figure
+  GuiName          Figure
+  Placement        tbp
+  Extension        lof
+  NumberWithin     none
+  Style            plain
+  ListName         "List of Figures"
+  IsPredefined     true
+  UsesFloatPkg     false
+  ListCommand      listoffigures
+  PrettyFormat     "Figure|Figures ##"
+  CrossrefNeedDef  prettyref
+End
