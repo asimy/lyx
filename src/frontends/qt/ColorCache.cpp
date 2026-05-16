@@ -128,14 +128,14 @@ ColorPair ColorCache::getAll(Color const & color, bool syscolors) const
 			QColor((base_colors.first.toRgb().red() + merge_colors.first.toRgb().red()) / 2,
 			       (base_colors.first.toRgb().green() + merge_colors.first.toRgb().green()) / 2,
 			       (base_colors.first.toRgb().blue() + merge_colors.first.toRgb().blue()) / 2),
-		    QColor((base_colors.second.toRgb().red() + merge_colors.second.toRgb().red()) / 2,
-		           (base_colors.second.toRgb().green() + merge_colors.second.toRgb().green()) / 2,
-		           (base_colors.second.toRgb().blue() + merge_colors.second.toRgb().blue()) / 2),
+			QColor((base_colors.second.toRgb().red() + merge_colors.second.toRgb().red()) / 2,
+				(base_colors.second.toRgb().green() + merge_colors.second.toRgb().green()) / 2,
+				(base_colors.second.toRgb().blue() + merge_colors.second.toRgb().blue()) / 2),
 		};
 	}
 	// used by branches
 	return {QColor(lcolor.getX11HexName(color.baseColor, false).c_str()),
-		    QColor(lcolor.getX11HexName(color.baseColor, true).c_str())};
+		QColor(lcolor.getX11HexName(color.baseColor, true).c_str())};
 }
 
 
