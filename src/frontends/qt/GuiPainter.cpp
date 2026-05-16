@@ -330,7 +330,13 @@ void GuiPainter::text(int x, int y, docstring const & s,
 
 	textDecoration(f, x, y, textwidth);
 
-	setQPainterPen(computeColor(f.realColor(invert)));
+	Color const rc = f.realColor(invert);
+	QColor penColor = computeColor(rc);
+	if (invert && rc == f.color())
+		// We are in dark mode and have a dark text color.
+		// Brighten that for workarea display (#13218)
+		penColor = penColor.lighter(170);
+	setQPainterPen(penColor);
 	if (dir != Auto) {
 		auto ptl = fm.getTextLayout(s, dir == RtL, wordspacing);
 		QTextLine const & tline = ptl->lineForTextPosition(0);

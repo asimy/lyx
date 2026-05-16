@@ -257,9 +257,15 @@ void RowPainter::paintStringAndSel(Row::Element const & e) const
 		|| pi_.selected;
 
 	bool invert = false;
-	if (theApp() && theApp()->isInDarkMode()
-	    && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(pi_.background_color, true))))
-		invert = true;
+	if (theApp() && theApp()->isInDarkMode()) {
+		if (e.font.fontInfo().color() == Color_none
+		    && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(pi_.background_color, true))))
+			invert = true;
+		else if (pi_.background_color == Color_background
+			 && e.font.fontInfo().color() != Color_none
+			 && !theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(e.font.fontInfo().color()))))
+			invert = true;
+	}
 
 	if (e.type == Row::PREEDIT) {
 		// the case of the preedit element
