@@ -288,7 +288,7 @@ QString GuiDialog::browseRelToSub(
 
 QColor GuiDialog::getColor(const QColor &initial, QWidget *parent,
                            QString const & title,
-	                       QColorDialog::ColorDialogOptions options)
+                           QColorDialog::ColorDialogOptions options)
 {
 	const QColor color = QColorDialog::getColor(initial, parent, title, options);
 	if (guiApp->platformName() == "cocoa") {
@@ -302,7 +302,7 @@ QColor GuiDialog::getColor(const QColor &initial, QWidget *parent,
 }
 
 QColor GuiDialog::getColor(const QColor &initial, QString const & title,
-	                       QColorDialog::ColorDialogOptions options)
+                           QColorDialog::ColorDialogOptions options)
 {
 	return getColor(initial, asQWidget(), title, options);
 }

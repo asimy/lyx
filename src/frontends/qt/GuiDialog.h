@@ -185,7 +185,7 @@ public:
 	                       QColorDialog::ColorDialogOptions options
 	                       = QColorDialog::ColorDialogOptions());
 	QColor getColor(const QColor &initial, QString const & title = QString(),
-                    QColorDialog::ColorDialogOptions options
+	                QColorDialog::ColorDialogOptions options
 	                = QColorDialog::ColorDialogOptions());
 
 private:

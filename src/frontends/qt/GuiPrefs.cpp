@@ -4729,7 +4729,7 @@ ColorSwatchDelegate::ColorSwatchDelegate(QObject *parent)
 	QPolygon polygon;
 	polygon << QPoint(pane_->swatch_width_, 0)
 	        << QPoint(0, pane_->swatch_height_)
-	        << QPoint(pane_->swatch_width_, pane_->swatch_height_);
+	        << QPoint(0, 0);
 	painter.setPen(QColor(Qt::black));
 	painter.setBrush(QColor(Qt::black));
 	painter.drawPolygon(polygon);
