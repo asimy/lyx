@@ -59,14 +59,14 @@ enum ColorCode {
 
 	/// Cursor color
 	Color_cursor,
+	/// Cursor color on inverted background
+	Color_cursor_inverted,
 	/// Background color
 	Color_background,
 	/// Foreground color
 	Color_foreground,
 	/// Foreground color in inverted background
 	Color_foreground_inverted,
-	/// Cursor color on inverted background
-	Color_cursor_inverted,
 	/// Background color of selected text
 	Color_selection,
 	/// Foreground color of selected math
@@ -250,13 +250,13 @@ enum ColorCode {
 	Color_previewframe,
 	/// Bookmark indicator color
 	Color_bookmark,
+	/// Color for regexp frame
+	Color_regexpframe,
 
 	// Logical attributes
 
 	/// Color is inherited
 	Color_inherit,
-	/// Color for regexp frame
-	Color_regexpframe,
 	/// For ignoring updates of a color
 	Color_ignore,
 	Color_max = 500
