@@ -182,7 +182,7 @@ public:
 	///
 	Text * text() const;
 	/// the containing inset or the cell, respectively
-	Inset * realInset() const;
+	Inset * realInset() const { return top().realInset(); }
 	///
 	Inset * innerInsetOfType(int code) const;
 	///
@@ -265,6 +265,9 @@ public:
 	size_type find(MathData const & cell) const;
 	/// find index of CursorSlice with inset() == inset (or lyx::npos of not found)
 	size_type find(Inset const * inset) const;
+	/// find index of CursorSlice with inset() == inset or realInset() == inset
+	/// (or lyx::npos of not found)
+	size_type findInsetOrRealInset(Inset const * inset) const;
 	/// push CursorSlices on top
 	void append(std::vector<CursorSlice> const & x);
 	/// push one CursorSlice on top and set its index and position

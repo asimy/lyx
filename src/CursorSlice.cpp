@@ -19,12 +19,13 @@
 #include "Paragraph.h"
 #include "ParagraphList.h"
 
-#include "support/debug.h"
+#include "insets/InsetTabular.h"
 
 #include "mathed/InsetMath.h"
 #include "mathed/InsetMathMacro.h"
 #include "mathed/MathData.h"
 
+#include "support/debug.h"
 #include "support/lassert.h"
 
 #include <ostream>
@@ -49,6 +50,17 @@ CursorSlice::CursorSlice(Inset & p)
 MathData & CursorSlice::cell() const
 {
 	return inset_->asInsetMath()->cell(idx_);
+}
+
+
+Inset * CursorSlice::realInset() const
+{
+	// if we are in a tabular, we need the cell
+	if (inset().lyxCode() == TABULAR_CODE) {
+		InsetTabular * tabular = inset().asInsetTabular();
+		return tabular->cell(idx()).get();
+	}
+	return &inset();
 }
 
 

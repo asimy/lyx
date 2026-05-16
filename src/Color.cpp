@@ -261,6 +261,7 @@ ColorSet::ColorSet()
 	{ Color_violet, N_("violet"), "violet", violet, violet, "violet" },
 	{ Color_yellow, N_("yellow"), "yellow", yellow, yellow, "yellow" },
 	{ Color_cursor, N_("cursor"), "cursor", black, Linen, "cursor" },
+	{ Color_cursor_inverted, N_("cursor (inverted background)"), "cursor_inverted", Linen, black, "cursor_inverted" },
 	{ Color_background, N_("background"), "background", Linen, black, "background" },
 	{ Color_foreground, N_("text"), "foreground", black, Linen, "foreground" },
 	{ Color_foreground_inverted, N_("text (inverted background)"), "foreground_inverted", Linen, black, "foreground_inverted" },

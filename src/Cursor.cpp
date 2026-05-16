@@ -2456,7 +2456,7 @@ bool notifyCursorLeavesOrEnters(Cursor const & old, Cursor & cur)
 	// find inset in common
 	size_type i;
 	for (i = 0; i < old.depth() && i < cur.depth(); ++i) {
-		if (&old[i].inset() != &cur[i].inset())
+		if (old[i].realInset() != cur[i].realInset())
 			break;
 	}
 
@@ -2473,14 +2473,14 @@ bool notifyCursorLeavesOrEnters(Cursor const & old, Cursor & cur)
 	for (size_type j = i; j < old.depth(); ++j) {
 		Cursor inset_pos = old;
 		inset_pos.resize(j + 1);
-		if (old[j].inset().notifyCursorLeaves(inset_pos, cur))
+		if (old[j].realInset()->notifyCursorLeaves(inset_pos, cur))
 			return true;
 	}
 
 	// notify everything on top of the common part in new cursor,
 	// but stop if the inset claims the cursor to be invalid now
 	for (; i < cur.depth(); ++i) {
-		if (cur[i].inset().notifyCursorEnters(old, cur))
+		if (cur[i].realInset()->notifyCursorEnters(old, cur))
 			return true;
 	}
 

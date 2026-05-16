@@ -416,6 +416,9 @@ public:
 	/// Inserted label from ref dialog
 	std::string const & insertedLabel() const { return inserted_label_; }
 
+	///
+	std::string getCaretBackground();
+
 private:
 	/// noncopyable
 	BufferView(BufferView const &);

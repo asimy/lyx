@@ -15,7 +15,6 @@
 #include "GuiWorkArea.h"
 #include "GuiWorkArea_Private.h"
 
-#include "ColorCache.h"
 #include "GuiApplication.h"
 #include "GuiCompleter.h"
 #include "GuiKeySymbol.h"
@@ -28,6 +27,7 @@
 #include "BufferList.h"
 #include "BufferParams.h"
 #include "BufferView.h"
+#include "ColorCache.h"
 #include "CoordCache.h"
 #include "Cursor.h"
 #include "Font.h"
@@ -576,7 +576,19 @@ void GuiWorkArea::Private::drawCaret(QPainter & painter, int horiz_offset) const
 	if (buffer_view_->caretGeometry().shapes.empty())
 		return;
 
-	QColor const color = guiApp->colorCache().get(Color_cursor);
+	QColor const color = (
+		!buffer_view_->getCaretBackground().empty()
+		&& buffer_view_->getCaretBackground() != "none"
+		&& ((guiApp->colorCache().isDarkMode()
+	            && guiApp->colorCache().isLightColor(
+			   rgbFromHexName(lcolor.getX11HexName(
+						  buffer_view_->getCaretBackground(), true))))
+		|| (!guiApp->colorCache().isDarkMode()
+		    && !guiApp->colorCache().isLightColor(rgbFromHexName(
+							      lcolor.getX11HexName(
+								      buffer_view_->getCaretBackground()))))))
+			? guiApp->colorCache().get(Color_cursor_inverted)
+			: guiApp->colorCache().get(Color_cursor);
 	painter.setPen(color);
 	painter.setRenderHint(QPainter::Antialiasing, true);
 	for (auto const & shape : buffer_view_->caretGeometry().shapes) {

@@ -65,6 +65,8 @@ enum ColorCode {
 	Color_foreground,
 	/// Foreground color in inverted background
 	Color_foreground_inverted,
+	/// Cursor color on inverted background
+	Color_cursor_inverted,
 	/// Background color of selected text
 	Color_selection,
 	/// Foreground color of selected math

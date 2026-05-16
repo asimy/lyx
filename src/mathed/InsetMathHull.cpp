@@ -617,7 +617,7 @@ ColorCode InsetMathHull::backgroundColor(PainterInfo const & pi) const
 			return Color_error;
 		return graphics::PreviewLoader::backgroundColor();
 	}
-	return Color_mathbg;
+	return InsetMath::backgroundColor(pi);
 }
 
 

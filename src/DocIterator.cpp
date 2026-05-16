@@ -127,18 +127,6 @@ Inset * DocIterator::prevInset() const
 }
 
 
-Inset * DocIterator::realInset() const
-{
-	LASSERT(inTexted(), return nullptr);
-	// if we are in a tabular, we need the cell
-	if (inset().lyxCode() == TABULAR_CODE) {
-		InsetTabular * tabular = inset().asInsetTabular();
-		return tabular->cell(idx()).get();
-	}
-	return &inset();
-}
-
-
 InsetMath & DocIterator::nextMath()
 {
 	return *nextAtom().nucleus();
@@ -708,6 +696,16 @@ size_type DocIterator::find(Inset const * inset) const
 {
 	for (size_t l = 0; l != slices_.size(); ++l) {
 		if (&slices_[l].inset() == inset)
+			return l;
+	}
+	return lyx::npos;
+}
+
+
+size_type DocIterator::findInsetOrRealInset(Inset const * inset) const
+{
+	for (size_t l = 0; l != slices_.size(); ++l) {
+		if (&slices_[l].inset() == inset || slices_[l].realInset() == inset)
 			return l;
 	}
 	return lyx::npos;

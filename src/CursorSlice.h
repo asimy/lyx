@@ -59,8 +59,10 @@ public:
 
 	/// return true if the slice has not been initialized
 	bool empty() const { return !inset_; }
-	/// the current inset
+	/// the containing inset
 	Inset & inset() const { return *inset_; }
+	/// the containing inset or the (tabular) cell, respectively
+	Inset * realInset() const;
 	/// return the cell this cursor is in
 	idx_type idx() const { return idx_; }
 	/// return the cell this cursor is in

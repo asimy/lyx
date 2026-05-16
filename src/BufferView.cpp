@@ -21,6 +21,7 @@
 #include "BufferList.h"
 #include "BufferParams.h"
 #include "BiblioInfo.h"
+#include "ColorSet.h"
 #include "CoordCache.h"
 #include "Cursor.h"
 #include "CutAndPaste.h"
@@ -3476,6 +3477,18 @@ int BufferView::updateMetrics(bool force)
 		d->coord_cache_.dump();
 	}
 	return correction;
+}
+
+
+string BufferView::getCaretBackground()
+{
+	Inset const * covering_inset = cursor().realInset();
+	if (!covering_inset)
+		return "background";
+
+	frontend::NullPainter np;
+	PainterInfo pi(this, np);
+	return lcolor.getLyXName(covering_inset->backgroundColor(pi));
 }
 
 

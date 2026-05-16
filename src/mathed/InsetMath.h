@@ -277,6 +277,8 @@ public:
 	InsetCode lyxCode() const override { return MATH_CODE; }
 	///
 	uid_type id() const { return this; }
+	///
+	ColorCode backgroundColor(PainterInfo const &) const override { return Color_mathbg; };
 };
 
 ///
