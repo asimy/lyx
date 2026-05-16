@@ -278,7 +278,7 @@ public:
 	///
 	uid_type id() const { return this; }
 	///
-	ColorCode backgroundColor(PainterInfo const &) const override { return Color_mathbg; };
+	ColorCode backgroundColor(PainterInfo const &) const override { return Color_mathbg; }
 };
 
 ///
