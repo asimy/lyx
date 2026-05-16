@@ -1736,7 +1736,7 @@ void MenuDefinition::expandIndices(Buffer const * buf, bool listof)
 	IndicesList::const_iterator cit = params.indiceslist().begin();
 	IndicesList::const_iterator end = params.indiceslist().end();
 
-	for (int ii = 1; cit != end; ++cit, ++ii) {
+	for (; cit != end; ++cit) {
 		if (listof) {
 			docstring const label =
 				bformat(_("Index: %1$s"), cit->index());
@@ -1764,7 +1764,7 @@ void MenuDefinition::expandIndicesContext(Buffer const * buf, bool listof)
 	IndicesList::const_iterator cit = params.indiceslist().begin();
 	IndicesList::const_iterator end = params.indiceslist().end();
 
-	for (int ii = 1; cit != end; ++cit, ++ii) {
+	for (; cit != end; ++cit) {
 		if (listof) {
 			InsetCommandParams p(INDEX_PRINT_CODE);
 			p["type"] = cit->shortcut();

@@ -402,7 +402,7 @@ void GuiCitation::updateStyles(BiblioInfo const & bi)
 	citationStyleCO->clear();
 	BiblioInfo::CiteStringMap::const_iterator cit = sty.begin();
 	BiblioInfo::CiteStringMap::const_iterator end = sty.end();
-	for (int ii = 1; cit != end; ++cit, ++ii)
+	for (; cit != end; ++cit)
 		citationStyleCO->addItem(toqstr(cit->second), toqstr(cit->first));
 	citationStyleCO->setEnabled(true);
 	citationStyleLA->setEnabled(true);
