@@ -101,6 +101,9 @@ public:
 				   bool warn_not_found = true) const;
 	/// Check whether a color exists
 	bool isKnownLyXName(std::string const & lyxname) const;
+	/// Return true if this is a static color (no dynamic
+	/// value depending on dark/light mode)
+	bool isStaticColor(ColorCode c) const;
 
 private:
 	///

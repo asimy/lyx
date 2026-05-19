@@ -568,6 +568,13 @@ bool ColorSet::isKnownLyXName(string const & lyxname) const
 }
 
 
+bool ColorSet::isStaticColor(ColorCode c) const
+{
+	return c != Color_none
+			&& (c < Color_cursor || c > Color_ignore);
+}
+
+
 ColorCode ColorSet::getFromLaTeXName(string const & latexname,
 				     bool const warn_not_found) const
 {
