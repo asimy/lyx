@@ -1259,25 +1259,16 @@ FileName const findtexfile(string const & fil, string const & /*format*/,
 	if (fil.empty())
 		return FileName();
 
-	// Wrap fil in the shell's quoting form that disables the relevant
-	// metacharacter set.
-#ifdef _WIN32
-	// Reject '"' in filename, can't be backslashed & forbidden by NTFS anyway
-	if (fil.find('"') != string::npos)
-		return FileName();
-	// disable metacharacters
-	string const kpsecmd = "kpsewhich -- \"" + fil + "\"";
-#else
-	// disable metacharacters & escape existing '
-	string const kpsecmd = "kpsewhich -- '" + subst(fil, "'", "'\\''") + "'";
-#endif
+	// fil is user-controlled (e.g. the bibfiles parameter of a CommandInset bibtex) -
+	// avoid shell & arguments parsing. Keep "--" to delimit kpsewhich options.
+	Systemcall one;
+	string kpse_out;
+	int const ret = one.startscriptArgv("kpsewhich", { "--", fil }, &kpse_out);
 
-	cmd_ret const c = runCommand(kpsecmd);
-
-	LYXERR(Debug::OUTFILE, "kpse status = " << c.valid << '\n'
-	                                        << "kpse result = `" << rtrim(c.result, "\n\r") << '\'');
-	if (c.valid)
-		return FileName(rtrim(to_utf8(from_filesystem8bit(c.result)), "\n\r"));
+	LYXERR(Debug::OUTFILE, "kpse status = " << ret << '\n'
+	                                        << "kpse result = `" << rtrim(kpse_out, "\n\r") << '\'');
+	if (ret == Systemcall::OK)
+		return FileName(rtrim(to_utf8(from_filesystem8bit(kpse_out)), "\n\r"));
 	else
 		return FileName();
 }
