@@ -12,9 +12,9 @@
 
 IF(CMAKE_COMPILER_IS_GNUCXX)
 
-    EXEC_PROGRAM(
-    	${CMAKE_CXX_COMPILER}  
-        ARGS 	${CMAKE_CXX_COMPILER_ARG1} -dumpversion 
+    execute_process(
+    	COMMAND ${CMAKE_CXX_COMPILER}  
+        	${CMAKE_CXX_COMPILER_ARG1} -dumpversion 
         OUTPUT_VARIABLE gcc_compiler_version)
     #MESSAGE("GCC Version: ${gcc_compiler_version}")
     IF(gcc_compiler_version MATCHES "4\\.[0-9]\\.[0-9]")
