@@ -716,16 +716,36 @@ FontState setLyXMisc(string const & siz)
 
 
 /// Sets color after LyX text format
-void setLyXColor(string const & col, FontInfo & f)
+void setLyXColor(string const & col, FontInfo & f, string const & dmcol)
 {
 	ColorCode cc = lcolor.getFromLyXName(col, false);
+	string lyxname = col;
+	string lchexname;
 	if (cc == Color_none && theLaTeXColors().isLaTeXColor(col)) {
 		LaTeXColor const lc = theLaTeXColors().getLaTeXColor(col);
-		string const lyxname = lc.name();
-		lcolor.setColor(lyxname, lc.hexname());
+		lyxname = lc.name();
+		lchexname = lc.hexname();
+		lcolor.setColor(lyxname, lchexname);
 		lcolor.setLaTeXName(lyxname, lc.latex());
 		lcolor.setGUIName(lyxname, to_ascii(lc.guiname()));
 		cc = lcolor.getFromLyXName(lyxname);
+	} else if (cc != Color_none)
+		lchexname = lcolor.getX11HexName(cc);
+	if (!dmcol.empty()) {
+		// generate a new name for this color
+		string nlyxname = lyxname;
+		int i = 0;
+		while (lcolor.isKnownLyXName(nlyxname)) {
+			++i;
+			nlyxname = lyxname + convert<string>(i);
+		}
+		ColorCode dcc = lcolor.getFromLyXName(dmcol, false);
+		if (dcc == Color_none && theLaTeXColors().isLaTeXColor(dmcol)) {
+			LaTeXColor const dlc = theLaTeXColors().getLaTeXColor(dmcol);
+			lcolor.setColor(nlyxname, lchexname, dlc.hexname());
+		} else if (dcc != Color_none)
+			lcolor.setColor(nlyxname, lchexname, lcolor.getX11HexName(dcc));
+		cc = lcolor.getFromLyXName(nlyxname);
 	}
 	f.setColor(cc);
 }
@@ -802,9 +822,13 @@ FontInfo lyxRead(Lexer & lex, FontInfo const & fi)
 				lex.printError("Illegal misc type");
 			}
 		} else if (tok == "color") {
-			lex.next();
-			string const ttok = lex.getString();
-			setLyXColor(ttok, f);
+			lex.eatLine();
+			vector<string> const colors = getVectorFromString(lex.getString(), " ");
+			string const lmcolor = colors.front();
+			string dmcolor;
+			if (colors.size() > 1)
+				dmcolor = colors.back();
+			setLyXColor(lmcolor, f, dmcolor);
 		} else {
 			lex.printError("Unknown tag");
 			error = true;

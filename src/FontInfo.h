@@ -251,7 +251,8 @@ void setLyXShape(std::string const &, FontInfo &);
 void setLyXSize(std::string const &, FontInfo &);
 
 /// Sets color after LyX text format
-void setLyXColor(std::string const &, FontInfo &);
+void setLyXColor(std::string const &, FontInfo &,
+		 std::string const & dmcol = std::string());
 
 /// Returns misc flag after LyX text format
 FontState setLyXMisc(std::string const &);

@@ -18912,7 +18912,7 @@ BgColor
 
 \end_inset
 
- [
+ 
 \begin_inset Flex Code
 status collapsed
 
@@ -18922,7 +18922,21 @@ status collapsed
 
 \end_inset
 
-] ist die Hintergrundfarbe der Einfügung.
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+<Name für dunklen Modus>
+\end_layout
+
+\end_inset
+
+]:
+ die Hintergrundfarbe(n) der Einfügung.
+ Falls zwei Farben angegeben werden,
+ wird die erste für hellen,
+ die zweite für dunklen Modus verwendet.
  Siehe 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -25376,7 +25390,22 @@ string
 
 \end_inset
 
-] Siehe Anhang
+] [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+string
+\end_layout
+
+\end_inset
+
+]:
+ die Farbe(n) des Textes.
+ Falls zwei Farben angegeben werden,
+ wird die erste für hellen,
+ die zweite für dunklen Modus verwendet.
+ Siehe Anhang
 \begin_inset space ~
 \end_inset
 

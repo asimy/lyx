@@ -17,6 +17,7 @@
 #include "ColorSet.h"
 #include "TextClass.h"
 
+#include "support/convert.h"
 #include "support/debug.h"
 #include "support/Lexer.h"
 #include "support/lstrings.h"
@@ -531,10 +532,46 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 		case IL_ARGUMENT:
 			readArgument(lex);
 			break;
-		case IL_BGCOLOR:
-			lex >> tmp;
-			bgcolor_ = lcolor.getFromLyXName(tmp);
+		case IL_BGCOLOR: {
+			lex.eatLine();
+			vector<string> const colors = getVectorFromString(lex.getString(), " ");
+			string const lmcolor = colors.front();
+			string dmcolor;
+			if (colors.size() > 1)
+				dmcolor = colors.back();
+			if (dmcolor.empty()) {
+				bgcolor_ = lcolor.getFromLyXName(lmcolor);
+				break;
+			}
+			// generate a new name for this color
+			string nlyxname = to_utf8(name_);
+			int i = 0;
+			while (lcolor.isKnownLyXName(nlyxname)) {
+				++i;
+				nlyxname = to_utf8(name_) + convert<string>(i);
+			}
+			ColorCode lcc = lcolor.getFromLyXName(lmcolor, false);
+			string lyxname = lmcolor;
+			string lchexname;
+			if (lcc == Color_none && theLaTeXColors().isLaTeXColor(lmcolor)) {
+				LaTeXColor const lc = theLaTeXColors().getLaTeXColor(lmcolor);
+				lyxname = lc.name();
+				lchexname = lc.hexname();
+				lcolor.setColor(lyxname, lchexname);
+				lcolor.setLaTeXName(lyxname, lc.latex());
+				lcolor.setGUIName(lyxname, to_ascii(lc.guiname()));
+				lcc = lcolor.getFromLyXName(lyxname);
+			} else if (lcc != Color_none)
+				lchexname = lcolor.getX11HexName(lcc);
+			ColorCode dcc = lcolor.getFromLyXName(dmcolor, false);
+			if (dcc == Color_none && theLaTeXColors().isLaTeXColor(dmcolor)) {
+				LaTeXColor const dlc = theLaTeXColors().getLaTeXColor(dmcolor);
+				lcolor.setColor(nlyxname, lchexname, dlc.hexname());
+			} else if (dcc != Color_none)
+				lcolor.setColor(nlyxname, lchexname, lcolor.getX11HexName(dcc));
+			bgcolor_ = lcolor.getFromLyXName(nlyxname);
 			break;
+		}
 		case IL_PREAMBLE:
 			preamble_ = lex.getLongString(from_ascii("EndPreamble"));
 			break;

@@ -20206,7 +20206,11 @@ BgColor
 
 \end_inset
 
- [
+ 
+\change_deleted -712698321 1779719873
+[
+\change_unchanged
+
 \begin_inset Flex Code
 status collapsed
 
@@ -20216,7 +20220,34 @@ status collapsed
 
 \end_inset
 
-] The color for the inset's background.
+
+\change_deleted -712698321 1779719875
+]
+\change_inserted -712698321 1779720029
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1779720029
+<dark color name>
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+]
+\change_unchanged
+ The color for the inset's background
+\change_inserted -712698321 1779719922
+.
+ If two colors are specified,
+ the first one is used for light mode,
+ the second for dark mode
+\change_unchanged
+.
  See 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -26829,7 +26860,27 @@ string
 
 \end_inset
 
-] See appendix
+]
+\change_inserted -712698321 1779719997
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1779719983
+string
+\end_layout
+
+\end_inset
+
+] The color of this font.
+ If two colors are specified,
+ the first one is used for light mode,
+ the second for dark mode.
+
+\change_unchanged
+ See appendix
 \begin_inset space ~
 \end_inset
 
