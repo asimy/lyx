@@ -253,6 +253,49 @@ void Systemcall::killscript()
 }
 
 
+namespace {
+
+// Shared tail of startscript() and startscriptArgv(): wait for the
+// process spawned via d.startProcess() to start, run, and finish, then
+// translate state/exit-code into a Systemcall::ReturnValue. Body is
+// the verbatim post-startProcess block extracted from startscript().
+int waitForCompletion(SystemcallPrivate & d, QString const & cmd,
+                      bool do_events, int timeout_ms)
+{
+	if (d.state == SystemcallPrivate::Error
+			|| !d.waitWhile(SystemcallPrivate::Starting, do_events, -1)) {
+		if (d.state == SystemcallPrivate::Error) {
+			LYXERR0("Systemcall: '" << cmd << "' did not start!");
+			LYXERR0("error " << d.errorMessage());
+			return Systemcall::NOSTART;
+		} else if (d.state == SystemcallPrivate::Killed) {
+			LYXERR0("Killed: " << cmd);
+			return Systemcall::KILLED;
+		}
+	}
+
+	if (!d.waitWhile(SystemcallPrivate::Running, do_events, timeout_ms)) {
+		if (d.state == SystemcallPrivate::Killed) {
+			LYXERR0("Killed: " << cmd);
+			return Systemcall::KILLED;
+		}
+		LYXERR0("Systemcall: '" << cmd << "' did not finish!");
+		LYXERR0("error " << d.errorMessage());
+		LYXERR0("status " << d.exitStatusMessage());
+		return Systemcall::TIMEOUT;
+	}
+
+	int const exit_code = d.exitCode();
+	if (exit_code) {
+		LYXERR0("Systemcall: '" << cmd << "' finished with exit code " << exit_code);
+	}
+
+	return exit_code;
+}
+
+} // namespace
+
+
 int Systemcall::startscript(Starttype how, string const & what,
 			    string const & path, string const & lpath,
 			    bool process_events)
@@ -276,36 +319,49 @@ int Systemcall::startscript(Starttype how, string const & what,
 	if (how == DontWait && d.state == SystemcallPrivate::Running)
 		return OK;
 
-	if (d.state == SystemcallPrivate::Error
-			|| !d.waitWhile(SystemcallPrivate::Starting, do_events, -1)) {
-		if (d.state == SystemcallPrivate::Error) {
-			LYXERR0("Systemcall: '" << cmd << "' did not start!");
-			LYXERR0("error " << d.errorMessage());
-			return NOSTART;
-		} else if (d.state == SystemcallPrivate::Killed) {
-			LYXERR0("Killed: " << cmd);
-			return KILLED;
-		}
-	}
+	return waitForCompletion(d, cmd, do_events, os::timeout_ms());
+}
 
-	if (!d.waitWhile(SystemcallPrivate::Running, do_events,
-			 os::timeout_ms())) {
-		if (d.state == SystemcallPrivate::Killed) {
-			LYXERR0("Killed: " << cmd);
-			return KILLED;
-		}
-		LYXERR0("Systemcall: '" << cmd << "' did not finish!");
-		LYXERR0("error " << d.errorMessage());
-		LYXERR0("status " << d.exitStatusMessage());
-		return TIMEOUT;
-	}
 
-	int const exit_code = d.exitCode();
-	if (exit_code) {
-		LYXERR0("Systemcall: '" << cmd << "' finished with exit code " << exit_code);
-	}
+int Systemcall::startscriptArgv(string const & program,
+                                vector<string> const & args,
+                                string * stdout_capture)
+{
+	// Build the QStringList that will be handed directly to QProcess.
+	// Each element becomes one argv slot in the child; nothing here
+	// goes through commandPrep / parsecmd / QProcess::splitCommand,
+	// so crafted bytes in \p args cannot be re-split into a different
+	// argv than the caller wrote. That is the security property of
+	// this entry point.
+	QString const qprogram = QString::fromLocal8Bit(program.c_str());
+	QStringList qargs;
+	qargs.reserve(int(args.size()));
+	for (string const & a : args)
+		qargs << QString::fromLocal8Bit(a.c_str());
 
-	return exit_code;
+	// Display string for log / cancel-dialog. Never executed.
+	QString display = qprogram;
+	for (QString const & a : qargs)
+		display += QLatin1Char(' ') + a;
+
+	if (verbose)
+		lyxerr << "\nRunning: " << fromqstr(display) << endl;
+	else
+		LYXERR(Debug::INFO, "Running: " << fromqstr(display));
+
+	string const empty;
+	SystemcallPrivate d(empty, empty, empty);
+	QByteArray captured;
+	if (stdout_capture)
+		d.setStdoutCapture(&captured);
+
+	d.startProcess(qprogram, qargs, display);
+	int const ret = waitForCompletion(d, display, false, os::timeout_ms());
+
+	if (stdout_capture)
+		stdout_capture->assign(captured.constData(), captured.size());
+
+	return ret;
 }
 
 
@@ -315,7 +371,8 @@ bool SystemcallPrivate::kill_script = false;
 SystemcallPrivate::SystemcallPrivate(std::string const & sf, std::string const & of,
                                      std::string const & ef)
 	: state(Error), process_(new QProcess), out_index_(0), err_index_(0),
-	  in_file_(sf), out_file_(of), err_file_(ef), process_events_(false)
+	  in_file_(sf), out_file_(of), err_file_(ef), process_events_(false),
+	  capture_stdout_(nullptr)
 {
 	if (!in_file_.empty())
 		process_->setStandardInputFile(QString::fromLocal8Bit(in_file_.c_str()));
@@ -429,6 +486,31 @@ void SystemcallPrivate::startProcess(QString const & cmd, string const & path,
 		process_->start(toqstr(latexEnvCmdPrefix(path, lpath)) + cmd_);
 #endif
 	}
+}
+
+
+void SystemcallPrivate::startProcess(QString const & program,
+                                     QStringList const & args,
+                                     QString const & display)
+{
+	// cmd_ holds the display string used by the cancel dialog and log
+	// messages only. The actual launch goes through QProcess::start
+	// with (program, args) as separate arguments, bypassing
+	// QProcess::splitCommand entirely - so nothing between this point
+	// and the child's argv vector can reshape it. Detached/DontWait
+	// is not supported for the argv form (the sole caller is
+	// Systemcall::startscriptArgv, which is wait-only).
+	cmd_ = display.isEmpty() ? program : display;
+	if (process_) {
+		state = SystemcallPrivate::Starting;
+		process_->start(program, args);
+	}
+}
+
+
+void SystemcallPrivate::setStdoutCapture(QByteArray * dest)
+{
+	capture_stdout_ = dest;
 }
 
 
@@ -551,17 +633,22 @@ SystemcallPrivate::~SystemcallPrivate()
 
 void SystemcallPrivate::stdOut()
 {
-	if (process_) {
-		char c;
-		process_->setReadChannel(QProcess::StandardOutput);
-		while (process_->getChar(&c)) {
-			out_data_[out_index_++] = c;
-			if (c == '\n' || out_index_ + 1 == buffer_size_) {
-				out_data_[out_index_] = '\0';
-				out_index_ = 0;
-				ProgressInterface::instance()->appendMessage(QString::fromLocal8Bit(out_data_));
-				cout << out_data_;
-			}
+	if (!process_)
+		return;
+	if (capture_stdout_) {
+		// argv-form callers want raw stdout in a buffer, not echoed.
+		capture_stdout_->append(process_->readAllStandardOutput());
+		return;
+	}
+	char c;
+	process_->setReadChannel(QProcess::StandardOutput);
+	while (process_->getChar(&c)) {
+		out_data_[out_index_++] = c;
+		if (c == '\n' || out_index_ + 1 == buffer_size_) {
+			out_data_[out_index_] = '\0';
+			out_index_ = 0;
+			ProgressInterface::instance()->appendMessage(QString::fromLocal8Bit(out_data_));
+			cout << out_data_;
 		}
 	}
 }
@@ -700,6 +787,40 @@ void SystemcallPrivate::killProcess(QProcess * p)
 		delete p;
 	}
 }
+
+vector<string> splitCommandTokens(string const & cmd)
+{
+	vector<string> argv;
+	size_t i = 0;
+	while (i < cmd.size()) {
+
+		// skip to the next token
+		while (i < cmd.size() && (cmd[i] == ' ' || cmd[i] == '\t'))
+			++i;
+		if (i >= cmd.size())
+			break;
+
+		string tok;
+
+		// token quoted
+		if (cmd[i] == '"') {
+			++i;
+			while (i < cmd.size() && cmd[i] != '"')
+				tok += cmd[i++];
+			if (i < cmd.size())
+				++i;	// step over closing quote
+
+		// token unquoted
+		} else {
+			while (i < cmd.size() && cmd[i] != ' ' && cmd[i] != '\t')
+				tok += cmd[i++];
+		}
+		if (!tok.empty())
+			argv.push_back(tok);
+	}
+	return argv;
+}
+
 
 } // namespace support
 } // namespace lyx

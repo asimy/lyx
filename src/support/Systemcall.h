@@ -15,6 +15,9 @@
 #ifndef SYSTEMCALL_H
 #define SYSTEMCALL_H
 
+#include <string>
+#include <vector>
+
 namespace lyx {
 namespace support {
 
@@ -64,7 +67,48 @@ public:
 			std::string const & path = empty_string(),
 			std::string const & lpath = empty_string(),
 			bool process_events = false);
+
+	/** Argv-form invocation: shell-free, parser-free.
+	 *
+	 *  Builds an argv vector from (program, args) and hands it directly
+	 *  to QProcess::start(program, QStringList), which calls execvp()
+	 *  on Unix and CreateProcess() on Windows. Each element of \p args
+	 *  reaches the child as one argv slot, byte-for-byte.
+	 *
+	 *  Note: although string-form startscript() does not invoke a shell
+	 *  it resplits into different argv, which is weak from the start.
+	 *
+	 *  Wait-only (no DontWait/WaitLoop equivalent), no path/lpath
+	 *  TEXINPUTS prefix, no shell-style redirects. If a future caller
+	 *  needs any of those, extend the API rather than reintroducing the
+	 *  string round-trip.
+	 *
+	 *  \p stdout_capture  if non-null, child stdout is captured here.
+	 */
+	int startscriptArgv(std::string const & program,
+			    std::vector<std::string> const & args,
+			    std::string * stdout_capture = nullptr);
 };
+
+
+/// Split a shell-style command string into space-separated tokens, with
+/// double-quoted tokens copied verbatim. Used to migrate string-form
+/// invocations to the argv-form of Systemcall::startscriptArgv without
+/// going through a shell.
+///
+/// Not a full shell parser. Space and tab separate, empty tokens are
+/// dropped, and there is no handling of $VAR / $(), backslash escapes or
+/// single quotes.
+/// A double quote is only a delimiter at the start of a token: inside a
+/// token it is copied as an ordinary character, unlike a shell, which would
+/// remove it. An unterminated quote is not an error - it is dropped and
+/// the remainder of the string becomes a single token.
+///
+/// Used to split only strings LyX produced itself (python) or that come from
+/// user preferences. Document-supplied values must be appended as their own
+/// argv elements, never parsed here.
+std::vector<std::string> splitCommandTokens(std::string const & cmd);
+
 
 } // namespace support
 } // namespace lyx

@@ -12,8 +12,10 @@
 #ifndef SYSTEMCALLPRIVATE_H
 #define SYSTEMCALLPRIVATE_H
 
+#include <QByteArray>
 #include <QObject>
 #include <QProcess>
+#include <QStringList>
 
 #include <string>
 
@@ -46,6 +48,19 @@ public:
 	bool waitWhile(State, bool processEvents, int timeout = -1);
 	void startProcess(QString const & cmd, std::string const & path,
 	                  std::string const & lpath, bool detach);
+
+	/// Argv-form launch: \p program and \p args go directly to
+	/// QProcess::start(program, args), bypassing QProcess::splitCommand
+	/// (which the string-form overload above uses to recover argv from
+	/// the command line). The child sees each element of \p args as
+	/// one argv slot byte-for-byte. \p display is shown in log messages
+	/// and the cancel-dialog text but is never executed. Wait-only.
+	void startProcess(QString const & program, QStringList const & args,
+	                  QString const & display);
+
+	/// When non-null, stdOut() routes incoming bytes into *dest
+	/// instead of echoing to the progress UI / std::cout.
+	void setStdoutCapture(QByteArray * dest);
 
 	int exitCode();
 
@@ -92,6 +107,8 @@ private:
 
 	QString cmd_;
 	bool process_events_;
+	/// If non-null, stdOut() appends here instead of echoing.
+	QByteArray * capture_stdout_;
 
 	void waitAndProcessEvents();
 	void processEvents();
