@@ -1304,17 +1304,24 @@ bool prefs2prefs(FileName const & filename, FileName const & tempfile, bool lfun
 		return false;
 	}
 
-	ostringstream command;
-	command << os::python() << ' ' << quoteName(script.toFilesystemEncoding())
-	  << ' ' << (lfuns ? "-l" : "-p") << ' '
-		<< quoteName(filename.toFilesystemEncoding())
-		<< ' ' << quoteName(tempfile.toFilesystemEncoding());
-	string const command_str = command.str();
+	vector<string> argv = os::pythonArgvForm();
+	if (argv.empty()) {
+		LYXERR0("No Python interpreter available for prefs2prefs.");
+		return false;
+	}
+	argv.push_back(script.toFilesystemEncoding());
+	argv.push_back(lfuns ? "-l" : "-p");
+	argv.push_back(filename.toFilesystemEncoding());
+	argv.push_back(tempfile.toFilesystemEncoding());
 
-	LYXERR(Debug::FILES, "Running `" << command_str << '\'');
+	string const program = argv.front();
+	argv.erase(argv.begin());
+	LYXERR(Debug::FILES, "Running prefs2prefs via argv: " << program
+	       << " with " << argv.size() << " arguments");
 
-	cmd_ret const ret = runCommand(command_str);
-	if (!ret.valid) {
+	Systemcall one;
+	int const ret = one.startscriptArgv(program, argv, nullptr);
+	if (ret != Systemcall::OK) {
 		LYXERR0("Could not run file conversion script prefs2prefs.py.");
 		return false;
 	}

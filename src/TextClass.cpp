@@ -28,6 +28,7 @@
 #include "frontends/alert.h"
 
 #include "support/lassert.h"
+#include "support/convert.h"
 #include "support/debug.h"
 #include "support/FileName.h"
 #include "support/filetools.h"
@@ -35,6 +36,7 @@
 #include "support/Lexer.h"
 #include "support/lstrings.h"
 #include "support/os.h"
+#include "support/Systemcall.h"
 #include "support/TempFile.h"
 
 #include <algorithm>
@@ -80,17 +82,25 @@ bool layout2layout(FileName const & filename, FileName const & tempfile,
 		return false;
 	}
 
-	ostringstream command;
-	command << os::python() << ' ' << quoteName(script.toFilesystemEncoding())
-	        << " -t " << format
-	        << ' ' << quoteName(filename.toFilesystemEncoding())
-	        << ' ' << quoteName(tempfile.toFilesystemEncoding());
-	string const command_str = command.str();
+	vector<string> argv = os::pythonArgvForm();
+	if (argv.empty()) {
+		LYXERR0("No Python interpreter available for layout2layout.");
+		return false;
+	}
+	argv.push_back(script.toFilesystemEncoding());
+	argv.push_back("-t");
+	argv.push_back(convert<string>(format));
+	argv.push_back(filename.toFilesystemEncoding());
+	argv.push_back(tempfile.toFilesystemEncoding());
 
-	LYXERR(Debug::TCLASS, "Running `" << command_str << '\'');
+	string const program = argv.front();
+	argv.erase(argv.begin());
+	LYXERR(Debug::TCLASS, "Running layout2layout via argv: " << program
+	       << " with " << argv.size() << " arguments");
 
-	cmd_ret const ret = runCommand(command_str);
-	if (!ret.valid) {
+	Systemcall one;
+	int const ret = one.startscriptArgv(program, argv, nullptr);
+	if (ret != Systemcall::OK) {
 		if (format == LAYOUT_FORMAT)
 			LYXERR0("Conversion of layout with layout2layout.py has failed.");
 		return false;
