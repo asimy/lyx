@@ -3690,18 +3690,24 @@ fixedappicons_DATA = lyx@program_suffix@.png
 # if configure is asked to generate the name with suffix directly, then
 # config.status refuses to rebuild this file (with a variable name), and
 # a build error ensues when lyx.desktop.in is changed.
-lyx@program_suffix@.desktop: lyx.desktop-temp
+@PACKAGE_ID@.desktop: lyx.desktop-temp
 	$(AM_V_GEN)$(INSTALL_DATA) $< $@
 desktopdir = $(datadir)/applications
-desktop_DATA = lyx@program_suffix@.desktop
+desktop_DATA = @PACKAGE_ID@.desktop
 
-CLEANFILES = lyx@program_suffix@.desktop lyx.desktop-temp \
+CLEANFILES = @PACKAGE_ID@.desktop lyx.desktop-temp \
              lyx@program_suffix@.svg lyx@program_suffix@.png
 endif
 dist_noinst_DATA += lyx.desktop.in images/lyx.png
 
+# if configure is asked to generate the name with suffix directly, then
+# config.status refuses to rebuild this file (with a variable name), and
+# a build error ensues when org.lyx.LyX.metainfo.xml.in is changed.
+org.lyx.@PACKAGE_ID@.metainfo.xml: org.lyx.LyX.metainfo.xml-temp
+	$(AM_V_GEN)$(INSTALL_DATA) $< $@
 metainfodir = $(datadir)/metainfo
-dist_metainfo_DATA = org.lyx.LyX.metainfo.xml
+dist_metainfo_DATA = org.lyx.@PACKAGE_ID@.metainfo.xml
+dist_noinst_DATA += org.lyx.LyX.metainfo.xml.in
 
 exampleandtemplate_files = \
 			   $(dist_arpresentationexamples_DATA) \

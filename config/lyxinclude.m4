@@ -59,6 +59,8 @@ AC_ARG_WITH(version-suffix,
    RPM_VERSION_SUFFIX="--with-version-suffix=$withval"])
 AC_SUBST(RPM_VERSION_SUFFIX)
 AC_SUBST(program_base_name,"lyx")
+PACKAGE_ID=`AS_ECHO_N($PACKAGE_NAME$version_suffix) | tr -cs @<:@:alnum:@:>@ _`
+AC_SUBST(PACKAGE_ID)
 AC_MSG_RESULT([$withval])
 ])
 

@@ -336,7 +336,8 @@ AC_CONFIG_FILES([Makefile \
       development/cygwin/Makefile \
       development/cygwin/lyxrc.dist \
       development/lyx.spec \
-      lib/lyx.desktop-temp:lib/lyx.desktop.in
+      lib/lyx.desktop-temp:lib/lyx.desktop.in \
+      lib/org.lyx.LyX.metainfo.xml-temp:lib/org.lyx.LyX.metainfo.xml.in \
       lib/Makefile \
       lib/doc/Makefile \
       lib/lyx2lyx/lyx2lyx_version.py \
