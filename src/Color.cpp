@@ -69,8 +69,8 @@ string const X11hexname(RGBColor const & col)
 
 	ostr << '#' << setbase(16) << setfill('0');
 
-	if (typeid(col) == typeid(RGBAColor))
-		ostr << setw(2) << ((RGBAColor const &)col).a;
+	if (typeid(col) == typeid(ARGBColor))
+		ostr << setw(2) << ((ARGBColor const &)col).a;
 
 	ostr << setw(2) << col.r
 	     << setw(2) << col.g
@@ -91,7 +91,7 @@ RGBColor rgbFromHexName(string const & x11hexname)
 		c.b = hexstrToInt(x11hexname.substr(5, 2));
 		return c;
 	} else {
-		RGBAColor c;
+		ARGBColor c;
 		c.a = hexstrToInt(x11hexname.substr(1, 2));
 		c.r = hexstrToInt(x11hexname.substr(3, 2));
 		c.g = hexstrToInt(x11hexname.substr(5, 2));

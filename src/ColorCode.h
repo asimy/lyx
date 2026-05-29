@@ -272,10 +272,10 @@ struct RGBColor {
 		: r(red), g(green), b(blue) {}
 };
 
-struct RGBAColor : public RGBColor {
+struct ARGBColor : public RGBColor {
 	unsigned int a;
-	RGBAColor() : RGBColor(), a(255) {}
-	RGBAColor(unsigned int red, unsigned int green, unsigned int blue,
+	ARGBColor() : RGBColor(), a(255) {}
+	ARGBColor(unsigned int red, unsigned int green, unsigned int blue,
 	          unsigned int alpha = 255)
 		: RGBColor(red, green, blue), a(alpha) {}
 };
@@ -292,13 +292,13 @@ inline bool operator!=(RGBColor const & c1, RGBColor const & c2)
 }
 
 
-inline bool operator==(RGBAColor const & c1, RGBAColor const & c2)
+inline bool operator==(ARGBColor const & c1, ARGBColor const & c2)
 {
 	return (c1.r == c2.r && c1.g == c2.g && c1.b == c2.b && c1.a == c2.a);
 }
 
 
-inline bool operator!=(RGBAColor const & c1, RGBAColor const & c2)
+inline bool operator!=(ARGBColor const & c1, ARGBColor const & c2)
 {
 	return !(c1 == c2);
 }
