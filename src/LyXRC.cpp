@@ -2108,11 +2108,11 @@ void LyXRC::write(ostream & os, bool ignore_system_lyxrc, string const & name) c
 	case RC_SET_COLOR:
 		for (int i = 0; i < Color_ignore; ++i) {
 			ColorCode lc = static_cast<ColorCode>(i);
-			string const col = lcolor.getAllX11HexNames(lc).first;
-			string const darkcol = lcolor.getAllX11HexNames(lc).second;
+			string const col = lcolor.getAll32bitHexNames(lc).first;
+			string const darkcol = lcolor.getAll32bitHexNames(lc).second;
 			if (ignore_system_lyxrc
-			    || col != system_lcolor.getAllX11HexNames(lc).first
-			    || darkcol != system_lcolor.getAllX11HexNames(lc).second) {
+			    || col != system_lcolor.getAll32bitHexNames(lc).first
+			    || darkcol != system_lcolor.getAll32bitHexNames(lc).second) {
 				os << "\\set_color \""
 				   << lcolor.getLyXName(lc) << "\" \""
 				   << col << "\" \""

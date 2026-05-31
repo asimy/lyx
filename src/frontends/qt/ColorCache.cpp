@@ -71,10 +71,10 @@ void ColorCache::init()
 	for (int col = 0; col <= Color_ignore; ++col) {
 		// light-mode color
 		lcolors_[col].first =
-		    QColor(lcolor.getX11HexName(ColorCode(col), false).c_str());
+		    QColor(lcolor.get32bitHexName(ColorCode(col), false).c_str());
 		// dark-mode color
 		lcolors_[col].second =
-		     QColor(lcolor.getX11HexName(ColorCode(col), true).c_str());
+		     QColor(lcolor.get32bitHexName(ColorCode(col), true).c_str());
 	}
 
 	initialized_ = true;
@@ -134,8 +134,8 @@ ColorPair ColorCache::getAll(Color const & color, bool syscolors) const
 		};
 	}
 	// used by branches
-	return {QColor(lcolor.getX11HexName(color.baseColor, false).c_str()),
-		QColor(lcolor.getX11HexName(color.baseColor, true).c_str())};
+	return {QColor(lcolor.get32bitHexName(color.baseColor, false).c_str()),
+		QColor(lcolor.get32bitHexName(color.baseColor, true).c_str())};
 }
 
 

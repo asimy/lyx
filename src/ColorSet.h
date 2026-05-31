@@ -52,16 +52,16 @@ public:
 	 *  \returns true if successful. The optional third argument passes
 	 *  a color for dark mode.
 	 */
-	bool setColor(ColorCode col, std::string const & x11hexname,
-		      std::string const & x11darkhexname = std::string());
+	bool setColor(ColorCode col, std::string const & hexname,
+		      std::string const & darkhexname = std::string());
 
 	/** set the given LyX color to the color defined by the X11
 	 *  hex name given \returns true if successful. A new color entry
 	 *  is created if the color is unknown. The optional third argument passes
 	 *  a color for dark mode.
 	 */
-	bool setColor(std::string const & lyxname, std::string const & x11hexname,
-		      std::string const & x11darkhexname = std::string());
+	bool setColor(std::string const & lyxname, std::string const & hexname,
+		      std::string const & darkhexname = std::string());
 
 	/** set the given LyX color to a latexcolor if not yet defined
 	 *  \returns true if successful. A new color entry
@@ -86,6 +86,16 @@ public:
 
 	/// Get the X11 hexname of \c color.
 	std::pair<std::string, std::string> const getAllX11HexNames(ColorCode c) const;
+
+	/// Get the 32bit hexname of \c color.
+	std::string const get32bitHexName(ColorCode c, bool const darkmode = false) const;
+
+	/// Get the 32bit hexname of \c color.
+	std::string const get32bitHexName(std::string const & lyxname,
+					bool const darkmode = false) const;
+
+	/// Get the 32bit hexname of \c color.
+	std::pair<std::string, std::string> const getAll32bitHexNames(ColorCode c) const;
 
 	/// Get the LaTeX name of \c color.
 	std::string const getLaTeXName(ColorCode c) const;
@@ -115,10 +125,10 @@ private:
 		std::string guiname;
 		/// the name used in LaTeX
 		std::string latexname;
-		/// the name for X11
-		std::string x11hexname;
-		/// matching X11 color for dark mode
-		std::string x11darkhexname;
+		/// the 32bit hex name
+		std::string hex32name;
+		/// matching 32bit color for dark mode
+		std::string darkhex32name;
 		/// the name for LyX
 		std::string lyxname;
 	};

@@ -1932,7 +1932,7 @@ void PrefColors::initializeColorsTV()
 
 QColor PrefColors::getCurrentColor(ColorCode color_code, bool const is_dark_mode) const
 {
-	return lcolor.getX11HexName(color_code, is_dark_mode).c_str();
+	return lcolor.get32bitHexName(color_code, is_dark_mode).c_str();
 }
 
 
