@@ -534,11 +534,14 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 			break;
 		case IL_BGCOLOR: {
 			lex.eatLine();
-			vector<string> const colors = getVectorFromString(lex.getString(), " ");
-			string const lmcolor = colors.front();
+			string lmcolor = lex.getString(true);
 			string dmcolor;
-			if (colors.size() > 1)
-				dmcolor = colors.back();
+			if (contains(lmcolor, " ")) {
+				vector<string> const colors = getVectorFromString(lmcolor, " ");
+				lmcolor = colors.front();
+				if (colors.size() > 1)
+					dmcolor = colors.back();
+			}
 			if (dmcolor.empty()) {
 				bgcolor_ = lcolor.getFromLyXName(lmcolor);
 				break;

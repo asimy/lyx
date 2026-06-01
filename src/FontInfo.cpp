@@ -823,12 +823,16 @@ FontInfo lyxRead(Lexer & lex, FontInfo const & fi)
 			}
 		} else if (tok == "color") {
 			lex.eatLine();
-			vector<string> const colors = getVectorFromString(lex.getString(), " ");
-			string const lmcolor = colors.front();
-			string dmcolor;
-			if (colors.size() > 1)
-				dmcolor = colors.back();
-			setLyXColor(lmcolor, f, dmcolor);
+			string const val = lex.getString(true);
+			if (contains(val, " ")) {
+				vector<string> const colors = getVectorFromString(val, " ");
+				string const lmcolor = colors.front();
+				string dmcolor;
+				if (colors.size() > 1)
+					dmcolor = colors.back();
+				setLyXColor(lmcolor, f, dmcolor);
+			} else
+				setLyXColor(val, f);
 		} else {
 			lex.printError("Unknown tag");
 			error = true;
