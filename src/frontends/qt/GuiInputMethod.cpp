@@ -1093,7 +1093,7 @@ docstring GuiInputMethod::inputMethodQueryFlagsAsString(unsigned long int query)
 	case 0x4000:    str += "Qt::ImAnchorRectangle";         break;
 	case 0x8000:    str += "Qt::ImInputItemClipRectangle";  break;
 	case 0x10000:   str += "Qt::ImReadOnly";                break;
-	default:        str += std::to_wstring(query);
+	default:        str += from_ascii(std::to_string(query));
 	}
 	return str;
 }
