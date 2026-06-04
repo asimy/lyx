@@ -131,7 +131,7 @@ void InsetTextbreak::draw(PainterInfo & pi, int x, int y) const
 	if (params_.kind == InsetTextbreakParams::NOPAGEBREAK) {
 
 	        FontInfo font;
-	        font.setColor(ColorName());
+	        font.setPaintColor(ColorName(pi.background_color));
 
 	        frontend::FontMetrics const & fm = theFontMetrics(pi.base.font);
 	        int const wid = 3 * fm.width('n');
@@ -147,12 +147,12 @@ void InsetTextbreak::draw(PainterInfo & pi, int x, int y) const
 		xp[0] = int(x + wid * 0.25);
 		xp[1] = int(x + wid * 0.4); 
 		xp[2] = int(x + wid * 0.25);
-		pi.pain.lines(xp, yp, 3, ColorName());
+		pi.pain.lines(xp, yp, 3, ColorName(pi.background_color));
 
 		yp[0] = yp[1] = int(y - 0.500 * asc * 0.75);
 		xp[0] = int(x + wid * 0.03);
 		xp[1] = int(x + wid * 0.4); 
-		pi.pain.lines(xp, yp, 2, ColorName());
+		pi.pain.lines(xp, yp, 2, ColorName(pi.background_color));
 
 		//right side arrow
 		yp[0] = int(y - 0.875 * asc * 0.75);
@@ -161,25 +161,25 @@ void InsetTextbreak::draw(PainterInfo & pi, int x, int y) const
 		xp[0] = int(x + wid * 0.75);
 		xp[1] = int(x + wid * 0.6); 
 		xp[2] = int(x + wid * 0.75);
-		pi.pain.lines(xp, yp, 3, ColorName());
+		pi.pain.lines(xp, yp, 3, ColorName(pi.background_color));
 
 		yp[0] = yp[1] = int(y - 0.500 * asc * 0.75);
 		xp[0] = int(x + wid * 0.97);
 		xp[1] = int(x + wid * 0.6); 
-		pi.pain.lines(xp, yp, 2, ColorName());
+		pi.pain.lines(xp, yp, 2, ColorName(pi.background_color));
 
 		//mid-rule
 		xp[0] = xp[1] = int(x + wid * 0.5);
 		yp[0] = int(y - 0.875 * asc * 0.75);
 		yp[1] = int(y - 0.125 * asc * 0.75);
-		pi.pain.lines(xp, yp, 2, ColorName());
+		pi.pain.lines(xp, yp, 2, ColorName(pi.background_color));
 		return;
 	}
 
 	using frontend::Painter;
 
 	FontInfo font;
-	font.setColor(ColorName());
+	font.setPaintColor(ColorName(pi.background_color));
 	font.decSize();
 
 	Dimension const dim = dimension(*pi.base.bv);
@@ -196,9 +196,9 @@ void InsetTextbreak::draw(PainterInfo & pi, int x, int y) const
 		Color_none, Color_none);
 
 	pi.pain.line(x, y, text_start, y,
-		   ColorName(), Painter::line_onoffdash);
+		   ColorName(pi.background_color), Painter::line_onoffdash);
 	pi.pain.line(text_end, y, int(x + dim.wid), y,
-		   ColorName(), Painter::line_onoffdash);
+		   ColorName(pi.background_color), Painter::line_onoffdash);
 }
 
 
@@ -264,17 +264,17 @@ docstring InsetTextbreak::insetLabel() const
 }
 
 
-ColorCode InsetTextbreak::ColorName() const
+Color InsetTextbreak::ColorName(ColorCode const bgc) const
 {
 	switch (params_.kind) {
 		case InsetTextbreakParams::PAGEBREAK:
 		case InsetTextbreakParams::NOPAGEBREAK:
-			return Color_pagebreak;
+			return getModeDependentColor(Color_pagebreak, bgc);
 		case InsetTextbreakParams::NEWPAGE:
 		case InsetTextbreakParams::CLEARPAGE:
 		case InsetTextbreakParams::CLEARDOUBLEPAGE:
 		case InsetTextbreakParams::CONTEXTUAL:
-			return Color_newpage;
+			return getModeDependentColor(Color_newpage, bgc);
 	}
 	// not really useful, but to avoids gcc complaints
 	return Color_newpage;

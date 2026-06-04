@@ -85,7 +85,7 @@ private:
 	///
 	docstring insetLabel() const;
 	///
-	ColorCode ColorName() const;
+	Color ColorName(ColorCode const bgc) const;
 	///
 	std::string contextMenuName() const override;
 	///

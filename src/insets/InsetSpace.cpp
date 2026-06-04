@@ -317,59 +317,62 @@ void InsetSpace::draw(PainterInfo & pi, int x, int y) const
 		int const xml = xm - xoffset;
 		int const xmr = xm + xoffset;
 
+		Color added = getModeDependentColor(Color_added_space, pi.background_color);
+		Color latex = getModeDependentColor(Color_latex, pi.background_color);
+		Color special = getModeDependentColor(Color_special, pi.background_color);
 		if (params_.kind == InsetSpaceParams::HFILL) {
-			pi.pain.line(x0, y1, x0, y0, Color_added_space);
-			pi.pain.line(x0, y2, x1, y2, Color_added_space,
+			pi.pain.line(x0, y1, x0, y0, added);
+			pi.pain.line(x0, y2, x1, y2, added,
 				frontend::Painter::line_onoffdash);
-			pi.pain.line(x1, y1, x1, y0, Color_added_space);
+			pi.pain.line(x1, y1, x1, y0, added);
 		} else if (params_.kind == InsetSpaceParams::HFILL_PROTECTED) {
-			pi.pain.line(x0, y1, x0, y0, Color_latex);
-			pi.pain.line(x0, y2, x1, y2, Color_latex,
+			pi.pain.line(x0, y1, x0, y0, latex);
+			pi.pain.line(x0, y2, x1, y2, latex,
 				frontend::Painter::line_onoffdash);
-			pi.pain.line(x1, y1, x1, y0, Color_latex);
+			pi.pain.line(x1, y1, x1, y0, latex);
 		} else if (params_.kind == InsetSpaceParams::DOTFILL) {
-			pi.pain.line(x0, y1, x0, y0, Color_special);
-			pi.pain.line(x0, y0, x1, y0, Color_special,
+			pi.pain.line(x0, y1, x0, y0, special);
+			pi.pain.line(x0, y0, x1, y0, special,
 				frontend::Painter::line_onoffdash);
-			pi.pain.line(x1, y1, x1, y0, Color_special);
+			pi.pain.line(x1, y1, x1, y0, special);
 		} else if (params_.kind == InsetSpaceParams::HRULEFILL) {
-			pi.pain.line(x0, y1, x0, y0, Color_special);
-			pi.pain.line(x0, y0, x1, y0, Color_special);
-			pi.pain.line(x1, y1, x1, y0, Color_special);
+			pi.pain.line(x0, y1, x0, y0, special);
+			pi.pain.line(x0, y0, x1, y0, special);
+			pi.pain.line(x1, y1, x1, y0, special);
 		} else if (params_.kind == InsetSpaceParams::LEFTARROWFILL) {
-			pi.pain.line(x2, y1 + 1 , x0 + 1, y2, Color_special);
-			pi.pain.line(x0 + 1, y2 + 1 , x2, y0, Color_special);
-			pi.pain.line(x0, y2 , x1, y2, Color_special);
+			pi.pain.line(x2, y1 + 1 , x0 + 1, y2, special);
+			pi.pain.line(x0 + 1, y2 + 1 , x2, y0, special);
+			pi.pain.line(x0, y2 , x1, y2, special);
 		} else if (params_.kind == InsetSpaceParams::RIGHTARROWFILL) {
-			pi.pain.line(x3 + 1, y1 + 1 , x1, y2, Color_special);
-			pi.pain.line(x1, y2 + 1 , x3 + 1, y0, Color_special);
-			pi.pain.line(x0, y2 , x1, y2, Color_special);
+			pi.pain.line(x3 + 1, y1 + 1 , x1, y2, special);
+			pi.pain.line(x1, y2 + 1 , x3 + 1, y0, special);
+			pi.pain.line(x0, y2 , x1, y2, special);
 		} else if (params_.kind == InsetSpaceParams::UPBRACEFILL) {
-			pi.pain.line(x0 + 1, y1 + 1 , x2, y2, Color_special);
-			pi.pain.line(x2, y2 , xml, y2, Color_special);
-			pi.pain.line(xml + 1, y2 + 1 , xm, y0, Color_special);
-			pi.pain.line(xm + 1, y0 , xmr, y2 + 1, Color_special);
-			pi.pain.line(xmr, y2 , x3, y2, Color_special);
-			pi.pain.line(x3 + 1, y2 , x1, y1 + 1, Color_special);
+			pi.pain.line(x0 + 1, y1 + 1 , x2, y2, special);
+			pi.pain.line(x2, y2 , xml, y2, special);
+			pi.pain.line(xml + 1, y2 + 1 , xm, y0, special);
+			pi.pain.line(xm + 1, y0 , xmr, y2 + 1, special);
+			pi.pain.line(xmr, y2 , x3, y2, special);
+			pi.pain.line(x3 + 1, y2 , x1, y1 + 1, special);
 		} else if (params_.kind == InsetSpaceParams::DOWNBRACEFILL) {
-			pi.pain.line(x0 + 1, y0 , x2, y2 + 1, Color_special);
-			pi.pain.line(x2, y2 , xml, y2, Color_special);
-			pi.pain.line(xml + 1, y2 , xm, y1 + 1, Color_special);
-			pi.pain.line(xm + 1, y1 + 1 , xmr, y2, Color_special);
-			pi.pain.line(xmr, y2 , x3, y2, Color_special);
-			pi.pain.line(x3 + 1, y2 + 1 , x1, y0, Color_special);
+			pi.pain.line(x0 + 1, y0 , x2, y2 + 1, special);
+			pi.pain.line(x2, y2 , xml, y2, special);
+			pi.pain.line(xml + 1, y2 , xm, y1 + 1, special);
+			pi.pain.line(xm + 1, y1 + 1 , xmr, y2, special);
+			pi.pain.line(xmr, y2 , x3, y2, special);
+			pi.pain.line(x3 + 1, y2 + 1 , x1, y0, special);
 		} else if (params_.kind == InsetSpaceParams::CUSTOM) {
-			pi.pain.line(x0, y1 + 1 , x2 + 1, y2, Color_special);
-			pi.pain.line(x2 + 1, y2 + 1 , x0, y0, Color_special);
-			pi.pain.line(x1 + 1, y1 + 1 , x3, y2, Color_special);
-			pi.pain.line(x3, y2 + 1 , x1 + 1, y0, Color_special);
-			pi.pain.line(x2, y2 , x3, y2, Color_special);
+			pi.pain.line(x0, y1 + 1 , x2 + 1, y2, special);
+			pi.pain.line(x2 + 1, y2 + 1 , x0, y0, special);
+			pi.pain.line(x1 + 1, y1 + 1 , x3, y2, special);
+			pi.pain.line(x3, y2 + 1 , x1 + 1, y0, special);
+			pi.pain.line(x2, y2 , x3, y2, special);
 		} else if (params_.kind == InsetSpaceParams::CUSTOM_PROTECTED) {
-			pi.pain.line(x0, y1 + 1 , x2 + 1, y2, Color_latex);
-			pi.pain.line(x2 + 1, y2 + 1 , x0, y0, Color_latex);
-			pi.pain.line(x1 + 1, y1 + 1 , x3, y2, Color_latex);
-			pi.pain.line(x3, y2 + 1 , x1 + 1, y0, Color_latex);
-			pi.pain.line(x2, y2 , x3, y2, Color_latex);
+			pi.pain.line(x0, y1 + 1 , x2 + 1, y2, latex);
+			pi.pain.line(x2 + 1, y2 + 1 , x0, y0, latex);
+			pi.pain.line(x1 + 1, y1 + 1 , x3, y2, latex);
+			pi.pain.line(x3, y2 + 1 , x1 + 1, y0, latex);
+			pi.pain.line(x2, y2 , x3, y2, latex);
 		}
 		return;
 	}

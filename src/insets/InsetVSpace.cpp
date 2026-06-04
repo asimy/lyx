@@ -185,7 +185,8 @@ void InsetVSpace::draw(PainterInfo & pi, int x, int y) const
 	int d = 0;
 
 	FontInfo font;
-	font.setColor(Color_added_space);
+	Color rc = getModeDependentColor(Color_added_space, pi.background_color);
+	font.setPaintColor(rc);
 	font.decSize();
 	font.decSize();
 	docstring const lab = label();
@@ -196,15 +197,15 @@ void InsetVSpace::draw(PainterInfo & pi, int x, int y) const
 			 lab, font, Color_none, Color_none);
 
 	// top arrow
-	pi.pain.line(x, ty1, midx, ty2, Color_added_space);
-	pi.pain.line(midx, ty2, rightx, ty1, Color_added_space);
+	pi.pain.line(x, ty1, midx, ty2, rc);
+	pi.pain.line(midx, ty2, rightx, ty1, rc);
 
 	// bottom arrow
-	pi.pain.line(x, by1, midx, by2, Color_added_space);
-	pi.pain.line(midx, by2, rightx, by1, Color_added_space);
+	pi.pain.line(x, by1, midx, by2, rc);
+	pi.pain.line(midx, by2, rightx, by1, rc);
 
 	// joining line
-	pi.pain.line(midx, ty2, midx, by2, Color_added_space);
+	pi.pain.line(midx, ty2, midx, by2, rc);
 }
 
 

@@ -136,14 +136,14 @@ bool InsetNewline::getStatus(Cursor & cur, FuncRequest const & cmd,
 }
 
 
-ColorCode InsetNewline::ColorName() const
+Color InsetNewline::ColorName(ColorCode const bgc) const
 {
 	switch (params_.kind) {
 		case InsetNewlineParams::NEWLINE:
-			return Color_eolmarker;
+			return getModeDependentColor(Color_eolmarker, bgc);
 			break;
 		case InsetNewlineParams::LINEBREAK:
-			return Color_pagebreak;
+			return getModeDependentColor(Color_pagebreak, bgc);
 			break;
 	}
 	// not really useful, but to avoids gcc complaints
@@ -195,7 +195,7 @@ void InsetNewline::xhtml(XMLStream & xs, OutputParams const &) const
 void InsetNewline::draw(PainterInfo & pi, int x, int y) const
 {
 	FontInfo font;
-	font.setColor(ColorName());
+	font.setPaintColor(ColorName(pi.background_color));
 
 	frontend::FontMetrics const & fm = theFontMetrics(pi.base.font);
 	int const wid = fm.width('n');
@@ -218,7 +218,7 @@ void InsetNewline::draw(PainterInfo & pi, int x, int y) const
 		xp[2] = int(x + wid * 0.625);
 	}
 
-	pi.pain.lines(xp, yp, 3, ColorName());
+	pi.pain.lines(xp, yp, 3, ColorName(pi.background_color));
 
 	yp[0] = int(y - 0.500 * asc * 0.75);
 	yp[1] = int(y - 0.500 * asc * 0.75);
@@ -234,7 +234,7 @@ void InsetNewline::draw(PainterInfo & pi, int x, int y) const
 		xp[2] = int(x);
 	}
 
-	pi.pain.lines(xp, yp, 3, ColorName());
+	pi.pain.lines(xp, yp, 3, ColorName(pi.background_color));
 
 	if (params_.kind == InsetNewlineParams::LINEBREAK) {
 
@@ -249,7 +249,7 @@ void InsetNewline::draw(PainterInfo & pi, int x, int y) const
 			xp[1] = int(x - wid);
 			xp[2] = int(x - wid);
 		}
-		pi.pain.lines(xp, yp, 3, ColorName());
+		pi.pain.lines(xp, yp, 3, ColorName(pi.background_color));
 
 		yp[0] = int(y - 0.875 * asc * 0.75);
 		yp[1] = int(y - 0.500 * asc * 0.75);
@@ -264,7 +264,7 @@ void InsetNewline::draw(PainterInfo & pi, int x, int y) const
 			xp[1] = int(x - wid);
 			xp[2] = int(x - wid * 0.625);
 		}
-		pi.pain.lines(xp, yp, 3, ColorName());
+		pi.pain.lines(xp, yp, 3, ColorName(pi.background_color));
 	}
 }
 

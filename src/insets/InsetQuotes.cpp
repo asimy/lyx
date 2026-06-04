@@ -705,21 +705,7 @@ void InsetQuotes::draw(PainterInfo & pi, int x, int y) const
 	if (style_ == QuoteStyle::Dynamic)
 		font.setPaintColor(Color_special);
 	else {
-		bool invert = false;
-		if (theApp() && theApp()->isInDarkMode()) {
-			if (font.color() == Color_none
-			    && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(pi.background_color, true))))
-				invert = true;
-			else if (pi.background_color == Color_background
-				 && font.color() != Color_none
-				 && !theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(font.color()))))
-				invert = true;
-		}
-		Color rc = font.realColor(invert);
-		if (invert && rc == font.color())
-			// We are in dark mode and have a dark text color.
-			// Brighten that for workarea display (#13218)
-			rc.mergeColor = Color_foreground;
+		Color rc = getModeDependentColor(pi);
 		font.setPaintColor(pi.textColor(rc));
 	}
 	pi.pain.text(x, y, displayString(), font);

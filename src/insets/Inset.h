@@ -634,6 +634,10 @@ public:
 	virtual ColorCode backgroundColor(PainterInfo const &) const;
 	///
 	virtual ColorCode labelColor() const;
+	///
+	Color getModeDependentColor(PainterInfo & pi) const;
+	///
+	Color getModeDependentColor(ColorCode const fgc, ColorCode const bgc) const;
 
 	/// Determine the action of backspace and delete: do we select instead of
 	/// deleting if not already selected?

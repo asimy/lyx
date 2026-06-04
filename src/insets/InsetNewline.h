@@ -76,7 +76,7 @@ private:
 	/// a line separator)?
 	bool isSpace() const override { return true; }
 	///
-	ColorCode ColorName() const;
+	Color ColorName(ColorCode const bgc) const;
 	///
 	std::string contextMenuName() const override;
 	///

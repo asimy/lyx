@@ -20,6 +20,7 @@
 #include "BufferList.h"
 #include "BufferParams.h"
 #include "BufferView.h"
+#include "ColorSet.h"
 #include "CoordCache.h"
 #include "Cursor.h"
 #include "Dimension.h"
@@ -299,6 +300,59 @@ FontInfo Inset::getFont() const
 FontInfo Inset::getLabelfont() const
 {
 	return getLayout().labelfont();
+}
+
+
+Color Inset::getModeDependentColor(PainterInfo & pi) const
+{
+	FontInfo font = pi.base.font;
+	bool invert = false;
+	if (theApp() && theApp()->isInDarkMode()) {
+		if (font.color() == Color_none
+		    && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(pi.background_color, true))))
+			invert = true;
+		else if (pi.background_color == Color_background
+			 && font.color() != Color_none
+			 && !theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(font.color()))))
+			invert = true;
+	}
+	Color rc = font.realColor(invert);
+	if (invert && rc == font.color())
+		// We are in dark mode and have a dark text color.
+		// Brighten that for workarea display (#13218)
+		rc.mergeColor = Color_foreground;
+	return rc;
+}
+
+
+Color Inset::getModeDependentColor(ColorCode const fgc, ColorCode const bgc) const
+{
+	bool invert = false;
+	bool darken = false;
+	if (theApp() && theApp()->isInDarkMode()) {
+		if (fgc == Color_none
+		    && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(bgc, true))))
+			invert = true;
+		else if (bgc == Color_background
+			 && fgc != Color_none
+			 && !theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(fgc, true))))
+			invert = true;
+		else if (bgc != Color_background
+			 && fgc != Color_none
+			 && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(fgc, true)))
+			 && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(bgc, true))))
+			darken = true;
+	}
+	Color res = fgc;
+	if (invert)
+		// We are in dark mode and have a dark text color.
+		// Brighten that for workarea display (#13218)
+		res.mergeColor = Color_foreground;
+	else if (darken)
+		// We are in dark mode and have a dark text color.
+		// Brighten that for workarea display (#13218)
+		res.mergeColor = Color_background;
+	return res;
 }
 
 

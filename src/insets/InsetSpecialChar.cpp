@@ -198,10 +198,12 @@ void InsetSpecialChar::draw(PainterInfo & pi, int x, int y) const
 	FontInfo font = pi.base.font;
 
 	if (unknown_) {
-		font.setColor(Color_error);
+		font.setPaintColor(getModeDependentColor(Color_error, pi.background_color));
 		pi.pain.text(x, y, from_ascii("??"), font);
 		return;
 	}
+
+	Color special = getModeDependentColor(Color_special, pi.background_color);
 
 	if (kind_ == "allowbreak") {
 		// A small vertical line
@@ -211,7 +213,7 @@ void InsetSpecialChar::draw(PainterInfo & pi, int x, int y) const
 		int const x1 = x; // x - 1; // similar to LibreOffice?
 		int const y0 = y + desc;
 		int const y1 = y - asc / 3;
-		pi.pain.line(x0, y1, x1, y0, Color_special);
+		pi.pain.line(x0, y1, x1, y0, special);
 		return;
 	}
 	if (kind_ == "LyX" || kind_ == "TeX" || kind_ == "LaTeX" || kind_ == "LaTeX2e") {
@@ -226,7 +228,7 @@ void InsetSpecialChar::draw(PainterInfo & pi, int x, int y) const
 		// ▹ U+25B9 WHITE RIGHT-POINTING SMALL TRIANGLE
 		// ◃ U+25C3 WHITE LEFT-POINTING SMALL TRIANGLE
 		char_type const c = pi.ltr_pos ? 0x25B9 : 0x25C3;
-		font.setColor(Color_special);
+		font.setPaintColor(special);
 		pi.pain.text(x, y, c, font);
 		return;
 	}
