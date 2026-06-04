@@ -522,23 +522,16 @@ bool ColorSet::setColor(ColorCode col, string const & hexname,
 		return false;
 	}
 
-	LASSERT((hexname.empty()
-	         || ((hexname.size() == 7 || hexname.size() == 9)
-	             && hexname[0] == '#'))
-	        && (darkhexname.empty()
-	            || ((darkhexname.size() == 7 || darkhexname.size() == 9)
-	                && darkhexname[0] == '#')),
-	        return true);
-
 	if (!hexname.empty())
-		it->second.hex32name = hexname.size() == 7 ?
+		it->second.hex32name = hexname[0] == '#' && hexname.size() == 7 ?
 		            "#ff" + hexname.substr(1, 6) : hexname;
 
 	if (!darkhexname.empty())
-		it->second.darkhex32name = darkhexname.size() == 7 ?
+		it->second.darkhex32name =
+		        darkhexname[0] == '#' && darkhexname.size() == 7 ?
 		            "#ff" + darkhexname.substr(1, 6) : darkhexname;
 	else
-		it->second.darkhex32name = hexname.size() == 7 ?
+		it->second.darkhex32name = hexname[0] == '#' && hexname.size() == 7 ?
 		            "#ff" + hexname.substr(1, 6) : hexname;
 	return true;
 }
