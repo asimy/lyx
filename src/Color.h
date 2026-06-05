@@ -60,6 +60,7 @@ public:
 std::ostream & operator<<(std::ostream & os, Color color);
 
 std::string const X11hexname(RGBColor const & col);
+std::string const X11hexname(ARGBColor const & col);
 /// Returns RGBColor from 16- or 32-bit hex name
 /// Alpha value is omitted for 32-bit hex name
 RGBColor rgbFromHexName(std::string const & hexname);

@@ -69,10 +69,22 @@ string const X11hexname(RGBColor const & col)
 
 	ostr << '#' << setbase(16) << setfill('0');
 
-	if (typeid(col) == typeid(ARGBColor))
-		ostr << setw(2) << ((ARGBColor const &)col).a;
-
 	ostr << setw(2) << col.r
+	     << setw(2) << col.g
+	     << setw(2) << col.b;
+
+	return ostr.str();
+}
+
+
+string const X11hexname(ARGBColor const & col)
+{
+	ostringstream ostr;
+
+	ostr << '#' << setbase(16) << setfill('0');
+
+	ostr << setw(2) << col.a
+		 << setw(2) << col.r
 	     << setw(2) << col.g
 	     << setw(2) << col.b;
 
