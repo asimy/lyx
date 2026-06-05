@@ -983,13 +983,11 @@ void InsetMathMacro::validate(LaTeXFeatures & features) const
 	// in this case the definition is only used for screen display.
 	MathWordList const & words = mathedWordList();
 	MathWordList::const_iterator it = words.find(name());
-	MacroNameSet macros;
-	buffer().listMacroNames(macros);
 	if (it == words.end() || it->second.inset != "macro"
-	    || macros.find(name()) != macros.end()) {
-		if (displayMode() == DISPLAY_NORMAL) {
-				d->definition_.validate(features);
-		} else if (displayMode() == DISPLAY_INIT) {
+	    || buffer().hasMacroName(name())) {
+		if (displayMode() == DISPLAY_NORMAL)
+			d->definition_.validate(features);
+		else if (displayMode() == DISPLAY_INIT) {
 			if (MacroData const * data = buffer().getMacro(name())) {
 				MathData md(const_cast<Buffer *>(&buffer()));
 				asMathData(data->definition(), md);

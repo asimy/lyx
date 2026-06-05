@@ -618,6 +618,8 @@ public:
 
 	/// List macro names of this buffer, the parent and the children
 	void listMacroNames(MacroNameSet & macros) const;
+	/// Check whether this buffer, its parent or a child, has a specific macro
+	bool hasMacroName(docstring const & name) const;
 	/// Collect macros of the parent and its children in front of this buffer.
 	void listParentMacros(MacroSet & macros, LaTeXFeatures & features) const;
 
