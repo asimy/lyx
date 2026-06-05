@@ -85,6 +85,7 @@
 #include "frontends/WorkAreaManager.h"
 
 #include "support/lassert.h"
+#include "support/Changer.h"
 #include "support/convert.h"
 #include "support/debug.h"
 #include "support/docstring_list.h"
@@ -4099,6 +4100,37 @@ void Buffer::listMacroNames(MacroNameSet & macros) const
 		pbuf->listMacroNames(macros);
 
 	d->macro_lock = false;
+}
+
+
+bool Buffer::hasMacroName(docstring const & name) const
+{
+	// mark this buffer as already visited to avoid recursive loop
+	if (d->macro_lock)
+		return false;
+
+	// temporal macro lock that will be set false
+	// upon return
+	Changer dummy = changeVar(d->macro_lock, true);
+
+	// loop over macro names
+	if (d->macros.find(name) != d->macros.end())
+		return true;
+
+	// loop over children
+	for (auto const & p : d->children_positions) {
+		Buffer * child = const_cast<Buffer *>(p.first);
+		// The buffer might have been closed (see #10766).
+		if (theBufferList().isLoaded(child) && child->hasMacroName(name))
+			return true;
+	}
+
+	// call parent
+	Buffer const * const pbuf = d->parent();
+	if (pbuf)
+		return pbuf->hasMacroName(name);
+
+	return false;
 }
 
 
