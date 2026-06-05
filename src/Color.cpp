@@ -425,9 +425,16 @@ docstring const ColorSet::getGUIName(ColorCode c) const
 string const ColorSet::getX11HexName(ColorCode c, bool const darkmode) const
 {
 	InfoTab::const_iterator it = infotab.find(c);
-	if (it != infotab.end())
-		return darkmode ? "#" + it->second.darkhex32name.substr(3, 6) :
-		                  "#" + it->second.hex32name.substr(3, 6);
+	if (it != infotab.end()) {
+		if (darkmode)
+			return it->second.darkhex32name[0] == '#' ?
+			            "#" + it->second.darkhex32name.substr(3, 6) :
+			            it->second.darkhex32name;
+		else
+			return it->second.hex32name[0] == '#' ?
+			            "#" + it->second.hex32name.substr(3, 6) :
+			            it->second.hex32name;
+	}
 
 	lyxerr << "LyX internal error: Missing color"
 		  " entry in Color.cpp for " << c << '\n'
@@ -446,8 +453,7 @@ pair<string, string> const ColorSet::getAllX11HexNames(ColorCode c) const
 {
 	InfoTab::const_iterator it = infotab.find(c);
 	if (it != infotab.end())
-		return make_pair("#" + it->second.hex32name.substr(3, 6),
-		                 "#" + it->second.darkhex32name.substr(3, 6));
+		return make_pair(getX11HexName(c, false), getX11HexName(c, true));
 
 	lyxerr << "LyX internal error: Missing color"
 		  " entry in Color.cpp for " << c << '\n'
