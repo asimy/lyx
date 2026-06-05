@@ -87,6 +87,8 @@ private:
 	ButtonController undef_bc_;
 	///
 	QStringList unknown_branches_;
+	///
+	QPixmap colorbg_;
 };
 
 } // namespace frontend

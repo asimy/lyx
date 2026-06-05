@@ -5353,12 +5353,12 @@ void GuiDocument::dispatchParams()
 			docstring const & current_branch = it->branch();
 			Branch const * branch = branchlist.find(current_branch);
 			string const bcolor = branch->color();
-			RGBColor rgbcol;
-			if (bcolor.size() == 7 && bcolor[0] == '#')
-				rgbcol = lyx::rgbFromHexName(bcolor);
+			ARGBColor argbcol;
+			if ((bcolor.size() == 7 || bcolor.size() ==9) && bcolor[0] == '#')
+				argbcol = lyx::argbFromHexName(bcolor);
 			else
-				guiApp->getRgbColor(lcolor.getFromLyXName(bcolor), rgbcol);
-			string const x11hexname = X11hexname(rgbcol);
+				guiApp->getArgbColor(lcolor.getFromLyXName(bcolor), argbcol);
+			string const x11hexname = X11hexname(argbcol);
 			// display the new color
 			docstring const str = current_branch + ' ' + from_ascii(x11hexname);
 			dispatch(FuncRequest(LFUN_SET_COLOR, str));

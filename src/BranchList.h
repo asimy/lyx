@@ -67,7 +67,7 @@ public:
 	///
 	std::string const & darkModeColor() const;
 	/**
-	 * Set background color from a hexcolor string "#rrggbb" or a lyx color name.
+	 * Set background color from a hexcolor string "#aarrggbb" or a lyx color name.
 	 * Use Color:background if the string is no valid color.
 	 * This ensures compatibility with LyX 1.4.0 that had the symbolic
 	 * color "none" that was displayed as Color:background.

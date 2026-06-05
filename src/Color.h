@@ -72,6 +72,8 @@ std::string const outputLaTeXColor(RGBColor const & color);
 RGBColor const RGBColorFromLaTeX(std::string const & color);
 /// Inverted color
 RGBColor const inverseRGBColor(RGBColor color);
+/// Inverted color: alpha value is unchanged
+ARGBColor const inverseARGBColor(ARGBColor color);
 
 } // namespace lyx
 

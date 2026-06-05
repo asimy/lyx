@@ -218,4 +218,10 @@ QColor const rgb2qcolor(RGBColor const & rgb)
 }
 
 
+QColor const argb2qcolor(ARGBColor const & argb)
+{
+	return QColor(argb.r, argb.g, argb.b, argb.a);
+}
+
+
 } // namespace lyx

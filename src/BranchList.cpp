@@ -104,11 +104,11 @@ void Branch::setColor(string const & col)
 void Branch::setColors(string const & lmcol, string const & dmcol)
 {
 	if (lmcol.empty() && lmcolor_ == "background" && support::prefixIs(dmcol, "#"))
-		lmcolor_ = X11hexname(inverseRGBColor(rgbFromHexName(dmcol)));
+		lmcolor_ = X11hexname(inverseARGBColor(argbFromHexName(dmcol)));
 	else if (!lmcol.empty())
 		lmcolor_ = lmcol;
 	if (dmcol.empty() && dmcolor_ == "background" && support::prefixIs(lmcol, "#"))
-		dmcolor_ = X11hexname(inverseRGBColor(rgbFromHexName(lmcol)));
+		dmcolor_ = X11hexname(inverseARGBColor(argbFromHexName(lmcol)));
 	else if (!dmcol.empty())
 		dmcolor_ = dmcol;
 
@@ -118,13 +118,16 @@ void Branch::setColors(string const & lmcol, string const & dmcol)
 	if (lmcolor == "none")
 		lmcolor = "background";
 	// if we have background color, keep semantic value, as system colors might vary
-	else if (lmcolor != "background" && (lmcolor.size() != 7 || lmcolor[0] != '#'))
-		lmcolor = lcolor.getX11HexName(lcolor.getFromLyXName(lmcolor));
+	else if (lmcolor != "background" &&
+	         ((lmcolor.size() != 7 && lmcolor.size() != 9) || lmcolor[0] != '#'))
+		lmcolor = lcolor.get32bitHexName(lcolor.getFromLyXName(lmcolor));
 	if (dmcolor == "none")
 		dmcolor = "background";
 	// if we have background color, keep semantic value, as system colors might vary
-	else if (dmcolor != "background" && (dmcolor.size() != 7 || dmcolor[0] != '#'))
-		dmcolor = lcolor.getX11HexName(lcolor.getFromLyXName(dmcolor), true);
+	else if (dmcolor != "background" &&
+	         ((dmcolor.size() != 7 && dmcolor.size() != 9) || dmcolor[0] != '#')) {
+		dmcolor = lcolor.get32bitHexName(lcolor.getFromLyXName(dmcolor), true);
+	}
 
 	// FIXME UNICODE
 	lcolor.setColor("branch" + convert<string>(branch_list_id_)

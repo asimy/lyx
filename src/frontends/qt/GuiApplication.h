@@ -74,6 +74,7 @@ public:
 	void exit(int status) override;
 	bool event(QEvent * e) override;
 	bool getRgbColor(ColorCode col, RGBColor & rgbcol) override;
+	bool getArgbColor(ColorCode col, ARGBColor & argbcol) override;
 	bool isInDarkMode() override;
 	bool isLightColor(RGBColor const & rgb) override;
 	std::string const hexName(ColorCode col) override;

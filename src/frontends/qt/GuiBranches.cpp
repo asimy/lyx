@@ -76,6 +76,8 @@ GuiBranches::GuiBranches(QWidget * parent)
 
 	newBranchLE->installEventFilter(this);
 	newBranchLE->setValidator(new NoNewLineValidator(newBranchLE));
+
+	colorbg_ = ColorCache::setSwatchBackground(30, 10);
 }
 
 
@@ -134,15 +136,16 @@ void GuiBranches::updateView()
 		newItem->setText(1, it->isSelected() ? qt_("Yes") : qt_("No"));
 
 		std::string bcolor = it->color();
-		RGBColor rgbcol;
-		if (bcolor.size() == 7 && bcolor[0] == '#')
-			rgbcol = lyx::rgbFromHexName(bcolor);
+		ARGBColor argbcol;
+		if ((bcolor.size() == 7 || bcolor.size() == 9) && bcolor[0] == '#')
+			argbcol = lyx::argbFromHexName(bcolor);
 		else
-			guiApp->getRgbColor(lcolor.getFromLyXName(bcolor), rgbcol);
-		QColor const itemcolor = rgb2qcolor(rgbcol);
+			guiApp->getArgbColor(lcolor.getFromLyXName(bcolor), argbcol);
+		QColor const itemcolor = argb2qcolor(argbcol);
 		if (itemcolor.isValid()) {
 			QPixmap coloritem(30, 10);
 			coloritem.fill(itemcolor);
+			coloritem = ColorCache::mergePixmaps(&coloritem, &colorbg_);
 			newItem->setIcon(2, QIcon(coloritem));
 		}
 		newItem->setText(3, it->hasFileNameSuffix() ? qt_("Yes") : qt_("No"));
@@ -371,19 +374,21 @@ void GuiBranches::toggleColor(QTreeWidgetItem * item)
 	if (!branch)
 		return;
 
+	// bcolor can be 16bit- or 32bit-hex for backward compatibility
 	std::string bcolor = branch->color();
-	RGBColor rgbcol;
-	if (bcolor.size() == 7 && bcolor[0] == '#')
-		rgbcol = lyx::rgbFromHexName(bcolor);
+	ARGBColor argbcol;
+	if ((bcolor.size() == 9 || bcolor.size() == 7) && bcolor[0] == '#')
+		argbcol = lyx::argbFromHexName(bcolor);
 	else
-		guiApp->getRgbColor(lcolor.getFromLyXName(bcolor), rgbcol);
-	QColor const initial = rgb2qcolor(rgbcol);
-	QColor ncol = GuiDialog::getColor(initial, this);
+		guiApp->getArgbColor(lcolor.getFromLyXName(bcolor), argbcol);
+	QColor const initial = argb2qcolor(argbcol);
+	QColor ncol = GuiDialog::getColor(initial, this, QString(),
+	                                  QColorDialog::ShowAlphaChannel);
 	if (!ncol.isValid())
 		return;
 
 	// add the color to the branchlist
-	branch->setColor(fromqstr(ncol.name()));
+	branch->setColor(fromqstr(ncol.name(QColor::HexArgb)));
 	newBranchLE->clear();
 	updateView();
 }

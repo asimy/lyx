@@ -76,6 +76,8 @@ private:
 
 ///
 QColor const rgb2qcolor(RGBColor const &);
+///
+QColor const argb2qcolor(ARGBColor const &);
 
 } // namespace lyx
 
