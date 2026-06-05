@@ -735,15 +735,13 @@ class ColorSwatchDelegate : public QStyledItemDelegate
 
 public:
 	ColorSwatchDelegate(QObject *parent = nullptr);
-	~ColorSwatchDelegate();
 
 	void paint(QPainter *painter, const QStyleOptionViewItem &option,
 	           const QModelIndex &index) const override;
 
 private:
-	QPixmap mergePixmaps(QPixmap const * fg, QPixmap const * bg) const;
 	PrefColors* pane_;
-	QPixmap* bg_pixmap_;
+	QPixmap bg_pixmap_;
 	QFont font_;
 
 	// To give impression that a button is pressed, flip the direction of

@@ -18,6 +18,7 @@
 #include "Color.h"
 
 #include <cmath>
+#include <QPainter>
 
 namespace lyx {
 
@@ -178,6 +179,36 @@ bool ColorCache::isLightColor(RGBColor const & rgb)
 	double L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
 	return (L + 0.05) / (0.0 + 0.05) > (1.0 + 0.05) / (L + 0.05);
+}
+
+QPixmap ColorCache::setSwatchBackground(int width, int height)
+{
+	QPixmap background(width, height);
+	background.fill(Qt::white);
+
+	// paint a triangle
+	QPainter painter(&background);
+	painter.setRenderHint(QPainter::Antialiasing);
+	QPolygon polygon;
+	polygon << QPoint(width, 0)
+	        << QPoint(0, height)
+	        << QPoint(0, 0);
+	painter.setPen(QColor(Qt::black));
+	painter.setBrush(QColor(Qt::black));
+	painter.drawPolygon(polygon);
+	painter.end();
+
+	return background;
+}
+
+QPixmap ColorCache::mergePixmaps(QPixmap const *fg, QPixmap const *bg)
+{
+	// make a copy to leave bg untouched
+	QPixmap merged(*bg);
+	QPainter painter(&merged);
+	painter.drawPixmap(0, 0, *bg);
+	painter.drawPixmap(0, 0, *fg);
+	return merged;
 }
 
 
