@@ -167,10 +167,11 @@ Action * GuiToolbar::addItem(ToolbarItem const & item, bool menu)
 			tooltip += " [" + binding + "]";
 	}
 
-	Action * act = new Action(item.func, getIcon(*item.func, false), text,
-	                          tooltip, this);
-	if (item.type == ToolbarItem::BIDICOMMAND)
-		act->setRtlIcon(getIcon(*item.func, false, true));
+	QIcon ltr_icon = getIcon(*item.func, false);
+	QIcon rtl_icon = (item.type == ToolbarItem::BIDICOMMAND) ?
+		getIcon(*item.func, false, true) : QIcon();
+	Action * act = new Action(item.func, ltr_icon, text, tooltip,
+	                          this, rtl_icon);
 
 	actions_.append(act);
 	return act;
