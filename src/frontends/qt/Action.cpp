@@ -28,18 +28,20 @@ namespace lyx {
 namespace frontend {
 
 
-Action::Action(FuncRequest func, QIcon const & icon, QString const & text,
-               QString const & tooltip, QObject * parent)
-	: QAction(parent), func_(make_shared<FuncRequest>(std::move(func))), icon_(icon)
-{
-	init(text, tooltip);
-}
+Action::Action(FuncRequest func, QIcon const & ltr_icon, QString const & text,
+               QString const & tooltip, QObject * parent,
+               QIcon const & rtl_icon)
+	: Action(make_shared<FuncRequest>(move(func)), ltr_icon, text, tooltip,
+	         parent, rtl_icon)
+{}
 
 
 Action::Action(shared_ptr<FuncRequest const> const & func,
-               QIcon const & icon, QString const & text,
-               QString const & tooltip, QObject * parent)
-	: QAction(parent), func_(func), icon_(icon)
+               QIcon const & ltr_icon, QString const & text,
+               QString const & tooltip, QObject * parent,
+               QIcon const & rtl_icon)
+	: QAction(parent), func_(func), ltr_icon_(ltr_icon),
+	  rtl_icon_(rtl_icon), is_rtl_(false)
 {
 	init(text, tooltip);
 }
@@ -52,6 +54,7 @@ void Action::init(QString const & text, QString const & tooltip)
 	setText(text);
 	setToolTip(tooltip);
 	setStatusTip(tooltip);
+	setIcon(ltr_icon_);
 	connect(this, SIGNAL(triggered()), this, SLOT(action()));
 	update();
 }
@@ -71,10 +74,15 @@ void Action::update()
 		setCheckable(false);
 	}
 
-	if (rtlIcon_.isNull() || !guiApp->rtlContext())
-		setIcon(icon_);
-	else
-		setIcon(rtlIcon_);
+	if (!rtl_icon_.isNull()) {
+		bool become_rtl = guiApp->rtlContext();
+		/* setIcon always triggers an ActionChanged event, regardless of whether
+		   it actually changes, so we need to call it only if needed (#13324) */
+		if (is_rtl_ != become_rtl) {
+			setIcon(become_rtl ? rtl_icon_ : ltr_icon_);
+			is_rtl_ = become_rtl;
+		}
+	}
 
 	setEnabled(status.enabled());
 }

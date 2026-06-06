@@ -34,16 +34,16 @@ class Action : public QAction
 
 public:
 	// Makes a copy of func
-	Action(FuncRequest func, QIcon const & icon, QString const & text,
-	       QString const & tooltip, QObject * parent);
+	Action(FuncRequest func, QIcon const & ltr_icon, QString const & text,
+	       QString const & tooltip, QObject * parent,
+	       QIcon const & rtl_icon = QIcon());
 
 	// Takes shared ownership of func.
 	// Use for perf-sensitive code such as populating menus.
 	Action(std::shared_ptr<FuncRequest const> const & func,
-	       QIcon const & icon, QString const & text,
-	       QString const & tooltip, QObject * parent);
-
-	void setRtlIcon(QIcon const & icon) { rtlIcon_ = icon; }
+	       QIcon const & ltr_icon, QString const & text,
+	       QString const & tooltip, QObject * parent,
+	       QIcon const & rtl_icon = QIcon());
 
 	void update();
 
@@ -57,8 +57,9 @@ private Q_SLOTS:
 private:
 	void init(QString const & text, QString const & tooltip);
 	std::shared_ptr<FuncRequest const> func_;
-	QIcon icon_;
-	QIcon rtlIcon_;
+	QIcon ltr_icon_;
+	QIcon rtl_icon_;
+	bool is_rtl_;
 };
 
 
