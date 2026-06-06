@@ -39,17 +39,17 @@ namespace lyx {
 /////////////////////////////////////////////////////////////////////
 
 MacroData::MacroData(const Buffer * buf)
-	: buffer_(buf), queried_(true)
+	: buffer_(buf), queried_(true), definition_data_(const_cast<Buffer *>(buf))
 {}
 
 
 MacroData::MacroData(Buffer const * buf, DocIterator const & pos)
-	: buffer_(buf), pos_(pos)
+	: buffer_(buf), pos_(pos), definition_data_(const_cast<Buffer *>(buf))
 {}
 
 
 MacroData::MacroData(Buffer const * buf, InsetMathMacroTemplate const & macro)
-	: buffer_(buf)
+	: buffer_(buf), definition_data_(const_cast<Buffer *>(buf))
 {
 	queryData(macro);
 }
@@ -146,6 +146,7 @@ void MacroData::queryData(InsetMathMacroTemplate const & macro) const
 
 	queried_ = true;
 	definition_ = macro.definition();
+	asMathData(definition_, definition_data_);
 	numargs_ = macro.numArgs();
 	display_ = macro.displayDefinition();
 	redefinition_ = macro.redefinition();
