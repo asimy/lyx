@@ -15,6 +15,8 @@
 
 #include "DocIterator.h"
 
+#include "mathed/MathData.h"
+
 #include "support/docstring.h"
 
 #include <map>
@@ -23,8 +25,6 @@
 
 namespace lyx {
 
-class Buffer;
-class MathData;
 class InsetMathMacroTemplate;
 class latexkeys;
 
@@ -46,6 +46,8 @@ public:
 
 	///
 	docstring const & definition() const { updateData(); return definition_; }
+	///
+	MathData const & definitionData() const { updateData(); return definition_data_; }
 	///
 	docstring const & display() const { updateData(); return display_; }
 	/// arity including optional arguments (if there is any)
@@ -123,6 +125,8 @@ private:
 	mutable bool queried_ = false;
 	///
 	mutable docstring definition_;
+	///
+	mutable MathData definition_data_;
 	///
 	mutable size_t numargs_ = 0;
 	///

@@ -988,11 +988,8 @@ void InsetMathMacro::validate(LaTeXFeatures & features) const
 		if (displayMode() == DISPLAY_NORMAL)
 			d->definition_.validate(features);
 		else if (displayMode() == DISPLAY_INIT) {
-			if (MacroData const * data = buffer().getMacro(name())) {
-				MathData md(const_cast<Buffer *>(&buffer()));
-				asMathData(data->definition(), md);
-				md.validate(features);
-			}
+			if (MacroData const * data = buffer().getMacro(name()))
+				data->definitionData().validate(features);
 		}
 	}
 	features.activeMacros().erase(name());
