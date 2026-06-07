@@ -1830,7 +1830,7 @@ void BufferParams::writeFile(ostream & os, Buffer const * buf) const
 	for (auto const & id : indiceslist()) {
 		os << "\\index " << to_utf8(id.index())
 		   << "\n\\shortcut " << to_utf8(id.shortcut())
-		   << "\n\\color " << lyx::X11hexname(id.color())
+		   << "\n\\color " << lyx::hex32name(id.color())
 		   << "\n\\end_index"
 		   << "\n";
 	}

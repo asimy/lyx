@@ -5358,9 +5358,9 @@ void GuiDocument::dispatchParams()
 				argbcol = lyx::argbFromHexName(bcolor);
 			else
 				guiApp->getArgbColor(lcolor.getFromLyXName(bcolor), argbcol);
-			string const x11hexname = X11hexname(argbcol);
+			string const hex32name = lyx::hex32name(argbcol);
 			// display the new color
-			docstring const str = current_branch + ' ' + from_ascii(x11hexname);
+			docstring const str = current_branch + ' ' + from_ascii(hex32name);
 			dispatch(FuncRequest(LFUN_SET_COLOR, str));
 		}
 	}
@@ -5377,9 +5377,9 @@ void GuiDocument::dispatchParams()
 		for (; it != end; ++it) {
 			docstring const & current_index = it->shortcut();
 			Index const * index = indiceslist.findShortcut(current_index);
-			string const x11hexname = X11hexname(index->color());
+			string const hex32name = lyx::hex32name(index->color());
 			// display the new color
-			docstring const str = current_index + ' ' + from_ascii(x11hexname);
+			docstring const str = current_index + ' ' + from_ascii(hex32name);
 			dispatch(FuncRequest(LFUN_SET_COLOR, str));
 		}
 	}

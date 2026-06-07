@@ -104,11 +104,11 @@ void Branch::setColor(string const & col)
 void Branch::setColors(string const & lmcol, string const & dmcol)
 {
 	if (lmcol.empty() && lmcolor_ == "background" && support::prefixIs(dmcol, "#"))
-		lmcolor_ = X11hexname(inverseARGBColor(argbFromHexName(dmcol)));
+		lmcolor_ = hex32name(inverseARGBColor(argbFromHexName(dmcol)));
 	else if (!lmcol.empty())
 		lmcolor_ = lmcol;
 	if (dmcol.empty() && dmcolor_ == "background" && support::prefixIs(lmcol, "#"))
-		dmcolor_ = X11hexname(inverseARGBColor(argbFromHexName(lmcol)));
+		dmcolor_ = hex32name(inverseARGBColor(argbFromHexName(lmcol)));
 	else if (!dmcol.empty())
 		dmcolor_ = dmcol;
 

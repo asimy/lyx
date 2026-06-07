@@ -77,7 +77,7 @@ string const X11hexname(RGBColor const & col)
 }
 
 
-string const X11hexname(ARGBColor const & col)
+string const hex32name(ARGBColor const & col)
 {
 	ostringstream ostr;
 
