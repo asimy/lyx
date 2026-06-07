@@ -601,7 +601,7 @@ int InsetCitation::plaintext(odocstringstream & os,
 	if (cmd == "nocite")
 		return 0;
 
-	docstring const label = generateLabel();
+	docstring const label = cache.generated_label;
 	os << label;
 	return label.size();
 }
@@ -788,7 +788,7 @@ void InsetCitation::latex(otexstream & os, OutputParams const & runparams) const
 
 void InsetCitation::updateStatistics(Statistics & stats) const
 {
-	stats.update(generateLabel(false));
+	stats.update(cache.generated_label);
 }
 
 
