@@ -64,6 +64,8 @@ private:
 	bool readonly_;
 	///
 	bool use_indices_;
+	///
+	QPixmap swatchbg_;
 };
 
 } // namespace frontend

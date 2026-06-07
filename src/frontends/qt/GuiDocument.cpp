@@ -5354,7 +5354,7 @@ void GuiDocument::dispatchParams()
 			Branch const * branch = branchlist.find(current_branch);
 			string const bcolor = branch->color();
 			ARGBColor argbcol;
-			if ((bcolor.size() == 7 || bcolor.size() ==9) && bcolor[0] == '#')
+			if ((bcolor.size() == 9 || bcolor.size() == 7) && bcolor[0] == '#')
 				argbcol = lyx::argbFromHexName(bcolor);
 			else
 				guiApp->getArgbColor(lcolor.getFromLyXName(bcolor), argbcol);
@@ -5378,6 +5378,7 @@ void GuiDocument::dispatchParams()
 			docstring const & current_index = it->shortcut();
 			Index const * index = indiceslist.findShortcut(current_index);
 			string const x11hexname = X11hexname(index->color());
+			LYXERR0("param x11hexname = " << x11hexname);
 			// display the new color
 			docstring const str = current_index + ' ' + from_ascii(x11hexname);
 			dispatch(FuncRequest(LFUN_SET_COLOR, str));

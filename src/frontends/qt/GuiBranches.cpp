@@ -77,7 +77,7 @@ GuiBranches::GuiBranches(QWidget * parent)
 	newBranchLE->installEventFilter(this);
 	newBranchLE->setValidator(new NoNewLineValidator(newBranchLE));
 
-	colorbg_ = ColorCache::setSwatchBackground(30, 10);
+	swatchbg_ = ColorCache::setSwatchBackground(30, 10);
 }
 
 
@@ -145,7 +145,7 @@ void GuiBranches::updateView()
 		if (itemcolor.isValid()) {
 			QPixmap coloritem(30, 10);
 			coloritem.fill(itemcolor);
-			coloritem = ColorCache::mergePixmaps(&coloritem, &colorbg_);
+			coloritem = ColorCache::mergePixmaps(&coloritem, &swatchbg_);
 			newItem->setIcon(2, QIcon(coloritem));
 		}
 		newItem->setText(3, it->hasFileNameSuffix() ? qt_("Yes") : qt_("No"));

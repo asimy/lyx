@@ -88,7 +88,7 @@ private:
 	///
 	QStringList unknown_branches_;
 	///
-	QPixmap colorbg_;
+	QPixmap swatchbg_;
 };
 
 } // namespace frontend

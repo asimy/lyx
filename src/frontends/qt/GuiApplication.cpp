@@ -3112,6 +3112,7 @@ bool GuiApplication::getRgbColor(ColorCode col, RGBColor & rgbcol)
 	return true;
 }
 
+
 bool GuiApplication::getArgbColor(ColorCode col, ARGBColor &argbcol)
 {
 	QColor const & qcol = d->color_cache_.get(col);
@@ -3142,6 +3143,24 @@ bool Application::getRgbColorUncached(ColorCode col, RGBColor & rgbcol)
 	rgbcol.r = qcol.red();
 	rgbcol.g = qcol.green();
 	rgbcol.b = qcol.blue();
+	return true;
+}
+
+
+bool Application::getArgbColorUncached(ColorCode col, ARGBColor & argbcol)
+{
+	QColor const qcol(lcolor.get32bitHexName(col).c_str());
+	if (!qcol.isValid()) {
+		argbcol.a = 0;
+		argbcol.r = 0;
+		argbcol.g = 0;
+		argbcol.b = 0;
+		return false;
+	}
+	argbcol.a = qcol.alpha();
+	argbcol.r = qcol.red();
+	argbcol.g = qcol.green();
+	argbcol.b = qcol.blue();
 	return true;
 }
 

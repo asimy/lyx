@@ -205,6 +205,8 @@ public:
 	virtual bool getArgbColor(ColorCode col, ARGBColor & argbcol) = 0;
 	/// Like getRgbColor(), but static and slower
 	static bool getRgbColorUncached(ColorCode col, RGBColor & rgbcol);
+	/// Like getArgbColor(), but static and slower
+	static bool getArgbColorUncached(ColorCode col, ARGBColor & argbcol);
 
 	/// \returns the draw strategy used by the application
 	virtual DrawStrategy drawStrategy() const = 0;

@@ -63,6 +63,8 @@ GuiIndices::GuiIndices(QWidget * parent)
 
 	indexOptionsLE->setValidator(new NoNewLineValidator(indexOptionsLE));
 	newIndexLE->setValidator(new NoNewLineValidator(newIndexLE));
+
+	swatchbg_ = ColorCache::setSwatchBackground(30, 10);
 }
 
 
@@ -136,10 +138,11 @@ void GuiIndices::updateView()
 		QString const iname = toqstr(it->index());
 		newItem->setText(0, iname);
 
-		QColor const itemcolor = rgb2qcolor(it->color());
+		QColor const itemcolor = argb2qcolor(it->color());
 		if (itemcolor.isValid()) {
 			QPixmap coloritem(30, 10);
 			coloritem.fill(itemcolor);
+			coloritem = ColorCache::mergePixmaps(&coloritem, &swatchbg_);
 			newItem->setIcon(1, QIcon(coloritem));
 		}
 		// restore selected index
@@ -288,13 +291,14 @@ void GuiIndices::toggleColor(QTreeWidgetItem * item)
 	if (!index)
 		return;
 
-	QColor const initial = rgb2qcolor(index->color());
-	QColor ncol = GuiDialog::getColor(initial, this);
+	QColor const initial = argb2qcolor(index->color());
+	QColor ncol = GuiDialog::getColor(initial, this, QString(),
+	                                  QColorDialog::ShowAlphaChannel);
 	if (!ncol.isValid())
 		return;
 
 	// add the color to the indiceslist
-	index->setColor(fromqstr(ncol.name()));
+	index->setColor(fromqstr(ncol.name(QColor::HexArgb)));
 	newIndexLE->clear();
 	updateView();
 }

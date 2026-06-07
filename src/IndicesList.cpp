@@ -36,9 +36,9 @@ Index::Index()
 {
 	// no theApp() with command line export
 	if (theApp())
-		theApp()->getRgbColor(Color_indexlabel, color_);
+		theApp()->getArgbColor(Color_indexlabel, color_);
 	else
-		frontend::Application::getRgbColorUncached(Color_indexlabel, color_);
+		frontend::Application::getArgbColorUncached(Color_indexlabel, color_);
 }
 
 
@@ -66,13 +66,13 @@ void Index::setShortcut(docstring const & s)
 }
 
 
-RGBColor const & Index::color() const
+const ARGBColor &Index::color() const
 {
 	return color_;
 }
 
 
-void Index::setColor(RGBColor const & c)
+void Index::setColor(ARGBColor const & c)
 {
 	color_ = c;
 }
@@ -80,15 +80,15 @@ void Index::setColor(RGBColor const & c)
 
 void Index::setColor(string const & str)
 {
-	if (str.size() == 7 && str[0] == '#')
-		color_ = rgbFromHexName(str);
+	if ((str.size() == 9 || str.size() == 7) && str[0] == '#')
+		color_ = argbFromHexName(str);
 	else {
 		// no color set or invalid color -- use predefined color
 		// no theApp() with command line export
 		if (theApp())
-			theApp()->getRgbColor(Color_indexlabel, color_);
+			theApp()->getArgbColor(Color_indexlabel, color_);
 		else
-			frontend::Application::getRgbColorUncached(Color_indexlabel, color_);
+			frontend::Application::getArgbColorUncached(Color_indexlabel, color_);
 	}
 }
 

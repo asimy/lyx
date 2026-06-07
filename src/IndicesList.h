@@ -51,11 +51,11 @@ public:
 	///
 	void setShortcut(docstring const &);
 	///
-	RGBColor const & color() const;
+	ARGBColor const & color() const;
 	///
-	void setColor(RGBColor const &);
+	void setColor(ARGBColor const &);
 	/**
-	 * Set color from a string "#rrggbb".
+	 * Set color from a string "#aarrggbb".
 	 * Use Color:background if the string is no valid color.
 	 * This ensures compatibility with LyX 1.4.0 that had the symbolic
 	 * color "none" that was displayed as Color:background.
@@ -68,7 +68,7 @@ private:
 	///
 	docstring shortcut_;
 	///
-	RGBColor color_;
+	ARGBColor color_;
 };
 
 
