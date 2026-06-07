@@ -5378,7 +5378,6 @@ void GuiDocument::dispatchParams()
 			docstring const & current_index = it->shortcut();
 			Index const * index = indiceslist.findShortcut(current_index);
 			string const x11hexname = X11hexname(index->color());
-			LYXERR0("param x11hexname = " << x11hexname);
 			// display the new color
 			docstring const str = current_index + ' ' + from_ascii(x11hexname);
 			dispatch(FuncRequest(LFUN_SET_COLOR, str));
