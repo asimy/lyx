@@ -1002,7 +1002,7 @@ bool InsetIndex::macrosPossible(string const & type) const
 
 ColorCode InsetIndex::labelColor() const
 {
-	if (params_.index.empty() || params_.index == from_ascii("idx"))
+	if (params_.index.empty())
 		return InsetCollapsible::labelColor();
 	// FIXME UNICODE
 	ColorCode c = lcolor.getFromLyXName(to_utf8(params_.index)
