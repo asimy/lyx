@@ -126,12 +126,22 @@ ColorPair ColorCache::getAll(Color const & color, bool syscolors) const
 		ColorPair base_colors = getAll(color.baseColor, syscolors);
 		ColorPair merge_colors = getAll(color.mergeColor, syscolors);
 		return {
-			QColor((base_colors.first.toRgb().red() + merge_colors.first.toRgb().red()) / 2,
-			       (base_colors.first.toRgb().green() + merge_colors.first.toRgb().green()) / 2,
-			       (base_colors.first.toRgb().blue() + merge_colors.first.toRgb().blue()) / 2),
-			QColor((base_colors.second.toRgb().red() + merge_colors.second.toRgb().red()) / 2,
-				(base_colors.second.toRgb().green() + merge_colors.second.toRgb().green()) / 2,
-				(base_colors.second.toRgb().blue() + merge_colors.second.toRgb().blue()) / 2),
+			QColor((base_colors.first.toRgb().red() +
+			        merge_colors.first.toRgb().red()) / 2,
+			       (base_colors.first.toRgb().green() +
+			        merge_colors.first.toRgb().green()) / 2,
+			       (base_colors.first.toRgb().blue() +
+			        merge_colors.first.toRgb().blue()) / 2,
+			       (base_colors.first.toRgb().alpha() +
+			        merge_colors.first.toRgb().alpha()) / 2),
+			QColor((base_colors.second.toRgb().red() +
+			        merge_colors.second.toRgb().red()) / 2,
+			       (base_colors.second.toRgb().green() +
+			        merge_colors.second.toRgb().green()) / 2,
+			       (base_colors.second.toRgb().blue() +
+			        merge_colors.second.toRgb().blue()) / 2,
+			       (base_colors.second.toRgb().alpha() +
+			        merge_colors.second.toRgb().alpha()) / 2),
 		};
 	}
 	// used by branches
