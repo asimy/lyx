@@ -545,9 +545,9 @@ pos_type GuiInputMethod::setTextFormat(const QInputMethodEvent::Attribute & it,
 	QColor im_fg = char_format.foreground().color();
 	QColor im_bg = char_format.background().color();
 	// if incoming char_format doesn't specify the color (#000000)
-	// just use the text background as a base color
+	// use transparent white as a base color which is neutral to overlaid color
 	if (im_bg == QColorConstants::Black)
-		im_bg = guiApp->colorCache().get(Color_background);
+		im_bg = QColor(255,255,255,0);
 
 	// overlay theme's color on char_format's base color
 	// theme's color is the system color if "Use system colors" is checked
