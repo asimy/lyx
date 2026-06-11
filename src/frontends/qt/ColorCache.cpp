@@ -132,16 +132,18 @@ ColorPair ColorCache::getAll(Color const & color, bool syscolors) const
 			        merge_colors.first.toRgb().green()) / 2,
 			       (base_colors.first.toRgb().blue() +
 			        merge_colors.first.toRgb().blue()) / 2,
-			       (base_colors.first.toRgb().alpha() +
-			        merge_colors.first.toRgb().alpha()) / 2),
+			       std::round(
+			           (1 - (1 - base_colors.first.toRgb().alphaF()) *
+			                (1 - merge_colors.first.toRgb().alphaF())) * 255)),
 			QColor((base_colors.second.toRgb().red() +
 			        merge_colors.second.toRgb().red()) / 2,
 			       (base_colors.second.toRgb().green() +
 			        merge_colors.second.toRgb().green()) / 2,
 			       (base_colors.second.toRgb().blue() +
 			        merge_colors.second.toRgb().blue()) / 2,
-			       (base_colors.second.toRgb().alpha() +
-			        merge_colors.second.toRgb().alpha()) / 2),
+			        std::round(
+			           (1 - (1 - base_colors.second.toRgb().alphaF()) *
+			                (1 - merge_colors.second.toRgb().alphaF())) * 255)),
 		};
 	}
 	// used by branches
