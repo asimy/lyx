@@ -35,6 +35,7 @@ QPalette::ColorRole role(ColorCode col)
 	case Color_mathmacrobg:
 	case Color_mathcorners:
 	case Color_preeditbg:
+	case Color_preeditfocus:
 		return QPalette::Base;
 		break;
 
@@ -44,16 +45,15 @@ QPalette::ColorRole role(ColorCode col)
 	case Color_tabularline:
 	case Color_previewframe:
 	case Color_preedittext:
+	case lyx::Color_preeditfocustext:
 		return QPalette::Text;
 		break;
 
 	case Color_selection:
-	case Color_preeditfocus:
 		return QPalette::Highlight;
 		break;
 	case Color_selectionmath:
 	case Color_selectiontext:
-	case lyx::Color_preeditfocustext:
 		return QPalette::HighlightedText;
 		break;
 	case Color_urllabel:
@@ -231,6 +231,21 @@ QColor const rgb2qcolor(RGBColor const & rgb)
 QColor const argb2qcolor(ARGBColor const & argb)
 {
 	return QColor(argb.r, argb.g, argb.b, argb.a);
+}
+
+const QColor qcolorOverlay(const QColor &fg, const QColor &bg)
+{
+	int red, green, blue, alpha;
+
+	float fg_weight = fg.alphaF();
+	float bg_weight = (1 - fg.alphaF()) * bg.alphaF();
+
+	red   = std::round((fg_weight*fg.redF()   + bg_weight*bg.redF()  ) * 255);
+	green = std::round((fg_weight*fg.greenF() + bg_weight*bg.greenF()) * 255);
+	blue  = std::round((fg_weight*fg.blueF()  + bg_weight*bg.blueF() ) * 255);
+	alpha = std::round((1 - (1 - fg.alphaF()) * (1 - bg.alphaF())) * 255);
+
+	return QColor(red, green, blue, alpha);
 }
 
 

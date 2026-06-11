@@ -205,7 +205,7 @@ void GuiInputMethod::inputMethodEvent(QInputMethodEvent* ev)
 	d->font_color_ = d->color_cache_.get(fg);
 	d->font_brush_.setColor(d->font_color_);
 	LYXERR(Debug::KEY,
-	       "Preedit font color is set to " << d->font_color_.name());
+	       "Preedit font color is set to " << d->font_color_.name(QColor::HexArgb));
 
 	d->locale_ = d->sys_im_->locale();
 	d->style_.lang_ = d->locale_;
@@ -524,11 +524,11 @@ pos_type GuiInputMethod::setTextFormat(const QInputMethodEvent::Attribute & it,
 
 	LYXERR(Debug::KEY,
 	       "QInputMethodEvent::TextFormat start: " << it.start <<
-	       " end: " << it.start + it.length - 1 <<
+	       " length: " << it.length <<
 	       " underline? " << char_format.font().underline() <<
 	       " UnderlineStyle: " << char_format.underlineStyle() <<
-	       " fg: " << char_format.foreground().color().name() <<
-	       " bg: " << char_format.background().color().name());
+	       " fg: " << char_format.foreground().color().name(QColor::HexArgb) <<
+	       " bg: " << char_format.background().color().name(QColor::HexArgb));
 
 	//
 	// Fit and adjust arrived text formats
@@ -541,18 +541,28 @@ pos_type GuiInputMethod::setTextFormat(const QInputMethodEvent::Attribute & it,
 #endif
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-	// set the style of a focused sector as specified by color themes
-	// it uses a system color if "Use system colors" is checked
+	QColor fg, bg;
+	QColor im_fg = char_format.foreground().color();
+	QColor im_bg = char_format.background().color();
+	// if incoming char_format doesn't specify the color (#000000)
+	// just use the text background as a base color
+	if (im_bg == QColorConstants::Black)
+		im_bg = guiApp->colorCache().get(Color_background);
+
+	// overlay theme's color on char_format's base color
+	// theme's color is the system color if "Use system colors" is checked
 	// NOTE: brush size is assumed to be four
 	//       if it is to be changed, change the declaration of array in
 	//       setPreeditStyle()
 	if (it.start == d->caret_rel_pos_) {
-		char_format.setForeground(brush[0]);
-		char_format.setBackground(brush[1]);
+		fg = qcolorOverlay(brush[0].color(), im_fg);
+		bg = qcolorOverlay(brush[1].color(), im_bg);
 	} else {
-		char_format.setForeground(brush[2]);
-		char_format.setBackground(brush[3]);
+		fg = qcolorOverlay(brush[2].color(), im_fg);
+		bg = qcolorOverlay(brush[3].color(), im_bg);
 	}
+	char_format.setForeground(fg);
+	char_format.setBackground(bg);
 #else
 	// avoid unused-parameter warning.
 	(void) brush;
@@ -567,9 +577,9 @@ pos_type GuiInputMethod::setTextFormat(const QInputMethodEvent::Attribute & it,
 			        pickNextSegFromTurnout(next_seg_pos, &char_format);
 			if (updated_pos == next_seg_pos) {
 				// no matching segment in the turnout
-				LYXERR(Debug::KEY, "Pushing to preedit register: (" << it.start
-				       << ", " << it.start + it.length - 1 << ") bg color: "
-				       << char_format.background().color().name());
+				LYXERR(Debug::KEY, "Pushing to preedit register: [" << it.start
+				       << ", " << it.start + it.length << ") bg color: "
+				       << char_format.background().color().name(QColor::HexArgb));
 				next_seg_pos = registerSegment(it.start, (size_type)it.length,
 				                               char_format);
 			} else
@@ -577,19 +587,19 @@ pos_type GuiInputMethod::setTextFormat(const QInputMethodEvent::Attribute & it,
 		} else {
 			// push the constructed char format together with start and length
 			// to the list
-			LYXERR(Debug::KEY, "Pushing to preedit register: (" << it.start
-			       << ", " << it.start + it.length - 1
+			LYXERR(Debug::KEY, "Pushing to preedit register: [" << it.start
+			       << ", " << it.start + it.length
 			       << ") fg: "
-			       << char_format.foreground().color().name()
+			       << char_format.foreground().color().name(QColor::HexArgb)
 			       << " bg: "
-			       << char_format.background().color().name());
+			       << char_format.background().color().name(QColor::HexArgb));
 			next_seg_pos =
 			        registerSegment(it.start, (size_type)it.length, char_format);
 		}
 		next_seg_pos = pickNextSegFromTurnout(next_seg_pos);
 	} else if ((it.start > next_seg_pos || d->initial_tf_entry_) && it.length > 0) {
-		LYXERR(Debug::KEY, "Pushing to preedit turnout:  (" << it.start << ", "
-				<< it.start + it.length - 1 << ")");
+		LYXERR(Debug::KEY, "Pushing to preedit turnout: [" << it.start << ", "
+				<< it.start + it.length << ")");
 		PreeditSegment turnout = {it.start, (size_type)it.length, char_format};
 		d->seg_turnout_.push_back(turnout);
 		d->initial_tf_entry_ = false;
@@ -608,25 +618,25 @@ pos_type GuiInputMethod::pickNextSegFromTurnout(pos_type next_seg_pos,
 	// but typically only one is used
 	for (auto past_attr = d->seg_turnout_.begin();
 	     past_attr != d->seg_turnout_.end(); past_attr++) {
-		if ((*past_attr).start_ == next_seg_pos) {
+		if (past_attr->start_ == next_seg_pos) {
 			PreeditSegment seg;
 			if (cf != nullptr) {
-				cf->merge((*past_attr).char_format_);
-				seg = {(*past_attr).start_,
-								  (size_type)(*past_attr).length_, *cf};
+				cf->merge(past_attr->char_format_);
+				seg = {past_attr->start_,
+								  (size_type)past_attr->length_, *cf};
 			} else
-				seg = {(*past_attr).start_,
-								  (size_type)(*past_attr).length_,
-								  (*past_attr).char_format_};
+				seg = {past_attr->start_,
+								  (size_type)past_attr->length_,
+								  past_attr->char_format_};
 			LYXERR(Debug::KEY,
-			       "Pushing to preedit register: (" << (*past_attr).start_
-			        << ", " << (*past_attr).start_ + (*past_attr).length_ - 1
+			       "Pushing to preedit register: [" << past_attr->start_
+			        << ", " << past_attr->start_ + past_attr->length_
 			        << ") fg: "
-			        << (*past_attr).char_format_.foreground().color().name()
+			        << past_attr->char_format_.foreground().color().name(QColor::HexArgb)
 			        << " bg: "
-			        << (*past_attr).char_format_.background().color().name());
+			        << past_attr->char_format_.background().color().name(QColor::HexArgb));
 			d->style_.segments_.push_back(seg);
-			next_seg_pos += (*past_attr).length_;
+			next_seg_pos += past_attr->length_;
 			if (d->seg_turnout_.size() > 1)
 				to_erase = past_attr;
 			is_matched = true;
@@ -636,15 +646,15 @@ pos_type GuiInputMethod::pickNextSegFromTurnout(pos_type next_seg_pos,
 	// Clear d->seg_turnout_
 	if (is_matched) {
 		if (d->seg_turnout_.size() == 1) {
-			LYXERR(Debug::KEY, "Preedit turnout clearing:    ("
+			LYXERR(Debug::KEY, "Preedit turnout clearing:    ["
 			        << d->seg_turnout_.back().start_ << ", "
 			        << d->seg_turnout_.back().start_
-			               + d->seg_turnout_.back().length_ - 1 << ")");
+			               + d->seg_turnout_.back().length_ << ")");
 			d->seg_turnout_.pop_back();
 		} else if (d->seg_turnout_.size() > 1) {
-			LYXERR(Debug::KEY, "Preedit turnout clearing: ("
+			LYXERR(Debug::KEY, "Preedit turnout clearing: ["
 			        << (*to_erase).start_ << ", "
-			        << (*to_erase).start_ + (*to_erase).length_ - 1 << ")");
+			        << (*to_erase).start_ + (*to_erase).length_ << ")");
 			d->seg_turnout_.erase(to_erase);
 		}
 	}

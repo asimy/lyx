@@ -78,6 +78,8 @@ private:
 QColor const rgb2qcolor(RGBColor const &);
 ///
 QColor const argb2qcolor(ARGBColor const &);
+///
+QColor const qcolorOverlay(QColor const & fg, QColor const & bg);
 
 } // namespace lyx
 
