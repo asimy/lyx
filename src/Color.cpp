@@ -262,6 +262,7 @@ ColorSet::ColorSet()
 	char const * grey40 = "#ff666666";
 	char const * grey60 = "#ff999999";
 	char const * grey80 = "#ffcccccc";
+	char const * transparent = "#00ffffff";
 	// latex colors (xcolor package)
 	char const * black = "#ff000000";
 	char const * white = "#ffffffff";
@@ -289,7 +290,6 @@ ColorSet::ColorSet()
 	char const * IndianRed = "#ffcd5c5c";
 	char const * Linen = "#fffaf0e6";
 	char const * RoyalBlue = "#ff4169e1";
-	char const * Transparent = "#00000000";
 
 	//char const * grey90 = "#ffe5e5e5";
 	//  ColorCode, gui, latex, hex32name, darkhex32name, lyx
@@ -324,10 +324,10 @@ ColorSet::ColorSet()
 	{ Color_selection, N_("selection"), "selection", "#ffadd8e6", "#ffadd8e6", "selection" },
 	{ Color_selectionmath, N_("selected math"), "selectionmath", "#ff00008b", "#ff00008b", "selectionmath" },
 	{ Color_selectiontext, N_("selected text"), "selectiontext", black, black, "selectiontext" },
-	{ Color_preeditfocus, N_("preedit focus background"), "preeditfocus", "#ffadd8e6", "#ffadd8e6", "preeditfocus" },
-	{ Color_preeditfocustext, N_("preedit focus text"), "preeditfocustext", black, black, "preeditfocustext" },
-	{ Color_preeditbg, N_("preedit background"), "preeditbg", Transparent, Transparent, "preeditbg" },
-	{ Color_preedittext, N_("preedit text"), "preedittext", black, Linen, "preedittext" },
+	{ Color_preeditfocus, N_("preedit focus background"), "preeditfocus", transparent, transparent, "preeditfocus" },
+	{ Color_preeditfocustext, N_("preedit focus text"), "preeditfocustext", transparent, transparent, "preeditfocustext" },
+	{ Color_preeditbg, N_("preedit background"), "preeditbg", transparent, transparent, "preeditbg" },
+	{ Color_preedittext, N_("preedit text"), "preedittext", transparent, transparent, "preedittext" },
 	{ Color_latex, N_("LaTeX text"), "latex", DarkRed, "#ffd66613", "latex" },
 	{ Color_preview, N_("previewed snippet"), "preview", black, Linen, "preview" },
 	{ Color_inlinecompletion, N_("inline completion"),
@@ -361,9 +361,9 @@ ColorSet::ColorSet()
 	{ Color_commandbg, N_("command inset background"), "commandbg", "#fff0ffff", "#fff0ffff", "commandbg" },
 	{ Color_commandframe, N_("command inset frame"), "commandframe", black, Linen, "commandframe" },
 	{ Color_special, N_("special character"), "special", RoyalBlue, RoyalBlue, "special" },
-	{ Color_graphicsbg, N_("graphics background"), "graphicsbg", Transparent, Transparent, "graphicsbg" },
+	{ Color_graphicsbg, N_("graphics background"), "graphicsbg", transparent, transparent, "graphicsbg" },
 	{ Color_math, N_("math text"), "math", "#ff00008b", "#ff85f0fe", "math" },
-	{ Color_mathbg, N_("math background"), "mathbg", Transparent, Transparent, "mathbg" },
+	{ Color_mathbg, N_("math background"), "mathbg", transparent, transparent, "mathbg" },
 	{ Color_mathmacrobg, N_("math macro background"), "mathmacrobg", Linen, black, "mathmacrobg" },
 	{ Color_mathmacrohoverbg, N_("math macro hovered background"), "mathmacrohoverbg", "#ffcdc3b8",
 		grey80, "mathmacrohoverbg" },
