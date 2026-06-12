@@ -338,8 +338,6 @@ void GuiInputMethod::setPreeditStyle(
 {
 	d->style_.segments_.clear();
 
-	const QInputMethodEvent::Attribute * focus_style = nullptr;
-
 #if defined(Q_OS_MACOS) && QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 	d->initial_tf_entry_ = true;
 #endif
