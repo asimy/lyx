@@ -343,6 +343,11 @@ export/doc/ja/UserGuide_pdf5_systemF
 # ! Package babel Error: You haven't defined the language 'mainlocalename' yet.
 export/export/latex/languages/supported-languages_babel_non-tex_(dvi3|pdf4|pdf5)_systemF
 
+# Should be fixed in TL26 Q4 release.
+# https://github.com/latex3/latex2e/issues/2112
+export/doc/(|de/|fr/|ja/|ru/|ar/)(EmbeddedObjects|UserGuide)_.*systemF
+export/doc/de/Additional_.*systemF
+
 
 # ================================================
 Sublabel: externalissues
