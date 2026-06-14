@@ -178,7 +178,8 @@ private:
 	/// Pick up next segment from the turnout if there is a match and return
 	/// the next segment position to be filled
 	/// If the second argument is given, it is merged before filling the segment
-	pos_type pickNextSegFromTurnout(pos_type next_seg_pos, QTextCharFormat * char_format = nullptr);
+	pos_type pickNextSegFromTurnout(pos_type next_seg_pos, size_type length,
+	                                QTextCharFormat * char_format = nullptr);
 	/// Register preedit segment for final output
 	pos_type registerSegment(pos_type start, size_type length, QTextCharFormat char_format);
 	/// Returns enum Qt::InputMethodQuery constant from its value

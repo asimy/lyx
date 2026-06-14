@@ -393,9 +393,9 @@ void GuiPainter::text(int x, int y, docstring const & s,
 
 	LYXERR(Debug::GUI, "Drawing preedit segment " << char_format_index <<
 	       ": fg = " <<
-	       gim->charFormat(char_format_index).foreground().color().name() <<
+	       gim->charFormat(char_format_index).foreground().color().name(QColor::HexArgb) <<
 	       " bg = " <<
-	       gim->charFormat(char_format_index).background().color().name());
+	       gim->charFormat(char_format_index).background().color().name(QColor::HexArgb));
 
 	drawText(x, y, str);
 	setBackgroundMode(Qt::TransparentMode);
