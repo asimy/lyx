@@ -826,6 +826,11 @@ else
     CPPFLAGS=""
   fi
   #
+  # Good place to put flags temporarily that we unconditionally want at the end
+  # (to dominate previous flags).
+  #CPPFLAGS+=";-Wnonnull"
+  #
+  #
   # Should be a semi-colon separated list (if more than one option).
   # The following naive Bash append works well even if CPPFLAGS is empty,
   # i.e., ";-O3" is processed well.
