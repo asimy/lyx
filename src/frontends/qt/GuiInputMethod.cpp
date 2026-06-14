@@ -684,10 +684,7 @@ pos_type GuiInputMethod::pickNextSegFromTurnout(pos_type next_seg_pos, size_type
 			// 2. shared elements ( [C, min(B, D)) )
 			size_type seg_len = min(D - C, B - C);
 			// note: *cf has changed here
-			if (cf != nullptr)
-				cf->merge(past_cf);
-			else
-				*cf = past_cf;
+			cf->merge(past_cf);
 			seg = {C, seg_len, *cf};
 			LYXERR(Debug::KEY,
 			       "Merged and registered: [" << C << ", " << C + seg_len
