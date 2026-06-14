@@ -537,7 +537,11 @@ pos_type GuiInputMethod::setTextFormat(const QInputMethodEvent::Attribute & it,
 	// NOTE: brush size is assumed to be four
 	//       if it is to be changed, change the declaration of array in
 	//       setPreeditStyle()
-	if (it.start == d->caret_rel_pos_) {
+	//       Also, the "if" below doesn't work since QInputMethodEvent::Cursor
+	//       doesn't arrive on time on Linux so d->caret_rel_pos_ can contain
+	//       old information.
+    // if (it.start == d->caret_rel_pos_) {
+	if (char_format.background().color() != QColorConstants::Black) {
 		fg = qcolorOverlay(brush[0].color(), im_fg);
 		bg = qcolorOverlay(brush[1].color(), im_bg);
 	} else {
