@@ -718,7 +718,6 @@ GuiView::GuiView(int id)
 
 	connect(zoom_slider_, SIGNAL(sliderMoved(int)), this, SLOT(zoomSliderMoved(int)));
 	connect(zoom_slider_, SIGNAL(valueChanged(int)), this, SLOT(zoomValueChanged(int)));
-	connect(this, SIGNAL(currentZoomChanged(int)), zoom_slider_, SLOT(setValue(int)));
 	connect(zoom_in_, SIGNAL(clicked()), this, SLOT(zoomInPressed()));
 	connect(zoom_out_, SIGNAL(clicked()), this, SLOT(zoomOutPressed()));
 
@@ -1024,9 +1023,11 @@ void GuiView::saveUISettings() const
 
 void GuiView::setCurrentZoom(const int v)
 {
-	// Avoid (only theoretical) recursive call
-	if (zoom_slider_->value() != v)
-		Q_EMIT currentZoomChanged(v);
+	{
+		// Avoid recursive call
+		const QSignalBlocker blocker(zoom_slider_);
+		zoom_slider_->setValue(v);
+	}
 	lyxrc.currentZoom = v;
 	zoom_value_->setText(toqstr(bformat(_("[[ZOOM]]%1$d%"), v)));
 	zoom_in_->setEnabled(currentBufferView() && v < zoom_slider_->maximum());
