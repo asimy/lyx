@@ -2453,15 +2453,34 @@ void Cursor::sanitize()
 
 bool notifyCursorLeavesOrEnters(Cursor const & old, Cursor & cur)
 {
+	// handle selections: the real depth is the deepest element shared
+	// by cursor and anchor.
+	// First the new cursor...
+	size_type real_cur_depth = cur.depth();
+	if (cur.selection())
+		for (size_type i = 0 ; i < min(cur.depth(), cur.realAnchor().depth()) ; ++i)
+			if (&cur[i].inset() != &cur.realAnchor()[i].inset()) {
+				real_cur_depth = i;
+				break;
+			}
+	// ... and then the old one.
+	size_type real_old_depth = old.depth();
+	if (old.selection())
+		for (size_type i = 0 ; i < min(old.depth(), old.realAnchor().depth()) ; ++i)
+			if (&old[i].inset() != &old.realAnchor()[i].inset()) {
+				real_old_depth = i;
+				break;
+			}
+
 	// find inset in common
 	size_type i;
-	for (i = 0; i < old.depth() && i < cur.depth(); ++i) {
+	for (i = 0; i < real_old_depth && i < real_cur_depth; ++i) {
 		if (old[i].realInset() != cur[i].realInset())
 			break;
 	}
 
 	// update words if we just moved to another paragraph
-	if (i == old.depth() && i == cur.depth()
+	if (i == real_old_depth && i == real_cur_depth
 	    && !cur.buffer()->isClean()
 	    && cur.inTexted() && old.inTexted()
 	    && cur.pit() != old.pit()) {
@@ -2470,7 +2489,7 @@ bool notifyCursorLeavesOrEnters(Cursor const & old, Cursor & cur)
 
 	// notify everything on top of the common part in old cursor,
 	// but stop if the inset claims the cursor to be invalid now
-	for (size_type j = i; j < old.depth(); ++j) {
+	for (size_type j = i; j < real_old_depth; ++j) {
 		Cursor inset_pos = old;
 		inset_pos.resize(j + 1);
 		if (old[j].realInset()->notifyCursorLeaves(inset_pos, cur))
@@ -2479,7 +2498,7 @@ bool notifyCursorLeavesOrEnters(Cursor const & old, Cursor & cur)
 
 	// notify everything on top of the common part in new cursor,
 	// but stop if the inset claims the cursor to be invalid now
-	for (; i < cur.depth(); ++i) {
+	for (; i < real_cur_depth; ++i) {
 		if (cur[i].realInset()->notifyCursorEnters(old, cur))
 			return true;
 	}
