@@ -338,6 +338,8 @@ public:
 	DocumentClassConstPtr text_class_;
 	///
 	InsetText const * inset_;
+	///
+	list<FuncRequest> func_requests_;
 };
 
 
@@ -421,7 +423,8 @@ void DynamicMenuButton::updateTriggered()
 		// were other kinds of menus.
 		setEnabled(!bv->buffer().isReadonly()
 			   && !m->isEmpty()
-			   && inset->insetAllowed(FLEX_CODE));
+			   && !d->func_requests_.empty()
+			   && lyx::getStatus(d->func_requests_.front()).enabled());
 	} else if (menutype == "textstyle-apply") {
 		m->clear();
 		setPopupMode(QToolButton::MenuButtonPopup);
@@ -497,6 +500,7 @@ void DynamicMenuButton::loadFlexInsets()
 {
 	QMenu * m = menu();
 	m->clear();
+	d->func_requests_.clear();
 	string const & menutype = tbitem_.name;
 	InsetLyXType ftype;
 	if (menutype == "dynamic-custom-insets")
@@ -523,6 +527,7 @@ void DynamicMenuButton::loadFlexInsets()
 		Action * act = 
 				new Action(func, getIcon(func, false), loc_item, loc_item, this);
 		m->addAction(act);
+		d->func_requests_.push_back(func);
 	}
 }
 
