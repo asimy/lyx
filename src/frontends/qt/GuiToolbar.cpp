@@ -333,11 +333,9 @@ class DynamicMenuButton::Private
 	Private(Private const &);
 	void operator=(Private const &);
 public:
-	Private() : inset_(nullptr) {}
+	Private() {}
 	///
 	DocumentClassConstPtr text_class_;
-	///
-	InsetText const * inset_;
 	///
 	list<FuncRequest> func_requests_;
 };
@@ -403,12 +401,10 @@ void DynamicMenuButton::updateTriggered()
 			setEnabled(false);
 			setMinimumWidth(sizeHint().width());
 			d->text_class_.reset();
-			d->inset_ = nullptr;
 			return;
 		}
 		DocumentClassConstPtr text_class =
 				bv->buffer().params().documentClassPtr();
-		InsetText const * inset = &(bv->cursor().innerText()->inset());
 		// if the text class has changed, then we need to reload the menu
 		if (d->text_class_ != text_class) {
 			d->text_class_ = text_class;
@@ -417,8 +413,6 @@ void DynamicMenuButton::updateTriggered()
 			// might need to have other options.
 			loadFlexInsets();
 		}
-		// remember where we are
-		d->inset_ = inset;
 		// note that enabling here might need to be more subtle if there
 		// were other kinds of menus.
 		setEnabled(!bv->buffer().isReadonly()
