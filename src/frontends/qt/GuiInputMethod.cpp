@@ -134,13 +134,6 @@ GuiInputMethod::~GuiInputMethod()
 
 void GuiInputMethod::toggleInputMethodAcceptance()
 {
-	if (guiApp->platformName() != "cocoa")
-		// Since QInputMethod::locale() doesn't work on other systems, use
-		// language at the cursor point to infer the current input language
-		// as a second best
-		d->im_off_in_math_ =
-			d->cur_->getFont().language()->inputMethodOffInMath();
-
 	// note that d->cur_->inset() is a cache so it lags from actual key moves
 	bool enabled = !((d->im_off_in_math_
 			  && d->cur_->inset().currentMode() == Inset::MATH_MODE)
