@@ -413,8 +413,10 @@ void DynamicMenuButton::updateTriggered()
 			// might need to have other options.
 			loadFlexInsets();
 		}
-		// note that enabling here might need to be more subtle if there
-		// were other kinds of menus.
+		// Currently all flex insets are allowed in the same contexts,
+		// so it is sufficient to check for an arbitrary one in the
+		// menu. Enabling might need to be more subtle if therewere other
+		// kinds of menus.
 		setEnabled(!bv->buffer().isReadonly()
 			   && !m->isEmpty()
 			   && !d->func_requests_.empty()
