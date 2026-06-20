@@ -23,7 +23,7 @@
 # - Case (by inclusion)
 
 
-Format 116
+Format 117
 
 Input theorems-counters-bytype.inc
 

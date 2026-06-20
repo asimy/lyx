@@ -1,7 +1,7 @@
 # Sets the order of the main theorem environments
 # Author: Richard Kimberly Heck
 
-Format 116
+Format 117
 
 Style Theorem
 	CopyStyle	Theorem*

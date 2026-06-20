@@ -8,7 +8,7 @@
 # Labeling is now used also in non-KOMA classes
 
 
-Format 116
+Format 117
 
 SecNumDepth             2
 TocDepth                2

@@ -318,6 +318,8 @@ protected:
 	std::set<std::string> provides_;
 	/// latex packages requested by document class.
 	std::set<std::string> required_;
+	/// Required (maximum) LaTeX version
+	std::string max_LaTeX_version_;
 	///
 	std::map<std::string, std::string> package_options_;
 	/// default modules wanted by document class
@@ -516,6 +518,8 @@ public:
 	bool provides(std::string const & p) const;
 	/// features required by the class?
 	std::set<std::string> const & required() const { return required_; }
+	/// required (maximum) LaTeX version
+	std::string const & maxLaTeXVersion() const { return max_LaTeX_version_; }
 	/// package options to write to LaTeX file
 	std::map<std::string, std::string> const & packageOptions() const
 		{ return package_options_; }

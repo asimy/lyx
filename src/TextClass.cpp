@@ -60,7 +60,7 @@ namespace lyx {
 // You should also run the development/tools/updatelayouts.py script,
 // to update the format of all of our layout files.
 //
-int const LAYOUT_FORMAT = 116; // spitz: Color
+int const LAYOUT_FORMAT = 117; // spitz: MaxLatexVersion
 
 
 // Layout format for the current lyx file format. Controls which format is
@@ -172,6 +172,7 @@ enum TextClassTags {
 	TC_PROVIDESTYLE,
 	TC_DEFAULTSTYLE,
 	TC_INSETLAYOUT,
+	TC_MAX_LATEX_VERSION,
 	TC_MODIFYINSETLAYOUT,
 	TC_PROVIDEINSETLAYOUT,
 	TC_NOINSETLAYOUT,
@@ -260,6 +261,7 @@ LexerKeyword textClassTags[] = {
 	{ "insetlayout",       TC_INSETLAYOUT },
 	{ "leftmargin",        TC_LEFTMARGIN },
 	{ "maxcitenames",      TC_MAXCITENAMES },
+	{ "maxlatexversion",   TC_MAX_LATEX_VERSION },
 	{ "modifyinsetlayout", TC_MODIFYINSETLAYOUT },
 	{ "modifystyle",       TC_MODIFYSTYLE },
 	{ "nocounter",         TC_NOCOUNTER },
@@ -713,6 +715,11 @@ TextClass::ReturnValues TextClass::read(Lexer & lexrc, ReadType rt)
 			required_.insert(req.begin(), req.end());
 			break;
 		}
+
+		case TC_MAX_LATEX_VERSION:
+			lexrc.next();
+			max_LaTeX_version_ = rtrim(lexrc.getString());
+			break;
 
 		case TC_PKGOPTS : {
 			lexrc.next();

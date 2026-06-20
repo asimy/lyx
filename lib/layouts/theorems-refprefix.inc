@@ -1,6 +1,6 @@
 # Reference prefixes for theorem environments
 
-Format 116
+Format 117
 
 ModifyStyle Theorem
 	RefPrefix thm

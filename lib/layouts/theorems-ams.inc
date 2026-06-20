@@ -20,7 +20,7 @@
 # - Proof
 # - Case (by inclusion)
 
-Format 116
+Format 117
 
 OutlinerName thm "Definitions & Theorems"
 

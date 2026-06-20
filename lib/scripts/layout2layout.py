@@ -9,7 +9,7 @@
 # This script will update a .layout file to current format
 
 # The latest layout format is also defined in src/TextClass.cpp
-currentFormat = 116
+currentFormat = 117
 
 
 # Incremented to format 4, 6 April 2007, lasgouttes
@@ -394,6 +394,9 @@ currentFormat = 116
 # Incremented to format 116, 5 March 2026 by spitz
 # New Tag Color for textclass/module-specific color definitions
 
+# Incremented to format 117, 20 June 2026 by spitz
+# New Tag MaxLaTeXVersion for latexrelease rollback
+
 # Do not forget to document format change in Customization
 # Manual (section "Declaring a new text class").
 
@@ -733,7 +736,7 @@ def convert(lines, end_format):
                 i += 1
             continue
 
-        if 101 <= format <= 116:
+        if 101 <= format <= 117:
             # nothing to do.
             i += 1
             continue

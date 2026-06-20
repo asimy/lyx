@@ -2,7 +2,7 @@
 # Author : José Abílio Oliveira Matos <jamatos@lyx.org>
 # Character Styles definition
 
-Format 116
+Format 117
 
 InsetLayout Flex:Filename
 	LabelString Filename

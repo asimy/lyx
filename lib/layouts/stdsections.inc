@@ -7,7 +7,7 @@
 # commands that are useful for article-like document classes, but not
 # for letters.
 
-Format 116
+Format 117
 
 Style Part
 	Category              Sectioning

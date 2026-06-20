@@ -1,6 +1,6 @@
 # Theorem-like counters, extended, separately for each type of theorem
 
-Format 116
+Format 117
 Counter criterion
 	GuiName Criterion
 	PrettyFormat "Criterion|Criteria ##"

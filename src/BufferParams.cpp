@@ -2190,9 +2190,11 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 	if (features.mustProvide("fixltx2e"))
 		os << "\\RequirePackage{fixltx2e}\n";
 
-	os << "\\documentclass";
-
 	DocumentClass const & tclass = documentClass();
+	if (!tclass.maxLaTeXVersion().empty() && features.isAvailable("latexrelease"))
+		os << "\\RequirePackage[" << tclass.maxLaTeXVersion() << "]{latexrelease}\n";
+
+	os << "\\documentclass";
 
 	ostringstream clsoptions; // the document class options.
 
