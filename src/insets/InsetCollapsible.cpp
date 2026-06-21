@@ -257,9 +257,8 @@ void InsetCollapsible::metrics(MetricsInfo & mi, Dimension & dim) const
 			view_[&bv].openinlined_ = (textdim.wid + dim.wid) < mi.base.textwidth;
 			if (view_[&bv].openinlined_) {
 				// Correct for button width but remove spacing before frame
-				dim.wid += textdim.wid - leftOffset(mi.base.bv) / 2;
-				dim.des = max(dim.des - textdim.asc + dim.asc, textdim.des);
-				dim.asc = textdim.asc;
+				dim += textdim;
+				dim.wid -= leftOffset(mi.base.bv) / 2;
 			} else {
 				dim.des += textdim.height() + topOffset(mi.base.bv);
 				dim.wid = max(dim.wid, textdim.wid);
