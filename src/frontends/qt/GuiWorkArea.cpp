@@ -1405,7 +1405,8 @@ void GuiWorkArea::paintEvent(QPaintEvent * ev)
 		d->updateCaretGeometry();
 	if (d->im_->preeditString().empty() && d->caret_visible_) {
 		d->drawCaret(pain, d->buffer_view_->horizScrollOffset());
-	} else if (!d->im_->preeditString().empty()) {
+	} else if (!d->im_->preeditString().empty() &&
+	           !d->im_->elemsCoordinates().empty()) {
 		d->im_->setCaretRectangle();
 		if (d->im_->isCaretVisible())
 			d->drawPreeditCaret(pain);

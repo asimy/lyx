@@ -14,6 +14,7 @@
 
 #include "support/docstring.h"
 #include "support/types.h"
+#include <vector>
 
 namespace lyx {
 
@@ -87,6 +88,8 @@ public:
 	virtual void setElemsCoordinates(int x, int y) = 0;
 	///
 	virtual void clearElemsCoordinates() = 0;
+	///
+	virtual std::vector<std::array<int,2>> elemsCoordinates() = 0;
 #ifdef Q_DEBUG
 	///
 	virtual void setHint(Hint) = 0;

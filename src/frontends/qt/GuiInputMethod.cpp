@@ -891,6 +891,11 @@ void GuiInputMethod::setElemsCoordinates(int x, int y)
 	d->elems_coords_.push_back({x,y});
 }
 
+std::vector<std::array<int, 2> > GuiInputMethod::elemsCoordinates()
+{
+	return d->elems_coords_;
+}
+
 
 void GuiInputMethod::clearElemsCoordinates()
 {
