@@ -38,6 +38,10 @@ What's new
 - Simple search within selection now remembers the initial selection
   beyond the first match (bug 13293).
 
+- Fix session information not being properly restored. This regression 
+  introduced was introduced in 2.5.1 as a side effect of fixing macOS
+  crash on exit and new fix should fix both issues.
+
 
 * DOCUMENTATION AND LOCALIZATION
 
