@@ -93,7 +93,7 @@ struct GuiInputMethod::Private
 	pos_type anchor_pos_ = 0;
 	pos_type abs_pos_;
 
-	std::vector<std::array<int,2>> elems_coords_;
+	std::vector<Point> elems_coords_;
 
 	bool real_boundary_    = false;
 	bool virtual_boundary_ = false;
@@ -816,14 +816,14 @@ void GuiInputMethod::setCaretRectangle()
 	LASSERT(d->caret_elem_.index < (pos_type)d->elems_coords_.size(), return);
 
 	if (d->im_state_.composing_mode_) {
-		x = d->elems_coords_[d->caret_elem_.index][0] + preeditCaretOffset();
-		y = d->elems_coords_[d->caret_elem_.index][1];
+		x = d->elems_coords_[d->caret_elem_.index].x + preeditCaretOffset();
+		y = d->elems_coords_[d->caret_elem_.index].y;
 	} else {
-		x = d->elems_coords_[d->caret_elem_.index][0];
-		y = d->elems_coords_[d->caret_elem_.index][1];
+		x = d->elems_coords_[d->caret_elem_.index].x;
+		y = d->elems_coords_[d->caret_elem_.index].y;
 	}
-	d->im_state_.anchor_rect_.setRect(d->elems_coords_[0][0],
-	                                  d->elems_coords_[0][1],
+	d->im_state_.anchor_rect_.setRect(d->elems_coords_[0].x,
+	                                  d->elems_coords_[0].y,
 	                                  d->cur_dim_.width(),
 	                                  d->cur_dim_.height());
 	d->im_state_.cursor_rect_.setRect(x, y, d->cur_dim_.width(),
@@ -891,7 +891,7 @@ void GuiInputMethod::setElemsCoordinates(int x, int y)
 	d->elems_coords_.push_back({x,y});
 }
 
-std::vector<std::array<int, 2> > GuiInputMethod::elemsCoordinates()
+std::vector<Point> GuiInputMethod::elemsCoordinates() const
 {
 	return d->elems_coords_;
 }

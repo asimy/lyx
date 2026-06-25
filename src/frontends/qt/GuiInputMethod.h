@@ -123,7 +123,7 @@ public:
 	/// Whether the segment contains language that allows wrapping anywhere
 	bool canWrapAnywhere(pos_type const) override;
 	void setElemsCoordinates(int x, int y) override;
-	std::vector<std::array<int,2>> elemsCoordinates() override;
+	std::vector<Point> elemsCoordinates() const override;
 	void clearElemsCoordinates() override;
 Q_SIGNALS:
 	void preeditProcessed(QInputMethodEvent* ev);

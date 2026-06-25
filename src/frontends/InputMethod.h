@@ -12,6 +12,7 @@
 #ifndef INPUTMETHOD_H
 #define INPUTMETHOD_H
 
+#include "Dimension.h"
 #include "support/docstring.h"
 #include "support/types.h"
 #include <vector>
@@ -89,7 +90,7 @@ public:
 	///
 	virtual void clearElemsCoordinates() = 0;
 	///
-	virtual std::vector<std::array<int,2>> elemsCoordinates() = 0;
+	virtual std::vector<Point> elemsCoordinates() const = 0;
 #ifdef Q_DEBUG
 	///
 	virtual void setHint(Hint) = 0;
