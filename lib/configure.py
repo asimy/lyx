@@ -1325,7 +1325,7 @@ def checkConverterEntries():
                              path=additionalPaths)
     if drawio == progNames[0] or drawio == progNames[1]:
         fullpath = os.path.join(path, drawio)
-        addToRC(r'''\converter drawio        pdf6        "\"%s\" -xf pdf -o $$o --crop $$i"	""
+        addToRC(r'''\converter drawio        pdf6        "\"%s\" -x -f pdf -o $$o --crop $$i"	""
 \converter drawio        png        "\"%s\" -x -f png -o $$o $$i"	""
 \converter drawio        jpg        "\"%s\" -x -f jpg -o $$o $$i"	""
 \converter drawio        svg        "\"%s\" -x -f svg -o $$o $$i"	""
