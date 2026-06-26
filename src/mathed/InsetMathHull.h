@@ -166,6 +166,10 @@ public:
 	void notifyMouseSelectionDone(Cursor & cur) override;
 	///
 	bool insetAllowed(InsetCode code) const override;
+	/// Prepare the preview if preview is enabled.
+	/// \param forexport: whether this is intended for export
+	/// If so, we ignore LyXRC and wait for the image to be generated.
+	void preparePreview(DocIterator const & pos, bool forexport = false) const;
 	///
 	void addPreview(DocIterator const & inset_pos,
 		graphics::PreviewLoader &) const override;
@@ -212,11 +216,6 @@ protected:
 
 private:
 	Inset * clone() const override;
-	/// Prepare the preview if preview is enabled.
-	/// \param forexport: whether this is intended for export
-	/// If so, we ignore LyXRC and wait for the image to be generated.
-	void preparePreview(DocIterator const & pos,
-	                    bool forexport = false) const;
 	/// like reloadPreview, but forces load
 	/// used by image export
 	void loadPreview(DocIterator const & pos) const;

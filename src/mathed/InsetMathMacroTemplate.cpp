@@ -36,6 +36,8 @@
 
 #include "frontends/Painter.h"
 
+#include "graphics/PreviewLoader.h"
+
 #include "insets/RenderPreview.h"
 
 #include "support/lassert.h"
@@ -855,14 +857,13 @@ void fixMacroInstances(Cursor & cur, DocIterator const & inset_pos,
 
 	if (!preview_hulls.empty()) {
 		// reload the scheduled previews
-		set<DocIterator>::const_iterator sit = preview_hulls.begin();
-		set<DocIterator>::const_iterator end = preview_hulls.end();
-		for (; sit != end; ++sit) {
+		for (auto const & sit : preview_hulls) {
 			InsetMathHull * inset_hull =
-				sit->nextInset()->asInsetMath()->asHullInset();
+				sit.nextInset()->asInsetMath()->asHullInset();
 			LBUFERR(inset_hull);
-			inset_hull->reloadPreview(*sit);
+			inset_hull->preparePreview(sit);
 		}
+		inset_pos.buffer()->loader()->startLoading();
 		cur.screenUpdateFlags(Update::Force);
 	}
 }
