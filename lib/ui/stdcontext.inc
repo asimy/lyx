@@ -341,7 +341,7 @@ Menuset
 		Item "Edit Included File...|E" "inset-edit"
 		Separator
 		OptItem "Include this child only|u" "inset-modify includeonly"
-		OptItem "Included this child|u" "inset-modify addincludeonly"
+		OptItem "Include this child|u" "inset-modify addincludeonly"
 		OptItem "Exclude this child|u" "inset-modify unincludeonly"
 	End
 
@@ -648,7 +648,7 @@ Menuset
 		Item "Edit Included File...|E" "inset-edit"
 		Separator
 		OptItem "Include this child only|u" "inset-modify includeonly"
-		OptItem "Included this child|u" "inset-modify addincludeonly"
+		OptItem "Include this child|u" "inset-modify addincludeonly"
 		OptItem "Exclude this child|u" "inset-modify unincludeonly"
 	End
 
