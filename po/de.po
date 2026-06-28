@@ -97,8 +97,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.4git\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-06-28 13:15+0200\n"
-"PO-Revision-Date: 2026-06-28 13:17+0200\n"
+"POT-Creation-Date: 2026-06-28 17:26+0200\n"
+"PO-Revision-Date: 2026-06-28 17:28+0200\n"
 "Last-Translator: Jürgen Spitzmüller <spitz@lyx.org>\n"
 "Language-Team: German <lyx-docs@lists.lyx.org>\n"
 "Language: de\n"
@@ -658,13 +658,13 @@ msgstr "Bo&x:"
 
 #: src/frontends/qt/ui/BoxUi.ui:214 src/frontends/qt/ui/BoxUi.ui:244
 #: src/frontends/qt/ui/TabularUi.ui:280 src/frontends/qt/ui/TabularUi.ui:403
-#: lib/ui/stdcontext.inc:488 src/frontends/qt/GuiMathMatrix.cpp:50
+#: lib/ui/stdcontext.inc:492 src/frontends/qt/GuiMathMatrix.cpp:50
 msgid "Top"
 msgstr "Oben"
 
 #: src/frontends/qt/ui/BoxUi.ui:219 src/frontends/qt/ui/BoxUi.ui:249
 #: src/frontends/qt/ui/TabularUi.ui:285 src/frontends/qt/ui/TabularUi.ui:408
-#: lib/ui/stdcontext.inc:489 src/frontends/qt/GuiMathMatrix.cpp:51
+#: lib/ui/stdcontext.inc:493 src/frontends/qt/GuiMathMatrix.cpp:51
 #: src/frontends/qt/GuiTabular.cpp:295
 msgid "Middle"
 msgstr "Mitte"
@@ -686,7 +686,7 @@ msgstr "Mitte"
 #: lib/layouts/g-brief2.layout:596 lib/layouts/g-brief2.layout:616
 #: lib/layouts/g-brief2.layout:637 lib/layouts/g-brief2.layout:657
 #: lib/layouts/g-brief2.layout:677 lib/layouts/g-brief2.layout:697
-#: lib/layouts/g-brief2.layout:717 lib/ui/stdcontext.inc:490
+#: lib/layouts/g-brief2.layout:717 lib/ui/stdcontext.inc:494
 #: src/frontends/qt/GuiMathMatrix.cpp:52
 msgid "Bottom"
 msgstr "Unten"
@@ -877,7 +877,7 @@ msgstr "A&lle hinzufügen"
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1519
 #: src/Buffer.cpp:4918 src/Buffer.cpp:5028 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:259
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3069
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3066
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4297
 #: src/frontends/qt/GuiPrefs.cpp:4321 src/frontends/qt/GuiView.cpp:3166
 #: src/frontends/qt/GuiView.cpp:3329 src/frontends/qt/GuiView.cpp:3559
@@ -929,12 +929,12 @@ msgstr "&Größe:"
 #: src/frontends/qt/GuiDocument.cpp:1192 src/frontends/qt/GuiDocument.cpp:1246
 #: src/frontends/qt/GuiDocument.cpp:1259 src/frontends/qt/GuiDocument.cpp:1530
 #: src/frontends/qt/GuiDocument.cpp:1557 src/frontends/qt/GuiDocument.cpp:1666
-#: src/frontends/qt/GuiDocument.cpp:1674 src/frontends/qt/GuiDocument.cpp:2752
-#: src/frontends/qt/GuiDocument.cpp:2877 src/frontends/qt/GuiDocument.cpp:2880
-#: src/frontends/qt/GuiDocument.cpp:2883 src/frontends/qt/GuiDocument.cpp:2915
-#: src/frontends/qt/GuiDocument.cpp:2926 src/frontends/qt/GuiDocument.cpp:2937
-#: src/frontends/qt/GuiDocument.cpp:3024 src/frontends/qt/GuiDocument.cpp:3639
-#: src/frontends/qt/GuiDocument.cpp:5223 src/frontends/qt/GuiExternal.cpp:70
+#: src/frontends/qt/GuiDocument.cpp:1674 src/frontends/qt/GuiDocument.cpp:2749
+#: src/frontends/qt/GuiDocument.cpp:2874 src/frontends/qt/GuiDocument.cpp:2877
+#: src/frontends/qt/GuiDocument.cpp:2880 src/frontends/qt/GuiDocument.cpp:2912
+#: src/frontends/qt/GuiDocument.cpp:2923 src/frontends/qt/GuiDocument.cpp:2934
+#: src/frontends/qt/GuiDocument.cpp:3021 src/frontends/qt/GuiDocument.cpp:3636
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiExternal.cpp:70
 #: src/frontends/qt/GuiGraphics.cpp:67 src/frontends/qt/GuiIndex.cpp:44
 #: src/frontends/qt/GuiIndices.cpp:57 src/frontends/qt/GuiListings.cpp:153
 #: src/frontends/qt/GuiListings.cpp:160 src/frontends/qt/GuiPrefs.cpp:3290
@@ -2536,21 +2536,21 @@ msgstr "&Sonstiger"
 msgid "I&nclude Type:"
 msgstr "&Art der Einbindung:"
 
-#: src/frontends/qt/ui/IncludeUi.ui:46 src/insets/InsetInclude.cpp:424
+#: src/frontends/qt/ui/IncludeUi.ui:46 src/insets/InsetInclude.cpp:446
 msgid "Include"
 msgstr "Include"
 
-#: src/frontends/qt/ui/IncludeUi.ui:51 src/insets/InsetInclude.cpp:414
+#: src/frontends/qt/ui/IncludeUi.ui:51 src/insets/InsetInclude.cpp:436
 msgid "Input"
 msgstr "Input"
 
 #: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/stdlayouts.inc:69
-#: src/insets/InsetInclude.cpp:417
+#: src/insets/InsetInclude.cpp:439
 msgid "Verbatim"
 msgstr "Unformatiert"
 
-#: src/frontends/qt/ui/IncludeUi.ui:61 src/insets/InsetInclude.cpp:1444
-#: src/insets/InsetInclude.cpp:1462
+#: src/frontends/qt/ui/IncludeUi.ui:61 src/insets/InsetInclude.cpp:1466
+#: src/insets/InsetInclude.cpp:1484
 msgid "Program Listing"
 msgstr "Programmlisting"
 
@@ -9470,9 +9470,9 @@ msgstr "Alternative Zugehörigkeit:"
 msgid "And"
 msgstr "Und"
 
-#: lib/layouts/aastex.layout:256 src/frontends/qt/GuiDocument.cpp:3377
-#: src/frontends/qt/GuiDocument.cpp:3389 src/frontends/qt/GuiDocument.cpp:3518
-#: src/frontends/qt/GuiDocument.cpp:3537
+#: lib/layouts/aastex.layout:256 src/frontends/qt/GuiDocument.cpp:3374
+#: src/frontends/qt/GuiDocument.cpp:3386 src/frontends/qt/GuiDocument.cpp:3515
+#: src/frontends/qt/GuiDocument.cpp:3534
 msgid "and"
 msgstr "und"
 
@@ -9929,7 +9929,7 @@ msgstr "ACM-Zeitschrift"
 
 #: lib/layouts/acmart.layout:111 lib/layouts/apax.inc:336
 #: lib/layouts/apax.inc:344 lib/layouts/apax.inc:353 lib/layouts/apax.inc:361
-#: src/frontends/qt/GuiDocument.cpp:1922 src/frontends/qt/GuiDocument.cpp:5211
+#: src/frontends/qt/GuiDocument.cpp:1922 src/frontends/qt/GuiDocument.cpp:5198
 msgid "Preamble"
 msgstr "Vorspann"
 
@@ -14416,8 +14416,8 @@ msgid "Fixme Error"
 msgstr "Fixme-Fehler"
 
 #: lib/layouts/fixme.module:83 src/frontends/qt/GuiCompare.cpp:201
-#: src/frontends/qt/GuiDocument.cpp:3082 src/frontends/qt/GuiDocument.cpp:3162
-#: src/frontends/qt/GuiDocument.cpp:5186
+#: src/frontends/qt/GuiDocument.cpp:3079 src/frontends/qt/GuiDocument.cpp:3159
+#: src/frontends/qt/GuiDocument.cpp:5173
 msgid "Error"
 msgstr "Fehler"
 
@@ -23506,7 +23506,7 @@ msgid "List of Listings"
 msgstr "Verzeichnis der Programmlistings"
 
 #: lib/layouts/stdinsets.inc:358 src/frontends/qt/GuiDocument.cpp:1918
-#: src/frontends/qt/GuiDocument.cpp:5209
+#: src/frontends/qt/GuiDocument.cpp:5196
 msgid "Listings[[inset]]"
 msgstr "Programmlistings"
 
@@ -23583,7 +23583,7 @@ msgstr "Seite"
 msgid "Nomenclature[[output]]"
 msgstr "Nomenklatur"
 
-#: lib/layouts/stdlayouts.inc:94 src/insets/InsetInclude.cpp:420
+#: lib/layouts/stdlayouts.inc:94 src/insets/InsetInclude.cpp:442
 msgid "Verbatim*"
 msgstr "Unformatiert*"
 
@@ -29212,24 +29212,24 @@ msgstr "Formelmarke|m"
 msgid "Copy as Reference|R"
 msgstr "Als Querverweis kopieren|k"
 
-#: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:108
+#: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:385 lib/ui/stdmenus.inc:108
 #: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4996 src/mathed/InsetMathNest.cpp:869
 msgid "Cut"
 msgstr "Ausschneiden"
 
-#: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:109
+#: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:386 lib/ui/stdmenus.inc:109
 #: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2693
 msgid "Copy"
 msgstr "Kopieren"
 
-#: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:383 lib/ui/stdmenus.inc:110
+#: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:387 lib/ui/stdmenus.inc:110
 #: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4941
 #: src/frontends/qt/GuiToolbar.cpp:469 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
 msgstr "Einfügen"
 
-#: lib/ui/stdcontext.inc:64 lib/ui/stdcontext.inc:384 lib/ui/stdmenus.inc:111
+#: lib/ui/stdcontext.inc:64 lib/ui/stdcontext.inc:388 lib/ui/stdmenus.inc:111
 msgid "Paste Recent|e"
 msgstr "Einfügen (vorherige Auswahl)|h"
 
@@ -29305,44 +29305,44 @@ msgstr "Nächster Querverweis|Q"
 msgid "Go to Label|G"
 msgstr "Gehe zur Marke|G"
 
-#: lib/ui/stdcontext.inc:96 lib/ui/stdcontext.inc:118 lib/ui/stdcontext.inc:738
+#: lib/ui/stdcontext.inc:96 lib/ui/stdcontext.inc:118 lib/ui/stdcontext.inc:746
 msgid "<Reference>|R"
 msgstr "<Querverweis>|r"
 
-#: lib/ui/stdcontext.inc:97 lib/ui/stdcontext.inc:119 lib/ui/stdcontext.inc:739
+#: lib/ui/stdcontext.inc:97 lib/ui/stdcontext.inc:119 lib/ui/stdcontext.inc:747
 msgid "(<Reference>)|e"
 msgstr "(<Querverweis>)|u"
 
-#: lib/ui/stdcontext.inc:98 lib/ui/stdcontext.inc:120 lib/ui/stdcontext.inc:740
+#: lib/ui/stdcontext.inc:98 lib/ui/stdcontext.inc:120 lib/ui/stdcontext.inc:748
 msgid "<Page>|P"
 msgstr "<Seite>|S"
 
-#: lib/ui/stdcontext.inc:99 lib/ui/stdcontext.inc:121 lib/ui/stdcontext.inc:741
+#: lib/ui/stdcontext.inc:99 lib/ui/stdcontext.inc:121 lib/ui/stdcontext.inc:749
 msgid "p. <Page>|."
 msgstr "S. <Seite>|."
 
 #: lib/ui/stdcontext.inc:100 lib/ui/stdcontext.inc:122
-#: lib/ui/stdcontext.inc:742
+#: lib/ui/stdcontext.inc:750
 msgid "On Page <Page>|O"
 msgstr "Auf Seite <Seite>|i"
 
 #: lib/ui/stdcontext.inc:101 lib/ui/stdcontext.inc:123
-#: lib/ui/stdcontext.inc:743
+#: lib/ui/stdcontext.inc:751
 msgid "<Reference> on Page <Page>|f"
 msgstr "<Querverweis> auf Seite <Seite>|v"
 
 #: lib/ui/stdcontext.inc:102 lib/ui/stdcontext.inc:124
-#: lib/ui/stdcontext.inc:744
+#: lib/ui/stdcontext.inc:752
 msgid "Formatted Reference|t"
 msgstr "Formatierter Querverweis|F"
 
 #: lib/ui/stdcontext.inc:103 lib/ui/stdcontext.inc:125
-#: lib/ui/stdcontext.inc:745
+#: lib/ui/stdcontext.inc:753
 msgid "Textual Reference|x"
 msgstr "Textverweis|T"
 
 #: lib/ui/stdcontext.inc:104 lib/ui/stdcontext.inc:126
-#: lib/ui/stdcontext.inc:746
+#: lib/ui/stdcontext.inc:754
 msgid "Label Only|L"
 msgstr "Nur Marke|M"
 
@@ -29351,15 +29351,15 @@ msgstr "Nur Marke|M"
 #: lib/ui/stdcontext.inc:164 lib/ui/stdcontext.inc:173
 #: lib/ui/stdcontext.inc:184 lib/ui/stdcontext.inc:191
 #: lib/ui/stdcontext.inc:292 lib/ui/stdcontext.inc:310
-#: lib/ui/stdcontext.inc:339 lib/ui/stdcontext.inc:452
-#: lib/ui/stdcontext.inc:465 lib/ui/stdcontext.inc:518
-#: lib/ui/stdcontext.inc:530 lib/ui/stdcontext.inc:554
-#: lib/ui/stdcontext.inc:565 lib/ui/stdcontext.inc:573
-#: lib/ui/stdcontext.inc:583 lib/ui/stdcontext.inc:591
-#: lib/ui/stdcontext.inc:619 lib/ui/stdcontext.inc:627
-#: lib/ui/stdcontext.inc:642 lib/ui/stdcontext.inc:654
-#: lib/ui/stdcontext.inc:704 lib/ui/stdcontext.inc:712
-#: lib/ui/stdcontext.inc:774 lib/ui/stdcontext.inc:783 lib/ui/stdmenus.inc:580
+#: lib/ui/stdcontext.inc:339 lib/ui/stdcontext.inc:456
+#: lib/ui/stdcontext.inc:469 lib/ui/stdcontext.inc:522
+#: lib/ui/stdcontext.inc:534 lib/ui/stdcontext.inc:558
+#: lib/ui/stdcontext.inc:569 lib/ui/stdcontext.inc:577
+#: lib/ui/stdcontext.inc:587 lib/ui/stdcontext.inc:595
+#: lib/ui/stdcontext.inc:623 lib/ui/stdcontext.inc:631
+#: lib/ui/stdcontext.inc:646 lib/ui/stdcontext.inc:662
+#: lib/ui/stdcontext.inc:712 lib/ui/stdcontext.inc:720
+#: lib/ui/stdcontext.inc:782 lib/ui/stdcontext.inc:791 lib/ui/stdmenus.inc:580
 msgid "Settings...|S"
 msgstr "Einstellungen...|E"
 
@@ -29387,7 +29387,7 @@ msgstr "Nächster Querverweis mit dieser Marke als Ziel|Q"
 msgid "Go Back|G"
 msgstr "Gehe zurück|G"
 
-#: lib/ui/stdcontext.inc:143 lib/ui/stdcontext.inc:551
+#: lib/ui/stdcontext.inc:143 lib/ui/stdcontext.inc:555
 msgid "Copy as Reference|C"
 msgstr "Als Querverweis kopieren|k"
 
@@ -29408,7 +29408,7 @@ msgid "Close Inset|C"
 msgstr "Einfügung schließen|s"
 
 #: lib/ui/stdcontext.inc:183 lib/ui/stdcontext.inc:189
-#: lib/ui/stdcontext.inc:205 lib/ui/stdcontext.inc:720
+#: lib/ui/stdcontext.inc:205 lib/ui/stdcontext.inc:728
 msgid "Dissolve Inset|D"
 msgstr "Einfügung auflösen|ö"
 
@@ -29640,506 +29640,518 @@ msgstr "Benutzerdefiniert|t"
 msgid "Settings...|e"
 msgstr "Einstellungen...|n"
 
-#: lib/ui/stdcontext.inc:333 lib/ui/stdcontext.inc:636
+#: lib/ui/stdcontext.inc:333 lib/ui/stdcontext.inc:640
 msgid "Include|c"
 msgstr "Include|c"
 
-#: lib/ui/stdcontext.inc:334 lib/ui/stdcontext.inc:637
+#: lib/ui/stdcontext.inc:334 lib/ui/stdcontext.inc:641
 msgid "Input|p"
 msgstr "Input|p"
 
-#: lib/ui/stdcontext.inc:335 lib/ui/stdcontext.inc:638
+#: lib/ui/stdcontext.inc:335 lib/ui/stdcontext.inc:642
 msgid "Verbatim|V"
 msgstr "Unformatiert|U"
 
-#: lib/ui/stdcontext.inc:336 lib/ui/stdcontext.inc:639
+#: lib/ui/stdcontext.inc:336 lib/ui/stdcontext.inc:643
 msgid "Verbatim (marked blanks)|b"
 msgstr "Unformatiert (Leerzeichen markiert)|m"
 
-#: lib/ui/stdcontext.inc:337 lib/ui/stdcontext.inc:640
+#: lib/ui/stdcontext.inc:337 lib/ui/stdcontext.inc:644
 msgid "Listing|L"
 msgstr "Programmlisting|l"
 
-#: lib/ui/stdcontext.inc:341 lib/ui/stdcontext.inc:644
+#: lib/ui/stdcontext.inc:341 lib/ui/stdcontext.inc:648
 msgid "Edit Included File...|E"
 msgstr "Eingebettete Datei bearbeiten...|b"
 
-#: lib/ui/stdcontext.inc:348 lib/ui/stdmenus.inc:463
+#: lib/ui/stdcontext.inc:343 lib/ui/stdcontext.inc:650
+msgid "Include this child only|u"
+msgstr "Nur dieses Unterdokument einbinden|d"
+
+#: lib/ui/stdcontext.inc:344 lib/ui/stdcontext.inc:651
+msgid "Include this child|u"
+msgstr "Dieses Unterdokument einbinden|d"
+
+#: lib/ui/stdcontext.inc:345 lib/ui/stdcontext.inc:652
+msgid "Exclude this child|u"
+msgstr "Dieses Unterdokument ausschließen|d"
+
+#: lib/ui/stdcontext.inc:352 lib/ui/stdmenus.inc:463
 msgid "New Page|N"
 msgstr "Neue Seite|i"
 
-#: lib/ui/stdcontext.inc:349 lib/ui/stdmenus.inc:464
+#: lib/ui/stdcontext.inc:353 lib/ui/stdmenus.inc:464
 msgid "Page Break|a"
 msgstr "Seitenumbruch|u"
 
-#: lib/ui/stdcontext.inc:350
+#: lib/ui/stdcontext.inc:354
 msgid "No Page Break|g"
 msgstr "Seitenumbruch verhindern|e"
 
-#: lib/ui/stdcontext.inc:351 lib/ui/stdmenus.inc:466
+#: lib/ui/stdcontext.inc:355 lib/ui/stdmenus.inc:466
 msgid "Clear Page|C"
 msgstr "Seite leeren|S"
 
-#: lib/ui/stdcontext.inc:352 lib/ui/stdmenus.inc:467
+#: lib/ui/stdcontext.inc:356 lib/ui/stdmenus.inc:467
 msgid "Clear Double Page|D"
 msgstr "Doppelseite leeren|D"
 
-#: lib/ui/stdcontext.inc:360 lib/ui/stdmenus.inc:460
+#: lib/ui/stdcontext.inc:364 lib/ui/stdmenus.inc:460
 msgid "Ragged Line Break|R"
 msgstr "Normaler Zeilenumbruch|Z"
 
-#: lib/ui/stdcontext.inc:361 lib/ui/stdmenus.inc:461
+#: lib/ui/stdcontext.inc:365 lib/ui/stdmenus.inc:461
 msgid "Justified Line Break|J"
 msgstr "Rechtsbündiger Zeilenumbruch|b"
 
-#: lib/ui/stdcontext.inc:368
+#: lib/ui/stdcontext.inc:372
 msgid "Plain Separator|P"
 msgstr "Einfacher Trenner|T"
 
-#: lib/ui/stdcontext.inc:369
+#: lib/ui/stdcontext.inc:373
 msgid "Paragraph Break|B"
 msgstr "Absatzumbruch|b"
 
-#: lib/ui/stdcontext.inc:378 lib/ui/stdcontext.inc:766
+#: lib/ui/stdcontext.inc:382 lib/ui/stdcontext.inc:774
 msgid "Edit Externally..."
 msgstr "Extern bearbeiten..."
 
-#: lib/ui/stdcontext.inc:379 lib/ui/stdcontext.inc:767
+#: lib/ui/stdcontext.inc:383 lib/ui/stdcontext.inc:775
 msgid "End Editing Externally"
 msgstr "Externe Bearbeitung beenden"
 
-#: lib/ui/stdcontext.inc:386
+#: lib/ui/stdcontext.inc:390
 msgid "Split Inset|i"
 msgstr "Einfügung spalten|ü"
 
-#: lib/ui/stdcontext.inc:388
+#: lib/ui/stdcontext.inc:392
 msgid "Jump Back to Saved Bookmark|B"
 msgstr "Zum gespeicherten Lesezeichen springen|L"
 
-#: lib/ui/stdcontext.inc:389 lib/ui/stdmenus.inc:605
+#: lib/ui/stdcontext.inc:393 lib/ui/stdmenus.inc:605
 msgid "Forward Search|F"
 msgstr "Vorwärtssuche|V"
 
-#: lib/ui/stdcontext.inc:391 lib/ui/stdmenus.inc:120
+#: lib/ui/stdcontext.inc:395 lib/ui/stdmenus.inc:120
 msgid "Move Paragraph Up|h"
 msgstr "Absatz nach oben verschieben|o"
 
-#: lib/ui/stdcontext.inc:392 lib/ui/stdmenus.inc:121
+#: lib/ui/stdcontext.inc:396 lib/ui/stdmenus.inc:121
 msgid "Move Paragraph Down|v"
 msgstr "Absatz nach unten verschieben|u"
 
-#: lib/ui/stdcontext.inc:396
+#: lib/ui/stdcontext.inc:400
 msgid "Promote Section|r"
 msgstr "Verschachtelungstiefe des Abschnitts verringern|r"
 
-#: lib/ui/stdcontext.inc:397
+#: lib/ui/stdcontext.inc:401
 msgid "Demote Section|m"
 msgstr "Verschachtelungstiefe des Abschnitts erhöhen|s"
 
-#: lib/ui/stdcontext.inc:398
+#: lib/ui/stdcontext.inc:402
 msgid "Move Section Down|D"
 msgstr "Abschnitt nach unten verschieben|n"
 
-#: lib/ui/stdcontext.inc:399 lib/ui/stdcontext.inc:752
+#: lib/ui/stdcontext.inc:403 lib/ui/stdcontext.inc:760
 msgid "Move Section Up|U"
 msgstr "Abschnitt nach oben verschieben|b"
 
-#: lib/ui/stdcontext.inc:401
+#: lib/ui/stdcontext.inc:405
 msgid "Insert Regular Expression"
 msgstr "Regulären Ausdruck einfügen"
 
-#: lib/ui/stdcontext.inc:403 lib/ui/stdcontext.inc:729
+#: lib/ui/stdcontext.inc:407 lib/ui/stdcontext.inc:737
 msgid "Accept Change|c"
 msgstr "Änderung akzeptieren|k"
 
-#: lib/ui/stdcontext.inc:404
+#: lib/ui/stdcontext.inc:408
 msgid "Reject Change|j"
 msgstr "Änderung ablehnen|b"
 
-#: lib/ui/stdcontext.inc:406 lib/ui/stdmenus.inc:124
+#: lib/ui/stdcontext.inc:410 lib/ui/stdmenus.inc:124
 msgid "Text Properties|x"
 msgstr "Texteigenschaften|x"
 
-#: lib/ui/stdcontext.inc:407
+#: lib/ui/stdcontext.inc:411
 msgid "Custom Text Styles|y"
 msgstr "Spezifische Textstile|f"
 
-#: lib/ui/stdcontext.inc:408 lib/ui/stdmenus.inc:123
+#: lib/ui/stdcontext.inc:412 lib/ui/stdmenus.inc:123
 msgid "Paragraph Settings...|P"
 msgstr "Absatz-Einstellungen...|A"
 
-#: lib/ui/stdcontext.inc:409
+#: lib/ui/stdcontext.inc:413
 msgid "Unify Graphics Groups|U"
 msgstr "Grafikgruppe zusammenstellen|z"
 
-#: lib/ui/stdcontext.inc:412
+#: lib/ui/stdcontext.inc:416
 msgid "Fullscreen Mode"
 msgstr "Vollbildmodus"
 
-#: lib/ui/stdcontext.inc:413
+#: lib/ui/stdcontext.inc:417
 msgid "Close Current View"
 msgstr "Aktuelle Ansicht schließen"
 
-#: lib/ui/stdcontext.inc:421
+#: lib/ui/stdcontext.inc:425
 msgid "Anything|A"
 msgstr "Beliebige Sequenz (mit Leerzeichen)|S"
 
-#: lib/ui/stdcontext.inc:422
+#: lib/ui/stdcontext.inc:426
 msgid "Anything Non-Empty|o"
 msgstr "Beliebige Sequenz (ohne Leerzeichen)|o"
 
-#: lib/ui/stdcontext.inc:423
+#: lib/ui/stdcontext.inc:427
 msgid "Any Word|W"
 msgstr "Beliebiges Wort (ohne Ziffern)|W"
 
-#: lib/ui/stdcontext.inc:424
+#: lib/ui/stdcontext.inc:428
 msgid "Any Number|N"
 msgstr "Beliebige Ziffer|Z"
 
-#: lib/ui/stdcontext.inc:425
+#: lib/ui/stdcontext.inc:429
 msgid "User Defined|U"
 msgstr "Benutzerdefiniert|u"
 
-#: lib/ui/stdcontext.inc:434 lib/ui/stdmenus.inc:269
+#: lib/ui/stdcontext.inc:438 lib/ui/stdmenus.inc:269
 msgid "Append Argument"
 msgstr "Argument hinzufügen"
 
-#: lib/ui/stdcontext.inc:435 lib/ui/stdmenus.inc:270
+#: lib/ui/stdcontext.inc:439 lib/ui/stdmenus.inc:270
 msgid "Remove Last Argument"
 msgstr "Letztes Argument entfernen"
 
-#: lib/ui/stdcontext.inc:437
+#: lib/ui/stdcontext.inc:441
 msgid "Make First Non-Optional Into Optional Argument"
 msgstr "Das erste nicht-optionale Argument in ein optionales ändern"
 
-#: lib/ui/stdcontext.inc:438
+#: lib/ui/stdcontext.inc:442
 msgid "Make Last Optional Into Non-Optional Argument"
 msgstr "Das letzte optionale Argument in ein nicht-optionales ändern"
 
-#: lib/ui/stdcontext.inc:439 lib/ui/stdmenus.inc:274
+#: lib/ui/stdcontext.inc:443 lib/ui/stdmenus.inc:274
 msgid "Insert Optional Argument"
 msgstr "Optionales Argument einfügen"
 
-#: lib/ui/stdcontext.inc:440 lib/ui/stdmenus.inc:275
+#: lib/ui/stdcontext.inc:444 lib/ui/stdmenus.inc:275
 msgid "Remove Optional Argument"
 msgstr "Optionales Argument entfernen"
 
-#: lib/ui/stdcontext.inc:442 lib/ui/stdmenus.inc:277
+#: lib/ui/stdcontext.inc:446 lib/ui/stdmenus.inc:277
 msgid "Append Argument Eating From the Right"
 msgstr "Argument von rechts hinzufügen"
 
-#: lib/ui/stdcontext.inc:443 lib/ui/stdmenus.inc:278
+#: lib/ui/stdcontext.inc:447 lib/ui/stdmenus.inc:278
 msgid "Append Optional Argument Eating From the Right"
 msgstr "Optionales Argument von rechts hinzufügen"
 
-#: lib/ui/stdcontext.inc:444 lib/ui/stdmenus.inc:279
+#: lib/ui/stdcontext.inc:448 lib/ui/stdmenus.inc:279
 msgid "Remove Last Argument Spitting Out to the Right"
 msgstr "Letztes Argument rechts entfernen"
 
-#: lib/ui/stdcontext.inc:453
+#: lib/ui/stdcontext.inc:457
 msgid "Reload|R"
 msgstr "Neu laden|u"
 
-#: lib/ui/stdcontext.inc:455 lib/ui/stdcontext.inc:467
-#: lib/ui/stdcontext.inc:575
+#: lib/ui/stdcontext.inc:459 lib/ui/stdcontext.inc:471
+#: lib/ui/stdcontext.inc:579
 msgid "Edit Externally...|x"
 msgstr "Datei extern bearbeiten...|x"
 
-#: lib/ui/stdcontext.inc:475 lib/ui/stdmenus.inc:224
+#: lib/ui/stdcontext.inc:479 lib/ui/stdmenus.inc:224
 msgid "Top|T"
 msgstr "Oben|O"
 
-#: lib/ui/stdcontext.inc:476 lib/ui/stdmenus.inc:226
+#: lib/ui/stdcontext.inc:480 lib/ui/stdmenus.inc:226
 msgid "Bottom|B"
 msgstr "Unten|U"
 
-#: lib/ui/stdcontext.inc:477 lib/ui/stdmenus.inc:220
+#: lib/ui/stdcontext.inc:481 lib/ui/stdmenus.inc:220
 msgid "Left|L"
 msgstr "Links|L"
 
-#: lib/ui/stdcontext.inc:478 lib/ui/stdmenus.inc:222
+#: lib/ui/stdcontext.inc:482 lib/ui/stdmenus.inc:222
 msgid "Right|R"
 msgstr "Rechts|R"
 
-#: lib/ui/stdcontext.inc:479
+#: lib/ui/stdcontext.inc:483
 msgid "Reset Formal Defaults|F"
 msgstr "Auf formalen Standard zurücksetzen|f"
 
-#: lib/ui/stdcontext.inc:483
+#: lib/ui/stdcontext.inc:487
 msgid "Left|f"
 msgstr "Links|L"
 
-#: lib/ui/stdcontext.inc:484 lib/ui/stdmenus.inc:221
+#: lib/ui/stdcontext.inc:488 lib/ui/stdmenus.inc:221
 msgid "Center|C"
 msgstr "Zentriert|Z"
 
-#: lib/ui/stdcontext.inc:485
+#: lib/ui/stdcontext.inc:489
 msgid "Right|h"
 msgstr "Rechts|R"
 
-#: lib/ui/stdcontext.inc:486
+#: lib/ui/stdcontext.inc:490
 msgid "Decimal"
 msgstr "Dezimal"
 
-#: lib/ui/stdcontext.inc:494
+#: lib/ui/stdcontext.inc:498
 msgid "Multicolumn|u"
 msgstr "Mehrfachspalte|h"
 
-#: lib/ui/stdcontext.inc:495
+#: lib/ui/stdcontext.inc:499
 msgid "Multirow|w"
 msgstr "Mehrfachzeile|f"
 
-#: lib/ui/stdcontext.inc:497
+#: lib/ui/stdcontext.inc:501
 msgid "Append Row|A"
 msgstr "Zeile anfügen|a"
 
-#: lib/ui/stdcontext.inc:498 lib/ui/stdmenus.inc:229
+#: lib/ui/stdcontext.inc:502 lib/ui/stdmenus.inc:229
 msgid "Delete Row|D"
 msgstr "Zeile löschen|ö"
 
-#: lib/ui/stdcontext.inc:499 lib/ui/stdmenus.inc:230
+#: lib/ui/stdcontext.inc:503 lib/ui/stdmenus.inc:230
 msgid "Copy Row|o"
 msgstr "Zeile kopieren|k"
 
-#: lib/ui/stdcontext.inc:500 lib/ui/stdmenus.inc:231
+#: lib/ui/stdcontext.inc:504 lib/ui/stdmenus.inc:231
 msgid "Move Row Up"
 msgstr "Zeile nach oben verschieben"
 
-#: lib/ui/stdcontext.inc:501 lib/ui/stdmenus.inc:232
+#: lib/ui/stdcontext.inc:505 lib/ui/stdmenus.inc:232
 msgid "Move Row Down"
 msgstr "Zeile nach unten verschieben"
 
-#: lib/ui/stdcontext.inc:503
+#: lib/ui/stdcontext.inc:507
 msgid "Append Column|p"
 msgstr "Spalte anfügen|S"
 
-#: lib/ui/stdcontext.inc:504 lib/ui/stdmenus.inc:236
+#: lib/ui/stdcontext.inc:508 lib/ui/stdmenus.inc:236
 msgid "Delete Column|e"
 msgstr "Spalte löschen|p"
 
-#: lib/ui/stdcontext.inc:505
+#: lib/ui/stdcontext.inc:509
 msgid "Copy Column|y"
 msgstr "Spalte kopieren|t"
 
-#: lib/ui/stdcontext.inc:506 lib/ui/stdmenus.inc:238
+#: lib/ui/stdcontext.inc:510 lib/ui/stdmenus.inc:238
 msgid "Move Column Right|v"
 msgstr "Spalte nach rechts verschieben"
 
-#: lib/ui/stdcontext.inc:507 lib/ui/stdmenus.inc:239
+#: lib/ui/stdcontext.inc:511 lib/ui/stdmenus.inc:239
 msgid "Move Column Left"
 msgstr "Spalte nach links verschieben"
 
-#: lib/ui/stdcontext.inc:511 lib/ui/stdmenus.inc:203
+#: lib/ui/stdcontext.inc:515 lib/ui/stdmenus.inc:203
 msgid "Multi-page Table|g"
 msgstr "Mehrseitige Tabelle|t"
 
-#: lib/ui/stdcontext.inc:512
+#: lib/ui/stdcontext.inc:516
 msgid "Formal Style|m"
 msgstr "Formaler Stil|m"
 
-#: lib/ui/stdcontext.inc:514
+#: lib/ui/stdcontext.inc:518
 msgid "Borders|d"
 msgstr "Rahmenlinien|R"
 
-#: lib/ui/stdcontext.inc:515
+#: lib/ui/stdcontext.inc:519
 msgid "Alignment|i"
 msgstr "Ausrichtung|s"
 
-#: lib/ui/stdcontext.inc:516
+#: lib/ui/stdcontext.inc:520
 msgid "Columns/Rows|C"
 msgstr "Zeilen/Spalten|Z"
 
-#: lib/ui/stdcontext.inc:528
+#: lib/ui/stdcontext.inc:532
 msgid "Transform Field to Static Text|T"
 msgstr "Textfeld in statischen Text umwandeln|T"
 
-#: lib/ui/stdcontext.inc:529
+#: lib/ui/stdcontext.inc:533
 msgid "Copy Text|o"
 msgstr "Text kopieren|o"
 
-#: lib/ui/stdcontext.inc:538 lib/ui/stdcontext.inc:562
+#: lib/ui/stdcontext.inc:542 lib/ui/stdcontext.inc:566
 msgid "Activate Branch|A"
 msgstr "Aktiviere Zweig|A"
 
-#: lib/ui/stdcontext.inc:539 lib/ui/stdcontext.inc:563
+#: lib/ui/stdcontext.inc:543 lib/ui/stdcontext.inc:567
 msgid "Deactivate Branch|e"
 msgstr "Deaktiviere Zweig|Z"
 
-#: lib/ui/stdcontext.inc:540
+#: lib/ui/stdcontext.inc:544
 msgid "Activate Branch in Master|M"
 msgstr "Aktiviere Zweig im Hauptdokument|H"
 
-#: lib/ui/stdcontext.inc:541
+#: lib/ui/stdcontext.inc:545
 msgid "Deactivate Branch in Master|v"
 msgstr "Deaktiviere Zweig im Hauptdokument|v"
 
-#: lib/ui/stdcontext.inc:542
+#: lib/ui/stdcontext.inc:546
 msgid "Invert Inset|I"
 msgstr "Einfügung umkehren|u"
 
-#: lib/ui/stdcontext.inc:543
+#: lib/ui/stdcontext.inc:547
 msgid "Add Unknown Branch|w"
 msgstr "Unbekannten Zweig hinzufügen|w"
 
-#: lib/ui/stdcontext.inc:552
+#: lib/ui/stdcontext.inc:556
 msgid "Insert Reference at Cursor Position|I"
 msgstr "Verweis an der Cursor-Position einfügen|V"
 
-#: lib/ui/stdcontext.inc:593 lib/ui/stdcontext.inc:602
-#: lib/ui/stdcontext.inc:611 lib/ui/stdcontext.inc:629
-#: lib/ui/stdcontext.inc:757
+#: lib/ui/stdcontext.inc:597 lib/ui/stdcontext.inc:606
+#: lib/ui/stdcontext.inc:615 lib/ui/stdcontext.inc:633
+#: lib/ui/stdcontext.inc:765
 msgid "Insert Cross-Reference to this Item|C"
 msgstr "Querverweis zu diesem Eintrag einfügen|Q"
 
-#: lib/ui/stdcontext.inc:652
+#: lib/ui/stdcontext.inc:660
 msgid "Insert Copy at Cursor Position|I"
 msgstr "Kopie an der Cursor-Position einfügen|K"
 
-#: lib/ui/stdcontext.inc:664
+#: lib/ui/stdcontext.inc:672
 msgid "Index All Occurrences of this Word|W"
 msgstr "Alle Vorkommen dieses Worts indexieren|V"
 
-#: lib/ui/stdcontext.inc:666
+#: lib/ui/stdcontext.inc:674
 msgid "Single Page (No Page Range)|P"
 msgstr "Einzelseite (kein Seitenbereich)|z"
 
-#: lib/ui/stdcontext.inc:667
+#: lib/ui/stdcontext.inc:675
 msgid "Start Page Range|t"
 msgstr "Seitenbereich beginnen|b"
 
-#: lib/ui/stdcontext.inc:668
+#: lib/ui/stdcontext.inc:676
 msgid "End Page Range|E"
 msgstr "Seitenbereich beenden|d"
 
-#: lib/ui/stdcontext.inc:670
+#: lib/ui/stdcontext.inc:678
 msgid "No Page Formatting|N"
 msgstr "Normaler Seitenverweis|m"
 
-#: lib/ui/stdcontext.inc:671
+#: lib/ui/stdcontext.inc:679
 msgid "Bold Page Formatting|B"
 msgstr "Fetter Seitenverweis|t"
 
-#: lib/ui/stdcontext.inc:672
+#: lib/ui/stdcontext.inc:680
 msgid "Italic Page Formatting|I"
 msgstr "Kursiver Seitenverweis|K"
 
-#: lib/ui/stdcontext.inc:673
+#: lib/ui/stdcontext.inc:681
 msgid "Emphasized Page Formatting|z"
 msgstr "Hervorgehobener Seitenverweis|g"
 
-#: lib/ui/stdcontext.inc:674
+#: lib/ui/stdcontext.inc:682
 msgid "Custom Page Formatting...|u"
 msgstr "Benutzerdefinierter Seitenverweis...|i"
 
-#: lib/ui/stdcontext.inc:678
+#: lib/ui/stdcontext.inc:686
 msgid "Insert Subentry|n"
 msgstr "Untereintrag einfügen|n"
 
-#: lib/ui/stdcontext.inc:679
+#: lib/ui/stdcontext.inc:687
 msgid "Insert Sortkey|k"
 msgstr "Sortierschlüssel einfügen|r"
 
-#: lib/ui/stdcontext.inc:680
+#: lib/ui/stdcontext.inc:688
 msgid "Insert See Reference|cf"
 msgstr "\"Siehe\"-Verweis einfügen|w"
 
-#: lib/ui/stdcontext.inc:681
+#: lib/ui/stdcontext.inc:689
 msgid "Insert See also Reference|a"
 msgstr "\"Siehe-auch\"-Verweis einfügen|c"
 
-#: lib/ui/stdcontext.inc:689 lib/ui/stdmenus.inc:534
+#: lib/ui/stdcontext.inc:697 lib/ui/stdmenus.inc:534
 msgid "See|e"
 msgstr "Siehe|S"
 
-#: lib/ui/stdcontext.inc:690 lib/ui/stdmenus.inc:535
+#: lib/ui/stdcontext.inc:698 lib/ui/stdmenus.inc:535
 msgid "See also|a"
 msgstr "Siehe auch|a"
 
-#: lib/ui/stdcontext.inc:699
+#: lib/ui/stdcontext.inc:707
 msgid "All Indexes|A"
 msgstr "Alle Indexe|A"
 
-#: lib/ui/stdcontext.inc:702
+#: lib/ui/stdcontext.inc:710
 msgid "Subindex|b"
 msgstr "Unterindex|t"
 
-#: lib/ui/stdcontext.inc:730 lib/ui/stdmenus.inc:587
+#: lib/ui/stdcontext.inc:738 lib/ui/stdmenus.inc:587
 msgid "Reject Change|R"
 msgstr "Änderung ablehnen|b"
 
-#: lib/ui/stdcontext.inc:750
+#: lib/ui/stdcontext.inc:758
 msgid "Promote Section|P"
 msgstr "Verschachtelungstiefe des Abschnitts verringern|r"
 
-#: lib/ui/stdcontext.inc:751
+#: lib/ui/stdcontext.inc:759
 msgid "Demote Section|D"
 msgstr "Verschachtelungstiefe des Abschnitts erhöhen|s"
 
-#: lib/ui/stdcontext.inc:753
+#: lib/ui/stdcontext.inc:761
 msgid "Move Section Down|w"
 msgstr "Abschnitt nach unten verschieben|n"
 
-#: lib/ui/stdcontext.inc:755
+#: lib/ui/stdcontext.inc:763
 msgid "Select Section|S"
 msgstr "Abschnitt auswählen|h"
 
-#: lib/ui/stdcontext.inc:765
+#: lib/ui/stdcontext.inc:773
 msgid "Wrap by Preview|y"
 msgstr "Eingebettete Vorschau|r"
 
-#: lib/ui/stdcontext.inc:776
+#: lib/ui/stdcontext.inc:784
 msgid "Open Target...|O"
 msgstr "Verweisziel öffnen...|ö"
 
-#: lib/ui/stdcontext.inc:792 lib/ui/stdmenus.inc:363
+#: lib/ui/stdcontext.inc:800 lib/ui/stdmenus.inc:363
 msgid "Lock Toolbars|L"
 msgstr "Verankere die Werkzeugleisten|V"
 
-#: lib/ui/stdcontext.inc:794 lib/ui/stdmenus.inc:365
+#: lib/ui/stdcontext.inc:802 lib/ui/stdmenus.inc:365
 msgid "Small-sized Icons"
 msgstr "Kleine Symbole"
 
-#: lib/ui/stdcontext.inc:795 lib/ui/stdmenus.inc:366
+#: lib/ui/stdcontext.inc:803 lib/ui/stdmenus.inc:366
 msgid "Normal-sized Icons"
 msgstr "Normalgroße Symbole"
 
-#: lib/ui/stdcontext.inc:796 lib/ui/stdmenus.inc:367
+#: lib/ui/stdcontext.inc:804 lib/ui/stdmenus.inc:367
 msgid "Big-sized Icons"
 msgstr "Große Symbole"
 
-#: lib/ui/stdcontext.inc:797 lib/ui/stdmenus.inc:368
+#: lib/ui/stdcontext.inc:805 lib/ui/stdmenus.inc:368
 msgid "Huge-sized Icons"
 msgstr "Riesige Symbole"
 
-#: lib/ui/stdcontext.inc:798 lib/ui/stdmenus.inc:369
+#: lib/ui/stdcontext.inc:806 lib/ui/stdmenus.inc:369
 msgid "Giant-sized Icons"
 msgstr "Gigantische Symbole"
 
-#: lib/ui/stdcontext.inc:812
+#: lib/ui/stdcontext.inc:820
 msgid "Zoom Level|Z"
 msgstr "Vergrößerungsfaktor|f"
 
-#: lib/ui/stdcontext.inc:813
+#: lib/ui/stdcontext.inc:821
 msgid "Zoom Slider|S"
 msgstr "Schieberegler|r"
 
-#: lib/ui/stdcontext.inc:815
+#: lib/ui/stdcontext.inc:823
 msgid "Word Count|W"
 msgstr "Wortzählung|W"
 
-#: lib/ui/stdcontext.inc:816
+#: lib/ui/stdcontext.inc:824
 msgid "Character Count|C"
 msgstr "Zeichenzählung|Z"
 
-#: lib/ui/stdcontext.inc:817
+#: lib/ui/stdcontext.inc:825
 msgid "Character Count (No Blanks)|h"
 msgstr "Zeichenzählung (ohne Leerzeichen)|o"
 
-#: lib/ui/stdcontext.inc:818
+#: lib/ui/stdcontext.inc:826
 msgid "Start Statistics Relative to Current Count|R"
 msgstr "Zählung relativ zum aktuellen Wert starten|v"
 
-#: lib/ui/stdcontext.inc:819
+#: lib/ui/stdcontext.inc:827
 msgid "Reset to Absolute Statistics Count|A"
 msgstr "Zur absoluten Zählung zurückkehren|a"
 
@@ -31699,7 +31711,7 @@ msgid "Big operators"
 msgstr "Große Operatoren"
 
 #: lib/ui/stdtoolbars.inc:228 lib/ui/stdtoolbars.inc:705
-#: src/frontends/qt/GuiDocument.cpp:5512
+#: src/frontends/qt/GuiDocument.cpp:5499
 msgid "Miscellaneous"
 msgstr "Verschiedenes"
 
@@ -37418,12 +37430,12 @@ msgstr "Fehler bei der Ansicht der Ausgabedatei."
 
 #: src/Buffer.cpp:3528 src/frontends/qt/GuiView.cpp:3146
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
-#: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
+#: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:630
 msgid "Invalid filename"
 msgstr "Ungültiger Dateiname"
 
 #: src/Buffer.cpp:3529 src/insets/ExternalSupport.cpp:401
-#: src/insets/InsetGraphics.cpp:695 src/insets/InsetInclude.cpp:609
+#: src/insets/InsetGraphics.cpp:695 src/insets/InsetInclude.cpp:631
 msgid ""
 "The following filename will cause troubles when running the exported file "
 "through LaTeX: "
@@ -37432,12 +37444,12 @@ msgstr ""
 "exportierten Datei ausgeführt wird: "
 
 #: src/Buffer.cpp:3534 src/insets/ExternalSupport.cpp:406
-#: src/insets/InsetGraphics.cpp:702 src/insets/InsetInclude.cpp:613
+#: src/insets/InsetGraphics.cpp:702 src/insets/InsetInclude.cpp:635
 msgid "Problematic filename for DVI"
 msgstr "Problematischer Dateiname für DVI"
 
 #: src/Buffer.cpp:3535 src/insets/ExternalSupport.cpp:407
-#: src/insets/InsetGraphics.cpp:703 src/insets/InsetInclude.cpp:614
+#: src/insets/InsetGraphics.cpp:703 src/insets/InsetInclude.cpp:636
 msgid ""
 "The following filename can cause troubles when running the exported file "
 "through LaTeX and opening the resulting DVI: "
@@ -37809,7 +37821,7 @@ msgid "Document class not available"
 msgstr "Die Dokumentklasse ist nicht verfügbar"
 
 #: src/BufferParams.cpp:2144 src/BufferParams.cpp:2308
-#: src/BufferParams.cpp:2857 src/Encoding.cpp:264 src/Paragraph.cpp:3214
+#: src/BufferParams.cpp:2859 src/Encoding.cpp:264 src/Paragraph.cpp:3214
 #: src/frontends/qt/LaTeXHighlighter.cpp:178
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
@@ -37820,7 +37832,7 @@ msgid "LyX Warning: "
 msgstr "LyX-Warnung: "
 
 #: src/BufferParams.cpp:2145 src/BufferParams.cpp:2309
-#: src/BufferParams.cpp:2858 src/Encoding.cpp:265 src/Paragraph.cpp:3215
+#: src/BufferParams.cpp:2860 src/Encoding.cpp:265 src/Paragraph.cpp:3215
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
@@ -37873,7 +37885,7 @@ msgstr ""
 "Wählen Sie eine passende Kodierung (bspw. utf8)\n"
 "oder ändern Sie den LaTeX-Code im Vorspann."
 
-#: src/BufferParams.cpp:2823
+#: src/BufferParams.cpp:2825
 #, c-format
 msgid ""
 "A layout definition sets the catcode of '@' to 12 ('other') in a context "
@@ -37884,15 +37896,15 @@ msgstr ""
 "gegebenen Kontext sollte er aber 11 (,letter`) bleiben:\n"
 "%1$sBitte beheben oder melden Sie dies!"
 
-#: src/BufferParams.cpp:2827
+#: src/BufferParams.cpp:2829
 msgid "Catcode mismatch"
 msgstr "Unerwarteter Kategoriencode"
 
-#: src/BufferParams.cpp:2871
+#: src/BufferParams.cpp:2873
 msgid "Uncodable character in user preamble"
 msgstr "Unkodierbares Zeichen im Benutzervorspann"
 
-#: src/BufferParams.cpp:2873
+#: src/BufferParams.cpp:2875
 #, c-format
 msgid ""
 "The user preamble of your document contains glyphs that are unknown in the "
@@ -37910,7 +37922,7 @@ msgstr ""
 "Wählen Sie eine passende Kodierung (bspw. utf8)\n"
 "oder ändern Sie den LaTeX-Code im Vorspann."
 
-#: src/BufferParams.cpp:3216
+#: src/BufferParams.cpp:3218
 #, c-format
 msgid ""
 "The layout file:\n"
@@ -37925,11 +37937,11 @@ msgstr ""
 "Formaten wird benutzt werden. LyX wird nicht in der Lage sein eine korrekte\n"
 "Ausgabe zu erzeugen."
 
-#: src/BufferParams.cpp:3222
+#: src/BufferParams.cpp:3224
 msgid "Document class not found"
 msgstr "Dokumentklasse nicht gefunden"
 
-#: src/BufferParams.cpp:3229
+#: src/BufferParams.cpp:3231
 #, c-format
 msgid ""
 "Due to some error in it, the layout file:\n"
@@ -37944,23 +37956,23 @@ msgstr ""
 "korrekte\n"
 "Ausgabe erzeugen können."
 
-#: src/BufferParams.cpp:3235 src/BufferView.cpp:1552 src/BufferView.cpp:1584
+#: src/BufferParams.cpp:3237 src/BufferView.cpp:1552 src/BufferView.cpp:1584
 msgid "Could not load class"
 msgstr "Konnte Klasse nicht laden"
 
-#: src/BufferParams.cpp:3281
+#: src/BufferParams.cpp:3283
 msgid "Error reading internal layout information"
 msgstr "Fehler beim Einlesen interner Format-Informationen"
 
-#: src/BufferParams.cpp:3282 src/TextClass.cpp:2111 src/TextClass.cpp:2144
+#: src/BufferParams.cpp:3284 src/TextClass.cpp:2111 src/TextClass.cpp:2144
 msgid "Read Error"
 msgstr "Lesefehler"
 
-#: src/BufferParams.cpp:4472
+#: src/BufferParams.cpp:4474
 msgid "No bibliography processor found!"
 msgstr "Kein Literaturverzeichnis-Prozessor gefunden!"
 
-#: src/BufferParams.cpp:4474
+#: src/BufferParams.cpp:4476
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -37974,11 +37986,11 @@ msgstr ""
 "Literaturverweise erzeugt werden.\n"
 "Bitte reparieren Sie Ihr System!"
 
-#: src/BufferParams.cpp:4482
+#: src/BufferParams.cpp:4484
 msgid "Requested bibliography processor not found!"
 msgstr "Verlangter Literaturverzeichnis-Prozessor nicht gefunden!"
 
-#: src/BufferParams.cpp:4484
+#: src/BufferParams.cpp:4486
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -38855,11 +38867,11 @@ msgstr ""
 "konvertieren.\n"
 "Definieren Sie einen Konverter in den Einstellungen."
 
-#: src/Converter.cpp:603 src/frontends/qt/GuiDocument.cpp:2223
+#: src/Converter.cpp:603 src/frontends/qt/GuiDocument.cpp:2220
 msgid "Pygments driver command not found!"
 msgstr "Pygments-Treiberbefehl nicht gefunden!"
 
-#: src/Converter.cpp:604 src/frontends/qt/GuiDocument.cpp:2224
+#: src/Converter.cpp:604 src/frontends/qt/GuiDocument.cpp:2221
 msgid ""
 "The driver command necessary to use the minted package\n"
 "(pygmentize) has not been found. Make sure you have\n"
@@ -39135,17 +39147,17 @@ msgid "Number %1$s"
 msgstr "Nummer %1$s"
 
 #: src/FontInfo.cpp:43 src/frontends/qt/GuiCharacter.cpp:116
-#: src/frontends/qt/GuiDocument.cpp:5223 src/frontends/qt/GuiListings.cpp:160
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiListings.cpp:160
 msgid "Roman"
 msgstr "Serifenschrift"
 
 #: src/FontInfo.cpp:43 src/frontends/qt/GuiCharacter.cpp:117
-#: src/frontends/qt/GuiDocument.cpp:5223 src/frontends/qt/GuiListings.cpp:160
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiListings.cpp:160
 msgid "Sans Serif"
 msgstr "Serifenlos"
 
 #: src/FontInfo.cpp:43 src/frontends/qt/GuiCharacter.cpp:118
-#: src/frontends/qt/GuiDocument.cpp:5223 src/frontends/qt/GuiListings.cpp:160
+#: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiListings.cpp:160
 msgid "Typewriter"
 msgstr "Schreibmaschine"
 
@@ -40777,7 +40789,7 @@ msgstr ""
 msgid "Error reading cite engine %1$s\n"
 msgstr "Fehler beim Lesen der Zitierformatdatei %1$s\n"
 
-#: src/TocBackend.cpp:69 src/insets/InsetInclude.cpp:1381
+#: src/TocBackend.cpp:69 src/insets/InsetInclude.cpp:1403
 msgid "MISSING: "
 msgstr "NICHT VORHANDEN:"
 
@@ -41262,8 +41274,8 @@ msgstr ""
 "Eingabetaste)"
 
 #: src/frontends/qt/FloatPlacement.cpp:182
-#: src/frontends/qt/GuiDocument.cpp:1198 src/frontends/qt/GuiDocument.cpp:2949
-#: src/frontends/qt/GuiDocument.cpp:2976
+#: src/frontends/qt/GuiDocument.cpp:1198 src/frontends/qt/GuiDocument.cpp:2946
+#: src/frontends/qt/GuiDocument.cpp:2973
 msgid "Class Default"
 msgstr "Klassenvoreinstellungen"
 
@@ -41745,7 +41757,7 @@ msgstr "alle Literaturverzeichnisse"
 
 #: src/frontends/qt/GuiBibtex.cpp:646 src/frontends/qt/GuiBibtex.cpp:656
 #: src/frontends/qt/GuiCompare.cpp:165 src/frontends/qt/GuiCompare.cpp:169
-#: src/frontends/qt/GuiDocument.cpp:3120 src/frontends/qt/GuiExternal.cpp:685
+#: src/frontends/qt/GuiDocument.cpp:3117 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
 #: src/frontends/qt/GuiView.cpp:3046 src/frontends/qt/GuiView.cpp:3110
@@ -41841,8 +41853,8 @@ msgid "Filename Suffix"
 msgstr "Erweitere Dateinamen"
 
 #: src/frontends/qt/GuiBranches.cpp:136 src/frontends/qt/GuiBranches.cpp:151
-#: src/frontends/qt/GuiDocument.cpp:899 src/frontends/qt/GuiDocument.cpp:3567
-#: src/frontends/qt/GuiDocument.cpp:4984
+#: src/frontends/qt/GuiDocument.cpp:899 src/frontends/qt/GuiDocument.cpp:3564
+#: src/frontends/qt/GuiDocument.cpp:4981
 #: src/frontends/qt/GuiProgressView.cpp:145
 #: src/frontends/qt/GuiProgressView.cpp:159
 #: src/frontends/qt/GuiProgressView.cpp:181
@@ -41850,8 +41862,8 @@ msgid "Yes"
 msgstr "Ja"
 
 #: src/frontends/qt/GuiBranches.cpp:136 src/frontends/qt/GuiBranches.cpp:151
-#: src/frontends/qt/GuiDocument.cpp:900 src/frontends/qt/GuiDocument.cpp:3566
-#: src/frontends/qt/GuiDocument.cpp:4251 src/frontends/qt/GuiDocument.cpp:4983
+#: src/frontends/qt/GuiDocument.cpp:900 src/frontends/qt/GuiDocument.cpp:3563
+#: src/frontends/qt/GuiDocument.cpp:4252 src/frontends/qt/GuiDocument.cpp:4980
 #: src/frontends/qt/GuiProgressView.cpp:111
 #: src/frontends/qt/GuiProgressView.cpp:144
 #: src/frontends/qt/GuiProgressView.cpp:181
@@ -41880,7 +41892,7 @@ msgstr ""
 msgid "&Merge"
 msgstr "&Zusammenführen"
 
-#: src/frontends/qt/GuiBranches.cpp:276 src/frontends/qt/GuiDocument.cpp:5744
+#: src/frontends/qt/GuiBranches.cpp:276 src/frontends/qt/GuiDocument.cpp:5731
 #: src/frontends/qt/GuiIndices.cpp:245
 msgid "Renaming failed"
 msgstr "Umbenennung fehlgeschlagen"
@@ -42343,7 +42355,7 @@ msgstr ""
 "Lädt das Paket ,,inputenc`` nicht. Die Kodierung wird zwar, falls nötig, "
 "angepasst, aber es werden keine entsprechenden LaTeX-Makros ausgegeben."
 
-#: src/frontends/qt/GuiDocument.cpp:1107 src/frontends/qt/GuiDocument.cpp:2948
+#: src/frontends/qt/GuiDocument.cpp:1107 src/frontends/qt/GuiDocument.cpp:2945
 #: src/frontends/qt/GuiPrefs.cpp:708 src/frontends/qt/GuiPrefs.cpp:736
 #: src/frontends/qt/GuiPrefs.cpp:3276
 msgid "Automatic"
@@ -42608,7 +42620,7 @@ msgstr "Refstyle und Varioref"
 msgid "Zref-clever and zref-vario"
 msgstr "Zref-Clever und Zref-Vario"
 
-#: src/frontends/qt/GuiDocument.cpp:1734 src/frontends/qt/GuiDocument.cpp:3099
+#: src/frontends/qt/GuiDocument.cpp:1734 src/frontends/qt/GuiDocument.cpp:3096
 #, c-format
 msgid "%1$s [Class '%2$s']"
 msgstr "%1$s [Klasse '%2$s']"
@@ -42626,7 +42638,7 @@ msgstr ""
 msgid "All avail. modules"
 msgstr "Alle verf. Module"
 
-#: src/frontends/qt/GuiDocument.cpp:1893 src/frontends/qt/GuiDocument.cpp:2209
+#: src/frontends/qt/GuiDocument.cpp:1893 src/frontends/qt/GuiDocument.cpp:2206
 msgid "Input listings parameters below. Enter ? for a list of parameters."
 msgstr ""
 "Geben Sie unten Listing-Parameter ein. Geben Sie '?' für eine Liste gültiger "
@@ -42636,8 +42648,8 @@ msgstr ""
 msgid "Document Class"
 msgstr "Dokumentklasse"
 
-#: src/frontends/qt/GuiDocument.cpp:1903 src/frontends/qt/GuiDocument.cpp:3667
-#: src/frontends/qt/GuiDocument.cpp:5210
+#: src/frontends/qt/GuiDocument.cpp:1903 src/frontends/qt/GuiDocument.cpp:3664
+#: src/frontends/qt/GuiDocument.cpp:5197
 msgid "Local Layout"
 msgstr "Lokales Format"
 
@@ -42672,8 +42684,8 @@ msgstr "Auflistungszeichen"
 # , c-format
 # , c-format
 #: src/frontends/qt/GuiDocument.cpp:1936 src/frontends/qt/GuiDocument.cpp:1984
-#: src/frontends/qt/GuiDocument.cpp:3148 src/frontends/qt/GuiDocument.cpp:3451
-#: src/frontends/qt/GuiDocument.cpp:5175
+#: src/frontends/qt/GuiDocument.cpp:3145 src/frontends/qt/GuiDocument.cpp:3448
+#: src/frontends/qt/GuiDocument.cpp:5162
 msgid "Unapplied changes"
 msgstr "Nicht übernommene Änderungen"
 
@@ -42685,8 +42697,8 @@ msgstr ""
 "Einige Änderungen im Dokument wurden noch nicht angewendet.\n"
 "Möchten Sie diese vor dem Schließen anwenden oder sie verwerfen?"
 
-#: src/frontends/qt/GuiDocument.cpp:1939 src/frontends/qt/GuiDocument.cpp:3151
-#: src/frontends/qt/GuiDocument.cpp:3454 src/frontends/qt/GuiDocument.cpp:5178
+#: src/frontends/qt/GuiDocument.cpp:1939 src/frontends/qt/GuiDocument.cpp:3148
+#: src/frontends/qt/GuiDocument.cpp:3451 src/frontends/qt/GuiDocument.cpp:5165
 msgid "&Apply"
 msgstr "&Anwenden"
 
@@ -42719,27 +42731,15 @@ msgstr "&Rechts:"
 msgid "&Left:"
 msgstr "&Links:"
 
-#: src/frontends/qt/GuiDocument.cpp:2176
-msgid "All children selected!"
-msgstr "Alle Unterdokumente ausgewählt!"
-
-#: src/frontends/qt/GuiDocument.cpp:2177
-msgid ""
-"If not at least one child is excluded, this will be reset to 'Include all "
-"children' after application."
-msgstr ""
-"Wenn nicht zumindest ein Unterdokument ausgeschlossen ist, wird dies nach "
-"der Anwendung auf ,Alle Unterdokumente enbinden` zurückgesetzt."
-
-#: src/frontends/qt/GuiDocument.cpp:2443
+#: src/frontends/qt/GuiDocument.cpp:2440
 msgid "Default margins"
 msgstr "Standardränder"
 
-#: src/frontends/qt/GuiDocument.cpp:2443
+#: src/frontends/qt/GuiDocument.cpp:2440
 msgid "Package defaults"
 msgstr "Paketvoreinstellung"
 
-#: src/frontends/qt/GuiDocument.cpp:2446
+#: src/frontends/qt/GuiDocument.cpp:2443
 msgid ""
 "If no value is given, the defaults as set by the class, a package or the "
 "preamble are used."
@@ -42747,7 +42747,7 @@ msgstr ""
 "Wenn kein Wert angegeben wird, werden die Voreinstellungen der Klasse, eines "
 "Pakets oder des Vorspanns verwendet."
 
-#: src/frontends/qt/GuiDocument.cpp:2447
+#: src/frontends/qt/GuiDocument.cpp:2444
 msgid ""
 "If no value is given, the defaults as set by the geometry package or a "
 "package/class overriding geometry's defaults are used."
@@ -42756,51 +42756,51 @@ msgstr ""
 "Pakets oder eines Pakets bzw. der Klasse verwendet, falls diese die Geometry-"
 "Voreinstellungen überschreiben."
 
-#: src/frontends/qt/GuiDocument.cpp:2635
+#: src/frontends/qt/GuiDocument.cpp:2632
 msgid "Direct (No inputenc)"
 msgstr "Direkt (ohne inputenc)"
 
-#: src/frontends/qt/GuiDocument.cpp:2637
+#: src/frontends/qt/GuiDocument.cpp:2634
 msgid "Direct (XeTeX/LuaTeX)"
 msgstr "Direkt (XeTeX/LuaTeX)"
 
-#: src/frontends/qt/GuiDocument.cpp:2813 src/frontends/qt/GuiDocument.cpp:4634
-#: src/frontends/qt/GuiDocument.cpp:4645 src/frontends/qt/GuiDocument.cpp:4656
-#: src/frontends/qt/GuiDocument.cpp:4668
+#: src/frontends/qt/GuiDocument.cpp:2810 src/frontends/qt/GuiDocument.cpp:4635
+#: src/frontends/qt/GuiDocument.cpp:4646 src/frontends/qt/GuiDocument.cpp:4657
+#: src/frontends/qt/GuiDocument.cpp:4669
 msgid " (not installed)"
 msgstr " (nicht installiert)"
 
-#: src/frontends/qt/GuiDocument.cpp:2878 src/frontends/qt/GuiDocument.cpp:2881
-#: src/frontends/qt/GuiDocument.cpp:2884 src/frontends/qt/GuiDocument.cpp:2916
-#: src/frontends/qt/GuiDocument.cpp:2927 src/frontends/qt/GuiDocument.cpp:2938
+#: src/frontends/qt/GuiDocument.cpp:2875 src/frontends/qt/GuiDocument.cpp:2878
+#: src/frontends/qt/GuiDocument.cpp:2881 src/frontends/qt/GuiDocument.cpp:2913
+#: src/frontends/qt/GuiDocument.cpp:2924 src/frontends/qt/GuiDocument.cpp:2935
 msgid "Default font (as set by class)"
 msgstr "Standardschrift (wie von der Dokumentklasse festgelegt)"
 
-#: src/frontends/qt/GuiDocument.cpp:2886
+#: src/frontends/qt/GuiDocument.cpp:2883
 msgid "Non-TeX Fonts Default"
 msgstr "Voreinstellung Nicht-TeX Schriften"
 
-#: src/frontends/qt/GuiDocument.cpp:2888
+#: src/frontends/qt/GuiDocument.cpp:2885
 msgid " (not available)"
 msgstr " (nicht verfügbar)"
 
-#: src/frontends/qt/GuiDocument.cpp:2889
+#: src/frontends/qt/GuiDocument.cpp:2886
 msgid "Class Default (TeX Fonts)"
 msgstr "Klassenvoreinstellungen (TeX-Schriften)"
 
-#: src/frontends/qt/GuiDocument.cpp:3051
+#: src/frontends/qt/GuiDocument.cpp:3048
 msgid "Lay&outs"
 msgstr "F&ormatdateien"
 
-#: src/frontends/qt/GuiDocument.cpp:3053
+#: src/frontends/qt/GuiDocument.cpp:3050
 msgid "LyX Layout (*.layout)"
 msgstr "LyX-Formatdatei (*.layout)"
 
-#: src/frontends/qt/GuiDocument.cpp:3055 src/frontends/qt/GuiDocument.cpp:3064
+#: src/frontends/qt/GuiDocument.cpp:3052 src/frontends/qt/GuiDocument.cpp:3061
 msgid "Local layout file"
 msgstr "Lokale Formatdatei"
 
-#: src/frontends/qt/GuiDocument.cpp:3065
+#: src/frontends/qt/GuiDocument.cpp:3062
 msgid ""
 "The layout file you have selected is a local layout\n"
 "file, not one in the system or user directory.\n"
@@ -42813,28 +42813,28 @@ msgstr ""
 "kann, müssen Sie sicherstellen, dass die Formatdatei\n"
 "nicht verschoben wird."
 
-#: src/frontends/qt/GuiDocument.cpp:3069
+#: src/frontends/qt/GuiDocument.cpp:3066
 msgid "&Set Layout"
 msgstr "&Layout übernehmen"
 
-#: src/frontends/qt/GuiDocument.cpp:3083
+#: src/frontends/qt/GuiDocument.cpp:3080
 msgid "Unable to read local layout file."
 msgstr "Lokale Formatdatei kann nicht gelesen werden."
 
-#: src/frontends/qt/GuiDocument.cpp:3100
+#: src/frontends/qt/GuiDocument.cpp:3097
 msgid "This is a local layout file."
 msgstr "Dies ist eine lokale Formatdatei."
 
-#: src/frontends/qt/GuiDocument.cpp:3114
+#: src/frontends/qt/GuiDocument.cpp:3111
 msgid "Select master document"
 msgstr "Hauptdokument wählen"
 
-#: src/frontends/qt/GuiDocument.cpp:3118
+#: src/frontends/qt/GuiDocument.cpp:3115
 msgid "LyX Files (*.lyx)"
 msgstr "LyX-Dokumente (*.lyx)"
 
-#: src/frontends/qt/GuiDocument.cpp:3149 src/frontends/qt/GuiDocument.cpp:3452
-#: src/frontends/qt/GuiDocument.cpp:5176
+#: src/frontends/qt/GuiDocument.cpp:3146 src/frontends/qt/GuiDocument.cpp:3449
+#: src/frontends/qt/GuiDocument.cpp:5163
 msgid ""
 "Some changes in the dialog were not yet applied.\n"
 "If you do not apply now, they will be lost after this action."
@@ -42843,85 +42843,85 @@ msgstr ""
 "Wenn Sie sie jetzt nicht anwenden, werden sie nach dieser\n"
 "Aktion verlorengehen."
 
-#: src/frontends/qt/GuiDocument.cpp:3151 src/frontends/qt/GuiDocument.cpp:3454
-#: src/frontends/qt/GuiDocument.cpp:5178
+#: src/frontends/qt/GuiDocument.cpp:3148 src/frontends/qt/GuiDocument.cpp:3451
+#: src/frontends/qt/GuiDocument.cpp:5165
 msgid "&Dismiss"
 msgstr "&Ablehnen"
 
-#: src/frontends/qt/GuiDocument.cpp:3162 src/frontends/qt/GuiDocument.cpp:5186
+#: src/frontends/qt/GuiDocument.cpp:3159 src/frontends/qt/GuiDocument.cpp:5173
 msgid "Unable to set document class."
 msgstr "Kann Dokumentklasse nicht einstellen."
 
-#: src/frontends/qt/GuiDocument.cpp:3333
+#: src/frontends/qt/GuiDocument.cpp:3330
 msgid "Basic numerical"
 msgstr "Einfach nummerisch"
 
-#: src/frontends/qt/GuiDocument.cpp:3336
+#: src/frontends/qt/GuiDocument.cpp:3333
 msgid "Author-year"
 msgstr "Autor-Jahr"
 
-#: src/frontends/qt/GuiDocument.cpp:3339
+#: src/frontends/qt/GuiDocument.cpp:3336
 msgid "Author-number"
 msgstr "Autor-Nummer"
 
-#: src/frontends/qt/GuiDocument.cpp:3342
+#: src/frontends/qt/GuiDocument.cpp:3339
 msgid "Notes and Bibliography"
 msgstr "Fuß-/Endnoten und Literaturverzeichnis"
 
-#: src/frontends/qt/GuiDocument.cpp:3376
+#: src/frontends/qt/GuiDocument.cpp:3373
 #, c-format
 msgid "%1$s and %2$s"
 msgstr "%1$s und %2$s"
 
-#: src/frontends/qt/GuiDocument.cpp:3383
+#: src/frontends/qt/GuiDocument.cpp:3380
 #, c-format
 msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
-#: src/frontends/qt/GuiDocument.cpp:3388
+#: src/frontends/qt/GuiDocument.cpp:3385
 #, c-format
 msgid "%1$s, %2$s, and %3$s"
 msgstr "%1$s, %2$s und %3$s"
 
-#: src/frontends/qt/GuiDocument.cpp:3402
+#: src/frontends/qt/GuiDocument.cpp:3399
 #, c-format
 msgid "%1$s (unavailable)"
 msgstr "%1$s (nicht verfügbar)"
 
-#: src/frontends/qt/GuiDocument.cpp:3504
+#: src/frontends/qt/GuiDocument.cpp:3501
 msgid "Module provided by document class."
 msgstr "Von der Dokumentklasse bereitgestelltes Modul."
 
-#: src/frontends/qt/GuiDocument.cpp:3512
+#: src/frontends/qt/GuiDocument.cpp:3509
 #, c-format
 msgid "<p><b>Category:</b> %1$s.</p>"
 msgstr "<p><b>Kategorie:</b> %1$s.</p>"
 
-#: src/frontends/qt/GuiDocument.cpp:3522
+#: src/frontends/qt/GuiDocument.cpp:3519
 #, c-format
 msgid "<p><b>Package(s) required:</b> %1$s.</p>"
 msgstr "<p><b>Benötigte Pakete:</b> %1$s.</p>"
 
-#: src/frontends/qt/GuiDocument.cpp:3528
+#: src/frontends/qt/GuiDocument.cpp:3525
 msgid "or"
 msgstr "oder"
 
-#: src/frontends/qt/GuiDocument.cpp:3531
+#: src/frontends/qt/GuiDocument.cpp:3528
 #, c-format
 msgid "<p><b>Modules required:</b> %1$s.</p>"
 msgstr "<p><b>Benötigte Module:</b> %1$s.</p>"
 
-#: src/frontends/qt/GuiDocument.cpp:3540
+#: src/frontends/qt/GuiDocument.cpp:3537
 #, c-format
 msgid "<p><b>Modules excluded:</b> %1$s.</p>"
 msgstr "<p><b>Ausgeschlossene Module:</b> %1$s.</p>"
 
-#: src/frontends/qt/GuiDocument.cpp:3545
+#: src/frontends/qt/GuiDocument.cpp:3542
 #, c-format
 msgid "<p><b>Filename:</b> <tt>%1$s.module</tt>.</p>"
 msgstr "<p><b>Dateiname:</b> <tt>%1$s.module</tt>.</p>"
 
-#: src/frontends/qt/GuiDocument.cpp:3550
+#: src/frontends/qt/GuiDocument.cpp:3547
 msgid ""
 "<p><font color=red><b>WARNING: Some required packages are unavailable!</b></"
 "font></p>"
@@ -42929,72 +42929,72 @@ msgstr ""
 "<p><font color=red><b>WARNUNG: Einige benötigte Pakete sind nicht verfügbar!"
 "</b></font></p>"
 
-#: src/frontends/qt/GuiDocument.cpp:4253
+#: src/frontends/qt/GuiDocument.cpp:4254
 msgid "per part"
 msgstr "pro Teil"
 
-#: src/frontends/qt/GuiDocument.cpp:4255
+#: src/frontends/qt/GuiDocument.cpp:4256
 msgid "per chapter"
 msgstr "pro Kapitel"
 
-#: src/frontends/qt/GuiDocument.cpp:4257
+#: src/frontends/qt/GuiDocument.cpp:4258
 msgid "per section"
 msgstr "pro Abschnitt"
 
-#: src/frontends/qt/GuiDocument.cpp:4259
+#: src/frontends/qt/GuiDocument.cpp:4260
 msgid "per subsection"
 msgstr "pro Unterabschnitt"
 
-#: src/frontends/qt/GuiDocument.cpp:4260
+#: src/frontends/qt/GuiDocument.cpp:4261
 msgid "per child document"
 msgstr "pro Unterdokument"
 
-#: src/frontends/qt/GuiDocument.cpp:4287
+#: src/frontends/qt/GuiDocument.cpp:4288
 #, c-format
 msgid "%1$s (not available)"
 msgstr "%1$s (nicht verfügbar)"
 
-#: src/frontends/qt/GuiDocument.cpp:4555
+#: src/frontends/qt/GuiDocument.cpp:4556
 msgid "[No options predefined]"
 msgstr "[Keine Optionen vordefiniert]"
 
-#: src/frontends/qt/GuiDocument.cpp:4635 src/frontends/qt/GuiDocument.cpp:4646
-#: src/frontends/qt/GuiDocument.cpp:4657
+#: src/frontends/qt/GuiDocument.cpp:4636 src/frontends/qt/GuiDocument.cpp:4647
+#: src/frontends/qt/GuiDocument.cpp:4658
 msgid "Uninstalled used fonts"
 msgstr "Nicht installierte verwendete Schriften"
 
-#: src/frontends/qt/GuiDocument.cpp:4636 src/frontends/qt/GuiDocument.cpp:4647
-#: src/frontends/qt/GuiDocument.cpp:4658
+#: src/frontends/qt/GuiDocument.cpp:4637 src/frontends/qt/GuiDocument.cpp:4648
+#: src/frontends/qt/GuiDocument.cpp:4659
 msgid "This font is not installed and won't be used in output"
 msgstr ""
 "Diese Schriftart ist nicht installiert. Sie wird in der Ausgabe ignoriert."
 
-#: src/frontends/qt/GuiDocument.cpp:4833
+#: src/frontends/qt/GuiDocument.cpp:4834
 msgid "C&ustomize Hyperref Options"
 msgstr "H&yperref-Optionen anpassen"
 
-#: src/frontends/qt/GuiDocument.cpp:4835
+#: src/frontends/qt/GuiDocument.cpp:4836
 msgid "&Use Hyperref Support"
 msgstr "Hyperref-Unterstützung &verwenden"
 
-#: src/frontends/qt/GuiDocument.cpp:5198
+#: src/frontends/qt/GuiDocument.cpp:5185
 msgid "Can't set layout!"
 msgstr "Kann Format nicht verwenden!"
 
-#: src/frontends/qt/GuiDocument.cpp:5199
+#: src/frontends/qt/GuiDocument.cpp:5186
 #, c-format
 msgid "Unable to set layout for ID: %1$s"
 msgstr "Kann Format für ID '%1$s' nicht verwenden"
 
-#: src/frontends/qt/GuiDocument.cpp:5278
+#: src/frontends/qt/GuiDocument.cpp:5265
 msgid "Not Found"
 msgstr "Nicht gefunden"
 
-#: src/frontends/qt/GuiDocument.cpp:5340
+#: src/frontends/qt/GuiDocument.cpp:5327
 msgid "Assigned master does not include this file"
 msgstr "Zugewiesenes Hauptdokument bettet diese Datei nicht ein"
 
-#: src/frontends/qt/GuiDocument.cpp:5341
+#: src/frontends/qt/GuiDocument.cpp:5328
 #, c-format
 msgid ""
 "You must include this file in the document\n"
@@ -43005,11 +43005,11 @@ msgstr ""
 "'%1$s' einbetten, sonst bleibt die\n"
 "vorgenommene Zuordnung des Hauptdokuments wirkungslos."
 
-#: src/frontends/qt/GuiDocument.cpp:5345
+#: src/frontends/qt/GuiDocument.cpp:5332
 msgid "Could not load master"
 msgstr "Konnte das Hauptdokument nicht laden"
 
-#: src/frontends/qt/GuiDocument.cpp:5346
+#: src/frontends/qt/GuiDocument.cpp:5333
 #, c-format
 msgid ""
 "The master document '%1$s'\n"
@@ -43018,41 +43018,41 @@ msgstr ""
 "Das Hauptdokument '%1$s'\n"
 "konnte nicht geladen werden."
 
-#: src/frontends/qt/GuiDocument.cpp:5509
+#: src/frontends/qt/GuiDocument.cpp:5496
 msgid "%1 (missing req.)"
 msgstr "%1 (fehlende Vor.)"
 
-#: src/frontends/qt/GuiDocument.cpp:5521
+#: src/frontends/qt/GuiDocument.cpp:5508
 msgid "personal module"
 msgstr "persönliches Modul"
 
-#: src/frontends/qt/GuiDocument.cpp:5521
+#: src/frontends/qt/GuiDocument.cpp:5508
 msgid "distributed module"
 msgstr "mitgeliefertes Modul"
 
-#: src/frontends/qt/GuiDocument.cpp:5522
+#: src/frontends/qt/GuiDocument.cpp:5509
 msgid "<b>Module name:</b> <i>%1</i> (%2)"
 msgstr "<b>Modulname:</b> <i>%1</i> (%2)"
 
-#: src/frontends/qt/GuiDocument.cpp:5528
+#: src/frontends/qt/GuiDocument.cpp:5515
 msgid "<b>Note:</b> Some requirements for this module are missing!"
 msgstr ""
 "<b>Achtung:</b> Einige Voraussetzungen für dieses Modul sind nicht gegeben!"
 
-#: src/frontends/qt/GuiDocument.cpp:5675
+#: src/frontends/qt/GuiDocument.cpp:5662
 msgid "Color naming failed"
 msgstr "Farb-Umbenennung fehlgeschlagen"
 
-#: src/frontends/qt/GuiDocument.cpp:5676
+#: src/frontends/qt/GuiDocument.cpp:5663
 #, c-format
 msgid "The color name `%1$s' is already taken."
 msgstr "Der Farbname %1$s ist bereits vergeben."
 
-#: src/frontends/qt/GuiDocument.cpp:5737
+#: src/frontends/qt/GuiDocument.cpp:5724
 msgid "Enter new color name"
 msgstr "Geben den Namen der neuen Farbe ein"
 
-#: src/frontends/qt/GuiDocument.cpp:5745
+#: src/frontends/qt/GuiDocument.cpp:5732
 msgid ""
 "The color could not be renamed since the new name consists of non-ASCII "
 "characters or blanks."
@@ -43603,7 +43603,7 @@ msgstr ""
 "Die möglichen Schlüssel finden Sie in der Vorschlagsliste. Ausgegeben wird "
 "der aktuelle Wert dieses Schlüssels."
 
-#: src/frontends/qt/GuiInfo.cpp:255 src/insets/InsetInclude.cpp:432
+#: src/frontends/qt/GuiInfo.cpp:255 src/insets/InsetInclude.cpp:454
 msgid "Unknown"
 msgstr "Unbekannt"
 
@@ -46548,7 +46548,7 @@ msgstr "FEHLER: Nicht existierender Gleitobjekt-Typ!"
 msgid "LyX cannot generate a list of %1$s"
 msgstr "LyX kann keine Liste mit %1$s erzeugen"
 
-#: src/insets/InsetGraphics.cpp:564 src/insets/InsetInclude.cpp:794
+#: src/insets/InsetGraphics.cpp:564 src/insets/InsetInclude.cpp:816
 #, c-format
 msgid ""
 "Could not copy the file\n"
@@ -46619,15 +46619,15 @@ msgstr "sonstiger Typus"
 msgid "Hyperlink (%1$s) to %2$s"
 msgstr "Hyperlink (%1$s) zum Ziel %2$s"
 
-#: src/insets/InsetInclude.cpp:408
+#: src/insets/InsetInclude.cpp:430
 msgid "MISSING:"
 msgstr "NICHT VORHANDEN:"
 
-#: src/insets/InsetInclude.cpp:426
+#: src/insets/InsetInclude.cpp:448
 msgid "Include (excluded)"
 msgstr "Include (ausgeschlossen)"
 
-#: src/insets/InsetInclude.cpp:531
+#: src/insets/InsetInclude.cpp:553
 #, c-format
 msgid ""
 "The file\n"
@@ -46640,15 +46640,15 @@ msgstr ""
 "hat versucht, sich selbst einzubinden.\n"
 "Bitte beheben Sie dies, damit die Dokumenteinbindung richtig funktioniert!"
 
-#: src/insets/InsetInclude.cpp:533
+#: src/insets/InsetInclude.cpp:555
 msgid "Recursive Include"
 msgstr "Rekursive Einbindung"
 
-#: src/insets/InsetInclude.cpp:547
+#: src/insets/InsetInclude.cpp:569
 msgid "No file name specified"
 msgstr "Kein Dateiname angegeben"
 
-#: src/insets/InsetInclude.cpp:548
+#: src/insets/InsetInclude.cpp:570
 msgid ""
 "An included file name is empty.\n"
 "Ignoring Inclusion"
@@ -46656,11 +46656,11 @@ msgstr ""
 "Der Dateiname einer eingebetteten Datei ist leer! Die Einbettung wird "
 "ignoriert."
 
-#: src/insets/InsetInclude.cpp:555
+#: src/insets/InsetInclude.cpp:577
 msgid "Included file not found"
 msgstr "Eingebettete Datei nicht gefunden"
 
-#: src/insets/InsetInclude.cpp:556
+#: src/insets/InsetInclude.cpp:578
 #, c-format
 msgid ""
 "The included file\n"
@@ -46671,12 +46671,12 @@ msgstr ""
 "'%1$s'\n"
 "wurde nicht gefunden. Die Einbettung wird ignoriert."
 
-#: src/insets/InsetInclude.cpp:571
+#: src/insets/InsetInclude.cpp:593
 #, c-format
 msgid "[INCLUDED FILE %1$s DELETED!]"
 msgstr "[EINGEBUNDENE DATEI %1$s GELÖSCHT!]"
 
-#: src/insets/InsetInclude.cpp:808
+#: src/insets/InsetInclude.cpp:830
 #, c-format
 msgid ""
 "Could not load included file\n"
@@ -46686,12 +46686,12 @@ msgstr ""
 "Die eingebettete Datei ,%1$s` kann nicht geladen werden.\n"
 "Bitte prüfen Sie, ob diese Datei existiert."
 
-#: src/insets/InsetInclude.cpp:812 src/insets/InsetInclude.cpp:920
-#: src/insets/InsetInclude.cpp:946
+#: src/insets/InsetInclude.cpp:834 src/insets/InsetInclude.cpp:942
+#: src/insets/InsetInclude.cpp:968
 msgid "Error: "
 msgstr "Fehler "
 
-#: src/insets/InsetInclude.cpp:824
+#: src/insets/InsetInclude.cpp:846
 #, c-format
 msgid ""
 "Included file `%1$s'\n"
@@ -46702,11 +46702,11 @@ msgstr ""
 "hat die Textklasse ,%2$s`,\n"
 "während die Hauptdatei die Textklasse ,%3$s` hat."
 
-#: src/insets/InsetInclude.cpp:830
+#: src/insets/InsetInclude.cpp:852
 msgid "Different textclasses"
 msgstr "Unterschiedliche Textklassen"
 
-#: src/insets/InsetInclude.cpp:836
+#: src/insets/InsetInclude.cpp:858
 #, c-format
 msgid ""
 "Included file `%1$s'\n"
@@ -46717,11 +46717,11 @@ msgstr ""
 "hat folgende Einstellung für ,Keine TeX-Schriften verwenden`: ,%2$s`,\n"
 "während die Hauptdatei diese Einstellung hat: ,%3$s`."
 
-#: src/insets/InsetInclude.cpp:842
+#: src/insets/InsetInclude.cpp:864
 msgid "Different use-non-TeX-fonts settings"
 msgstr "Verschiedene Einstellungen für die Verwendung von TeX-Schriften"
 
-#: src/insets/InsetInclude.cpp:846
+#: src/insets/InsetInclude.cpp:868
 #, c-format
 msgid ""
 "Included file `%1$s'\n"
@@ -46732,11 +46732,11 @@ msgstr ""
 "verwendet die Eingabekodierung ,%2$s` [%3$s],\n"
 "während die Hauptdatei die Eingabekodierung ,%4$s` [%5$s] verwendet."
 
-#: src/insets/InsetInclude.cpp:854
+#: src/insets/InsetInclude.cpp:876
 msgid "Different LaTeX input encodings"
 msgstr "Unterschiedliche LaTe&X-Eingabekodierungen"
 
-#: src/insets/InsetInclude.cpp:869
+#: src/insets/InsetInclude.cpp:891
 #, c-format
 msgid ""
 "Included file `%1$s'\n"
@@ -46747,11 +46747,11 @@ msgstr ""
 "benutzt Modul ,%2$s`,\n"
 "das nicht in der Hauptdatei benutzt wird."
 
-#: src/insets/InsetInclude.cpp:873
+#: src/insets/InsetInclude.cpp:895
 msgid "Module not found"
 msgstr "Modul nicht gefunden"
 
-#: src/insets/InsetInclude.cpp:912 src/insets/InsetInclude.cpp:939
+#: src/insets/InsetInclude.cpp:934 src/insets/InsetInclude.cpp:961
 #, c-format
 msgid ""
 "Included file `%1$s' was not exported correctly.\n"
@@ -46762,11 +46762,11 @@ msgstr ""
 "wurde nicht korrekt exportiert.\n"
 "Vorsicht, die LaTeX-Ausgabe ist vermutlich lückenhaft!"
 
-#: src/insets/InsetInclude.cpp:976 src/insets/InsetInclude.cpp:1080
+#: src/insets/InsetInclude.cpp:998 src/insets/InsetInclude.cpp:1102
 msgid "Unsupported Inclusion"
 msgstr "Einbettung nicht unterstützt"
 
-#: src/insets/InsetInclude.cpp:977
+#: src/insets/InsetInclude.cpp:999
 #, c-format
 msgid ""
 "LyX does not know how to include non-LyX files when generating HTML output. "
@@ -46777,7 +46777,7 @@ msgstr ""
 "nicht unterstützt. Betroffene Datei:\n"
 "%1$s"
 
-#: src/insets/InsetInclude.cpp:1081
+#: src/insets/InsetInclude.cpp:1103
 #, c-format
 msgid ""
 "LyX does not know how to process included non-LyX files when generating "
@@ -48563,6 +48563,16 @@ msgstr ""
 #: src/support/userinfo.cpp:44
 msgid "Unknown user"
 msgstr "Unbekannter Benutzer"
+
+#~ msgid "All children selected!"
+#~ msgstr "Alle Unterdokumente ausgewählt!"
+
+#~ msgid ""
+#~ "If not at least one child is excluded, this will be reset to 'Include all "
+#~ "children' after application."
+#~ msgstr ""
+#~ "Wenn nicht zumindest ein Unterdokument ausgeschlossen ist, wird dies nach "
+#~ "der Anwendung auf ,Alle Unterdokumente enbinden` zurückgesetzt."
 
 #~ msgid "Cancelled"
 #~ msgstr "Abgebrochen"
