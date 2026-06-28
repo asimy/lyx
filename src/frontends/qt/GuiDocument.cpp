@@ -2172,6 +2172,11 @@ void GuiDocument::includeonlyClicked(QTreeWidgetItem * item, int)
 	else
 		includeonlys_.push_back(child);
 
+	if (int(includeonlys_.size()) == masterChildModule->childrenTW->topLevelItemCount())
+		Alert::warning(_("All children selected!"),
+			_("If not at least one child is excluded, "
+			  "this will be reset to 'Include all children' "
+			  "after application."));
 	updateIncludeonlys(false);
 	change_adaptor();
 }
