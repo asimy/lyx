@@ -4958,6 +4958,10 @@ void GuiDocument::updateIncludeonlyDisplay()
 {
 	if (includeonlys_.empty()) {
 		masterChildModule->includeallRB->setChecked(true);
+		// Disable "Include selected only" if there is
+		// only one to select from
+		masterChildModule->includeonlyRB->setEnabled(
+			masterChildModule->childrenTW->topLevelItemCount() > 1);
 		masterChildModule->childrenTW->setEnabled(false);
 		masterChildModule->maintainGB->setEnabled(false);
 	} else {
