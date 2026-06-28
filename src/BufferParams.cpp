@@ -2432,6 +2432,8 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 		// we do not use "auto const &" here, because incfile is modified later
 		// coverity[auto_causes_copy]
 		for (auto incfile : included_children_) {
+			if (incfile == "@none@")
+				continue;
 			FileName inc = makeAbsPath(incfile, filepath.absFileName());
 			string mangled = DocFileName(changeExtension(inc.absFileName(), ".tex")).
 					mangledFileName();

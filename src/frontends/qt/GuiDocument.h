@@ -232,7 +232,7 @@ private:
 	///
 	void updateIncludeonlyDisplay();
 	///
-	void updateIncludeonlys(bool const cleanup = true);
+	void updateIncludeonlys();
 	///
 	void updateDefaultBiblio(std::string const & style,
 				 std::string const & which = std::string());

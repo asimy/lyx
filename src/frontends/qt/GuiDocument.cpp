@@ -2169,15 +2169,12 @@ void GuiDocument::includeonlyClicked(QTreeWidgetItem * item, int)
 
 	if (isChildIncluded(child))
 		includeonlys_.remove(child);
-	else
+	else {
+		includeonlys_.remove("@none@");
 		includeonlys_.push_back(child);
+	}
 
-	if (int(includeonlys_.size()) == masterChildModule->childrenTW->topLevelItemCount())
-		Alert::warning(_("All children selected!"),
-			_("If not at least one child is excluded, "
-			  "this will be reset to 'Include all children' "
-			  "after application."));
-	updateIncludeonlys(false);
+	updateIncludeonlys();
 	change_adaptor();
 }
 
@@ -3994,9 +3991,13 @@ void GuiDocument::applyView()
 	bp_.clearIncludedChildren();
 	updateIncludeonlys();
 	if (masterChildModule->includeonlyRB->isChecked()) {
-		list<string>::const_iterator it = includeonlys_.begin();
-		for (; it != includeonlys_.end() ; ++it) {
-			bp_.addIncludedChildren(*it);
+		if (includeonlys_.empty())
+			bp_.addIncludedChildren("@none@");
+		else {
+			list<string>::const_iterator it = includeonlys_.begin();
+			for (; it != includeonlys_.end() ; ++it) {
+				bp_.addIncludedChildren(*it);
+			}
 		}
 	}
 	if (masterChildModule->maintainCRNoneRB->isChecked())
@@ -4963,10 +4964,6 @@ void GuiDocument::updateIncludeonlyDisplay()
 {
 	if (includeonlys_.empty()) {
 		masterChildModule->includeallRB->setChecked(true);
-		// Disable "Include selected only" if there is
-		// only one to select from
-		masterChildModule->includeonlyRB->setEnabled(
-			masterChildModule->childrenTW->topLevelItemCount() > 1);
 		masterChildModule->childrenTW->setEnabled(false);
 		masterChildModule->maintainGB->setEnabled(false);
 	} else {
@@ -4977,7 +4974,7 @@ void GuiDocument::updateIncludeonlyDisplay()
 }
 
 
-void GuiDocument::updateIncludeonlys(bool const cleanup)
+void GuiDocument::updateIncludeonlys()
 {
 	masterChildModule->childrenTW->clear();
 	QString const no = qt_("No");
@@ -4986,8 +4983,6 @@ void GuiDocument::updateIncludeonlys(bool const cleanup)
 	ListOfBuffers children = buffer().getChildren();
 	ListOfBuffers::const_iterator it  = children.begin();
 	ListOfBuffers::const_iterator end = children.end();
-	bool has_unincluded = false;
-	bool all_unincluded = true;
 	for (; it != end; ++it) {
 		QTreeWidgetItem * item = new QTreeWidgetItem(masterChildModule->childrenTW);
 		// FIXME Unicode
@@ -4996,15 +4991,7 @@ void GuiDocument::updateIncludeonlys(bool const cleanup)
 							from_utf8(buffer().filePath())));
 		item->setText(0, toqstr(name));
 		item->setText(1, isChildIncluded(name) ? yes : no);
-		if (!isChildIncluded(name))
-			has_unincluded = true;
-		else
-			all_unincluded = false;
 	}
-	// Both if all children are included and if none is included
-	// is equal to "include all" (i.e., omit \includeonly).
-	if (cleanup && (!has_unincluded || all_unincluded))
-		includeonlys_.clear();
 }
 
 
