@@ -398,9 +398,9 @@ void Inset::doDispatch(Cursor & cur, FuncRequest &cmd)
 		// we assume we request the settings dialog,
 		// except if we are about to select (MOUSE_MOTION that started
 		// outside the inset).
-		if ((!cur.selection() || covers(cur.bv(), cur.bv().cursor().xClickPos(),
-						cur.bv().cursor().yClickPos()))
-		    && cmd.button() == mouse_button::button1
+		if (cmd.button() == mouse_button::button1
+		    && covers(cur.bv(), cur.bv().cursor().xClickPos(),
+			      cur.bv().cursor().yClickPos())
 		    && clickable(cur.bv(), cmd.x(), cmd.y()) && hasSettings()) {
 			FuncRequest tmpcmd(LFUN_INSET_SETTINGS);
 			dispatch(cur, tmpcmd);
