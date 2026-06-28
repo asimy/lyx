@@ -280,6 +280,19 @@ void InsetInclude::doDispatch(Cursor & cur, FuncRequest & cmd)
 			cur.recordUndo();
 			InsetCommand::doDispatch(cur, cmd);
 			p = params();
+		} else if (cmd.getArg(0) == "includeonly" || cmd.getArg(0) == "addincludeonly") {
+			cur.recordUndoBufferParams();
+			buffer().params().removeIncludedChildren("@none@");
+			buffer().params().addIncludedChildren(ltrim(to_utf8(params()["filename"])));
+			cur.forceBufferUpdate();
+			break;
+		} else if (cmd.getArg(0) == "unincludeonly") {
+			cur.recordUndoBufferParams();
+			buffer().params().removeIncludedChildren(ltrim(to_utf8(params()["filename"])));
+			if (buffer().params().getIncludedChildren().empty())
+				buffer().params().addIncludedChildren("@none@");
+			cur.forceBufferUpdate();
+			break;
 		} else
 			InsetCommand::string2params(to_utf8(cmd.argument()), p);
 		if (!p.getCmdName().empty()) {
@@ -362,6 +375,15 @@ bool InsetInclude::getStatus(Cursor & cur, FuncRequest const & cmd,
 	case LFUN_INSET_MODIFY:
 		if (cmd.getArg(0) == "changetype")
 			return InsetCommand::getStatus(cur, cmd, flag);
+		else if (cmd.getArg(0) == "includeonly")
+			return type(params()) == INCLUDE
+				&& (buffer().params().getIncludedChildren().empty());
+		else if (cmd.getArg(0) == "addincludeonly")
+			return type(params()) == INCLUDE
+				&& (!isChildIncluded());
+		else if (cmd.getArg(0) == "unincludeonly")
+			return type(params()) == INCLUDE && isChildIncluded()
+				&& !buffer().params().getIncludedChildren().empty();
 		else
 			flag.setEnabled(true);
 		return true;

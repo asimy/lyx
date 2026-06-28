@@ -227,6 +227,9 @@ public:
 	///
 	void addIncludedChildren(std::string const & child)
 			{ included_children_.push_back(child); }
+	///
+	void removeIncludedChildren(std::string const & child)
+			{ included_children_.remove(child); }
 	/// Clear the list of included children
 	void clearIncludedChildren() { included_children_.clear(); }
 
