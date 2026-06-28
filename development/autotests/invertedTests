@@ -345,6 +345,8 @@ export/export/latex/languages/supported-languages_babel_non-tex_(dvi3|pdf4|pdf5)
 
 # varioref issue: should be fixed in TL26 Q4 release.
 # https://github.com/latex3/latex2e/issues/2112
+# Jürgen notes a potential workaround, which is to add the following to the preamble:
+#   \def\extrasenglish{}
 export/doc/(|de/|fr/|ja/|ru/|ar/)(EmbeddedObjects|UserGuide)_.*systemF
 export/doc/de/Additional_.*systemF
 # strangely, this one also seems to be affected by the same varioref issue.
