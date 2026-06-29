@@ -288,9 +288,24 @@ void InsetInclude::doDispatch(Cursor & cur, FuncRequest & cmd)
 			break;
 		} else if (cmd.getArg(0) == "unincludeonly") {
 			cur.recordUndoBufferParams();
-			buffer().params().removeIncludedChildren(ltrim(to_utf8(params()["filename"])));
+			if (buffer().params().getIncludedChildren().empty()) {
+				for (auto const & cb : buffer().getChildren()) {
+					string const name =
+						to_utf8(makeRelPath(from_utf8(cb->fileName().absFileName()),
+										from_utf8(buffer().filePath())));
+					if (name == ltrim(to_utf8(params()["filename"])))
+						continue;
+					buffer().params().addIncludedChildren(name);
+				}
+			} else
+				buffer().params().removeIncludedChildren(ltrim(to_utf8(params()["filename"])));
 			if (buffer().params().getIncludedChildren().empty())
 				buffer().params().addIncludedChildren("@none@");
+			cur.forceBufferUpdate();
+			break;
+		} else if (cmd.getArg(0) == "includeall") {
+			cur.recordUndoBufferParams();
+			buffer().params().clearIncludedChildren();
 			cur.forceBufferUpdate();
 			break;
 		} else
@@ -382,8 +397,10 @@ bool InsetInclude::getStatus(Cursor & cur, FuncRequest const & cmd,
 			return type(params()) == INCLUDE
 				&& (!isChildIncluded());
 		else if (cmd.getArg(0) == "unincludeonly")
-			return type(params()) == INCLUDE && isChildIncluded()
-				&& !buffer().params().getIncludedChildren().empty();
+			return type(params()) == INCLUDE && isChildIncluded();
+		else if (cmd.getArg(0) == "includeall")
+			return type(params()) == INCLUDE &&
+				!buffer().params().getIncludedChildren().empty();
 		else
 			flag.setEnabled(true);
 		return true;

@@ -342,7 +342,8 @@ Menuset
 		Separator
 		OptItem "Include this child only|u" "inset-modify includeonly"
 		OptItem "Include this child|u" "inset-modify addincludeonly"
-		OptItem "Exclude this child|u" "inset-modify unincludeonly"
+		OptItem "Exclude this child|x" "inset-modify unincludeonly"
+		OptItem "Include all children|a" "inset-modify includeall"
 	End
 
 #
@@ -649,7 +650,8 @@ Menuset
 		Separator
 		OptItem "Include this child only|u" "inset-modify includeonly"
 		OptItem "Include this child|u" "inset-modify addincludeonly"
-		OptItem "Exclude this child|u" "inset-modify unincludeonly"
+		OptItem "Exclude this child|x" "inset-modify unincludeonly"
+		OptItem "Include all children|a" "inset-modify includeall"
 	End
 
 #
