@@ -222,6 +222,25 @@ void TextMetrics::setPositionRecursive(ParagraphMetrics & pm, int position) cons
 }
 
 
+namespace {
+
+/// Set dimension of paragraph metrics and of contained flowing
+/// paragraphs.
+void setDimensionRecursive(BufferView * bv, ParagraphMetrics & pm)
+{
+	pm.setDimension();
+	for (auto const & row : pm.rows())
+		for (auto const & e : row)
+			if (e.type == Row::INSETROW && e.irow->first()) {
+				TextMetrics & instm = bv->textMetrics(e.inset->getText(0));
+				// remember dimension of the flowing paragraph.
+				setDimensionRecursive(bv, instm.parMetrics(0));
+			}
+}
+
+}
+
+
 void TextMetrics::newParMetricsDown()
 {
 	pair<pit_type, ParagraphMetrics> const & last = *par_metrics_.rbegin();
@@ -361,7 +380,7 @@ bool TextMetrics::metrics(MetricsInfo const & mi, Dimension & dim, int min_width
 		// Tell the input method about pm
 		im_->setParagraphMetrics(pm);
 		int const old_height = pm.height();
-		pm.setDimension();
+		setDimensionRecursive(bv_, pm);
 		h += pm.height();
 		changed |= old_height != pm.height();
 	}
@@ -741,7 +760,7 @@ bool TextMetrics::redoParagraph(pit_type const pit)
 	// Add proper vertical spacing to rows
 	setVerticalMetrics(pm);
 
-	pm.setDimension();
+	setDimensionRecursive(bv_, pm);
 
 	// Tell the input method about pm
 	// Note that initial value of im_ is a nullptr, since TextMetrics is
@@ -1021,7 +1040,6 @@ void TextMetrics::setRowHeight(Row & row) const
 			ParagraphMetrics & ipm = itm.parMetrics(0);
 			if (e.irow->first()) {
 				itm.setVerticalMetrics(ipm);
-				ipm.setDimension();
 				bv_->coordCache().insets().add(e.inset, ipm.dim());
 			}
 			e.dim = e.irow->dim();
