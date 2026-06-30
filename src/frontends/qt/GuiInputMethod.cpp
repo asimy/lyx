@@ -736,7 +736,10 @@ pos_type GuiInputMethod::pickNextSegFromTurnout(pos_type next_seg_pos, size_type
 				LYXERR(Debug::KEY, "Removing from preedit turnout: ["
 				        << it->start_ << ", "
 				        << it->start_ + it->length_ << ")");
-				d->seg_turnout_.erase(it);
+				for (auto it2 = d->seg_turnout_.begin();
+				     it2 != d->seg_turnout_.end(); it2++)
+					if (*it == *it2)
+						d->seg_turnout_.erase(it2);
 			}
 		}
 	}

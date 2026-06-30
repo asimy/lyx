@@ -45,6 +45,13 @@ public:
 		bool operator<(const PreeditSegment & another) const {
 			return start_ < another.start_;
 		}
+		bool operator>(const PreeditSegment & another) const {
+			return start_ > another.start_;
+		}
+		bool operator==(const PreeditSegment & another) const {
+			return start_ == another.start_ && length_ == another.length_ &&
+			        char_format_ == another.char_format_;
+		}
 	};
 
 	struct PreeditStyle {
