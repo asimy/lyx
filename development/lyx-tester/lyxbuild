@@ -103,6 +103,15 @@ function WARNINGPREFIX() {
   echo "$(ECHOPREFIX)WARNING: "
 }
 
+function if_bisect_restore_commit() {
+  if [[ "${bisect}" == "1" && "${patch_old}" == "1" ]]; then
+    echo "$(ECHOPREFIX)checking out original bisect commit, before patches..."
+    echo "CD TO: ${gitRepoDIR}"
+    cd "${gitRepoDIR}"
+    git reset --hard
+    git checkout "${hash_orig}"
+  fi
+}
 
 ARGS=$( getopt -o "j:ahr:vu:p:q:fogx" -l "jobs:,automake,help,profile:,version,user-dir:,patches-dir:,qt-build-dir:,qt5,patch-old,gcc,enable-export-tests" \
       -n "$( basename "$0" )" -- "$@" )
@@ -1093,11 +1102,6 @@ cp -r "${LYX_USER_DIR}" "${LYX_USER_DIR_NOAUTH}"
 echo "\\use_converter_needauth false" >> "${LYX_USER_DIR_NOAUTH}"/preferences
 
 cd "${gitRepoDIR}"
-if [ "${bisect}" = "1" ] && [ "${patch_old}" = "1" ]; then
-  # restore so that "git bisect good/bad" works.
-  echo "$(ECHOPREFIX)checking out original bisect commit, before patches..."
-  git reset --hard
-  git checkout "${hash_orig}"
-fi
+if_bisect_restore_commit
 
 echo "$(ECHOPREFIX)done."
