@@ -105,7 +105,7 @@ function WARNINGPREFIX() {
 
 function if_bisect_restore_commit() {
   if [[ "${bisect}" == "1" && "${patch_old}" == "1" ]]; then
-    echo "$(ECHOPREFIX)checking out original bisect commit, before patches..."
+    echo "$(ECHOPREFIX)resetting and checking out original bisect commit, before patches (so good/bad works)..."
     echo "CD TO: ${gitRepoDIR}"
     cd "${gitRepoDIR}"
     git reset --hard
@@ -998,17 +998,7 @@ make_ret=$?
 if [ "${make_ret}" != 0 ]; then
   echo "$(ERRORPREFIX)running make" >&2
   cd "${gitRepoDIR}"
-  if [ "${bisect}" = "1" ] && [ "${patch_old}" = "1" ]; then
-    # The following is helpful when we are bisecting compilation success.
-    # todo: but it might be annoying when we are not, because we might want to
-    #       cd and then manually run 'make' to see the error, but because of
-    #       this it could cause a different error.
-    #
-    # restore so that "git bisect good/bad" works.
-    echo "$(ECHOPREFIX)reseting and checking out so that good/bad works..."
-    git reset --hard
-    git checkout "${hash_orig}"
-  fi
+  if_bisect_restore_commit
   exit 1
 fi
 end_chain=$(date +%s)
