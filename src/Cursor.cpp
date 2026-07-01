@@ -2281,10 +2281,15 @@ bool Cursor::upDownInText(bool up)
 		// To next/previous row
 		// FIXME: the y position is often guessed wrongly across styles and
 		// insets, which leads to weird behaviour.
+		Cursor tmpcur(bv());
+		tmpcur.push(buffer()->inset());
+
 		if (up)
-			tm.editXY(*this, xo, yo1 - textRow().ascent() - 1);
+			bv().textMetrics(&buffer()->text()).editXY(tmpcur, xo, yo1 - textRow().ascent() - 1);
 		else
-			tm.editXY(*this, xo, yo1 + textRow().descent() + 1);
+			bv().textMetrics(&buffer()->text()).editXY(tmpcur, xo, yo1 + textRow().descent() + 1);
+		setCursor(tmpcur);
+		setCurrentFont();
 		x_target_ = old.x_target_;
 		clearSelection();
 
