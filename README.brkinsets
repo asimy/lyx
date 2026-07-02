@@ -9,15 +9,15 @@ What works:
     * setting cursor using mouse
     * displaying cursor at correct position
     * text justification
-    * up/down navigation
+    * visual cursor navigation
 
 What sort of works:
     * decoration includes label on each row (may spill on neighbors)
+    * up/down navigation (not cursor down on last row of flowing inset)
 
 What does not work:
     * selection support
     * bidi rows cursor positioning
-    * visual cursor navigation at row end
     * input methods (probably)
 
 

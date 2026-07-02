@@ -616,7 +616,7 @@ public:
 		rb.insert(rb.end(), itbeg_, itend);
 		// make sure that the RTL elements are in reverse ordering
 		rb.reverseRTL();
-		rb.endpos(rb.empty() ? rb.pos() :rb.back().endpos);
+		rb.endpos(rb.empty() ? rb.pos() : (rb.back().endpos + rb.back().trimmed));
 		setRowMargins(rb, tm_, itbeg_->pos);
 		// replace them with a single INSETROW element
 		auto begidx = itbeg_ - row.begin();

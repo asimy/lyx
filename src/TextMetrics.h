@@ -151,6 +151,8 @@ public:
 
 	///
 	void offset(int ofs) { offset_ = ofs; }
+	///
+	int offset() const { return offset_; }
 
 	///
 	int ascent() const { return dim_.asc; }
