@@ -146,7 +146,8 @@ void RowPainter::paintInsetRow(Row::Element const & e) const
 {
 	Row const * irow = e.irow.get();
 	RowPainter rpi(pi_, *e.inset->getText(0), *irow, x_, yo_);
-	rpi.paintSelection();
+	if (!pi_.selected)
+		rpi.paintSelection();
 	if (irow->first())
 		rpi.paintFirst();
 	if (irow->last())
@@ -264,14 +265,25 @@ void RowPainter::paintMisspelledMark(Row::Element const & e) const
 }
 
 
+namespace {
+
+bool isElementSelected(Row const & row, Row::Element const & e)
+{
+	return (e.pos >= row.sel_beg && e.endpos < row.sel_end)
+	    || (e.pos != e.endpos && e.pos >= row.sel_beg && e.endpos == row.sel_end
+	        && (e.endpos == row.endpos() || row.end_margin_sel))
+	    || (e.pos == e.endpos && e.pos == row.endpos() && row.end_margin_sel);
+}
+
+}
+
 void RowPainter::paintStringAndSel(Row::Element const & e) const
 {
 	// at least part of text selected?
 	bool const some_sel = (e.endpos >= row_.sel_beg && e.pos < row_.sel_end)
 		|| pi_.selected;
 	// all the text selected?
-	bool const all_sel = (e.pos >= row_.sel_beg && e.endpos < row_.sel_end)
-		|| pi_.selected;
+	bool const all_sel = isElementSelected(row_, e) || pi_.selected;
 
 	bool invert = false;
 	if (theApp() && theApp()->isInDarkMode()) {
@@ -311,8 +323,7 @@ void RowPainter::paintStringAndSel(Row::Element const & e) const
 void RowPainter::paintTextDecoration(Row::Element const & e) const
 {
 	// element selected?
-	bool const sel = (e.pos >= row_.sel_beg && e.endpos <= row_.sel_end)
-		|| pi_.selected;
+	bool const sel = isElementSelected(row_, e) || pi_.selected;
 	FontInfo copy = e.font.fontInfo();
 	if (sel || e.change.changed()) {
 		Color const col = e.change.changed() ? e.change.color()
@@ -632,8 +643,16 @@ void RowPainter::paintElement(Row::Element const & e) const
 		Changer chg =
 			changeVar(lyxrc.mark_foreign_language, e.inset->asInsetText()->markForeignLanguage());
 
+		bool const pi_selected = pi_.selected;
+		Cursor const & cur = pi_.base.bv->cursor();
+		if (cur.selection() && cur.text() == &text_
+			 && cur.normalAnchor().text() == &text_)
+			pi_.selected |= isElementSelected(row_, e);
+
 		paintInsetRow(e);
 		e.inset->drawContentsDecoration(pi_, x_, yo_, e.dim, true);
+
+		pi_.selected = pi_selected;
 		break;
 	}
 	case Row::INSETBEGIN:
@@ -714,18 +733,11 @@ void RowPainter::paintSelection() const
 	// go through row and draw from RTL boundary to RTL boundary
 	double x = xo_ + row_.left_margin;
 	for (auto const & e : row_) {
-		// These are the same tests as in paintStringAndSel, except
-		// that all_sel has an additional clause that triggers for end
-		// of paragraph markers. The clause was not used in
-		// paintStringAndSel to avoid changing the drawing color.
 		// at least part of text selected?
 		bool const some_sel = (e.endpos >= row_.sel_beg && e.pos < row_.sel_end)
 			|| pi_.selected;
 		// all the text selected?
-		bool const all_sel = (e.pos >= row_.sel_beg && e.endpos < row_.sel_end)
-		        || (e.pos >= row_.sel_beg && e.endpos == row_.sel_end
-				    && (e.endpos == row_.endpos() || row_.end_margin_sel))
-		        || pi_.selected;
+		bool const all_sel = isElementSelected(row_, e) || pi_.selected;
 
 		if (all_sel) {
 			// the 3rd argument is written like that to avoid rounding issues

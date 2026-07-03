@@ -292,6 +292,11 @@ bool Row::isMarginSelected(bool margin_begin, DocIterator const & beg,
 {
 	pos_type const sel_pos = margin_begin ? sel_beg : sel_end;
 	pos_type const margin_pos = margin_begin ? pos_ : end_;
+	int margin_flags = Inline;
+	if (!empty()) {
+		Element const & elt = margin_begin ? front() : back();
+		margin_flags = elt.row_flags;
+	}
 
 	// Is there a selection and is the chosen margin selected ?
 	if (!selection() || sel_pos != margin_pos)
@@ -304,11 +309,11 @@ bool Row::isMarginSelected(bool margin_begin, DocIterator const & beg,
 	else if (end.pos() == margin_pos)
 		// If the selection ends around the margin, it is only
 		// drawn if the cursor is after the margin.
-		return !end.boundary();
+		return !end.boundary() && beg.pos() < margin_pos && !(margin_flags & NoCursorAfter);
 	else if (beg.pos() == margin_pos)
 		// If the selection begins around the margin, it is
 		// only drawn if the cursor is before the margin.
-		return beg.boundary();
+		return (beg.boundary() || end.pos() > margin_pos);
 	else
 		return true;
 }
