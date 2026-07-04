@@ -224,7 +224,7 @@ Style Author
 	EndArgument
 	Argument post:1
 		LabelString		"Author options"
-		Tooltip			"Key-value options (comma-separated):\n  orcid=0000-0000-0000-0000\n  degree=PhD\n  role=Lead Author\n  prefix=Prof.\n  suffix=Jr.\n  style=chinese\n  deceased=true\n  collab=true\n  type=editor|collab|anon\n  twitter=handle\n  facebook=id\n  linkedin=id\n  gplus=id"
+		Tooltip			"Key-value options (comma-separated):\n  orcid=<id>\n  degree=<title>\n  role=<role>\n  prefix=<prefix>\n  suffix=<suffix>\n  style=chinese\n  deceased=true|false\n  collab=true|false\n  type=editor|collab|anon\n  twitter=handle\n  facebook=id\n  linkedin=id\n  gplus=id"
 		Mandatory		0
 	EndArgument
 	ParSkip			0.4
@@ -253,7 +253,7 @@ Style "Author Note Mark"
 	KeepEmpty		1
 	Argument 1
 		LabelString		"Author note marks"
-		Tooltip			"Integers ids of Author Notes, e.g. 1 or 1,2"
+		Tooltip			"Integers IDs of Author Notes, e.g. 1 or 1,2"
 		Mandatory		1
 		LeftDelim		"["
 		RightDelim		"]"
@@ -282,7 +282,7 @@ Style "Corresponding Author Mark"
 	KeepEmpty		1
 	Argument 1
 		LabelString		"Corresponding author mark"
-		Tooltip			"Integer ids of Corresponding Author, e.g. 1"
+		Tooltip			"Integer IDs of Corresponding Author, e.g. 1"
 		Mandatory		1
 		LeftDelim		"["
 		RightDelim		"]"
@@ -414,7 +414,7 @@ Style Affiliation
 	EndArgument
 	Argument 2
 		LabelString		"Affiliation options"
-		Tooltip			"Key-value options (comma-separated):\n  organization={World Scientific University}, addressline={Street 29}, postcode={1011 NX}, postcodesep={}, city={Amsterdam}, country={The Netherlands}"
+		Tooltip			"Key-value options (comma-separated):\n  organization={University}, addressline={Street No.}, postcode={Postcode}, postcodesep={}, city={City}, country={Country}"
 		Mandatory		1
 		AutoInsert 		1
 	EndArgument
@@ -436,7 +436,7 @@ Style Email
 	LabelString		"Email:"
 	Argument 1
 		LabelString		"Type"
-		Tooltip			"Leave empty for an email address, or enter 'url' for a URL / homepage"
+		Tooltip			"Leave empty for an email address, or enter 'url' for a URL"
 		Mandatory		0
 	EndArgument
 	Font
@@ -791,7 +791,7 @@ InsetLayout "Float:table"
 		MenuString		"Table Options|O"
 		PassThru 		1
 		IsInherited		1
-		Tooltip			"Enter key-value pairs like width=.9\linewidth,cols=4,pos=h"
+		Tooltip			"Additional table options"
 	EndArgument
 End
 
@@ -801,8 +801,8 @@ End
 # ======================================================================
 ModifyStyle Enumerate
 	Argument 1
-		LabelString   "Enumerate Options"
-		Tooltip       "Optional arguments for this list (Elsevier's cas manual end examples)"
+    		LabelString    "Mini Template"
+    		Tooltip        "Mini template for this list (see CAS manual for details)"
 		PassThru     	1
 	EndArgument
 End
