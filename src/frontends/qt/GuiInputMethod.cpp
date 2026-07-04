@@ -737,9 +737,11 @@ pos_type GuiInputMethod::pickNextSegFromTurnout(pos_type next_seg_pos, size_type
 				        << it->start_ << ", "
 				        << it->start_ + it->length_ << ")");
 				for (auto it2 = d->seg_turnout_.begin();
-				     it2 != d->seg_turnout_.end(); it2++)
+				     it2 != d->seg_turnout_.end();)
 					if (*it == *it2)
 						d->seg_turnout_.erase(it2);
+					else
+						++it2;
 			}
 		}
 	}
