@@ -1456,6 +1456,14 @@ contributors = [
                  "21 August 2007",
                  "Catalan translations of menus"),
 
+     contributor("Marco Morandini",
+                 "marco.morandini () polimi ! it",
+                 "GPL",
+                 "Re: Elsevier's cas layouts",
+                 "m=178309128927543",
+                 "3 July 2026",
+                 "Support for Elsevier CAS classes"),
+
      contributor("Stéphane Mourey",
                  "stephane.mourey () impossible-exil ! info",
                  "GPL",
