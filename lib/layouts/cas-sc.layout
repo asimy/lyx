@@ -1,0 +1,31 @@
+#% Do not delete the line below; configure depends on this
+#  \DeclareLaTeXClass[cas-sc,natbib.sty]{Elsevier CAS (Single Column)}
+#  \DeclareCategory{Articles}
+# LyX layout for the Elsevier CAS Single-Column class (cas-sc.cls v2.4).
+# Based on cas-common.sty (2024/05/04) by STM / Elsevier.
+# Authors: Marco Morandini <marco.morandini@polimi.it>, Jürgen Spitzmüller <spitz@lyx.org>
+#
+# Class options exposed via Document > Settings > Document Class > Options:
+#   Font size  : 10pt (default), 11pt, 12pt
+#   Layout     : review  (double-spaced referee copy)
+#                final   (final camera-ready layout)
+#   Blind      : singleblind | doubleblind
+#   Title box  : longmktitle  (use long title box spanning full page height)
+
+Format 118
+
+Columns			1
+Sides			1
+SecNumDepth		3
+TocDepth		3
+DefaultStyle		Standard
+
+ClassOptions
+	FontSize	10|11|12
+	Other		review|final|singleblind|doubleblind|longmktitle
+end
+
+# InTitle 1 styles are output as individual commands; \maketitle is called
+# automatically after the last InTitle paragraph (LyX default behaviour).
+
+Input ./cas-common.inc
