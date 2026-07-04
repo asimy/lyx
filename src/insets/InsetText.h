@@ -102,7 +102,8 @@ public:
 	void validate(LaTeXFeatures & features) const override;
 
 	/// return the argument(s) only
-	void getArgs(otexstream & os, OutputParams const &, bool const post = false) const;
+	void getArgs(otexstream & os, OutputParams const &, bool const post = false,
+		     bool const ignore_inherited = false) const;
 
 	/// return x,y of given position relative to the inset's baseline
 	void cursorPos(BufferView const & bv, CursorSlice const & sl,

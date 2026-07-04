@@ -45,7 +45,7 @@ InsetArgument::InsetArgument(Buffer * buf, string const & name)
     : InsetCollapsible(buf), name_(name), labelstring_(docstring()),
       font_(inherit_font), labelfont_(inherit_font), decoration_(string()),
       pass_thru_context_(false), pass_thru_local_(false), pass_thru_(false),
-      inherit_font_(true), free_spacing_(false), escape_chars_(docstring()),
+      inherit_font_(true), is_inherited_(false), free_spacing_(false), escape_chars_(docstring()),
       pass_thru_chars_(docstring()), is_toc_caption_(false), newline_cmd_(string())
 {}
 
@@ -125,6 +125,7 @@ void InsetArgument::init(Paragraph const & par)
 		newline_cmd_ = (*lait).second.newlinecmd;
 		free_spacing_ = (*lait).second.free_spacing;
 		inherit_font_ = (*lait).second.inh_font;
+		is_inherited_ = (*lait).second.is_inherited;
 		docbooktag_ = (*lait).second.docbooktag;
 		docbooktagtype_ = (*lait).second.docbooktagtype;
 		docbookattr_ = (*lait).second.docbookattr;

@@ -77,6 +77,8 @@ public:
 	///
 	bool inheritFont() const override { return inherit_font_; }
 	///
+	bool isInherited() const { return is_inherited_; }
+	///
 	bool isFreeSpacing() const override { return free_spacing_; }
 	///
 	bool isTocCaption() const { return is_toc_caption_; }
@@ -125,6 +127,8 @@ private:
 	bool pass_thru_;
 	///
 	bool inherit_font_;
+	///
+	bool is_inherited_;
 	///
 	bool free_spacing_;
 	///

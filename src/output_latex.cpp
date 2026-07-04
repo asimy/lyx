@@ -556,7 +556,7 @@ void getArgInsets(otexstream & os, OutputParams const & runparams,
 					Layout::latexarg const arg = lait->second;
 					docstring ldelim;
 					docstring rdelim;
-					if (!arg.nodelims) {
+					if (!arg.nodelims && !arg.is_inherited) {
 						ldelim = arg.mandatory ?
 							from_ascii("{") : from_ascii("[");
 						rdelim = arg.mandatory ?
@@ -661,11 +661,13 @@ namespace {
 void addArgInsets(Paragraph const & par, string const & prefix,
                  Layout::LaTeXArgMap const & latexargs,
                  map<size_t, InsetArgument const *> & ilist,
-                 vector<string> & required)
+                 vector<string> & required, bool const ignore_inherited = false)
 {
 	for (auto const & table : par.insetList()) {
 		InsetArgument const * arg = table.inset->asInsetArgument();
 		if (!arg)
+			continue;
+		if (ignore_inherited && arg->isInherited())
 			continue;
 		if (arg->name().empty()) {
 			LYXERR0("Error: Unnamed argument inset!");
@@ -743,7 +745,7 @@ void latexArgInsets(ParagraphList const & pars,
 void latexArgInsetsForParent(ParagraphList const & pars, otexstream & os,
                              OutputParams const & runparams,
                              Layout::LaTeXArgMap const & latexargs,
-                             string const & prefix)
+                             string const & prefix, bool const ignore_inherited)
 {
 	map<size_t, InsetArgument const *> ilist;
 	vector<string> required;
@@ -752,7 +754,7 @@ void latexArgInsetsForParent(ParagraphList const & pars, otexstream & os,
 		if (par.layout().hasArgs())
 			// The InsetArguments inside this paragraph refer to this paragraph
 			continue;
-		addArgInsets(par, prefix, latexargs, ilist, required);
+		addArgInsets(par, prefix, latexargs, ilist, required, ignore_inherited);
 	}
 	getArgInsets(os, runparams, latexargs, ilist, required, prefix);
 }

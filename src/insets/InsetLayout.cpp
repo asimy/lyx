@@ -1016,6 +1016,9 @@ void InsetLayout::readArgument(Lexer & lex)
 				arg.passthru = PT_FALSE;
 			else
 				arg.passthru = PT_INHERITED;
+		} else if (tok == "isinherited") {
+			lex.next();
+			arg.is_inherited = lex.getBool();
 		} else if (tok == "istoccaption") {
 			lex.next();
 			arg.is_toc_caption = lex.getBool();

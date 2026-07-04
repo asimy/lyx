@@ -1392,6 +1392,9 @@ void Layout::readArgument(Lexer & lex, bool validating)
 		} else if (tok == "istoccaption") {
 			lex.next();
 			arg.is_toc_caption = lex.getBool();
+		} else if (tok == "isinherited") {
+			lex.next();
+			arg.is_inherited = lex.getBool();
 		} else if (tok == "freespacing") {
 			lex.next();
 			arg.free_spacing = lex.getBool();

@@ -113,6 +113,7 @@ public:
 		bool is_toc_caption = false;
 		bool free_spacing = false;
 		bool inh_font = true;
+		bool is_inherited = false;
 		std::string newlinecmd;
 		/// The DocBook tag corresponding to this argument.
 		docstring docbooktag;

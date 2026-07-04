@@ -10707,6 +10707,8 @@ status collapsed
 
 \change_inserted -712698321 1781961292
 MaxLaTeXVersion
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -10719,6 +10721,8 @@ status collapsed
 
 \change_inserted -712698321 1781961309
 yyyy/mm/dd
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -24337,6 +24341,74 @@ status collapsed
 
 ] The font inside the argument is inherited from the surrounding text on screen if this parameter is 1 (which is the default).
  Otherwise the document default font is used.
+\change_inserted -712698321 1783145637
+
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted -712698321 1783145805
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1783145646
+IsInherited
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1783145638
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1783145638
+1
+\end_layout
+
+\end_inset
+
+] If this is set to 1,
+ the argument will be inherited and output by the containing inset.
+ This is used if the inset itself might add additional input to the argument via its settings (as in floats).
+ Only supported for 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1783145818
+InsetLayout
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+ arguments.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Itemize

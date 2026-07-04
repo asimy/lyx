@@ -64,7 +64,8 @@ void latexArgInsets(ParagraphList const & pars,
 void latexArgInsetsForParent(ParagraphList const & pars, otexstream & os,
                              OutputParams const & runparams,
                              Layout::LaTeXArgMap const & latexargs,
-                             std::string const & prefix = std::string());
+                             std::string const & prefix = std::string(),
+                             bool const ignore_inherited = false);
 /** Export \p paragraphs of buffer \p buf to LaTeX.
     Don't use a temporary stringstream for \p os if the final output is
     supposed to go to a file.

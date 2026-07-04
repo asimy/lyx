@@ -547,7 +547,7 @@ void InsetText::latex(otexstream & os, OutputParams const & runparams) const
 		}
 	} else {
 		if (!il.latexargs().empty())
-			getArgs(os, runparams);
+			getArgs(os, runparams, false, true);
 		if (!il.latexparam().empty())
 			os << from_utf8(il.latexparam());
 	}
@@ -952,7 +952,7 @@ void InsetText::insetAsXHTML(XMLStream & xs, OutputParams const & rp,
 
 
 void InsetText::getArgs(otexstream & os, OutputParams const & runparams_in,
-			bool const post) const
+			bool const post, bool const ignore_inherited) const
 {
 	OutputParams runparams = runparams_in;
 	runparams.local_font =
@@ -961,10 +961,12 @@ void InsetText::getArgs(otexstream & os, OutputParams const & runparams_in,
 		runparams.pass_thru = true;
 	if (post)
 		latexArgInsetsForParent(paragraphs(), os, runparams,
-		                        getLayout().postcommandargs(), "post:");
+		                        getLayout().postcommandargs(), "post:",
+		                        ignore_inherited);
 	else
 		latexArgInsetsForParent(paragraphs(), os, runparams,
-		                        getLayout().latexargs());
+		                        getLayout().latexargs(), string(),
+		                        ignore_inherited);
 }
 
 
