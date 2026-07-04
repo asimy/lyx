@@ -21,7 +21,7 @@
 # - Claim
 # - Case (by inclusion)
 
-Format 117
+Format 118
 
 Input theorems-counters-bytype.inc
 

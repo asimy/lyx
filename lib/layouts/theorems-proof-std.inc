@@ -1,6 +1,6 @@
 # Moved here by rikiheck. Original author cloudy.
 
-Format 117
+Format 118
 
 #This is just a hacked version of the AMS proof environment
 Style Proof

@@ -4,7 +4,7 @@
 # in most LyX layouts.
 
 
-Format 117
+Format 118
 Counter part
 	GuiName Part
 	LabelString          "\Roman{part}"

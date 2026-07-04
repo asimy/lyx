@@ -26,7 +26,7 @@
 # - Note
 
 
-Format 117
+Format 118
 
 OutlinerName thm "Definitions & Theorems"
 

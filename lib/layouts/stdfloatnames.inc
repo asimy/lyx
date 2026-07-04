@@ -1,6 +1,6 @@
 # This defines the names used by common Float types.
 
-Format 117
+Format 118
 
 OutlinerName table        "Tables"
 OutlinerName figure       "Figures"

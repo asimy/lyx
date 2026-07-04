@@ -2,7 +2,7 @@
 # This include files contains label definitions for a article-like numbering.
 
 
-Format 117
+Format 118
 Style Section
 	LabelType             Static
 	LabelCounter          section

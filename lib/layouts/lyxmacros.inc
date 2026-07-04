@@ -8,7 +8,7 @@
 # be removed later.
 
 
-Format 117
+Format 118
 Style LyX-Code
 	Category              MainText
 	Margin                Static
