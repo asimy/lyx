@@ -349,7 +349,9 @@ void InsetBox::latex(otexstream & os, OutputParams const & runparams) const
 	string maybeEndL;
 	bool needEndL = false;
 	if (!runparams.isFullUnicode()
-	    && runparams.local_font && runparams.local_font->isRightToLeft()) {
+	    && runparams.local_font && runparams.local_font->isRightToLeft()
+	    && (runparams.local_font->language()->lang() != "hebrew"
+	        || !LaTeXFeatures::isAvailableAtLeastFrom("babel-hebrew", 2026, 2, 16))) {
 		maybeBeginL = "\\beginL";
 		maybeEndL = "\\endL";
 	}
