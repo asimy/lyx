@@ -374,6 +374,8 @@ dist_articleexamples_DATA = \
 	examples/Articles/American_Astronomical_Society_%28AASTeX_v._6.3.1%29.lyx \
 	examples/Articles/American_Chemical_Society_%28ACS%29.lyx \
 	examples/Articles/American_Mathematical_Society_%28AMS%29.lyx \
+	examples/Articles/Elsevier_CAS_%28Double_Column%29.lyx \
+	examples/Articles/Elsevier_CAS_%28Single_Column%29.lyx \
 	examples/Articles/Springer_Nature_Journals.lyx
 
 articlechessexamplesdir = $(pkgdatadir)/examples/Articles/Chess
@@ -2965,6 +2967,9 @@ dist_layouts_DATA =\
 	layouts/chess.layout \
 	layouts/chessboard.module \
 	layouts/cl2emult.layout \
+	layouts/cas-common.inc \
+	layouts/cas-dc.layout \
+	layouts/cas-sc.layout \
 	layouts/copernicus.layout \
 	layouts/ctex-article.layout \
 	layouts/ctex-book.layout \
