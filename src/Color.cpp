@@ -500,7 +500,7 @@ string const ColorSet::get32bitHexName(ColorCode c, bool const darkmode) const
 
 string const ColorSet::get32bitHexName(string const & lyxname, bool const darkmode) const
 {
-	return getX11HexName(getFromLyXName(lyxname), darkmode);
+	return get32bitHexName(getFromLyXName(lyxname), darkmode);
 }
 
 
