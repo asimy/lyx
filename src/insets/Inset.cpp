@@ -308,12 +308,15 @@ Color Inset::getModeDependentColor(PainterInfo & pi) const
 	FontInfo font = pi.base.font;
 	bool invert = false;
 	if (theApp() && theApp()->isInDarkMode()) {
+		ColorCode cc = pi.backgroundColor(this);
 		if (font.color() == Color_none
-		    && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(pi.background_color, true))))
+		    && theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(cc, true)),
+					      argbFromHexName(lcolor.get32bitHexName("background", true))))
 			invert = true;
-		else if (pi.background_color == Color_background
+		else if (cc == Color_background
 			 && font.color() != Color_none
-			 && !theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(font.color()))))
+			 && !theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(font.color())),
+						    argbFromHexName(lcolor.get32bitHexName("background", true))))
 			invert = true;
 	}
 	Color rc = font.realColor(invert);
@@ -331,16 +334,20 @@ Color Inset::getModeDependentColor(ColorCode const fgc, ColorCode const bgc) con
 	bool darken = false;
 	if (theApp() && theApp()->isInDarkMode()) {
 		if (fgc == Color_none
-		    && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(bgc, true))))
+		    && theApp()->isLightColor(argbFromHexName(lcolor.getX11HexName(bgc, true)),
+					      argbFromHexName(lcolor.get32bitHexName("background", true))))
 			invert = true;
 		else if (bgc == Color_background
 			 && fgc != Color_none
-			 && !theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(fgc, true))))
+			 && !theApp()->isLightColor(argbFromHexName(lcolor.getX11HexName(fgc, true)),
+						    argbFromHexName(lcolor.get32bitHexName("background", true))))
 			invert = true;
 		else if (bgc != Color_background
 			 && fgc != Color_none
-			 && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(fgc, true)))
-			 && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(bgc, true))))
+			 && theApp()->isLightColor(argbFromHexName(lcolor.getX11HexName(fgc, true)),
+						   argbFromHexName(lcolor.get32bitHexName(bgc, true)))
+			 && theApp()->isLightColor(argbFromHexName(lcolor.getX11HexName(bgc, true)),
+						   argbFromHexName(lcolor.get32bitHexName("background", true))))
 			darken = true;
 	}
 	Color res = fgc;

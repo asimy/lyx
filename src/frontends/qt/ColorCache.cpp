@@ -169,20 +169,23 @@ bool ColorCache::isDarkMode() const
 }
 
 
-bool ColorCache::isLightColor(RGBColor const & rgb)
+bool ColorCache::isLightColor(ARGBColor const & fg, ARGBColor const & bg)
 {
+	// Overlay on background (necessary with transparency)
+	ARGBColor const & argb = colorOverlay(fg, bg);
+
 	// RGB to sRGB
-	double r = rgb.r / 255.0;
+	double r = argb.r / 255.0;
 	if (r <= 0.04045)
 		r = r / 12.92;
 	else
 		r = pow((r + 0.055) / 1.055, 2.4);
-	double g = rgb.g / 255.0;
+	double g = argb.g / 255.0;
 	if (g <= 0.04045)
 		g = g / 12.92;
 	else
 		g = pow((g + 0.055) / 1.055, 2.4);
-	double b = rgb.b / 255.0;
+	double b = argb.b / 255.0;
 	if (b <= 0.04045)
 		b = b / 12.92;
 	else
@@ -221,6 +224,22 @@ QPixmap ColorCache::mergePixmaps(QPixmap const *fg, QPixmap const *bg)
 	painter.drawPixmap(0, 0, *bg);
 	painter.drawPixmap(0, 0, *fg);
 	return merged;
+}
+
+
+ARGBColor ColorCache::colorOverlay(ARGBColor const & fg, ARGBColor const & bg)
+{
+	int red, green, blue, alpha;
+
+	auto fg_weight = fg.a;
+	auto bg_weight = 1 - fg.a;
+
+	red   = std::round((fg_weight * fg.r + bg_weight * bg.r) * 255);
+	green = std::round((fg_weight * fg.g + bg_weight * bg.g) * 255);
+	blue  = std::round((fg_weight*fg.b  + bg_weight * bg.b) * 255);
+	alpha = std::round((1 - (1 - fg.a) * (1 - bg.a) * 255));
+
+	return ARGBColor(red, green, blue, alpha);
 }
 
 

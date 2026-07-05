@@ -581,12 +581,14 @@ void GuiWorkArea::Private::drawCaret(QPainter & painter, int horiz_offset) const
 		&& buffer_view_->getCaretBackground() != "none"
 		&& ((guiApp->colorCache().isDarkMode()
 	            && guiApp->colorCache().isLightColor(
-			   rgbFromHexName(lcolor.getX11HexName(
-						  buffer_view_->getCaretBackground(), true))))
+			     argbFromHexName(lcolor.get32bitHexName(
+						  buffer_view_->getCaretBackground(), true)),
+			     argbFromHexName(lcolor.get32bitHexName("background", true))))
 		|| (!guiApp->colorCache().isDarkMode()
-		    && !guiApp->colorCache().isLightColor(rgbFromHexName(
-							      lcolor.getX11HexName(
-								      buffer_view_->getCaretBackground()))))))
+		    && !guiApp->colorCache().isLightColor(argbFromHexName(
+							      lcolor.get32bitHexName(
+								      buffer_view_->getCaretBackground())),
+							  argbFromHexName(lcolor.get32bitHexName("background"))))))
 			? guiApp->colorCache().get(Color_cursor_inverted)
 			: guiApp->colorCache().get(Color_cursor);
 	painter.setPen(color);

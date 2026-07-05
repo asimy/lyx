@@ -76,7 +76,7 @@ public:
 	bool getRgbColor(ColorCode col, RGBColor & rgbcol) override;
 	bool getArgbColor(ColorCode col, ARGBColor & argbcol) override;
 	bool isInDarkMode() override;
-	bool isLightColor(RGBColor const & rgb) override;
+	bool isLightColor(ARGBColor const & fg, ARGBColor const & bg) override;
 	std::string const hexName(ColorCode col) override;
 	void registerSocketCallback(int fd, SocketCallback func) override;
 	void unregisterSocketCallback(int fd) override;

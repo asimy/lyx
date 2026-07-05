@@ -3084,9 +3084,9 @@ bool GuiApplication::isInDarkMode()
 }
 
 
-bool GuiApplication::isLightColor(RGBColor const & rgb)
+bool GuiApplication::isLightColor(ARGBColor const & fg, ARGBColor const & bg)
 {
-	return colorCache().isLightColor(rgb);
+	return colorCache().isLightColor(fg, bg);
 }
 
 

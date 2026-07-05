@@ -52,7 +52,7 @@ public:
 	 * a dark one as contrast) depending on relative luminance
 	 * (cf. https://www.w3.org/TR/WCAG20/#relativeluminancedef)
 	*/
-	bool isLightColor(RGBColor const & rgb);
+	bool isLightColor(ARGBColor const & fg, ARGBColor const & bg);
 
 	/// change the undelying palette
 	void setPalette(QPalette const pal) { pal_ = pal; clear(); }
@@ -72,6 +72,9 @@ private:
 	bool initialized_;
 	///
 	QPalette pal_;
+	/// Overlay fg color on bg color
+	/// This is necessary with transparency in fg color
+	ARGBColor colorOverlay(ARGBColor const & fg, ARGBColor const & bg);
 };
 
 ///

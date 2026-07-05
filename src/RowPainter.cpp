@@ -258,12 +258,15 @@ void RowPainter::paintStringAndSel(Row::Element const & e) const
 
 	bool invert = false;
 	if (theApp() && theApp()->isInDarkMode()) {
+		ColorCode cc = pi_.backgroundColor(&pi_.base.bv->buffer().inset());
 		if (e.font.fontInfo().color() == Color_none
-		    && theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(pi_.background_color, true))))
+		    && theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(cc, true)),
+					      argbFromHexName(lcolor.get32bitHexName("background", true))))
 			invert = true;
-		else if (pi_.background_color == Color_background
+		else if (cc == Color_background
 			 && lcolor.isStaticColor(e.font.fontInfo().color())
-			 && !theApp()->isLightColor(rgbFromHexName(lcolor.getX11HexName(e.font.fontInfo().color()))))
+			 && !theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(e.font.fontInfo().color())),
+						    argbFromHexName(lcolor.get32bitHexName("background", true))))
 			invert = true;
 	}
 
