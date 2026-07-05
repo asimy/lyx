@@ -1896,7 +1896,7 @@ int TextMetrics::leftMargin(pit_type const pit, pos_type const pos, bool ignore_
 	    && !(!ignore_contents
 	         && !par.empty()
 	         && par.isInset(0)
-	         && par.getInset(0)->rowFlags() & Display)
+	         && (par.getInset(0)->rowFlags() & Display) == Display)
 	    && (!(tclass.isDefaultLayout(par.layout())
 	        || tclass.isPlainLayout(par.layout()))
 	        || buffer.params().paragraph_separation

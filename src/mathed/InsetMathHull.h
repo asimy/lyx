@@ -290,7 +290,7 @@ public:
 	///
 	int rowFlags() const override;
 	/// helper function
-	bool display() const { return rowFlags() & Display; }
+	bool display() const { return (rowFlags() & Display) == Display; }
 
 	///
 	int indent(BufferView const &) const override;
