@@ -19,6 +19,7 @@
 #include "Font.h"
 #include "InsetList.h"
 #include "Language.h"
+#include "LaTeXFeatures.h"
 #include "LyXRC.h"
 #include "OutputParams.h"
 #include "Paragraph.h"
@@ -1123,10 +1124,19 @@ void TeXOnePar(Buffer const & buf,
 				else if (outer_language->lang() == "arabic_arabi")
 					os << "\\textLR{";
 				// remaining RTL languages currently is hebrew
-				else if (par_language->rightToLeft() && !runparams.isFullUnicode())
-					os << "\\R{";
-				else
-					os << "\\L{";
+				else if (par_language->rightToLeft() && !runparams.isFullUnicode()) {
+					if (LaTeXFeatures::isAvailableAtLeastFrom("babel-hebrew", 2026, 2, 16))
+						// avoids a conflict with hyperref (#5927)
+						os << "\\RLE{";
+					else
+						os << "\\R{";
+				} else {
+					if (LaTeXFeatures::isAvailableAtLeastFrom("babel-hebrew", 2026, 2, 16))
+						// avoids a conflict with hyperref (#5927)
+						os << "\\LRE{";
+					else
+						os << "\\L{";
+				}
 				++state->LR_switch_;
 			}
 			// With CJK, the CJK tag has to be closed first (see below)

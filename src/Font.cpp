@@ -305,11 +305,25 @@ int Font::latexWriteStartChanges(otexstream & os, BufferParams const & bparams,
 				count += 9;
 			}
 			if (isRightToLeft()) {
-				os << "\\R{";
-				count += 3;
+				if (language()->lang() == "hebrew"
+				    && LaTeXFeatures::isAvailableAtLeastFrom("babel-hebrew", 2026, 2, 16)) {
+					// avoids a conflict with hyperref (#5927)
+					os << "\\RLE{";
+					count += 5;
+				} else {
+					os << "\\R{";
+					count += 3;
+				}
 			} else {
-				os << "\\L{";
-				count += 3;
+				if (base.language()->lang() == "hebrew"
+				    && LaTeXFeatures::isAvailableAtLeastFrom("babel-hebrew", 2026, 2, 16)) {
+					// avoids a conflict with hyperref (#5927)
+					os << "\\LRE{";
+					count += 5;
+				} else {
+					os << "\\L{";
+					count += 3;
+				}
 			}
 		} else if (!language()->babel().empty()) {
 			string const tmp =

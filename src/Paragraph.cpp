@@ -1129,7 +1129,12 @@ void Paragraph::Private::latexInset(BufferParams const & bparams,
 			close_brace = 1;
 		} else {
 			// babel classic
-			os << "\\L{";
+			if (running_font.language()->lang() == "hebrew"
+			    && LaTeXFeatures::isAvailableAtLeastFrom("babel-hebrew", 2026, 2, 16))
+				// avoids a conflict with hyperref (#5927)
+				os << "\\LRE{";
+			else
+				os << "\\L{";
 			if (disp_env)
 				os << safebreakln;
 			close_brace = 1;

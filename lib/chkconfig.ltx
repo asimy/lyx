@@ -128,6 +128,11 @@
 \let\chk@pr@videpackage\@pr@videpackage
 \def\@pr@videpackage[#1]{\chk@pr@videpackage[#1]\endinput}
 
+% Same idea, but for files that declare themselves via the kernel's
+% generic \ProvidesFile rather than \ProvidesPackage.
+\let\chk@providesfile\@providesfile
+\def\@providesfile#1[#2]{\chk@providesfile{#1}[#2]\endinput}
+
 % Tests whether an package is present and also adds the version to the package list
 \newcommand{\TestPackageAddVersion}[2][\default]{
    \def\default{#2}
@@ -141,6 +146,21 @@
       \protected@edef\package@version{\expandafter\@parse@version\package@@version//00\@nil}%
    }{}
    \TestItem[#1]{#2}{package}{sty}{\AddPackage[\package@version]{#2}}{}
+}
+
+% Same as \TestPackageAddVersion, but for a file that declares its
+% version via the kernel's \ProvidesFile rather than \ProvidesPackage
+% (see the \@providesfile redefinition above). #1 must be a full file
+% name including its extension.
+\newcommand{\TestFileAddVersion}[2][\default]{
+   \def\default{#2}
+   \def\package@version{}
+   \IfFileExists{#1}{%
+      \input{#1}%
+      \protected@edef\package@@version{\csname ver@#1\endcsname}%
+      \protected@edef\package@version{\expandafter\@parse@version\package@@version//00\@nil}%
+   }{}
+   \TestItem[#1]{#2}{package}{tex}{\AddPackage[\package@version]{#2}}{}
 }
 
 % Adapted from ltxcheck.tex
@@ -314,6 +334,7 @@
 \TestPackage{astron}
 \TestPackage{authordate1-4}
 \TestPackageAddVersion{babel}
+\TestFileAddVersion[hebrew.ldf]{babel-hebrew}
 \TestPackage[german-de.ldf]{babel-german3}
 \TestPackage{beamerposter}
 \TestPackage{biblatex}

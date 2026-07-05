@@ -269,6 +269,10 @@ void InsetSpecialChar::latex(otexstream & os, OutputParams const & rp) const
 		if (getLocalOrDefaultLang(rp)->lang() == "arabic_arabi"
 		    || getLocalOrDefaultLang(rp)->lang() == "farsi")
 			lswitch = "\\textLR{";
+		else if (getLocalOrDefaultLang(rp)->lang() == "hebrew"
+			 && LaTeXFeatures::isAvailableAtLeastFrom("babel-hebrew", 2026, 2, 16))
+			// avoids a conflict with hyperref (#5927)
+			lswitch = "\\LRE{";
 	}
 
 	if (sc_.need_protect && rp.moving_arg)
