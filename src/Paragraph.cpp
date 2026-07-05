@@ -1109,16 +1109,20 @@ void Paragraph::Private::latexInset(BufferParams const & bparams,
 			if (disp_env) {
 				os << "\\begin{LTR}";
 				close_env = "LTR";
-			} else {
-				if (runparams.flavor == Flavor::LuaTeX) {
-					// luabidi's \LRE needs extra grouping
-					// (possibly a LuaTeX bug)
-					os << '{';
-					close_brace = 1;
-				}
+			} else if (bparams.useBidiPackage(runparams)) {
+				// XeTeX/bidi: wrap inline insets
+				os << "\\LRE{";
+				close_brace = 1;
+			} else if (!LaTeXFeatures::isAvailableAtLeastFrom("polyglossia", 2026, 4, 18)) {
+				// LuaTeX/luabidi (polyglossia < 2.10)
+				// \LRE needs extra grouping
+				// (possibly a LuaTeX bug)
+				os << '{';
+				close_brace = 1;
 				os << "\\LRE{";
 				close_brace += 1;
 			}
+			// luabidi (polyglossia >= 2.10): inline insets are not wrapped
 		} else if (running_font.language()->lang() == "farsi"
 			 || running_font.language()->lang() == "arabic_arabi") {
 			os << "\\textLR{" << termcmd;

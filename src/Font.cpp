@@ -428,9 +428,10 @@ int Font::latexWriteStartChanges(otexstream & os, BufferParams const & bparams,
 	}
 	*/
 	// If the current language is Hebrew, Arabic, or Farsi
-	// the numbers are written Left-to-Right. ArabTeX package
-	// and bidi (polyglossia with XeTeX) reorder the number automatically
-	// but the packages used for Hebrew and Farsi (Arabi) do not.
+	// the numbers are written Left-to-Right. Unicode engines and ArabTeX
+	// reorder numbers automatically, but the packages used for Hebrew
+	// and Farsi (Arabi) in classic (pdf)latex do not. As of polyglossia
+	// 2.10, luabidi handles this automatically as well.
 	if (!bparams.useBidiPackage(runparams)
 	    && !runparams.pass_thru
 	    && bits_.number() == FONT_ON
@@ -438,8 +439,9 @@ int Font::latexWriteStartChanges(otexstream & os, BufferParams const & bparams,
 	    && (language()->lang() == "hebrew"
 		|| language()->lang() == "farsi"
 		|| language()->lang() == "arabic_arabi")) {
-		if (runparams.use_polyglossia) {
-			// LuaTeX/luabidi
+		if (runparams.use_polyglossia
+		    && !LaTeXFeatures::isAvailableAtLeastFrom("polyglossia", 2026, 4, 18)) {
+			// LuaTeX/luabidi (polyglossia < 2.10)
 			// \LR needs extra grouping
 			// (possibly a LuaTeX bug)
 			os << "{\\LR{";
@@ -606,9 +608,10 @@ int Font::latexWriteEndChanges(otexstream & os, BufferParams const & bparams,
 	}
 
 	// If the current language is Hebrew, Arabic, or Farsi
-	// the numbers are written Left-to-Right. ArabTeX package
-	// and bidi (polyglossia with XeTeX) reorder the number automatically
-	// but the packages used for Hebrew and Farsi (Arabi) do not.
+	// the numbers are written Left-to-Right. Unicode engines and ArabTeX
+	// reorder numbers automatically, but the packages used for Hebrew
+	// and Farsi (Arabi) in classic (pdf)latex do not. As of polyglossia
+	// 2.10, luabidi handles this automatically as well.
 	if (!bparams.useBidiPackage(runparams)
 	    && !runparams.pass_thru
 	    && bits_.number() == FONT_ON
@@ -616,8 +619,9 @@ int Font::latexWriteEndChanges(otexstream & os, BufferParams const & bparams,
 	    && (language()->lang() == "hebrew"
 		|| language()->lang() == "farsi"
 		|| language()->lang() == "arabic_arabi")) {
-		if (runparams.use_polyglossia) {
-			// LuaTeX/luabidi
+		if (runparams.use_polyglossia
+		    && !LaTeXFeatures::isAvailableAtLeastFrom("polyglossia", 2026, 4, 18)) {
+			// LuaTeX/luabidi (polyglossia < 2.10)
 			// luabidi's \LR needs extra grouping
 			// (possibly a LuaTeX bug)
 			os << "}}";
