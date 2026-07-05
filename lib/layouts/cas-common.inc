@@ -436,7 +436,7 @@ Style Email
 	LabelString		"Email:"
 	Argument 1
 		LabelString		"Type"
-		Tooltip			"Leave empty for an email address, or enter 'url' for a URL / homepage"
+		Tooltip			"Leave empty for an email address, or enter 'url' for a URL"
 		Mandatory		0
 	EndArgument
 	Font
