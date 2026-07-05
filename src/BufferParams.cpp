@@ -2527,14 +2527,26 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 				gs << "," << g_options;
 			// output this only if use_geometry is true
 			if (use_geometry) {
+				// In LuaTeX with RTL main language, lmargin/rmargin are
+				// reversed relative to the user's visual intent. This
+				// only matters for one-sided documents: with two-sided
+				// documents lmargin/rmargin already mean inner/outer
+				// margin, which alternates by page side regardless.
+				OutputParams const & rp = features.runparams();
+				bool const luatex_rtl = (rp.flavor == Flavor::LuaTeX
+				                         || rp.flavor == Flavor::DviLuaTeX)
+				                        && language->rightToLeft()
+				                        && sides == OneSide;
 				if (!topmargin.empty())
 					gs << ",tmargin=" << Length(topmargin).asLatexString();
 				if (!bottommargin.empty())
 					gs << ",bmargin=" << Length(bottommargin).asLatexString();
 				if (!leftmargin.empty())
-					gs << ",lmargin=" << Length(leftmargin).asLatexString();
+					gs << "," << (luatex_rtl ? "rmargin" : "lmargin")
+					   << "=" << Length(leftmargin).asLatexString();
 				if (!rightmargin.empty())
-					gs << ",rmargin=" << Length(rightmargin).asLatexString();
+					gs << "," << (luatex_rtl ? "lmargin" : "rmargin")
+					   << "=" << Length(rightmargin).asLatexString();
 				if (!headheight.empty())
 					gs << ",headheight=" << Length(headheight).asLatexString();
 				if (!headsep.empty())
