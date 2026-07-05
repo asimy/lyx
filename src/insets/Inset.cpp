@@ -349,8 +349,8 @@ Color Inset::getModeDependentColor(ColorCode const fgc, ColorCode const bgc) con
 		// Brighten that for workarea display (#13218)
 		res.mergeColor = Color_foreground;
 	else if (darken)
-		// We are in dark mode and have a dark text color.
-		// Brighten that for workarea display (#13218)
+		// We are in dark mode but have a light background and font color.
+		// Darken the font color.
 		res.mergeColor = Color_background;
 	return res;
 }
