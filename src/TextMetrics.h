@@ -206,6 +206,9 @@ private:
 	/// Aligns properly the row contents (computes spaces and fills)
 	void setRowAlignment(Row & row, int width) const;
 
+	/// typeset several paragraphs. Uned by \c redoParagraph and \c metrics methods.
+	bool redoParagraphs(pit_type frompit, pit_type topit, Dimension & dim);
+
 	/// Set the height of the row (without space above/below paragraph)
 	void setRowHeight(Row & row) const;
 	// Compute the space on top of a paragraph

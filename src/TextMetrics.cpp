@@ -323,80 +323,6 @@ void TextMetrics::updateMetrics(pit_type const anchor_pit, int const anchor_ypos
 }
 
 
-bool TextMetrics::metrics(MetricsInfo const & mi, Dimension & dim, int min_width)
-{
-	LBUFERR(mi.base.textwidth > 0);
-	// flowing insets have their metrics done as part of the owning text.
-	LASSERT(!text_->inset().isFlowing(*bv_), return false);
-	max_width_ = mi.base.textwidth;
-	tight_ = mi.tight_insets;
-	// backup old dimension.
-	Dimension const old_dim = dim_;
-	// reset dimension.
-	dim_ = Dimension();
-	dim_.wid = min_width;
-	pit_type const npar = text_->paragraphs().size();
-	if (npar > 1 && !tight_)
-		// If there is more than one paragraph, expand the text to
-		// the full allowable width.
-		dim_.wid = max_width_;
-
-	//lyxerr << "TextMetrics::metrics: width: " << mi.base.textwidth
-	//	<< " maxWidth: " << max_width_ << "\nfont: " << mi.base.font << endl;
-
-	bool changed = false;
-	for (pit_type pit = 0; pit != npar; ++pit) {
-		// create rows, but do not set alignment yet or collect rows yet
-		Paragraph const & par = text_->getPar(pit);
-		ParagraphMetrics & pm = par_metrics_[pit];
-		pm.reset(par);
-
-		// FIXME: contents should not be modified, move elsewhere.
-		const_cast<Paragraph &>(par).setBeginOfBody();
-		// Transform the paragraph into a single row containing all the elements.
-		Row const bigrow = tokenizeParagraph(pit);
-		// Split the row in several rows fitting in available width
-		pm.rows() = breakParagraph(bigrow);
-		pm.setDimension();
-		// compute width of larger paragraph
-		if (dim_.wid < pm.width())
-			dim_.wid = pm.width();
-	}
-
-	// Now set alignment for all rows (the width might not have been known before).
-	int h = 0;
-	for (pit_type pit = 0; pit != npar; ++pit) {
-		ParagraphMetrics & pm = par_metrics_[pit];
-
-		// Set the horizontal metrics before collecting INSETROWs
-		setHorizontalMetrics(pm);
-
-		// Factor out the flowing insets if necessary
-		collectInsetRows(pm.rows(), *bv_);
-
-		// Add proper spacing and alignment to rows
-		setVerticalMetrics(pm);
-
-		// Tell the input method about pm
-		im_->setParagraphMetrics(pm);
-		int const old_height = pm.height();
-		setDimensionRecursive(bv_, pm);
-		h += pm.height();
-		changed |= old_height != pm.height();
-	}
-
-	dim_.asc = par_metrics_[0].ascent();
-	dim_.des = h - dim_.asc;
-	//lyxerr << "dim_.wid " << dim_.wid << endl;
-	//lyxerr << "dim_.asc " << dim_.asc << endl;
-	//lyxerr << "dim_.des " << dim_.des << endl;
-
-	changed |= dim_ != old_dim;
-	dim = dim_;
-	return changed;
-}
-
-
 void TextMetrics::updatePosCache(pit_type pit) const
 {
 	frontend::NullPainter np;
@@ -733,43 +659,93 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 }
 
 
-bool TextMetrics::redoParagraph(pit_type const pit)
+bool TextMetrics::redoParagraphs(pit_type frompit, pit_type topit, Dimension & dim)
 {
 	// flowing insets have their metrics done as part of the owning text.
 	LASSERT(!text_->inset().isFlowing(*bv_), return false);
-	Paragraph const & par = text_->getPar(pit);
-	// This gets the dimension if it exists and an empty one otherwise.
-	Dimension old_dim = dim(pit);
-	ParagraphMetrics & pm = par_metrics_[pit];
-	pm.reset(par);
+	//lyxerr << "TextMetrics::metrics: width: " << mi.base.textwidth
+	//	<< " maxWidth: " << max_width_ << "\nfont: " << mi.base.font << endl;
 
-	// FIXME: contents should not be modified, move elsewhere.
-	const_cast<Paragraph &>(par).setBeginOfBody();
-	// Transform the paragraph into a single row containing all the elements.
-	Row const bigrow = tokenizeParagraph(pit);
-	// Split the row in several rows fitting in available width
-	pm.rows() = breakParagraph(bigrow);
-	pm.setDimension();
+	bool changed = false;
+	for (pit_type pit = frompit; pit != topit; ++pit) {
+		// create rows, but do not set alignment yet or collect rows yet
+		Paragraph const & par = text_->getPar(pit);
+		ParagraphMetrics & pm = par_metrics_[pit];
+		pm.reset(par);
 
-	// Set the horizontal metrics before collecting INSETROWs
-	setHorizontalMetrics(pm);
+		// FIXME: contents should not be modified, move elsewhere.
+		const_cast<Paragraph &>(par).setBeginOfBody();
+		// Transform the paragraph into a single row containing all the elements.
+		Row const bigrow = tokenizeParagraph(pit);
+		// Split the row in several rows fitting in available width
+		pm.rows() = breakParagraph(bigrow);
+		pm.setDimension();
+		// compute width of larger paragraph
+		if (dim.wid < pm.width())
+			dim.wid = pm.width();
+	}
 
-	// Factor out the flowing insets if necessary
-	collectInsetRows(pm.rows(), *bv_);
+	// Now set alignment for all rows (the width might not have been known before).
+	int h = 0;
+	for (pit_type pit = frompit; pit != topit; ++pit) {
+		ParagraphMetrics & pm = par_metrics_[pit];
 
-	// Add proper vertical spacing to rows
-	setVerticalMetrics(pm);
+		// Set the horizontal metrics before collecting INSETROWs
+		setHorizontalMetrics(pm);
 
-	setDimensionRecursive(bv_, pm);
+		// Factor out the flowing insets if necessary
+		collectInsetRows(pm.rows(), *bv_);
 
-	// Tell the input method about pm
-	// Note that initial value of im_ is a nullptr, since TextMetrics is
-	// constructed in the initialization of BufferView before GuiInputMethod
-	// is constructed. Don't call this function too early.
-	LBUFERR(im_ != nullptr);
-	im_->setParagraphMetrics(pm);
+		// Add proper spacing and alignment to rows
+		setVerticalMetrics(pm);
 
-	return old_dim.height() != pm.dim().height();
+		// Tell the input method about pm
+		im_->setParagraphMetrics(pm);
+		int const old_height = pm.height();
+		setDimensionRecursive(bv_, pm);
+		h += pm.height();
+		changed |= old_height != pm.height();
+	}
+
+	dim.asc = par_metrics_[frompit].ascent();
+	dim.des = h - dim.asc;
+	//lyxerr << "dim.wid " << dim.wid << endl;
+	//lyxerr << "dim.asc " << dim.asc << endl;
+	//lyxerr << "dim.des " << dim.des << endl;
+
+	return changed;
+}
+
+
+bool TextMetrics::metrics(MetricsInfo const & mi, Dimension & dim, int min_width)
+{
+	LBUFERR(mi.base.textwidth > 0);
+	tight_ = mi.tight_insets;
+	max_width_ = mi.base.textwidth;
+	// backup old dimension.
+	Dimension const old_dim = dim_;
+	// reset dimension.
+	dim_ = Dimension();
+	dim_.wid = min_width;
+	pit_type const npar = text_->paragraphs().size();
+	if (npar > 1 && !tight_)
+		// If there is more than one paragraph, expand the text to
+		// the full allowable width.
+		dim_.wid = max_width_;
+
+	bool changed = redoParagraphs(0, npar, dim_);
+
+	changed |= dim_ != old_dim;
+	dim = dim_;
+
+	return changed;
+}
+
+
+bool TextMetrics::redoParagraph(pit_type const pit)
+{
+	Dimension dummydim;
+	return redoParagraphs(pit, pit + 1, dummydim);
 }
 
 
