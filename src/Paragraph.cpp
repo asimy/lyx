@@ -2081,11 +2081,9 @@ char_type Paragraph::getUChar(BufferParams const & bparams,
 
 	// Return unchanged character
 	// 1. in all LTR languages
-	// 2. if we use XeTeX (both with babel and polyglossia)
-	// 3. if we use LuaTeX with babel
+	// 2. in unicode engines (XeTeX, LuaTeX)
 	if (!getFontSettings(bparams, pos).isRightToLeft()
-	    || rp.flavor == Flavor::XeTeX
-	    || (rp.use_babel && rp.flavor == Flavor::LuaTeX))
+	    || rp.isFullUnicode())
 		return c;
 
 	// For the remaining cases, we need to account for some special cases.
@@ -2108,16 +2106,12 @@ char_type Paragraph::getUChar(BufferParams const & bparams,
 	char_type uc = c;
 
 	// These are the cases where we need to mirror delimiters in RTL context
-	// in the remaining cases (polyglossia + LuaTeX or classic [pdf]latex):
-	// 1. With polyglossia and LuaTeX (luabidi) parentheses and brackets
-	//    need to be mirrored in RTL, regardless of the language, or script.
-	// 2. In the languages that follow, parentheses need to be mirrored
-	//    in classic (pdf)latex
-	bool const reverseparens = (rp.use_polyglossia || lang == "hebrew");
-	// 3. In all RTL languages except for those that follow, brackets
-	//    need to be mirrored in classic (pdf)latex
-	bool const reversebrackets = rp.use_polyglossia
-			|| (lang != "arabic_arabtex"
+	// in classic (pdf)latex:
+	// 1. In the languages that follow, parentheses need to be mirrored
+	bool const reverseparens = (lang == "hebrew");
+	// 2. In all RTL languages except for those that follow, brackets
+	//    need to be mirrored
+	bool const reversebrackets = (lang != "arabic_arabtex"
 			    && lang != "arabic_arabi"
 			    && lang != "farsi");
 
