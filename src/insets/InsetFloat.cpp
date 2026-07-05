@@ -458,13 +458,19 @@ void InsetFloat::latex(otexstream & os, OutputParams const & runparams_in) const
 	// We only output placement if different from the def_placement.
 	// sidewaysfloats always use their own page,
 	// therefore don't output the p option that is always set
-	InsetLayout const & il = getLayout();
 	bool const have_placement = !placement.empty()
 		&& (!params_.sideways || from_ascii(placement) != "p");
-	if (have_placement || !il.latexargs().empty()) {
+	// If the Float InsetLayout has an argument, we inherit it
+	docstring extargs;
+	if (!getLayout().latexargs().empty()) {
+		otexstringstream oss;
+		getArgs(oss, runparams);
+		extargs = oss.str();
+	}
+	if (have_placement || !extargs.empty()) {
 		os << '[';
-		if (!il.latexargs().empty()) {
-			getArgs(os, runparams);
+		if (!extargs.empty()) {
+			os << extargs;
 			if (have_placement)
 				os << ", ";
 		}
