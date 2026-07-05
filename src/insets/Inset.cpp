@@ -334,19 +334,19 @@ Color Inset::getModeDependentColor(ColorCode const fgc, ColorCode const bgc) con
 	bool darken = false;
 	if (theApp() && theApp()->isInDarkMode()) {
 		if (fgc == Color_none
-		    && theApp()->isLightColor(argbFromHexName(lcolor.getX11HexName(bgc, true)),
+		    && theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(bgc, true)),
 					      argbFromHexName(lcolor.get32bitHexName("background", true))))
 			invert = true;
 		else if (bgc == Color_background
 			 && fgc != Color_none
-			 && !theApp()->isLightColor(argbFromHexName(lcolor.getX11HexName(fgc, true)),
+			 && !theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(fgc, true)),
 						    argbFromHexName(lcolor.get32bitHexName("background", true))))
 			invert = true;
 		else if (bgc != Color_background
 			 && fgc != Color_none
-			 && theApp()->isLightColor(argbFromHexName(lcolor.getX11HexName(fgc, true)),
+			 && theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(fgc, true)),
 						   argbFromHexName(lcolor.get32bitHexName(bgc, true)))
-			 && theApp()->isLightColor(argbFromHexName(lcolor.getX11HexName(bgc, true)),
+			 && theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(bgc, true)),
 						   argbFromHexName(lcolor.get32bitHexName("background", true))))
 			darken = true;
 	}
