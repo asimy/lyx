@@ -408,7 +408,7 @@ public:
 	///
 	std::string language_package_selection = "auto";
 	/// bidi cursor movement: true = visual, false = logical
-	bool visual_cursor = false;
+	bool visual_cursor = true;
 	///
 	bool auto_number = true;
 	///

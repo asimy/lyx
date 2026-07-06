@@ -181,6 +181,11 @@
 # Incremented to format 41, by spitz
 #   Use proper string values for \language_package_selection
 
+# Incremented to format 42, by ufogiel
+#   Add \visual_cursor false if it is not otherwise set (the new
+#   default is true, so this keeps behavior the same for existing
+#   users)
+
 # NOTE: The format should also be updated in LYXRC.cpp and
 # in configure.py (search for lyxrc_fileformat).
 
@@ -546,6 +551,13 @@ def rename_langpack(line):
 	return (True, line)
 
 
+def add_visual_cursor_default(lines):
+	for l in lines:
+		if l.startswith("\\visual_cursor"):
+			return
+	lines.append("\\visual_cursor false")
+
+
 # End conversions for LyX 2.5 to 2.6
 ####################################
 
@@ -600,5 +612,6 @@ conversions = [
 	[ 38, []],
 	[ 39, []],
     [ 40, [bookmarks_visibility]],
-    [ 41, [rename_langpack]]
+    [ 41, [rename_langpack]],
+	[ 42, [add_visual_cursor_default]]
 ]

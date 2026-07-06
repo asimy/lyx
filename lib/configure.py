@@ -2111,7 +2111,7 @@ if __name__ == '__main__':
     lyx_check_config = True
     lyx_kpsewhich = True
     outfile = 'lyxrc.defaults'
-    lyxrc_fileformat = 41
+    lyxrc_fileformat = 42
     rc_entries = ''
     lyx_keep_temps = False
     version_suffix = ''
