@@ -77,7 +77,7 @@ GuiBranches::GuiBranches(QWidget * parent)
 	newBranchLE->installEventFilter(this);
 	newBranchLE->setValidator(new NoNewLineValidator(newBranchLE));
 
-	swatchbg_ = ColorCache::setSwatchBackground(30, 10);
+	swatchbg_ = ColorCache::getTransparencySymbol(30, 10);
 }
 
 

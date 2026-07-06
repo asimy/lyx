@@ -4721,8 +4721,8 @@ ColorSwatchDelegate::ColorSwatchDelegate(QObject *parent)
 {
 	pane_ = static_cast<PrefColors*>(parent);
 
-	bg_pixmap_ = ColorCache::setSwatchBackground(pane_->swatch_width_,
-	                                             pane_->swatch_height_);
+	bg_pixmap_ = ColorCache::getTransparencySymbol(pane_->swatch_width_,
+	                                               pane_->swatch_height_);
 }
 
 

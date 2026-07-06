@@ -60,7 +60,7 @@ public:
 	/// clear all colors
 	void clear() { initialized_ = false; }
 
-	static QPixmap setSwatchBackground(int width, int height);
+	static QPixmap getTransparencySymbol(int width, int height);
 	static QPixmap mergePixmaps(QPixmap const *fg, QPixmap const *bg);
 
 private:

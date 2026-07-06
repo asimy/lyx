@@ -64,7 +64,7 @@ GuiIndices::GuiIndices(QWidget * parent)
 	indexOptionsLE->setValidator(new NoNewLineValidator(indexOptionsLE));
 	newIndexLE->setValidator(new NoNewLineValidator(newIndexLE));
 
-	swatchbg_ = ColorCache::setSwatchBackground(30, 10);
+	swatchbg_ = ColorCache::getTransparencySymbol(30, 10);
 }
 
 

@@ -196,23 +196,23 @@ bool ColorCache::isLightColor(ARGBColor const & fg, ARGBColor const & bg)
 	return (L + 0.05) / (0.0 + 0.05) > (1.0 + 0.05) / (L + 0.05);
 }
 
-QPixmap ColorCache::setSwatchBackground(int width, int height)
+QPixmap ColorCache::getTransparencySymbol(int width, int height)
 {
 	QPixmap background(width, height);
-	background.fill(Qt::white);
+	background.fill(Qt::lightGray);
 
-	// paint a triangle
 	QPainter painter(&background);
-	painter.setRenderHint(QPainter::Antialiasing);
-	QPolygon polygon;
-	polygon << QPoint(width, 0)
-	        << QPoint(0, height)
-	        << QPoint(0, 0);
-	painter.setPen(QColor(Qt::black));
-	painter.setBrush(QColor(Qt::black));
-	painter.drawPolygon(polygon);
-	painter.end();
+	int squareSize = width / 8;
 
+	for (int i = 0; i < 8; ++i) {
+		for (int j = 0; j < 8; ++j) {
+			// Paint a chessboard-like structure
+			if ((i + j) % 2 == 1)
+				painter.fillRect(j * squareSize, i * squareSize, squareSize,
+				                 squareSize, Qt::darkGray);
+		}
+	}
+	painter.end();
 	return background;
 }
 
