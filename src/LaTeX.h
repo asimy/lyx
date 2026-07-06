@@ -177,6 +177,7 @@ public:
 	      support::FileName const & file,
 	      std::string const & path = empty_string(),
 	      std::string const & lpath = empty_string(),
+	      std::string const & doc_fname = empty_string(),
 	      bool allow_cancellation = false,
 	      bool const clean_start = false);
 
@@ -249,6 +250,10 @@ private:
 
 	/// Extra path, possibly relative to the document directory path.
 	std::string lpath;
+
+	/// Absolute name for unique cache record in the trust gate.
+	///  Shared with Converters::checkAuth.
+	std::string doc_fname;
 
 	/// used by scanLogFile
 	int num_errors;
