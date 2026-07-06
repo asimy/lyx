@@ -2574,7 +2574,6 @@ void LyXRC::write(ostream & os, bool ignore_system_lyxrc, string const & name) c
 			os << "\\language_package_selection \""
 			    << language_package_selection
 			    << "\"\n";
-				break;
 		}
 		if (tag != RC_LAST)
 			break;
