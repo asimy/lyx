@@ -793,10 +793,11 @@ QString formatToolTip(QString text, int width)
 	td.setTextWidth(px_width);
 	double best_width = td.idealWidth();
 	// Set the line wrapping with appropriate width
-	return QString("<html><body><table><tr>"
-	               "<td align=justify width=%1>%2</td>"
+	bool const rtl = qApp->layoutDirection() == Qt::RightToLeft;
+	return QString("<html><body><table dir=%1><tr>"
+	               "<td align=justify width=%2>%3</td>"
 	               "</tr></table></body></html>")
-		.arg(QString::number(int(best_width) + 1), text);
+		.arg(rtl ? "rtl" : "ltr", QString::number(int(best_width) + 1), text);
 }
 
 
