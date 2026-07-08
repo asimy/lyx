@@ -12,6 +12,12 @@
 
 !!!The following pref variables were changed in 2.6:
 
+- The default value of \visual_cursor (Preferences > Language > Right-to-left
+  cursor movement) has been changed from "Logical" to "Visual". Existing
+  preferences files are unaffected: if \visual_cursor was not already set
+  explicitly, it is set to "false" (the old default) during migration, so
+  behavior for existing users does not change.
+
 !!!The following pref variables are obsoleted in 2.6:
 
 !!!The following new LyX functions have been introduced in 2.6:
