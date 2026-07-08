@@ -33,6 +33,7 @@ namespace lyx { typedef std::uint32_t char_type; }
 
 #endif
 
+#include <sstream>
 #include <string>
 
 namespace lyx {
