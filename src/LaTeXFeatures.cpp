@@ -2036,7 +2036,8 @@ docstring const LaTeXFeatures::getBabelPostsettings() const
 	// add main language
 	langs.insert(bufferParams().language);
 	for (auto const & lang : langs) {
-		if (!lang->babel_postsettings().empty())
+		// the main language's postsettings are added separately below
+		if (lang != bufferParams().language && !lang->babel_postsettings().empty())
 			tmp << lang->babel_postsettings() << '\n';
 		if (lang->babelOptFormat() != "modifier" && lang->useBabelProvide() == 0
 		    && (!params_.useNonTeXFonts || !haveOtherForceProvide())) {
