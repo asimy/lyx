@@ -3181,14 +3181,14 @@ void Buffer::dispatch(FuncRequest const & func, DispatchResult & dr)
 				ForkedCallQueue::setMaxRunning(convert<int>(arg));
 		}
 		bufs.push_front(this);
-		int counted = 0;
+		// int counted = 0;
 		for (Buffer * b : bufs) {
 			InsetIterator it = begin(b->inset());
 			InsetIterator const itend = end(b->inset());
 			for (; it != itend; ++it) {
 				if (it->lyxCode() == GRAPHICS_CODE) {
 					static_cast<InsetGraphics const &>(*it).preload();
-					++counted;
+					// ++counted;
 				}
 			}
 		}
