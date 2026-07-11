@@ -5,6 +5,10 @@
 
 !!Documents compilation process and images conversion
 
+- Conversion of images for on-screen display now runs up to 4 conversion
+  processes in parallel. The limit can be changed via the optional
+  argument of the buffer-load-graphics lfun.
+
 
 !!!The following pref variables were added in 2.:
 
@@ -21,6 +25,10 @@
 !!!The following pref variables are obsoleted in 2.6:
 
 !!!The following new LyX functions have been introduced in 2.6:
+
+- buffer-load-graphics: triggers preview conversion for every image in
+  the current buffer at once, instead of waiting for each image to be
+  scrolled into view.
 
 !!!The following LyX functions have been changed in 2.6:
 

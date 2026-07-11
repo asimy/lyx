@@ -35,6 +35,8 @@ public:
 
 	/// Refresh the info about which file to display and how to display it.
 	void update(graphics::Params const & params);
+	/// Trigger conversion, no-op if the image is already loading, loaded.
+	void preload() const;
 	/// Reloads the image if necessary
 	void reload() const;
 

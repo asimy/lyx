@@ -51,6 +51,7 @@ RenderBase * RenderGraphic::clone(Inset const * inset) const
 	return new RenderGraphic(*this, inset);
 }
 
+
 void RenderGraphic::reload() const
 {
 	loader_.reload();
@@ -130,6 +131,17 @@ bool readyToDisplay(graphics::Loader const & loader)
 }
 
 } // namespace
+
+
+void RenderGraphic::preload() const
+{
+	if (!displayGraphic(params_))
+		return;
+	// ErrorConverting is included so we retry failed conversions.
+	if (loader_.status() == graphics::WaitingToLoad
+	    || loader_.status() == graphics::ErrorConverting)
+		loader_.startLoading();
+}
 
 
 void RenderGraphic::metrics(MetricsInfo & mi, Dimension & dim) const

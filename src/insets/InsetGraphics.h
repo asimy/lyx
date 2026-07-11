@@ -91,6 +91,8 @@ public:
 	docstring layoutName() const override { return from_ascii("Graphics"); }
 	/// Get the inset parameters, used by the GUIndependent dialog.
 	InsetGraphicsParams const & params() const;
+	/// Force preview generation now (skip the wait-for-paint).
+	void preload() const;
 
 	///
 	int topOffset(BufferView const *) const override { return 0; }

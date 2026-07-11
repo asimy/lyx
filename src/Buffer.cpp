@@ -70,6 +70,7 @@
 #include "xml.h"
 
 #include "insets/InsetBranch.h"
+#include "insets/InsetGraphics.h"
 #include "insets/InsetInclude.h"
 #include "insets/InsetText.h"
 
@@ -94,6 +95,7 @@
 #include "support/FileName.h"
 #include "support/FileNameList.h"
 #include "support/filetools.h"
+#include "support/ForkedCalls.h"
 #include "support/gettext.h"
 #include "support/gzstream.h"
 #include "support/Lexer.h"
@@ -2888,6 +2890,10 @@ bool Buffer::getStatus(FuncRequest const & cmd, FuncStatus & flag) const
 		enable = (d->preview_file_).exists() && !(d->preview_file_).isFileEmpty();
 		break;
 
+	case LFUN_BUFFER_LOAD_GRAPHICS:
+		enable = true;
+		break;
+
 	case LFUN_CHANGES_TRACK:
 		flag.setEnabled(true);
 		flag.setOnOff(params().track_changes);
@@ -3162,6 +3168,33 @@ void Buffer::dispatch(FuncRequest const & func, DispatchResult & dr)
 				  d->preview_format_))
 			dr.setMessage(_("Error viewing the output file."));
 		break;
+
+	case LFUN_BUFFER_LOAD_GRAPHICS: {
+		ListOfBuffers bufs;
+		for (string const & arg :
+		     getVectorFromString(to_utf8(func.argument()), " ")) {
+			if (arg == "all")	//include all childern
+				bufs = getDescendants();
+			else if (arg == "max")	//use all available cores
+				ForkedCallQueue::setMaxRunning(0);
+			else
+				ForkedCallQueue::setMaxRunning(convert<int>(arg));
+		}
+		bufs.push_front(this);
+		int counted = 0;
+		for (Buffer * b : bufs) {
+			InsetIterator it = begin(b->inset());
+			InsetIterator const itend = end(b->inset());
+			for (; it != itend; ++it) {
+				if (it->lyxCode() == GRAPHICS_CODE) {
+					static_cast<InsetGraphics const &>(*it).preload();
+					++counted;
+				}
+			}
+		}
+		//dr.setMessage(bformat(_("Queued %1$d image(s) for preview."), counted));
+		break;
+	}
 
 	case LFUN_CHANGES_TRACK:
 		if (params().save_transient_properties)

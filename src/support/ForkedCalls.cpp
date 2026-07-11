@@ -20,11 +20,13 @@
 #include "support/lyxlib.h"
 #include "support/Timeout.h"
 
+#include <algorithm>
 #include <cerrno>
 #include <cstring>
 #include <list>
 #include <queue>
 #include <sstream>
+#include <thread>
 #include <utility>
 #include <vector>
 
@@ -443,18 +445,23 @@ typedef pair<string, ForkedCall::sigPtr> Process;
 /// in-progress queue
 static queue<Process> callQueue_;
 
-/// flag whether queue is running
-static bool running_ = false;
+/// Maximum number of forked children allowed to run concurrently.
+/// Graphics conversion is the only client of this queue.
+/// Default: min(4, #cores), serial if the hardware cannot be queried.
+/// Adjustable at runtime via setMaxRunning().
+static int max_running_ =
+	max(1, min(4, int(std::thread::hardware_concurrency())));
+
+/// Number of children currently running.
+static int running_count_ = 0;
 
 ///
-void startCaller();
-///
-void stopCaller();
+void callNext();
 ///
 void callback(pid_t, int);
 
-/** Add a process to the queue. Processes are forked sequentially
- *  only one is running at a time.
+/** Add a process to the queue. Up to max_running_ processes are
+ *  forked in parallel; the remainder wait for a slot to free up.
  *  Connect to the returned signal and you'll be informed when
  *  the process has ended.
  */
@@ -463,8 +470,10 @@ ForkedCall::sigPtr add(string const & process)
 	ForkedCall::sigPtr ptr;
 	ptr.reset(new ForkedCall::sig);
 	callQueue_.push(Process(process, ptr));
-	if (!running_)
-		startCaller();
+	if (running_count_ == 0)
+		LYXERR(Debug::GRAPHICS, "ForkedCallQueue: waking up");
+	while (running_count_ < max_running_ && !callQueue_.empty())
+		callNext();
 	return ptr;
 }
 
@@ -477,6 +486,7 @@ void callNext()
 	callQueue_.pop();
 	// Bind our chain caller
 	pro.second->connect(callback);
+	++running_count_;
 	ForkedCall call;
 	//If we fail to fork the process, then emit the signal
 	//to tell the outside world that it failed.
@@ -487,31 +497,33 @@ void callNext()
 
 void callback(pid_t, int)
 {
-	if (callQueue_.empty())
-		stopCaller();
-	else
+	--running_count_;
+	while (running_count_ < max_running_ && !callQueue_.empty())
 		callNext();
+	if (running_count_ == 0 && callQueue_.empty())
+		LYXERR(Debug::GRAPHICS, "ForkedCallQueue: I'm going to sleep");
 }
 
 
-void startCaller()
+void setMaxRunning(int n)
 {
-	LYXERR(Debug::GRAPHICS, "ForkedCallQueue: waking up");
-	running_ = true ;
-	callNext();
-}
-
-
-void stopCaller()
-{
-	running_ = false ;
-	LYXERR(Debug::GRAPHICS, "ForkedCallQueue: I'm going to sleep");
+	if (n < 1) {	//All cores available on the system.
+		int const hw = int(std::thread::hardware_concurrency());
+		if (hw < 1)	// Keep the current setting if the hardware cannot be queried.
+			return;
+		n = hw;
+	}
+	max_running_ = n;
+	LYXERR(Debug::GRAPHICS, "ForkedCallQueue: max parallel processes set to " << n);
+	// If the cap was raised while jobs were waiting, top up the pool.
+	while (running_count_ < max_running_ && !callQueue_.empty())
+		callNext();
 }
 
 
 bool running()
 {
-	return running_;
+	return running_count_ > 0;
 }
 
 } // namespace ForkedCallQueue
