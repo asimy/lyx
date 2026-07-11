@@ -4401,8 +4401,13 @@ bool Paragraph::isSpace(pos_type pos) const
 Language const *
 Paragraph::getParLanguage(BufferParams const & bparams) const
 {
-	if (!empty())
-		return getFirstFontSettings(bparams).language();
+	if (!empty()) {
+		// Skip leading runs that of short language switch
+		for (auto const & f : d->fontlist_)
+			if (f.font().fontInfo().langshort() != FONT_ON)
+				return f.font().language();
+		return bparams.language;
+	}
 	// FIXME: we should check the prev par as well (Lgb)
 	return bparams.language;
 }

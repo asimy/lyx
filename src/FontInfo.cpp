@@ -99,6 +99,7 @@ FontInfo const sane_font(
 	FONT_OFF,
 	FONT_OFF,
 	FONT_OFF,
+	FONT_OFF,
 	FONT_OFF);
 
 FontInfo const inherit_font(
@@ -117,6 +118,7 @@ FontInfo const inherit_font(
 	FONT_INHERIT,
 	FONT_INHERIT,
 	FONT_OFF,
+	FONT_INHERIT,
 	FONT_INHERIT);
 
 FontInfo const ignore_font(
@@ -127,6 +129,7 @@ FontInfo const ignore_font(
 	IGNORE_STYLE,
 	Color_ignore,
 	Color_ignore,
+	FONT_IGNORE,
 	FONT_IGNORE,
 	FONT_IGNORE,
 	FONT_IGNORE,
@@ -264,6 +267,8 @@ void FontInfo::reduce(FontInfo const & tmplt)
 		background_ = Color_inherit;
 	if (nospellcheck_ == tmplt.nospellcheck_)
 		nospellcheck_ = FONT_INHERIT;
+	if (langshort_ == tmplt.langshort_)
+		langshort_ = FONT_INHERIT;
 }
 
 
@@ -319,6 +324,9 @@ FontInfo & FontInfo::realize(FontInfo const & tmplt)
 
 	if (nospellcheck_ == FONT_INHERIT)
 		nospellcheck_ = tmplt.nospellcheck_;
+
+	if (langshort_ == FONT_INHERIT)
+		langshort_ = tmplt.langshort_;
 
 	return *this;
 }
@@ -424,6 +432,7 @@ void FontInfo::update(FontInfo const & newfont, bool toggleall)
 	setNoun(setMisc(newfont.noun_, noun_));
 	setNumber(setMisc(newfont.number_, number_));
 	setNoSpellcheck(setMisc(newfont.nospellcheck_, nospellcheck_));
+	setLangShort(setMisc(newfont.langshort_, langshort_));
 
 	if (newfont.color_ == color_ && toggleall)
 		setColor(Color_inherit); // toggle 'back'
@@ -446,7 +455,8 @@ bool FontInfo::resolved() const
 		&& uuline_ != FONT_INHERIT && uwave_ != FONT_INHERIT
 		&& strikeout_ != FONT_INHERIT && xout_ != FONT_INHERIT
 		&& noun_ != FONT_INHERIT && color_ != Color_inherit
-		&& background_ != Color_inherit && nospellcheck_ != FONT_INHERIT);
+		&& background_ != Color_inherit && nospellcheck_ != FONT_INHERIT
+		&& langshort_ != FONT_INHERIT);
 }
 
 

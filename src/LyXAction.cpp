@@ -2498,7 +2498,7 @@ void LyXAction::init()
 /*!
  * \var lyx::FuncCode lyx::LFUN_LANGUAGE
  * \li Action: Set language from the current cursor position.
- * \li Syntax: language <LANG> [set]
+ * \li Syntax: language <LANG> [set] [short]
  * \li Params: <LANG>: Requested language. Look in lib/languages for
                        the list. "language reset" or "language" (without param)
                        reset to the document language.
@@ -2506,6 +2506,9 @@ void LyXAction::init()
                        language. Otherwise, the language will be toggled (i.e., if
                        the current language is LANG, switch to the document language
                        or the default language, if LANG is the document language).
+                short: If used, the language change is forced to be
+                       a short switch (\foreignlanguage etc.)
+                       even if it covers the paragraph's first position.
  * \li Origin: Dekel, 2 Mar 2000
  * \endvar
  */
