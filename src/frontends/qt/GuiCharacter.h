@@ -68,7 +68,6 @@ protected Q_SLOTS:
 	void on_emphCB_clicked();
 	void on_nounCB_clicked();
 	void on_nospellcheckCB_clicked();
-	void on_langshortCB_clicked();
 	void resetToDefault();
 	void resetToNoChange();
 	void checkRestoreDefaults();
@@ -110,8 +109,6 @@ private:
 	bool noun_;
 	///
 	bool nospellcheck_;
-	///
-	bool langshort_;
 
 	///
 	QAction * resetdefault_ = new QAction(this);

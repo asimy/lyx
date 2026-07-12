@@ -2536,14 +2536,6 @@ void Cursor::setLanguageFromInput()
 	string const & code = theApp()->inputLanguageCode();
 	Language const * lang = languages.getFromCode(code, buffer()->getLanguages());
 	if (lang) {
-	        // respect_os_kbd_language is not exposed yet
-	        // but just in case for now a langue change
-	        // from a keyboard switch is not a short language switch
-	        // (did not test it...)
-		if (lang != current_font.language()) {
-			current_font.fontInfo().setLangShort(FONT_OFF);
-			real_current_font.fontInfo().setLangShort(FONT_OFF);
-		}
 		current_font.setLanguage(lang);
 		real_current_font.setLanguage(lang);
 	} else
@@ -2588,11 +2580,9 @@ void Cursor::setCurrentFont()
 	setLanguageFromInput();
 
 	// special case for paragraph end
-	// but not if we are continuing a short language
 	if (cs.pos() == lastpos()
 	    && tm.isRTLBoundary(cpit, cs.pos())
-	    && !boundary()
-	    && current_font.fontInfo().langshort() != FONT_ON) {
+	    && !boundary()) {
 		Language const * lang = par.getParLanguage(bufparams);
 		current_font.setLanguage(lang);
 		current_font.fontInfo().setNumber(FONT_OFF);

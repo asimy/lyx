@@ -496,27 +496,15 @@ void Text::readParToken(Paragraph & par, Lexer & lex,
 		lex.next();
 		setLyXSize(lex.getString(), font.fontInfo());
 	} else if (token == "\\lang") {
-		lex.eatLine();
-		string const rest = lex.getString(true);
-		string langname = rest;
-		FontState langshort = FONT_OFF;
-		size_t const sp = rest.find(' ');
-		if (sp != string::npos) {
-			langname = rest.substr(0, sp);
-			string const flag = trim(rest.substr(sp + 1), " \t");
-			if (flag == "short")
-				langshort = FONT_ON;
-			else if (!flag.empty())
-				lex.printError("Unknown \\lang flag `" + flag + "'");
-		}
-		Language const * lang = languages.getLanguage(langname);
+		lex.next();
+		string const tok = lex.getString();
+		Language const * lang = languages.getLanguage(tok);
 		if (lang) {
 			font.setLanguage(lang);
 		} else {
 			font.setLanguage(bp.language);
 			lex.printError("Unknown language `$$Token'");
 		}
-		font.fontInfo().setLangShort(langshort);
 	} else if (token == "\\numeric") {
 		lex.next();
 		font.fontInfo().setNumber(setLyXMisc(lex.getString()));
@@ -2796,8 +2784,6 @@ void Text::setFont(Cursor & cur, Font const & font, bool toggleall)
 			newfi.setNumber(oldfi.number() == FONT_OFF ? FONT_ON : FONT_OFF);
 		if (newfi.nospellcheck() == FONT_TOGGLE)
 			newfi.setNoSpellcheck(oldfi.nospellcheck() == FONT_OFF ? FONT_ON : FONT_OFF);
-		if (newfi.langshort() == FONT_TOGGLE)
-			newfi.setLangShort(oldfi.langshort() == FONT_OFF ? FONT_ON : FONT_OFF);
 	}
 
 	setFont(cur.bv(), cur.selectionBegin().top(),
@@ -5965,20 +5951,9 @@ void Text::dispatch(Cursor & cur, FuncRequest & cmd)
 		// was requested via empty or "reset" arg.
 		if (!lang && !reset)
 			break;
-		// Remaining args ("set", "short") may appear in any order.
-		bool toggle = true;
-		bool short_lang = false;
-		for (int i = 1; !cmd.getArg(i).empty(); ++i) {
-			string const arg = cmd.getArg(i);
-			if (arg == "set")
-				toggle = false;
-			else if (arg == "short")
-				short_lang = true;
-		}
+		bool const toggle = (cmd.getArg(1) != "set");
 		selectWordWhenUnderCursor(cur, WHOLE_WORD_STRICT);
 		Font font(ignore_font, lang);
-		if (short_lang)
-			font.fontInfo().setLangShort(FONT_TOGGLE);
 		toggleAndShow(cur, this, font, toggle);
 		break;
 	}

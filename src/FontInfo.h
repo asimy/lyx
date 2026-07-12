@@ -50,13 +50,11 @@ public:
 		FontState  uwave,
 		FontState  noun,
 		FontState  number,
-		FontState  nospellcheck,
-		FontState  langshort)
+		FontState  nospellcheck)
 		: family_(family), series_(series), shape_(shape), size_(size),
 		style_(style), color_(color), background_(background), emph_(emph),
 		underbar_(underbar), strikeout_(strikeout), xout_(xout), uuline_(uuline),
-		uwave_(uwave), noun_(noun), number_(number), nospellcheck_(nospellcheck),
-		langshort_(langshort)
+		uwave_(uwave), noun_(noun), number_(number), nospellcheck_(nospellcheck)
 	{}
 
 	/// Decreases font size by one
@@ -98,8 +96,6 @@ public:
 	void setBackground(ColorCode b) { background_ = b; }
 	FontState nospellcheck() const { return nospellcheck_; }
 	void setNoSpellcheck(FontState n) { nospellcheck_ = n; }
-	FontState langshort() const { return langshort_; }
-	void setLangShort(FontState s) { langshort_ = s; }
 	//@}
 
 	///
@@ -206,8 +202,6 @@ private:
 	FontState number_;
 	///
 	FontState nospellcheck_;
-	///
-	FontState langshort_;
 };
 
 
@@ -228,8 +222,7 @@ inline bool operator==(FontInfo const & lhs, FontInfo const & rhs)
 		&& lhs.uwave_ == rhs.uwave_
 		&& lhs.noun_ == rhs.noun_
 		&& lhs.number_ == rhs.number_
-		&& lhs.nospellcheck_ == rhs.nospellcheck_
-		&& lhs.langshort_ == rhs.langshort_;
+		&& lhs.nospellcheck_ == rhs.nospellcheck_;
 }
 
 

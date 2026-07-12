@@ -887,74 +887,6 @@ def revert_shorthands2(document):
         continue
 
 
-def revert_lang_short(document):
-    """Revert short language switches.
-
-    short language switches (which appears as \\lang <LANG short>),
-    marking a language switch that must always render as a short switch.
-    if such a switch happens to be the first content of its
-    paragraph, older LyX would (wrongly) treat it as changing the
-    whole paragraph's language. Guard against that by inserting an
-    empty Note inset before it (idea from #3660), so the switch
-    is no longer at the paragraph's first position,
-    then drop the keyword."""
-    font_attr_tokens = (
-        "\\family",
-        "\\series",
-        "\\shape",
-        "\\size",
-        "\\emph",
-        "\\numeric",
-        "\\nospellcheck",
-        "\\bar",
-        "\\strikeout",
-        "\\xout",
-        "\\uuline",
-        "\\uwave",
-        "\\noun",
-        "\\color",
-        "\\lang",
-    )
-
-    def is_paragraph_initial(i):
-        layout = get_containing_layout(document.body, i)
-        if not layout:
-            return False
-        for j in range(layout[3], i):
-            line = document.body[j].strip()
-            if line and line.split(" ", 1)[0] not in font_attr_tokens:
-                return False
-        return True
-
-    i = 0
-    while True:
-        i = find_token(document.body, "\\lang ", i)
-        if i == -1:
-            break
-        line = document.body[i]
-        if not line.rstrip().endswith(" short"):
-            i += 1
-            continue
-        if is_paragraph_initial(i):
-            note = [
-                "\\begin_inset Note Note",
-                "status collapsed",
-                "",
-                "\\begin_layout Plain Layout",
-                "",
-                "\\end_layout",
-                "",
-                "\\end_inset",
-                "",
-                "",
-            ]
-            document.body[i:i] = note
-            i += len(note)
-            line = document.body[i]
-        document.body[i] = line.rstrip()[: -len(" short")]
-        i += 1
-
-
 def revert_lp_polyglossia(document):
     """Revert language package polyglossia to auto"""
     i = find_token(document.header, "\\language_package polyglossia", 0)
@@ -973,13 +905,11 @@ convert = [
     [647, [convert_textbreaks]],
     [648, []],
     [649, []],
-    [650, []],
-    [651, []]
+    [650, []]
 ]
 
 
 revert = [
-    [650, [revert_lang_short]],
     [649, [revert_lp_polyglossia]],
     [648, [revert_shorthands2]],
     [647, [revert_hyphen_shorthands]],
