@@ -213,11 +213,15 @@ void Font::lyxWriteChanges(Font const & orgfont,
 	// FIXME: uncomment this when we support background.
 	//if (orgfont.fontInfo().background() != bits_.background())
 	//	os << "\\color " << lcolor.getLyXName(bits_.background()) << '\n';
-	if (orgfont.language() != language() &&
+	if ((orgfont.language() != language() ||
+	     orgfont.fontInfo().langlocal() != bits_.langlocal()) &&
 	    language() != latex_language) {
-		if (language())
-			os << "\\lang " << language()->lang() << "\n";
-		else
+		if (language()) {
+			os << "\\lang " << language()->lang();
+			if (bits_.langlocal() == FONT_ON)
+				os << " local";
+			os << "\n";
+		} else
 			os << "\\lang unknown\n";
 	}
 
@@ -695,6 +699,7 @@ string Font::toString(bool const toggle) const
 	   << "noun " << bits_.noun() << '\n'
 	   << "number " << bits_.number() << '\n'
 	   << "nospellcheck " << bits_.nospellcheck() << '\n'
+	   << "langlocal " << bits_.langlocal() << '\n'
 	   << "color " << bits_.color() << '\n'
 	   << "language " << lang << '\n'
 	   << "toggleall " << convert<string>(toggle);
@@ -745,7 +750,7 @@ bool Font::fromString(string const & data, bool & toggle)
 			|| token == "noun" || token == "number"
 			|| token == "uuline" || token == "uwave"
 			|| token == "strikeout" || token == "xout"
-			|| token == "nospellcheck") {
+			|| token == "nospellcheck" || token == "langlocal") {
 
 			int const next = lex.getInteger();
 			if (next == -1)
@@ -770,6 +775,8 @@ bool Font::fromString(string const & data, bool & toggle)
 				bits_.setNumber(misc);
 			else if (token == "nospellcheck")
 				bits_.setNoSpellcheck(misc);
+			else if (token == "langlocal")
+				bits_.setLangLocal(misc);
 
 		} else if (token == "color") {
 			int const next = lex.getInteger();

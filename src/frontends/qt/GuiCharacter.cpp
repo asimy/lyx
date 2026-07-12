@@ -156,7 +156,7 @@ void fillCombo(QComboBox * combo, QList<T> const & list)
 GuiCharacter::GuiCharacter(GuiView & lv)
 	: GuiDialog(lv, "character", qt_("Text Properties")),
 	  font_(ignore_font, ignore_language),
-	  emph_(false), noun_(false), nospellcheck_(false)
+	  emph_(false), noun_(false), nospellcheck_(false), langlocal_(false)
 {
 	setupUi(this);
 
@@ -213,6 +213,7 @@ GuiCharacter::GuiCharacter(GuiView & lv)
 	bc().addReadOnly(nounCB);
 	bc().addReadOnly(emphCB);
 	bc().addReadOnly(nospellcheckCB);
+	bc().addReadOnly(langlocalCB);
 	bc().addReadOnly(langCO);
 	bc().addReadOnly(colorCO);
 	bc().addReadOnly(autoapplyCB);
@@ -266,6 +267,17 @@ void GuiCharacter::on_nospellcheckCB_clicked()
 	if (!nospellcheck_) {
 		nospellcheckCB->setCheckState(Qt::Checked);
 		nospellcheck_ = true;
+	}
+	change_adaptor();
+}
+
+
+void GuiCharacter::on_langlocalCB_clicked()
+{
+	// skip intermediate state at user click
+	if (!langlocal_) {
+		langlocalCB->setCheckState(Qt::Checked);
+		langlocal_ = true;
 	}
 	change_adaptor();
 }
@@ -406,6 +418,7 @@ void GuiCharacter::checkRestoreDefaults()
 		|| setMarkupState(emphCB->checkState()) != FONT_OFF
 		|| setMarkupState(nounCB->checkState()) != FONT_OFF
 		|| setMarkupState(nospellcheckCB->checkState()) != FONT_OFF
+		|| setMarkupState(langlocalCB->checkState()) != FONT_OFF
 		|| bar[ulineCO->currentIndex()].second != INHERIT
 		|| strike[strikeCO->currentIndex()].second != INHERIT
 		|| lcolor.getFromLyXName(fromqstr(colorCO->itemData(colorCO->currentIndex()).toString()), false) != Color_inherit
@@ -419,6 +432,7 @@ void GuiCharacter::checkRestoreDefaults()
 		|| setMarkupState(emphCB->checkState()) != FONT_IGNORE
 		|| setMarkupState(nounCB->checkState()) != FONT_IGNORE
 		|| setMarkupState(nospellcheckCB->checkState()) != FONT_IGNORE
+		|| setMarkupState(langlocalCB->checkState()) != FONT_IGNORE
 		|| bar[ulineCO->currentIndex()].second != IGNORE
 		|| strike[strikeCO->currentIndex()].second != IGNORE
 		|| lcolor.getFromLyXName(fromqstr(colorCO->itemData(colorCO->currentIndex()).toString()), false) != Color_ignore
@@ -460,6 +474,8 @@ void GuiCharacter::updateContents()
 				font.fontInfo().setNoun(FONT_IGNORE);
 			if (fi.nospellcheck() != tmp.fontInfo().nospellcheck())
 				font.fontInfo().setNoSpellcheck(FONT_IGNORE);
+			if (fi.langlocal() != tmp.fontInfo().langlocal())
+				font.fontInfo().setLangLocal(FONT_IGNORE);
 			if (fi.color() != tmp.fontInfo().color())
 				font.fontInfo().setColor(Color_ignore);
 			if (fi.underbar() != tmp.fontInfo().underbar()
@@ -568,9 +584,11 @@ void GuiCharacter::paramsToDialog(Font const & font)
 	emphCB->setCheckState(getMarkupState(fi.emph()));
 	nounCB->setCheckState(getMarkupState(fi.noun()));
 	nospellcheckCB->setCheckState(getMarkupState(fi.nospellcheck()));
+	langlocalCB->setCheckState(getMarkupState(fi.langlocal()));
 	emph_ = emphCB->checkState() == Qt::Checked;
 	noun_ = nounCB->checkState() == Qt::Checked;
 	nospellcheck_ = nospellcheckCB->checkState() == Qt::Checked;
+	langlocal_ = langlocalCB->checkState() == Qt::Checked;
 
 	// reset_language is a null pointer.
 	QString const lang = (font.language() == reset_language)
@@ -589,6 +607,7 @@ void GuiCharacter::applyView()
 	fi.setEmph(setMarkupState(emphCB->checkState()));
 	fi.setNoun(setMarkupState(nounCB->checkState()));
 	fi.setNoSpellcheck(setMarkupState(nospellcheckCB->checkState()));
+	fi.setLangLocal(setMarkupState(langlocalCB->checkState()));
 	setBar(fi, bar[ulineCO->currentIndex()].second);
 	setStrike(fi, strike[strikeCO->currentIndex()].second);
 	setLyXColor(fromqstr(colorCO->getData(colorCO->currentIndex())), fi);
