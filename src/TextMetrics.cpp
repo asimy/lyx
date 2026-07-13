@@ -1981,34 +1981,6 @@ Inset * TextMetrics::checkInsetHit(int x, int y)
 }
 
 
-int TextMetrics::cursorX(CursorSlice const & sl, bool boundary) const
-{
-	LASSERT(sl.text() == text_, return 0);
-
-	ParagraphMetrics const & pm = par_metrics_[sl.pit()];
-	auto [index, p] = pm.getRowIndexAndPoint(sl.pos(), boundary);
-	if (text_->inset().isFlowing(*bv_) && index > 0)
-			p.x -= offset_;
-	return p.x;
-}
-
-
-int TextMetrics::cursorY(CursorSlice const & sl, bool boundary) const
-{
-	LASSERT(sl.text() == text_, return 0);
-
-	ParagraphMetrics const & pm = par_metrics_[sl.pit()];
-	int y = pm.getRowIndexAndPoint(sl.pos(), boundary).second.y;
-
-	y -= parMetrics(0).ascent();
-
-	for (pit_type pit = 0; pit < sl.pit(); ++pit)
-		y += parMetrics(pit).height();
-
-	return y;
-}
-
-
 // the cursor set functions have a special mechanism. When they
 // realize you left an empty paragraph, they will delete it.
 

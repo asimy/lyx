@@ -131,9 +131,7 @@ idx_type InsetMathNest::nargs() const
 }
 
 
-void InsetMathNest::cursorPos(BufferView const & bv,
-		CursorSlice const & sl, bool /*boundary*/,
-		int & x, int & y) const
+Point InsetMathNest::coordOffset(BufferView const & bv, CursorSlice const & sl, bool /*boundary*/) const
 {
 // FIXME: This is a hack. Ideally, the coord cache should not store
 // absolute positions, but relative ones. This would mean to call
@@ -142,38 +140,35 @@ void InsetMathNest::cursorPos(BufferView const & bv,
 // to touch all (math)inset's draw() methods. Right now, we'll store
 // absolute value, and make them here relative, only to make them
 // absolute again when actually drawing the cursor. What a mess.
-	LASSERT(&sl.inset() == this, return);
+	LASSERT(&sl.inset() == this, return Point());
 	MathData const & md = sl.cell();
 	CoordCache const & coord_cache = bv.coordCache();
 	if (!coord_cache.cells().has(&md)) {
 		// this can (semi-)legally happen if we just created this cell
 		// and it never has been drawn before. So don't ASSERT.
 		//lyxerr << "no cached data for cell " << &md << endl;
-		x = 0;
-		y = 0;
-		return;
+		return Point();
 	}
-	Point const pt = coord_cache.cells().xy(&md);
+	Point pt = coord_cache.cells().xy(&md);
 	if (!coord_cache.insets().has(this)) {
 		// same as above
 		//lyxerr << "no cached data for inset " << this << endl;
-		x = 0;
-		y = 0;
-		return;
+		return Point();
 	}
 	Point const pt2 = coord_cache.insets().xy(this);
 	//lyxerr << "retrieving position cache for MathData "
 	//	<< pt.x << ' ' << pt.y << endl;
-	x = pt.x - pt2.x + md.pos2x(&bv, sl.pos());
-	y = pt.y - pt2.y;
+	pt.x += md.pos2x(&bv, sl.pos());
+	pt.y -= pt2.y;
 //	lyxerr << "pt.y : " << pt.y << " pt2_.y : " << pt2.y
 //		<< " asc: " << ascent() << "  des: " << descent()
 //		<< " md.asc: " << md.ascent() << " md.des: " << md.descent() << endl;
 	// move cursor visually into empty cells ("blue rectangles");
 	if (md.empty() && bv.inputMethod()->preeditString().empty()) {
 		Dimension const dim = coord_cache.cells().dim(&md);
-		x += dim.wid / 3;
+		pt.x += dim.wid / 3;
 	}
+	return pt;
 }
 
 

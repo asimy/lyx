@@ -50,9 +50,6 @@ private:
 	///
 	InsetCode lyxCode() const override { return CAPTION_CODE; }
 	///
-	void cursorPos(BufferView const & bv,
-		CursorSlice const & sl, bool boundary, int & x, int & y) const override;
-	///
 	bool descendable(BufferView const &) const override { return true; }
 	///
 	void metrics(MetricsInfo & mi, Dimension & dim) const override;

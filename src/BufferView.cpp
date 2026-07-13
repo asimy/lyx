@@ -1072,16 +1072,14 @@ bool BufferView::scrollToCursor(DocIterator const & dit, ScrollType how)
 		tm.newParMetricsDown();
 
 	if (tm.contains(bot_pit) && how == SCROLL_VISIBLE) {
-		ParagraphMetrics const & pm = tm.parMetrics(bot_pit);
-		LBUFERR(!pm.rows().empty());
 		// FIXME: smooth scrolling doesn't work in mathed.
 		CursorSlice const & cs = dit.innerTextSlice();
-		int const ypos = pm.position() + coordOffset(dit).y;
 		ParagraphMetrics const & inner_pm =
 			textMetrics(cs.text()).parMetrics(cs.pit());
 		Dimension const & row_dim =
 			inner_pm.getRow(cs.pos(), dit.boundary()).dim();
 		// Assume first that we do not have to scroll anything
+		int const ypos = getPos(dit).y;
 		int ynew = ypos;
 
 		// We try to visualize the whole row, if the row height is larger than
@@ -3587,71 +3585,22 @@ bool BufferView::hasCacheFor(DocIterator const & dit) const
 
 Point BufferView::coordOffset(DocIterator const & dit) const
 {
-	int x = 0;
-	int y = 0;
-	int lastw = 0;
+	Point p(0,0);
 
 	// Addup contribution of nested insets, from inside to outside,
 	// keeping the outer paragraph for a special handling below
-	for (size_t i = dit.depth() - 1; i >= 1; --i) {
+	for (size_t i = 0 ; i < dit.depth() ; ++i) {
+		// get absolute/relative position in sl.inset()
 		CursorSlice const & sl = dit[i];
-		int xx = 0;
-		int yy = 0;
-
-		// get relative position inside sl.inset()
 		bool const boundary = (dit.boundary() || !d->im_->preeditString().empty())
 		                      && i + 1 == dit.depth();
-		sl.inset().cursorPos(*this, sl, boundary, xx, yy);
-
-		// Make relative position inside of the edited inset relative to sl.inset()
-		x += xx;
-		y += yy;
-
-		// In case of an RTL inset, the edited inset will be positioned to the left
-		// of xx:yy
-		if (sl.text()) {
-			bool boundary_i = dit.boundary() && i + 1 == dit.depth();
-			bool rtl = textMetrics(sl.text()).isRTL(sl, boundary_i);
-			if (rtl)
-				x -= lastw;
-		}
-
-		// remember width for the case that sl.inset() is positioned in an RTL inset
-		lastw = sl.inset().dimension(*this).wid;
+		Point const pp = sl.inset().coordOffset(*this, sl, boundary);
+		if (i + 1 == dit.depth())
+			p.x = pp.x;
+		p.y += pp.y;
 	}
 
-	// Add contribution of initial rows of outermost paragraph
-	CursorSlice const & sl = dit[0];
-	TextMetrics const & tm = textMetrics(sl.text());
-	ParagraphMetrics const & pm = tm.parMetrics(sl.pit());
-
-	LBUFERR(!pm.rows().empty());
-	y -= pm.rows()[0].ascent();
-
-	// Take boundary into account if cursor is in main text.
-	// To set coords of preedit strings at the starting point in the first row,
-	// they are treated as being on boundary at any time here. Note that preedit
-	// strings are virtual with zero width but can occupy several rows on screen.
-	bool const has_boundary = dit.depth() == 1 &&
-	        (dit.boundary() || !d->im_->preeditString().empty());
-	size_t const rend = pm.getRowIndex(sl.pos(), has_boundary);
-	for (size_t rit = 0; rit != rend; ++rit)
-		y += pm.rows()[rit].height();
-	y += pm.rows()[rend].ascent();
-
-	TextMetrics const & bottom_tm = textMetrics(dit.bottom().text());
-
-	// Make relative position from the nested inset now bufferview absolute.
-	int xx = bottom_tm.cursorX(dit.bottom(), has_boundary);
-	x += xx;
-
-	// In the RTL case place the nested inset at the left of the cursor in
-	// the outer paragraph
-	bool rtl = bottom_tm.isRTL(dit.bottom(), has_boundary);
-	if (rtl)
-		x -= lastw;
-
-	return Point(x, y);
+	return p;
 }
 
 

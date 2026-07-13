@@ -609,12 +609,10 @@ bool Inset::autoDelete() const
 }
 
 
-void Inset::cursorPos(BufferView const & /*bv*/, CursorSlice const &,
-		bool, int & x, int & y) const
+Point Inset::coordOffset(BufferView const &, CursorSlice const &, bool) const
 {
-	LYXERR0("Inset::cursorPos called directly");
-	x = 100;
-	y = 100;
+	LYXERR0("Inset::coordOffset called directly");
+	return Point(100, 100);
 }
 
 

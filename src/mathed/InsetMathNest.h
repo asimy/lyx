@@ -44,8 +44,7 @@ public:
 	/// identifies NestInsets
 	InsetMathNest const * asNestInset() const override { return this; }
 	/// get cursor position
-	void cursorPos(BufferView const & bv, CursorSlice const & sl,
-		bool boundary, int & x, int & y) const override;
+	Point coordOffset(BufferView const & bv, CursorSlice const & sl, bool boundary) const override;
 	///
 	void edit(Cursor & cur, bool front,
 		EntryDirection entry_from = ENTRY_DIRECTION_IGNORE) override;

@@ -977,11 +977,27 @@ void InsetText::getArgs(otexstream & os, OutputParams const & runparams_in,
 }
 
 
-void InsetText::cursorPos(BufferView const & bv,
-		CursorSlice const & sl, bool boundary, int & x, int & y) const
+Point InsetText::coordOffset(BufferView const & bv, CursorSlice const & sl, bool boundary) const
 {
-	x = bv.textMetrics(&text_).cursorX(sl, boundary) + leftOffset(&bv);
-	y = bv.textMetrics(&text_).cursorY(sl, boundary);
+	TextMetrics const & tm = bv.textMetrics(&text_);
+	LASSERT(sl.text() == &text(), return Point());
+
+	ParagraphMetrics const & pm = tm.parMetrics(sl.pit());
+	auto [index, p] = pm.getRowIndexAndPoint(sl.pos(), boundary);
+
+	p.x += tm.origin().x;
+	if (isFlowing(bv) && index > 0)
+		p.x -= tm.offset();
+
+	if (!text().isMainText()) {
+		for (pit_type pit = 0; pit < sl.pit(); ++pit)
+			p.y += tm.parMetrics(pit).height();
+
+		p.y -= tm.parMetrics(0).ascent();
+	} else
+		p.y -= tm.parMetrics(sl.pit()).ascent();
+
+	return p;
 }
 
 

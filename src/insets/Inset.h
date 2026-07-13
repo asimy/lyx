@@ -15,8 +15,9 @@
 #ifndef INSETBASE_H
 #define INSETBASE_H
 
-#include "InsetLayout.h"
 #include "ColorCode.h"
+#include "Dimension.h"
+#include "InsetLayout.h"
 #include "InsetCode.h"
 #include "LayoutEnums.h"
 #include "OutputEnums.h"
@@ -261,9 +262,8 @@ public:
 	int yo(BufferView const & bv) const;
 	/// do we cover screen position x/y?
 	bool covers(BufferView const & bv, int x, int y) const;
-	/// get the screen positions of the cursor (see note in Cursor.cpp)
-	virtual void cursorPos(BufferView const & bv,
-		CursorSlice const & sl, bool boundary, int & x, int & y) const;
+	/// get the screen positions of the cursor (absolute in for x, relative to orgigin for y)
+	virtual Point coordOffset(BufferView const & bv, CursorSlice const & sl, bool boundary) const;
 
 	///
 	virtual docstring layoutName() const;

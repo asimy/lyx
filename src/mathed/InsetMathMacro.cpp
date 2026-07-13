@@ -502,12 +502,11 @@ int InsetMathMacro::nesting() const
 }
 
 
-void InsetMathMacro::cursorPos(BufferView const & bv,
-		CursorSlice const & sl, bool boundary, int & x,	int & y) const
+Point InsetMathMacro::coordOffset(BufferView const & bv, CursorSlice const & sl, bool boundary) const
 {
 	// We may have 0 arguments, but InsetMathNest requires at least one.
-	if (nargs() > 0)
-		InsetMathNest::cursorPos(bv, sl, boundary, x, y);
+	LASSERT(nargs() > 0, return Inset::coordOffset(bv, sl, boundary));
+	return InsetMathNest::coordOffset(bv, sl, boundary);
 }
 
 

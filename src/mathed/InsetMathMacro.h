@@ -67,8 +67,7 @@ public:
 	///
 	int kerning(BufferView const * bv) const override;
 	/// get cursor position
-	void cursorPos(BufferView const & bv, CursorSlice const & sl,
-		bool boundary, int & x, int & y) const override;
+	Point coordOffset(BufferView const & bv, CursorSlice const & sl, bool boundary) const override;
 	///
 	void edit(Cursor & cur, bool front, EntryDirection entry_from) override;
 	///

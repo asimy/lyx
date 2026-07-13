@@ -80,8 +80,7 @@ public:
 	///
 	void draw(PainterInfo & pi, int x, int y) const override;
 	///
-	void cursorPos(BufferView const & bv,
-		CursorSlice const & sl, bool boundary, int & x, int & y) const override;
+	Point coordOffset(BufferView const & bv, CursorSlice const & sl, bool boundary) const override;
 	///
 	void write(std::ostream &) const override;
 	///

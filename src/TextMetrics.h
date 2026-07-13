@@ -256,13 +256,6 @@ public:
 	/// x,y are screen coordinates
 	void setCursorFromCoordinates(Cursor & cur, int x, int y);
 
-	/// return the horizontal position of a caret at \c sl with respect
-	/// to the text origin.
-	int cursorX(CursorSlice const & sl, bool boundary) const;
-	/// return the vertical position of the baseline of a caret at \c sl
-	/// with respect to the text origin.
-	int cursorY(CursorSlice const & sl, bool boundary) const;
-
 	///
 	bool cursorHome(Cursor & cur);
 	///

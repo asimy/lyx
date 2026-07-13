@@ -538,23 +538,20 @@ void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 }
 
 
-void InsetCollapsible::cursorPos(BufferView const & bv,
-		CursorSlice const & sl, bool boundary, int & x, int & y) const
+Point InsetCollapsible::coordOffset(BufferView const & bv, CursorSlice const & sl, bool boundary) const
 {
 	if (geometry(bv) == ButtonOnly)
 		status_ = Open;
 
-	InsetText::cursorPos(bv, sl, boundary, x, y);
+	Point p = InsetText::coordOffset(bv, sl, boundary);
 	Dimension const textdim = dimensionHelper(bv);
 
 	switch (geometry(bv)) {
-	case LeftButton:
-		x += dimensionCollapsed(bv).wid - leftOffset(&bv) / 2;
-		break;
 	case TopButton: {
-		y += dimensionCollapsed(bv).des + textdim.asc;
+		p.y += dimensionCollapsed(bv).des + textdim.asc;
 		break;
 	}
+	case LeftButton:
 	case NoButton:
 	case SubLabel:
 	case Corners:
@@ -564,6 +561,8 @@ void InsetCollapsible::cursorPos(BufferView const & bv,
 		// Cannot get here
 		break;
 	}
+
+	return p;
 }
 
 

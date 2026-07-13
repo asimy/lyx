@@ -1175,9 +1175,8 @@ public:
 	std::string contextMenu(BufferView const &, int, int) const override;
 	///
 	std::string contextMenuName() const override;
-	/// get offset of this cursor slice relative to our upper left corner
-	void cursorPos(BufferView const & bv, CursorSlice const & sl,
-		bool boundary, int & x, int & y) const override;
+	/// get offset of this cursor slice (absolute in x, relative to origin in y)
+	Point coordOffset(BufferView const & bv, CursorSlice const & sl, bool boundary) const override;
 	/// Executes a space-separated sequence of tabular-features requests
 	void tabularFeatures(Cursor & cur, std::string const & what);
 	/// Change a single tabular feature; does not handle undo.

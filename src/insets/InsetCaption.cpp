@@ -73,15 +73,6 @@ docstring InsetCaption::layoutName() const
 }
 
 
-void InsetCaption::cursorPos(BufferView const & bv,
-		CursorSlice const & sl, bool boundary, int & x, int & y) const
-{
-	InsetText::cursorPos(bv, sl, boundary, x, y);
-	if (!rtl_)
-		x += labelwidth_;
-}
-
-
 void InsetCaption::addToToc(DocIterator const & cpit, bool output_active,
 							UpdateType utype, TocBackend & backend) const
 {

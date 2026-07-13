@@ -105,9 +105,13 @@ public:
 	void getArgs(otexstream & os, OutputParams const &, bool const post = false,
 		     bool const ignore_inherited = false) const;
 
-	/// return x,y of given position relative to the inset's baseline
-	void cursorPos(BufferView const & bv, CursorSlice const & sl,
-		bool boundary, int & x, int & y) const override;
+	/* return the position of a caret at \c sl with with \c boundary.:
+	 * - \c p.x  is the absolute horizontal screen position.
+	 * - \c p.y is the vertical offset if the baseline with respect to
+     *   the text origin for inner insets, or to the paragraph for the
+     *   main inset.
+	 */
+	Point coordOffset(BufferView const & bv, CursorSlice const & sl, bool boundary) const override;
 	///
 	InsetCode lyxCode() const override { return TEXT_CODE; }
 	///

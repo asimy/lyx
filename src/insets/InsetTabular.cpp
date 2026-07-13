@@ -7063,20 +7063,16 @@ shared_ptr<InsetTableCell> InsetTabular::cell(idx_type idx)
 }
 
 
-void InsetTabular::cursorPos(BufferView const & bv,
-		CursorSlice const & sl, bool boundary, int & x, int & y) const
+Point InsetTabular::coordOffset(BufferView const & bv, CursorSlice const & sl, bool boundary) const
 {
-	cell(sl.idx())->cursorPos(bv, sl, boundary, x, y);
+	Point p = cell(sl.idx())->coordOffset(bv, sl, boundary);
 
 	// y offset	correction
-	y += cellYPos(sl.idx());
-	y += tabular.textVOffset(sl.idx());
-	y += tabular.offsetVAlignment();
+	p.y += cellYPos(sl.idx());
+	p.y += tabular.textVOffset(sl.idx());
+	p.y += tabular.offsetVAlignment();
 
-	// x offset correction
-	x += cellXPos(sl.idx());
-	x += tabular.textHOffset(sl.idx());
-	x += ADD_TO_TABULAR_WIDTH;
+	return p;
 }
 
 
