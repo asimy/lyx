@@ -6885,7 +6885,6 @@ bool InsetTabular::getStatus(Cursor & cur, FuncRequest const & cmd,
 			row_type rs, re;
 			col_type cs, ce;
 			getSelection(cur, rs, re, cs, ce);
-			bool enable;
 			for (row_type r = rs; r <= re; ++r) {
 				for (col_type c = cs; c <= ce; ++c) {
 					if (!tabular.cellInset(r, c)->getStatus(cur, cmd, status)) {
