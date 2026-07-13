@@ -1205,9 +1205,6 @@ void InsetMathNest::doDispatch(Cursor & cur, FuncRequest & cmd)
 		}
 		break;
 
-	//case LFUN_SERVER_GET_XY:
-	//	break;
-
 	case LFUN_SERVER_SET_XY: {
 		lyxerr << "LFUN_SERVER_SET_XY broken!" << endl;
 		int x = 0;

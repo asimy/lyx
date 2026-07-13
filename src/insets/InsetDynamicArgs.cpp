@@ -123,7 +123,6 @@ bool InsetDynamicArgs::getStatus(Cursor & cur, FuncRequest const & cmd,
 		case LFUN_LINE_END:
 		case LFUN_CHAR_DELETE_FORWARD:
 		case LFUN_CHAR_DELETE_BACKWARD:
-		case LFUN_SERVER_GET_XY:
 		case LFUN_SERVER_SET_XY:
 		case LFUN_SERVER_GET_LAYOUT:
 		case LFUN_ESCAPE:

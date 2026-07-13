@@ -5010,12 +5010,7 @@ void Text::dispatch(Cursor & cur, FuncRequest & cmd)
 		cur.message(_("Cut"));
 		break;
 
-	case LFUN_SERVER_GET_XY:
-		cur.message(from_utf8(
-			convert<string>(tm->cursorX(cur.top(), cur.boundary()))
-			+ ' ' + convert<string>(tm->cursorY(cur.top(), cur.boundary()))));
-		break;
-
+	// FIXME: move this to BufferView?
 	case LFUN_SERVER_SET_XY: {
 		int x = 0;
 		int y = 0;
@@ -7232,7 +7227,6 @@ bool Text::getStatus(Cursor & cur, FuncRequest const & cmd,
 	case LFUN_WORD_CAPITALIZE:
 	case LFUN_WORD_INVERTCASE:
 	case LFUN_CHARS_TRANSPOSE:
-	case LFUN_SERVER_GET_XY:
 	case LFUN_SERVER_SET_XY:
 	case LFUN_SERVER_GET_LAYOUT:
 	case LFUN_SELF_INSERT:

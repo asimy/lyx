@@ -1312,6 +1312,7 @@ bool BufferView::getStatus(FuncRequest const & cmd, FuncStatus & flag)
 	case LFUN_KEYMAP_SECONDARY:
 	case LFUN_KEYMAP_TOGGLE:
 	case LFUN_INSET_SELECT_ALL:
+	case LFUN_SERVER_GET_XY:
 		flag.setEnabled(true);
 		break;
 
@@ -2692,6 +2693,12 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 		cap::copySelection(cur);
 		cur.message(_("Copy"));
 		break;
+
+	case LFUN_SERVER_GET_XY: {
+		Point const p = getPos(cursor());
+		cursor().message(from_utf8(convert<string>(p.x) + ' ' + convert<string>(p.y)));
+		break;
+	}
 
 	default:
 		// OK, so try the Buffer itself...
