@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX-2.6\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-07-05 07:48+0200\n"
-"PO-Revision-Date: 2026-07-05 08:23+0000\n"
+"POT-Creation-Date: 2026-07-14 08:04+0200\n"
+"PO-Revision-Date: 2026-07-14 06:21+0000\n"
 "Last-Translator: Kornel Benko <kornel@lyx.org>\n"
 "Language-Team: Slovak <kde-i18n-doc@kde.org>\n"
 "Language: sk\n"
@@ -1048,6 +1048,18 @@ msgstr "Keď zaškrtnuté, tak vybraný text je vyňatý z kontroly pravopisu"
 #: src/frontends/qt/ui/CharacterUi.ui:290
 msgid "E&xclude from Spellchecking"
 msgstr "&Bez kontroly pravopisu"
+
+#: src/frontends/qt/ui/CharacterUi.ui:297
+msgid ""
+"If this is selected, the marked text is always output as an inline language "
+"switch (e.g. \\foreignlanguage)"
+msgstr ""
+"Ak je toto vybraté, označený text sa vždy zobrazí ako prepínač jazyka v "
+"riadku (napr. \\foreignlanguage)"
+
+#: src/frontends/qt/ui/CharacterUi.ui:300
+msgid "Inline Language S&witch"
+msgstr "V&ložený prepínač jazyka"
 
 #: src/frontends/qt/ui/CharacterUi.ui:300
 msgid "Semantic Markup"
@@ -15326,10 +15338,6 @@ msgstr "pripomienky \\thesection.\\arabic{theorem}"
 #: lib/layouts/theorems.inc:374
 msgid "Claim \\thetheorem."
 msgstr "Nárok \\thetheorem."
-
-#: lib/layouts/heb-article.layout:107
-msgid "Remarks \\thetheorem."
-msgstr "Pripomienky \\thetheorem."
 
 #: lib/layouts/heb-article.layout:131 lib/layouts/ijmpc.layout:413
 #: lib/layouts/ijmpd.layout:419
@@ -48376,6 +48384,9 @@ msgstr ""
 #: src/support/userinfo.cpp:44
 msgid "Unknown user"
 msgstr "Neznámy používateľ"
+
+#~ msgid "Remarks \\thetheorem."
+#~ msgstr "Pripomienky \\thetheorem."
 
 #~ msgid "Cancelled"
 #~ msgstr "Zrušené"
