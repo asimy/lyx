@@ -1030,8 +1030,8 @@ bool Cursor::posVisRight(bool skip_inset)
 		// we're currently to the left of 'right_pos'). In
 		// order to move to the right, it depends whether or
 		// not the character at 'right_pos' is RTL.
-		bool const new_pos_is_RTL = paragraph().getFontSettings(
-			buffer()->params(), right_pos).isVisibleRightToLeft();
+		bool const new_pos_is_RTL = isVisibleRightToLeft(paragraph(), right_pos,
+			paragraph().getFontSettings(buffer()->params(), right_pos));
 		// If the character at 'right_pos' *is* LTR, then in
 		// order to move to the right of it, we need to be
 		// *after* 'right_pos', i.e., move to position
@@ -1049,8 +1049,8 @@ bool Cursor::posVisRight(bool skip_inset)
 			// 2. if the position *after* right_pos is RTL
 			// (we want to be *after* right_pos, not
 			// before right_pos + 1!)
-				|| paragraph().getFontSettings(buffer()->params(),
-						new_cur.pos()).isVisibleRightToLeft()
+				|| isVisibleRightToLeft(paragraph(), new_cur.pos(),
+						paragraph().getFontSettings(buffer()->params(), new_cur.pos()))
 			)
 				new_cur.boundary(true);
 			else // set the boundary to false
@@ -1126,8 +1126,8 @@ bool Cursor::posVisLeft(bool skip_inset)
 		// currently to the right of 'left_pos'). In order to
 		// move to the left, it depends whether or not the
 		// character at 'left_pos' is RTL.
-		bool const new_pos_is_RTL = paragraph().getFontSettings(
-			buffer()->params(), left_pos).isVisibleRightToLeft();
+		bool const new_pos_is_RTL = isVisibleRightToLeft(paragraph(), left_pos,
+			paragraph().getFontSettings(buffer()->params(), left_pos));
 		// If the character at 'left_pos' *is* RTL, then in
 		// order to move to the left of it, we need to be
 		// *after* 'left_pos', i.e., move to position
@@ -1145,8 +1145,8 @@ bool Cursor::posVisLeft(bool skip_inset)
 			// 2. if the position *after* left_pos is not
 			// RTL (we want to be *after* left_pos, not
 			// before left_pos + 1!)
-				|| !paragraph().getFontSettings(buffer()->params(),
-						new_cur.pos()).isVisibleRightToLeft()
+				|| !isVisibleRightToLeft(paragraph(), new_cur.pos(),
+						paragraph().getFontSettings(buffer()->params(), new_cur.pos()))
 			)
 				new_cur.boundary(true);
 			else // set the boundary to false
@@ -2586,9 +2586,7 @@ void Cursor::setCurrentFont()
 	    && current_font.fontInfo().langlocal() != FONT_ON) {
 		Language const * lang = par.getParLanguage(bufparams);
 		current_font.setLanguage(lang);
-		current_font.fontInfo().setNumber(FONT_OFF);
 		real_current_font.setLanguage(lang);
-		real_current_font.fontInfo().setNumber(FONT_OFF);
 	}
 
 	// No language in pass thru situations

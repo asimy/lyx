@@ -486,7 +486,7 @@ void GuiCompleter::updateModel(Cursor const & cur, bool popupUpdate, bool inline
 		Paragraph const & par = cur.paragraph();
 		Font const & font =
 			par.getFontSettings(cur.bv().buffer().params(), cur.pos());
-		rtl = font.isVisibleRightToLeft();
+		rtl = isVisibleRightToLeft(par, cur.pos(), font);
 	}
 	popup()->setLayoutDirection(rtl ? Qt::RightToLeft : Qt::LeftToRight);
 

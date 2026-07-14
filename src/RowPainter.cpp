@@ -106,7 +106,7 @@ void RowPainter::paintInset(Row::Element const & e) const
 	pi_.base.font = e.inset->inheritFont() ? e.font.fontInfo() :
 		pi_.base.bv->buffer().params().getFont().fontInfo();
 	pi_.base.outer_font = e.font.fontInfo();
-	pi_.ltr_pos = !e.font.isVisibleRightToLeft();
+	pi_.ltr_pos = !e.isRTL();
 	pi_.change = pi_.change.changed() ? pi_.change : e.change;
 	pi_.do_spellcheck &= e.inset->allowSpellCheck();
 
@@ -270,6 +270,7 @@ void RowPainter::paintStringAndSel(Row::Element const & e) const
 			invert = true;
 	}
 
+	Painter::Direction const dir = e.isRTL() ? Painter::RtL : Painter::LtR;
 	if (e.type == Row::PREEDIT) {
 		// the case of the preedit element
 		pi_.pain.text(int(x_), yo_, e.str, e.im, e.char_format_index);
@@ -278,14 +279,14 @@ void RowPainter::paintStringAndSel(Row::Element const & e) const
 		Color const col = e.change.changed() ? e.change.color()
 		                                     : Color_selectiontext;
 		copy.fontInfo().setPaintColor(col);
-		pi_.pain.text(int(x_), yo_, e.str, copy, e.extra, e.full_width(), invert);
+		pi_.pain.text(int(x_), yo_, e.str, copy, e.extra, e.full_width(), invert, dir);
 	} else if (!some_sel) {
-		pi_.pain.text(int(x_), yo_, e.str, e.font, e.extra, e.full_width(), invert);
+		pi_.pain.text(int(x_), yo_, e.str, e.font, e.extra, e.full_width(), invert, dir);
 	} else {
 		pi_.pain.text(int(x_), yo_, e.str, e.font, Color_selectiontext,
 		              max(row_.sel_beg, e.pos) - e.pos,
 		              min(row_.sel_end, e.endpos) - e.pos,
-		              e.extra, e.full_width(), invert);
+		              e.extra, e.full_width(), invert, dir);
 	}
 }
 

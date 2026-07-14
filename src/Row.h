@@ -74,8 +74,8 @@ public:
  */
 	struct Element {
 		//
-		Element(Type const t, pos_type p, Font const & f, Change const & ch)
-			: type(t), pos(p), endpos(p + 1), font(f), change(ch) {}
+		Element(Type const t, pos_type p, Font const & f, bool rtl_, Change const & ch)
+			: type(t), pos(p), endpos(p + 1), font(f), rtl(rtl_), change(ch) {}
 
 
 		// Return total width of element, including separator overhead
@@ -116,7 +116,7 @@ public:
 		void rtrim();
 
 		//
-		bool isRTL() const { return font.isVisibleRightToLeft(); }
+		bool isRTL() const { return rtl; }
 		// This is true for virtual or preedit elements.
 		bool isVirtual() const { return type == VIRTUAL || type == PREEDIT; }
 		// This is true for preedit elements.
@@ -149,6 +149,8 @@ public:
 		docstring str;
 		//
 		Font font;
+		//
+		bool rtl = false;
 		// Input method instance. Null pointer if Element is not preedit.
 		frontend::InputMethod * im = nullptr;
 		// Index in the char format vector the style of which is applied to
@@ -283,21 +285,21 @@ public:
 
 	///
 	void addInset(pos_type pos, Inset const * ins,
-	              Font const & f, Change const & ch);
+	              Font const & f, bool rtl, Change const & ch);
 	///
 	void addChar(pos_type pos, char_type const c,
-	             Font const & f, Change const & ch);
+	             Font const & f, bool rtl, Change const & ch);
 	///
 	void addVirtual(pos_type pos, docstring const & s,
-	                Font const & f, Change const & ch);
+	                Font const & f, bool rtl, Change const & ch);
 	///
 	void addPreedit(pos_type const pos, docstring const & s, Font const & f,
-	                frontend::InputMethod * im, pos_type char_format_index,
+	                bool rtl, frontend::InputMethod * im, pos_type char_format_index,
 	                Change const & ch);
 	///
-	void addSpace(pos_type pos, int width, Font const & f, Change const & ch);
+	void addSpace(pos_type pos, int width, Font const & f, bool rtl, Change const & ch);
 	///
-	void addMarginSpace(pos_type pos, int width, Font const & f, Change const & ch);
+	void addMarginSpace(pos_type pos, int width, Font const & f, bool rtl, Change const & ch);
 
 	///
 	typedef std::vector<Element> Elements;
@@ -391,7 +393,7 @@ private:
 	 * type \c ch can be added to the current last element of the
 	 * row.
 	 */
-	bool sameString(Font const & f, Change const & ch) const;
+	bool sameString(Font const & f, bool rtl, Change const & ch) const;
 
 	/// Find row element that contains \c pos, and compute x offset.
 	const_iterator const findElementHelper(pos_type pos, bool boundary, double & x) const;

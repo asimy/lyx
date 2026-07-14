@@ -161,6 +161,8 @@ public:
 	///
 	bool isRTL(BufferParams const &) const;
 	///
+	bool isRTLNumberRun(pos_type pos) const;
+	///
 	void changeLanguage(BufferParams const & bparams,
 			    Language const * from, Language const * to);
 	///

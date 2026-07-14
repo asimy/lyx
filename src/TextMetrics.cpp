@@ -423,7 +423,9 @@ bool TextMetrics::isRTL(CursorSlice const & sl, bool boundary) const
 	if (boundary && sl.pos() > 0)
 		correction = -1;
 
-	return displayFont(sl.pit(), sl.pos() + correction).isVisibleRightToLeft();
+	pos_type const pos = sl.pos() + correction;
+	Paragraph const & par = text_->getPar(sl.pit());
+	return isVisibleRightToLeft(par, pos, displayFont(sl.pit(), pos));
 }
 
 
@@ -476,12 +478,12 @@ bool TextMetrics::isRTLBoundary(pit_type pit, pos_type pos,
 			|| par.isSeparator(pos - 1)))
 		return false;
 
-	bool const left = font.isVisibleRightToLeft();
+	bool const left = isVisibleRightToLeft(par, pos - 1, font);
 	bool right;
 	if (pos == par.size())
 		right = par.isRTL(bv_->buffer().params());
 	else
-		right = displayFont(pit, pos).isVisibleRightToLeft();
+		right = isVisibleRightToLeft(par, pos, displayFont(pit, pos));
 
 	return left != right;
 }
@@ -883,7 +885,8 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 					f.fontInfo().setColor(Color_bookmark);
 					// ❶ U+2776 DINGBAT NEGATIVE CIRCLED DIGIT ONE
 					char_type const ch = 0x2775 + bp_p.first;
-					row.addVirtual(i, docstring(1, ch), f, Change());
+					row.addVirtual(i, docstring(1, ch), f,
+					               isVisibleRightToLeft(par, i, f), Change());
 				}
 
 		// the target is on the cursor and there are preedits to fill in
@@ -898,7 +901,8 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 				for (size_type j=0; j < im_->segmentsSize(); j++) {
 					row.addPreedit(
 					    i, preedit.substr(im_->segmentStart(j), im_->segmentLength(j)),
-					    *fi, im_, (pos_type)j, Change());
+					    *fi, isVisibleRightToLeft(par, i, *fi),
+					    im_, (pos_type)j, Change());
 				}
 			}
 		}
@@ -912,17 +916,17 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 		// The most special cases are handled first.
 		if (par.isInset(i)) {
 			Inset const * ins = par.getInset(i);
-			row.addInset(i, ins, *fi, par.lookupChange(i));
+			row.addInset(i, ins, *fi, isVisibleRightToLeft(par, i, *fi), par.lookupChange(i));
 		} else if (c == ' ' && i + 1 == body_pos) {
 			// This space is an \item separator. Represent it with a
 			// special space element, which dimension will be computed
 			// in breakRow.
 			FontMetrics const & fm = theFontMetrics(text_->labelFont(par));
 			int const wid = fm.width(par.layout().labelsep);
-			row.addMarginSpace(i, wid, *fi, par.lookupChange(i));
+			row.addMarginSpace(i, wid, *fi, isVisibleRightToLeft(par, i, *fi), par.lookupChange(i));
 		} else if (c == '\t')
 			row.addSpace(i, theFontMetrics(*fi).width(from_ascii("    ")),
-			             *fi, par.lookupChange(i));
+			             *fi, isVisibleRightToLeft(par, i, *fi), par.lookupChange(i));
 		else if (c == 0x2028 || c == 0x2029) {
 			/**
 			 * U+2028 LINE SEPARATOR
@@ -938,10 +942,10 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 			// ⤶ U+2936 ARROW POINTING DOWNWARDS THEN CURVING LEFTWARDS
 			// ¶ U+00B6 PILCROW SIGN
 			char_type const screen_char = (c == 0x2028) ? 0x2936 : 0x00B6;
-			row.addChar(i, screen_char, *fi, par.lookupChange(i));
+			row.addChar(i, screen_char, *fi, isVisibleRightToLeft(par, i, *fi), par.lookupChange(i));
 		} else
 			// row elements before body are unbreakable
-			row.addChar(i, c, *fi, par.lookupChange(i));
+			row.addChar(i, c, *fi, isVisibleRightToLeft(par, i, *fi), par.lookupChange(i));
 
 		// add inline completion width
 		// draw logically behind the previous character
@@ -950,12 +954,13 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 			size_t const uniqueTo =bv_->inlineCompletionUniqueChars();
 			Font f = *fi;
 
+			bool const rtl = isVisibleRightToLeft(par, i + 1, f);
 			if (uniqueTo > 0) {
 				f.fontInfo().setColor(Color_inlinecompletion);
-				row.addVirtual(i + 1, comp.substr(0, uniqueTo), f, Change());
+				row.addVirtual(i + 1, comp.substr(0, uniqueTo), f, rtl, Change());
 			}
 			f.fontInfo().setColor(Color_nonunique_inlinecompletion);
-			row.addVirtual(i + 1, comp.substr(uniqueTo), f, Change());
+			row.addVirtual(i + 1, comp.substr(uniqueTo), f, rtl, Change());
 		}
 
 		++i;
@@ -980,7 +985,8 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 		f.fontInfo().setColor(Color_paragraphmarker);
 		f.setLanguage(par.getParLanguage(buf.params()));
 		// ¶ U+00B6 PILCROW SIGN
-		row.addVirtual(end, docstring(1, char_type(0x00B6)), f, endchange);
+		row.addVirtual(end, docstring(1, char_type(0x00B6)), f,
+		               isVisibleRightToLeft(par, end, f), endchange);
 	}
 
 	return row;

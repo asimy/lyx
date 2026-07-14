@@ -375,8 +375,6 @@ private:
 	bool inDescriptionItem(Cursor const & cur) const;
 	///
 	void charInserted(Cursor & cur);
-	/// set 'number' font property
-	void number(Cursor & cur);
 
 	/// paste plain text at current cursor.
 	/// \param str string to paste

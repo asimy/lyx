@@ -99,7 +99,6 @@ FontInfo const sane_font(
 	FONT_OFF,
 	FONT_OFF,
 	FONT_OFF,
-	FONT_OFF,
 	FONT_OFF);
 
 FontInfo const inherit_font(
@@ -117,7 +116,6 @@ FontInfo const inherit_font(
 	FONT_INHERIT,
 	FONT_INHERIT,
 	FONT_INHERIT,
-	FONT_OFF,
 	FONT_INHERIT,
 	FONT_INHERIT);
 
@@ -129,7 +127,6 @@ FontInfo const ignore_font(
 	IGNORE_STYLE,
 	Color_ignore,
 	Color_ignore,
-	FONT_IGNORE,
 	FONT_IGNORE,
 	FONT_IGNORE,
 	FONT_IGNORE,
@@ -430,7 +427,6 @@ void FontInfo::update(FontInfo const & newfont, bool toggleall)
 	setUuline(setMisc(newfont.uuline_, uuline_));
 	setUwave(setMisc(newfont.uwave_, uwave_));
 	setNoun(setMisc(newfont.noun_, noun_));
-	setNumber(setMisc(newfont.number_, number_));
 	setNoSpellcheck(setMisc(newfont.nospellcheck_, nospellcheck_));
 	setLangLocal(setMisc(newfont.langlocal_, langlocal_));
 

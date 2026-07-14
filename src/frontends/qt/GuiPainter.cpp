@@ -403,20 +403,23 @@ void GuiPainter::text(int x, int y, docstring const & s,
 }
 
 void GuiPainter::text(int x, int y, docstring const & str, Font const & f,
-                      double const wordspacing, double const tw, bool const invert)
+                      double const wordspacing, double const tw, bool const invert,
+                      Direction const dir)
 {
-	text(x, y, str, f.fontInfo(), f.isVisibleRightToLeft() ? RtL : LtR,
+	text(x, y, str, f.fontInfo(),
+	     dir != Auto ? dir : (f.isVisibleRightToLeft() ? RtL : LtR),
 	     wordspacing, tw, invert);
 }
 
 
 void GuiPainter::text(int x, int y, docstring const & str, Font const & f,
                       Color other, size_type const from, size_type const to,
-                      double const wordspacing, double const tw, bool const invert)
+                      double const wordspacing, double const tw, bool const invert,
+                      Direction const dir_in)
 {
 	GuiFontMetrics const & fm = getFontMetrics(f.fontInfo());
 	FontInfo fi = f.fontInfo();
-	Direction const dir = f.isVisibleRightToLeft() ? RtL : LtR;
+	Direction const dir = dir_in != Auto ? dir_in : (f.isVisibleRightToLeft() ? RtL : LtR);
 
 	// dimensions
 	int const ascent = fm.maxAscent();

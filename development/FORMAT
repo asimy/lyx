@@ -7,6 +7,12 @@ changes happened in particular if possible. A good example would be
 
 -----------------------
 
+2026-07-12 Udi Fogiel <ufogiel@lyx.org>
+	* Format incremented to 652:
+	  Removed the \numeric font property. RTL numeral runs are now detected
+	  dynamically from paragraph content instead of being tracked as a
+	  persisted per-character font attribute.
+
 2026-07-11 Udi Fogiel <ufogiel@lyx.org>
 	* Format incremented to 651:
 	  New optional "local" keyword on the \lang font token (\lang <LANG> local),

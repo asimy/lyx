@@ -49,13 +49,12 @@ public:
 		FontState  uuline,
 		FontState  uwave,
 		FontState  noun,
-		FontState  number,
 		FontState  nospellcheck,
 		FontState  langlocal)
 		: family_(family), series_(series), shape_(shape), size_(size),
 		style_(style), color_(color), background_(background), emph_(emph),
 		underbar_(underbar), strikeout_(strikeout), xout_(xout), uuline_(uuline),
-		uwave_(uwave), noun_(noun), number_(number), nospellcheck_(nospellcheck),
+		uwave_(uwave), noun_(noun), nospellcheck_(nospellcheck),
 		langlocal_(langlocal)
 	{}
 
@@ -90,8 +89,6 @@ public:
 	void setUwave(FontState s) { uwave_ = s; }
 	FontState noun() const { return noun_; }
 	void setNoun(FontState n) { noun_ = n; }
-	FontState number() const { return number_; }
-	void setNumber(FontState n) { number_ = n; }
 	ColorCode color() const { return color_; }
 	void setColor(ColorCode c) { color_ = c; }
 	ColorCode background() const { return background_; }
@@ -203,8 +200,6 @@ private:
 	///
 	FontState noun_;
 	///
-	FontState number_;
-	///
 	FontState nospellcheck_;
 	///
 	FontState langlocal_;
@@ -227,7 +222,6 @@ inline bool operator==(FontInfo const & lhs, FontInfo const & rhs)
 		&& lhs.uuline_ == rhs.uuline_
 		&& lhs.uwave_ == rhs.uwave_
 		&& lhs.noun_ == rhs.noun_
-		&& lhs.number_ == rhs.number_
 		&& lhs.nospellcheck_ == rhs.nospellcheck_
 		&& lhs.langlocal_ == rhs.langlocal_;
 }

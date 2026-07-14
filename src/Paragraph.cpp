@@ -2746,6 +2746,37 @@ void Paragraph::latex(BufferParams const & bparams,
 	// Do we have an open font change?
 	bool open_font = false;
 
+	// Are we currently inside a wrapped RTL numeral run?
+	bool in_numeral_run = false;
+	// If the current language is Hebrew, Arabic, or Farsi, the numbers
+	// are written Left-to-Right. Unicode engines and ArabTeX reorder
+	// numbers automatically, but the packages used for Hebrew and Farsi
+	// (Arabi) in classic (pdf)latex do not. As of polyglossia 2.10,
+	// luabidi handles this automatically as well.
+	auto openNumeralRun = [&]() {
+		if (runparams.use_polyglossia
+		    && !LaTeXFeatures::isAvailableAtLeastFrom("polyglossia", 2026, 4, 18)) {
+			// LuaTeX/luabidi (polyglossia < 2.10)
+			// \LR needs extra grouping (possibly a LuaTeX bug)
+			os << "{\\LR{";
+			column += 6;
+		} else if (!runparams.isFullUnicode()) {
+			// not needed with babel/lua|xetex
+			os << "{\\beginL ";
+			column += 9;
+		}
+	};
+	auto closeNumeralRun = [&]() {
+		if (runparams.use_polyglossia
+		    && !LaTeXFeatures::isAvailableAtLeastFrom("polyglossia", 2026, 4, 18)) {
+			os << "}}";
+			column += 2;
+		} else if (!runparams.isFullUnicode()) {
+			os << "\\endL}";
+			column += 6;
+		}
+	};
+
 	Change runningChange =
 	    runparams.inDeletedInset && !inInset().canTrackChanges()
 	    ? runparams.changeOfDeletedInset : Change(Change::UNCHANGED);
@@ -3090,6 +3121,28 @@ void Paragraph::latex(BufferParams const & bparams,
 			}
 		}
 
+		// Do we need to open or close the RTL numeral-run wrapper? This
+		// must happen after the general font/language open-close above
+		// but before anything writes the character itself,
+		// including simpleTeXBlanks() below for spaces, so that the
+		// wrap correctly brackets just the run's own text.
+		// Insets (c == META_INSET) are never part of a numeral run.
+		bool const numeral_here = c != META_INSET
+			&& i >= start_pos && (end_pos == -1 || i < end_pos)
+			&& !runparams.pass_thru
+			&& !bparams.useBidiPackage(runparams)
+			&& isRTLNumberRun(i)
+			&& (current_font.language()->lang() == "hebrew"
+			    || current_font.language()->lang() == "farsi"
+			    || current_font.language()->lang() == "arabic_arabi");
+		if (numeral_here != in_numeral_run) {
+			if (numeral_here)
+				openNumeralRun();
+			else
+				closeNumeralRun();
+			in_numeral_run = numeral_here;
+		}
+
 		// FIXME: think about end_pos implementation...
 		if (c == ' ' && i >= start_pos && (end_pos == -1 || i < end_pos)) {
 			// FIXME: integrate this case in latexSpecialChar
@@ -3242,6 +3295,12 @@ void Paragraph::latex(BufferParams const & bparams,
 
 		// And finally, pass the post_macros upstream
 		runparams.post_macro = rp.post_macro;
+	}
+
+	// Close a numeral-run wrapper left open at the end of the paragraph
+	if (in_numeral_run) {
+		closeNumeralRun();
+		in_numeral_run = false;
 	}
 
 	// Close wrapper for alien script
@@ -4417,6 +4476,70 @@ bool Paragraph::isRTL(BufferParams const & bparams) const
 {
 	return getParLanguage(bparams)->rightToLeft()
 		&& !inInset().getLayout().forceLTR();
+}
+
+
+namespace {
+
+bool isNumberRunOperator(char_type c)
+{
+	return c == '+' || c == '-' || c == '/' || c == '*';
+}
+
+} // namespace
+
+
+bool Paragraph::isRTLNumberRun(pos_type pos) const
+{
+	pos_type const psize = size();
+	if (pos < 0 || pos >= psize)
+		return false;
+
+	// Per-position test for membership in a numeral run.
+	auto memberAt = [this, psize](pos_type i) {
+		char_type const c = getChar(i);
+		if (isDigitASCII(c) || isNumberRunOperator(c))
+			return true;
+		if (isCommonNumberSeparator(c))
+			return i > 0 && i + 1 < psize
+				&& isDigitASCII(getChar(i - 1))
+				&& isDigitASCII(getChar(i + 1));
+		if (isEuropeanNumberTerminator(c))
+			return i > 0 && isDigitASCII(getChar(i - 1));
+		return false;
+	};
+
+	if (!memberAt(pos))
+		return false;
+
+	// Maximal digit/operator/CS/ET chain touching pos.
+	pos_type start = pos;
+	while (start > 0 && memberAt(start - 1))
+		--start;
+	pos_type end = pos;
+	while (end + 1 < psize && memberAt(end + 1))
+		++end;
+
+	// A leading operator never anchors a run by itself: trim back to
+	// the chain's leftmost digit, then pull in at most one unary sign
+	// right before it, and only if that sign starts a "word"
+	// (paragraph start, or after a separator/newline).
+	pos_type firstDigit = end + 1;
+	for (pos_type i = start; i <= end; ++i)
+		if (isDigitASCII(getChar(i))) {
+			firstDigit = i;
+			break;
+		}
+	if (firstDigit > end)
+		return false;
+	start = firstDigit;
+	if (firstDigit > 0
+	    && (getChar(firstDigit - 1) == '+' || getChar(firstDigit - 1) == '-')
+	    && (firstDigit == 1 || isSeparator(firstDigit - 2)
+		|| isEnvSeparator(firstDigit - 2) || isNewline(firstDigit - 2)))
+		start = firstDigit - 1;
+
+	return start <= pos && pos <= end;
 }
 
 

@@ -3697,7 +3697,8 @@ void BufferView::buildCaretGeometry(bool complet, Point shift)
 	Cursor const & cur = d->cursor_;
 	Font const & realfont = cur.real_current_font;
 	frontend::FontMetrics const & fm = theFontMetrics(realfont.fontInfo());
-	bool const isrtl = realfont.isVisibleRightToLeft();
+	CursorSlice const & cs = cur.innerTextSlice();
+	bool const isrtl = textMetrics(cs.text()).isRTL(cs, cur.boundary());
 	int const dir = isrtl ? -1 : 1;
 
 	frontend::CaretGeometry & cg = d->caret_geometry_;

@@ -66,7 +66,6 @@ LexerKeyword lyxrcTags[] = {
 	{ "\\accept_compound", LyXRC::RC_ACCEPT_COMPOUND },
 	{ "\\allow_geometry_session", LyXRC::RC_GEOMETRY_SESSION },
 	{ "\\alternate_language", LyXRC::RC_ALT_LANG },
-	{ "\\auto_number", LyXRC::RC_AUTO_NUMBER },
 	{ "\\auto_region_delete", LyXRC::RC_AUTOREGIONDELETE },
 	{ "\\auto_reset_options", LyXRC::RC_AUTORESET_OPTIONS },
 	{ "\\autocorrection_math", LyXRC::RC_AUTOCORRECTION_MATH },
@@ -849,9 +848,6 @@ LyXRC::ReturnValues LyXRC::read(Lexer & lexrc, bool check_format)
 			break;
 		case RC_CLOSE_BUFFER_WITH_LAST_VIEW:
 			lexrc >> close_buffer_with_last_view;
-			break;
-		case RC_AUTO_NUMBER:
-			lexrc >> auto_number;
 			break;
 		case RC_MARK_FOREIGN_LANGUAGE:
 			lexrc >> mark_foreign_language;
@@ -2652,14 +2648,6 @@ void LyXRC::write(ostream & os, bool ignore_system_lyxrc, string const & name) c
 		   << "#\n\n";
 
 	// fall through
-	case RC_AUTO_NUMBER:
-		if (ignore_system_lyxrc ||
-		    auto_number != system_lyxrc.auto_number) {
-			os << "\\auto_number " << convert<string>(auto_number) << '\n';
-		}
-		if (tag != RC_LAST)
-			break;
-		// fall through
 	case RC_GUI_LANGUAGE:
 		if (ignore_system_lyxrc ||
 		    gui_language != system_lyxrc.gui_language) {
@@ -2933,7 +2921,6 @@ void actOnUpdatedPrefs(LyXRC const & lyxrc_orig, LyXRC const & lyxrc_new)
 	case LyXRC::RC_AUTOREGIONDELETE:
 	case LyXRC::RC_AUTORESET_OPTIONS:
 	case LyXRC::RC_AUTOSAVE:
-	case LyXRC::RC_AUTO_NUMBER:
 	case LyXRC::RC_BACKUPDIR_PATH:
 	case LyXRC::RC_BIBTEX_ALTERNATIVES:
 	case LyXRC::RC_BIBTEX_COMMAND:
@@ -3163,9 +3150,6 @@ string const LyXRC::getDescription(LyXRCTags tag)
 
 	case RC_AUTOSAVE:
 		str = _("The time interval between auto-saves (in seconds). 0 means no auto-save.");
-		break;
-
-	case RC_AUTO_NUMBER:
 		break;
 
 	case RC_BACKUPDIR_PATH:

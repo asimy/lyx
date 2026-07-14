@@ -517,9 +517,6 @@ void Text::readParToken(Paragraph & par, Lexer & lex,
 			lex.printError("Unknown language `$$Token'");
 		}
 		font.fontInfo().setLangLocal(langlocal);
-	} else if (token == "\\numeric") {
-		lex.next();
-		font.fontInfo().setNumber(setLyXMisc(lex.getString()));
 	} else if (token == "\\nospellcheck") {
 		lex.next();
 		font.fontInfo().setNoSpellcheck(setLyXMisc(lex.getString()));
@@ -1056,52 +1053,6 @@ void Text::insertChar(Cursor & cur, char_type c)
 	TextMetrics const & tm = cur.bv().textMetrics(this);
 	Buffer const & buffer = *cur.buffer();
 	Paragraph & par = cur.paragraph();
-	// try to remove this
-	pit_type const pit = cur.pit();
-
-	if (lyxrc.auto_number) {
-		static docstring const number_operators = from_ascii("+-/*");
-		static docstring const number_unary_operators = from_ascii("+-");
-
-		// Common Number Separators: comma, dot etc.
-		// European Number Terminators: percent, permille, degree, euro etc.
-		if (cur.current_font.fontInfo().number() == FONT_ON) {
-			if (!isDigitASCII(c) && !contains(number_operators, c) &&
-			    !(isCommonNumberSeparator(c) &&
-			      cur.pos() != 0 &&
-			      cur.pos() != cur.lastpos() &&
-			      tm.displayFont(pit, cur.pos()).fontInfo().number() == FONT_ON &&
-			      tm.displayFont(pit, cur.pos() - 1).fontInfo().number() == FONT_ON) &&
-			    !(isEuropeanNumberTerminator(c) &&
-			      cur.pos() != 0 &&
-			      tm.displayFont(pit, cur.pos()).fontInfo().number() == FONT_ON &&
-			      tm.displayFont(pit, cur.pos() - 1).fontInfo().number() == FONT_ON)
-			   )
-				number(cur); // Set current_font.number to OFF
-		} else if (isDigitASCII(c) &&
-			   cur.real_current_font.isVisibleRightToLeft()) {
-			number(cur); // Set current_font.number to ON
-
-			if (cur.pos() != 0) {
-				char_type const ch = par.getChar(cur.pos() - 1);
-				if (contains(number_unary_operators, ch) &&
-				    (cur.pos() == 1
-				     || par.isSeparator(cur.pos() - 2)
-				     || par.isEnvSeparator(cur.pos() - 2)
-				     || par.isNewline(cur.pos() - 2))
-				  ) {
-					setCharFont(pit, cur.pos() - 1, cur.current_font,
-						tm.font_);
-				} else if (isCommonNumberSeparator(ch)
-				     && cur.pos() >= 2
-				     && tm.displayFont(pit, cur.pos() - 2).fontInfo().number() == FONT_ON) {
-					setCharFont(pit, cur.pos() - 1, cur.current_font,
-						tm.font_);
-				}
-			}
-		}
-	}
-
 	// In Bidi text, we want spaces to be treated in a special way: spaces
 	// which are between words in different languages should get the
 	// paragraph's language; otherwise, spaces should keep the language
@@ -1129,7 +1080,7 @@ void Text::insertChar(Cursor & cur, char_type c)
 		// use getFont(cur.pos()) because the character c is not inserted yet
 		Font const pre_space_font  = tm.displayFont(cur.pit(), cur.pos() - 2);
 		Font const & post_space_font = cur.real_current_font;
-		bool pre_space_rtl  = pre_space_font.isVisibleRightToLeft();
+		bool pre_space_rtl  = isVisibleRightToLeft(par, cur.pos() - 2, pre_space_font);
 		bool post_space_rtl = post_space_font.isVisibleRightToLeft();
 
 		if (pre_space_rtl != post_space_rtl) {
@@ -2792,8 +2743,6 @@ void Text::setFont(Cursor & cur, Font const & font, bool toggleall)
 			newfi.setUwave(oldfi.uwave() == FONT_OFF ? FONT_ON : FONT_OFF);
 		if (newfi.noun() == FONT_TOGGLE)
 			newfi.setNoun(oldfi.noun() == FONT_OFF ? FONT_ON : FONT_OFF);
-		if (newfi.number() == FONT_TOGGLE)
-			newfi.setNumber(oldfi.number() == FONT_OFF ? FONT_ON : FONT_OFF);
 		if (newfi.nospellcheck() == FONT_TOGGLE)
 			newfi.setNoSpellcheck(oldfi.nospellcheck() == FONT_OFF ? FONT_ON : FONT_OFF);
 		if (newfi.langlocal() == FONT_TOGGLE)
@@ -2867,7 +2816,6 @@ void Text::toggleFree(Cursor & cur, Font const & font, bool toggleall)
 	CursorSlice const resetCursor = cur.top();
 	bool const implicitSelection =
 		font.language() == ignore_language
-		&& font.fontInfo().number() == FONT_IGNORE
 		&& selectWordWhenUnderCursor(cur, WHOLE_WORD_STRICT);
 
 	// Set font
@@ -3449,8 +3397,7 @@ void toggleAndShow(Cursor & cur, Text * text,
 {
 	text->toggleFree(cur, font, togall);
 
-	if (font.language() != ignore_language ||
-	    font.fontInfo().number() != FONT_IGNORE) {
+	if (font.language() != ignore_language) {
 		TextMetrics const & tm = cur.bv().textMetrics(text);
 		if (cur.boundary() != tm.isRTLBoundary(cur.pit(), cur.pos(),
 						       cur.real_current_font))
@@ -4027,14 +3974,6 @@ void outline(OutlineOp mode, Cursor & cur, bool local)
 
 
 } // namespace
-
-
-void Text::number(Cursor & cur)
-{
-	FontInfo font = ignore_font;
-	font.setNumber(FONT_TOGGLE);
-	toggleAndShow(cur, this, Font(font, ignore_language));
-}
 
 
 bool Text::isRTL(pit_type const pit) const

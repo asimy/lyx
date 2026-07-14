@@ -25,6 +25,7 @@
 #include "LyXRC.h"
 #include "output_latex.h"
 #include "OutputParams.h"
+#include "Paragraph.h"
 #include "texstream.h"
 
 #include "support/lassert.h"
@@ -102,8 +103,13 @@ bool Font::isRightToLeft() const
 
 bool Font::isVisibleRightToLeft() const
 {
-	return (lang_->rightToLeft() &&
-		bits_.number() != FONT_ON);
+	return lang_->rightToLeft();
+}
+
+
+bool isVisibleRightToLeft(Paragraph const & par, pos_type pos, Font const & font)
+{
+	return font.language()->rightToLeft() && !par.isRTLNumberRun(pos);
 }
 
 
@@ -143,9 +149,6 @@ docstring const Font::stateText(BufferParams * params, bool const terse) const
 			      (language() == reset_language) ? _("Default")
 							     : _(language()->display()));
 	}
-	if (bits_.number() != FONT_OFF)
-		os << "  " << bformat(_("Number %1$s"),
-			      _(GUIMiscNames[bits_.number()]));
 	return rtrim(os.str(), ", ");
 }
 
@@ -173,8 +176,6 @@ void Font::lyxWriteChanges(Font const & orgfont,
 	// FIXME: shall style be handled there? Probably not.
 	if (orgfont.fontInfo().emph() != bits_.emph())
 		os << "\\emph " << LyXMiscNames[bits_.emph()] << "\n";
-	if (orgfont.fontInfo().number() != bits_.number())
-		os << "\\numeric " << LyXMiscNames[bits_.number()] << "\n";
 	if (orgfont.fontInfo().nospellcheck() != bits_.nospellcheck())
 		os << "\\nospellcheck " << LyXMiscNames[bits_.nospellcheck()] << "\n";
 	if (orgfont.fontInfo().underbar() != bits_.underbar()) {
@@ -445,31 +446,6 @@ int Font::latexWriteStartChanges(otexstream & os, BufferParams const & bparams,
 		env = true; //We have opened a new environment
 	}
 	*/
-	// If the current language is Hebrew, Arabic, or Farsi
-	// the numbers are written Left-to-Right. Unicode engines and ArabTeX
-	// reorder numbers automatically, but the packages used for Hebrew
-	// and Farsi (Arabi) in classic (pdf)latex do not. As of polyglossia
-	// 2.10, luabidi handles this automatically as well.
-	if (!bparams.useBidiPackage(runparams)
-	    && !runparams.pass_thru
-	    && bits_.number() == FONT_ON
-	    && prev.fontInfo().number() != FONT_ON
-	    && (language()->lang() == "hebrew"
-		|| language()->lang() == "farsi"
-		|| language()->lang() == "arabic_arabi")) {
-		if (runparams.use_polyglossia
-		    && !LaTeXFeatures::isAvailableAtLeastFrom("polyglossia", 2026, 4, 18)) {
-			// LuaTeX/luabidi (polyglossia < 2.10)
-			// \LR needs extra grouping
-			// (possibly a LuaTeX bug)
-			os << "{\\LR{";
-			count += 6;
-		} else if (!runparams.isFullUnicode()) {
-			// not needed with babel/lua|xetex
-			os << "{\\beginL ";
-			count += 9;
-		}
-	}
 	if (f.emph() == FONT_ON) {
 		if (needs_cprotection) {
 			os << "\\cprotect";
@@ -625,32 +601,6 @@ int Font::latexWriteEndChanges(otexstream & os, BufferParams const & bparams,
 		--runparams.inulemcmd;
 	}
 
-	// If the current language is Hebrew, Arabic, or Farsi
-	// the numbers are written Left-to-Right. Unicode engines and ArabTeX
-	// reorder numbers automatically, but the packages used for Hebrew
-	// and Farsi (Arabi) in classic (pdf)latex do not. As of polyglossia
-	// 2.10, luabidi handles this automatically as well.
-	if (!bparams.useBidiPackage(runparams)
-	    && !runparams.pass_thru
-	    && bits_.number() == FONT_ON
-	    && next.fontInfo().number() != FONT_ON
-	    && (language()->lang() == "hebrew"
-		|| language()->lang() == "farsi"
-		|| language()->lang() == "arabic_arabi")) {
-		if (runparams.use_polyglossia
-		    && !LaTeXFeatures::isAvailableAtLeastFrom("polyglossia", 2026, 4, 18)) {
-			// LuaTeX/luabidi (polyglossia < 2.10)
-			// luabidi's \LR needs extra grouping
-			// (possibly a LuaTeX bug)
-			os << "}}";
-			count += 2;
-		} else if (!runparams.isFullUnicode()) {
-			// not needed with babel/lua|xetex
-			os << "\\endL}";
-			count += 6;
-		}
-	}
-
 	if (open_encoding_) {
 		// We need to close the encoding even if it does not change
 		// to do correct environment nesting
@@ -697,7 +647,6 @@ string Font::toString(bool const toggle) const
 	   << "uuline " << bits_.uuline() << '\n'
 	   << "uwave " << bits_.uwave() << '\n'
 	   << "noun " << bits_.noun() << '\n'
-	   << "number " << bits_.number() << '\n'
 	   << "nospellcheck " << bits_.nospellcheck() << '\n'
 	   << "langlocal " << bits_.langlocal() << '\n'
 	   << "color " << bits_.color() << '\n'
@@ -747,7 +696,7 @@ bool Font::fromString(string const & data, bool & toggle)
 			bits_.setSize(FontSize(next));
 		// FIXME: shall style be handled there? Probably not.
 		} else if (token == "emph" || token == "underbar"
-			|| token == "noun" || token == "number"
+			|| token == "noun"
 			|| token == "uuline" || token == "uwave"
 			|| token == "strikeout" || token == "xout"
 			|| token == "nospellcheck" || token == "langlocal") {
@@ -771,8 +720,6 @@ bool Font::fromString(string const & data, bool & toggle)
 				bits_.setUwave(misc);
 			else if (token == "noun")
 				bits_.setNoun(misc);
-			else if (token == "number")
-				bits_.setNumber(misc);
 			else if (token == "nospellcheck")
 				bits_.setNoSpellcheck(misc);
 			else if (token == "langlocal")
@@ -884,7 +831,6 @@ ostream & operator<<(ostream & os, FontInfo const & f)
 		<< " uuline " << f.uuline()
 		<< " uwave " << f.uwave()
 		<< " noun " << f.noun()
-		<< " number " << f.number()
 		<< " nospellcheck " << f.nospellcheck();
 }
 

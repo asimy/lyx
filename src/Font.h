@@ -17,6 +17,8 @@
 
 #include "FontInfo.h"
 
+#include "support/types.h"
+
 
 namespace lyx {
 
@@ -25,6 +27,7 @@ class Language;
 class LaTeXFeatures;
 class OutputParams;
 class otexstream;
+class Paragraph;
 
 ///
 class Font {
@@ -41,7 +44,7 @@ public:
 	Language const * language() const { return lang_; }
 	///
 	bool isRightToLeft() const;
-	///
+	/// Is this font visibly right-to-left, ignoring any RTL numeral runs?
 	bool isVisibleRightToLeft() const;
 	///
 	void setLanguage(Language const * l);
@@ -119,6 +122,10 @@ private:
 
 ///
 std::ostream & operator<<(std::ostream & os, FontInfo const & f);
+
+/// Is the character at pos in par visibly right-to-left? Unlike
+/// Font::isVisibleRightToLeft(), this handles numbers.
+bool isVisibleRightToLeft(Paragraph const & par, pos_type pos, Font const & font);
 
 
 ///

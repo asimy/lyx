@@ -161,14 +161,14 @@ bool Row::Element::splitAt(int const width, int next_width, SplitType split_type
 	}
 
 	// type is STRING or PREEDIT
-	Element first_e(type, pos, font, change);
+	Element first_e(type, pos, font, rtl, change);
 
 	// should next element eventually replace *this?
 	bool first = true;
 	docstring::size_type i = 0;
 	pos_type curpos = pos;
 	for (FontMetrics::Break const & brk : breaks) {
-		Element e(type, curpos, font, change);
+		Element e(type, curpos, font, rtl, change);
 		e.str = str.substr(i, brk.len);
 		e.dim = brk.dim;
 		e.nspc_wid = brk.nspc_wid;
@@ -498,13 +498,13 @@ pair<pos_type, bool> Row::x2pos(int & x) const
 }
 
 
-bool Row::sameString(Font const & f, Change const & ch) const
+bool Row::sameString(Font const & f, bool rtl, Change const & ch) const
 {
 	if (elements_.empty())
 		return false;
 	Element const & elt = elements_.back();
 	return elt.type == STRING && !elt.final
-		   && elt.font == f && elt.change == ch;
+		   && elt.font == f && elt.rtl == rtl && elt.change == ch;
 }
 
 
@@ -523,10 +523,10 @@ void Row::finalizeLast()
 
 
 void Row::addInset(pos_type const pos, Inset const * ins,
-                   Font const & f, Change const & ch)
+                   Font const & f, bool const rtl, Change const & ch)
 {
 	finalizeLast();
-	Element e(INSET, pos, f, ch);
+	Element e(INSET, pos, f, rtl, ch);
 	e.inset = ins;
 	e.row_flags = ins->rowFlags();
 	elements_.push_back(e);
@@ -535,11 +535,11 @@ void Row::addInset(pos_type const pos, Inset const * ins,
 
 
 void Row::addChar(pos_type const pos, char_type const c,
-                  Font const & f, Change const & ch)
+                  Font const & f, bool const rtl, Change const & ch)
 {
-	if (!sameString(f, ch)) {
+	if (!sameString(f, rtl, ch)) {
 		finalizeLast();
-		Element e(STRING, pos, f, ch);
+		Element e(STRING, pos, f, rtl, ch);
 		e.row_flags = CanBreakInside;
 		elements_.push_back(e);
 	}
@@ -549,10 +549,10 @@ void Row::addChar(pos_type const pos, char_type const c,
 
 
 void Row::addVirtual(pos_type const pos, docstring const & s,
-             Font const & f, Change const & ch)
+             Font const & f, bool const rtl, Change const & ch)
 {
 	finalizeLast();
-	Element e(VIRTUAL, pos, f, ch);
+	Element e(VIRTUAL, pos, f, rtl, ch);
 	e.str = s;
 	e.dim = theFontMetrics(f).dimension(s);
 	e.endpos = pos;
@@ -567,11 +567,11 @@ void Row::addVirtual(pos_type const pos, docstring const & s,
 
 
 void Row::addPreedit(pos_type const pos, docstring const & s, Font const & f,
-                     frontend::InputMethod * im, pos_type const char_format_index,
+                     bool const rtl, frontend::InputMethod * im, pos_type const char_format_index,
                      Change const & ch)
 {
 	finalizeLast();
-	Element e(PREEDIT, pos, f, ch);
+	Element e(PREEDIT, pos, f, rtl, ch);
 	e.str = s;
 	e.im = im;
 	e.dim.wid = im->horizontalAdvance(s, char_format_index);
@@ -586,10 +586,10 @@ void Row::addPreedit(pos_type const pos, docstring const & s, Font const & f,
 
 
 void Row::addSpace(pos_type const pos, int const width,
-		   Font const & f, Change const & ch)
+		   Font const & f, bool const rtl, Change const & ch)
 {
 	finalizeLast();
-	Element e(SPACE, pos, f, ch);
+	Element e(SPACE, pos, f, rtl, ch);
 	e.dim.wid = width;
 	elements_.push_back(e);
 	dim_.wid += e.dim.wid;
@@ -597,10 +597,10 @@ void Row::addSpace(pos_type const pos, int const width,
 
 
 void Row::addMarginSpace(pos_type const pos, int const width,
-		   Font const & f, Change const & ch)
+		   Font const & f, bool const rtl, Change const & ch)
 {
 	finalizeLast();
-	Element e(MARGINSPACE, pos, f, ch);
+	Element e(MARGINSPACE, pos, f, rtl, ch);
 	e.dim.wid = width;
 	e.row_flags = NoBreakBefore;
 	elements_.push_back(e);

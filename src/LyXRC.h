@@ -47,7 +47,6 @@ public:
 		RC_AUTOREGIONDELETE,
 		RC_AUTORESET_OPTIONS,
 		RC_AUTOSAVE,
-		RC_AUTO_NUMBER,
 		RC_BACKUPDIR_PATH,
 		RC_BIBTEX_ALTERNATIVES,
 		RC_BIBTEX_COMMAND,
@@ -409,8 +408,6 @@ public:
 	std::string language_package_selection = "auto";
 	/// bidi cursor movement: true = visual, false = logical
 	bool visual_cursor = true;
-	///
-	bool auto_number = true;
 	///
 	bool mark_foreign_language = true;
 	///
