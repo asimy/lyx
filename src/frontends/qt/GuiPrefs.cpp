@@ -1789,13 +1789,16 @@ void PrefColors::initializeThemesLW()
 
 void PrefColors::selectCurrentTheme(QString theme_name_en, bool user_theme_only)
 {
-	// note that themesLW->findItems() matches translated theme name
-	// whereas theme_name_en contains untranslated one
-	ThemeNameDic::iterator dic_it = theme_name_dic_.find(theme_name_en);
 	QString translated_name;
-	if (dic_it != theme_name_dic_.end())
-		translated_name = dic_it->second.second;
-	else
+	if (!user_theme_only) {
+		// note that themesLW->findItems() matches translated theme name
+		// whereas theme_name_en contains untranslated one
+		ThemeNameDic::iterator dic_it = theme_name_dic_.find(theme_name_en);
+		if (dic_it != theme_name_dic_.end())
+			translated_name = dic_it->second.second;
+		else
+			translated_name = theme_name_en;
+	} else
 		translated_name = theme_name_en;
 
 	QList<QListWidgetItem *> selected_items =
