@@ -154,7 +154,7 @@ InsetLayout "Flex:Title Note Mark"
 	LatexName		tnotemark
 	Argument 1
 		LabelString		"List of title note marks"
-		Tooltip			"Comma-separed integers IDs of Title Notes, e.g. 1,2"
+		Tooltip			"Comma-separated integers IDs of Title Notes, e.g. 1,2"
 		Mandatory		1
 		LeftDelim		"["
 		RightDelim		"]"
