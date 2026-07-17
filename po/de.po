@@ -97,8 +97,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.4git\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-07-12 16:58+0200\n"
-"PO-Revision-Date: 2026-07-12 17:02+0200\n"
+"POT-Creation-Date: 2026-07-17 10:22+0200\n"
+"PO-Revision-Date: 2026-07-17 10:23+0200\n"
 "Last-Translator: Jürgen Spitzmüller <spitz@lyx.org>\n"
 "Language-Team: German <lyx-docs@lists.lyx.org>\n"
 "Language: de\n"
@@ -597,7 +597,7 @@ msgstr "Art der inneren Box"
 #: src/frontends/qt/GuiBox.cpp:339 src/frontends/qt/GuiBox.cpp:549
 #: src/frontends/qt/GuiDocument.cpp:114 src/frontends/qt/GuiGraphics.cpp:593
 #: src/frontends/qt/GuiIndex.cpp:39 src/frontends/qt/GuiMathMatrix.cpp:29
-#: src/frontends/qt/GuiPrefs.cpp:3122 src/frontends/qt/GuiPrefs.cpp:3147
+#: src/frontends/qt/GuiPrefs.cpp:3125 src/frontends/qt/GuiPrefs.cpp:3150
 msgid "None"
 msgstr "Keine"
 
@@ -878,8 +878,8 @@ msgstr "A&lle hinzufügen"
 #: src/Buffer.cpp:4951 src/Buffer.cpp:5061 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:259
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3066
-#: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4297
-#: src/frontends/qt/GuiPrefs.cpp:4321 src/frontends/qt/GuiView.cpp:3166
+#: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4300
+#: src/frontends/qt/GuiPrefs.cpp:4324 src/frontends/qt/GuiView.cpp:3166
 #: src/frontends/qt/GuiView.cpp:3329 src/frontends/qt/GuiView.cpp:3559
 #: src/frontends/qt/GuiView.cpp:3583 src/frontends/qt/GuiView.cpp:3597
 #: src/frontends/qt/GuiView.cpp:3701 src/frontends/qt/GuiView.cpp:3745
@@ -919,7 +919,7 @@ msgstr "&Größe:"
 #: src/frontends/qt/ui/BulletsUi.ui:140 src/frontends/qt/ui/ParagraphUi.ui:58
 #: src/frontends/qt/ui/TabularUi.ui:1222 src/frontends/qt/ui/TabularUi.ui:1241
 #: src/frontends/qt/ui/TabularUi.ui:1301 lib/encodings:50
-#: lib/ui/stdtoolbars.inc:126 src/Font.cpp:143 src/FontInfo.cpp:648
+#: lib/ui/stdtoolbars.inc:126 src/Font.cpp:149 src/FontInfo.cpp:644
 #: src/frontends/qt/GuiCharacter.cpp:45 src/frontends/qt/GuiCharacter.cpp:58
 #: src/frontends/qt/GuiCharacter.cpp:79 src/frontends/qt/GuiCharacter.cpp:92
 #: src/frontends/qt/GuiCharacter.cpp:104 src/frontends/qt/GuiCharacter.cpp:115
@@ -937,8 +937,8 @@ msgstr "&Größe:"
 #: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiExternal.cpp:70
 #: src/frontends/qt/GuiGraphics.cpp:67 src/frontends/qt/GuiIndex.cpp:44
 #: src/frontends/qt/GuiIndices.cpp:57 src/frontends/qt/GuiListings.cpp:153
-#: src/frontends/qt/GuiListings.cpp:160 src/frontends/qt/GuiPrefs.cpp:3290
-#: src/frontends/qt/GuiPrefs.cpp:3446 src/frontends/qt/GuiPrefs.cpp:3460
+#: src/frontends/qt/GuiListings.cpp:160 src/frontends/qt/GuiPrefs.cpp:3293
+#: src/frontends/qt/GuiPrefs.cpp:3449 src/frontends/qt/GuiPrefs.cpp:3463
 #: src/frontends/qt/GuiPrintNomencl.cpp:43 src/frontends/qt/GuiTabular.cpp:65
 #: src/frontends/qt/GuiTabular.cpp:66 src/frontends/qt/GuiTabular.cpp:67
 #: src/frontends/qt/GuiTabular.cpp:68 src/frontends/qt/GuiTabularCreate.cpp:105
@@ -1138,7 +1138,7 @@ msgstr "S&prache:"
 #: lib/layouts/europasscv.layout:441 lib/layouts/europasscv.layout:476
 #: lib/layouts/europasscv.layout:483 lib/layouts/europecv.layout:322
 #: lib/layouts/europecv.layout:328 lib/layouts/moderncv.layout:581
-#: src/frontends/qt/GuiDocument.cpp:1908 src/frontends/qt/GuiPrefs.cpp:3230
+#: src/frontends/qt/GuiDocument.cpp:1908 src/frontends/qt/GuiPrefs.cpp:3233
 #: src/frontends/qt/Menus.cpp:1069
 msgid "Language"
 msgstr "Sprache"
@@ -1567,7 +1567,7 @@ msgstr ""
 msgid "Save as Document Defaults"
 msgstr "Als Dokument-Voreinstellung speichern"
 
-#: src/frontends/qt/ui/ERTUi.ui:38 src/frontends/qt/GuiPrefs.cpp:2087
+#: src/frontends/qt/ui/ERTUi.ui:38 src/frontends/qt/GuiPrefs.cpp:2090
 msgid "Display"
 msgstr "Anzeige"
 
@@ -3976,7 +3976,7 @@ msgstr "&Doppelseitiges Dokument"
 msgid "Line &spacing"
 msgstr "Zeilen&abstand"
 
-#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2206
+#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2157
 #: src/frontends/qt/GuiDocument.cpp:921
 msgid "Single"
 msgstr "Einfach"
@@ -3985,7 +3985,7 @@ msgstr "Einfach"
 msgid "1.5"
 msgstr "1,5"
 
-#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2212
+#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2163
 #: src/frontends/qt/GuiDocument.cpp:925
 msgid "Double"
 msgstr "Doppelt"
@@ -4001,8 +4001,8 @@ msgstr "Doppelt"
 #: src/frontends/qt/GuiDocument.cpp:1260 src/frontends/qt/GuiDocument.cpp:1667
 #: src/frontends/qt/GuiHSpace.cpp:50 src/frontends/qt/GuiIndex.cpp:48
 #: src/frontends/qt/GuiPrefs.cpp:709 src/frontends/qt/GuiPrefs.cpp:737
-#: src/frontends/qt/GuiPrefs.cpp:764 src/frontends/qt/GuiPrefs.cpp:3126
-#: src/frontends/qt/GuiPrefs.cpp:3151 src/frontends/qt/GuiPrefs.cpp:3282
+#: src/frontends/qt/GuiPrefs.cpp:764 src/frontends/qt/GuiPrefs.cpp:3129
+#: src/frontends/qt/GuiPrefs.cpp:3154 src/frontends/qt/GuiPrefs.cpp:3285
 #: src/frontends/qt/GuiPrintNomencl.cpp:49 src/insets/InsetInfo.cpp:240
 #: src/insets/InsetInfo.cpp:250 src/insets/InsetInfo.cpp:254
 #: src/insets/InsetInfo.cpp:263 src/insets/InsetInfo.cpp:322
@@ -4120,7 +4120,7 @@ msgid "&Both"
 msgstr "&Beides"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:125 lib/ui/stdtoolbars.inc:87
-#: src/BufferView.cpp:1600
+#: src/BufferView.cpp:1601
 msgid "Undo"
 msgstr "Rückgängig"
 
@@ -4129,7 +4129,7 @@ msgid "&Undo"
 msgstr "&Rückgängig"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:141 lib/ui/stdtoolbars.inc:88
-#: src/BufferView.cpp:1621
+#: src/BufferView.cpp:1622
 msgid "Redo"
 msgstr "Wiederholen"
 
@@ -4225,8 +4225,8 @@ msgstr "Das ausgewählte Farbthema entfernen"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:479
 #: src/frontends/qt/ui/PrefConvertersUi.ui:300
-#: src/frontends/qt/ui/PrefShortcutsUi.ui:48 src/frontends/qt/GuiPrefs.cpp:4035
-#: src/frontends/qt/GuiPrefs.cpp:4121
+#: src/frontends/qt/ui/PrefShortcutsUi.ui:48 src/frontends/qt/GuiPrefs.cpp:4038
+#: src/frontends/qt/GuiPrefs.cpp:4124
 msgid "Remo&ve"
 msgstr "&Entfernen"
 
@@ -5047,7 +5047,7 @@ msgstr ""
 msgid "&Mark additional languages"
 msgstr "Z&usätzliche Sprachen markieren"
 
-#: src/frontends/qt/ui/PrefLanguageUi.ui:188 src/LyXRC.cpp:3350
+#: src/frontends/qt/ui/PrefLanguageUi.ui:188 src/LyXRC.cpp:3334
 msgid ""
 "Select to use the current keyboard language, as set from the operating "
 "system, as default input language."
@@ -5247,7 +5247,7 @@ msgstr "Weitere Optionen"
 msgid "Output &line length:"
 msgstr "&Zeilenlänge der Ausgabe:"
 
-#: src/frontends/qt/ui/PrefOutputUi.ui:203 src/LyXRC.cpp:3153
+#: src/frontends/qt/ui/PrefOutputUi.ui:203 src/LyXRC.cpp:3140
 msgid ""
 "The maximum line length of exported plain text/LaTeX/SGML files. If set to "
 "0, paragraphs are output in a single line; if the line length is > 0, "
@@ -8880,7 +8880,7 @@ msgstr "Peer-Review-Titel"
 #: lib/layouts/ijmpc.layout:504 lib/layouts/ijmpd.layout:533
 #: lib/layouts/ijmpd.layout:535 lib/layouts/kluwer.layout:364
 #: lib/layouts/kluwer.layout:377 lib/layouts/sn-jnl.layout:277
-#: lib/examples/Articles:0 src/RowPainter.cpp:393
+#: lib/examples/Articles:0 src/RowPainter.cpp:394
 msgid "Appendix"
 msgstr "Anhang"
 
@@ -12501,7 +12501,7 @@ msgid "List of title note marks"
 msgstr "Liste der Titelfußnotenmarken"
 
 #: lib/layouts/cas-common.inc:157
-msgid "Comma-separed integers IDs of Title Notes, e.g. 1,2"
+msgid "Comma-separated integers IDs of Title Notes, e.g. 1,2"
 msgstr "Komma-separierte Ganzzahl-IDs von Titelfußnotenmarken, bspw. 1,2"
 
 #: lib/layouts/cas-common.inc:181
@@ -29587,17 +29587,17 @@ msgid "Copy as Reference|R"
 msgstr "Als Querverweis kopieren|k"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:386 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5010 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4949 src/mathed/InsetMathNest.cpp:869
 msgid "Cut"
 msgstr "Ausschneiden"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:387 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2693
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2694
 msgid "Copy"
 msgstr "Kopieren"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:388 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4955
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4894
 #: src/frontends/qt/GuiToolbar.cpp:469 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
@@ -37412,7 +37412,7 @@ msgstr "Versuch, ein geändertes Dokument zu schließen!"
 msgid "Could not remove the temporary directory %1$s"
 msgstr "Das temporäre Verzeichnis %1$s konnte nicht entfernt werden"
 
-#: src/Buffer.cpp:1035 src/Text.cpp:629
+#: src/Buffer.cpp:1035 src/Text.cpp:626
 #, c-format
 msgid "Unknown token: %1$s %2$s\n"
 msgstr "Unbekanntes Token: %1$s %2$s\n"
@@ -38199,7 +38199,7 @@ msgid "Document class not available"
 msgstr "Die Dokumentklasse ist nicht verfügbar"
 
 #: src/BufferParams.cpp:2144 src/BufferParams.cpp:2308
-#: src/BufferParams.cpp:2871 src/Encoding.cpp:264 src/Paragraph.cpp:3217
+#: src/BufferParams.cpp:2871 src/Encoding.cpp:264 src/Paragraph.cpp:3275
 #: src/frontends/qt/LaTeXHighlighter.cpp:178
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
@@ -38210,7 +38210,7 @@ msgid "LyX Warning: "
 msgstr "LyX-Warnung: "
 
 #: src/BufferParams.cpp:2145 src/BufferParams.cpp:2309
-#: src/BufferParams.cpp:2872 src/Encoding.cpp:265 src/Paragraph.cpp:3218
+#: src/BufferParams.cpp:2872 src/Encoding.cpp:265 src/Paragraph.cpp:3276
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
@@ -38334,7 +38334,7 @@ msgstr ""
 "korrekte\n"
 "Ausgabe erzeugen können."
 
-#: src/BufferParams.cpp:3249 src/BufferView.cpp:1552 src/BufferView.cpp:1584
+#: src/BufferParams.cpp:3249 src/BufferView.cpp:1553 src/BufferView.cpp:1585
 msgid "Could not load class"
 msgstr "Konnte Klasse nicht laden"
 
@@ -38404,29 +38404,29 @@ msgstr "Das Dokument wurde extern bearbeitet"
 msgid "This portion of the document is deleted."
 msgstr "Dieser Teil des Dokuments wird gelöscht."
 
-#: src/BufferView.cpp:1279 src/BufferView.cpp:2678
+#: src/BufferView.cpp:1279 src/BufferView.cpp:2679
 #: src/frontends/qt/GuiView.cpp:4827 src/frontends/qt/GuiView.cpp:4924
 msgid "Absolute filename expected."
 msgstr "Ein absoluter Dateipfad wird erwartet."
 
-#: src/BufferView.cpp:1550 src/BufferView.cpp:1582
+#: src/BufferView.cpp:1551 src/BufferView.cpp:1583
 #, c-format
 msgid "The document class `%1$s' could not be loaded."
 msgstr "Die Dokumentklasse ,%1$s` konnte nicht geladen werden."
 
-#: src/BufferView.cpp:1608
+#: src/BufferView.cpp:1609
 msgid "No further undo information"
 msgstr "Nichts mehr rückgängig zu machen"
 
-#: src/BufferView.cpp:1629
+#: src/BufferView.cpp:1630
 msgid "No further redo information"
 msgstr "Nichts mehr zu wiederholen"
 
-#: src/BufferView.cpp:1918 src/BufferView.cpp:1933 src/BufferView.cpp:1966
+#: src/BufferView.cpp:1919 src/BufferView.cpp:1934 src/BufferView.cpp:1967
 msgid "Search string not found!"
 msgstr "Die Zeichenkette wurde nicht gefunden!"
 
-#: src/BufferView.cpp:1988 src/lyxfind.cpp:372
+#: src/BufferView.cpp:1989 src/lyxfind.cpp:372
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
@@ -38434,26 +38434,26 @@ msgstr ""
 "Das Ende des Dokuments wurde bei der Vorwärtssuche erreicht.\n"
 "Suche am Anfang fortsetzen?"
 
-#: src/BufferView.cpp:1990 src/BufferView.cpp:2001
+#: src/BufferView.cpp:1991 src/BufferView.cpp:2002
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:377
 msgid "Wrap search?"
 msgstr "Von vorne suchen?"
 
-#: src/BufferView.cpp:1991 src/BufferView.cpp:2002 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1992 src/BufferView.cpp:2003 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
-#: src/frontends/qt/GuiPrefs.cpp:2684 src/lyxfind.cpp:324 src/lyxfind.cpp:354
+#: src/frontends/qt/GuiPrefs.cpp:2687 src/lyxfind.cpp:324 src/lyxfind.cpp:354
 #: src/lyxfind.cpp:378
 msgid "&Yes"
 msgstr "&Ja"
 
-#: src/BufferView.cpp:1991 src/BufferView.cpp:2002 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1992 src/BufferView.cpp:2003 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
-#: src/frontends/qt/GuiPrefs.cpp:2684 src/lyxfind.cpp:324 src/lyxfind.cpp:354
+#: src/frontends/qt/GuiPrefs.cpp:2687 src/lyxfind.cpp:324 src/lyxfind.cpp:354
 #: src/lyxfind.cpp:378
 msgid "&No"
 msgstr "&Nein"
 
-#: src/BufferView.cpp:1999 src/lyxfind.cpp:375
+#: src/BufferView.cpp:2000 src/lyxfind.cpp:375
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
@@ -38461,98 +38461,98 @@ msgstr ""
 "Der Anfang des Dokuments wurde bei der Rückwärtssuche erreicht.\n"
 "Suche am Ende fortsetzen?"
 
-#: src/BufferView.cpp:2108
+#: src/BufferView.cpp:2109
 msgid "Mark off"
 msgstr "Marke aus"
 
-#: src/BufferView.cpp:2114
+#: src/BufferView.cpp:2115
 msgid "Mark on"
 msgstr "Marke ein"
 
-#: src/BufferView.cpp:2121
+#: src/BufferView.cpp:2122
 msgid "Mark removed"
 msgstr "Marke entfernt"
 
-#: src/BufferView.cpp:2124
+#: src/BufferView.cpp:2125
 msgid "Mark set"
 msgstr "Marke gesetzt"
 
-#: src/BufferView.cpp:2227
+#: src/BufferView.cpp:2228
 msgid "Statistics for the selection:"
 msgstr "Statistik für die Auswahl:"
 
-#: src/BufferView.cpp:2229
+#: src/BufferView.cpp:2230
 msgid "Statistics for the document:"
 msgstr "Statistik für das Dokument:"
 
-#: src/BufferView.cpp:2232
+#: src/BufferView.cpp:2233
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d Wörter"
 
-#: src/BufferView.cpp:2234
+#: src/BufferView.cpp:2235
 msgid "One word"
 msgstr "Ein Wort"
 
-#: src/BufferView.cpp:2237
+#: src/BufferView.cpp:2238
 #, c-format
 msgid "%1$d characters"
 msgstr "%1$d Zeichen"
 
-#: src/BufferView.cpp:2239
+#: src/BufferView.cpp:2240
 msgid "One character"
 msgstr "1 Zeichen"
 
-#: src/BufferView.cpp:2242
+#: src/BufferView.cpp:2243
 #, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d Zeichen (ohne Leerzeichen)"
 
-#: src/BufferView.cpp:2244
+#: src/BufferView.cpp:2245
 msgid "One character (no blanks)"
 msgstr "1 Zeichen (ohne Leerzeichen)"
 
-#: src/BufferView.cpp:2246
+#: src/BufferView.cpp:2247
 msgid "Statistics"
 msgstr "Statistik"
 
-#: src/BufferView.cpp:2514
+#: src/BufferView.cpp:2515
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr ""
 ",inset-forall` wurde abgebrochen, da die Zahl der Aktionen %1$d übersteigt"
 
-#: src/BufferView.cpp:2516
+#: src/BufferView.cpp:2517
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr "Der Befehl \"%1$s\" wurde auf %2$d Einfügungen angewandt"
 
-#: src/BufferView.cpp:2524
+#: src/BufferView.cpp:2525
 msgid "Branch name"
 msgstr "Name des Zweigs"
 
-#: src/BufferView.cpp:2531 src/frontends/qt/GuiBranches.cpp:194
+#: src/BufferView.cpp:2532 src/frontends/qt/GuiBranches.cpp:194
 #: src/frontends/qt/GuiBranches.cpp:258
 msgid "Branch already exists"
 msgstr "Zweig existiert bereits"
 
-#: src/BufferView.cpp:3514
+#: src/BufferView.cpp:3521
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Füge Dokument %1$s ein..."
 
-#: src/BufferView.cpp:3531
+#: src/BufferView.cpp:3538
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Dokument %1$s ist eingefügt."
 
-#: src/BufferView.cpp:3533
+#: src/BufferView.cpp:3540
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "Das Dokument %1$s konnte nicht eingefügt werden"
 
-#: src/BufferView.cpp:4057
+#: src/BufferView.cpp:4065
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -38563,11 +38563,11 @@ msgstr ""
 "konnte aufgrund des folgenden Fehlers\n"
 "nicht gelesen werden: %2$s"
 
-#: src/BufferView.cpp:4059
+#: src/BufferView.cpp:4067
 msgid "Could not read file"
 msgstr "Die Datei konnte nicht gelesen werden"
 
-#: src/BufferView.cpp:4066
+#: src/BufferView.cpp:4074
 #, c-format
 msgid ""
 "%1$s\n"
@@ -38576,17 +38576,17 @@ msgstr ""
 "%1$s\n"
 "ist nicht lesbar."
 
-#: src/BufferView.cpp:4067 src/frontends/qt/qt_helpers.cpp:324
+#: src/BufferView.cpp:4075 src/frontends/qt/qt_helpers.cpp:324
 #: src/frontends/qt/qt_helpers.cpp:331 src/frontends/qt/qt_helpers.cpp:397
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "Die Datei konnte nicht geöffnet werden"
 
-#: src/BufferView.cpp:4074
+#: src/BufferView.cpp:4082
 msgid "Reading not UTF-8 encoded file"
 msgstr "Lese nicht-UTF-8-kodierte Datei"
 
-#: src/BufferView.cpp:4075
+#: src/BufferView.cpp:4083
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -39397,15 +39397,15 @@ msgstr "Die Ausgabe ist leer"
 msgid "No output file was generated."
 msgstr "Es wurde keine Ausgabedatei erzeugt."
 
-#: src/Cursor.cpp:420 src/Text.cpp:2229
+#: src/Cursor.cpp:411 src/Text.cpp:2180
 msgid ", Inset: "
 msgstr ", Einfügung: "
 
-#: src/Cursor.cpp:421 src/Text.cpp:2231
+#: src/Cursor.cpp:412 src/Text.cpp:2182
 msgid ", Cell: "
 msgstr ", Zelle: "
 
-#: src/Cursor.cpp:422 src/Text.cpp:2234
+#: src/Cursor.cpp:413 src/Text.cpp:2185
 msgid ", Position: "
 msgstr ", Position: "
 
@@ -39514,15 +39514,10 @@ msgstr "Die Datei konnte nicht kopiert werden"
 msgid "Copying %1$s to %2$s failed."
 msgstr "Das Kopieren von %1$s nach %2$s ist fehlgeschlagen."
 
-#: src/Font.cpp:142
+#: src/Font.cpp:148
 #, c-format
 msgid "Language: %1$s, "
 msgstr "Sprache: %1$s, "
-
-#: src/Font.cpp:147
-#, c-format
-msgid "Number %1$s"
-msgstr "Nummer %1$s"
 
 #: src/FontInfo.cpp:43 src/frontends/qt/GuiCharacter.cpp:116
 #: src/frontends/qt/GuiDocument.cpp:5210 src/frontends/qt/GuiListings.cpp:160
@@ -39581,37 +39576,37 @@ msgstr "Verkleinern"
 msgid "Toggle"
 msgstr "An/Aus"
 
-#: src/FontInfo.cpp:627
+#: src/FontInfo.cpp:623
 #, c-format
 msgid "Emphasis %1$s, "
 msgstr "Hervorgehoben %1$s, "
 
-#: src/FontInfo.cpp:630
+#: src/FontInfo.cpp:626
 #, c-format
 msgid "Underline %1$s, "
 msgstr "Unterstrichen %1$s, "
 
-#: src/FontInfo.cpp:633
+#: src/FontInfo.cpp:629
 #, c-format
 msgid "Double underline %1$s, "
 msgstr "Doppelt unterstrichen %1$s, "
 
-#: src/FontInfo.cpp:636
+#: src/FontInfo.cpp:632
 #, c-format
 msgid "Wavy underline %1$s, "
 msgstr "Wellig unterstrichen %1$s, "
 
-#: src/FontInfo.cpp:639
+#: src/FontInfo.cpp:635
 #, c-format
 msgid "Strike out %1$s, "
 msgstr "Durchgestrichen %1$s, "
 
-#: src/FontInfo.cpp:642
+#: src/FontInfo.cpp:638
 #, c-format
 msgid "Cross out %1$s, "
 msgstr "Durchgekreuzt %1$s, "
 
-#: src/FontInfo.cpp:645
+#: src/FontInfo.cpp:641
 #, c-format
 msgid "Noun %1$s, "
 msgstr "Eigenname %1$s, "
@@ -40161,7 +40156,7 @@ msgstr ""
 msgid "Missing filename for --import"
 msgstr "Die Option --import verlangt die Angabe eines Dateinamens"
 
-#: src/LyXRC.cpp:3145
+#: src/LyXRC.cpp:3132
 msgid ""
 "Consider run-together words, such as \"diskdrive\" for \"disk drive\", as "
 "legal words?"
@@ -40169,7 +40164,7 @@ msgstr ""
 "Sollen zusammengeschriebene Wörter wie \"Verzeichnisname\" als korrekt "
 "angesehen werden?"
 
-#: src/LyXRC.cpp:3149
+#: src/LyXRC.cpp:3136
 msgid ""
 "Specify an alternate language. The default is to use the language of the "
 "document."
@@ -40178,7 +40173,7 @@ msgstr ""
 "Rechtschreibprüfung verwendet wird. Voreingestellt ist die Sprache des "
 "Dokuments."
 
-#: src/LyXRC.cpp:3157
+#: src/LyXRC.cpp:3144
 msgid ""
 "De-select if you don't want the current selection to be replaced "
 "automatically by what you type."
@@ -40186,7 +40181,7 @@ msgstr ""
 "Deaktivieren Sie diesen Schalter, wenn Sie nicht möchten, dass markierter "
 "Text automatisch durch Ihre Eingabe ersetzt wird."
 
-#: src/LyXRC.cpp:3161
+#: src/LyXRC.cpp:3148
 msgid ""
 "De-select if you don't want the class options to be reset to defaults after "
 "class change."
@@ -40195,14 +40190,14 @@ msgstr ""
 "Klassenoptionen nach einem Klassenwechsel auf den Standardwert zurückgesetzt "
 "werden."
 
-#: src/LyXRC.cpp:3165
+#: src/LyXRC.cpp:3152
 msgid ""
 "The time interval between auto-saves (in seconds). 0 means no auto-save."
 msgstr ""
 "Das Zeitintervall zwischen automatischen Sicherungen (in Sekunden). 0 "
 "bedeutet, dass nicht automatisch gespeichert wird."
 
-#: src/LyXRC.cpp:3172
+#: src/LyXRC.cpp:3156
 msgid ""
 "The path for storing backup files. If it is an empty string, LyX will store "
 "the backup file in the same directory as the original file."
@@ -40210,7 +40205,7 @@ msgstr ""
 "Der Pfad für Sicherungsdateien. Wird nichts angegeben, werden die Kopien im "
 "selben Verzeichnis wie das Original gespeichert."
 
-#: src/LyXRC.cpp:3176
+#: src/LyXRC.cpp:3160
 msgid ""
 "Define the options of bibtex (cf. man bibtex) or select an alternative "
 "compiler (e.g. mlbibtex or bibulus)."
@@ -40218,12 +40213,12 @@ msgstr ""
 "Definieren Sie die Optionen von BibTeX (vgl. die Manpage von bibtex) oder "
 "wählen Sie ein alternatives Programm (z. B. mlbibtex oder bibulus)."
 
-#: src/LyXRC.cpp:3180
+#: src/LyXRC.cpp:3164
 msgid "Define the options of the bibtex program for PLaTeX (Japanese LaTeX)."
 msgstr ""
 "Definiert die Optionen des BibTeX-Prozessors für pLaTeX (japanisches LaTeX)"
 
-#: src/LyXRC.cpp:3184
+#: src/LyXRC.cpp:3168
 msgid ""
 "Keybindings file. Can either specify an absolute path, or LyX will look in "
 "its global and local bind/ directories."
@@ -40232,13 +40227,13 @@ msgstr ""
 "absoluten Pfad angeben oder nur einen Namen. LyX sucht dann in den lokalen "
 "und globalen bind-Verzeichnissen."
 
-#: src/LyXRC.cpp:3188
+#: src/LyXRC.cpp:3172
 msgid "Select to check whether the lastfiles still exist."
 msgstr ""
 "Bitte aktivieren, wenn geprüft werden soll, ob die angegebenen, zuletzt "
 "bearbeiteten Dateien noch existieren."
 
-#: src/LyXRC.cpp:3192
+#: src/LyXRC.cpp:3176
 msgid ""
 "Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 "
 "-n38\" Refer to the ChkTeX documentation."
@@ -40247,7 +40242,7 @@ msgstr ""
 "\"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 -n38\". Bitte lesen Sie die "
 "Dokumentation von ChkTeX."
 
-#: src/LyXRC.cpp:3199
+#: src/LyXRC.cpp:3183
 msgid ""
 "Forbid use of external converters with 'needauth' option to prevent "
 "undesired effects."
@@ -40255,7 +40250,7 @@ msgstr ""
 "Verbiete die Verwendung von autorisierungspflichtigen Konvertern, um "
 "unbeabsichtigte Folgen zu verhindern."
 
-#: src/LyXRC.cpp:3203
+#: src/LyXRC.cpp:3187
 msgid ""
 "Ask user before calling external converters with 'needauth' option to "
 "prevent undesired effects."
@@ -40264,7 +40259,7 @@ msgstr ""
 "autorisierungspflichtig markiert wurden, um unbeabsichtigte Folgen zu "
 "verhindern."
 
-#: src/LyXRC.cpp:3210
+#: src/LyXRC.cpp:3194
 msgid ""
 "LyX normally doesn't update the cursor position if you move the scrollbar. "
 "Set to true if you'd prefer to always have the cursor on screen."
@@ -40273,7 +40268,7 @@ msgstr ""
 "wenn Sie im Dokument scrollen. Ist dieser Schalter aktiv, wird der "
 "Cursor ,mitgenommen`."
 
-#: src/LyXRC.cpp:3214
+#: src/LyXRC.cpp:3198
 msgid ""
 "Configure the width of the text cursor. Automatic zoom-controlled cursor "
 "width used when set to 0."
@@ -40282,7 +40277,7 @@ msgstr ""
 "wird die Cursorbreite automatisch und in Abhängigkeit vom Zoom-Faktor "
 "eingestellt."
 
-#: src/LyXRC.cpp:3218
+#: src/LyXRC.cpp:3202
 msgid ""
 "LyX normally doesn't allow the user to scroll further than the bottom of the "
 "document. Set to true if you prefer to scroll the bottom of the document to "
@@ -40291,17 +40286,17 @@ msgstr ""
 "Normalerweise kann nur bis zum unteren Rand des Dokuments gescrollt werden. "
 "Ist dieser Schalter aktiv, kann man darüber hinaus scrollen."
 
-#: src/LyXRC.cpp:3222
+#: src/LyXRC.cpp:3206
 msgid "Make Apple key act as Meta and Control key as Ctrl."
 msgstr ""
 "Mit dieser Einstellung verhält sich die Apfeltaste wie die Meta-Taste und "
 "die Control-Taste wie Ctlr."
 
-#: src/LyXRC.cpp:3226
+#: src/LyXRC.cpp:3210
 msgid "Use the macOS conventions for cursor movement"
 msgstr "MacOS-Konventionen für Cursorbewegungen benutzen"
 
-#: src/LyXRC.cpp:3230
+#: src/LyXRC.cpp:3214
 msgid ""
 "Show a small box around a Math Macro with the macro name when the cursor is "
 "inside."
@@ -40309,17 +40304,17 @@ msgstr ""
 "Zeige eine kleine Box um ein Mathe-Makro mit dem Makronamen, wenn der Cursor "
 "innerhalb des Makros ist."
 
-#: src/LyXRC.cpp:3234
+#: src/LyXRC.cpp:3218
 msgid "Possibility to enforce a particular color scheme (system|dark|light)"
 msgstr ""
 "Möglichkeit, einen bestimmten Farbstil zu erzwingen (system|dark|light)"
 
-#: src/LyXRC.cpp:3238
+#: src/LyXRC.cpp:3222
 msgid "Current UI theme if it has a name, otherwise empty"
 msgstr ""
 "Aktuelles Benutzeroberflächenthema, falls es einen Namen hat, sonst leer."
 
-#: src/LyXRC.cpp:3242
+#: src/LyXRC.cpp:3226
 msgid ""
 "Command definition file. Can either specify an absolute path, or LyX will "
 "look in its global and local commands/ directories."
@@ -40328,18 +40323,18 @@ msgstr ""
 "absoluten Pfad angeben oder LyX sucht in seinen lokalen und globalen "
 "Befehlen/ Verzeichnissen."
 
-#: src/LyXRC.cpp:3246
+#: src/LyXRC.cpp:3230
 msgid ""
 "The default format used with LFUN_BUFFER_[VIEW|UPDATE] with non-TeX fonts."
 msgstr ""
 "Das voreingestellte Format, das für LFUN_BUFFER_[VIEW|UPDATE] ohne TeX-"
 "Schriften verwendet wird."
 
-#: src/LyXRC.cpp:3250
+#: src/LyXRC.cpp:3234
 msgid "The default format used with LFUN_BUFFER_[VIEW|UPDATE]."
 msgstr "Das Standardformat, das LFUN_BUFFER_[VIEW|UPDATE] verwendet."
 
-#: src/LyXRC.cpp:3254
+#: src/LyXRC.cpp:3238
 msgid ""
 "Iconify the dialogs when the main window is iconified. (Affects only dialogs "
 "shown after the change has been made.)"
@@ -40347,11 +40342,11 @@ msgstr ""
 "Dialoge werden minimiert, wenn das Hauptfenster minimiert wird (betrifft nur "
 "Dialoge, die nach dem Aktivieren dieser Option geöffnet werden)."
 
-#: src/LyXRC.cpp:3258
+#: src/LyXRC.cpp:3242
 msgid "Select how LyX will display any graphics."
 msgstr "Wählen Sie, wie LyX Grafiken darstellen soll."
 
-#: src/LyXRC.cpp:3262
+#: src/LyXRC.cpp:3246
 msgid ""
 "The default path for your documents. An empty value selects the directory "
 "LyX was started from."
@@ -40359,11 +40354,11 @@ msgstr ""
 "Der Standard-Pfad für Ihre Dokumente. Bei einem leerem Eintrag wird das "
 "Verzeichnis gewählt, aus dem LyX gestartet wurde."
 
-#: src/LyXRC.cpp:3266
+#: src/LyXRC.cpp:3250
 msgid "Specify additional chars that can be part of a word."
 msgstr "Geben Sie Sonderzeichen an, die als Teil eines Wortes erlaubt sind."
 
-#: src/LyXRC.cpp:3270
+#: src/LyXRC.cpp:3254
 msgid ""
 "The path that LyX will set when offering to choose an example. An empty "
 "value selects the directory LyX was started from."
@@ -40371,7 +40366,7 @@ msgstr ""
 "Der Pfad, den LyX bei der Auswahl eines Beispiels voreinstellt. Bei einem "
 "leeren Eintrag wird das Verzeichnis gewählt, aus dem LyX gestartet wurde."
 
-#: src/LyXRC.cpp:3277
+#: src/LyXRC.cpp:3261
 msgid ""
 "Define the options of makeindex (cf. man makeindex) or select an alternative "
 "compiler. E.g., using xindy/make-rules, the command string would be "
@@ -40381,12 +40376,12 @@ msgstr ""
 "Sie ein alternatives Programm. Bei der Verwendung von xindy/make-rules würde "
 "der Befehl z. B. \"makeindex.sh -m $$lang\" lauten."
 
-#: src/LyXRC.cpp:3281
+#: src/LyXRC.cpp:3265
 msgid "Define the options of the index program for PLaTeX (Japanese LaTeX)."
 msgstr ""
 "Definiert die Optionen des Indexprozessors für pLaTeX (japanisches LaTeX)."
 
-#: src/LyXRC.cpp:3285
+#: src/LyXRC.cpp:3269
 msgid ""
 "Define the options of makeindex (cf. man makeindex) to be used for "
 "nomenclatures. This might differ from the index processing options."
@@ -40395,11 +40390,11 @@ msgstr ""
 "Nomenklaturen. Die hier spezifizierten Optionen können von denen des "
 "Indexprozessors abweichen."
 
-#: src/LyXRC.cpp:3289
+#: src/LyXRC.cpp:3273
 msgid "The command to run the python pygments syntax highlighter."
 msgstr "Der Befehl, der die Python-Pygments-Codehervorhebung durchführt."
 
-#: src/LyXRC.cpp:3298
+#: src/LyXRC.cpp:3282
 msgid ""
 "Use this to set the correct mapping file for your keyboard. You'll need this "
 "if you for instance want to type German documents on an American keyboard."
@@ -40408,7 +40403,7 @@ msgstr ""
 "können dies z. B. verwenden, um einfach deutsche Texte auf einer "
 "amerikanischen Tastatur zu schreiben."
 
-#: src/LyXRC.cpp:3302
+#: src/LyXRC.cpp:3286
 msgid ""
 "Select if a language switching command is needed at the beginning of the "
 "document."
@@ -40416,14 +40411,14 @@ msgstr ""
 "Bitte aktivieren, wenn zu Beginn des Dokuments ein besonderer Befehl "
 "benötigt wird, um die Sprache zu aktivieren."
 
-#: src/LyXRC.cpp:3306
+#: src/LyXRC.cpp:3290
 msgid ""
 "Select if a language switching command is needed at the end of the document."
 msgstr ""
 "Bitte aktivieren, wenn am Ende des Dokuments ein besonderer Befehl benötigt "
 "wird, um die Sprache zu deaktivieren."
 
-#: src/LyXRC.cpp:3310
+#: src/LyXRC.cpp:3294
 msgid ""
 "The LaTeX command for changing from the language of the document to another "
 "language. E.g. \\selectlanguage{$$lang} where $$lang is substituted by the "
@@ -40433,15 +40428,15 @@ msgstr ""
 "zu wechseln. Beispiel: \\selectlanguage{$$lang} wobei $$lang durch den Namen "
 "der zweiten Sprache ersetzt wird."
 
-#: src/LyXRC.cpp:3314
+#: src/LyXRC.cpp:3298
 msgid "The LaTeX command for changing back to the language of the document."
 msgstr "Der LaTeX-Befehl, um zur Sprache des Dokuments zurück zu wechseln."
 
-#: src/LyXRC.cpp:3318
+#: src/LyXRC.cpp:3302
 msgid "The LaTeX command for local changing of the language."
 msgstr "Der LaTeX-Befehl, um die Sprache lokal zu ändern."
 
-#: src/LyXRC.cpp:3322
+#: src/LyXRC.cpp:3306
 msgid ""
 "De-select if you don't want the language(s) used as an argument to "
 "\\documentclass."
@@ -40449,7 +40444,7 @@ msgstr ""
 "Deaktivieren Sie diesen Schalter, wenn die Sprache nicht als Argument für "
 "\\documentclass verwendet werden soll."
 
-#: src/LyXRC.cpp:3326
+#: src/LyXRC.cpp:3310
 msgid ""
 "The LaTeX command for loading the language package. E.g. "
 "\"\\usepackage{babel}\", \"\\usepackage{omega}\"."
@@ -40457,7 +40452,7 @@ msgstr ""
 "Der LaTeX-Befehl, um das Sprachpaket zu laden. Beispiel: "
 "\"\\usepackage{babel}\", \"\\usepackage{omega}\"."
 
-#: src/LyXRC.cpp:3330
+#: src/LyXRC.cpp:3314
 msgid ""
 "De-select if you don't want babel to be used when the language of the "
 "document is the default language."
@@ -40465,25 +40460,25 @@ msgstr ""
 "Deaktivieren Sie diesen Schalter, wenn das Paket babel nicht verwendet "
 "werden soll, falls die Sprache des Dokuments die Standardsprache ist."
 
-#: src/LyXRC.cpp:3334
+#: src/LyXRC.cpp:3318
 msgid "De-select if you do not want LyX to scroll to saved position."
 msgstr ""
 "Deaktivieren Sie diesen Schalter, wenn LyX nicht zur gespeicherten Position "
 "springen soll."
 
-#: src/LyXRC.cpp:3338
+#: src/LyXRC.cpp:3322
 msgid "De-select to prevent loading files opened from the last LyX session."
 msgstr ""
 "Deaktivieren Sie diesen Schalter, um das Laden von Dateien zu verhindern, "
 "die bei der letzten LyX-Sitzung geöffnet waren."
 
-#: src/LyXRC.cpp:3342
+#: src/LyXRC.cpp:3326
 msgid "De-select if you don't want LyX to create backup files."
 msgstr ""
 "Deaktivieren Sie diesen Schalter, wenn LyX keine Sicherungsdateien erstellen "
 "soll."
 
-#: src/LyXRC.cpp:3346
+#: src/LyXRC.cpp:3330
 msgid ""
 "Select to control the highlighting of words with a language foreign to that "
 "of the document."
@@ -40491,32 +40486,32 @@ msgstr ""
 "Bitte aktivieren, um Textbereiche mit einer von der Standardsprache des "
 "Dokuments abweichenden Sprache farblich hervorzuheben."
 
-#: src/LyXRC.cpp:3354
+#: src/LyXRC.cpp:3338
 msgid "The scrolling speed of the mouse wheel."
 msgstr "Die Scrollgeschwindigkeit des Mausrads."
 
-#: src/LyXRC.cpp:3358
+#: src/LyXRC.cpp:3342
 msgid "The completion popup delay."
 msgstr "Verzögerung des Vervollständigungs-Popup"
 
-#: src/LyXRC.cpp:3362
+#: src/LyXRC.cpp:3346
 msgid "Select to display the completion popup in math mode."
 msgstr ""
 "Wählen Sie dies, um das Vervollständigungs-Popup im Mathe-Modus anzuzeigen."
 
-#: src/LyXRC.cpp:3366
+#: src/LyXRC.cpp:3350
 msgid "Select to display the completion popup in text mode."
 msgstr ""
 "Wählen Sie dies, um das Vervollständigungs-Popup im Text-Modus anzuzeigen."
 
-#: src/LyXRC.cpp:3370
+#: src/LyXRC.cpp:3354
 msgid ""
 "Show the completion popup without delay after non-unique completion attempt."
 msgstr ""
 "Das Vervollständigungs-Popup wird ohne Verzögerung nach einem mehrdeutigen "
 "Vervollständigungs-Versuch angezeigt."
 
-#: src/LyXRC.cpp:3374
+#: src/LyXRC.cpp:3358
 msgid ""
 "Show a small triangle on the cursor to indicate that a completion is "
 "available."
@@ -40524,36 +40519,36 @@ msgstr ""
 "Zeigt ein kleines Dreieck beim Cursor, um anzuzeigen, dass eine "
 "Vervollständigung verfügbar ist."
 
-#: src/LyXRC.cpp:3378
+#: src/LyXRC.cpp:3362
 msgid "The inline completion delay."
 msgstr "Verzögerung der Wortvervollständigung"
 
-#: src/LyXRC.cpp:3382
+#: src/LyXRC.cpp:3366
 msgid "Select to display the inline completion in math mode."
 msgstr ""
 "Wählen Sie dies, um Inline-Vervollständigung im Mathe-Modus anzuzeigen."
 
-#: src/LyXRC.cpp:3386
+#: src/LyXRC.cpp:3370
 msgid "Select to display the inline completion in text mode."
 msgstr "Wählen Sie dies, um Wortvervollständigung im Text-Modus anzuzeigen."
 
-#: src/LyXRC.cpp:3390
+#: src/LyXRC.cpp:3374
 msgid "Use \"...\" to shorten long completions."
 msgstr "Benutze \"...\" um lange Vervollständigungen zu kürzen."
 
-#: src/LyXRC.cpp:3394
+#: src/LyXRC.cpp:3378
 msgid "Allow TeXMacs shorthand, like => converting to \\Rightarrow."
 msgstr ""
 "Erlaube TeXMacs-Shorthands (z.B. Konvertierung von => zu \\Rightarrow)."
 
-#: src/LyXRC.cpp:3398
+#: src/LyXRC.cpp:3382
 #, c-format
 msgid "Maximal number of lastfiles. Up to %1$d can appear in the file menu."
 msgstr ""
 "Die maximale Anzahl der zuletzt geöffneten Dateien. Bis zu %1$d können im "
 "'Datei'-Menü erscheinen."
 
-#: src/LyXRC.cpp:3403
+#: src/LyXRC.cpp:3387
 msgid ""
 "Specify those directories which should be prepended to the PATH environment "
 "variable.\n"
@@ -40563,40 +40558,40 @@ msgstr ""
 "vorangestellt werden sollen.\n"
 "Verwenden Sie das native Format Ihres Betriebssystems."
 
-#: src/LyXRC.cpp:3409
+#: src/LyXRC.cpp:3393
 msgid "Shows a typeset preview of things such as math"
 msgstr "Zeigt eine exakte Vorschau bspw. von mathematischen Formeln"
 
-#: src/LyXRC.cpp:3413
+#: src/LyXRC.cpp:3397
 msgid "Previewed equations will have \"(#)\" labels rather than numbered ones"
 msgstr ""
 "Gleichungen werden in der Vorschau \"(#)\" anstelle von Nummern als Marken "
 "haben"
 
-#: src/LyXRC.cpp:3417
+#: src/LyXRC.cpp:3401
 msgid "Scale the preview size to suit."
 msgstr "Skaliere die Größe der Vorschau geeignet."
 
-#: src/LyXRC.cpp:3421
+#: src/LyXRC.cpp:3405
 msgid "The option to print out in landscape."
 msgstr "Die Option, um im Querformat zu drucken."
 
-#: src/LyXRC.cpp:3425
+#: src/LyXRC.cpp:3409
 msgid "Option to specify the dimensions of the print paper."
 msgstr "Die Option, um die Seitengröße anzugeben."
 
-#: src/LyXRC.cpp:3429
+#: src/LyXRC.cpp:3413
 msgid "The option to specify paper type."
 msgstr "Die Option, um die Papierart anzugeben."
 
-#: src/LyXRC.cpp:3433
+#: src/LyXRC.cpp:3417
 msgid ""
 "Select to have visual bidi cursor movement, unselect for logical movement."
 msgstr ""
 "Aktivieren für visuelle Cursor-Bewegung, deaktiveren für logische Cursor-"
 "Bewegung im bidirektionalen Modus."
 
-#: src/LyXRC.cpp:3437
+#: src/LyXRC.cpp:3421
 msgid ""
 "Specify whether, closing the last view of an open document, LyX should close "
 "the document (yes), hide it (no), or ask the user (ask)."
@@ -40605,7 +40600,7 @@ msgstr ""
 "dieses Dokument schließt (yes), es verbirgt (no) oder ob nachgefragt werden "
 "soll (ask)."
 
-#: src/LyXRC.cpp:3441
+#: src/LyXRC.cpp:3425
 msgid ""
 "DPI (dots per inch) of your monitor is auto-detected by LyX. If that goes "
 "wrong, override the setting here."
@@ -40614,13 +40609,13 @@ msgstr ""
 "selbsttätig ermittelt. Scheitert dies, können Sie hier den korrekten Wert "
 "vorgeben."
 
-#: src/LyXRC.cpp:3447
+#: src/LyXRC.cpp:3431
 msgid "The screen fonts used to display the text while editing."
 msgstr ""
 "Die Bildschirmschriften, die für die Anzeige des Textes während der "
 "Bearbeitung verwendet werden."
 
-#: src/LyXRC.cpp:3456
+#: src/LyXRC.cpp:3440
 msgid ""
 "Allow bitmap fonts to be resized. If you are using a bitmap font, selecting "
 "this option may make some fonts look blocky in LyX. Deselecting this option "
@@ -40631,13 +40626,13 @@ msgstr ""
 "pixelig erscheinen. Wenn Sie diese Option abwählen, verwendet LyX die "
 "nächstpassende Größe anstatt die Schrift zu skalieren."
 
-#: src/LyXRC.cpp:3460
+#: src/LyXRC.cpp:3444
 msgid "The font sizes used for calculating the scaling of the screen fonts."
 msgstr ""
 "Die Schriftgrößen, die für die Skalierung der Bildschirmschriften verwendet "
 "werden."
 
-#: src/LyXRC.cpp:3465
+#: src/LyXRC.cpp:3449
 #, no-c-format
 msgid ""
 "The zoom percentage for screen fonts. A setting of 100% will make the fonts "
@@ -40646,13 +40641,13 @@ msgstr ""
 "Der prozentuale Skalierungsfaktor für die Bildschirmschriften. Ein Wert von "
 "100% lässt die Zeichen etwa genauso groß erscheinen wie auf Papier."
 
-#: src/LyXRC.cpp:3469
+#: src/LyXRC.cpp:3453
 msgid "Allow session manager to save and restore windows geometry."
 msgstr ""
 "Erlaubt dem Sitzungsmanager, Größen von Fenstern zu speichern und wieder "
 "herzustellen."
 
-#: src/LyXRC.cpp:3473
+#: src/LyXRC.cpp:3457
 msgid ""
 "This starts the lyxserver. The pipes get an additional extension \".in\" and "
 "\".out\". Only for advanced users."
@@ -40661,13 +40656,13 @@ msgstr ""
 "Weiterleitungen erhalten automatisch die Endungen \".in\" und \".out\". "
 "Diese Option ist vor allem für Fortgeschrittene interessant."
 
-#: src/LyXRC.cpp:3480
+#: src/LyXRC.cpp:3464
 msgid "De-select if you don't want the startup banner."
 msgstr ""
 "Deaktivieren Sie diesen Schalter, wenn das Start-Logo nicht angezeigt werden "
 "soll."
 
-#: src/LyXRC.cpp:3484
+#: src/LyXRC.cpp:3468
 msgid ""
 "LyX will place its temporary directories in this path. They will be deleted "
 "when you quit LyX."
@@ -40675,12 +40670,12 @@ msgstr ""
 "In diesem Verzeichnis legt LyX seine temporären Dateien an. Diese werden "
 "gelöscht, wenn Sie LyX beenden."
 
-#: src/LyXRC.cpp:3488
+#: src/LyXRC.cpp:3472
 msgid "This is the place where the files of the thesaurus library reside."
 msgstr ""
 "Dies ist der Ort, an dem sich die Dateien des Thesaurusprogramms befinden."
 
-#: src/LyXRC.cpp:3492
+#: src/LyXRC.cpp:3476
 msgid ""
 "The path that LyX will set when offering to choose a template. An empty "
 "value selects the directory LyX was started from."
@@ -40688,7 +40683,7 @@ msgstr ""
 "Der Pfad, den LyX bei der Auswahl einer Vorlage voreinstellt. Bei einem "
 "leeren Eintrag wird das Verzeichnis gewählt, aus dem LyX gestartet wurde."
 
-#: src/LyXRC.cpp:3502
+#: src/LyXRC.cpp:3486
 msgid ""
 "Specify those directories which should be prepended to the TEXINPUTS "
 "environment variable.\n"
@@ -40699,7 +40694,7 @@ msgstr ""
 "Ein '.' repräsentiert das aktuelle Dokumentverzeichnis. Verwenden Sie das "
 "native Format Ihres Betriebssystems."
 
-#: src/LyXRC.cpp:3509
+#: src/LyXRC.cpp:3493
 msgid ""
 "The UI (user interface) file. Can either specify an absolute path, or LyX "
 "will look in its global and local ui/ directories."
@@ -40708,7 +40703,7 @@ msgstr ""
 "wird. Entweder Sie geben einen absoluten Pfad an oder LyX sucht in den "
 "lokalen und globalen ui-Verzeichnissen."
 
-#: src/LyXRC.cpp:3519
+#: src/LyXRC.cpp:3503
 msgid ""
 "Enable use the system colors for some things like main window background and "
 "selection."
@@ -40716,11 +40711,11 @@ msgstr ""
 "Verwendet die Systemfarben für einige Elemente wie den Hintergrund des "
 "Eingabefensters und Text-Markierungen."
 
-#: src/LyXRC.cpp:3523
+#: src/LyXRC.cpp:3507
 msgid "Enable the automatic appearance of tool tips in the work area."
 msgstr "Automatisches Erscheinen von Tooltips im Arbeitsbereich anschalten."
 
-#: src/LyXRC.cpp:3527
+#: src/LyXRC.cpp:3511
 msgid "Specify the paper command to DVI viewer (leave empty or use \"-paper\")"
 msgstr ""
 "Geben Sie die Papiergrößen-Option für den DVI-Betrachter an (verwenden Sie "
@@ -40814,11 +40809,11 @@ msgstr ""
 msgid "Unknown Inset"
 msgstr "Unbekannte Einfügung"
 
-#: src/Text.cpp:611 src/insets/InsetTabular.cpp:486
+#: src/Text.cpp:608 src/insets/InsetTabular.cpp:486
 msgid "Change tracking author index missing"
 msgstr "Autorindex für die Änderungsverfolgung fehlt"
 
-#: src/Text.cpp:612 src/insets/InsetTabular.cpp:487
+#: src/Text.cpp:609 src/insets/InsetTabular.cpp:487
 #, c-format
 msgid ""
 "A change tracking author information for index %1$d is missing. This can "
@@ -40833,11 +40828,11 @@ msgstr ""
 "die entsprechenden Änderungen von anderer Seite eingespielt wurden oder der "
 "entsprechende Autor die Datei erneut bearbeitet hat.\n"
 
-#: src/Text.cpp:628
+#: src/Text.cpp:625
 msgid "Unknown token"
 msgstr "Unbekanntes Token"
 
-#: src/Text.cpp:1015
+#: src/Text.cpp:1012
 msgid ""
 "You cannot insert a space at the beginning of a paragraph. Please read the "
 "Tutorial."
@@ -40845,93 +40840,93 @@ msgstr ""
 "Sie können am Anfang eines Absatzes kein Leerzeichen einfügen. Bitte lesen "
 "Sie das Tutorium."
 
-#: src/Text.cpp:1024
+#: src/Text.cpp:1021
 msgid "You cannot type two spaces this way. Please read the Tutorial."
 msgstr ""
 "Sie können zwei Leerzeichen nicht auf diese Weise eingeben. Bitte lesen Sie "
 "das Tutorium."
 
-#: src/Text.cpp:1035
+#: src/Text.cpp:1032
 msgid "Character is uncodable in this verbatim context."
 msgstr "Das Zeichen ist in diesem unformatierten Absatz nicht kodierbar."
 
-#: src/Text.cpp:2174
+#: src/Text.cpp:2125
 msgid "[Change Tracking] "
 msgstr "[Änderungsverfolgung] "
 
-#: src/Text.cpp:2182
+#: src/Text.cpp:2133
 #, c-format
 msgid "Changed by %1$s[[author]] on %2$s[[date]]. "
 msgstr "Geändert von %1$s[[Autor]] am %2$s[[Datum]]. "
 
-#: src/Text.cpp:2192 src/mathed/InsetMathFont.cpp:214
+#: src/Text.cpp:2143 src/mathed/InsetMathFont.cpp:214
 #: src/mathed/InsetMathFontOld.cpp:111
 #, c-format
 msgid "Font: %1$s"
 msgstr "Schrift: %1$s"
 
-#: src/Text.cpp:2197
+#: src/Text.cpp:2148
 #, c-format
 msgid ", Depth: %1$d"
 msgstr ", Tiefe: %1$d"
 
-#: src/Text.cpp:2203
+#: src/Text.cpp:2154
 msgid ", Spacing: "
 msgstr ", Abstand: "
 
-#: src/Text.cpp:2209 src/frontends/qt/GuiDocument.cpp:923
+#: src/Text.cpp:2160 src/frontends/qt/GuiDocument.cpp:923
 msgid "OneHalf"
 msgstr "Eineinhalb"
 
-#: src/Text.cpp:2215
+#: src/Text.cpp:2166
 msgid "Other ("
 msgstr "Andere ("
 
-#: src/Text.cpp:2226
+#: src/Text.cpp:2177
 msgid ", Style: "
 msgstr ", Stil:"
 
-#: src/Text.cpp:2232
+#: src/Text.cpp:2183
 msgid ", Paragraph: "
 msgstr ", Absatz: "
 
-#: src/Text.cpp:2233
+#: src/Text.cpp:2184
 msgid ", Id: "
 msgstr ", Id: "
 
-#: src/Text.cpp:2243
+#: src/Text.cpp:2194
 msgid ", Char: 0x"
 msgstr ", Zeichen: 0x"
 
-#: src/Text.cpp:2245
+#: src/Text.cpp:2196
 msgid ", Boundary: "
 msgstr ", Grenze: "
 
-#: src/Text.cpp:2860
+#: src/Text.cpp:2809
 msgid "No font change defined."
 msgstr "Keine Schriftänderung definiert."
 
-#: src/Text.cpp:3538
+#: src/Text.cpp:3485
 msgid "Math editor mode"
 msgstr "Mathe-Editor-Modus"
 
-#: src/Text.cpp:3540
+#: src/Text.cpp:3487
 msgid "No valid math formula"
 msgstr "Keine gültige Matheformel"
 
-#: src/Text.cpp:3548 src/mathed/InsetMathNest.cpp:1350
+#: src/Text.cpp:3495 src/mathed/InsetMathNest.cpp:1347
 msgid "Already in regular expression mode"
 msgstr "Bereits im Regexp-Modus"
 
-#: src/Text.cpp:3561
+#: src/Text.cpp:3508
 msgid "Regexp editor mode"
 msgstr "Regexp-Editor-Modus"
 
-#: src/Text.cpp:3981
+#: src/Text.cpp:3928
 msgid "Action flattens document structure"
 msgstr "Vorgang flacht die Dokumentstruktur ab"
 
-#: src/Text.cpp:3982
+#: src/Text.cpp:3929
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
@@ -40942,52 +40937,52 @@ msgstr ""
 "Unterparagraph), auf derselben Stufe sein, da das Ende der Hierarchieskala "
 "nach oben oder unten erreicht ist. Trotzdem fortfahren?"
 
-#: src/Text.cpp:3987
+#: src/Text.cpp:3934
 msgid "&Yes, continue nonetheless"
 msgstr "&Ja, trotzdem fortfahren"
 
-#: src/Text.cpp:3988
+#: src/Text.cpp:3935
 msgid "&No, quit operation"
 msgstr "&Nein, Vorgang abbrechen"
 
-#: src/Text.cpp:5044
+#: src/Text.cpp:4978
 msgid "Layout "
 msgstr "Format "
 
-#: src/Text.cpp:5045 src/Text.cpp:5606
+#: src/Text.cpp:4979 src/Text.cpp:5540
 msgid " not known"
 msgstr " unbekannt"
 
-#: src/Text.cpp:5605
+#: src/Text.cpp:5539
 msgid "Table Style "
 msgstr "Tabellenstil"
 
-#: src/Text.cpp:5816 src/frontends/qt/GuiApplication.cpp:1880
+#: src/Text.cpp:5750 src/frontends/qt/GuiApplication.cpp:1880
 msgid "Missing argument"
 msgstr "Fehlendes Argument"
 
-#: src/Text.cpp:5994
+#: src/Text.cpp:5928
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr "Ungültiges Argument (Zahl größer als Zwischenspeicher)!"
 
-#: src/Text.cpp:5998
+#: src/Text.cpp:5932
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr "Ungültiges Argument (muss eine nicht-negative Zahl sein)!"
 
-#: src/Text.cpp:6003 src/Text.cpp:6017
+#: src/Text.cpp:5937 src/Text.cpp:5951
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr "Angewendete Texteigenschaften: %1$s"
 
-#: src/Text.cpp:6019
+#: src/Text.cpp:5953
 msgid "Invalid argument of textstyle-update"
 msgstr "Ungültiges Argument für textstyle-update"
 
-#: src/Text.cpp:6176
+#: src/Text.cpp:6110
 msgid "Path to thesaurus directory not set!"
 msgstr "Pfad zum Thesaurus-Wörterbuch nicht festlegt!"
 
-#: src/Text.cpp:6177
+#: src/Text.cpp:6111
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -40999,7 +40994,7 @@ msgstr ""
 "Im Benutzerhandbuch, Abschnitt 6.15.11, finden Sie Hinweise,\n"
 "um den Thesaurus einzurichten."
 
-#: src/Text.cpp:6303 src/Text.cpp:6314
+#: src/Text.cpp:6237 src/Text.cpp:6248
 msgid "Paragraph layout set"
 msgstr "Absatzformat festgelegt"
 
@@ -41787,7 +41782,7 @@ msgstr "Über LyX"
 msgid "About %1"
 msgstr "Über %1"
 
-#: src/frontends/qt/GuiApplication.cpp:758 src/frontends/qt/GuiPrefs.cpp:4437
+#: src/frontends/qt/GuiApplication.cpp:758 src/frontends/qt/GuiPrefs.cpp:4440
 msgid "Preferences"
 msgstr "Einstellungen"
 
@@ -41980,12 +41975,12 @@ msgstr ""
 "LyX hat einen ziemlich seltsamen Fehler entdeckt. Das Programm wird jetzt "
 "versuchen, alle ungespeicherten Dateien zu speichern, und dann beendet."
 
-#: src/frontends/qt/GuiApplication.cpp:3421
-#: src/frontends/qt/GuiApplication.cpp:3433
+#: src/frontends/qt/GuiApplication.cpp:3420
+#: src/frontends/qt/GuiApplication.cpp:3432
 msgid "Could not find UI definition file"
 msgstr "Die Benutzeroberflächen-Definitionsdatei konnte nicht gefunden werden"
 
-#: src/frontends/qt/GuiApplication.cpp:3422
+#: src/frontends/qt/GuiApplication.cpp:3421
 #, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -41996,13 +41991,13 @@ msgstr ""
 "%1$s.\n"
 "Bitte überprüfen Sie Ihre Installation."
 
-#: src/frontends/qt/GuiApplication.cpp:3428
+#: src/frontends/qt/GuiApplication.cpp:3427
 msgid "Could not find default UI file"
 msgstr ""
 "Die Standard-Benutzeroberflächen-Definitionsdatei konnte nicht gefunden "
 "werden"
 
-#: src/frontends/qt/GuiApplication.cpp:3429
+#: src/frontends/qt/GuiApplication.cpp:3428
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -42011,7 +42006,7 @@ msgstr ""
 "für die Benutzeroberfläche!\n"
 "Bitte überprüfen Sie Ihre Installation."
 
-#: src/frontends/qt/GuiApplication.cpp:3434
+#: src/frontends/qt/GuiApplication.cpp:3433
 #, c-format
 msgid ""
 "Error while reading the configuration file\n"
@@ -42735,19 +42730,19 @@ msgstr ""
 
 #: src/frontends/qt/GuiDocument.cpp:1107 src/frontends/qt/GuiDocument.cpp:2945
 #: src/frontends/qt/GuiPrefs.cpp:708 src/frontends/qt/GuiPrefs.cpp:736
-#: src/frontends/qt/GuiPrefs.cpp:3276
+#: src/frontends/qt/GuiPrefs.cpp:3279
 msgid "Automatic"
 msgstr "Automatisch"
 
-#: src/frontends/qt/GuiDocument.cpp:1109 src/frontends/qt/GuiPrefs.cpp:3278
+#: src/frontends/qt/GuiDocument.cpp:1109 src/frontends/qt/GuiPrefs.cpp:3281
 msgid "Always Babel"
 msgstr "Immer Babel"
 
-#: src/frontends/qt/GuiDocument.cpp:1111 src/frontends/qt/GuiPrefs.cpp:3280
+#: src/frontends/qt/GuiDocument.cpp:1111 src/frontends/qt/GuiPrefs.cpp:3283
 msgid "Polyglossia if Possible"
 msgstr "Polyglossia, falls möglich"
 
-#: src/frontends/qt/GuiDocument.cpp:1115 src/frontends/qt/GuiPrefs.cpp:3284
+#: src/frontends/qt/GuiDocument.cpp:1115 src/frontends/qt/GuiPrefs.cpp:3287
 msgid "None[[language package]]"
 msgstr "Keines"
 
@@ -44357,103 +44352,103 @@ msgstr "Bestätigen Sie das Entfernen."
 msgid "Do you really want to remove the theme \"%1$s\"?"
 msgstr "Wollen Sie das Farbthema \"%1$s\" wirklich entfernen?"
 
-#: src/frontends/qt/GuiPrefs.cpp:1821
+#: src/frontends/qt/GuiPrefs.cpp:1824
 msgid "&Export..."
 msgstr "&Exportieren ..."
 
-#: src/frontends/qt/GuiPrefs.cpp:1822
+#: src/frontends/qt/GuiPrefs.cpp:1825
 msgid "&Import..."
 msgstr "&Importieren..."
 
-#: src/frontends/qt/GuiPrefs.cpp:1852
+#: src/frontends/qt/GuiPrefs.cpp:1855
 msgid "Click here to change the color in the light mode"
 msgstr "Klicken Sie hier, um die Farbe im hellen Modus zu ändern"
 
-#: src/frontends/qt/GuiPrefs.cpp:1854
+#: src/frontends/qt/GuiPrefs.cpp:1857
 msgid "Click here to change the color in the dark mode"
 msgstr "Klicken Sie hier, um die Farbe im dunklen Modus zu ändern"
 
-#: src/frontends/qt/GuiPrefs.cpp:2026
+#: src/frontends/qt/GuiPrefs.cpp:2029
 msgid "Such a color is not found"
 msgstr "Die Farbe wurde nicht gefunden"
 
-#: src/frontends/qt/GuiPrefs.cpp:2096
+#: src/frontends/qt/GuiPrefs.cpp:2099
 msgid "No[[bookmarks]]"
 msgstr "Nein"
 
-#: src/frontends/qt/GuiPrefs.cpp:2097
+#: src/frontends/qt/GuiPrefs.cpp:2100
 msgid "Inline"
 msgstr "In der Zeile"
 
-#: src/frontends/qt/GuiPrefs.cpp:2098
+#: src/frontends/qt/GuiPrefs.cpp:2101
 msgid "In Margin"
 msgstr "Am Rand"
 
-#: src/frontends/qt/GuiPrefs.cpp:2190
+#: src/frontends/qt/GuiPrefs.cpp:2193
 msgid "Paths"
 msgstr "Pfade"
 
-#: src/frontends/qt/GuiPrefs.cpp:2277
+#: src/frontends/qt/GuiPrefs.cpp:2280
 msgid "Select directory for example files"
 msgstr "Wählen Sie ein Verzeichnis für Beispieldateien"
 
-#: src/frontends/qt/GuiPrefs.cpp:2286
+#: src/frontends/qt/GuiPrefs.cpp:2289
 msgid "Select a document templates directory"
 msgstr "Wählen Sie ein Verzeichnis für die Dokumentvorlagen"
 
-#: src/frontends/qt/GuiPrefs.cpp:2295
+#: src/frontends/qt/GuiPrefs.cpp:2298
 msgid "Select a temporary directory"
 msgstr "Wählen Sie ein temporäres Verzeichnis"
 
-#: src/frontends/qt/GuiPrefs.cpp:2304
+#: src/frontends/qt/GuiPrefs.cpp:2307
 msgid "Select a backups directory"
 msgstr "Wählen Sie ein Verzeichnis für Sicherungen"
 
-#: src/frontends/qt/GuiPrefs.cpp:2313
+#: src/frontends/qt/GuiPrefs.cpp:2316
 msgid "Select a document directory"
 msgstr "Wählen Sie ein Dokumentverzeichnis"
 
-#: src/frontends/qt/GuiPrefs.cpp:2322
+#: src/frontends/qt/GuiPrefs.cpp:2325
 msgid "Set the path to the thesaurus dictionaries"
 msgstr "Den Pfad zum Thesaurus-Wörterbuch festlegen"
 
-#: src/frontends/qt/GuiPrefs.cpp:2331
+#: src/frontends/qt/GuiPrefs.cpp:2334
 msgid "Set the path to the Hunspell dictionaries"
 msgstr "Den Pfad zu den Hunspell-Wörterbüchern festlegen"
 
-#: src/frontends/qt/GuiPrefs.cpp:2340
+#: src/frontends/qt/GuiPrefs.cpp:2343
 msgid "Give a filename for the LyX server pipe"
 msgstr "Geben Sie einen Dateinamen für die LyX-Server-Weiterleitung an"
 
-#: src/frontends/qt/GuiPrefs.cpp:2353 src/frontends/qt/GuiSpellchecker.cpp:618
+#: src/frontends/qt/GuiPrefs.cpp:2356 src/frontends/qt/GuiSpellchecker.cpp:618
 msgid "Spellchecker"
 msgstr "Rechtschreibprüfung"
 
-#: src/frontends/qt/GuiPrefs.cpp:2359
+#: src/frontends/qt/GuiPrefs.cpp:2362
 msgid "Native"
 msgstr "Nativ"
 
-#: src/frontends/qt/GuiPrefs.cpp:2365
+#: src/frontends/qt/GuiPrefs.cpp:2368
 msgid "Aspell"
 msgstr "Aspell"
 
-#: src/frontends/qt/GuiPrefs.cpp:2368
+#: src/frontends/qt/GuiPrefs.cpp:2371
 msgid "Enchant"
 msgstr "Enchant"
 
-#: src/frontends/qt/GuiPrefs.cpp:2371
+#: src/frontends/qt/GuiPrefs.cpp:2374
 msgid "Hunspell"
 msgstr "Hunspell"
 
-#: src/frontends/qt/GuiPrefs.cpp:2444
+#: src/frontends/qt/GuiPrefs.cpp:2447
 msgid "Converters"
 msgstr "Konverter"
 
-#: src/frontends/qt/GuiPrefs.cpp:2683
+#: src/frontends/qt/GuiPrefs.cpp:2686
 msgid "SECURITY WARNING!"
 msgstr "SICHERHEITSWARNUNG!"
 
-#: src/frontends/qt/GuiPrefs.cpp:2683
+#: src/frontends/qt/GuiPrefs.cpp:2686
 msgid ""
 "Unchecking this option has the effect that potentially harmful converters "
 "would be run without asking your permission first. This is UNSAFE and NOT "
@@ -44466,15 +44461,15 @@ msgstr ""
 "tun. Sind Sie sicher, dass Sie fortfahren möchten? Die empfohlene und "
 "sichere Antwort ist NEIN!"
 
-#: src/frontends/qt/GuiPrefs.cpp:2804
+#: src/frontends/qt/GuiPrefs.cpp:2807
 msgid "File Formats"
 msgstr "Dateiformate"
 
-#: src/frontends/qt/GuiPrefs.cpp:3047 src/frontends/qt/GuiPrefs.cpp:3208
+#: src/frontends/qt/GuiPrefs.cpp:3050 src/frontends/qt/GuiPrefs.cpp:3211
 msgid "Format in use"
 msgstr "Format wird verwendet"
 
-#: src/frontends/qt/GuiPrefs.cpp:3048
+#: src/frontends/qt/GuiPrefs.cpp:3051
 msgid ""
 "You cannot change a format's short name if the format is used by a "
 "converter. Please remove the converter first."
@@ -44482,22 +44477,22 @@ msgstr ""
 "Der Kurztitel eines Formats, das von einem Konverter verwendet wird, kann "
 "nicht umbenannt werden. Bitte entfernen Sie zunächst den Konverter."
 
-#: src/frontends/qt/GuiPrefs.cpp:3124 src/frontends/qt/GuiPrefs.cpp:3149
-#: src/frontends/qt/GuiPrefs.cpp:3452
+#: src/frontends/qt/GuiPrefs.cpp:3127 src/frontends/qt/GuiPrefs.cpp:3152
+#: src/frontends/qt/GuiPrefs.cpp:3455
 msgid "System Default"
 msgstr "System-Voreinstellung"
 
-#: src/frontends/qt/GuiPrefs.cpp:3209
+#: src/frontends/qt/GuiPrefs.cpp:3212
 msgid "Cannot remove a Format used by a Converter. Remove the converter first."
 msgstr ""
 "Ein Format, das von einem Konverter verwendet wird, kann nicht entfernt "
 "werden. Bitte entfernen Sie zunächst den Konverter."
 
-#: src/frontends/qt/GuiPrefs.cpp:3317
+#: src/frontends/qt/GuiPrefs.cpp:3320
 msgid "LyX needs to be restarted!"
 msgstr "LyX muss neu gestartet werden!"
 
-#: src/frontends/qt/GuiPrefs.cpp:3318
+#: src/frontends/qt/GuiPrefs.cpp:3321
 msgid ""
 "The change of user interface language will be fully effective only after a "
 "restart."
@@ -44505,46 +44500,46 @@ msgstr ""
 "Die Änderung der Sprache der Benutzeroberfläche wird erst nach einem "
 "Neustart von LyX wirksam."
 
-#: src/frontends/qt/GuiPrefs.cpp:3412
+#: src/frontends/qt/GuiPrefs.cpp:3415
 msgid "User Interface"
 msgstr "Benutzeroberfläche"
 
-#: src/frontends/qt/GuiPrefs.cpp:3447
+#: src/frontends/qt/GuiPrefs.cpp:3450
 msgid "Adwaita"
 msgstr "Adwaita"
 
-#: src/frontends/qt/GuiPrefs.cpp:3448
+#: src/frontends/qt/GuiPrefs.cpp:3451
 msgid "Classic"
 msgstr "Klassisch"
 
-#: src/frontends/qt/GuiPrefs.cpp:3449
+#: src/frontends/qt/GuiPrefs.cpp:3452
 msgid "Oxygen"
 msgstr "Oxygen"
 
-#: src/frontends/qt/GuiPrefs.cpp:3453
+#: src/frontends/qt/GuiPrefs.cpp:3456
 msgid "Light Mode"
 msgstr "Heller Modus"
 
-#: src/frontends/qt/GuiPrefs.cpp:3454
+#: src/frontends/qt/GuiPrefs.cpp:3457
 msgid "Dark Mode"
 msgstr "Dunkler Modus"
 
-#: src/frontends/qt/GuiPrefs.cpp:3482
+#: src/frontends/qt/GuiPrefs.cpp:3485
 msgid "Restart needed"
 msgstr "Neus art erforderlich"
 
-#: src/frontends/qt/GuiPrefs.cpp:3483
+#: src/frontends/qt/GuiPrefs.cpp:3486
 msgid ""
 "Resetting the user interface style to 'Default' requires a restart of LyX."
 msgstr ""
 "Das Zurücksetzen des Oberflächenstils auf 'Standard' erfordert einen "
 "Neustart von LyX."
 
-#: src/frontends/qt/GuiPrefs.cpp:3562
+#: src/frontends/qt/GuiPrefs.cpp:3565
 msgid "Document Handling"
 msgstr "Dokument-Handhabung"
 
-#: src/frontends/qt/GuiPrefs.cpp:3653
+#: src/frontends/qt/GuiPrefs.cpp:3656
 msgid ""
 "If this is checked, a backup of the document is created in the current "
 "working directory. The backup file has the same name but the suffix '.lyx~'. "
@@ -44558,7 +44553,7 @@ msgstr ""
 "spezifischen Ordner für diese Sicherungsdateien können Sie im Abschnitt "
 "'Pfade' festlegen."
 
-#: src/frontends/qt/GuiPrefs.cpp:3659
+#: src/frontends/qt/GuiPrefs.cpp:3662
 #, c-format
 msgid ""
 "If this is checked, a backup of the document is created in the backup "
@@ -44572,66 +44567,66 @@ msgstr ""
 "meinVerzeichnis!Dateiname.lyx~). Beachten Sie, dass diese Dateien von "
 "manchen Dateimanagern per Voreinstellung nicht angezeigt werden."
 
-#: src/frontends/qt/GuiPrefs.cpp:3684
+#: src/frontends/qt/GuiPrefs.cpp:3687
 msgid "Control"
 msgstr "Kontrolle"
 
-#: src/frontends/qt/GuiPrefs.cpp:3795
+#: src/frontends/qt/GuiPrefs.cpp:3798
 msgid "Shortcuts"
 msgstr "Tastenkürzel"
 
-#: src/frontends/qt/GuiPrefs.cpp:3802
+#: src/frontends/qt/GuiPrefs.cpp:3805
 msgid "Function"
 msgstr "Funktion"
 
-#: src/frontends/qt/GuiPrefs.cpp:3803
+#: src/frontends/qt/GuiPrefs.cpp:3806
 msgid "Shortcut"
 msgstr "Tastenkürzel"
 
-#: src/frontends/qt/GuiPrefs.cpp:3880
+#: src/frontends/qt/GuiPrefs.cpp:3883
 msgid "Cursor, Mouse and Editing Functions"
 msgstr "Cursor-, Maus- und Bearbeitungsfunktionen"
 
-#: src/frontends/qt/GuiPrefs.cpp:3884
+#: src/frontends/qt/GuiPrefs.cpp:3887
 msgid "Mathematical Symbols"
 msgstr "Mathematische Symbole"
 
-#: src/frontends/qt/GuiPrefs.cpp:3888
+#: src/frontends/qt/GuiPrefs.cpp:3891
 msgid "Document and Window"
 msgstr "Dokument und Arbeitsbereich"
 
-#: src/frontends/qt/GuiPrefs.cpp:3892
+#: src/frontends/qt/GuiPrefs.cpp:3895
 msgid "Font, Layouts and Textclasses"
 msgstr "Schriften, Absatzformate und Textklassen"
 
-#: src/frontends/qt/GuiPrefs.cpp:3896
+#: src/frontends/qt/GuiPrefs.cpp:3899
 msgid "System and Miscellaneous"
 msgstr "System und Verschiedenes"
 
-#: src/frontends/qt/GuiPrefs.cpp:4033 src/frontends/qt/GuiPrefs.cpp:4093
+#: src/frontends/qt/GuiPrefs.cpp:4036 src/frontends/qt/GuiPrefs.cpp:4096
 msgid "Res&tore"
 msgstr "Zurüc&ksetzen"
 
-#: src/frontends/qt/GuiPrefs.cpp:4262 src/frontends/qt/GuiPrefs.cpp:4272
-#: src/frontends/qt/GuiPrefs.cpp:4279 src/frontends/qt/GuiPrefs.cpp:4363
+#: src/frontends/qt/GuiPrefs.cpp:4265 src/frontends/qt/GuiPrefs.cpp:4275
+#: src/frontends/qt/GuiPrefs.cpp:4282 src/frontends/qt/GuiPrefs.cpp:4366
 msgid "Failed to create shortcut"
 msgstr "Erstellen des Tastenkürzels fehlgeschlagen"
 
-#: src/frontends/qt/GuiPrefs.cpp:4263
+#: src/frontends/qt/GuiPrefs.cpp:4266
 msgid "Unknown or invalid LyX function"
 msgstr "Unbekannte oder ungültige LyX-Funktion"
 
-#: src/frontends/qt/GuiPrefs.cpp:4273
+#: src/frontends/qt/GuiPrefs.cpp:4276
 msgid "This LyX function is hidden and cannot be bound."
 msgstr ""
 "Dies ist eine versteckte LyX-Funktion. Sie kann nicht mit einer "
 "Tastenkombination belegt werden."
 
-#: src/frontends/qt/GuiPrefs.cpp:4280
+#: src/frontends/qt/GuiPrefs.cpp:4283
 msgid "Invalid or empty key sequence"
 msgstr "Ungültige oder leere Tastensequenz"
 
-#: src/frontends/qt/GuiPrefs.cpp:4293
+#: src/frontends/qt/GuiPrefs.cpp:4296
 #, c-format
 msgid ""
 "Shortcut `%1$s' is already a prefix for other commands.\n"
@@ -44641,15 +44636,15 @@ msgstr ""
 "Sind Sie sicher, dass Sie dies aufheben und das\n"
 "Tastenkürzel mit %2$s belegen wollen?"
 
-#: src/frontends/qt/GuiPrefs.cpp:4296 src/frontends/qt/GuiPrefs.cpp:4320
+#: src/frontends/qt/GuiPrefs.cpp:4299 src/frontends/qt/GuiPrefs.cpp:4323
 msgid "Redefine shortcut?"
 msgstr "Tastenkürzel neu definieren?"
 
-#: src/frontends/qt/GuiPrefs.cpp:4297 src/frontends/qt/GuiPrefs.cpp:4321
+#: src/frontends/qt/GuiPrefs.cpp:4300 src/frontends/qt/GuiPrefs.cpp:4324
 msgid "&Redefine"
 msgstr "&Neu Definieren"
 
-#: src/frontends/qt/GuiPrefs.cpp:4314
+#: src/frontends/qt/GuiPrefs.cpp:4317
 #, c-format
 msgid ""
 "Shortcut `%1$s' is already bound to %2$s.\n"
@@ -44659,11 +44654,11 @@ msgstr ""
 "Sind Sie sicher, dass Sie dies aufheben und das\n"
 "Tastenkürzel mit %3$s belegen wollen?"
 
-#: src/frontends/qt/GuiPrefs.cpp:4364
+#: src/frontends/qt/GuiPrefs.cpp:4367
 msgid "Can not insert shortcut to the list"
 msgstr "Kann Tastenkürzel nicht in Liste einfügen"
 
-#: src/frontends/qt/GuiPrefs.cpp:4396
+#: src/frontends/qt/GuiPrefs.cpp:4399
 msgid "Identity"
 msgstr "Identität"
 
@@ -48142,7 +48137,7 @@ msgstr "Verschieben von Spalten mit Mehrfachspalten leider nicht möglich."
 msgid "Row movement not supported with multi-rows."
 msgstr "Verschieben von Zeilen mit Mehrfachzeilen leider nicht möglich."
 
-#: src/insets/InsetTabular.cpp:6893
+#: src/insets/InsetTabular.cpp:6922
 msgid "Selection size should match clipboard content."
 msgstr ""
 "Die Anzahl der ausgewählten Zellen stimmt nicht mit dem Inhalt der "
@@ -48457,19 +48452,19 @@ msgstr "Mathe-Makro: \\%1$s"
 msgid "Invalid macro! \\%1$s"
 msgstr "Ungültiges Makro! \\%1$s"
 
-#: src/mathed/InsetMathNest.cpp:1335
+#: src/mathed/InsetMathNest.cpp:1332
 msgid "create new math text environment ($...$)"
 msgstr "Neue Mathe-Textumgebung erzeugen ($...$)"
 
-#: src/mathed/InsetMathNest.cpp:1338
+#: src/mathed/InsetMathNest.cpp:1335
 msgid "entered math text mode (textrm)"
 msgstr "Mathe-Textmodus betreten (textrm)"
 
-#: src/mathed/InsetMathNest.cpp:1361
+#: src/mathed/InsetMathNest.cpp:1358
 msgid "Regular expression editor mode"
 msgstr "Bearbeitungsmodus für reguläre Ausdrücke"
 
-#: src/mathed/InsetMathNest.cpp:2294
+#: src/mathed/InsetMathNest.cpp:2291
 #, c-format
 msgid "Cannot apply %1$s here."
 msgstr "%1$s kann hier nicht angewendet werden."
@@ -48941,6 +48936,10 @@ msgstr ""
 #: src/support/userinfo.cpp:44
 msgid "Unknown user"
 msgstr "Unbekannter Benutzer"
+
+#, c-format
+#~ msgid "Number %1$s"
+#~ msgstr "Nummer %1$s"
 
 #~ msgid "Remarks \\thetheorem."
 #~ msgstr "Bemerkungen \\thetheorem."
