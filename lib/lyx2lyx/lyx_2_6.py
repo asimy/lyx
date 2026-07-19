@@ -49,7 +49,6 @@ from lyx2lyx_tools import (
 #    find_end_of,
 #    find_token_exact,
 #    find_tokens,
-#    get_bool_value,
 #    get_option_value,
 #    set_bool_value,
 #    is_in_inset
@@ -62,6 +61,7 @@ from parser_tools import (
     find_substring,
     find_token,
     find_token_backwards,
+    get_bool_value,
     get_containing_inset,
     get_containing_layout,
     get_quoted_value,
@@ -1126,6 +1126,278 @@ def revert_lp_polyglossia(document):
     if i != -1:
         document.header[i] = "\\language_package auto"
 
+
+def revert_specialfonts(document):
+    """Revert language-/script-specific fonts to preamble code"""
+
+    if not get_bool_value(document.header, "\\use_non_tex_fonts"):
+        # only relevant with non-TeX fonts
+        return
+
+    script_dict = {
+        "amharic" : "Ethiopic",
+        "ancientgreek" : "Greek",
+        "arabic_arabtex" : "Arabic",
+        "arabic_arabi" : "Arabic",
+        "armenian" : "Armenian",
+        "azerbaijani" : "Cyrillic",
+        "belarusian" : "Cyrillic",
+        "bengali" : "Bengali",
+        "bulgarian" : "Cyrillic",
+        "chinese-simplified" : "CJK",
+        "chinese-traditional" : "CJK",
+        "churchslavonik" : "Cyrillic",
+        "coptic" : "Coptic",
+        "divehi" : "Thaana",
+        "farsi" : "Arabic",
+        "georgian" : "Georgian",
+        "greek" : "Greek",
+        "polutonikogreek" : "Greek",
+        "hebrew" : "Hebrew",
+        "hindi" : "Devanagari",
+        "japanese" : "CJK",
+        "japanese-cjk" : "CJK",
+        "kannada" : "Kannada",
+        "kazakh" : "Cyrillic",
+        "khmer" : "Khmer",
+        "korean" : "CJK",
+        "sorani" : "Arabic",
+        "lao" : "Lao",
+        "macedonian" : "Cyrillic",
+        "malayalam" : "Malayalam",
+        "marathi" : "Devanagari",
+        "mongolian" : "Cyrillic",
+        "nko" : "N'ko",
+        "odia" : "Odia",
+        "oldrussian" : "Cyrillic",
+        "punjabi" : "Gurmukhi",
+        "russian" : "Cyrillic",
+        "sanskrit" : "Devanagari",
+        "serbian" : "Cyrillic",
+        "syriac" : "Syriac",
+        "tamil" : "Tamil",
+        "telugu" : "Telugu",
+        "thai" : "Thai",
+        "tibetan" : "Tibetan",
+        "ukrainian" : "Cyrillic",
+        "urdu" : "Arabic",
+        "uyghur" : "Arabic"
+    }
+
+    # Does the document use polyglossia?
+    use_polyglossia = False
+    i = find_token(document.header, "\\language_package")
+    if i == -1:
+        document.warning("Malformed document! Missing \\language_package")
+    else:
+        pack = get_value(document.header, "\\language_package", i)
+        if pack in ("default", "auto", "polyglossia"):
+            use_polyglossia = True
+
+    rmfonts = {}
+    i = find_token(document.header, "\\font_roman_special ", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = romanfont[1].strip('"')
+        roman = romanfont[2].strip('"')
+        rmfonts[scope] = roman
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_roman_special ", i)
+
+    sffonts = {}
+    i = find_token(document.header, "\\font_sans_special ", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        sansfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = sansfont[1].strip('"')
+        sans = sansfont[2].strip('"')
+        sffonts[scope] = sans
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_sans_special ", i)
+
+    ttfonts = {}
+    i = find_token(document.header, "\\font_typewriter_special ", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = ttfont[1].strip('"')
+        tt = ttfont[2].strip('"')
+        ttfonts[scope] = tt
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_typewriter_special ", i)
+
+    rmfonts_osf = {}
+    i = find_token(document.header, "\\font_roman_special_osf", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = romanfont[1].strip('"')
+        value = romanfont[2].strip('"')
+        rmfonts_osf[scope] = value
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_roman_special_osf", i)
+
+    sffonts_osf = {}
+    i = find_token(document.header, "\\font_sans_special_osf", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        sansfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = sansfont[1].strip('"')
+        value = sansfont[2].strip('"')
+        sffonts_osf[scope] = value
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_sans_special_osf", i)
+
+    ttfonts_osf = {}
+    i = find_token(document.header, "\\font_typewriter_special_osf", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = ttfont[1].strip('"')
+        value = ttfont[2].strip('"')
+        ttfonts_osf[scope] = value
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_typewriter_special_osf", i)
+
+    rmfonts_opts = {}
+    i = find_token(document.header, "\\font_roman_special_opts", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = romanfont[1].strip('"')
+        value = romanfont[2].strip('"')
+        rmfonts_opts[scope] = value
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_roman_special_opts", i)
+
+    sffonts_osf = {}
+    i = find_token(document.header, "\\font_sans_special_opts", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        sansfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = sansfont[1].strip('"')
+        value = sansfont[2].strip('"')
+        sffonts_opts[scope] = value
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_sans_special_opts", i)
+
+    ttfonts_opts = {}
+    i = find_token(document.header, "\\font_typewriter_special_opts", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = ttfont[1].strip('"')
+        value = ttfont[2].strip('"')
+        ttfonts_opts[scope] = value
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_typewriter_special_opts", i)
+
+    sffonts_scale = {}
+    i = find_token(document.header, "\\font_sans_special_scale", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        sansfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = sansfont[1].strip('"')
+        value = sansfont[2].strip('"')
+        sffonts_scale[scope] = value
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_sans_special_scale", i)
+
+    ttfonts_opts = {}
+    i = find_token(document.header, "\\font_typewriter_special_scale", 0)
+    while i != -1:
+        # We need to use this regex since split() does not handle quote protection
+        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        scope = ttfont[1].strip('"')
+        value = ttfont[2].strip('"')
+        ttfonts_scale[scope] = value
+        # remove header
+        del document.header[i]
+        i = find_token(document.header, "\\font_typewriter_special_scale", i)
+    
+    # Add preamble code
+    cmd = ""
+    for rmkey, rmval in rmfonts.items():
+        is_script = rmkey.istitle() or rmkey.isupper()
+        if use_polyglossia:
+            cmd += "\\newfontfamily\\" + rmkey.lower() + "font"
+        else:
+            cmd += "\\babelfont["
+            if is_script:
+                cmd += "*"
+            cmd += rmkey.lower() + "]{rm}"
+        opts = []
+        if is_script and rmkey != "Latin":
+            opts.append("Script=" + rmkey)
+        elif rmkey in list(script_dict.keys()):
+            opts.append("Script=" + script_dict[rmkey])
+        if rmkey in rmfonts_osf.keys():
+            opts.append("Numbers=OldStyle")
+        if rmkey in rmfonts_opts.keys():
+            opts.append(rmfonts_opts[rmkey])
+        if len(opts) > 0:
+            cmd += "[" + ",".join(opts) + "]"
+        cmd += "{" + rmval + "}\n"
+    for sfkey, sfval in sffonts.items():
+        is_script = sfkey.istitle() or sfkey.isupper()
+        if use_polyglossia:
+            cmd += "\\newfontfamily\\" + sfkey.lower() + "fontsf"
+        else:
+            cmd += "\\babelfont["
+            if is_script:
+                cmd += "*"
+            cmd += sfkey.lower() + "]{sf}"
+        opts = []
+        if is_script and sfkey != "Latin":
+            opts.append("Script=" + sfkey)
+        elif sfkey in list(script_dict.keys()):
+            opts.append("Script=" + script_dict[sfkey])
+        if sfkey in sffonts_osf.keys():
+            opts.append("Numbers=OldStyle")
+        if sfkey in sffonts_scale.keys():
+            opts.append("Numbers=OldStyle")
+        if sfkey in sffonts_opts.keys():
+            opts.append("Scale=" + sffonts_opts[sfkey])
+        if len(opts) > 0:
+            cmd += "[" + ",".join(opts) + "]"
+        cmd += "{" + sfval + "}\n"
+    for ttkey, ttval in ttfonts.items():
+        is_script = ttkey.istitle() or ttkey.isupper()
+        if use_polyglossia:
+            cmd += "\\newfontfamily\\" + ttkey.lower() + "fonttt"
+        else:
+            cmd += "\\babelfont["
+            if is_script:
+                cmd += "*"
+            cmd += sfkey.lower() + "]{tt}"
+        opts = []
+        if is_script and ttkey != "Latin":
+            opts.append("Script=" + ttkey)
+        elif ttkey in list(script_dict.keys()):
+            opts.append("Script=" + script_dict[ttkey])
+        if ttkey in ttfonts_osf.keys():
+            opts.append("Numbers=OldStyle")
+        if ttkey in ttfonts_scale.keys():
+            opts.append("Numbers=OldStyle")
+        if ttkey in ttfonts_opts.keys():
+            opts.append("Scale=" + ttfonts_opts[ttkey])
+        if len(opts) > 0:
+            cmd += "[" + ",".join(opts) + "]"
+        cmd += "{" + ttval + "}\n"
+
+    add_to_preamble(document, ["\\AddToHook{package/fontspec/after}{%s}" % cmd])
+
 ##
 # Conversion hub
 #
@@ -1140,11 +1412,13 @@ convert = [
     [649, []],
     [650, []],
     [651, []],
-    [652, [convert_removed_numeric]]
+    [652, [convert_removed_numeric]],
+    [653, []]
 ]
 
 
 revert = [
+    [652, [revert_specialfonts]],
     [651, [revert_numeric]],
     [650, [revert_lang_local]],
     [649, [revert_lp_polyglossia]],

@@ -14820,6 +14820,25 @@ or font failures.
  \SpecialChar LyX
  cannot determine this in advance,
  so you might need to experiment.
+
+\change_inserted -712698321 1784457125
+ Note also that this setting will allow you,
+ under 
+\family sans
+Additional Fonts
+\family default
+,
+ to set specific fonts for secondary languages or all languages that use a given script (such as Cyrillic).
+ See 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "subsec:Language-Script-Fonts"
+
+\end_inset
+
+ for details.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -15664,6 +15683,47 @@ Modern
 \end_inset
 
 ).
+\change_inserted -712698321 1784456950
+
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted -712698321 1784457008
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Language-Script-Fonts"
+
+\end_inset
+
+Language- and Script-Specific Fonts
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1784457487
+If you select 
+\family sans
+Use non-TeX fonts
+\family default
+,
+ an additional panel,
+ 
+\family sans
+Additional Fonts
+\family default
+,
+ will appear in the document settings,
+ and the general font settings panel is renamed 
+\family sans
+Main Fonts
+\family default
+.
+ In this additional panel,
+ you can specify different fonts for specific languages or scripts (such as Cyrillic).
+ This is often necessary if the selected main font does not support all characters of a secondary language.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection

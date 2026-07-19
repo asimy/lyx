@@ -32,8 +32,8 @@ extern char const * const lyx_version_info;
 
 // Do not remove the comment below, so we get merge conflict in
 // independent branches. Instead add your own.
-#define LYX_FORMAT_LYX 652 // ufogiel: removed \numeric font property
-#define LYX_FORMAT_TEX2LYX 652
+#define LYX_FORMAT_LYX 653 // spitz: specific fonts
+#define LYX_FORMAT_TEX2LYX 653
 
 #if LYX_FORMAT_TEX2LYX != LYX_FORMAT_LYX
 #ifndef _MSC_VER

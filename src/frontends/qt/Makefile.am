@@ -289,6 +289,7 @@ UIFILES = \
 	FindAndReplaceUi.ui \
 	FloatPlacementUi.ui \
 	FontUi.ui \
+	FontSpecialUi.ui \
 	GraphicsUi.ui \
 	HSpaceUi.ui \
 	HyperlinkUi.ui \

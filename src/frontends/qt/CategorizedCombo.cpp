@@ -544,6 +544,13 @@ QString CategorizedCombo::getData(int row) const
 }
 
 
+QString CategorizedCombo::getCategory(int row) const
+{
+	int srow = d->filterModel_->mapToSource(d->filterModel_->index(row, 1)).row();
+	return d->model_->data(d->model_->index(srow, 2), Qt::DisplayRole).toString();
+}
+
+
 void CategorizedCombo::reset()
 {
 	d->resetFilter();

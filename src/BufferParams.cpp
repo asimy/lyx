@@ -445,6 +445,9 @@ BufferParams::BufferParams()
 	fonts_expert_sc = false;
 	fonts_roman_osf = false;
 	fonts_sans_osf = false;
+	special_fonts_roman_osf.clear();
+	special_fonts_sans_osf.clear();
+	special_fonts_typewriter_osf.clear();
 	fonts_typewriter_osf = false;
 	fonts_sans_scale[0] = 100;
 	fonts_sans_scale[1] = 100;
@@ -1003,6 +1006,30 @@ string BufferParams::readToken(Lexer & lex, string const & token,
 			lex >> fonts_typewriter[1];
 			break;
 		}
+		if (token == "\\font_roman_special") {
+			string scope;
+			string font;
+			lex >> scope;
+			lex >> font;
+			special_fonts_roman[scope] = font;
+			break;
+		}
+		if (token == "\\font_sans_special") {
+			string scope;
+			string font;
+			lex >> scope;
+			lex >> font;
+			special_fonts_sans[scope] = font;
+			break;
+		}
+		if (token == "\\font_typewriter_special") {
+			string scope;
+			string font;
+			lex >> scope;
+			lex >> font;
+			special_fonts_typewriter[scope] = font;
+			break;
+		}
 		if (token == "\\font_math") {
 			lex >> fonts_math[0];
 			lex >> fonts_math[1];
@@ -1032,6 +1059,30 @@ string BufferParams::readToken(Lexer & lex, string const & token,
 			lex >> fonts_typewriter_osf;
 			break;
 		}
+		if (token == "\\font_roman_special_osf") {
+			string scope;
+			bool val;
+			lex >> scope;
+			lex >> val;
+			special_fonts_roman_osf[scope] = val;
+			break;
+		}
+		if (token == "\\font_sans_special_osf") {
+			string scope;
+			bool val;
+			lex >> scope;
+			lex >> val;
+			special_fonts_sans_osf[scope] = val;
+			break;
+		}
+		if (token == "\\font_typewriter_special_osf") {
+			string scope;
+			bool val;
+			lex >> scope;
+			lex >> val;
+			special_fonts_typewriter_osf[scope] = val;
+			break;
+		}
 		if (token == "\\font_roman_opts") {
 			lex >> font_roman_opts;
 			break;
@@ -1052,6 +1103,46 @@ string BufferParams::readToken(Lexer & lex, string const & token,
 		}
 		if (token == "\\font_typewriter_opts") {
 			lex >> font_typewriter_opts;
+			break;
+		}
+		if (token == "\\font_roman_special_opts") {
+			string scope;
+			string val;
+			lex >> scope;
+			lex >> val;
+			special_fonts_roman_opts[scope] = val;
+			break;
+		}
+		if (token == "\\font_sans_special_opts") {
+			string scope;
+			string val;
+			lex >> scope;
+			lex >> val;
+			special_fonts_sans_opts[scope] = val;
+			break;
+		}
+		if (token == "\\font_typewriter_special_opts") {
+			string scope;
+			string val;
+			lex >> scope;
+			lex >> val;
+			special_fonts_typewriter_opts[scope] = val;
+			break;
+		}
+		if (token == "\\font_sans_special_scale") {
+			string scope;
+			int val;
+			lex >> scope;
+			lex >> val;
+			special_fonts_sans_scale[scope] = val;
+			break;
+		}
+		if (token == "\\font_typewriter_special_scale") {
+			string scope;
+			int val;
+			lex >> scope;
+			lex >> val;
+			special_fonts_typewriter_scale[scope] = val;
 			break;
 		}
 		if (token == "\\font_cjk") {
@@ -1727,6 +1818,18 @@ void BufferParams::writeFile(ostream & os, Buffer const * buf) const
 	   << "\n\\font_roman_osf " << convert<string>(fonts_roman_osf)
 	   << "\n\\font_sans_osf " << convert<string>(fonts_sans_osf)
 	   << "\n\\font_typewriter_osf " << convert<string>(fonts_typewriter_osf);
+	for (auto const & sfont : special_fonts_roman)
+		os << "\n\\font_roman_special \"" << sfont.first << "\" \"" << sfont.second << "\"";
+	for (auto const & sfont : special_fonts_sans)
+		os << "\n\\font_sans_special \"" << sfont.first << "\" \"" << sfont.second << "\"";
+	for (auto const & sfont : special_fonts_typewriter)
+		os << "\n\\font_typewriter_special \"" << sfont.first << "\" \"" << sfont.second << "\"";
+	for (auto const & sfont : special_fonts_roman_osf)
+		os << "\n\\font_roman_special_osf \"" << sfont.first << "\" \"" << convert<string>(sfont.second) << "\"";
+	for (auto const & sfont : special_fonts_sans_osf)
+		os << "\n\\font_sans_special_osf \"" << sfont.first << "\" \"" << convert<string>(sfont.second) << "\"";
+	for (auto const & sfont : special_fonts_typewriter_osf)
+		os << "\n\\font_typewriter_special_osf \"" << sfont.first << "\" \"" << convert<string>(sfont.second) << "\"";
 	if (!font_roman_opts.empty())
 		os << "\n\\font_roman_opts \"" << font_roman_opts << "\"";
 	os << "\n\\font_sf_scale " << fonts_sans_scale[0]
@@ -1737,6 +1840,16 @@ void BufferParams::writeFile(ostream & os, Buffer const * buf) const
 	   << ' ' << fonts_typewriter_scale[1];
 	if (!font_typewriter_opts.empty())
 		os << "\n\\font_typewriter_opts \"" << font_typewriter_opts << "\"";
+	for (auto const & sfont : special_fonts_roman_opts)
+		os << "\n\\font_roman_special_opts \"" << sfont.first << "\" \"" << sfont.second << "\"";
+	for (auto const & sfont : special_fonts_sans_opts)
+		os << "\n\\font_sans_special_opts \"" << sfont.first << "\" \"" << sfont.second << "\"";
+	for (auto const & sfont : special_fonts_typewriter_opts)
+		os << "\n\\font_typewriter_special_opts \"" << sfont.first << "\" \"" << sfont.second << "\"";
+	for (auto const & sfont : special_fonts_sans_scale)
+		os << "\n\\font_sans_special_scale \"" << sfont.first << "\" \"" << convert<string>(sfont.second) << "\"";
+	for (auto const & sfont : special_fonts_typewriter_scale)
+		os << "\n\\font_typewriter_special_scale \"" << sfont.first << "\" \"" << convert<string>(sfont.second) << "\"";
 	os << '\n';
 	if (!fonts_cjk.empty())
 		os << "\\font_cjk " << fonts_cjk << '\n';
@@ -4197,7 +4310,10 @@ string const BufferParams::loadFonts(LaTeXFeatures & features) const
 {
 	if (fontsRoman() == "default" && fontsSans() == "default"
 	    && fontsTypewriter() == "default"
-	    && (fontsMath() == "default" || fontsMath() == "auto"))
+	    && (fontsMath() == "default" || fontsMath() == "auto")
+	    && (!useNonTeXFonts || (special_fonts_roman.empty()
+				    && special_fonts_sans.empty()
+				    && special_fonts_typewriter.empty())))
 		//nothing to do
 		return string();
 
@@ -4243,67 +4359,143 @@ string const BufferParams::loadFonts(LaTeXFeatures & features) const
 			os << "]{" << parseFontName(fontsRoman()) << "}\n";
 		}
 		if (fontsSans() != "default") {
-			string const sans = parseFontName(fontsSans());
-			if (fontsSansScale() != 100) {
-				if (babelfonts)
-					os << "\\babelfont{sf}";
-				else
-					os << "\\setsansfont";
-				os << "[Scale="
-				   << float(fontsSansScale()) / 100 << ',';
-				if (fonts_sans_osf)
-					os << "Numbers=OldStyle,";
-				os << texmapping;
-				if (!font_sans_opts.empty())
-					os << ',' << font_sans_opts;
-				os << "]{" << sans << "}\n";
-			} else {
-				if (babelfonts)
-					os << "\\babelfont{sf}[";
-				else
-					os << "\\setsansfont[";
-				if (fonts_sans_osf)
-					os << "Numbers=OldStyle,";
-				os << texmapping;
-				if (!font_sans_opts.empty())
-					os << ',' << font_sans_opts;
-				os << "]{" << sans << "}\n";
-			}
+			vector<string> opts;
+			if (babelfonts)
+				os << "\\babelfont{sf}";
+			else
+				os << "\\setsansfont";
+			if (fontsSansScale() != 100)
+				opts.push_back("Scale=" + convert<string>(float(fontsSansScale()) / 100));
+			if (fonts_sans_osf)
+				opts.push_back("Numbers=OldStyle");
+			opts.push_back(texmapping);
+			if (!font_sans_opts.empty())
+				opts.push_back(font_sans_opts);
+			os << "[" << getStringFromVector(opts) << "]"
+			   << "{" << parseFontName(fontsSans()) << "}\n";
 		}
 		if (fontsTypewriter() != "default") {
-			string const mono = parseFontName(fontsTypewriter());
-			if (fontsTypewriterScale() != 100) {
-				if (babelfonts)
-					os << "\\babelfont{tt}";
-				else
-					os << "\\setmonofont";
-				os << "[Scale="
-				   << float(fontsTypewriterScale()) / 100;
-				if (fonts_typewriter_osf)
-					os << ",Numbers=OldStyle";
-				if (!font_typewriter_opts.empty())
-					os << ',' << font_typewriter_opts;
-				os << "]{"
-				   << mono << "}\n";
-			} else {
-				if (babelfonts)
-					os << "\\babelfont{tt}";
-				else
-					os << "\\setmonofont";
-				if (!font_typewriter_opts.empty() || fonts_typewriter_osf) {
-					os << '[';
-					if (fonts_typewriter_osf)
-						os << "Numbers=OldStyle";
-					if (!font_typewriter_opts.empty()) {
-						if (fonts_typewriter_osf)
-							os << ',';
-						os << font_typewriter_opts;
-					}
-					os << ']';
-				}
-				os << '{' << mono << "}\n";
-			}
+			vector<string> opts;
+			if (babelfonts)
+				os << "\\babelfont{tt}";
+			else
+				os << "\\setmonofont";
+			if (fontsTypewriterScale() != 100)
+				opts.push_back("Scale=" + convert<string>(float(fontsTypewriterScale()) / 100));
+			if (fonts_typewriter_osf)
+				opts.push_back("Numbers=OldStyle");
+			if (!font_typewriter_opts.empty())
+				opts.push_back(font_typewriter_opts);
+			if (!opts.empty())
+				os << "[" << getStringFromVector(opts) << "]";
+			os << "{" << parseFontName(fontsTypewriter()) << "}\n";
 		}
+
+		std::set<Language const *> langs = features.getLanguages();
+		// add main language
+		langs.insert(language);
+		std::set<string> scripts;
+		std::set<string> langnames;
+		std::set<string> lyxnames;
+		for (auto const & l : langs) {
+			scripts.insert(l->openTypeScript());
+			if (features.usePolyglossia())
+				langnames.insert(l->polyglossia());
+			else
+				langnames.insert(l->babel());
+			lyxnames.insert(l->lang());
+		}
+		for (auto const & sfont : special_fonts_roman) {
+			bool const is_used_lang = lyxnames.find(sfont.first) != lyxnames.end();
+			if (!is_used_lang && scripts.find(sfont.first) == scripts.end())
+				continue;
+			vector<string> opts;
+			if (babelfonts) {
+				os << "\\babelfont[";
+				if (!is_used_lang)
+					os << "*";
+				os << lowercase(sfont.first) << "]{rm}";
+			} else {
+				os << "\\newfontfamily\\" << lowercase(sfont.first) << "font";
+				if (is_used_lang) {
+					Language const * l = languages.getLanguage(sfont.first);
+					if (l && l->openTypeScript() != "Latin")
+						opts.push_back("Script=" + l->openTypeScript());
+				}
+			}
+			opts.push_back(texmapping);
+			if (auto res = special_fonts_roman_osf.find(sfont.first); res != special_fonts_roman_osf.end()
+			    && res->second)
+				opts.push_back("Numbers=OldStyle");
+			if (auto res = special_fonts_roman_opts.find(sfont.first); res != special_fonts_roman_opts.end()
+					&& !res->second.empty())
+				opts.push_back(res->second);
+			os << "[" << getStringFromVector(opts) << "]"
+			   << "{" << parseFontName(sfont.second) << "}\n";
+		}
+		for (auto const & sfont : special_fonts_sans) {
+			bool const is_used_lang = lyxnames.find(sfont.first) != lyxnames.end();
+			if (!is_used_lang && scripts.find(sfont.first) == scripts.end())
+				continue;
+			vector<string> opts;
+			if (babelfonts) {
+				os << "\\babelfont[";
+				if (!is_used_lang)
+					os << "*";
+				os << lowercase(sfont.first) << "]{rm}";
+			} else {
+				os << "\\newfontfamily\\" << lowercase(sfont.first) << "fontsf";
+				if (is_used_lang) {
+					Language const * l = languages.getLanguage(sfont.first);
+					if (l && l->openTypeScript() != "Latin")
+						opts.push_back("Script=" + l->openTypeScript());
+				}
+			}
+			opts.push_back(texmapping);
+			if (auto res = special_fonts_sans_osf.find(sfont.first); res != special_fonts_sans_osf.end()
+			    && res->second)
+				opts.push_back("Numbers=OldStyle");
+			if (auto res = special_fonts_sans_opts.find(sfont.first); res != special_fonts_sans_opts.end()
+					&& !res->second.empty())
+				opts.push_back(res->second);
+			if (auto res = special_fonts_sans_scale.find(sfont.first); res != special_fonts_sans_scale.end()
+					&& res->second != 100)
+				opts.push_back("Scale=" + convert<string>(float(res->second) / 100));
+			os << "[" << getStringFromVector(opts) << "]"
+			   << "{" << parseFontName(sfont.second) << "}\n";
+		}
+		for (auto const & sfont : special_fonts_typewriter) {
+			bool const is_used_lang = lyxnames.find(sfont.first) != lyxnames.end();
+			if (!is_used_lang && scripts.find(sfont.first) == scripts.end())
+				continue;
+			vector<string> opts;
+			if (babelfonts) {
+				os << "\\babelfont[";
+				if (!is_used_lang)
+					os << "*";
+				os << lowercase(sfont.first) << "]{rm}";
+			} else {
+				os << "\\newfontfamily\\" << lowercase(sfont.first) << "fonttt";
+				if (is_used_lang) {
+					Language const * l = languages.getLanguage(sfont.first);
+					if (l && l->openTypeScript() != "Latin")
+						opts.push_back("Script=" + l->openTypeScript());
+				}
+			}
+			if (auto res = special_fonts_typewriter_osf.find(sfont.first); res != special_fonts_typewriter_osf.end()
+			    && res->second)
+				opts.push_back("Numbers=OldStyle");
+			if (auto res = special_fonts_typewriter_opts.find(sfont.first); res != special_fonts_typewriter_opts.end()
+					&& !res->second.empty())
+				opts.push_back(res->second);
+			if (auto res = special_fonts_typewriter_scale.find(sfont.first); res != special_fonts_typewriter_scale.end()
+					&& res->second != 100)
+				opts.push_back("Scale=" + convert<string>(float(res->second) / 100));
+			if (!opts.empty())
+				os << "[" << getStringFromVector(opts) << "]";
+			os << "{" << parseFontName(sfont.second) << "}\n";
+		}
+
 		return os.str();
 	}
 

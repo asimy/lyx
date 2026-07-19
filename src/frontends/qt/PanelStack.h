@@ -41,6 +41,8 @@ public:
 		QString const & parent = QString());
 	/// show or hide panel
 	void showPanel(QString const & name, bool show);
+	/// rename GUI string (not logical name)
+	void renamePanelGui(QString const & name, QString const & guiname);
 	/// Mark panel (content) valid
 	void markPanelValid(QString const & name, bool valid);
 	/// set current panel by logical name

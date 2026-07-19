@@ -60,6 +60,7 @@
 #include "insets/InsetTabular.h"
 #include "insets/InsetQuotes.h"
 
+#include "support/convert.h"
 #include "support/debug.h"
 #include "support/docstream.h"
 #include "support/FileName.h"
@@ -1187,8 +1188,6 @@ GuiDocument::GuiDocument(GuiView & lv)
 	fontModule->fontspecTypewriterLE->setValidator(new NoNewLineValidator(
 		fontModule->fontspecTypewriterLE));
 
-	updateFontlist();
-
 	fontModule->fontsizeCO->addItem(qt_("Default"));
 	fontModule->fontsizeCO->addItem(qt_("10"));
 	fontModule->fontsizeCO->addItem(qt_("11"));
@@ -1206,6 +1205,55 @@ GuiDocument::GuiDocument(GuiView & lv)
 		fontModule->osFontsCB->setToolTip(
 			qt_("Use OpenType and TrueType fonts directly (requires XeTeX or LuaTeX)\n"
 			    "You need to install the package \"fontspec\" to use this feature"));
+
+	// Special fonts
+	fontSpecialModule = new UiWidget<Ui::FontSpecialUi>(this);
+
+	connect(fontSpecialModule->applySpecialFontPB, SIGNAL(clicked()),
+		this, SLOT(addSpecialFont()));
+	connect(fontSpecialModule->scriptFontsTW, SIGNAL(itemSelectionChanged()),
+		this, SLOT(scriptFontSelectionChanged()));
+	connect(fontSpecialModule->langFontsTW, SIGNAL(itemSelectionChanged()),
+		this, SLOT(langFontSelectionChanged()));
+	connect(fontSpecialModule->resetSpecialFontPB, SIGNAL(clicked()),
+		this, SLOT(resetSpecialFont()));
+
+	connect(fontSpecialModule->specialFontScopeCO, SIGNAL(activated(int)),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->fontsRomanSpecialCO, SIGNAL(activated(int)),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->fontsSansSpecialCO, SIGNAL(activated(int)),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->fontsTypewriterSpecialCO, SIGNAL(activated(int)),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->scaleSpecialSansSB, SIGNAL(valueChanged(int)),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->scaleSpecialTypewriterSB, SIGNAL(valueChanged(int)),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->fontSpecialRomanOsfCB, SIGNAL(clicked()),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->fontSpecialSansOsfCB, SIGNAL(clicked()),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->fontSpecialTypewriterOsfCB, SIGNAL(clicked()),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->fontspecRomanSpecialLE, SIGNAL(textChanged(const QString &)),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->fontspecSansSpecialLE, SIGNAL(textChanged(const QString &)),
+		this, SLOT(setSpecialFontButtons()));
+	connect(fontSpecialModule->fontspecTypewriterSpecialLE, SIGNAL(textChanged(const QString &)),
+		this, SLOT(setSpecialFontButtons()));
+
+	for (auto const & s : languages.getOpenTypeScripts())
+		fontSpecialModule->specialFontScopeCO->addItemSort(toqstr(s), qt_(s),
+							   qt_("Scripts"), QString(),
+							   false, true, false, true, true);
+	for (auto const & l : languages)
+		fontSpecialModule->specialFontScopeCO->addItemSort(toqstr(l.second.lang()), qt_(l.second.display()),
+							   qt_("Languages"), QString(),
+							   false, true, false, true, true);
+
+	updateFontlist();
+	setSpecialFontButtons();
 
 	// this requires font to be set
 	updateLanguageOptions();
@@ -1902,6 +1950,7 @@ GuiDocument::GuiDocument(GuiView & lv)
 	docPS->addPanel(modulesModule, N_("Modules"));
 	docPS->addPanel(localLayout, N_("Local Layout"));
 	docPS->addPanel(fontModule, N_("Fonts"));
+	docPS->addPanel(fontSpecialModule, N_("Additional Fonts"));
 	docPS->addPanel(textLayoutModule, N_("Text Layout"));
 	docPS->addPanel(pageLayoutModule, N_("Page Layout"));
 	docPS->addPanel(marginsModule, N_("Page Margins"));
@@ -2604,6 +2653,12 @@ void GuiDocument::osFontsChanged(bool nontexfonts)
 	else
 		fontencChanged(fontModule->fontencCO->currentIndex());
 	updateLanguageOptions();
+	// show or hide additional fonts
+	docPS->showPanel("Additional Fonts", nontexfonts);
+	if (nontexfonts)
+		docPS->renamePanelGui("Fonts", N_("Main Fonts"));
+	else
+		docPS->renamePanelGui("Fonts", N_("Fonts"));
 }
 
 
@@ -2820,6 +2875,341 @@ void GuiDocument::updateTexFonts()
 }
 
 
+void GuiDocument::setSpecialFontButtons()
+{
+	QString const rmfont = fontSpecialModule->fontsRomanSpecialCO->getData(
+				fontSpecialModule->fontsRomanSpecialCO->currentIndex());
+	QString const sffont = fontSpecialModule->fontsSansSpecialCO->getData(
+				fontSpecialModule->fontsSansSpecialCO->currentIndex());
+	QString const ttfont = fontSpecialModule->fontsTypewriterSpecialCO->getData(
+				fontSpecialModule->fontsTypewriterSpecialCO->currentIndex());
+	bool const is_script = fontSpecialModule->specialFontScopeCO->getCategory(
+				fontSpecialModule->specialFontScopeCO->currentIndex()) == qt_("Scripts");
+	QString const scope_gui = fontSpecialModule->specialFontScopeCO->currentText();
+	bool const all_default = rmfont == "default" && sffont == "default" && ttfont == "default";
+	QList<QTreeWidgetItem *> items = is_script
+			? fontSpecialModule->scriptFontsTW->findItems(scope_gui, Qt::MatchExactly)
+			: fontSpecialModule->langFontsTW->findItems(scope_gui, Qt::MatchExactly);
+	fontSpecialModule->resetSpecialFontPB->setEnabled(!all_default
+							  || fontSpecialModule->fontSpecialRomanOsfCB->isChecked()
+							  || fontSpecialModule->fontSpecialSansOsfCB->isChecked()
+							  || fontSpecialModule->fontSpecialTypewriterOsfCB->isChecked()
+							  || fontSpecialModule->scaleSpecialSansSB->value() != 100
+							  || fontSpecialModule->scaleSpecialTypewriterSB->value() != 100
+							  || !fontSpecialModule->fontspecRomanSpecialLE->text().isEmpty()
+							  || !fontSpecialModule->fontspecSansSpecialLE->text().isEmpty()
+							  || !fontSpecialModule->fontspecTypewriterSpecialLE->text().isEmpty());
+	if (items.empty()) {
+		fontSpecialModule->applySpecialFontPB->setText(qt_("A&dd"));
+		fontSpecialModule->applySpecialFontPB->setEnabled(!all_default);
+		return;
+	}
+	bool changed = false;
+	for (auto const & iit : items) {
+		if (iit->data(1, Qt::UserRole).toString() == "rm") {
+			if (iit->text(2) != rmfont
+			    || iit->checkState(4) != fontSpecialModule->fontSpecialRomanOsfCB->checkState()
+			    || iit->text(5) != fontSpecialModule->fontspecRomanSpecialLE->text()) {
+				changed = true;
+				break;
+			}
+		} else if (iit->data(1, Qt::UserRole).toString() == "sf") {
+			if (iit->text(2) != sffont
+			    || iit->text(3).toInt() != fontSpecialModule->scaleSpecialSansSB->value()
+			    || iit->checkState(4) != fontSpecialModule->fontSpecialSansOsfCB->checkState()
+			    || iit->text(5) != fontSpecialModule->fontspecSansSpecialLE->text()) {
+				changed = true;
+				break;
+			}
+		} else if (iit->data(1, Qt::UserRole).toString() == "tt") {
+			if (iit->text(2) != ttfont
+			    || iit->text(3).toInt() != fontSpecialModule->scaleSpecialTypewriterSB->value()
+			    || iit->checkState(4) != fontSpecialModule->fontSpecialTypewriterOsfCB->checkState()
+			    || iit->text(5) != fontSpecialModule->fontspecTypewriterSpecialLE->text()) {
+				changed = true;
+				break;
+			}
+		}
+	}
+	if (changed)
+		fontSpecialModule->applySpecialFontPB->setText(qt_("Mo&dify"));
+	else
+		fontSpecialModule->applySpecialFontPB->setText(qt_("A&dd"));
+
+	fontSpecialModule->applySpecialFontPB->setEnabled(changed);
+}
+
+
+void GuiDocument::addSpecialFont()
+{
+	QString const scope = fontSpecialModule->specialFontScopeCO->getData(
+				fontSpecialModule->specialFontScopeCO->currentIndex());
+	bool const is_script = fontSpecialModule->specialFontScopeCO->getCategory(
+				fontSpecialModule->specialFontScopeCO->currentIndex()) == qt_("Scripts");
+	QString const rmfont = fontSpecialModule->fontsRomanSpecialCO->getData(
+				fontSpecialModule->fontsRomanSpecialCO->currentIndex());
+	QString const sffont = fontSpecialModule->fontsSansSpecialCO->getData(
+				fontSpecialModule->fontsSansSpecialCO->currentIndex());
+	QString const ttfont = fontSpecialModule->fontsTypewriterSpecialCO->getData(
+				fontSpecialModule->fontsTypewriterSpecialCO->currentIndex());
+	bool const rmosf = fontSpecialModule->fontSpecialRomanOsfCB->isChecked();
+	bool const sfosf = fontSpecialModule->fontSpecialSansOsfCB->isChecked();
+	bool const ttosf = fontSpecialModule->fontSpecialTypewriterOsfCB->isChecked();
+	int const sfscale = fontSpecialModule->scaleSpecialSansSB->value();
+	int const ttscale = fontSpecialModule->scaleSpecialTypewriterSB->value();
+	QString const rmopts = fontSpecialModule->fontspecRomanSpecialLE->text();
+	QString const sfopts = fontSpecialModule->fontspecSansSpecialLE->text();
+	QString const ttopts = fontSpecialModule->fontspecTypewriterSpecialLE->text();
+	QList<QTreeWidgetItem *> specialLangFontItems;
+	QList<QTreeWidgetItem *> specialScriptFontItems;
+	QString const scope_gui = fontSpecialModule->specialFontScopeCO->currentText();
+	QList<QTreeWidgetItem *> items = is_script
+			? fontSpecialModule->scriptFontsTW->findItems(scope_gui, Qt::MatchExactly)
+			: fontSpecialModule->langFontsTW->findItems(scope_gui, Qt::MatchExactly);
+	if (rmfont == "default") {
+		for (auto const & iit : items) {
+			if (iit->data(1, Qt::UserRole).toString() == "rm") {
+				if (is_script)
+					fontSpecialModule->scriptFontsTW->takeTopLevelItem(
+								fontSpecialModule->scriptFontsTW->indexOfTopLevelItem(iit));
+				else
+					fontSpecialModule->langFontsTW->takeTopLevelItem(
+								fontSpecialModule->langFontsTW->indexOfTopLevelItem(iit));
+				break;
+			}
+		}
+	} else {
+		QTreeWidgetItem * item = is_script ? new QTreeWidgetItem(fontSpecialModule->scriptFontsTW)
+						   : new QTreeWidgetItem(fontSpecialModule->langFontsTW);
+		for (auto const & iit : items) {
+			if (iit->data(1, Qt::UserRole).toString() == "rm") {
+				item = iit;
+				break;
+			}
+		}
+		item->setText(0, fontSpecialModule->specialFontScopeCO->currentText());
+		item->setData(0, Qt::UserRole, scope);
+		item->setText(1, qt_("Roman"));
+		item->setData(1, Qt::UserRole, "rm");
+		item->setText(2, rmfont);
+		// no scale here
+		if (rmosf)
+			item->setCheckState(4, Qt::Checked);
+		else
+			item->setCheckState(4, Qt::Unchecked);
+		item->setText(5, rmopts);
+		if (is_script)
+			specialScriptFontItems.append(item);
+		else
+			specialLangFontItems.append(item);
+	}
+	if (sffont == "default") {
+		for (auto const & iit : items) {
+			if (iit->data(1, Qt::UserRole).toString() == "sf") {
+				if (is_script)
+					fontSpecialModule->scriptFontsTW->takeTopLevelItem(
+								fontSpecialModule->scriptFontsTW->indexOfTopLevelItem(iit));
+				else
+					fontSpecialModule->langFontsTW->takeTopLevelItem(
+								fontSpecialModule->langFontsTW->indexOfTopLevelItem(iit));
+				break;
+			}
+		}
+	} else {
+		QTreeWidgetItem * item = is_script ? new QTreeWidgetItem(fontSpecialModule->scriptFontsTW)
+						   : new QTreeWidgetItem(fontSpecialModule->langFontsTW);
+
+		for (auto const & iit : items) {
+			if (iit->data(1, Qt::UserRole).toString() == "sf") {
+				item = iit;
+				break;
+			}
+		}item->setText(0, fontSpecialModule->specialFontScopeCO->currentText());
+		item->setData(0, Qt::UserRole, scope);
+		item->setText(1, qt_("Sans Serif"));
+		item->setData(1, Qt::UserRole, "sf");
+		item->setText(2, sffont);
+		QString sfscl;
+		sfscl.setNum(sfscale);
+		item->setText(3, sfscl);
+		if (sfosf)
+			item->setCheckState(4, Qt::Checked);
+		else
+			item->setCheckState(4, Qt::Unchecked);
+		item->setText(5, sfopts);
+		if (is_script)
+			specialScriptFontItems.append(item);
+		else
+			specialLangFontItems.append(item);
+	}
+	if (ttfont == "default") {
+		for (auto const & iit : items) {
+			if (iit->data(1, Qt::UserRole).toString() == "tt") {
+				if (is_script)
+					fontSpecialModule->scriptFontsTW->takeTopLevelItem(
+								fontSpecialModule->scriptFontsTW->indexOfTopLevelItem(iit));
+				else
+					fontSpecialModule->langFontsTW->takeTopLevelItem(
+								fontSpecialModule->langFontsTW->indexOfTopLevelItem(iit));
+				break;
+			}
+		}
+	} else {
+		QTreeWidgetItem * item = is_script ? new QTreeWidgetItem(fontSpecialModule->scriptFontsTW)
+						   : new QTreeWidgetItem(fontSpecialModule->langFontsTW);
+		for (auto const & iit : items) {
+			if (iit->data(1, Qt::UserRole).toString() == "tt") {
+				item = iit;
+				break;
+			}
+		}
+		item->setText(0, fontSpecialModule->specialFontScopeCO->currentText());
+		item->setData(0, Qt::UserRole, scope);
+		item->setText(1, qt_("Typewriter"));
+		item->setData(1, Qt::UserRole, "tt");
+		item->setText(2, ttfont);
+		QString ttscl;
+		ttscl.setNum(ttscale);
+		item->setText(3, ttscl);
+		if (ttosf)
+			item->setCheckState(4, Qt::Checked);
+		else
+			item->setCheckState(4, Qt::Unchecked);
+		item->setText(5, ttopts);
+		if (is_script)
+			specialScriptFontItems.append(item);
+		else
+			specialLangFontItems.append(item);
+	}
+	fontSpecialModule->langFontsTW->addTopLevelItems(specialLangFontItems);
+	fontSpecialModule->scriptFontsTW->addTopLevelItems(specialScriptFontItems);
+	change_adaptor();
+}
+
+
+void GuiDocument::resetSpecialFont()
+{
+	fontSpecialModule->fontsRomanSpecialCO->set("default");
+	fontSpecialModule->fontsSansSpecialCO->set("default");
+	fontSpecialModule->fontsTypewriterSpecialCO->set("default");
+	fontSpecialModule->fontSpecialRomanOsfCB->setChecked(false);
+	fontSpecialModule->fontSpecialSansOsfCB->setChecked(false);
+	fontSpecialModule->fontSpecialTypewriterOsfCB->setChecked(false);
+	fontSpecialModule->scaleSpecialSansSB->setValue(100);
+	fontSpecialModule->scaleSpecialTypewriterSB->setValue(100);
+	fontSpecialModule->fontspecRomanSpecialLE->clear();
+	fontSpecialModule->fontspecSansSpecialLE->clear();
+	fontSpecialModule->fontspecTypewriterSpecialLE->clear();
+}
+
+void GuiDocument::scriptFontSelectionChanged()
+{
+	QList<QTreeWidgetItem *> selections = fontSpecialModule->scriptFontsTW->selectedItems();
+	if (selections.isEmpty())
+		return;
+
+	updateSpecialFontsFromSelection(selections.first(), true);
+
+	QList<QTreeWidgetItem *> langselections = fontSpecialModule->langFontsTW->selectedItems();
+	if (langselections.isEmpty())
+		return;
+	QTreeWidgetItem * lsel = langselections.first();
+	if (lsel)
+		lsel->setSelected(false);
+}
+
+
+void GuiDocument::langFontSelectionChanged()
+{
+	QList<QTreeWidgetItem *> selections = fontSpecialModule->langFontsTW->selectedItems();
+	if (selections.isEmpty())
+		return;
+
+	updateSpecialFontsFromSelection(selections.first());
+
+	QList<QTreeWidgetItem *> scriptselections = fontSpecialModule->scriptFontsTW->selectedItems();
+	if (scriptselections.isEmpty())
+		return;
+	QTreeWidgetItem * ssel = scriptselections.first();
+	if (ssel)
+		ssel->setSelected(false);
+}
+
+
+void GuiDocument::updateSpecialFontsFromSelection(QTreeWidgetItem * sel, bool const script, bool const embedded)
+{
+	if (!sel)
+		return;
+
+	QString const lname = sel->data(0, Qt::UserRole).toString();
+	QString const fam = sel->data(1, Qt::UserRole).toString();
+	QString const font = sel->text(2);
+	QString const scale = sel->text(3);
+	bool const osf = sel->checkState(4) == Qt::Checked;
+	QString const opts = sel->text(5);
+	fontSpecialModule->specialFontScopeCO->set(lname, true);
+	if (fam == "rm") {
+		bool foundfont = fontSpecialModule->fontsRomanSpecialCO->set(font, false);
+		if (!foundfont) {
+			fontSpecialModule->fontsRomanSpecialCO->addItemSort(font, font + qt_(" (not installed)"),
+							     qt_("Uninstalled used fonts"),
+							     qt_("This font is not installed and won't be used in output"),
+							     false, false, false, true);
+			fontSpecialModule->fontsRomanSpecialCO->set(font);
+		}
+		fontSpecialModule->fontSpecialRomanOsfCB->setChecked(osf);
+		fontSpecialModule->fontspecRomanSpecialLE->setText(opts);
+		QList<QTreeWidgetItem *> others = script ? fontSpecialModule->scriptFontsTW->findItems(lname, Qt::MatchExactly)
+							 : fontSpecialModule->langFontsTW->findItems(lname, Qt::MatchExactly);
+		for (int i = 0; i < others.size(); ++i) {
+			if (embedded || others.at(i)->data(1, Qt::UserRole).toString() == "rm")
+				continue;
+			updateSpecialFontsFromSelection(others.at(i), script, true);
+		}
+	} else if (fam == "sf") {
+		bool foundfont = fontSpecialModule->fontsSansSpecialCO->set(font, false);
+		if (!foundfont) {
+			fontSpecialModule->fontsSansSpecialCO->addItemSort(font, font + qt_(" (not installed)"),
+							     qt_("Uninstalled used fonts"),
+							     qt_("This font is not installed and won't be used in output"),
+							     false, false, false, true);
+			fontSpecialModule->fontsSansSpecialCO->set(font);
+		}
+		fontSpecialModule->fontSpecialSansOsfCB->setChecked(osf);
+		fontSpecialModule->fontspecSansSpecialLE->setText(opts);
+		if (!scale.isEmpty())
+			fontSpecialModule->scaleSpecialSansSB->setValue(scale.toInt());
+		QList<QTreeWidgetItem *> others = script ? fontSpecialModule->scriptFontsTW->findItems(lname, Qt::MatchExactly)
+							 : fontSpecialModule->langFontsTW->findItems(lname, Qt::MatchExactly);
+		for (int i = 0; i < others.size(); ++i) {
+			if (embedded || others.at(i)->data(1, Qt::UserRole).toString() == "sf")
+				continue;
+			updateSpecialFontsFromSelection(others.at(i), script, true);
+		}
+	} else if (fam == "tt") {
+		bool foundfont = fontSpecialModule->fontsTypewriterSpecialCO->set(font, false);
+		if (!foundfont) {
+			fontSpecialModule->fontsTypewriterSpecialCO->addItemSort(font, font + qt_(" (not installed)"),
+							     qt_("Uninstalled used fonts"),
+							     qt_("This font is not installed and won't be used in output"),
+							     false, false, false, true);
+			fontSpecialModule->fontsTypewriterSpecialCO->set(font);
+		}
+		fontSpecialModule->fontSpecialTypewriterOsfCB->setChecked(osf);
+		fontSpecialModule->fontspecTypewriterSpecialLE->setText(opts);
+		if (!scale.isEmpty())
+			fontSpecialModule->scaleSpecialTypewriterSB->setValue(scale.toInt());
+		QList<QTreeWidgetItem *> others = script ? fontSpecialModule->scriptFontsTW->findItems(lname, Qt::MatchExactly)
+							 : fontSpecialModule->langFontsTW->findItems(lname, Qt::MatchExactly);
+		for (int i = 0; i < others.size(); ++i) {
+			if (embedded || others.at(i)->data(1, Qt::UserRole).toString() == "tt")
+				continue;
+			updateSpecialFontsFromSelection(others.at(i), script, true);
+		}
+	}
+}
+
+
 void GuiDocument::updateLanguageOptions()
 {
 	langModule->languageOptionsTW->clear();
@@ -2864,10 +3254,16 @@ void GuiDocument::updateFontlist()
 	fontModule->fontsRomanCO->resetFilter();
 	fontModule->fontsSansCO->resetFilter();
 	fontModule->fontsTypewriterCO->resetFilter();
+	fontSpecialModule->fontsRomanSpecialCO->resetFilter();
+	fontSpecialModule->fontsSansSpecialCO->resetFilter();
+	fontSpecialModule->fontsTypewriterSpecialCO->resetFilter();
 	fontModule->fontsRomanCO->clear();
 	fontModule->fontsSansCO->clear();
 	fontModule->fontsTypewriterCO->clear();
 	fontModule->fontsMathCO->clear();
+	fontSpecialModule->fontsRomanSpecialCO->clear();
+	fontSpecialModule->fontsSansSpecialCO->clear();
+	fontSpecialModule->fontsTypewriterSpecialCO->clear();
 
 	// With fontspec (XeTeX, LuaTeX), we have access to all system fonts, but not the LaTeX fonts
 	if (fontModule->osFontsCB->isChecked()) {
@@ -2879,6 +3275,15 @@ void GuiDocument::updateFontlist()
 						     false, false, false, true, true);
 		fontModule->fontsTypewriterCO->addItemSort(QString("default"), qt_("Default"),
 							   QString(), qt_("Default font (as set by class)"),
+							   false, false, false, true, true);
+		fontSpecialModule->fontsRomanSpecialCO->addItemSort(QString("default"), qt_("Default"),
+						      QString(), qt_("Default font (main font)"),
+						      false, false, false, true, true);
+		fontSpecialModule->fontsSansSpecialCO->addItemSort(QString("default"), qt_("Default"),
+						     QString(), qt_("Default font (main font)"),
+						     false, false, false, true, true);
+		fontSpecialModule->fontsTypewriterSpecialCO->addItemSort(QString("default"), qt_("Default"),
+							   QString(), qt_("Default font (main font)"),
 							   false, false, false, true, true);
 		QString unimath = qt_("Non-TeX Fonts Default");
 		if (!LaTeXFeatures::isAvailable("unicode-math"))
@@ -2900,6 +3305,15 @@ void GuiDocument::updateFontlist()
 							     QString(), QString(),
 							     false, false, false, true, true);
 			fontModule->fontsTypewriterCO->addItemSort(family, family,
+								   QString(), QString(),
+								   false, false, false, true, true);
+			fontSpecialModule->fontsRomanSpecialCO->addItemSort(family, family,
+							      QString(), QString(),
+							      false, false, false, true, true);
+			fontSpecialModule->fontsSansSpecialCO->addItemSort(family, family,
+							     QString(), QString(),
+							     false, false, false, true, true);
+			fontSpecialModule->fontsTypewriterSpecialCO->addItemSort(family, family,
 								   QString(), QString(),
 								   false, false, false, true, true);
 		}
@@ -4133,6 +4547,86 @@ void GuiDocument::applyView()
 		bp_.fontsize =
 			fromqstr(fontModule->fontsizeCO->currentText());
 
+	// Additional fonts
+	bp_.special_fonts_roman.clear();
+	bp_.special_fonts_sans.clear();
+	bp_.special_fonts_typewriter.clear();
+	bp_.special_fonts_roman_osf.clear();
+	bp_.special_fonts_roman_opts.clear();
+	bp_.special_fonts_sans_osf.clear();
+	bp_.special_fonts_sans_scale.clear();
+	bp_.special_fonts_sans_opts.clear();
+	bp_.special_fonts_typewriter_osf.clear();
+	bp_.special_fonts_typewriter_scale.clear();
+	bp_.special_fonts_typewriter_opts.clear();
+	// Script fonts are more general, hence rank them first
+	QTreeWidgetItemIterator twi(fontSpecialModule->scriptFontsTW);
+	while (*twi) {
+		string const lname = fromqstr((*twi)->data(0, Qt::UserRole).toString());
+		string const fam = fromqstr((*twi)->data(1, Qt::UserRole).toString());
+		string const font = fromqstr((*twi)->text(2));
+		string const scale = fromqstr((*twi)->text(3));
+		bool const osf = (*twi)->checkState(4) == Qt::Checked;
+		string const opts = fromqstr((*twi)->text(5));
+		if (fam == "rm") {
+			bp_.special_fonts_roman[lname] = font;
+			if (osf)
+				bp_.special_fonts_roman_osf[lname] = osf;
+			if (!opts.empty())
+				bp_.special_fonts_roman_opts[lname] = opts;
+		} else if (fam == "sf") {
+			bp_.special_fonts_sans[lname] = font;
+			if (osf)
+				bp_.special_fonts_sans_osf[lname] = osf;
+			if (!scale.empty())
+				bp_.special_fonts_sans_scale[lname] = convert<int>(scale);
+			if (!opts.empty())
+				bp_.special_fonts_sans_opts[lname] = opts;
+		} else if (fam == "tt") {
+			bp_.special_fonts_typewriter[lname] = font;
+			if (osf)
+				bp_.special_fonts_typewriter_osf[lname] = osf;
+			if (!scale.empty())
+				bp_.special_fonts_typewriter_scale[lname] = convert<int>(scale);
+			if (!opts.empty())
+				bp_.special_fonts_typewriter_opts[lname] = opts;
+		}
+		++twi;
+	}
+	twi = QTreeWidgetItemIterator(fontSpecialModule->langFontsTW);
+	while (*twi) {
+		string const lname = fromqstr((*twi)->data(0, Qt::UserRole).toString());
+		string const fam = fromqstr((*twi)->data(1, Qt::UserRole).toString());
+		string const font = fromqstr((*twi)->text(2));
+		string const scale = fromqstr((*twi)->text(3));
+		bool const osf = (*twi)->checkState(4) == Qt::Checked;
+		string const opts = fromqstr((*twi)->text(5));
+		if (fam == "rm") {
+			bp_.special_fonts_roman[lname] = font;
+			if (osf)
+				bp_.special_fonts_roman_osf[lname] = osf;
+			if (!opts.empty())
+				bp_.special_fonts_roman_opts[lname] = opts;
+		} else if (fam == "sf") {
+			bp_.special_fonts_sans[lname] = font;
+			if (osf)
+				bp_.special_fonts_sans_osf[lname] = osf;
+			if (!scale.empty())
+				bp_.special_fonts_sans_scale[lname] = convert<int>(scale);
+			if (!opts.empty())
+				bp_.special_fonts_sans_opts[lname] = opts;
+		} else if (fam == "tt") {
+			bp_.special_fonts_typewriter[lname] = font;
+			if (osf)
+				bp_.special_fonts_typewriter_osf[lname] = osf;
+			if (!scale.empty())
+				bp_.special_fonts_typewriter_scale[lname] = convert<int>(scale);
+			if (!opts.empty())
+				bp_.special_fonts_typewriter_opts[lname] = opts;
+		}
+		++twi;
+	}
+
 	// paper
 	bp_.papersize = PAPER_SIZE(
 		pageLayoutModule->papersizeCO->currentIndex());
@@ -4736,6 +5230,141 @@ void GuiDocument::paramsToDialog()
 	// LaTeX input encoding
 	// Set after fonts because non-tex fonts override "\inputencoding".
 	inputencodingToDialog();
+
+	// Additional fonts
+	// show or hide additional fonts
+	docPS->showPanel("Additional Fonts", bp_.useNonTeXFonts);
+	if (bp_.useNonTeXFonts)
+		docPS->renamePanelGui("Fonts", N_("Main Fonts"));
+	else
+		docPS->renamePanelGui("Fonts", N_("Fonts"));
+	fontSpecialModule->langFontsTW->clear();
+	fontSpecialModule->scriptFontsTW->clear();
+	QList<QTreeWidgetItem *> specialLangFontItems;
+	QList<QTreeWidgetItem *> specialScriptFontItems;
+	for (auto const & it : bp_.special_fonts_roman) {
+		QString const scname = toqstr(it.first);
+		if (scname.isLower()) {
+			QTreeWidgetItem * item = new QTreeWidgetItem(fontSpecialModule->langFontsTW);
+			Language const * l = languages.getLanguage(it.first);
+			if (l == nullptr)
+				continue;
+			item->setText(0, qt_(l->display()));
+			item->setData(0, Qt::UserRole, scname);
+			item->setText(1, qt_("Roman"));
+			item->setData(1, Qt::UserRole, "rm");
+			item->setText(2, toqstr(it.second));
+			// no scale here
+			if (auto res = bp_.special_fonts_roman_osf.find(it.first); res != bp_.special_fonts_roman_osf.end()
+			    && res->second)
+				item->setCheckState(4, Qt::Checked);
+			if (auto res = bp_.special_fonts_roman_opts.find(it.first); res != bp_.special_fonts_roman_opts.end()
+					&& !res->second.empty())
+				item->setText(5, toqstr(res->second));
+			specialLangFontItems.append(item);
+		} else {
+			QTreeWidgetItem * item = new QTreeWidgetItem(fontSpecialModule->scriptFontsTW);
+			item->setText(0, qt_(it.first));
+			item->setData(0, Qt::UserRole, toqstr(it.first));
+			item->setText(1, qt_("Roman"));
+			item->setData(1, Qt::UserRole, "rm");
+			item->setText(2, toqstr(it.second));
+			// no scale here
+			if (auto res = bp_.special_fonts_roman_osf.find(it.first); res != bp_.special_fonts_roman_osf.end()
+			    && res->second)
+				item->setCheckState(4, Qt::Checked);
+			if (auto res = bp_.special_fonts_roman_opts.find(it.first); res != bp_.special_fonts_roman_opts.end()
+					&& !res->second.empty())
+				item->setText(5, toqstr(res->second));
+			specialScriptFontItems.append(item);
+		}
+	}
+	for (auto const & it : bp_.special_fonts_sans) {
+		QString const scname = toqstr(it.first);
+		if (scname.isLower()) {
+			QTreeWidgetItem * item = new QTreeWidgetItem(fontSpecialModule->langFontsTW);
+			Language const * l = languages.getLanguage(it.first);
+			if (l == nullptr)
+				continue;
+			item->setText(0, qt_(l->display()));
+			item->setData(0, Qt::UserRole, scname);
+			item->setText(1, qt_("Sans Serif"));
+			item->setData(1, Qt::UserRole, "sf");
+			item->setText(2, toqstr(it.second));
+			if (auto res = bp_.special_fonts_sans_scale.find(it.first); res != bp_.special_fonts_sans_scale.end()
+					&& res->second != 100)
+				item->setText(3, toqstr(res->second));
+			if (auto res = bp_.special_fonts_sans_osf.find(it.first); res != bp_.special_fonts_sans_osf.end()
+			    && res->second)
+				item->setCheckState(4, Qt::Checked);
+			if (auto res = bp_.special_fonts_sans_opts.find(it.first); res != bp_.special_fonts_sans_opts.end()
+					&& !res->second.empty())
+				item->setText(5, toqstr(res->second));
+			specialLangFontItems.append(item);
+		} else {
+			QTreeWidgetItem * item = new QTreeWidgetItem(fontSpecialModule->scriptFontsTW);
+			item->setText(0, qt_(it.first));
+			item->setData(0, Qt::UserRole, toqstr(it.first));
+			item->setText(1, qt_("Sans Serif"));
+			item->setData(1, Qt::UserRole, "sf");
+			item->setText(2, toqstr(it.second));
+			if (auto res = bp_.special_fonts_sans_scale.find(it.first); res != bp_.special_fonts_sans_scale.end()
+					&& res->second != 100)
+				item->setText(3, toqstr(res->second));
+			if (auto res = bp_.special_fonts_sans_osf.find(it.first); res != bp_.special_fonts_sans_osf.end()
+			    && res->second)
+				item->setCheckState(4, Qt::Checked);
+			if (auto res = bp_.special_fonts_sans_opts.find(it.first); res != bp_.special_fonts_sans_opts.end()
+					&& !res->second.empty())
+				item->setText(5, toqstr(res->second));
+			specialScriptFontItems.append(item);
+		}
+	}
+	for (auto const & it : bp_.special_fonts_typewriter) {
+		QString const scname = toqstr(it.first);
+		if (scname.isLower()) {
+			QTreeWidgetItem * item = new QTreeWidgetItem(fontSpecialModule->langFontsTW);
+			Language const * l = languages.getLanguage(it.first);
+			if (l == nullptr)
+				continue;
+			item->setText(0, qt_(l->display()));
+			item->setData(0, Qt::UserRole, scname);
+			item->setText(1, qt_("Typewriter"));
+			item->setData(1, Qt::UserRole, "sf");
+			item->setText(2, toqstr(it.second));
+			if (auto res = bp_.special_fonts_typewriter_scale.find(it.first); res != bp_.special_fonts_typewriter_scale.end()
+					&& res->second != 100)
+				item->setText(3, toqstr(res->second));
+			if (auto res = bp_.special_fonts_typewriter_osf.find(it.first); res != bp_.special_fonts_typewriter_osf.end()
+			    && res->second)
+				item->setCheckState(4, Qt::Checked);
+			if (auto res = bp_.special_fonts_typewriter_opts.find(it.first); res != bp_.special_fonts_typewriter_opts.end()
+					&& !res->second.empty())
+				item->setText(5, toqstr(res->second));
+			specialLangFontItems.append(item);
+		} else {
+			QTreeWidgetItem * item = new QTreeWidgetItem(fontSpecialModule->scriptFontsTW);
+			item->setText(0, qt_(it.first));
+			item->setData(0, Qt::UserRole, toqstr(it.first));
+			item->setText(1, qt_("Typewriter"));
+			item->setData(1, Qt::UserRole, "tt");
+			item->setText(2, toqstr(it.second));
+			if (auto res = bp_.special_fonts_typewriter_scale.find(it.first); res != bp_.special_fonts_typewriter_scale.end()
+					&& res->second != 100)
+				item->setText(3, toqstr(res->second));
+			if (auto res = bp_.special_fonts_typewriter_osf.find(it.first); res != bp_.special_fonts_typewriter_osf.end()
+			    && res->second)
+				item->setCheckState(4, Qt::Checked);
+			if (auto res = bp_.special_fonts_typewriter_opts.find(it.first); res != bp_.special_fonts_typewriter_opts.end()
+					&& !res->second.empty())
+				item->setText(5, toqstr(res->second));
+			specialScriptFontItems.append(item);
+		}
+	}
+	fontSpecialModule->langFontsTW->addTopLevelItems(specialLangFontItems);
+	fontSpecialModule->scriptFontsTW->addTopLevelItems(specialScriptFontItems);
+
+	setSpecialFontButtons();
 
 	// Formats
 	// This must be set _after_ fonts since updateDefaultFormat()

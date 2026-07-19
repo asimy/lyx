@@ -155,6 +155,7 @@ bool Language::readLanguage(Lexer & lex)
 		LA_INTERNAL_ENC,
 		LA_LANG_CODE,
 		LA_LANG_VARIETY,
+		LA_OPENTYPE_SCRIPT,
 		LA_POLYGLOSSIANAME,
 		LA_POLYGLOSSIAOPTS,
 		LA_PREFERTULANGPACK,
@@ -192,6 +193,7 @@ bool Language::readLanguage(Lexer & lex)
 		{ "internalencoding",     LA_INTERNAL_ENC },
 		{ "langcode",             LA_LANG_CODE },
 		{ "langvariety",          LA_LANG_VARIETY },
+		{ "opentypescript",       LA_OPENTYPE_SCRIPT },
 		{ "polyglossianame",      LA_POLYGLOSSIANAME },
 		{ "polyglossiaopts",      LA_POLYGLOSSIAOPTS },
 		{ "postbabelpreamble",    LA_POSTBABELPREAMBLE },
@@ -247,6 +249,9 @@ bool Language::readLanguage(Lexer & lex)
 			break;
 		case LA_POLYGLOSSIAOPTS:
 			lex >> polyglossia_opts_;
+			break;
+		case LA_OPENTYPE_SCRIPT:
+			lex >> opentype_script_;
 			break;
 		case LA_PREFERTULANGPACK:
 			lex >> prefer_TU_lang_pack_;
@@ -344,6 +349,7 @@ bool Language::read(Lexer & lex, std::string const lang)
 	encoding_ = nullptr;
 	internal_enc_ = false;
 	rightToLeft_ = false;
+	opentype_script_ = "Latin";
 
 	LYXERR(Debug::INFO, "Reading language " << lang_);
 	if (!readLanguage(lex)) {
@@ -629,6 +635,16 @@ Language const * Languages::getLanguage(string const & language) const
 		return ignore_language;
 	const_iterator it = languagelist_.find(language);
 	return it == languagelist_.end() ? reset_language : &it->second;
+}
+
+
+set<string> Languages::getOpenTypeScripts()
+{
+	set<string> res;
+	for (auto const & l : languagelist_)
+		res.insert(l.second.openTypeScript());
+
+	return res;
 }
 
 

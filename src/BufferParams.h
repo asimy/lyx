@@ -304,6 +304,12 @@ public:
 	std::string fonts_math[2];
 	/// the math font
 	std::string const & fontsMath() const { return fonts_math[useNonTeXFonts]; }
+	/// language/script-specific Roman fonts
+	std::map<std::string, std::string> special_fonts_roman;
+	/// language/script-specific Sans fonts
+	std::map<std::string, std::string> special_fonts_sans;
+	/// language/script-specific tt fonts
+	std::map<std::string, std::string> special_fonts_typewriter;
 	/// the default family (rm, sf, tt)
 	std::string fonts_default_family;
 	/// use the fonts of the OS (OpenType, True Type) directly
@@ -316,6 +322,12 @@ public:
 	bool fonts_sans_osf;
 	/// use Old Style Figures (tt)
 	bool fonts_typewriter_osf;
+	/// language/script-specific Roman fonts
+	std::map<std::string, bool> special_fonts_roman_osf;
+	/// language/script-specific Sans fonts
+	std::map<std::string, bool> special_fonts_sans_osf;
+	/// language/script-specific tt fonts
+	std::map<std::string, bool> special_fonts_typewriter_osf;
 	/// the options for the roman font
 	std::string font_roman_opts;
 	/// the scale factor of the sf font: [0] for TeX fonts, [1] for non-TeX fonts
@@ -330,6 +342,16 @@ public:
 	int fontsTypewriterScale() const { return fonts_typewriter_scale[useNonTeXFonts]; }
 	// the options for the typewriter font
 	std::string font_typewriter_opts;
+	/// language/script-specific Roman fonts
+	std::map<std::string, std::string> special_fonts_roman_opts;
+	/// language/script-specific Sans fonts
+	std::map<std::string, std::string> special_fonts_sans_opts;
+	/// language/script-specific tt fonts
+	std::map<std::string, std::string> special_fonts_typewriter_opts;
+	/// language/script-specific Sans fonts
+	std::map<std::string, int> special_fonts_sans_scale;
+	/// language/script-specific tt fonts
+	std::map<std::string, int> special_fonts_typewriter_scale;
 	/// the font used by the CJK command
 	std::string fonts_cjk;
 	/// use LaTeX microtype package

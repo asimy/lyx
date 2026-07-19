@@ -966,6 +966,14 @@ int Buffer::readHeader(Lexer & lex)
 	params().font_roman_opts.erase();
 	params().font_sans_opts.erase();
 	params().font_typewriter_opts.erase();
+	params().special_fonts_roman.clear();
+	params().special_fonts_sans.clear();
+	params().special_fonts_typewriter.clear();
+	params().special_fonts_roman_opts.clear();
+	params().special_fonts_sans_opts.clear();
+	params().special_fonts_typewriter_opts.clear();
+	params().special_fonts_sans_scale.clear();
+	params().special_fonts_typewriter_scale.clear();
 	params().fonts_cjk.erase();
 	params().listings_params.clear();
 	params().clearLayoutModules();

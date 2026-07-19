@@ -52,6 +52,8 @@ public:
 	///
 	QString getData(int row) const;
 	///
+	QString getCategory(int row) const;
+	///
 	void setTooltipTemplate(QString const & tooltip,
 						    QString const & unavail = QString());
 

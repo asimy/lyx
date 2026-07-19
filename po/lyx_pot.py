@@ -550,6 +550,7 @@ def languages_l10n(input_files, output, base):
     GuiName = re.compile(r'^[^#]*GuiName\s+(.*)', re.IGNORECASE)
     MenuString = re.compile(r'^[^#]*MenuString\S*\s+(.*\S)\s*$', re.IGNORECASE)
     Tooltip = re.compile(r'^\s*Tooltip\S*\s+(.*\S)\s*$', re.IGNORECASE)
+    OpenTypeScript = re.compile(r'^[^#]*OpenTypeScript\s+(.*)', re.IGNORECASE)
 
     for src in input_files:
         descStartLine = -1
@@ -568,6 +569,11 @@ def languages_l10n(input_files, output, base):
                 writeString(out, src, base, lineno, string)
                 continue
             res = Tooltip.search(line)
+            if res != None:
+                string = res.group(1)
+                writeString(out, src, base, lineno, string)
+                continue
+            res = OpenTypeScript.search(line)
             if res != None:
                 string = res.group(1)
                 writeString(out, src, base, lineno, string)

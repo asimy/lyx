@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>FontSpecialUi</class>
+ <widget class="QWidget" name="FontSpecialUi">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>565</width>
+    <height>561</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>FontSpecialUi</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout_4">
+   <item row="0" column="0">
+    <widget class="QGroupBox" name="SpecialFontGB">
+     <property name="title">
+      <string>Setup</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="fontsRomanLA">
+        <property name="text">
+         <string>&amp;Roman:</string>
+        </property>
+        <property name="buddy">
+         <cstring>fontsRomanSpecialCO</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_8">
+        <item>
+         <widget class="lyx::frontend::CategorizedCombo" name="fontsRomanSpecialCO">
+          <property name="toolTip">
+           <string>Select the roman (serif) typeface. To filter the list of fonts, just start typing while the list is expanded.</string>
+          </property>
+          <property name="inputMethodHints">
+           <set>Qt::ImhDigitsOnly|Qt::ImhLatinOnly</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_4">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_9">
+        <item>
+         <widget class="QCheckBox" name="fontSpecialRomanOsfCB">
+          <property name="toolTip">
+           <string>Use old style instead of lining figures</string>
+          </property>
+          <property name="text">
+           <string>Use &amp;old style figures</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_7">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Fixed</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_5">
+          <item>
+           <widget class="QLabel" name="fontspecRomanLA">
+            <property name="text">
+             <string>Options:</string>
+            </property>
+            <property name="buddy">
+             <cstring>fontspecRomanSpecialLE</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="fontspecRomanSpecialLE">
+            <property name="toolTip">
+             <string>Here you can insert additional options (as provided by the font package)</string>
+            </property>
+            <property name="inputMethodHints">
+             <set>Qt::ImhPreferLatin</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="fontsSansLA">
+        <property name="text">
+         <string>&amp;Sans Serif:</string>
+        </property>
+        <property name="buddy">
+         <cstring>fontsSansSpecialCO</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_6">
+        <item>
+         <widget class="lyx::frontend::CategorizedCombo" name="fontsSansSpecialCO">
+          <property name="toolTip">
+           <string>Select the Sans Serif (grotesque) typeface. To filter the list of fonts, just start typing while the list is expanded.</string>
+          </property>
+          <property name="inputMethodHints">
+           <set>Qt::ImhDigitsOnly|Qt::ImhLatinOnly</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_2">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="scaleSpecialSansLA">
+          <property name="text">
+           <string>S&amp;cale (%):</string>
+          </property>
+          <property name="buddy">
+           <cstring>scaleSpecialSansSB</cstring>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSpinBox" name="scaleSpecialSansSB">
+          <property name="toolTip">
+           <string>Scale the Sans Serif font to match the base font's dimensions</string>
+          </property>
+          <property name="minimum">
+           <number>10</number>
+          </property>
+          <property name="maximum">
+           <number>200</number>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="3" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_10">
+        <item>
+         <widget class="QCheckBox" name="fontSpecialSansOsfCB">
+          <property name="toolTip">
+           <string>Use old style instead of lining figures</string>
+          </property>
+          <property name="text">
+           <string>Use old st&amp;yle figures</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_5">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Fixed</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_3">
+          <item>
+           <widget class="QLabel" name="fontspecSansLA">
+            <property name="text">
+             <string>Options:</string>
+            </property>
+            <property name="buddy">
+             <cstring>fontspecSansSpecialLE</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="fontspecSansSpecialLE">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="toolTip">
+             <string>Here you can insert additional options (as provided by the font package)</string>
+            </property>
+            <property name="inputMethodHints">
+             <set>Qt::ImhPreferLatin</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="fontsTypewriterLA">
+        <property name="text">
+         <string>&amp;Typewriter:</string>
+        </property>
+        <property name="buddy">
+         <cstring>fontsTypewriterSpecialCO</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_7">
+        <item>
+         <widget class="lyx::frontend::CategorizedCombo" name="fontsTypewriterSpecialCO">
+          <property name="toolTip">
+           <string>Select the typewriter (monospaced) typeface. To filter the list of fonts, just start typing while the list is expanded.</string>
+          </property>
+          <property name="inputMethodHints">
+           <set>Qt::ImhDigitsOnly|Qt::ImhLatinOnly</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_3">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="scaleTypewriterLA">
+          <property name="text">
+           <string>Sc&amp;ale (%):</string>
+          </property>
+          <property name="buddy">
+           <cstring>scaleSpecialTypewriterSB</cstring>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSpinBox" name="scaleSpecialTypewriterSB">
+          <property name="toolTip">
+           <string>Scale the Typewriter font to match the base font's dimensions</string>
+          </property>
+          <property name="minimum">
+           <number>10</number>
+          </property>
+          <property name="maximum">
+           <number>200</number>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="5" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_11">
+        <item>
+         <widget class="QCheckBox" name="fontSpecialTypewriterOsfCB">
+          <property name="toolTip">
+           <string>Use old style instead of lining figures</string>
+          </property>
+          <property name="text">
+           <string>Use old style &amp;figures</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_6">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Fixed</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_4">
+          <item>
+           <widget class="QLabel" name="fontspecTypewriterLA">
+            <property name="text">
+             <string>Options:</string>
+            </property>
+            <property name="buddy">
+             <cstring>fontspecTypewriterSpecialLE</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="fontspecTypewriterSpecialLE">
+            <property name="toolTip">
+             <string>Here you can insert additional options (as provided by the font package)</string>
+            </property>
+            <property name="inputMethodHints">
+             <set>Qt::ImhPreferLatin</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+      <item row="6" column="0">
+       <widget class="QLabel" name="specialFontScopeLA">
+        <property name="text">
+         <string>Sco&amp;pe:</string>
+        </property>
+        <property name="buddy">
+         <cstring>specialFontScopeCO</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="6" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout">
+        <item>
+         <widget class="lyx::frontend::CategorizedCombo" name="specialFontScopeCO">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>Select the Sans Serif (grotesque) typeface. To filter the list of fonts, just start typing while the list is expanded.</string>
+          </property>
+          <property name="inputMethodHints">
+           <set>Qt::ImhDigitsOnly|Qt::ImhLatinOnly</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="applySpecialFontPB">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="text">
+           <string>A&amp;dd</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="resetSpecialFontPB">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="text">
+           <string>R&amp;eset</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QGroupBox" name="scriptFontsGB">
+     <property name="title">
+      <string>Script-specific fonts</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_2">
+      <item row="0" column="0">
+       <widget class="QTreeWidget" name="scriptFontsTW">
+        <column>
+         <property name="text">
+          <string>Script</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Family</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Font</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Scale</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>OSF</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Options</string>
+         </property>
+        </column>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QGroupBox" name="langFontsGB">
+     <property name="title">
+      <string>Language-specific fonts</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_3">
+      <item row="0" column="0">
+       <widget class="QTreeWidget" name="langFontsTW">
+        <column>
+         <property name="text">
+          <string>Language</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Family</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Font</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Scale</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>OSF</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Options</string>
+         </property>
+        </column>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>547</width>
+       <height>18</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <customwidgets>
+  <customwidget>
+   <class>lyx::frontend::CategorizedCombo</class>
+   <extends>QComboBox</extends>
+   <header>CategorizedCombo.h</header>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>fontsRomanSpecialCO</tabstop>
+  <tabstop>fontsSansSpecialCO</tabstop>
+  <tabstop>scaleSpecialSansSB</tabstop>
+  <tabstop>fontsTypewriterSpecialCO</tabstop>
+  <tabstop>scaleSpecialTypewriterSB</tabstop>
+ </tabstops>
+ <includes>
+  <include location="local">qt_i18n.h</include>
+ </includes>
+ <resources/>
+ <connections/>
+</ui>

@@ -24,6 +24,7 @@
 #include "ui_ChangeTrackingUi.h"
 #include "ui_DocumentUi.h"
 #include "ui_FontUi.h"
+#include "ui_FontSpecialUi.h"
 #include "ui_LanguageUi.h"
 #include "ui_LaTeXUi.h"
 #include "ui_ListingsSettingsUi.h"
@@ -165,6 +166,11 @@ private Q_SLOTS:
 	void encodingSwitched(int);
 	void inputencodingToDialog();
 	void mathFontChanged(int);
+	void addSpecialFont();
+	void resetSpecialFont();
+	void setSpecialFontButtons();
+	void scriptFontSelectionChanged();
+	void langFontSelectionChanged();
 	void branchesRename(docstring const &, docstring const &);
 	void allPackagesAuto();
 	void allPackagesAlways();
@@ -191,6 +197,7 @@ private:
 	UiWidget<Ui::TextLayoutUi> *textLayoutModule;
 	UiWidget<Ui::MasterChildUi> *masterChildModule;
 	FontModule *fontModule;
+	UiWidget<Ui::FontSpecialUi> *fontSpecialModule;
 	UiWidget<Ui::PageLayoutUi> *pageLayoutModule;
 	UiWidget<Ui::MarginsUi> *marginsModule;
 	UiWidget<Ui::LanguageUi> *langModule;
@@ -357,6 +364,9 @@ private:
 	void updateCustomColors();
 	///
 	bool checkColorUnique(QString const &);
+	///
+	void updateSpecialFontsFromSelection(QTreeWidgetItem *, bool const script = false,
+					     bool const embedded = false);
 	///
 	BufferParams bp_;
 	/// Store buffer filename for the case we switch with

@@ -13,6 +13,7 @@
 #       BabelOptFormat     <format of option specification>
 #	PolyglossiaName    <polyglossianame>
 #	PolyglossiaOpts    "<language-specific options>"
+#       OpenTypeScript     <string>
 #	PreferTULangPack   <string>
 #	XindyName          <xindyname>
 #	ActiveChars        <activated characters>
@@ -163,6 +164,8 @@
 # * PreferTULangPack might be used to define a language package that is used
 #   if this language is used alone and general language package setting is
 #   "auto", in TU encoding (i.e., with Xe- or LuaTeX).
+# * OpenTypeScript is the script used in language-specific OpenType font
+#   settings. Default is "Latin".
 #
 ##########################################################################
 
@@ -269,6 +272,7 @@ Language amharic
 	BabelProvide     1
 	PolyglossiaName  amharic
 	Encoding         utf8
+	OpenTypeScript   Ethiopic
 	DateFormats      "dd MMMM yyyy|dd MMM yyyy|dd/MM/yyyy"
 	LangCode         am_ET
 End
@@ -284,6 +288,7 @@ Language ancientgreek
 	XindyName        greek
 	QuoteStyle       french
 	Encoding         iso8859-7
+	OpenTypeScript   Greek
 	InternalEncoding true
 	FontEncoding     LGR
 	DateFormats      "dd MMMM yyyy|dd MMM yyyy|dd/MM/yyyy"
@@ -299,6 +304,7 @@ Language arabic_arabtex
 	BabelName        arabtex
 	QuoteStyle       french
 	Encoding         cp1256
+	OpenTypeScript   Arabic
 	DateFormats      "d MMMM، yyyy|dd/MM/yyyy|d/M/yyyy"
 	RTL              true
 	LangCode         ar_SA
@@ -312,6 +318,7 @@ Language arabic_arabi
 	PolyglossiaName  arabic
 	QuoteStyle       french
 	Encoding         cp1256
+	OpenTypeScript   Arabic
 	FontEncoding     LAE
 	DateFormats      "d MMMM، yyyy|dd/MM/yyyy|d/M/yyyy"
 	RTL              true
@@ -347,6 +354,7 @@ Language armenian
 	PolyglossiaName  armenian
 	QuoteStyle       swiss
 	Encoding         utf8
+	OpenTypeScript   Armenian
 	DateFormats      "d MMMM، yyyy|d MMM، yyyy|d/M/yyyy"
 	LangCode         hy_AM
 End
@@ -570,6 +578,7 @@ Language azerbaijani
 	BabelName        azerbaijani
 	QuoteStyle       russian
 	Encoding         iso8859-9
+	OpenTypeScript   Cyrillic
 	FontEncoding	 T2A,T1
 	DateFormats      "d MMMM yyyy|dd.MMM.yyyy|dd.MM.yyyy"
 	LangCode         az_AZ
@@ -630,6 +639,7 @@ Language belarusian
 	XindyName        belarusian
 	QuoteStyle       french
 	Encoding         cp1251
+	OpenTypeScript   Cyrillic
 	FontEncoding	 T2A
 	DateFormats      "dd MMMM yyyy|d MMM yyyy|d.M.yyyy"
 	LangCode         be_BY
@@ -732,6 +742,7 @@ Language bengali
 	BabelName        bengali
 	BabelProvide     1
  	PolyglossiaName  bengali
+	OpenTypeScript   Bengali
 	QuoteStyle       english
 	Encoding         utf8
 	LangCode	 be_IN
@@ -821,6 +832,7 @@ Language bulgarian
 	XindyName        bulgarian
 	QuoteStyle       german
 	Encoding         cp1251
+	OpenTypeScript   Cyrillic
 	FontEncoding     T2A
 	DateFormats      "dd MMMM yyyy|d MMM yyyy|yyyy-M-d"
 	LangCode         bg_BG
@@ -877,6 +889,7 @@ Language chinese-simplified
 	PolyglossiaName  chinese
 	PolyglossiaOpts  "variant=simplified"
 	Encoding         euc-cn
+	OpenTypeScript   CJK
 	QuoteStyle       english
 	WordWrap         false
 	ImOffInMath      true
@@ -893,6 +906,7 @@ Language chinese-traditional
 	PolyglossiaOpts  "variant=traditional"
 	QuoteStyle       cjk
 	Encoding         utf8-cjk
+	OpenTypeScript   CJK
 	WordWrap         false
 	ImOffInMath      true
 	LangCode         zh_TW
@@ -907,6 +921,7 @@ Language churchslavonic
  	PolyglossiaName  churchslavonic
 	QuoteStyle       swiss
 	Encoding         utf8
+	OpenTypeScript   Cyrillic
 	FontEncoding     T2A
 	DateFormats      "d MMMM yyyy 'л'.|d MMM yyyy 'л'.|dd.MM.yyyy"
 	LangCode         cu
@@ -920,6 +935,7 @@ Language coptic
 	BabelProvide     1
 	PolyglossiaName  coptic
 	Encoding         utf8
+	OpenTypeScript   Coptic
 	LangCode         cop_EG
 End
 
@@ -985,6 +1001,7 @@ Language divehi
 	BabelProvide     1
 	PolyglossiaName  divehi
 	Encoding         utf8
+	OpenTypeScript   Thaana
 	DateFormats      "yyyy MMMM dd|yyyy MMM dd|dd/MM/yyyy"
 	LangCode         dv_MV
 End
@@ -1042,6 +1059,7 @@ Language english
 	QuoteStyle       english
 	DateFormats      "MMMM dd, yyyy|MMM dd, yyyy|M/d/yyyy"
 	Encoding         iso8859-15
+	OpenTypeScript   Latin
 	FontEncoding	 ASCII
 	LangCode         en_US
 	SupportedBy      cleveref,refstyle,zref
@@ -1085,6 +1103,7 @@ Language farsi
 	PolyglossiaName  persian
 	XindyName        persian
 	Encoding         utf8
+	OpenTypeScript   Arabic
 	FontEncoding     LAE,LFE
 	DateFormats      "d MMMM yyyy|d MMM yyyy|yyyy/M/d"
 	RTL              true
@@ -1189,6 +1208,7 @@ Language georgian
 	Encoding         utf8
 	FontEncoding     T8M
 	LangCode         ka_GE
+	OpenTypeScript   Georgian
 	SpecialChar extrasofthyphen
 	    Type	formatting
 	    MenuString	"Additional Hyphenation Point|y"
@@ -1672,6 +1692,7 @@ Language greek
 	XindyName        greek
 	QuoteStyle       french
 	Encoding         iso8859-7
+	OpenTypeScript   Greek
 	InternalEncoding true
 	FontEncoding     LGR
 	DateFormats      "dd MMMM yyyy|dd MMM yyyy|dd/MM/yyyy"
@@ -1688,6 +1709,7 @@ Language polutonikogreek
 	XindyName        greek
 	QuoteStyle       french
 	Encoding         iso8859-7
+	OpenTypeScript   Greek
 	InternalEncoding true
 	FontEncoding     LGR
 	DateFormats      "dd MMMM yyyy|dd MMM yyyy|dd/MM/yyyy"
@@ -1703,6 +1725,7 @@ Language hebrew
 	PolyglossiaName  hebrew
 	XindyName        hebrew
 	Encoding         cp1255
+	OpenTypeScript   Hebrew
 	QuoteStyle       hebrew
 	InternalEncoding true
 	# babel-hebrew expects the encoding for *other* languages last:
@@ -1718,6 +1741,7 @@ Language hindi
 	BabelProvide     1
 	PolyglossiaName  hindi
 	Encoding         utf8
+	OpenTypeScript   Devanagari
 	DateFormats      "dd MMMM yyyy|dd MMM yyyy|dd-MM-yyyy"
 	LangCode         hi_IN
 End
@@ -1786,6 +1810,7 @@ Language japanese
 	PolyglossiaName  japanese
 	PreferTULangPack none
 	Encoding         jis-platex
+	OpenTypeScript   CJK
 	WordWrap         false
 	ImOffInMath      true
 	LangCode         ja_JP
@@ -1801,8 +1826,9 @@ Language japanese-cjk
 	Encoding        euc-jp
 	DateFormats     "yyyy年M月d日|yyyy/MM/dd|yy/MM/dd"
 	WordWrap        false
-	ImOffInMath      true
+	ImOffInMath     true
 	LangCode        ja_JP
+	OpenTypeScript  CJK
 	Requires        CJK
 	QuoteStyle      cjk
 End
@@ -1813,6 +1839,7 @@ Language kannada
 	BabelProvide     1
 	PolyglossiaName  kannada
 	Encoding         utf8
+	OpenTypeScript   Kannada
 	DateFormats      "dd MMMM yyyy|dd MMMM yyyy|dd-MM-yyyy"
 	LangCode         kn_IN
 End
@@ -1823,6 +1850,7 @@ Language kazakh
 	BabelName        kazakh
 	BabelProvide     1
 	Encoding         ascii
+	OpenTypeScript   Cyrillic
 	# FontEncoding   T2A # not set (no Babel support)
 	DateFormats      "dd MMMM yyyy|dd MMMM yyyy|yyyy-dd-MM"
 	LangCode         kk_KZ
@@ -1834,6 +1862,7 @@ Language khmer
 	BabelProvide     1
 	PolyglossiaName  khmer
 	Encoding         utf8
+	OpenTypeScript   Khmer
 	DateFormats      "d MMMM yyyy|d MMMM yyyy|dd/MM/yyyy"
 	LangCode         km_KH
 End
@@ -1843,6 +1872,7 @@ Language korean
 	PolyglossiaName korean
 	XindyName       korean
 	Encoding        euc-kr
+	OpenTypeScript   CJK
 	QuoteStyle      cjkangle
 	DateFormats     "yyyy년 M월 d일|yyyy. M. d.|yy. M. d."
 	WordWrap        false
@@ -1882,6 +1912,7 @@ Language sorani
 	PolyglossiaOpts  "variant=sorani"
 	XindyName        kurdish-bedirxan
 	Encoding         utf8
+	OpenTypeScript   Arabic
 	FontEncoding	 T1|OT1
 	DateFormats      "d. MMMM yyyy|d. M. yyyy|yyyy-MM-dd"
 	LangCode         ckb
@@ -1894,6 +1925,7 @@ Language lao
 	BabelProvide     1
 	PolyglossiaName  lao
 	Encoding         utf8
+	OpenTypeScript   Lao
 	DateFormats      "dd MMMM yyyy|dd MMMM yyyy|dd/MM/yyyy"
 	LangCode         lo_LA
 End
@@ -2038,6 +2070,7 @@ Language macedonian
 	XindyName        macedonian
 	QuoteStyle       german
 	Encoding         cp1251
+	OpenTypeScript   Cyrillic
 	FontEncoding     T2A
 	DateFormats      "dd MMMM yyyy|d MMM yyyy|d.M.yyyy"
 	LangCode         mk_MK
@@ -2050,6 +2083,7 @@ Language malayalam
 	BabelProvide     1
 	PolyglossiaName  malayalam
 	Encoding         utf8
+	OpenTypeScript   Malayalam
 	QuoteStyle       english
 	DateFormats      "dd MMMM yyyy|d MMM yyyy|dd-MM-yyyy"
 	LangCode         ml_IN
@@ -2061,6 +2095,7 @@ Language marathi
 	BabelProvide     1
 	PolyglossiaName  marathi
 	Encoding         utf8
+	OpenTypeScript   Devanagari
 	DateFormats      "dd MMMM yyyy|d MMM yyyy|dd-MM-yyyy"
 	LangCode         mr_IN
 End
@@ -2073,6 +2108,7 @@ Language mongolian
 	PolyglossiaName  mongolian
 	XindyName        mongolian
 	Encoding         utf8
+	OpenTypeScript   Cyrillic
 	FontEncoding     T2A
 	DateFormats      "yyyy оны M сарын d|d-M-yyyy|dd-MM-yyyy"
 	LangCode         mn_MN
@@ -2191,6 +2227,7 @@ Language nko
  	PolyglossiaName	 nko
  	QuoteStyle       swiss
  	Encoding         utf8
+	OpenTypeScript   N'Ko
 #       FIXME: DateFormats      "d MMMM، yyyy|dd/MM/yyyy|d/M/yyyy"
 #       see gloss-nko.ldf
  	RTL              true
@@ -2243,6 +2280,7 @@ Language odia
 	BabelProvide     1
  	PolyglossiaName	 odia
  	Encoding         utf8
+	OpenTypeScript   Odia
 	DateFormats      "dd MMMM yyyy|d MMM yyyy|dd-MM-yyyy"
  	LangCode	 or
 End
@@ -2259,6 +2297,7 @@ Language oldrussian
 	XindyName        russian
 	QuoteStyle       russian
 	Encoding         koi8-r
+	OpenTypeScript   Cyrillic
 	FontEncoding     T2A
 	LangCode         ru_petr1708
 	SpecialChar extrasofthyphen
@@ -2401,6 +2440,7 @@ Language punjabi
 	BabelProvide     1
 	PolyglossiaName  punjabi
 	Encoding         utf8
+	OpenTypeScript   Gurmukhi
 	DateFormats      "dd MMMM yyyy|dd MMMM yyyy|dd-MM-yyyy"
 	LangCode         pa
 End
@@ -2440,6 +2480,7 @@ Language russian
 	XindyName        russian
 	QuoteStyle       russian
 	Encoding         koi8-r
+	OpenTypeScript   Cyrillic
 	FontEncoding     T2A
 	DateFormats      "d MMMM yyyy 'г'.|d MMM yyyy 'г'.|dd.MM.yyyy"
 	LangCode         ru_RU
@@ -2542,6 +2583,7 @@ Language sanskrit
 	BabelName        sanskrit
 	BabelProvide     1
 	Encoding         utf8
+	OpenTypeScript   Devanagari
 	DateFormats      "dd MMMM yyyy|d MMM yyyy|dd-MM-yyyy"
 	LangCode         sa_IN
 End
@@ -2577,6 +2619,7 @@ Language serbian
 	#       manual states otherwise.
 	QuoteStyle       polish
 	Encoding         utf8
+	OpenTypeScript   Cyrillic
 	FontEncoding     T2A
 	DateFormats      "d. MMMM yyyy|d. MMM yyyy|dd.MM.yyyy"
 	LangCode         sr_RS
@@ -2729,6 +2772,7 @@ Language syriac
 	BabelProvide     1
 	PolyglossiaName  syriac
 	Encoding         utf8
+	OpenTypeScript   Syriac
 	RTL              true
 	DateFormats      "d MMMM yyyy|d MMM yyyy|dd/MM/yyyy"
 	LangCode         syr_SY
@@ -2740,6 +2784,7 @@ Language tamil
 	BabelProvide     1
 	PolyglossiaName  tamil
 	Encoding         utf8
+	OpenTypeScript   Tamil
 	DateFormats      "dd MMMM yyyy|d MMM yyyy|dd-MM-yyyy"
 	LangCode         ta_IN
 End
@@ -2750,6 +2795,7 @@ Language telugu
 	BabelProvide     1
 	PolyglossiaName  telugu
 	Encoding         utf8
+	OpenTypeScript   Telugu
 	DateFormats      "dd MMMM yyyy|d MMM yyyy|dd-MM-yyyy"
 	LangCode         te_IN
 End
@@ -2762,6 +2808,7 @@ Language thai
 	PolyglossiaName  thai
 	QuoteStyle       english
 	Encoding         tis620-0
+	OpenTypeScript   Thai
 	FontEncoding     LTH
 	DateFormats      "dd MMMM yyyy|d MMM yyyy|dd/MM/yyyy"
 	LangCode         th_TH
@@ -2817,6 +2864,7 @@ Language tibetan
 	BabelProvide     1
 	PolyglossiaName  tibetan
 	Encoding         utf8
+	OpenTypeScript   Tibetan
 	LangCode         bo_CN
 End
 
@@ -2855,6 +2903,7 @@ Language ukrainian
 	XindyName        ukrainian
 	QuoteStyle       russian
 	Encoding         koi8-u
+	OpenTypeScript   Cyrillic
 	FontEncoding     T2A
 	DateFormats      "dd MMMM yyyy|d MM yyyy|dd.MM.yyyy"
 	LangCode         uk_UA
@@ -2959,6 +3008,7 @@ Language urdu
 	BabelProvide     1
 	PolyglossiaName  urdu
 	Encoding         utf8
+	OpenTypeScript   Arabic
 	DateFormats      "d MMMM, yyyy|d MMM yyyy|dd/MM/yyyy"
 	RTL              true
 	LangCode         ur_PK
@@ -2970,6 +3020,7 @@ Language uyghur
 	BabelProvide     1
 	PolyglossiaName  uyghur
 	Encoding         utf8
+	OpenTypeScript   Arabic
 	FontEncoding     LAE,LFE
 	DateFormats      "d MMMM yyyy-يىلى|d MMM yyyy-يىلى|yyyy/M/d"
 	RTL              true

@@ -14410,9 +14410,9 @@ Schreibmaschine
 \begin_layout Standard
 Wenn Sie die Option 
 \family sans
-Nicht-TeX-Schriften 
+Nicht-TeX-Schriften verwenden
 \family default
-verwenden benutzen,
+ benutzen,
  haben Sie Zugriff auf die in Ihrem Betriebssystem installierten Schriften.
  Dies setzt voraus,
  dass Sie 
@@ -14460,6 +14460,22 @@ führt,
  \SpecialChar LyX
  kann dies nicht im Voraus prüfen,
  so dass Sie eventuell experimentieren müssen.
+ Diese Einstellung ermöglicht Ihnen auch,
+ unter 
+\family sans
+Zusätzliche Schriften
+\family default
+ spezifische Schriftarten für zusätzliche Sprachen oder alle Sprachen,
+ die einen bestimmten Schrifttyp (wie Kyrillisch) verwenden,
+ zu definieren.
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "subsec:Language-Script-Fonts"
+
+\end_inset
+
+ erläutert dies genauer.
 \end_layout
 
 \begin_layout Standard
@@ -15299,6 +15315,38 @@ Modern
 \end_inset
 
 ).
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Language-Script-Fonts"
+
+\end_inset
+
+Sprach- und schriftspezifische Schriften
+\end_layout
+
+\begin_layout Standard
+Wenn Sie die Option 
+\family sans
+Nicht-TeX-Schriften verwenden
+\family default
+ benutzen,
+ erscheint ein zusätzlicher Abschnitt (
+\family sans
+Zusätzliche Schriften
+\family default
+) in den Dokumenteinstellungen und der Abschnitt für die generellen Schrifteinstellungen wird in 
+\family sans
+Hauptschriften
+\family default
+ umbenannt.
+ Im zusätzlichen Abschnitt können Sie verschiedene Schriftarten definieren,
+ die nur für einzelne Sprachen oder alle Sprachen eines Schrifttyps (wie Kyrillisch) verwendet werden.
+ Dies kann nötig werden,
+ wenn die ausgewählte Hauptschriftart nicht alle Zeichen unterstützt,
+ die in einer zusätzlichen Sprache verwendet werden.
 \end_layout
 
 \begin_layout Subsection

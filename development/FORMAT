@@ -7,6 +7,22 @@ changes happened in particular if possible. A good example would be
 
 -----------------------
 
+2026-07-19 Jürgen Spitzmüller <spitz@lyx.org>
+	* Format incremented to 653: Support for language- and script-specific non-TeX
+	  fonts. New buffer params:
+	  - \font_roman_special <scope> <font>
+	  - \font_sans_special <scope> <font>
+	  - \font_typewriter_special <scope> <font>
+	  - \font_roman_special_osf <scope> <true|false>
+	  - \font_sans_special_osf <scope> <true|false>
+	  - \font_typewriter_special_osf <scope> <true|false>
+	  - \font_roman_special_opts <scope> <string>
+	  - \font_sans_special_opts <scope> <string>
+	  - \font_typewriter_special_opts <scope> <string>
+	  - \font_sans_special_scale <scope> <string>
+	  - \font_typewriter_special_scale <scope> <string>
+	  where <scope> might be a language or OpenType script name
+
 2026-07-12 Udi Fogiel <ufogiel@lyx.org>
 	* Format incremented to 652:
 	  Removed the \numeric font property. RTL numeral runs are now detected

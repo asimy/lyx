@@ -144,6 +144,15 @@ void PanelStack::showPanel(QString const & name, bool show)
 }
 
 
+void PanelStack::renamePanelGui(QString const & name, QString const & guiname)
+{
+	QTreeWidgetItem * item = panel_map_.value(name, 0);
+	LASSERT(item, return);
+
+	item->setText(0, qt_(guiname));
+}
+
+
 void PanelStack::markPanelValid(QString const & name, bool valid)
 {
 	QTreeWidgetItem * item = panel_map_.value(name, 0);

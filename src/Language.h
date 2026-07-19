@@ -58,6 +58,8 @@ public:
 	std::string const polyglossia() const { return polyglossia_name_; }
 	/// polyglossia language options
 	std::string const polyglossiaOpts() const { return polyglossia_opts_; }
+	/// OpenType script
+	std::string const openTypeScript() const { return opentype_script_; }
 	/// polyglossia language options
 	std::string const preferTULangPack() const { return prefer_TU_lang_pack_; }
 	/// polyglossia language options
@@ -151,6 +153,8 @@ private:
 	///
 	trivstring polyglossia_opts_;
 	///
+	trivstring opentype_script_;
+	///
 	trivstring prefer_TU_lang_pack_;
 	///
 	trivstring xindy_;
@@ -239,6 +243,8 @@ public:
 	const_iterator end() const { return languagelist_.end(); }
 	/// Special characters
 	std::map<std::string, SpecialChar> special_chars_;
+	/// Scripts
+	std::set<std::string> getOpenTypeScripts();
 
 private:
 	///
