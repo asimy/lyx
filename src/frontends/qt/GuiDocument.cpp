@@ -3096,6 +3096,28 @@ void GuiDocument::addSpecialFont()
 	}
 	fontSpecialModule->langFontsTW->addTopLevelItems(specialLangFontItems);
 	fontSpecialModule->scriptFontsTW->addTopLevelItems(specialScriptFontItems);
+
+	// Post cleanup; for some reason, empty rows might end up in
+	// the widget.
+	// FIXME: find cause.
+	QTreeWidgetItemIterator twi(fontSpecialModule->langFontsTW);
+	while (*twi) {
+		if ((*twi)->text(0).isEmpty()) {
+			QTreeWidgetItem *item = *twi;
+			fontSpecialModule->langFontsTW->takeTopLevelItem(
+						fontSpecialModule->langFontsTW->indexOfTopLevelItem(item));
+		}
+		++twi;
+	}
+	twi = QTreeWidgetItemIterator(fontSpecialModule->scriptFontsTW);
+	while (*twi) {
+		if ((*twi)->text(0).isEmpty()) {
+			QTreeWidgetItem *item = *twi;
+			fontSpecialModule->scriptFontsTW->takeTopLevelItem(
+						fontSpecialModule->scriptFontsTW->indexOfTopLevelItem(item));
+		}
+		++twi;
+	}
 	change_adaptor();
 }
 
