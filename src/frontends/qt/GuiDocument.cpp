@@ -3177,7 +3177,9 @@ void GuiDocument::updateSpecialFontsFromSelection(QTreeWidgetItem * sel, bool co
 		}
 		fontSpecialModule->fontSpecialSansOsfCB->setChecked(osf);
 		fontSpecialModule->fontspecSansSpecialLE->setText(opts);
-		if (!scale.isEmpty())
+		if (scale.isEmpty())
+			fontSpecialModule->scaleSpecialSansSB->setValue(100);
+		else
 			fontSpecialModule->scaleSpecialSansSB->setValue(scale.toInt());
 		QList<QTreeWidgetItem *> others = script ? fontSpecialModule->scriptFontsTW->findItems(lname, Qt::MatchExactly)
 							 : fontSpecialModule->langFontsTW->findItems(lname, Qt::MatchExactly);
@@ -3197,7 +3199,9 @@ void GuiDocument::updateSpecialFontsFromSelection(QTreeWidgetItem * sel, bool co
 		}
 		fontSpecialModule->fontSpecialTypewriterOsfCB->setChecked(osf);
 		fontSpecialModule->fontspecTypewriterSpecialLE->setText(opts);
-		if (!scale.isEmpty())
+		if (scale.isEmpty())
+			fontSpecialModule->scaleSpecialSansSB->setValue(100);
+		else
 			fontSpecialModule->scaleSpecialTypewriterSB->setValue(scale.toInt());
 		QList<QTreeWidgetItem *> others = script ? fontSpecialModule->scriptFontsTW->findItems(lname, Qt::MatchExactly)
 							 : fontSpecialModule->langFontsTW->findItems(lname, Qt::MatchExactly);
