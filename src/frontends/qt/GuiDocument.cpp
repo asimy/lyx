@@ -5281,16 +5281,18 @@ void GuiDocument::paramsToDialog()
 	QList<QTreeWidgetItem *> specialLangFontItems;
 	QList<QTreeWidgetItem *> specialScriptFontItems;
 	for (auto const & itt : bp_.special_fonts_roman) {
-		QTreeWidgetItem * item = new QTreeWidgetItem;
 		QString const scname = toqstr(itt.first);
+		QString scname_gui;
 		bool const is_language = scname == scname.toLower();
 		if (is_language) {
 			Language const * l = languages.getLanguage(itt.first);
 			if (l == nullptr)
 				continue;
-			item->setText(0, qt_(l->display()));
+			scname_gui = qt_(l->display());
 		} else
-			item->setText(0, qt_(itt.first));
+			scname_gui = qt_(itt.first);
+		QTreeWidgetItem * item = new QTreeWidgetItem;
+		item->setText(0, scname_gui);
 		item->setData(0, Qt::UserRole, scname);
 		item->setText(1, qt_("Roman"));
 		item->setData(1, Qt::UserRole, "rm");
@@ -5308,16 +5310,18 @@ void GuiDocument::paramsToDialog()
 			specialScriptFontItems.append(item);
 	}
 	for (auto const & itt : bp_.special_fonts_sans) {
-		QTreeWidgetItem * item = new QTreeWidgetItem;
 		QString const scname = toqstr(itt.first);
+		QString scname_gui;
 		bool const is_language = scname == scname.toLower();
 		if (is_language) {
 			Language const * l = languages.getLanguage(itt.first);
 			if (l == nullptr)
 				continue;
-			item->setText(0, qt_(l->display()));
+			scname_gui = qt_(l->display());
 		} else
-			item->setText(0, qt_(itt.first));
+			scname_gui = qt_(itt.first);
+		QTreeWidgetItem * item = new QTreeWidgetItem;
+		item->setText(0, scname_gui);
 		item->setData(0, Qt::UserRole, scname);
 		item->setText(1, qt_("Sans Serif"));
 		item->setData(1, Qt::UserRole, "sf");
@@ -5337,16 +5341,18 @@ void GuiDocument::paramsToDialog()
 			specialScriptFontItems.append(item);
 	}
 	for (auto const & itt : bp_.special_fonts_typewriter) {
-		QTreeWidgetItem * item = new QTreeWidgetItem;
 		QString const scname = toqstr(itt.first);
+		QString scname_gui;
 		bool const is_language = scname == scname.toLower();
 		if (is_language) {
 			Language const * l = languages.getLanguage(itt.first);
 			if (l == nullptr)
 				continue;
-			item->setText(0, qt_(l->display()));
+			scname_gui = qt_(l->display());
 		} else
-			item->setText(0, qt_(itt.first));
+			scname_gui = qt_(itt.first);
+		QTreeWidgetItem * item = new QTreeWidgetItem;
+		item->setText(0, scname_gui);
 		item->setData(0, Qt::UserRole, scname);
 		item->setText(1, qt_("Typewriter"));
 		item->setData(1, Qt::UserRole, "sf");
