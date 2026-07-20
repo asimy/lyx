@@ -5331,7 +5331,7 @@ void GuiDocument::paramsToDialog()
 			item->setText(2, toqstr(itt.second));
 			if (auto res = bp_.special_fonts_sans_scale.find(itt.first); res != bp_.special_fonts_sans_scale.end()
 					&& res->second != 100)
-				item->setText(3, toqstr(res->second));
+				item->setText(3, toqstr(convert<string>(res->second)));
 			if (auto res = bp_.special_fonts_sans_osf.find(itt.first); res != bp_.special_fonts_sans_osf.end()
 			    && res->second)
 				item->setCheckState(4, Qt::Checked);
@@ -5348,7 +5348,7 @@ void GuiDocument::paramsToDialog()
 			item->setText(2, toqstr(itt.second));
 			if (auto res = bp_.special_fonts_sans_scale.find(itt.first); res != bp_.special_fonts_sans_scale.end()
 					&& res->second != 100)
-				item->setText(3, toqstr(res->second));
+				item->setText(3, toqstr(convert<string>(res->second)));
 			if (auto res = bp_.special_fonts_sans_osf.find(itt.first); res != bp_.special_fonts_sans_osf.end()
 			    && res->second)
 				item->setCheckState(4, Qt::Checked);
@@ -5372,7 +5372,7 @@ void GuiDocument::paramsToDialog()
 			item->setText(2, toqstr(itt.second));
 			if (auto res = bp_.special_fonts_typewriter_scale.find(itt.first); res != bp_.special_fonts_typewriter_scale.end()
 					&& res->second != 100)
-				item->setText(3, toqstr(res->second));
+				item->setText(3, toqstr(convert<string>(res->second)));
 			if (auto res = bp_.special_fonts_typewriter_osf.find(itt.first); res != bp_.special_fonts_typewriter_osf.end()
 			    && res->second)
 				item->setCheckState(4, Qt::Checked);
@@ -5389,7 +5389,7 @@ void GuiDocument::paramsToDialog()
 			item->setText(2, toqstr(itt.second));
 			if (auto res = bp_.special_fonts_typewriter_scale.find(itt.first); res != bp_.special_fonts_typewriter_scale.end()
 					&& res->second != 100)
-				item->setText(3, toqstr(res->second));
+				item->setText(3, toqstr(convert<string>(res->second)));
 			if (auto res = bp_.special_fonts_typewriter_osf.find(itt.first); res != bp_.special_fonts_typewriter_osf.end()
 			    && res->second)
 				item->setCheckState(4, Qt::Checked);
