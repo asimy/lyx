@@ -30,7 +30,7 @@
  *   1. Finds bidirectionally middle snake from ends to the middle of the given range
  *         -> L_ses - length of the shortest edit script
  *   2.
- *     a) all equal (shallow match, L_ses == 0, default for empty snake) -> copy back
+ *     a) all equal (shallow match, L_ses == 0, default for empty snake) -> inset recursion & copy back
  *     b) all different (middle_snake.o.empty) -> give back old as deleted, new as inserted
  *     c) proper snake ->  Divide and conquer:
  *      diff_i(before snake)
@@ -43,12 +43,14 @@
  *    - copy -> destination buffer
  * 
  *
- * Notes: AFAICS from Myers point of view II. & III. should be enough and it's not clear
+ * TODO:  AFAICS from Myers point of view II. & III. should be enough and it's not clear
  *        from comments or commits why bother with I. 
  *        Attempt to mind-read Vincent: If there is shallow-match right on the top level
- *        diff_i does *not* recurse into insets and would miss changes. This is fixed by 
- *        processSnake in I. -- which is just band-aid and explodes in more nested diffInset
- *        case ("very rare case" mentioned in diff_i), now tracked as #9395.
+ *        diff_i did *not* recurse into insets and would miss changes. This was fixed by
+ *        processSnake in I. -- which was just band-aid and exploded in more nested
+ *        diffInset case ("very rare case" mentioned in diff_i), tracked as #9395.
+ *        This is now fixed by processSnake recursion on L_ses == 0 and closes both
+ *        problems above. I. should be now redundant and ripe for the waste bin.
  */
  
 #include <config.h>
@@ -804,9 +806,9 @@ void Compare::Impl::diff_i(DocRangePair const & rp)
 	// the strings were completely different, or we found a middle
 	// snake and we can split the string into two parts to process.
 	if (L_ses == 0)
-		// Two the same strings (this must be a very rare case, because
-		// usually this will be part of a snake adjacent to these strings).
-		writeToDestBuffer(rp.o);
+		// Two the same strings at this level, but nested insets may still
+		// differ - processSnake recurses into them via diffInset().
+		processSnake(rp);
 
 	else if (middle_snake.o.empty()) {
 		// Two totally different strings
