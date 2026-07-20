@@ -5244,7 +5244,7 @@ void GuiDocument::paramsToDialog()
 	QList<QTreeWidgetItem *> specialScriptFontItems;
 	for (auto const & itt : bp_.special_fonts_roman) {
 		QString const scname = toqstr(itt.first);
-		if (scname.isLower()) {
+		if (scname == scname.toLower()) {
 			QTreeWidgetItem * item = new QTreeWidgetItem(fontSpecialModule->langFontsTW);
 			Language const * l = languages.getLanguage(itt.first);
 			if (l == nullptr)
@@ -5281,7 +5281,7 @@ void GuiDocument::paramsToDialog()
 	}
 	for (auto const & itt : bp_.special_fonts_sans) {
 		QString const scname = toqstr(itt.first);
-		if (scname.isLower()) {
+		if (scname == scname.toLower()) {
 			QTreeWidgetItem * item = new QTreeWidgetItem(fontSpecialModule->langFontsTW);
 			Language const * l = languages.getLanguage(itt.first);
 			if (l == nullptr)
@@ -5322,7 +5322,7 @@ void GuiDocument::paramsToDialog()
 	}
 	for (auto const & itt : bp_.special_fonts_typewriter) {
 		QString const scname = toqstr(itt.first);
-		if (scname.isLower()) {
+		if (scname == scname.toLower()) {
 			QTreeWidgetItem * item = new QTreeWidgetItem(fontSpecialModule->langFontsTW);
 			Language const * l = languages.getLanguage(itt.first);
 			if (l == nullptr)
