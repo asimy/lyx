@@ -69,6 +69,7 @@
 #include "Toolbars.h"
 #include "version.h"
 
+#include "graphics/GraphicsCacheItem.h"
 #include "graphics/PreviewLoader.h"
 
 #include "support/convert.h"
@@ -414,6 +415,8 @@ public:
 			// interface.
 			return;
 		}
+		// not thread-safe for converter/format singletons
+		graphics::CacheItem::setBackgroundExportRunning(true);
 		processing_thread_watcher_.setFuture(f);
 	}
 
@@ -949,6 +952,8 @@ void GuiView::processingThreadStarted()
 
 void GuiView::processingThreadFinished()
 {
+	graphics::CacheItem::setBackgroundExportRunning(false);
+
 	QFutureWatcher<Buffer::ExportStatus> const * watcher =
 		static_cast<QFutureWatcher<Buffer::ExportStatus> const *>(sender());
 

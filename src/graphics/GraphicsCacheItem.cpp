@@ -121,6 +121,8 @@ public:
 
 	///
 	unique_ptr<Converter> converter_;
+
+	inline static bool background_export_running_ = false;
 };
 
 
@@ -132,6 +134,12 @@ CacheItem::CacheItem(FileName const & file, FileName const & doc_file)
 CacheItem::~CacheItem()
 {
 	delete pimpl_;
+}
+
+
+void CacheItem::setBackgroundExportRunning(bool running)
+{
+	Impl::background_export_running_ = running;
 }
 
 
@@ -285,8 +293,11 @@ void CacheItem::Impl::imageConverted(bool success)
 		return;
 	}
 
-	// Add the converted file to the file cache
-	ConverterCache::get().add(filename_, to_, file_to_load_);
+	// Add the converted file to the file cache. Skips while a threaded
+	// export owns the converter/format singletons on another thread -
+	// the image still loads, just not written to the on-disk cache.
+	if (!background_export_running_)
+		ConverterCache::get().add(filename_, to_, file_to_load_);
 
 	setStatus(loadImage() ? Loaded : ErrorLoading);
 }
@@ -353,6 +364,9 @@ static string const findTargetFormat(FormatList const & format_list, string cons
 
 bool CacheItem::Impl::tryDisplayFormat(FileName & filename, string & from)
 {
+	if (background_export_running_)
+		return false;
+
 	// First, check that the file exists!
 	filename_.refresh();
 	if (!filename_.isReadableFile()) {

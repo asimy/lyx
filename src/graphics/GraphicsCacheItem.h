@@ -68,6 +68,11 @@ public:
 	/// perform a modification check asynchronously
 	void checkModifiedAsync() const;
 
+	/// Export uses the non-thread-safe converter/format singletons (libmagic,
+	/// ConverterCache) on a worker thread. Routine signals "export started" to
+	/// image preview machinery (which lives on THIS main app thread, so no race).
+	static void setBackgroundExportRunning(bool running);
+
 	/** Get the image associated with filename().
 	 *  If the image is not yet loaded, returns 0.
 	 *  This routine returns a pointer to const; if you want to modify it,
