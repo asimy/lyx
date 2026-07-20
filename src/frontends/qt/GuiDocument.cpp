@@ -3034,7 +3034,8 @@ void GuiDocument::addSpecialFont()
 				item = iit;
 				break;
 			}
-		}item->setText(0, fontSpecialModule->specialFontScopeCO->currentText());
+		}
+		item->setText(0, fontSpecialModule->specialFontScopeCO->currentText());
 		item->setData(0, Qt::UserRole, scope);
 		item->setText(1, qt_("Sans Serif"));
 		item->setData(1, Qt::UserRole, "sf");
@@ -3153,6 +3154,7 @@ void GuiDocument::updateSpecialFontsFromSelection(QTreeWidgetItem * sel, bool co
 	if (!sel)
 		return;
 
+	resetSpecialFont();
 	QString const lname = sel->data(0, Qt::UserRole).toString();
 	QString const fam = sel->data(1, Qt::UserRole).toString();
 	QString const font = sel->text(2);
