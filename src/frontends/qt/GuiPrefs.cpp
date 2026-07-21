@@ -4708,6 +4708,7 @@ void SetColor::setColor(QColor const &color)
 	changed();
 
 	if (autoapply_) {
+		applyRC(form_->rc());
 		parent_->form_->setColor(lcolors_[item_.row()], newcolors_[item_.row()]);
 		parent_->form_->dispatchParams();
 	}
