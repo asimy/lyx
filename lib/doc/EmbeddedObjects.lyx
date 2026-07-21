@@ -252,6 +252,7 @@ varwidth
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author -712698321 "Jürgen Spitzmüller"
 \end_header
 
 \begin_body
@@ -42506,11 +42507,49 @@ minted
 
  provide a powerful and flexible way to insert program source code into your document.
  One can only use one of these packages in a document.
+
+\change_inserted -712698321 1784652862
+ The package
+\change_unchanged
  
 \series bold
 listings
 \series default
  is used by default.
+
+\change_inserted -712698321 1784653642
+ In order to use the more powerful package 
+\series bold
+minted
+\series default
+,
+ you need to select it as the syntax highlighting package in the document settings under 
+\family sans
+Listings
+\family default
+.
+ Note that 
+\series bold
+minted
+\series default
+ additionally requires the 
+\noun on
+Python
+\noun default
+ library 
+\family sans
+pygments
+\family default
+ which is used for highlighting.
+ As of 2024,
+ 
+\family sans
+pygments
+\family default
+ is included in \SpecialChar TeX
+Live.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -42541,6 +42580,8 @@ Note:
 \end_layout
 
 \begin_layout Plain Layout
+
+\change_deleted -712698321 1784652827
 In order to use 
 \series bold
 minted
@@ -42578,13 +42619,56 @@ pygments
 
 \end_inset
 
- and the option 
+ 
+\change_inserted -712698321 1784653377
+Note that with \SpecialChar TeX
+Live older than 2024 and with Mik\SpecialChar TeX
+,
+ 
+\series bold
+minted
+\series default
+ only runs if you enable the insecure 
+\change_deleted -712698321 1784653169
+and the option
+\change_unchanged
+ 
 \family typewriter
 -shell-escape
 \family default
- for the \SpecialChar LaTeX
+ 
+\change_inserted -712698321 1784653178
+option 
+\change_unchanged
+for the \SpecialChar LaTeX
  processor.
- If you want for example view or export your document as the format 
+ 
+\change_inserted -712698321 1784653225
+Since this makes your system vulnerable,
+ we do not recommend using it.
+ 
+\change_unchanged
+If you 
+\change_inserted -712698321 1784653289
+still want,
+ and are sure about what you are doing,
+ you need to change the converter settings.
+ 
+\change_deleted -712698321 1784653293
+want f
+\change_inserted -712698321 1784653293
+F
+\change_unchanged
+or example
+\change_inserted -712698321 1784653304
+,
+ for
+\change_unchanged
+ 
+\change_deleted -712698321 1784653307
+view or export your document as 
+\change_unchanged
+the format 
 \family sans
 PDF
 \begin_inset space ~
@@ -42593,9 +42677,20 @@ PDF
 (pdflatex)
 \family default
 ,
- go to the \SpecialChar LyX
- preferences and there to the section 
+ go to 
+\change_deleted -712698321 1784653322
+the \SpecialChar LyX
+ preferences and there to the section
+\change_inserted -712698321 1784653338
+
 \family sans
+Tools\SpecialChar menuseparator
+Preferences\SpecialChar ldots
+\SpecialChar menuseparator
+
+\change_deleted -712698321 1784653339
+ 
+\change_unchanged
 File
 \begin_inset space ~
 \end_inset
@@ -42675,6 +42770,11 @@ PDF
 (XeTeX)
 \family default
 .
+
+\change_inserted -712698321 1784653434
+ But note again that this is a security risk!
+\change_unchanged
+
 \end_layout
 
 \end_inset

@@ -43002,11 +43002,33 @@ minted
 
  können Programm-Code auf vielfältige und flexible Weise in Ihr Dokument einfügen.
  Man kann nur eines der Pakete in einem Dokument verwenden.
- 
+ Das Paket 
 \series bold
 listings
 \series default
  ist voreingestellt.
+ Um das mächtigere 
+\series bold
+minted
+\series default
+ zu benutzen,
+ muss man es als Paket zur Code-Hervorhebung in den Dokumenteinstellungen in der Rubrik 
+\family sans
+Programmlistings
+\family default
+ festlegen.
+ Beachten Sie aber,
+ dass 
+\series bold
+minted
+\series default
+ für die Code-Hervorhebung zusätzlich die Python-Bibliothek 
+\family sans
+pygments
+\family default
+ benötigt,
+ die aber ab der Version 2024 in \SpecialChar TeX
+Live enthalten ist.
 \end_layout
 
 \begin_layout Standard
@@ -43038,59 +43060,26 @@ Achtung:
 \end_layout
 
 \begin_layout Plain Layout
-Um 
+Beachten Sie:
+ In \SpecialChar TeX
+Live-Distributionen vor 2024 und bei Mik\SpecialChar TeX
+ läuft 
 \series bold
 minted
 \series default
- zu benutzen,
- muss man es als Paket zur Code-Hervorhebung in den Dokumenteinstellungen in der Rubrik 
-\family sans
-Programmlistings
-\family default
- festlegen.
- 
-\series bold
-minted
-\series default
- benötigt zusätzlich das Modul 
-\family sans
-pygments
-\family default
- des Programms 
-\noun on
-Python
-\noun default
-
-\begin_inset Foot
-status collapsed
-
-\begin_layout Plain Layout
-Unte
-\family sans
-r \SpecialChar LyX
- f
-\family default
-ür Windows ist 
-\family sans
-pygments
-\family default
- bereits installiert.
-\end_layout
-
-\end_inset
-
- und die Option 
+ nur,
+ wenn die unsichere Option 
 \family typewriter
 -shell-escape
 \family default
  für den \SpecialChar LaTeX
--Prozessor.
- Wenn Sie z.
-\begin_inset space \thinspace{}
-\end_inset
-
-B.
- Ihr Dokument als Format 
+-Prozessor aktiviert ist.
+ Da dies ihr System angreifbarer macht,
+ raten wir nachdrücklich davon ab.
+ Wenn Sie es trotzdem verwenden wollen (und wirklich wissen,
+ was Sie tun!),
+ müssen Sie die Konvertereinstellungen ändern.
+ Für das Format 
 \family sans
 PDF
 \begin_inset space ~
@@ -43098,8 +43087,7 @@ PDF
 
 (pdflatex)
 \family default
- ansehen oder exportieren wollen,
- gehen Sie in die \SpecialChar LyX
+ etwa gehen Sie in die \SpecialChar LyX
 -Einstellungen und dort zum Abschnitt 
 \family sans
 Datei-Handhanbung\SpecialChar menuseparator
@@ -43123,7 +43111,7 @@ LaTeX
 Konverter
 \family default
 .
- Dort sehen sie voreingestellt den Inhalt
+ Dort sehen sie den Inhalt
 \begin_inset Newline newline
 \end_inset
 
@@ -43177,6 +43165,8 @@ PDF
 (XeTeX)
 \family default
  gemacht werden.
+ Nochmals aber:
+ Das ist ein Sicherheitsrisiko!
 \end_layout
 
 \end_inset
