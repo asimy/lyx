@@ -995,6 +995,7 @@ PrefColors::PrefColors(GuiPreferences * form)
 		if (lc == Color_none
 		    || lc == Color_black
 		    || lc == Color_white
+			|| lc == Color_transparent
 		    || lc == Color_blue
 		    || lc == Color_brown
 		    || lc == Color_cyan

@@ -615,7 +615,7 @@ ColorCode InsetMathHull::backgroundColor(PainterInfo const & pi) const
 		Dimension const dim = dimension(*pi.base.bv);
 		if (previewTooSmall(dim))
 			return Color_error;
-		return graphics::PreviewLoader::backgroundColor();
+		return Color_transparent;
 	}
 	return InsetMath::backgroundColor(pi);
 }

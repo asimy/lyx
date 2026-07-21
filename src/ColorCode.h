@@ -21,6 +21,8 @@ enum ColorCode {
 	///
 	Color_white,
 	///
+	Color_transparent,
+	///
 	Color_blue,
 	///
 	Color_brown,

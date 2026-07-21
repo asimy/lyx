@@ -299,6 +299,7 @@ ColorSet::ColorSet()
 	{ Color_none, N_("none"), "none", black, black, "none" },
 	{ Color_black, N_("black"), "black", black, black, "black" },
 	{ Color_white, N_("white"), "white", white, white, "white" },
+	{ Color_transparent, N_("transparent"), "transparent", transparent, transparent, "transparent" },
 	{ Color_blue, N_("blue"), "blue", blue, blue, "blue" },
 	{ Color_brown, N_("brown"), "brown", brown, brown, "brown" },
 	{ Color_cyan, N_("cyan"), "cyan", cyan, cyan, "cyan" },
