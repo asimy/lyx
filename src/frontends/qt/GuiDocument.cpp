@@ -3006,7 +3006,7 @@ void GuiDocument::addSpecialFont()
 		item->setData(1, Qt::UserRole, "rm");
 		item->setText(2, rmfont);
 		// no scale here
-		item->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled);
+		item->setFlags(Qt::ItemFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled));
 		if (rmosf)
 			item->setCheckState(4, Qt::Checked);
 		else
@@ -3052,7 +3052,7 @@ void GuiDocument::addSpecialFont()
 		QString sfscl;
 		sfscl.setNum(sfscale);
 		item->setText(3, sfscl);
-		item->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled);
+		item->setFlags(Qt::ItemFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled));
 		if (sfosf)
 			item->setCheckState(4, Qt::Checked);
 		else
@@ -3099,7 +3099,7 @@ void GuiDocument::addSpecialFont()
 		QString ttscl;
 		ttscl.setNum(ttscale);
 		item->setText(3, ttscl);
-		item->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled);
+		item->setFlags(Qt::ItemFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled));
 		if (ttosf)
 			item->setCheckState(4, Qt::Checked);
 		else
