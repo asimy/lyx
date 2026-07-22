@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 653
 \begin_document
 \begin_header
 \save_transient_properties false
@@ -262,7 +262,7 @@ ruby
 \table_alt_row_colors_start 1
 \index 索引
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \leftmargin 2.5cm
 \topmargin 2.5cm
@@ -888,7 +888,7 @@ nolink "false"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -1437,7 +1437,7 @@ name "fig:歪められた二つの像"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -38030,7 +38030,7 @@ status open
 水平方向の空白
 \family default
 メニューで挿入した水平フィルで隔てられています．
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -42484,7 +42484,7 @@ t
  The public has already learned those particulars of the crime which came out in the police investigation,
  but a good deal was suppressed upon that occasion,
  since the case for the prosecution was so overwhelmingly strong that it was not necessary to bring forward all the facts.
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -44350,7 +44350,36 @@ minted
 \series bold
 listings
 \series default
-が用いられます．
+が用いられます．より強力なパッケージ
+\series bold
+minted
+\series default
+を使用するためには，
+文書設定の
+\family sans
+プログラムリスト
+\family default
+面において，
+これを文法ハイライト用パッケージに指定しなくてはなりません．
+\series bold
+minted
+\series default
+は，
+
+\noun on
+ハイライトするためにPython
+\noun default
+ライブラリの
+\family sans
+pygments
+\family default
+を追加で必要とすることに注意してください．2024年時点では，
+
+\family sans
+pygments
+\family default
+は\SpecialChar TeX
+Liveに含まれています．
 \end_layout
 
 \begin_layout Standard
@@ -44384,54 +44413,24 @@ status open
 \end_layout
 
 \begin_layout Plain Layout
-
-\series bold
-minted
-\series default
-を使うためには，
-文書設定の
-\family sans
-プログラムリスト
-\family default
-で，
-文法ハイライト用パッケージとしてこれを選択する必要があります．さらに，
-
-\series bold
-minted
-\series default
-は，
-追加的に
-\noun on
-Python
-\noun default
-ソフトウェアの
-\family sans
-pygments
-\family default
-モジュールを必要とし
-\begin_inset Foot
-status collapsed
-
-\begin_layout Plain Layout
-Windows版\SpecialChar LyX
+2024よりも古い\SpecialChar TeX
+LiveやMik\SpecialChar TeX
 では，
-
-\family sans
-pygments
-\family default
-はすでに導入済みです．
-\end_layout
-
-\end_inset
-
-，
 \SpecialChar LaTeX
-処理子に
+処理子に安全でない
 \family typewriter
 -shell-escape
 \family default
-オプションを付ける必要があります．例えば，
-文書を
+オプションを付けた場合にのみ
+\series bold
+minted
+\series default
+を実行することができます．これは，
+お使いのシステムを脆弱にするので，
+使用することを推奨しません．自分が行おうとしていることを熟知していて，
+それでも使いたい場合には，
+変換子の設定を変更する必要があります．例えば，
+
 \family sans
 PDF
 \begin_inset space ~
@@ -44439,7 +44438,7 @@ PDF
 
 (pdflatex)
 \family default
-形式で閲覧・書き出ししたい場合には，
+形式の場合には，
 \SpecialChar LyX
 設定の
 \family sans
@@ -45294,7 +45293,7 @@ literal "true"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
