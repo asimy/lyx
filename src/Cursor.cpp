@@ -1004,8 +1004,15 @@ void Cursor::getPos(int & x, int & y) const
 Row const & Cursor::textRow() const
 {
 	CursorSlice const & cs = innerTextSlice();
-	ParagraphMetrics const & pm = bv().textMetrics(cs.text()).parMetrics(cs.pit());
-	return pm.getRow(pos(), boundary());
+	TextMetrics & tm = bv_->textMetrics(cs.text());
+	ParagraphMetrics const & pm = tm.parMetrics(cs.pit());
+
+	Row const * row = tm.getRowNearY(beforeDispatchPosY_, true);
+	if (row == nullptr || row->pit() != cs.pit()
+		|| cs.pos() < row->pos() || cs.pos() > row->endpos())
+		row = &pm.getRow(cs.pos(), boundary());
+
+	return *row;
 }
 
 
@@ -1440,17 +1447,14 @@ bool Cursor::selHandle(bool selecting)
 
 bool Cursor::atFirstOrLastRow(bool up)
 {
-	TextMetrics const & tm = bv_->textMetrics(text());
-	ParagraphMetrics const & pm = tm.parMetrics(pit());
-
-	int const row = pm.getRowIndex(pos(), boundary());
+	LBUFERR(inTexted());
+	Row const & row = textRow();
 
 	if (up) {
-		if (pit() == 0 && row == 0)
+		if (pit() == 0 && row.first())
 			return true;
 	} else {
-		if (pit() + 1 >= int(text()->paragraphs().size()) &&
-			row + 1 >= int(pm.rows().size()))
+		if (pit() >= lastpit() && row.last())
 			return true;
 	}
 	return false;
@@ -2277,7 +2281,7 @@ bool Cursor::upDownInText(bool up)
 
 	// with and without selection are handled differently
 	if (!selection()) {
-		int yo1 = bv().getPos(*this).y;
+		int yo1 = beforeDispatchPosY_;
 		Cursor old = *this;
 		// To next/previous row
 		// FIXME: the y position is often guessed wrongly across styles and

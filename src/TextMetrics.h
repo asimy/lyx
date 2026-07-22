@@ -230,18 +230,18 @@ private:
 	/// FIXME: check whether this is still needed
 	pit_type getPitNearY(int y, bool strict = false);
 
+public:
+	/// returns the position near the specified x-coordinate of the row.
+	/// x is an absolute screen coord, it is set to the real beginning
+	/// of this column. This takes in account horizontal cursor row scrolling.
+	std::pair<pos_type, bool> getPosNearX(Row const & row, int & x) const;
+
 	/// returns the row near the specified y-coordinate in a given paragraph
 	/// (relative to the screen).
 	/// \param y the vertical position of interest (relative to the screen).
 	/// \param strict : when true, return nullptr when \c y points either
 	///   above or below the text contents.
 	Row const * getRowNearY(int y, bool strict = false);
-
-public:
-	/// returns the position near the specified x-coordinate of the row.
-	/// x is an absolute screen coord, it is set to the real beginning
-	/// of this column. This takes in account horizontal cursor row scrolling.
-	std::pair<pos_type, bool> getPosNearX(Row const & row, int & x) const;
 
 	/** sets cursor recursively descending into nested editable insets
 	\return the inset pointer if x,y is covering that inset
