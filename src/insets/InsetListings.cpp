@@ -217,6 +217,11 @@ void InsetListings::latex(otexstream & os, OutputParams const & runparams) const
 			}
 			else if (prefixIs(opts[i], "language=")) {
 				minted_language = opts[i].substr(9);
+				// strip off listings dialect which might come
+				// from a former listings setting
+				// E.g., "{[LaTeX]TeX}" > "TeX"
+				if (contains(minted_language, "]"))
+					minted_language = rtrim(token(minted_language, ']', 1), "}");
 				opts.erase(opts.begin() + i);
 			} else
 				++i;
