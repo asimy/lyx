@@ -1409,6 +1409,7 @@ def revert_mintedlangs(document):
         "Ant" : "xlr",
         "{[2005]Ada}" : "ada2005",
         "{[95]Ada}" : "ada95",
+        "{[gnu]Awk}" : "gawk",
         "{[Visual]Basic}" : "visualbasic",
         "{[Objective]C}" : "objectivec",
         "{[Sharp]C}" : "csharp",
