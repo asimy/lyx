@@ -16,6 +16,7 @@
 
 #include "Buffer.h"
 #include "BufferParams.h"
+#include "ColorSet.h"
 #include "Converter.h"
 #include "Encoding.h"
 #include "LyXRC.h"
@@ -681,7 +682,9 @@ void PreviewLoader::Impl::startLoading(bool wait)
 		ColorCode const fg = PreviewLoader::foregroundColor();
 		cs << " --fg " << theApp()->hexName(fg);
 		ColorCode const bg = PreviewLoader::backgroundColor();
-		if (bg == Color_transparent)
+		ARGBColor const bga = argbFromHexName(
+		            lcolor.get32bitHexName(bg, theApp()->isInDarkMode()));
+		if (bga.a < 128)
 			cs << " --bg \"transparent\"";
 		else
 			cs << " --bg " << theApp()->hexName(bg);
