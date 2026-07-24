@@ -1406,6 +1406,7 @@ def revert_mintedlangs(document):
         return
 
     ml_dict = {
+        "Ant" : "xlr",
         "{[2005]Ada}" : "ada2005",
         "{[95]Ada}" : "ada95",
         "{[Visual]Basic}" : "visualbasic",
