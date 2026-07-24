@@ -679,9 +679,12 @@ void PreviewLoader::Impl::startLoading(bool wait)
 	// The colors should be customizable.
 	if (!buffer_.isExporting()) {
 		ColorCode const fg = PreviewLoader::foregroundColor();
+		cs << " --fg " << theApp()->hexName(fg);
 		ColorCode const bg = PreviewLoader::backgroundColor();
-		cs << " --fg " << theApp()->hexName(fg)
-		   << " --bg " << theApp()->hexName(bg);
+		if (bg == Color_transparent)
+			cs << " --bg \"transparent\"";
+		else
+			cs << " --bg " << theApp()->hexName(bg);
 	}
 
 	cs << latexparam;
