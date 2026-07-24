@@ -681,7 +681,8 @@ bool GuiListings::initialiseParams(string const & sdata)
 void GuiListings::clearParams()
 {
 	params_.clear();
-	params_.setMinted(buffer().params().use_minted);
+	if (isBufferAvailable())
+		params_.setMinted(buffer().params().use_minted);
 }
 
 
