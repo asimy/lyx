@@ -39,7 +39,8 @@
 #   --dpi=<res>:   A scale factor, used to ascertain the resolution of the
 #                  generated image which is then passed to gs.
 #   --fg=<color>:  The foreground color as a hexadecimal string, eg '000000'.
-#   --bg=<color>:  The background color as a hexadecimal string, eg 'faf0e6'.
+#   --bg=<color>:  The background color as a hexadecimal string, eg 'faf0e6' or
+#                  keyword 'transparent' for transparent background.
 #   --latex=<exe>: The converter for latex files. Default is latex.
 #   --bibtex=<exe>: The converter for bibtex files. Default is bibtex.
 #   --lilypond:    Preprocess through lilypond-book. Default is false.
@@ -94,7 +95,7 @@ Options:
   --dpi=<res>:   Resolution per inch (default: 128)
   --png, --ppm:  Select the output format (default: png)
   --fg=<color>:  Foreground color (default: black, ie '000000')
-  --bg=<color>:  Background color (default: white, ie 'ffffff')
+  --bg=<color>:  Background color (default: transparent)
   --latex=<exe>: Specify the executable for latex (default: latex)
   --bibtex=<exe>: Specify the executable for bibtex (default: bibtex)
   --lilypond:    Preprocess through lilypond-book (default: false)
@@ -314,7 +315,7 @@ def main(argv):
     # Set defaults.
     dpi = 128
     fg_color = "000000"
-    bg_color = "ffffff"
+    bg_color = "transparent"
     bibtex = None
     latex = None
     lilypond = False
@@ -331,6 +332,7 @@ def main(argv):
         error(f"{err}\n{usage(script_name)}")
 
     opts.reverse()
+
     for opt, val in opts:
         if opt in ("-h", "--help"):
             print(usage(script_name))
@@ -390,10 +392,14 @@ def main(argv):
     progress("File to process: %s" % input_path)
 
     fg_color = bytes(fg_color, 'ascii')
-    bg_color = bytes(bg_color, 'ascii')
+    if bg_color != "transparent":
+        bg_color = bytes(bg_color, 'ascii')
 
     fg_color_dvipng = make_texcolor(fg_color, False).decode('ascii')
-    bg_color_dvipng = "Transparent"
+    if bg_color == "transparent":
+        bg_color_dvipng = "Transparent"
+    else:
+        bg_color_dvipng = make_texcolor(bg_color, False).decode('ascii')
 
     # External programs used by the script.
     latex = find_exe_or_terminate(latex or latex_commands)

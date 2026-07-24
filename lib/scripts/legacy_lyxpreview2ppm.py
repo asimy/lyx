@@ -202,6 +202,8 @@ def legacy_latex_file(latex_file, fg_color, bg_color):
     use_polyglossia_re = re.compile(b"\\s*\\\\usepackage{polyglossia}")
     use_preview_re = re.compile(b"\\s*\\\\usepackage\\[([^]]+)\\]{preview}")
     fg_color_gr = make_texcolor(fg_color, True)
+    if bg_color != "transparent":
+        bg_color_gr = make_texcolor(bg_color, True)
 
     tmp = tempfile.TemporaryFile()
 
@@ -230,7 +232,16 @@ def legacy_latex_file(latex_file, fg_color, bg_color):
                 tmp.write(line)
                 continue
             else:
-                tmp.write(b"""
+                if bg_color != "transparent":
+                    tmp.write(b"""
+\\usepackage{color}
+\\definecolor{lyxfg}{rgb}{%s}
+\\definecolor{lyxbg}{rgb}{%s}
+\\pagecolor{lyxbg}
+\\usepackage{polyglossia}
+""" % (fg_color_gr, bg_color_gr))
+                else:
+                    tmp.write(b"""
 \\usepackage{color}
 \\definecolor{lyxfg}{rgb}{%s}
 \\usepackage{polyglossia}
@@ -241,7 +252,20 @@ def legacy_latex_file(latex_file, fg_color, bg_color):
         # Preview options: add the options lyx and tightpage
         previewopts = match.group(1)
         if not polyglossia:
-            tmp.write(b"""
+            if bg_color != "transparent":
+                tmp.write(b"""
+\\usepackage{color}
+\\definecolor{lyxfg}{rgb}{%s}
+\\definecolor{lyxbg}{rgb}{%s}
+\\pagecolor{lyxbg}
+\\makeatletter
+\\def\\@tempa{cmr}
+\\ifx\\f@family\\@tempa
+  \\IfFileExists{lmodern.sty}{\\usepackage{lmodern}}{\\usepackage{ae,aecompl}}
+\\fi
+""" % (fg_color_gr, bg_color_gr))
+            else:
+                tmp.write(b"""
 \\usepackage{color}
 \\definecolor{lyxfg}{rgb}{%s}
 \\makeatletter
@@ -253,6 +277,9 @@ def legacy_latex_file(latex_file, fg_color, bg_color):
         tmp.write(b"""
 \\usepackage[%s,tightpage]{preview}
 \\makeatletter
+""" % previewopts)
+        if bg_color != "transparent":
+            tmp.write(b"""
 \\ifdefined\\AddToHook
   \\AddToHook{env/preview/before}{\\leavevmode\\begingroup\\special{ps::clippath fill}}
   \\AddToHook{env/preview/after}{\\endgroup}
@@ -260,6 +287,18 @@ def legacy_latex_file(latex_file, fg_color, bg_color):
   \\g@addto@macro\\preview{\\leavevmode\\begingroup\\special{ps::clippath fill}}
   \\g@addto@macro\\endpreview{\\endgroup}
 \\fi
+""")
+        else:
+            tmp.write(b"""
+\\ifdefined\\AddToHook
+  \\AddToHook{env/preview/before}{\\leavevmode\\begingroup\\color{lyxbg}\\special{background \\current@color}\\special{ps::clippath fill}}
+  \\AddToHook{env/preview/after}{\\endgroup}
+\\else
+  \\g@addto@macro\\preview{\\leavevmode\\begingroup\\color{lyxbg}\\special{background \\current@color}\\special{ps::clippath fill}}
+  \\g@addto@macro\\endpreview{\\endgroup}
+\\fi
+""")
+        tmp.write(b"""
 \\g@addto@macro\\preview{\\color{lyxfg}}
 \\let\\pr@set@pagerightoffset\\@empty
 \\ifx\\pagerightoffset\\@undefined\\else
@@ -272,7 +311,7 @@ def legacy_latex_file(latex_file, fg_color, bg_color):
 \\fi
 \\g@addto@macro\\pr@ship@end{\\pr@set@pagerightoffset}
 \\makeatother
-""" % previewopts)
+""")
     if success:
         copyfileobj(tmp, open(latex_file,"wb"), 1)
 
