@@ -13,6 +13,8 @@
 
 #include "InsetListingsParams.h"
 
+#include "ListingLanguage.h"
+
 #include "support/convert.h"
 #include "support/gettext.h"
 #include "support/Length.h"
@@ -243,57 +245,6 @@ docstring ListingsParam::validate(string const & par) const
 }
 
 
-/// languages and language/dialect combinations
-char const * allowed_languages =
-	"no language\nABAP\n[R/2 4.3]ABAP\n[R/2 5.0]ABAP\n[R/3 3.1]ABAP\n"
-	"[R/3 4.6C]ABAP\n[R/3 6.10]ABAP\nACM\nACMscript\nACSL\nAda\n[2005]Ada\n[83]Ada\n"
-	"[95]Ada\nALGOL\n[60]ALGOL\n[68]ALGOL\nAnt\nAssembler\n"
-	"[Motorola68k]Assembler\n[x86masm]Assembler\nAwk\n[gnu]Awk\n[POSIX]Awk\n"
-	"bash\nBasic\n[Visual]Basic\nC\n[ANSI]C\n[Handel]C\n[Objective]C\n"
-	"[Sharp]C\nC++\n[ANSI]C++\n[GNU]C++\n[ISO]C++\n[Visual]C++\nCaml\n"
-	"[light]Caml\n[Objective]Caml\nCIL\nClean\nCobol\n[1974]Cobol\n[1985]Cobol\n"
-	"[ibm]Cobol\nComal 80\ncommand.com\n[WinXP]command.com\nComsol\ncsh\n"
-	"Delphi\nEiffel\nElan\nelisp\nerlang\nEuphoria\nFortran\n[77]Fortran\n[90]Fortran\n"
-	"[95]Fortran\n[03]Fortran\n[08]Fortran\nGAP\nGCL\nGnuplot\nGo\nhansl\nHaskell\nHTML\nIDL\n[CORBA]IDL\ninform\n"
-	"Java\n[AspectJ]Java\nJVMIS\nksh\nLingo\nLisp\n[Auto]Lisp\nLLVM\nLogo\n"
-	"Lua\n[5.0]Lua\n[5.1]Lua\n[5.2]Lua\n[5.3]Lua\n"
-	"make\n[gnu]make\nMathematica\n[1.0]Mathematica\n[3.0]Mathematica\n[11.0]Mathematica\n"
-	"[5.2]Mathematica\nMatlab\nMercury\nMetaPost\nMiranda\nMizar\nML\n"
-	"Modula-2\nMuPAD\nNASTRAN\nOberon-2\nOCL\n[decorative]OCL\n[OMG]OCL\n"
-	"Octave\nOORexx\nOz\nPascal\n[Borland6]Pascal\n[Standard]Pascal\n[XSC]Pascal\n"
-	"Perl\nPHP\nPL/I\nPlasm\nPostScript\nPOV\nProlog\nPromela\nPSTricks\n"
-	"Python\nR\nReduce\nRexx\n[VM/XA]Rexx\nRSL\nRuby\nS\n[PLUS]S\nSAS\nScala\nScilab\nsh\n"
-	"SHELXL\nSimula\n[67]Simula\n[CII]Simula\n[DEC]Simula\n[IBM]Simula\n"
-	"SPARQL\nSQL\ntcl\n[tk]tcl\nTeX\n[AlLaTeX]TeX\n[common]TeX\n[LaTeX]TeX\n"
-	"[plain]TeX\n[primitive]TeX\nVBScript\nVerilog\nVHDL\n[AMS]VHDL\nVRML\n"
-	"[97]VRML\nXML\nXSLT";
-
-
-/// Return language allowed in the GUI without dialect and proper casing
-string const languageonly(string const & lang)
-{
-	string const locase = ascii_lowercase(trim(lang, "{}"));
-	string const all_languages = ascii_lowercase(allowed_languages) + "\n";
-	string language = (lang.at(0) == '[') ? locase + "\n"
-	                                      : string("]") + locase + "\n";
-	size_t i = all_languages.find(language);
-	if (i == string::npos && lang.at(0) != '[') {
-		language[0] = '\n';
-		i = all_languages.find(language);
-	}
-	if (i == string::npos)
-		return lang;
-	if (all_languages.at(i) == '[')
-		i = all_languages.find(']', i);
-	if (i == string::npos)
-		return lang;
-	size_t j = all_languages.find('\n', i + 1);
-	if (j == string::npos)
-		return lang;
-	return string(allowed_languages).substr(i + 1, j - i - 1);
-}
-
-
 /// ListingsParam Validator.
 /// This class is aimed to be a singleton which is instantiated in
 /// \c InsetListingsParams::addParam().
@@ -371,11 +322,11 @@ ParValidator::ParValidator()
 	all_params_[0]["style"] =
 		ListingsParam("", false, ALL, "", empty_hint);
 	all_params_[0]["language"] =
-		ListingsParam("", false, ONEOF, allowed_languages, empty_hint);
+		ListingsParam("", false, ONEOF, listinglanguages.getAllowedLangValues(), empty_hint);
 	all_params_[0]["alsolanguage"] =
-		ListingsParam("", false, ONEOF, allowed_languages, empty_hint);
+		ListingsParam("", false, ONEOF, listinglanguages.getAllowedLangValues(), empty_hint);
 	all_params_[0]["defaultdialect"] =
-		ListingsParam("", false, ONEOF, allowed_languages, empty_hint);
+		ListingsParam("", false, ONEOF, listinglanguages.getAllowedLangValues(), empty_hint);
 	all_params_[0]["printpod"] =
 		ListingsParam("", false, TRUEFALSE, "", empty_hint);
 	all_params_[0]["usekeywordsintag"] =
@@ -811,11 +762,7 @@ ParValidator::ParValidator()
 		ListingsParam("", false, ONEOF,
 			"none\ntopline\nbottomline\nall", empty_hint);
 	all_params_[1]["language"] =
-		ListingsParam("", false, ALL, "", _(
-		"Enter one of the supported languages. However, if you "
-		"are defining a listing inset, it is better using the  "
-		"language combo box, unless you need to enter a language not "
-		"offered there, otherwise the combo box will be disabled."));
+		ListingsParam("", false, ONEOF, listinglanguages.getAllowedLangValues(true), empty_hint);
 	all_params_[1]["lastline"] =
 		ListingsParam("", false, INTEGER, "", empty_hint);
 	all_params_[1]["linenos"] =
@@ -1050,9 +997,6 @@ void InsetListingsParams::addParam(string const & key,
 	if (key.empty())
 		return;
 
-	bool const is_minted_language = minted() && key == "language";
-	string const value = (is_minted_language && !val.empty())
-				? languageonly(val) : val;
 	// duplicate parameters!
 	string keyname = key;
 	if (!replace && hasParam(key))
@@ -1063,24 +1007,24 @@ void InsetListingsParams::addParam(string const & key,
 	// onoff parameter with value false
 	if (!par_validator)
 		par_validator = new ParValidator;
-	if (par_validator->onoff(key) && (value == "false" || value == "{false}"))
+	if (par_validator->onoff(key) && (val == "false" || val == "{false}"))
 		params_.push_back(make_pair(keyname, string()));
 	// if the parameter is surrounded with {}, good
-	else if (prefixIs(value, "{") && suffixIs(value, "}"))
-		params_.push_back(make_pair(keyname, value));
+	else if (prefixIs(val, "{") && suffixIs(val, "}"))
+		params_.push_back(make_pair(keyname, val));
 	// otherwise, check if {} is needed. Add {} to all values with
 	// non-ascii/number characters, just to be safe
 	else {
 		bool has_special_char = false;
-		for (char c : value)
+		for (char c : val)
 			if (!isAlnumASCII(c)) {
 				has_special_char = true;
 				break;
 			}
-		if (has_special_char && !is_minted_language)
-			params_.push_back(make_pair(keyname, "{" + value + "}"));
+		if (has_special_char)
+			params_.push_back(make_pair(keyname, "{" + val + "}"));
 		else
-			params_.push_back(make_pair(keyname, value));
+			params_.push_back(make_pair(keyname, val));
 	}
 }
 

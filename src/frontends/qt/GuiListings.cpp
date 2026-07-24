@@ -18,6 +18,7 @@
 #include "Buffer.h"
 #include "BufferParams.h"
 #include "FuncRequest.h"
+#include "ListingLanguage.h"
 
 #include "insets/InsetListings.h"
 #include "insets/InsetListingsParams.h"
@@ -43,32 +44,6 @@ namespace frontend {
 /////////////////////////////////////////////////////////////////////
 
 
-char const * languages_supported[] =
-{ "no language", "ABAP", "ACM", "ACMscript", "ACSL", "Ada", "ALGOL", "Ant", "Assembler", "Awk", "bash", "Basic", "C",
-  "C++", "Caml", "CIL", "Clean", "Cobol", "Comal 80", "command.com", "Comsol", "csh", "Delphi",
-  "Eiffel", "Elan", "elisp", "erlang", "Euphoria", "Fortran", "GAP", "GCL", "Gnuplot", "Go",
-  "hansl", "Haskell", "HTML", "IDL", "inform",
-  "Java", "JVMIS", "ksh", "Lingo", "Lisp", "LLVM", "Logo", "Lua", "make", "Mathematica", "Matlab", "Mercury",
-  "MetaPost", "Miranda", "Mizar", "ML", "Modula-2", "MuPAD", "NASTRAN", "Oberon-2", "OCL", "Octave", "OORexx",
-  "Oz", "Pascal", "Perl", "PHP", "PL/I", "Plasm", "PostScript", "POV", "Prolog", "Promela",
-  "PSTricks", "Python", "R", "Reduce", "Rexx", "RSL", "Ruby", "S", "SAS", "Scala", "Scilab", "sh",
-  "SHELXL", "Simula", "SPARQL", "SQL", "Swift", "tcl", "TeX", "VBScript", "Verilog", "VHDL",
-  "VRML", "XML", "XSLT", "" };
-
-
-char const * languages_gui[] =
-{ N_("No language"), "ABAP", "ACM", "ACMscript", "ACSL", "Ada", "ALGOL", "Ant", "Assembler", "Awk", "bash", "Basic", "C",
-  "C++", "Caml", "CIL", "Clean", "Cobol", "Comal 80", "command.com", "Comsol", "csh", "Delphi",
-  "Eiffel", "Elan", "elisp", "erlang", "Euphoria", "Fortran", "GAP", "GCL", "Gnuplot", "Go",
-  "hansl", "Haskell", "HTML", "IDL", "inform",
-  "Java", "JVMIS", "ksh", "Lingo", "Lisp", "LLVM", "Logo", "Lua", "make", "Mathematica", "Matlab", "Mercury",
-  "MetaPost", "Miranda", "Mizar", "ML", "Modula-2", "MuPAD", "NASTRAN", "Oberon-2", "OCL", "Octave", "OORexx",
-  "Oz", "Pascal", "Perl", "PHP", "PL/I", "Plasm", "PostScript", "POV", "Prolog", "Promela",
-  "PSTricks", "Python", "R", "Reduce", "Rexx", "RSL", "Ruby", "S", "SAS", "Scala", "Scilab", "sh",
-  "SHELXL", "Simula", "SPARQL", "SQL", "Swift", "tcl", "TeX", "VBScript", "Verilog", "VHDL",
-  "VRML", "XML", "XSLT", "" };
-
-
 struct dialect_info {
 	/// the dialect
 	char const * dialect;
@@ -79,70 +54,6 @@ struct dialect_info {
 	/// is this the default dialect?
 	bool is_default;
 };
-
-
-dialect_info const dialects[] = {
-	{ "R/2 4.3", "ABAP", "R/2 4.3", false },
-	{ "R/2 5.0", "ABAP", "R/2 5.0", false },
-	{ "R/3 3.1", "ABAP", "R/3 3.1", false },
-	{ "R/3 4.6C", "ABAP", "R/3 4.6C", false },
-	{ "R/3 6.10", "ABAP", "R/3 6.10", true },
-	{ "2005", "Ada", "2005", true },
-	{ "83", "Ada", "83", false },
-	{ "95", "Ada", "95", false },
-	{ "60", "Algol", "60", false },
-	{ "68", "Algol", "68", true },
-	{ "Motorola68k", "Assembler", "Motorola 68xxx", false },
-	{ "x86masm", "Assembler", "x86 (MASM)", false },
-	{ "gnu", "Awk", "gnu", true },
-	{ "POSIX", "Awk", "POSIX", false },
-	{ "Visual", "Basic", "Visual", false },
-	{ "ANSI", "C", "ANSI", true },
-	{ "Handel", "C", "Handel", false },
-	{ "Objective", "C", "Objective", false },
-	{ "Sharp", "C", "Sharp", false },
-	{ "ANSI", "C++", "ANSI", false },
-	{ "GNU", "C++", "GNU", false },
-	{ "ISO", "C++", "ISO", true },
-	{ "Visual", "C++", "Visual", false },
-	{ "light", "Caml", "light", true },
-	{ "Objective", "Caml", "Objective", false },
-	{ "1974", "Cobol", "1974", false },
-	{ "1985", "Cobol", "1985", true },
-	{ "ibm", "Cobol", "IBM", false },
-	{ "WinXP", "command.com", "Windows XP", true },
-	{ "77", "Fortran", "77", false },
-	{ "90", "Fortran", "90", false },
-	{ "95", "Fortran", "95", true },
-	{ "CORBA", "IDL", "CORBA", false },
-	{ "AspectJ", "Java", "Aspect J", false },
-	{ "Auto", "Lisp", "Auto", false },
-	{ "gnu", "make", "gnu", false },
-	{ "1.0", "Mathematica", "1.0", false },
-	{ "3.0", "Mathematica", "3.0", false },
-	{ "5.2", "Mathematica", "5.2", true },
-	{ "decorative", "OCL", "decorative", false },
-	{ "OMG", "OCL", "OMG", true },
-	{ "Borland6", "Pascal", "Borland 6", false },
-	{ "Standard", "Pascal", "Standard", true },
-	{ "XSC", "Pascal", "XSC", false },
-	{ "PLUS", "S", "PLUS", false },
-	{ "67", "Simula", "67", true },
-	{ "CII", "Simula", "CII", false },
-	{ "DEC", "Simula", "DEC", false },
-	{ "IBM", "Simula", "IBM", false },
-	{ "tk", "tcl", "tk", false },
-	{ "AlLaTeX", "TeX", "AlLaTeX", false },
-	{ "common", "TeX", "common", false },
-	{ "LaTeX", "TeX", "LaTeX", false },
-	{ "plain", "TeX", "plain", true },
-	{ "primitive", "TeX", "primitive", false },
-	{ "AMS", "VHDL", "AMS", false },
-	{ "97", "VRML", "97", true }
-};
-
-
-size_t const nr_dialects = sizeof(dialects) / sizeof(dialect_info);
 
 
 char const * font_sizes[] =
@@ -213,8 +124,7 @@ GuiListings::GuiListings(GuiView & lv)
 	connect(bypassCB, SIGNAL(clicked()),
 		this, SLOT(setListingsMsg()));
 
-	for (int n = 0; languages_supported[n][0]; ++n)
-		languageCO->addItem(qt_(languages_gui[n]));
+	updateLangs();
 
 	for (int n = 0; font_styles[n][0]; ++n)
 		fontstyleCO->addItem(qt_(font_styles_gui[n]));
@@ -239,7 +149,33 @@ GuiListings::GuiListings(GuiView & lv)
 		qt_("Input listing parameters on the right. Enter ? for a list of parameters."));
 
 	updateContents();
+}
 
+
+void GuiListings::onBufferViewChanged()
+{
+	if (isVisibleView())
+		updateLangs();
+}
+
+
+void GuiListings::updateLangs()
+{
+	if (buffer().isClosing())
+		return;
+
+	ListingLanguages::const_iterator it = listinglanguages.begin();
+	ListingLanguages::const_iterator end = listinglanguages.end();
+	string const package = buffer().params().use_minted ? "minted" : "listings";
+	for (; it != end; ++it) {
+		if ((*it).second.isSupported(package)) {
+			if ((*it).first == "none")
+				// this goes first
+				languageCO->insertItem(0, qt_((*it).second.display()), "none");
+			else
+				languageCO->addItem(qt_((*it).second.display()), toqstr((*it).first));
+		}
+	}
 }
 
 
@@ -251,19 +187,13 @@ void GuiListings::change_adaptor()
 
 string GuiListings::construct_params()
 {
-	string language = languages_supported[qMax(0, languageCO->currentIndex())];
-	string dialect;
-	string const dialect_gui = fromqstr(dialectCO->currentText());
-	if (dialectCO->currentIndex() > 0) {
-		for (size_t i = 0; i != nr_dialects; ++i) {
-			if (dialect_gui == dialects[i].gui
-			&& dialects[i].language == language
-			&& !dialects[i].is_default) {
-				dialect = dialects[i].dialect;
-				break;
-			}
-		}
-	}
+	string const language = fromqstr(languageCO->currentData().toString());
+	string const dialect = fromqstr(dialectCO->currentData().toString());
+	ListingLanguage const * ll = listinglanguages.getListingLanguage(language);
+	bool const need_dialect = dialect != "none"
+			&& ll != nullptr
+			&& ((buffer().params().use_minted && ll->isMintedDialect(dialect))
+			    || (!buffer().params().use_minted && ll->isDefaultDialect(dialect)));
 
 	bool float_ = floatCB->isChecked();
 	string placement;
@@ -320,8 +250,11 @@ string GuiListings::construct_params()
 	// compose a string
 	InsetListingsParams par;
 	par.setMinted(use_minted);
+	string const langparam = need_dialect
+			? "{[" + dialect + "]" + language + "}"
+			: language;
 	if (use_minted) {
-		if (language == "no language" && !contains(extra, "language=")) {
+		if (language == "none" && !contains(extra, "language=")) {
 			string const & blp = buffer().params().listings_params;
 			size_t start = blp.find("language=");
 			if (start != string::npos) {
@@ -332,14 +265,11 @@ string GuiListings::construct_params()
 				par.addParam("language", blp.substr(start, len));
 			} else
 				par.addParam("language", "TeX");
-		} else
-			par.addParam("language", language);
-	} else if (language != "no language" && !contains(extra, "language=")) {
-		if (dialect.empty())
-			par.addParam("language", language);
-		else
-			par.addParam("language", "{[" + dialect + "]" + language + "}");
-	}
+		} else if (language != "none")
+			par.addParam("language", langparam);
+	} else if (language != "none" && !contains(extra, "language="))
+		par.addParam("language", langparam);
+
 	// this dialog uses float=placement instead of float,floatplacement=placement
 	// because float accepts *tbph and floatplacement accepts bph.
 	// our placement textedit is actually for the float parameter
@@ -429,22 +359,23 @@ void GuiListings::on_numberSideCO_currentIndexChanged(int index)
 void GuiListings::on_languageCO_currentIndexChanged(int index)
 {
 	dialectCO->clear();
-	// 0 is "no dialect"
-	int default_dialect = 0;
-	dialectCO->addItem(qt_("No dialect"));
-	string const language = languages_supported[index];
 
-	for (size_t i = 0; i != nr_dialects; ++i) {
-		if (language == dialects[i].language) {
-			dialectCO->addItem(qt_(dialects[i].gui));
-			if (dialects[i].is_default)
-				default_dialect =
-					dialectCO->findText(qt_(dialects[i].gui));
+	QString default_dialect = toqstr("none");
+	dialectCO->addItem(qt_("No dialect"), default_dialect);
+
+	ListingLanguage const * ll =
+		listinglanguages.getListingLanguage(fromqstr(languageCO->itemData(index).toString()));
+	if (ll != nullptr) {
+		for (auto const & d : ll->getDialects()) {
+			if (buffer().params().use_minted && d.second.mintedname.empty())
+				continue;
+			dialectCO->addItem(qt_(d.second.guiname), toqstr(d.first));
+			if (d.second.listingsdefault)
+				default_dialect = toqstr(d.first);
 		}
 	}
-	dialectCO->setCurrentIndex(default_dialect);
-	dialectCO->setEnabled(dialectCO->count() > 1
-			      && !buffer().params().use_minted);
+	dialectCO->setCurrentIndex(dialectCO->findData(default_dialect));
+	dialectCO->setEnabled(dialectCO->count() > 1);
 }
 
 
@@ -471,7 +402,7 @@ void GuiListings::updateContents()
 	// set default values
 	listingsTB->setPlainText(
 		qt_("Input listing parameters on the right. Enter ? for a list of parameters."));
-	languageCO->setCurrentIndex(findToken(languages_supported, "no language"));
+	languageCO->setCurrentIndex(languageCO->findData("none"));
 	dialectCO->setCurrentIndex(0);
 	floatCB->setChecked(false);
 	placementLE->clear();
@@ -509,25 +440,20 @@ void GuiListings::updateContents()
 				size_t end_dialect = arg.find("]");
 				dialect = arg.substr(1, end_dialect - 1);
 				language = arg.substr(end_dialect + 1);
+			} else if (use_minted && !listinglanguages.getMintedLangFromDialect(arg).first.empty()) {
+				language = listinglanguages.getMintedLangFromDialect(arg).first;
+				dialect = listinglanguages.getMintedLangFromDialect(arg).second;
 			} else {
 				language = arg;
 			}
-			int n = findToken(languages_supported, language);
+			int n = languageCO->findData(toqstr(language));
 			if (n >= 0) {
 				languageCO->setCurrentIndex(n);
 				in_gui = true;
 			}
 			// on_languageCO_currentIndexChanged should have set dialects
 			if (!dialect.empty()) {
-				string dialect_gui;
-				for (size_t i = 0; i != nr_dialects; ++i) {
-					if (dialect == dialects[i].dialect
-					    && dialects[i].language == language) {
-						dialect_gui = dialects[i].gui;
-						break;
-					}
-				}
-				n = dialectCO->findText(qt_(dialect_gui));
+				n = dialectCO->findData(toqstr(dialect));
 				if (n >= 0)
 					dialectCO->setCurrentIndex(n);
 				else
@@ -536,8 +462,7 @@ void GuiListings::updateContents()
 			if (in_gui)
 				*it = "";
 			languageCO->setEnabled(in_gui);
-			dialectCO->setEnabled(!use_minted &&
-				in_gui && dialectCO->count() > 1);
+			dialectCO->setEnabled(in_gui && dialectCO->count() > 1);
 		} else if (prefixIs(*it, "float")) {
 			floatCB->setChecked(true);
 			inlineCB->setChecked(false);

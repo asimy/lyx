@@ -36,6 +36,7 @@
 #include "HunspellChecker.h"
 #include "KeyMap.h"
 #include "Language.h"
+#include "ListingLanguage.h"
 #include "LaTeXColors.h"
 #include "LaTeXFonts.h"
 #include "LayoutFile.h"
@@ -987,6 +988,8 @@ bool LyX::init()
 		return false;
 	if (!readLanguagesFile("languages"))
 		return false;
+	if (!readListingLanguagesFile("listinglanguages"))
+		return false;
 
 	LYXERR(Debug::INIT, "Reading layouts...");
 	// Load the layouts
@@ -1144,6 +1147,21 @@ bool LyX::readLanguagesFile(string const & name)
 		return false;
 	}
 	languages.read(lang_path);
+	return true;
+}
+
+
+// Read the listing languages file `name'
+bool LyX::readListingLanguagesFile(string const & name)
+{
+	LYXERR(Debug::INIT, "About to read " << name << "...");
+
+	FileName const llang_path = libFileSearch(string(), name);
+	if (llang_path.empty()) {
+		showFileError(name);
+		return false;
+	}
+	listinglanguages.read(llang_path);
 	return true;
 }
 

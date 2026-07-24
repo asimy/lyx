@@ -1398,6 +1398,52 @@ def revert_specialfonts(document):
 
     add_to_preamble(document, ["\\AddToHook{package/fontspec/after}{%s}" % cmd])
 
+
+def revert_mintedlangs(document):
+    """Revert some special minted languages to option values"""
+
+    if find_token(document.header, "\\use_minted 1", 0) == -1:
+        return
+
+    ml_dict = {
+        "{[2005]Ada}" : "ada2005",
+        "{[95]Ada}" : "ada95",
+        "{[Visual]Basic}" : "visualbasic",
+        "{[Objective]C}" : "objectivec",
+        "{[Sharp]C}" : "csharp",
+        "{[Objective]Caml}" : "ocaml",
+        "Caml" : "ocaml",
+        "{Comal 80}" : "comal80",
+        "{command.com}" : "winbatch",
+        "inform" : "inform6",
+        "{[AspectJ]Java}" : "aspectj",
+        "{Modula-2}" : "modula2",
+        "{[PLUS]S}" : "splus",
+        "{[LaTeX]TeX}" : "latex",
+    }
+
+    i = 0
+    while True:
+        i = find_token(document.body, "\\begin_inset listings", i + 1)
+        if i == -1:
+            return
+        j = find_end_of_inset(document.body, i)
+        if j == -1:
+            document.warning("Malformed LyX document: Could not find end of listings inset.")
+            continue
+        k = find_token(document.body, "lstparams", i, j)
+        if k == -1:
+            continue
+        lp = get_quoted_value(document.body, "lstparams", k)
+        lps = lp.split(",")
+        lps_res = []
+        for l in lps:
+            if "language=" in l:
+                if l[9:] in ml_dict:
+                    l = l.replace(l[9:], ml_dict[l[9:]])
+            lps_res.append(l)
+        document.body[k] = "lstparams \"%s\"" % ",".join(lps_res)
+
 ##
 # Conversion hub
 #
@@ -1413,11 +1459,13 @@ convert = [
     [650, []],
     [651, []],
     [652, [convert_removed_numeric]],
-    [653, []]
+    [653, []],
+    [654, []]
 ]
 
 
 revert = [
+    [653, [revert_mintedlangs]],
     [652, [revert_specialfonts]],
     [651, [revert_numeric]],
     [650, [revert_lang_local]],

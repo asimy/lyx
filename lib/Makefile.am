@@ -8,7 +8,7 @@ EXTRA_DIST = examples/CMakeLists.txt scripts/CMakeLists.txt examples/README.new_
 
 dist_pkgdata_DATA = CREDITS autocorrect chkconfig.ltx \
 	encodings layouttranslations languages latexcolors latexfonts \
-	math_conflicts RELEASE-NOTES symbols syntax.default \
+	listinglanguages math_conflicts RELEASE-NOTES symbols syntax.default \
 	unicode_alphanum_variants unicodesymbols
 
 # We use DATA now instead of PYTHON because automake 1.11.2 complains.

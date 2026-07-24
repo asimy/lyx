@@ -129,6 +129,8 @@ private:
 	/// \param symbols_name unicode->LaTeX mapping file
 	bool readEncodingsFile(std::string const & enc_name,
 			       std::string const & symbols_name);
+	/// read the given languages file
+	bool readListingLanguagesFile(std::string const & name);
 	/// parsing of non-gui LyX options.
 	void easyParse(int & argc, char * argv[]);
 	/// shows up a parsing error on screen

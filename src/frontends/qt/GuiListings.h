@@ -29,6 +29,8 @@ public:
 	/// validate listings parameters and return an error message, if any
 	docstring validate_listings_params();
 private Q_SLOTS:
+	void onBufferViewChanged() override;
+	///
 	void change_adaptor();
 	/// AFAIK, QValidator only works for QLineEdit so
 	/// I have to validate listingsED (QTextEdit) manually.
@@ -43,6 +45,8 @@ private Q_SLOTS:
 	void on_numberSideCO_currentIndexChanged(int);
 	/// show dialect when language is chosen
 	void on_languageCO_currentIndexChanged(int);
+	///
+	void updateLangs();
 private:
 	/// return false if validate_listings_params returns error
 	bool isValid() override;

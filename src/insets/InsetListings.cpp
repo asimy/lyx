@@ -24,6 +24,7 @@
 #include "InsetLabel.h"
 #include "InsetLayout.h"
 #include "Language.h"
+#include "ListingLanguage.h"
 #include "LaTeXFeatures.h"
 #include "output_latex.h"
 #include "output_docbook.h"
@@ -217,11 +218,15 @@ void InsetListings::latex(otexstream & os, OutputParams const & runparams) const
 			}
 			else if (prefixIs(opts[i], "language=")) {
 				minted_language = opts[i].substr(9);
-				// strip off listings dialect which might come
-				// from a former listings setting
-				// E.g., "{[LaTeX]TeX}" > "TeX"
-				if (contains(minted_language, "]"))
-					minted_language = rtrim(token(minted_language, ']', 1), "}");
+				// strip off dialect
+				if (contains(minted_language, "]")) {
+					string dialect;
+					minted_language = rtrim(split(minted_language, dialect, ']'), "}");
+					dialect = ltrim(ltrim(dialect, "{"), "[");
+					ListingLanguage const * ll = listinglanguages.getListingLanguage(minted_language);
+					if (ll && ll->isMintedDialect(dialect))
+						minted_language = ll->getMintedLang(dialect);
+				}
 				opts.erase(opts.begin() + i);
 			} else
 				++i;
@@ -242,6 +247,14 @@ void InsetListings::latex(otexstream & os, OutputParams const & runparams) const
 			minted_language = blp.substr(start, len);
 		} else
 			minted_language = "TeX";
+	}
+
+	if (use_minted) {
+		minted_language = rtrim(ltrim(minted_language, "{"), "}");
+		// Check whether we have a specific minted language
+		ListingLanguage const * ll = listinglanguages.getListingLanguage(minted_language);
+		if (ll)
+			minted_language = ll->getMintedLang();
 	}
 
 	// get the paragraphs. We can not output them directly to given odocstream

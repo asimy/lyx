@@ -1,0 +1,725 @@
+##########################################################################
+#
+# Listing Languages supported by LyX
+#
+# Syntax:
+#
+# ListingLanguage <lyxname>
+#   GuiName             "<Gui Name>"
+#   MintedLang          <lang>
+#   Dialect             <listings dialect name>
+#       GuiName         "<Gui Name>"
+#       MintedLang      <lang>
+#       ListingsDefault <0,1>
+#   EndDialect
+#   Packages            <listings,minted>
+# End
+#
+# NOTE:
+# * If you want to extend this list, put the extensions in a new
+#   file 'listinglanguages' in your user directory which has the
+#   keyword InputGlobal on top.
+#
+#############################################################################
+
+ListingLanguage none
+	GuiName "No language"
+	Packages listings,minted
+End
+
+ListingLanguage ABAP
+	GuiName "ABAP"
+	Dialect "R/2 4.3"
+		GuiName "R/2 4.3"
+	EndDialect
+	Dialect "R/2 5.0"
+		GuiName "R/2 5.0"
+	EndDialect
+	Dialect "R/3 3.1"
+		GuiName "R/3 3.1"
+	EndDialect
+	Dialect "R/3 4.6C"
+		GuiName "R/3 4.6C"
+	EndDialect
+	Dialect "R/3 6.10"
+		GuiName "R/3 6.10"
+		ListingsDefault 1
+	EndDialect
+	Packages listings,minted
+End
+
+# ABNF
+
+ListingLanguage ACM
+	GuiName "ACM"
+	Packages listings
+End
+
+ListingLanguage ACMscript
+	GuiName "ACMscript"
+	Packages listings,minted
+End
+
+ListingLanguage ACSL
+	GuiName "ACSL"
+	Packages listings
+End
+
+# ActionScript
+
+# ActionScript3
+
+ListingLanguage Ada
+	GuiName "Ada"
+	Dialect 2005
+		GuiName "2005"
+		MintedLang ada2005
+		ListingsDefault 1
+	EndDialect
+	Dialect 83
+		GuiName "83"
+	EndDialect
+	Dialect 95
+		GuiName "95"
+		MintedLang ada95
+	EndDialect
+	Packages listings,minted
+End
+
+
+# ADL
+
+# Agda
+
+# Aheui
+
+ListingLanguage ALGOL
+	GuiName "ALGOL"
+	Packages listings
+End
+
+# Alloy
+
+# AmbientTalk (ambienttalk, ambienttalk/2)
+
+# AMDGPU
+
+# Ampl
+
+# ANSYS
+
+ListingLanguage Ant
+	GuiName "Ant"
+	MintedLang  antlr
+	Packages listings,minted
+End
+
+ListingLanguage Assembler
+	GuiName "Assembler"
+	Dialect Motorola68k
+		GuiName "Motorola 68xxx"
+	EndDialect
+	Dialect x86masm
+		GuiName "x86 (MASM)"
+	EndDialect
+	Packages listings
+End
+
+ListingLanguage Awk
+	GuiName "Awk"
+	Dialect gnu
+		GuiName "gnu"
+		ListingsDefault 1
+	EndDialect
+	Dialect POSIX
+		GuiName "POSIX"
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage bash
+	GuiName "bash"
+	Packages listings,minted
+End
+
+ListingLanguage Basic
+	GuiName "Basic"
+	Dialect Visual
+		GuiName "Visual"
+                MintedLang visualbasic
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage C
+	GuiName "C"
+	Dialect ANSI
+		GuiName "ANSI"
+		ListingsDefault 1
+		MintedLang c
+	EndDialect
+	Dialect Handel
+		GuiName "Handel"
+	EndDialect
+	Dialect Objective
+		GuiName "Objective"
+        	MintedLang objectivec
+	EndDialect
+	Dialect Sharp
+		GuiName "Sharp"
+		MintedLang csharp
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage C++
+	GuiName "C++"
+	Dialect ANSI
+		GuiName "ANSI"
+	EndDialect
+	Dialect GNU
+		GuiName "GNU"
+	EndDialect
+	Dialect ISO
+		GuiName "ISO"
+		ListingsDefault 1
+	EndDialect
+	Dialect Visual
+		GuiName "Visual"
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage Caml
+	GuiName "Caml"
+	MintedLang ocaml
+	Dialect light
+		GuiName "light"
+		ListingsDefault 1
+	EndDialect
+	Dialect Objective
+		GuiName "Objective"
+		MintedLang ocaml
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage CIL
+	GuiName "CIL"
+	Packages listings
+End
+
+ListingLanguage Clean
+	GuiName "Clean"
+	Packages listings,minted
+End
+
+ListingLanguage Cobol
+	GuiName "Cobol"
+	Dialect 1974
+		GuiName "1974"
+	EndDialect
+	Dialect 1985
+		GuiName "1985"
+		ListingsDefault 1
+	EndDialect
+	Dialect ibm
+		GuiName "IBM"
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage "Comal 80"
+	GuiName "Comal 80"
+	MintedLang comal80
+	Packages listings,minted
+End
+
+ListingLanguage command.com
+	GuiName "command.com"
+	MintedLang winbatch
+	Dialect WinXP
+		GuiName "Windows XP"
+	ListingsDefault 1
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage Comsol
+	GuiName "Comsol"
+	Packages listings
+End
+
+ListingLanguage csh
+	GuiName "csh"
+	Packages listings,minted
+End
+
+ListingLanguage Delphi
+	GuiName "Delphi"
+	Packages listings,minted
+End
+
+ListingLanguage Eiffel
+	GuiName "Eiffel"
+	Packages listings,minted
+End
+
+ListingLanguage Elan
+	GuiName "Elan"
+	Packages listings
+End
+
+ListingLanguage elisp
+	GuiName "Emacs Lisp"
+	Packages listings,minted
+End
+
+ListingLanguage erlang
+	GuiName "erlang"
+	Packages listings,minted
+End
+
+ListingLanguage Euphoria
+	GuiName "Euphoria"
+	Packages listings
+End
+
+ListingLanguage Fortran
+	GuiName "Fortran"
+	Dialect 77
+		GuiName "77"
+	EndDialect
+	Dialect 90
+		GuiName "90"
+	EndDialect
+	Dialect 95
+		GuiName "95"
+		ListingsDefault 1
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage GAP
+	GuiName "GAP"
+	Packages listings,minted
+End
+
+ListingLanguage GCL
+	GuiName "GCL"
+	Packages listings
+End
+
+ListingLanguage Gnuplot
+	GuiName "Gnuplot"
+	Packages listings,minted
+End
+
+ListingLanguage Go
+	GuiName "Go"
+	Packages listings,minted
+End
+
+ListingLanguage hansl
+	GuiName "hansl"
+	Packages listings
+End
+
+ListingLanguage Haskell
+	GuiName "Haskell"
+	Packages listings,minted
+End
+
+ListingLanguage HTML
+	GuiName "HTML"
+	Packages listings,minted
+End
+
+ListingLanguage IDL
+	GuiName "IDL"
+	Dialect CORBA
+		GuiName "CORBA"
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage inform
+	GuiName "inform"
+	MintedLang inform6
+	Packages listings,minted
+End
+
+ListingLanguage Java
+	GuiName "Java"
+	Dialect AspectJ
+		GuiName "Aspect J"
+		MintedLang aspectj
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage JVMIS
+	GuiName "JVMIS"
+	Packages listings
+End
+
+ListingLanguage ksh
+	GuiName "ksh"
+	Packages listings,minted
+End
+
+ListingLanguage Lingo
+	GuiName "Lingo"
+	Packages listings
+End
+
+ListingLanguage Lisp
+	GuiName "Lisp"
+	Dialect Auto
+		GuiName "Auto"
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage LLVM
+	GuiName "LLVM"
+	Packages listings,minted
+End
+
+ListingLanguage Logo
+	GuiName "Logo"
+	Packages listings
+End
+
+ListingLanguage Lua
+	GuiName "Lua"
+	Packages listings,minted
+End
+
+ListingLanguage make
+	GuiName "make"
+	Dialect gnu
+		GuiName "gnu"
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage Mathematica
+	GuiName "Mathematica"
+	Dialect 1.0
+		GuiName "1.0"
+	EndDialect
+	Dialect 3.0
+		GuiName "3.0"
+	EndDialect
+	Dialect 5.2
+		GuiName "5.2"
+		ListingsDefault 1
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage Matlab
+	GuiName "Matlab"
+	Packages listings,minted
+End
+
+ListingLanguage Mercury
+	GuiName "Mercury"
+	Packages listings
+End
+
+ListingLanguage MetaPost
+	GuiName "MetaPost"
+	Packages listings
+End
+
+ListingLanguage Miranda
+	GuiName "Miranda"
+	Packages listings
+End
+
+ListingLanguage Mizar
+	GuiName "Mizar"
+	Packages listings
+End
+
+ListingLanguage ML
+	GuiName "ML"
+	Packages listings
+End
+
+ListingLanguage Modula-2
+	GuiName "Modula-2"
+	MintedLang modula2
+	Packages listings,minted
+End
+
+ListingLanguage MuPAD
+	GuiName "MuPAD"
+	Packages listings,minted
+End
+
+ListingLanguage NASTRAN
+	GuiName "NASTRAN"
+	Packages listings,minted
+End
+
+ListingLanguage Oberon-2
+	GuiName "Oberon-2"
+	Packages listings
+End
+
+ListingLanguage OCL
+	GuiName "OCL"
+	Dialect decorative
+		GuiName "decorative"
+	EndDialect
+	Dialect OMG
+		GuiName "OMG"
+		ListingsDefault 1
+	EndDialect
+	Packages listings
+End
+
+ListingLanguage Octave
+	GuiName "Octave"
+	Packages listings,minted
+End
+
+ListingLanguage OORexx
+	GuiName "OORexx"
+	Packages listings
+End
+
+ListingLanguage Oz
+	GuiName "Oz"
+	Packages listings
+End
+
+ListingLanguage Pascal
+	GuiName "Pascal"
+	Dialect Borland6
+		GuiName "Borland 6"
+	EndDialect
+	Dialect Standard
+		GuiName "Standard"
+		ListingsDefault 1
+	EndDialect
+	Dialect XSC
+		GuiName "XSC"
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage Perl
+	GuiName "Perl"
+	Packages listings,minted
+End
+
+ListingLanguage PHP
+	GuiName "PHP"
+	Packages listings,minted
+End
+
+ListingLanguage PL/I
+	GuiName "PL/I"
+	Packages listings
+End
+
+ListingLanguage Plasm
+	GuiName "Plasm"
+	Packages listings
+End
+
+ListingLanguage PostScript
+	GuiName "PostScript"
+	Packages listings,minted
+End
+
+ListingLanguage POV
+	GuiName "POV"
+	Packages listings,minted
+End
+
+ListingLanguage Prolog
+	GuiName "Prolog"
+	Packages listings,minted
+End
+
+ListingLanguage Promela
+	GuiName "Promela"
+	Packages listings,minted
+End
+
+ListingLanguage PSTricks
+	GuiName "PSTricks"
+	Packages listings
+End
+
+ListingLanguage Python
+	GuiName "Python"
+	Packages listings,minted
+End
+
+ListingLanguage R
+	GuiName "R"
+	Packages listings,minted
+End
+
+ListingLanguage Reduce
+	GuiName "Reduce"
+	Packages listings
+End
+
+ListingLanguage Rexx
+	GuiName "Rexx"
+	Packages listings,minted
+End
+
+ListingLanguage RSL
+	GuiName "RSL"
+	Packages listings,minted
+End
+
+ListingLanguage Ruby
+	GuiName "Ruby"
+	Packages listings,minted
+End
+
+ListingLanguage S
+	GuiName "S"
+	Dialect PLUS
+		GuiName "PLUS"
+		MintedLang splus
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage SAS
+	GuiName "SAS"
+	Packages listings,minted
+End
+
+ListingLanguage Scala
+	GuiName "Scala"
+	Packages listings,minted
+End
+
+ListingLanguage Scilab
+	GuiName "Scilab"
+	Packages listings,minted
+End
+
+ListingLanguage sh
+	GuiName "sh"
+	Packages listings,minted
+End
+
+ListingLanguage SHELXL
+	GuiName "SHELXL"
+	Packages listings
+End
+
+ListingLanguage Simula
+	GuiName "Simula"
+	Dialect 67
+		GuiName "67"
+		ListingsDefault 1
+	EndDialect
+	Dialect CII
+		GuiName "CII"
+	EndDialect
+	Dialect DEC
+		GuiName "DEC"
+	EndDialect
+	Dialect IBM
+		GuiName "IBM"
+	EndDialect
+	Packages listings
+End
+
+# Soong
+
+ListingLanguage SPARQL
+	GuiName "SPARQL"
+	Packages listings,minted
+End
+
+ListingLanguage SQL
+	GuiName "SQL"
+	Packages listings,minted
+End
+
+ListingLanguage Swift
+	GuiName "Swift"
+	Packages listings,minted
+End
+
+ListingLanguage tcl
+	GuiName "tcl"
+	Dialect tk
+		GuiName "tk"
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage TeX
+	GuiName "TeX"
+	Dialect AlLaTeX
+		GuiName "AlLaTeX"
+	EndDialect
+	Dialect common
+		GuiName "common"
+	EndDialect
+	Dialect LaTeX
+		GuiName "LaTeX"
+		MintedLang latex
+	EndDialect
+	Dialect plain
+		GuiName "plain"
+		ListingsDefault 1
+	EndDialect
+	Dialect primitive
+		GuiName "primitive"
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage VBScript
+	GuiName "VBScript"
+	Packages listings,minted
+End
+
+ListingLanguage Verilog
+	GuiName "Verilog"
+	Packages listings,minted
+End
+
+ListingLanguage VHDL
+	GuiName "VHDL"
+	Dialect AMS
+		GuiName "AMS"
+	EndDialect
+	Packages listings,minted
+End
+
+ListingLanguage VRML
+	GuiName "VRML"
+	Dialect 97
+		GuiName "97"
+		ListingsDefault 1
+	EndDialect
+	Packages listings
+End
+
+ListingLanguage XML
+	GuiName "XML"
+	Packages listings,minted
+End
+
+ListingLanguage XSLT
+	GuiName "XSLT"
+	Packages listings,minted
+End
+

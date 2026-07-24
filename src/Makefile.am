@@ -211,6 +211,8 @@ liblyxcore_a_SOURCES = \
 	KeySequence.h \
 	Language.cpp \
 	Language.h \
+	ListingLanguage.cpp \
+	ListingLanguage.h \
 	LaTeX.cpp \
 	LaTeX.h \
 	LaTeXColors.cpp \
