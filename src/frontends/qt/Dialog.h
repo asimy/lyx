@@ -130,14 +130,14 @@ public:
 	void hideView();
 
 	/// Prepare dialog and display it.
-    void showView() { return showView(Qt::PopupFocusReason); }
+	void showView() { return showView(Qt::PopupFocusReason); }
 
-    /// Prepare dialog and display it.
-    /// \param reason provides the focus reason of the dialog.
-    /// E.g. dialog "findreplaceadv" requires special treatment after
-    /// obtaining focus in terms of the input method item transformation,
-    /// so should be marked as reason = Qt::OtherFocusReason.
-    void showView(Qt::FocusReason reason);
+	/// Prepare dialog and display it.
+	/// \param reason provides the focus reason of the dialog.
+	/// E.g. dialog "findreplaceadv" requires special treatment after
+	/// obtaining focus in terms of the input method item transformation,
+	/// so should be marked as reason = Qt::OtherFocusReason.
+	void showView(Qt::FocusReason reason);
 
 	/// Prepare dialog before view.
 	void prepareView();
