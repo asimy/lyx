@@ -1420,6 +1420,8 @@ def revert_mintedlangs(document):
         "inform" : "inform6",
         "{[AspectJ]Java}" : "aspectj",
         "{Modula-2}" : "modula2",
+        "{[2]Python}" : "python2",
+        "{[3]Python}" : "python3",
         "{[PLUS]S}" : "splus",
         "{[LaTeX]TeX}" : "latex",
     }

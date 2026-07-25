@@ -122,6 +122,9 @@ ListingLanguage Assembler
 	Dialect x86masm
 		GuiName "x86 (MASM)"
 	EndDialect
+	Dialect riscv
+		GuiName "RISC-V"
+	EndDialect
 	Packages listings
 End
 
@@ -175,6 +178,9 @@ End
 
 ListingLanguage C++
 	GuiName "C++"
+	Dialect 11
+		GuiName "11"
+	EndDialect
 	Dialect ANSI
 		GuiName "ANSI"
 	EndDialect
@@ -212,6 +218,12 @@ End
 
 ListingLanguage Clean
 	GuiName "Clean"
+	Packages listings,minted
+End
+
+
+ListingLanguage CMake
+	GuiName "CMake"
 	Packages listings,minted
 End
 
@@ -298,6 +310,15 @@ ListingLanguage Fortran
 		GuiName "95"
 		ListingsDefault 1
 	EndDialect
+	Dialect 03
+		GuiName "03"
+	EndDialect
+	Dialect 08
+		GuiName "08"
+	EndDialect
+	Dialect 18
+		GuiName "18"
+	EndDialect
 	Packages listings,minted
 End
 
@@ -345,7 +366,7 @@ ListingLanguage IDL
 End
 
 ListingLanguage inform
-	GuiName "inform"
+	GuiName "Inform"
 	MintedLang inform6
 	Packages listings,minted
 End
@@ -394,6 +415,19 @@ End
 
 ListingLanguage Lua
 	GuiName "Lua"
+	Dialect 95
+		GuiName "5.0"
+	EndDialect
+	Dialect 95
+		GuiName "5.1"
+	EndDialect
+	Dialect 95
+		GuiName "5,2"
+	EndDialect
+	Dialect 95
+		GuiName "5,3"
+		ListingsDefault 1
+	EndDialect
 	Packages listings,minted
 End
 
@@ -415,6 +449,9 @@ ListingLanguage Mathematica
 	EndDialect
 	Dialect 5.2
 		GuiName "5.2"
+	EndDialect
+	Dialect 11.0
+		GuiName "11.0"
 		ListingsDefault 1
 	EndDialect
 	Packages listings,minted
@@ -422,6 +459,9 @@ End
 
 ListingLanguage Matlab
 	GuiName "Matlab"
+	Dialect 5.1
+		GuiName "5.1"
+	EndDialect
 	Packages listings,minted
 End
 
@@ -560,6 +600,15 @@ End
 
 ListingLanguage Python
 	GuiName "Python"
+	Dialect 2
+		GuiName "Python 2"
+		MintedLang python2
+		ListingsDefault 1
+	EndDialect
+	Dialect 3
+		GuiName "Python 3"
+		MintedLang python3
+	EndDialect
 	Packages listings,minted
 End
 
@@ -575,6 +624,9 @@ End
 
 ListingLanguage Rexx
 	GuiName "Rexx"
+	Dialect "VM/XA"
+		GuiName "VM/XA"
+	EndDialect
 	Packages listings,minted
 End
 
@@ -604,6 +656,9 @@ End
 
 ListingLanguage Scala
 	GuiName "Scala"
+	Dialect "3.0"
+		GuiName "Scala 3.0"
+	EndDialect
 	Packages listings,minted
 End
 
