@@ -166,20 +166,20 @@ bool ListingLanguage::isSupported(string const & package) const
 }
 
 
-bool ListingLanguage::isDefaultDialect(std::string const & dialect) const
+bool ListingLanguage::isDefaultDialect(std::string const & dia) const
 {
 	for (auto const & d : dialects_) {
-		if (d.first == dialect && d.second.listingsdefault)
+		if (d.first == dia && d.second.listingsdefault)
 			return true;
 	}
 	return false;
 }
 
 
-bool ListingLanguage::isMintedDialect(std::string const & dialect) const
+bool ListingLanguage::isMintedDialect(std::string const & dia) const
 {
 	for (auto const & d : dialects_) {
-		if (d.first == dialect && !d.second.mintedname.empty()) {
+		if (d.first == dia && !d.second.mintedname.empty()) {
 			return true;
 		}
 	}
@@ -187,14 +187,14 @@ bool ListingLanguage::isMintedDialect(std::string const & dialect) const
 }
 
 
-string ListingLanguage::getMintedLang(string const & dialect) const
+string ListingLanguage::getMintedLang(string const & dia) const
 {
 	string const mlang = minted_lang_.empty() ? lang_ : minted_lang_;
-	if (dialect.empty())
+	if (dia.empty())
 		return mlang;
 
 	for (auto const & d : dialects_) {
-		if (d.first == dialect && !d.second.mintedname.empty())
+		if (d.first == dia && !d.second.mintedname.empty())
 			return d.second.mintedname.empty() ? mlang : d.second.mintedname;
 	}
 

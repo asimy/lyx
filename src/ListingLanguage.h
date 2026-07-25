@@ -67,11 +67,11 @@ public:
 	///
 	DialectMap getDialects() const { return dialects_; }
 	///
-	bool isDefaultDialect(std::string const & dialect) const;
+	bool isDefaultDialect(std::string const & dia) const;
 	///
-	bool isMintedDialect(std::string const & dialect) const;
+	bool isMintedDialect(std::string const & dia) const;
 	///
-	std::string getMintedLang(std::string const & dialect = std::string()) const;
+	std::string getMintedLang(std::string const & dia = std::string()) const;
 private:
 	///
 	trivstring lang_;
