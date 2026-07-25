@@ -20,6 +20,8 @@
 #include "FuncRequest.h"
 #include "ListingLanguage.h"
 
+#include "CategorizedCombo.h"
+
 #include "insets/InsetListings.h"
 #include "insets/InsetListingsParams.h"
 
@@ -164,6 +166,7 @@ void GuiListings::updateLangs()
 	if (buffer().isClosing())
 		return;
 
+	languageCO->resetFilter();
 	ListingLanguages::const_iterator it = listinglanguages.begin();
 	ListingLanguages::const_iterator end = listinglanguages.end();
 	string const package = buffer().params().use_minted ? "minted" : "listings";

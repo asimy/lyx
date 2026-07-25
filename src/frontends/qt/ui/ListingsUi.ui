@@ -354,7 +354,7 @@
            </widget>
           </item>
           <item row="0" column="1">
-           <widget class="QComboBox" name="languageCO">
+           <widget class="lyx::frontend::CategorizedCombo" name="languageCO">
             <property name="toolTip">
              <string>Select the programming language</string>
             </property>
@@ -549,6 +549,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>lyx::frontend::CategorizedCombo</class>
+   <extends>QComboBox</extends>
+   <header>CategorizedCombo.h</header>
+  </customwidget>
+ </customwidgets>
  <tabstops>
   <tabstop>listingsTW</tabstop>
   <tabstop>inlineCB</tabstop>
