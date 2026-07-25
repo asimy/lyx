@@ -857,6 +857,8 @@ int LaTeX::scanLogFile(TeXErrors & terr)
 	static regex const file_line_error(".+\\.\\D+:[0-9]+: (.+)");
 	static regex const child_file("[^0-9]*([0-9]+[A-Za-z]*_.+\\.tex).*");
 	static regex const undef_ref(".*Reference `(.+)\\' on page.*");
+	static regex const minted_data("\\\\openout[0-9]+.*=.*`(.+)(..).*data\\.minted'\\.");
+	static regex const minted_highlight("\\(\\./.*highlight\\.minted");
 	// Flag for 'File ended while scanning' message.
 	// We need to wait for subsequent processing.
 	string wait_for_error;
@@ -869,6 +871,8 @@ int LaTeX::scanLogFile(TeXErrors & terr)
 
 	string token;
 	string ml_token;
+	bool have_minted_data = false;
+	bool have_minted_highlight = false;
 	while (getline(ifs, token)) {
 		// MikTeX sometimes inserts \0 in the log file. They can't be
 		// removed directly with the existing string utility
@@ -1042,13 +1046,16 @@ int LaTeX::scanLogFile(TeXErrors & terr)
 				LYXERR(Debug::OUTFILE, "We should rerun.");
 				retval |= RERUN;
 			}
+		} else if (regex_match(token, sub, minted_data)) {
+			have_minted_data = true;
 		} else if (token[0] == '(') {
 			if (contains(token, "Rerun LaTeX") ||
 			    contains(token, "Rerun to get")) {
 				// Used by natbib
 				LYXERR(Debug::OUTFILE, "We should rerun.");
 				retval |= RERUN;
-			}
+			} else if (regex_match(token, sub, minted_highlight))
+				have_minted_highlight = true;
 		} else if (prefixIs(token, "! ")
 			    || (fle_style
 				&& regex_match(token, sub, file_line_error)
@@ -1250,6 +1257,10 @@ int LaTeX::scanLogFile(TeXErrors & terr)
 			}
 		}
 	}
+	// If we found a *data.minted but no *highlight.minted file
+	// we need another run to get proper minted output
+	if (have_minted_data && !have_minted_highlight)
+		retval |= RERUN;
 	LYXERR(Debug::OUTFILE, "Log line: " << token);
 	return retval;
 }
