@@ -1017,13 +1017,13 @@ def revert_numeric(document):
                 if first_digit > 0:
                     sign_pos = start - 1
                     sign_at_word_start = (
-                        merged[sign_pos - 1] in "   " if sign_pos > 0
+                        merged[sign_pos - 1] in "\u0020\u2028\u2029" if sign_pos > 0
                         else at_word_start)
                     if merged[sign_pos] in "+-" and sign_at_word_start:
                         start = sign_pos
                 matches.append((start, m.end()))
 
-        at_word_start = merged[-1] in "   " if merged else at_word_start
+        at_word_start = merged[-1] in "\u0020\u2028\u2029" if merged else at_word_start
         if not matches:
             i = j + 1
             continue
