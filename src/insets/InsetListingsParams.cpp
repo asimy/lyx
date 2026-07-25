@@ -304,6 +304,8 @@ ParValidator::ParValidator()
 		ListingsParam("", false, SKIP, "", empty_hint);
 	all_params_[0]["boxpos"] =
 		ListingsParam("", false, SUBSETOF, "bct", empty_hint);
+	all_params_[0]["consecutivenumbers"] =
+		ListingsParam("", false, TRUEFALSE, "", empty_hint);
 	all_params_[0]["print"] =
 		ListingsParam("", false, TRUEFALSE, "", empty_hint);
 	all_params_[0]["firstline"] =
