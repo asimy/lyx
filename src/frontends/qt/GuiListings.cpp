@@ -370,7 +370,8 @@ void GuiListings::on_languageCO_currentIndexChanged(int index)
 		listinglanguages.getListingLanguage(fromqstr(languageCO->itemData(index).toString()));
 	if (ll != nullptr) {
 		for (auto const & d : ll->getDialects()) {
-			if (buffer().params().use_minted && d.second.mintedname.empty())
+			if ((buffer().params().use_minted && d.second.mintedname.empty())
+			    || (!buffer().params().use_minted && d.second.mintedonly))
 				continue;
 			dialectCO->addItem(qt_(d.second.guiname), toqstr(d.first));
 			if (d.second.listingsdefault)

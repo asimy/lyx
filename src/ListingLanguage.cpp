@@ -133,6 +133,9 @@ void ListingLanguage::readDialect(Lexer & lex)
 		} else if (tok == "listingsdefault") {
 			lex.next();
 			d.listingsdefault = lex.getBool();
+		} else if (tok == "mintedonly") {
+			lex.next();
+			d.mintedonly = lex.getBool();
 		} else {
 			lex.printError("Unknown tag");
 			error = true;
@@ -264,8 +267,10 @@ string ListingLanguages::getAllowedLangValues(bool const minted) const
 	for (auto const & l : languagelist_) {
 		if (!minted && l.second.isSupported("listings")) {
 			res.push_back(l.first);
-			for (auto const & d : l.second.getDialects())
-				res.push_back("[" + d.first + "]" + l.first);
+			for (auto const & d : l.second.getDialects()) {
+				if (!d.second.mintedonly)
+					res.push_back("[" + d.first + "]" + l.first);
+			}
 		} else if (minted && l.second.isSupported("minted")) {
 			res.push_back(l.first);
 			if (!l.second.mintedlang().empty())

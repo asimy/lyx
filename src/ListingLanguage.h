@@ -61,6 +61,7 @@ public:
 		std::string guiname;
 		std::string mintedname;
 		bool listingsdefault = false;
+		bool mintedonly = false;
 	};
 	///
 	typedef std::map<std::string, dialect> DialectMap;
