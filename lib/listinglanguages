@@ -826,6 +826,10 @@ ListingLanguage Django
 		GuiName "XML Lexer"
 		MintedLang "xml+django"
 	EndDialect
+	Dialect "yaml+jinja"
+		GuiName "YAML lexer"
+		MintedLang "yaml+jinja"
+	EndDialect
 	Packages minted
 End
 
@@ -1873,6 +1877,10 @@ ListingLanguage mozhashpreproc
 	Dialect "javascript+mozpreproc"
 		GuiName "JAVAScript Lexer"
 		MintedLang "javascript+mozpreproc"
+	EndDialect
+	Dialect "xul+mozpreproc"
+		GuiName "XML Lexer"
+		MintedLang "xul+mozpreproc"
 	EndDialect
 	Packages minted
 End
