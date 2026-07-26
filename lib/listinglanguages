@@ -49,7 +49,10 @@ ListingLanguage ABAP
 	Packages listings,minted
 End
 
-# ABNF
+ListingLanguage ABNF
+	GuiName "ABNF"
+	Packages minted
+End
 
 ListingLanguage ACM
 	GuiName "ACM"
@@ -66,9 +69,14 @@ ListingLanguage ACSL
 	Packages listings
 End
 
-# ActionScript
-
-# ActionScript3
+ListingLanguage ActionScript
+	GuiName "ActionScript"
+	Dialect ActionScript
+		GuiName "ActionScript 3"
+		MintedLang actionscript3
+	EndDialect
+	Packages minted
+End
 
 ListingLanguage Ada
 	GuiName "Ada"
@@ -87,32 +95,154 @@ ListingLanguage Ada
 	Packages listings,minted
 End
 
+ListingLanguage ADL
+	GuiName "ADL"
+	Dialect cADL
+		GuiName "cADL"
+		MintedLang cadl
+	EndDialect
+	Packages minted
+End
 
-# ADL
+ListingLanguage Agda
+	GuiName "Agda"
+	Dialect literate-agda
+		GuiName "Literate Agda"
+		MintedLang literate-agda
+	EndDialect
+	Packages minted
+End
 
-# Agda
-
-# Aheui
+ListingLanguage Aheui
+	GuiName "Aheui"
+	Packages minted
+End
 
 ListingLanguage ALGOL
 	GuiName "ALGOL"
 	Packages listings
 End
 
-# Alloy
+ListingLanguage Alloy
+	GuiName "Alloy"
+	Packages minted
+End
 
-# AmbientTalk (ambienttalk, ambienttalk/2)
+ListingLanguage AmbientTalk
+	GuiName "AmbientTalk"
+	Dialect "ambienttalk/2"
+		GuiName "AmbientTalk/2"
+		MintedLang "ambienttalk/2"
+	EndDialect
+	Packages minted
+End
 
-# AMDGPU
+ListingLanguage AMDGPU
+	GuiName "AMDGPU"
+	Packages minted
+End
 
-# Ampl
+ListingLanguage AMPL
+	GuiName "AMPL"
+	Packages minted
+End
 
-# ANSYS
+ListingLanguage ANSYS
+	GuiName "ANSYS"
+	Packages minted
+End
 
 ListingLanguage Ant
 	GuiName "Ant"
 	MintedLang  xml
 	Packages listings,minted
+End
+
+ListingLanguage ANTLR
+	GuiName "ANTLR"
+	Dialect antlr-actionscript
+		GuiName "ANTLR With ActionScript Target"
+		MintedLang antlr-actionscript
+	EndDialect
+	Dialect antlr-cpp
+		GuiName "ANTLR With CPP Target"
+		MintedLang antlr-cpp
+	EndDialect
+	Dialect antlr-csharp
+		GuiName "ANTLR With C# Target"
+		MintedLang antlr-csharp
+	EndDialect
+	Dialect antlr-java
+		GuiName "ANTLR With JAVA Target"
+		MintedLang antlr-java
+	EndDialect
+	Dialect antlr-objc
+		GuiName "ANTLR With ObjectiveC Target"
+		MintedLang antlr-objc
+	EndDialect
+	Dialect antlr-perl
+		GuiName "ANTLR With Perl Target"
+		MintedLang antlr-perl
+	EndDialect
+	Dialect antlr-python
+		GuiName "ANTLR With Python Target"
+		MintedLang antlr-python
+	EndDialect
+	Dialect antlr-ruby
+		GuiName "ANTLR With Ruby Target"
+		MintedLang antlr-ruby
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage ApacheConf
+	GuiName "ApacheConf"
+	Packages minted
+End
+
+ListingLanguage APL
+	GuiName "APL"
+	Packages minted
+End
+
+ListingLanguage AppleScript
+	GuiName "AppleScript"
+	Packages minted
+End
+
+ListingLanguage Arduino
+	GuiName "Arduino"
+	Packages minted
+End
+
+ListingLanguage Arrow
+	GuiName "Arrow"
+	Packages minted
+End
+
+ListingLanguage Arturo
+	GuiName "Arturo"
+	Packages minted
+End
+
+ListingLanguage asc
+	GuiName "ASCII armored"
+	Packages minted
+End
+
+ListingLanguage asn1
+	GuiName "ASN.1"
+	Packages minted
+End
+
+ListingLanguage aspx-cs
+	GuiName "aspx-cs"
+	Packages minted
+End
+
+ListingLanguage aspx-vb
+	GuiName "aspx-vb"
+	Packages minted
 End
 
 ListingLanguage Assembler
@@ -129,6 +259,26 @@ ListingLanguage Assembler
 	Packages listings
 End
 
+ListingLanguage Asymptote
+	GuiName "Asymptote"
+	Packages minted
+End
+
+ListingLanguage Augeas
+	GuiName "Augeas"
+	Packages minted
+End
+
+ListingLanguage autohotkey
+	GuiName "autohotkey"
+	Packages minted
+End
+
+ListingLanguage AutoIt
+	GuiName "AutoIt"
+	Packages minted
+End
+
 ListingLanguage Awk
 	GuiName "Awk"
 	Dialect gnu
@@ -140,6 +290,16 @@ ListingLanguage Awk
 		GuiName "POSIX"
 	EndDialect
 	Packages listings,minted
+End
+
+ListingLanguage BARE
+	GuiName "BARE"
+	Packages minted
+End
+
+ListingLanguage basemake
+	GuiName "Base Makefile"
+	Packages minted
 End
 
 ListingLanguage bash
@@ -154,6 +314,96 @@ ListingLanguage Basic
                 MintedLang visualbasic
 	EndDialect
 	Packages listings,minted
+End
+
+ListingLanguage bbcbasic
+	GuiName "BBC Basic"
+	Packages minted
+End
+
+ListingLanguage bbcode
+	GuiName "BBCode"
+	Packages minted
+End
+
+ListingLanguage BC
+	GuiName "BC"
+	Packages minted
+End
+
+ListingLanguage Bdd
+	GuiName "Bdd"
+	Packages minted
+End
+
+ListingLanguage Befunge
+	GuiName "Befunge"
+	Packages minted
+End
+
+ListingLanguage Berry
+	GuiName "Berry"
+	Packages minted
+End
+
+ListingLanguage BibTeX
+	GuiName "BibTeX"
+	Packages minted
+End
+
+ListingLanguage BlitzBasic
+	GuiName "BlitzBasic"
+	Packages minted
+End
+
+ListingLanguage BlitzMax
+	GuiName "BlitzMax"
+	Packages minted
+End
+
+ListingLanguage Blueprint
+	GuiName "Blueprint"
+	Packages minted
+End
+
+ListingLanguage BNF
+	GuiName "BNF"
+	Packages minted
+End
+
+ListingLanguage Boa
+	GuiName "Boa"
+	Packages minted
+End
+
+ListingLanguage Boo
+	GuiName "Boo"
+	Packages minted
+End
+
+ListingLanguage Boogie
+	GuiName "Boogie"
+	Packages minted
+End
+
+ListingLanguage BQN
+	GuiName "BQN"
+	Packages minted
+End
+
+ListingLanguage Brainfuck
+	GuiName "Brainfuck"
+	Packages minted
+End
+
+ListingLanguage BST
+	GuiName "BST"
+	Packages minted
+End
+
+ListingLanguage BUGS
+	GuiName "BUGS"
+	Packages minted
 End
 
 ListingLanguage C
@@ -177,6 +427,11 @@ ListingLanguage C
 	Packages listings,minted
 End
 
+ListingLanguage c-objdump
+	GuiName "c-objdump"
+	Packages minted
+End
+
 ListingLanguage C++
 	GuiName "C++"
 	Dialect 11
@@ -198,6 +453,16 @@ ListingLanguage C++
 	Packages listings,minted
 End
 
+ListingLanguage ca65
+	GuiName "CA65 Assembler"
+	Packages minted
+End
+
+ListingLanguage CAmkES
+	GuiName "CAmkES"
+	Packages minted
+End
+
 ListingLanguage Caml
 	GuiName "Caml"
 	MintedLang ocaml
@@ -212,9 +477,101 @@ ListingLanguage Caml
 	Packages listings,minted
 End
 
+ListingLanguage CapDL
+	GuiName "CapDL"
+	Packages minted
+End
+
+ListingLanguage capnp
+	GuiName "Cap'n Proto"
+	Packages minted
+End
+
+ListingLanguage Carbon
+	GuiName "Carbon"
+	Packages minted
+End
+
+ListingLanguage cbmbas
+	GuiName "CBM BASIC V2"
+	Packages minted
+End
+
+ListingLanguage CDDL
+	GuiName "CDDL"
+	Packages minted
+End
+
+ListingLanguage Ceylon
+	GuiName "Ceylon"
+	Packages minted
+End
+
+ListingLanguage CFC
+	GuiName "Coldfusion CFC"
+	Packages minted
+End
+
+ListingLanguage CFEngine3
+	GuiName "CFEngine3"
+	Packages minted
+End
+
+ListingLanguage cfm
+	GuiName "Coldfusion HTML"
+	Packages minted
+End
+
+ListingLanguage cfs
+	GuiName "cfstatement"
+	Packages minted
+End
+
+ListingLanguage ChaiScript
+	GuiName "ChaiScript"
+	Packages minted
+End
+
+ListingLanguage Chapel
+	GuiName "Chapel"
+	Packages minted
+End
+
+ListingLanguage Charmci
+	GuiName "Charmci"
+	Packages minted
+End
+
+ListingLanguage Cheetah
+	GuiName "Cheetah"
+	Dialect "html+cheetah"
+		GuiName "HTML Lexer"
+		MintedLang "html+cheetah"
+	EndDialect
+	Dialect "javascript+cheetah"
+		GuiName "JAVAScript Lexer"
+		MintedLang "javascript+cheetah"
+	EndDialect
+	Dialect "xml+cheetah"
+		GuiName "XML Lexer"
+		MintedLang "xml+cheetah"
+	EndDialect
+	Packages minted
+End
+
 ListingLanguage CIL
 	GuiName "CIL"
 	Packages listings
+End
+
+ListingLanguage Cirru
+	GuiName "Cirru"
+	Packages minted
+End
+
+ListingLanguage Clay
+	GuiName "Clay"
+	Packages minted
 End
 
 ListingLanguage Clean
@@ -222,6 +579,15 @@ ListingLanguage Clean
 	Packages listings,minted
 End
 
+ListingLanguage Clojure
+	GuiName "Clojure"
+	Packages minted
+End
+
+ListingLanguage ClojureScript
+	GuiName "ClojureScript"
+	Packages minted
+End
 
 ListingLanguage CMake
 	GuiName "CMake"
@@ -243,6 +609,21 @@ ListingLanguage Cobol
 	Packages listings,minted
 End
 
+ListingLanguage COBOLFree
+	GuiName "COBOLFree"
+	Packages minted
+End
+
+ListingLanguage CodeQL
+	GuiName "CodeQL"
+	Packages minted
+End
+
+ListingLanguage CoffeeScript
+	GuiName "CoffeeScript"
+	Packages minted
+End
+
 ListingLanguage "Comal 80"
 	GuiName "Comal 80"
 	MintedLang comal80
@@ -254,9 +635,14 @@ ListingLanguage command.com
 	MintedLang winbatch
 	Dialect WinXP
 		GuiName "Windows XP"
-	ListingsDefault 1
+		ListingsDefault 1
 	EndDialect
 	Packages listings,minted
+End
+
+ListingLanguage componentpascal
+	GuiName "Component Pascal"
+	Packages minted
 End
 
 ListingLanguage Comsol
@@ -269,9 +655,243 @@ ListingLanguage csh
 	Packages listings,minted
 End
 
+ListingLanguage console
+	GuiName "Bash Session"
+	Packages minted
+End
+
+ListingLanguage coq
+	GuiName "Rocq Prover"
+	Packages minted
+End
+
+ListingLanguage cplint
+	GuiName "cplint"
+	Packages minted
+End
+
+ListingLanguage cpp-objdump
+	GuiName "cpp-objdump"
+	Packages minted
+End
+
+ListingLanguage CPSA
+	GuiName "CPSA"
+	Packages minted
+End
+
+ListingLanguage Crystal
+	GuiName "Crystal"
+	Packages minted
+End
+
+ListingLanguage Crmsh
+	GuiName "Crmsh"
+	Packages minted
+End
+
+ListingLanguage Croc
+	GuiName "Croc"
+	Packages minted
+End
+
+ListingLanguage Cryptol
+	GuiName "Cryptol"
+	Dialect literate-cryptol
+		GuiName "Literate Cryptol"
+		MintedLang literate-cryptol
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage csound
+	GuiName "Csound Orchestra"
+	Packages minted
+End
+
+ListingLanguage csound-document
+	GuiName "Csound Document"
+	Packages minted
+End
+
+ListingLanguage csound-score
+	GuiName "Csound Score"
+	Packages minted
+End
+
+ListingLanguage CSS
+	GuiName "CSS"
+	Packages minted
+End
+
+ListingLanguage CUDA
+	GuiName "CUDA"
+	Packages minted
+End
+
+ListingLanguage Cypher
+	GuiName "Cypher"
+	Packages minted
+End
+
+ListingLanguage Cython
+	GuiName "Cython"
+	Packages minted
+End
+
+ListingLanguage d-objdump
+	GuiName "d-objdump"
+	Packages minted
+End
+
+ListingLanguage D
+	GuiName "D"
+	Packages minted
+End
+
+ListingLanguage Dart
+	GuiName "Dart"
+	Packages minted
+End
+
+ListingLanguage DASM16
+	GuiName "DASM16"
+	Packages minted
+End
+
+ListingLanguage Dax
+	GuiName "Dax"
+	Packages minted
+End
+
+ListingLanguage debcontrol
+	GuiName "Debian Control File"
+	Packages minted
+End
+
+ListingLanguage "debian.sources"
+	GuiName "Debian Sources File"
+	Packages minted
+End
+
+ListingLanguage debsources
+	GuiName "Debian Sourcelist"
+	Packages minted
+End
+
 ListingLanguage Delphi
 	GuiName "Delphi"
 	Packages listings,minted
+End
+
+ListingLanguage Desktop
+	GuiName "Desktop"
+	Packages minted
+End
+
+ListingLanguage Devicetree
+	GuiName "Devicetree"
+	Packages minted
+End
+
+ListingLanguage dg
+	GuiName "dg"
+	Packages minted
+End
+
+ListingLanguage Diff
+	GuiName "Diff"
+	Packages minted
+End
+
+ListingLanguage Django
+	GuiName "Django/Jinja"
+	Dialect "css+django"
+		GuiName "CSS Lexer"
+		MintedLang "css+django"
+	EndDialect
+	Dialect "html+django"
+		GuiName "HTML Lexer"
+		MintedLang "html+django"
+	EndDialect
+	Dialect "javascript+django"
+		GuiName "JAVAScript Lexer"
+		MintedLang "javascript+django"
+	EndDialect
+	Dialect "sql+jinja"
+		GuiName "SQL lexer"
+		MintedLang "sql+jinja"
+	EndDialect
+	Dialect "xml+django"
+		GuiName "XML Lexer"
+		MintedLang "xml+django"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage Docker
+	GuiName "Docker"
+	Packages minted
+End
+
+ListingLanguage doscon
+	GuiName "MSDOS Session"
+	Packages minted
+End
+
+ListingLanguage dpatch
+	GuiName "Darcs Patch"
+	Packages minted
+End
+
+ListingLanguage DTD
+	GuiName "DTD"
+	Packages minted
+End
+
+ListingLanguage Duel
+	GuiName "Duel"
+	Packages minted
+End
+
+ListingLanguage dylan-console
+	GuiName "Dylan Session"
+	Packages minted
+End
+
+ListingLanguage dylan-lid
+	GuiName "DylanLID"
+	Packages minted
+End
+
+ListingLanguage Dylan
+	GuiName "Dylan"
+	Packages minted
+End
+
+ListingLanguage earl-grey
+	GuiName "Earl Grey"
+	Packages minted
+End
+
+ListingLanguage easytrieve
+	GuiName "Easytrieve"
+	Packages minted
+End
+
+ListingLanguage ebnf
+	GuiName "EBNF"
+	Packages minted
+End
+
+ListingLanguage ec
+	GuiName "eC"
+	Packages minted
+End
+
+ListingLanguage ECL
+	GuiName "ECL"
+	Packages minted
 End
 
 ListingLanguage Eiffel
@@ -279,14 +899,44 @@ ListingLanguage Eiffel
 	Packages listings,minted
 End
 
+ListingLanguage Elixir
+	GuiName "Elixir"
+	Packages minted
+End
+
+ListingLanguage Elm
+	GuiName "Elm"
+	Packages minted
+End
+
 ListingLanguage Elan
 	GuiName "Elan"
 	Packages listings
 End
 
+ListingLanguage Elpi
+	GuiName "Elpi"
+	Packages minted
+End
+
 ListingLanguage elisp
 	GuiName "Emacs Lisp"
 	Packages listings,minted
+End
+
+ListingLanguage email
+	GuiName "E-mail"
+	Packages minted
+End
+
+ListingLanguage erb
+	GuiName "ERB"
+	Packages minted
+End
+
+ListingLanguage erl
+	GuiName "Erlang erl Session"
+	Packages minted
 End
 
 ListingLanguage erlang
@@ -297,6 +947,84 @@ End
 ListingLanguage Euphoria
 	GuiName "Euphoria"
 	Packages listings
+End
+
+ListingLanguage evoque
+	GuiName "Evoque"
+	Dialect "html+evoque"
+		GuiName "HTML Lexer"
+		MintedLang "html+evoque"
+	EndDialect
+	Dialect "xml+evoque"
+		GuiName "XML Lexer"
+		MintedLang "xml+evoque"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage execline
+	GuiName "execline"
+	Packages minted
+End
+
+ListingLanguage extempore
+	GuiName "xtlang"
+	Packages minted
+End
+
+ListingLanguage ezhil
+	GuiName "Ezhil"
+	Packages minted
+End
+
+ListingLanguage factor
+	GuiName "Factor"
+	Packages minted
+End
+
+ListingLanguage fan
+	GuiName "Fantom"
+	Packages minted
+End
+
+ListingLanguage fancy
+	GuiName "Fancy"
+	Packages minted
+End
+
+ListingLanguage felix
+	GuiName "Felix"
+	Packages minted
+End
+
+ListingLanguage fennel
+	GuiName "Fennel"
+	Packages minted
+End
+
+ListingLanguage fift
+	GuiName "Fift"
+	Packages minted
+End
+
+ListingLanguage fish
+	GuiName "Fish"
+	Packages minted
+End
+
+ListingLanguage flatline
+	GuiName "Flatline"
+	Packages minted
+End
+
+ListingLanguage floscript
+	GuiName "FloScript"
+	Packages minted
+End
+
+ListingLanguage forth
+	GuiName "Forth"
+	Packages minted
 End
 
 ListingLanguage Fortran
@@ -323,14 +1051,106 @@ ListingLanguage Fortran
 	Packages listings,minted
 End
 
+ListingLanguage fortranfixed
+	GuiName "FortranFixed"
+	Packages minted
+End
+
+ListingLanguage foxpro
+	GuiName "FoxPro"
+	Packages minted
+End
+
+ListingLanguage freefem
+	GuiName "Freefem"
+	Packages minted
+End
+
+ListingLanguage fsharp
+	GuiName "F#"
+	Packages minted
+End
+
+ListingLanguage fstar
+	GuiName "FStar"
+	Packages minted
+End
+
+ListingLanguage func
+	GuiName "FunC"
+	Packages minted
+End
+
+ListingLanguage futhark
+	GuiName "Futhark"
+	Packages minted
+End
+
 ListingLanguage GAP
 	GuiName "GAP"
 	Packages listings,minted
 End
 
+ListingLanguage gap-console
+	GuiName "GAP Session"
+	Packages minted
+End
+
+ListingLanguage gas
+	GuiName "GAS"
+	Packages minted
+End
+
 ListingLanguage GCL
 	GuiName "GCL"
 	Packages listings
+End
+
+ListingLanguage gcode
+	GuiName "g-code"
+	Packages minted
+End
+
+ListingLanguage gdscript
+	GuiName "GDScript"
+	Packages minted
+End
+
+ListingLanguage genshi
+	GuiName "Genshi XML Templates"
+	Packages minted
+End
+
+ListingLanguage genshitext
+	GuiName "Genshi Text Templates"
+	Dialect "css+genshitext"
+		GuiName "CSS Lexer"
+		MintedLang "css+genshitext"
+	EndDialect
+	Dialect "html+genshitext"
+		GuiName "HTML Lexer"
+		MintedLang "html+genshitext"
+	EndDialect
+	Dialect "js+genshitext"
+		GuiName "JAVAScript Lexer"
+		MintedLang "js+genshitext"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage gherkin
+	GuiName "Gherkin"
+	Packages minted
+End
+
+ListingLanguage gleam
+	GuiName "Gleam"
+	Packages minted
+End
+
+ListingLanguage glsl
+	GuiName "GLSL"
+	Packages minted
 End
 
 ListingLanguage Gnuplot
@@ -343,9 +1163,78 @@ ListingLanguage Go
 	Packages listings,minted
 End
 
+ListingLanguage golo
+	GuiName "Golo"
+	Packages minted
+End
+
+ListingLanguage gooddata-cl
+	GuiName "GoodData-CL"
+	Packages minted
+End
+
+ListingLanguage googlesql
+	GuiName "GoogleSQL"
+	Packages minted
+End
+
+ListingLanguage gosu
+	GuiName "Gosu"
+	Packages minted
+End
+
+ListingLanguage graphql
+	GuiName "GraphQL"
+	Packages minted
+End
+
+ListingLanguage graphviz
+	GuiName "Graphviz"
+	Packages minted
+End
+
+ListingLanguage groff
+	GuiName "Groff"
+	Packages minted
+End
+
+ListingLanguage groovy
+	GuiName "Groovy"
+	Packages minted
+End
+
+ListingLanguage gsql
+	GuiName "GSQL"
+	Packages minted
+End
+
+ListingLanguage gst
+	GuiName "Gosu Template"
+	Packages minted
+End
+
+ListingLanguage haml
+	GuiName "Haml"
+	Packages minted
+End
+
+ListingLanguage handlebars
+	GuiName "Handlebars"
+	Dialect "html+handlebars"
+		GuiName "HTML Lexer"
+		MintedLang "html+handlebars"
+	EndDialect
+	Packages minted
+End
+
 ListingLanguage hansl
 	GuiName "hansl"
 	Packages listings
+End
+
+ListingLanguage hare
+	GuiName "Hare"
+	Packages minted
 End
 
 ListingLanguage Haskell
@@ -353,9 +1242,64 @@ ListingLanguage Haskell
 	Packages listings,minted
 End
 
+ListingLanguage haxe
+	GuiName "Haxe"
+	Packages minted
+End
+
+ListingLanguage haxeml
+	GuiName "Hxml"
+	Packages minted
+End
+
+ListingLanguage hexdump
+	GuiName "Hexdump"
+	Packages minted
+End
+
+ListingLanguage hlsl
+	GuiName "HLSL"
+	Packages minted
+End
+
+ListingLanguage hsail
+	GuiName "HSAIL"
+	Packages minted
+End
+
+ListingLanguage hspec
+	GuiName "Hspec"
+	Packages minted
+End
+
 ListingLanguage HTML
 	GuiName "HTML"
 	Packages listings,minted
+End
+
+ListingLanguage http
+	GuiName "HTTP"
+	Packages minted
+End
+
+ListingLanguage hybris
+	GuiName "Hybris"
+	Packages minted
+End
+
+ListingLanguage hylang
+	GuiName "Hy"
+	Packages minted
+End
+
+ListingLanguage i6t
+	GuiName "Inform 6 Template"
+	Packages minted
+End
+
+ListingLanguage icon
+	GuiName "Icon"
+	Packages minted
 End
 
 ListingLanguage IDL
@@ -366,10 +1310,75 @@ ListingLanguage IDL
 	Packages listings,minted
 End
 
+ListingLanguage idris
+	GuiName "Idris"
+	Packages minted
+End
+
+ListingLanguage iex
+	GuiName "Elixir iex Session"
+	Packages minted
+End
+
+ListingLanguage igor
+	GuiName "Igor"
+	Packages minted
+End
+
 ListingLanguage inform
 	GuiName "Inform"
 	MintedLang inform6
+	Dialect "inform7"
+		GuiName "Inform 7"
+		MintedOnly  1
+		MintedLang "inform7"
+	EndDialect
 	Packages listings,minted
+End
+
+ListingLanguage ini
+	GuiName "INI"
+	Packages minted
+End
+
+ListingLanguage io
+	GuiName "Io"
+	Packages minted
+End
+
+ListingLanguage ioke
+	GuiName "Ioke"
+	Packages minted
+End
+
+ListingLanguage irc
+	GuiName "IRC logs"
+	Packages minted
+End
+
+ListingLanguage isabelle
+	GuiName "Isabelle"
+	Packages minted
+End
+
+ListingLanguage j
+	GuiName "J"
+	Packages minted
+End
+
+ListingLanguage jags
+	GuiName "JAGS"
+	Packages minted
+End
+
+ListingLanguage janet
+	GuiName "Janet"
+	Packages minted
+End
+
+ListingLanguage jasmin
+	GuiName "Jasmin"
+	Packages minted
 End
 
 ListingLanguage Java
@@ -381,9 +1390,111 @@ ListingLanguage Java
 	Packages listings,minted
 End
 
+ListingLanguage javascript
+	GuiName "JavaScript"
+	Packages minted
+End
+
+ListingLanguage jcl
+	GuiName "JCL"
+	Packages minted
+End
+
+ListingLanguage jlcon
+	GuiName "Julia console"
+	Packages minted
+End
+
+ListingLanguage jmespath
+	GuiName "JMESPath"
+	Packages minted
+End
+
+ListingLanguage jsgf
+	GuiName "JSGF"
+	Packages minted
+End
+
+ListingLanguage jslt
+	GuiName "JSLT"
+	Packages minted
+End
+
+ListingLanguage json
+	GuiName "JSON"
+	Dialect json5
+		GuiName "JSON5"
+		MintedLang json5
+	EndDialect
+	Dialect jsonld
+		GuiName "JSON-LD"
+		MintedLang jsonld
+	EndDialect
+	Dialect jsonnet
+		GuiName "Jsonnet"
+		MintedLang jsonnet
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage jsp
+	GuiName "Java Server Page"
+	Packages minted
+End
+
+ListingLanguage jsx
+	GuiName "JSX"
+	Packages minted
+End
+
+ListingLanguage julia
+	GuiName "Julia"
+	Packages minted
+End
+
+ListingLanguage juttle
+	GuiName "Juttle"
+	Packages minted
+End
+
 ListingLanguage JVMIS
 	GuiName "JVMIS"
 	Packages listings
+End
+
+ListingLanguage K
+	GuiName "K"
+	Packages minted
+End
+
+ListingLanguage kal
+	GuiName "Kal"
+	Packages minted
+End
+
+ListingLanguage kconfig
+	GuiName "Kconfig"
+	Packages minted
+End
+
+ListingLanguage kmsg
+	GuiName "Kernel Log"
+	Packages minted
+End
+
+ListingLanguage koka
+	GuiName "Koka"
+	Packages minted
+End
+
+ListingLanguage kotlin
+	GuiName "Kotlin"
+	Packages minted
+End
+
+ListingLanguage kql
+	GuiName "Kusto"
+	Packages minted
 End
 
 ListingLanguage ksh
@@ -391,9 +1502,80 @@ ListingLanguage ksh
 	Packages listings,minted
 End
 
+ListingLanguage kuin
+	GuiName "Kuin"
+	Packages minted
+End
+
+ListingLanguage lasso
+	GuiName "Lasso"
+	Dialect "css+lasso"
+		GuiName "CSS Lexer"
+		MintedLang "css+lasso"
+	EndDialect
+	Dialect "html+lasso"
+		GuiName "HTML Lexer"
+		MintedLang "html+lasso"
+	EndDialect
+	Dialect "javascript+lasso"
+		GuiName "JAVAScript Lexer"
+		MintedLang "javascript+lasso"
+	EndDialect
+	Dialect "xml+lasso"
+		GuiName "XML Lexer"
+		MintedLang "xml+lasso"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage ldapconf
+	GuiName "LDAP Configuration File"
+	Packages minted
+End
+
+ListingLanguage ldif
+	GuiName "LDIF"
+	Packages minted
+End
+
+ListingLanguage lean
+	GuiName "Lean"
+	Packages minted
+End
+
+ListingLanguage lean4
+	GuiName "Lean4"
+	Packages minted
+End
+
+ListingLanguage less
+	GuiName "LessCss"
+	Packages minted
+End
+
+ListingLanguage lighttpd
+	GuiName "Lighttpd Configuration File"
+	Packages minted
+End
+
+ListingLanguage lilypond
+	GuiName "LilyPond"
+	Packages minted
+End
+
+ListingLanguage limbo
+	GuiName "Limbo"
+	Packages minted
+End
+
 ListingLanguage Lingo
 	GuiName "Lingo"
 	Packages listings
+End
+
+ListingLanguage liquid
+	GuiName "liquid"
+	Packages minted
 End
 
 ListingLanguage Lisp
@@ -409,9 +1591,54 @@ ListingLanguage LLVM
 	Packages listings,minted
 End
 
+ListingLanguage literate-haskell
+	GuiName "Literate Haskell"
+	Packages minted
+End
+
+ListingLanguage literate-idris
+	GuiName "Literate Idris"
+	Packages minted
+End
+
+ListingLanguage livescript
+	GuiName "LiveScript"
+	Packages minted
+End
+
+ListingLanguage llvm-mir-body
+	GuiName "LLVM-MIR Body"
+	Packages minted
+End
+
+ListingLanguage llvm-mir
+	GuiName "LLVM-MIR"
+	Packages minted
+End
+
+ListingLanguage llvm
+	GuiName "LLVM"
+	Packages minted
+End
+
 ListingLanguage Logo
 	GuiName "Logo"
 	Packages listings
+End
+
+ListingLanguage logos
+	GuiName "Logos"
+	Packages minted
+End
+
+ListingLanguage logtalk
+	GuiName "Logtalk"
+	Packages minted
+End
+
+ListingLanguage lsl
+	GuiName "LSL"
+	Packages minted
 End
 
 ListingLanguage Lua
@@ -432,12 +1659,68 @@ ListingLanguage Lua
 	Packages listings,minted
 End
 
+ListingLanguage luau
+	GuiName "Luau"
+	Packages minted
+End
+
+ListingLanguage macaulay2
+	GuiName "Macaulay2"
+	Packages minted
+End
+
 ListingLanguage make
 	GuiName "make"
 	Dialect gnu
 		GuiName "gnu"
 	EndDialect
 	Packages listings,minted
+End
+
+ListingLanguage mako
+	GuiName "Mako"
+	Dialect "html+mako"
+		GuiName "HTML Lexer"
+		MintedLang "html+mako"
+	EndDialect
+	Dialect "css+mako"
+		GuiName "CSS Lexer"
+		MintedLang "css+mako"
+	EndDialect
+	Dialect "javascript+mako"
+		GuiName "JAVAScript Lexer"
+		MintedLang "javascript+mako"
+	EndDialect
+	Dialect "xml+mako"
+		GuiName "XML Lexer"
+		MintedLang "xml+mako"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage maple
+	GuiName "Maple"
+	Packages minted
+End
+
+ListingLanguage maql
+	GuiName "MAQL"
+	Packages minted
+End
+
+ListingLanguage markdown
+	GuiName "Markdown"
+	Packages minted
+End
+
+ListingLanguage mask
+	GuiName "Mask"
+	Packages minted
+End
+
+ListingLanguage mason
+	GuiName "Mason"
+	Packages minted
 End
 
 ListingLanguage Mathematica
@@ -466,14 +1749,59 @@ ListingLanguage Matlab
 	Packages listings,minted
 End
 
+ListingLanguage matlabsession
+	GuiName "Matlab Session"
+	Packages minted
+End
+
+ListingLanguage maxima
+	GuiName "Maxima"
+	Packages minted
+End
+
+ListingLanguage mcfunction
+	GuiName "MCFunction"
+	Packages minted
+End
+
+ListingLanguage mcschema
+	GuiName "MCSchema"
+	Packages minted
+End
+
 ListingLanguage Mercury
 	GuiName "Mercury"
 	Packages listings
 End
 
+ListingLanguage meson
+	GuiName "Meson"
+	Packages minted
+End
+
 ListingLanguage MetaPost
 	GuiName "MetaPost"
 	Packages listings
+End
+
+ListingLanguage mime
+	GuiName "MIME"
+	Packages minted
+End
+
+ListingLanguage minid
+	GuiName "MiniD"
+	Packages minted
+End
+
+ListingLanguage miniscript
+	GuiName "MiniScript"
+	Packages minted
+End
+
+ListingLanguage mips
+	GuiName "MIPS"
+	Packages minted
 End
 
 ListingLanguage Miranda
@@ -491,10 +1819,72 @@ ListingLanguage ML
 	Packages listings
 End
 
+ListingLanguage modelica
+	GuiName "Modelica"
+	Packages minted
+End
+
 ListingLanguage Modula-2
 	GuiName "Modula-2"
 	MintedLang modula2
 	Packages listings,minted
+End
+
+ListingLanguage mojo
+	GuiName "Mojo"
+	Packages minted
+End
+
+ListingLanguage monkey
+	GuiName "Monkey"
+	Packages minted
+End
+
+ListingLanguage monte
+	GuiName "Monte"
+	Packages minted
+End
+
+ListingLanguage moocode
+	GuiName "MOOCode"
+	Packages minted
+End
+
+ListingLanguage moonscript
+	GuiName "MoonScript"
+	Packages minted
+End
+
+ListingLanguage mosel
+	GuiName "Mosel"
+	Packages minted
+End
+
+ListingLanguage mozhashpreproc
+	GuiName "Mozilla Preprocessor Files"
+	Dialect mozpercentpreproc
+		GuiName "Percent Marker"
+		MintedLang "mozpercentpreproc"
+	EndDialect
+	Dialect "css+mozpreproc"
+		GuiName "CSS Lexer"
+		MintedLang "css+mozpreproc"
+	EndDialect
+	Dialect "javascript+mozpreproc"
+		GuiName "JAVAScript Lexer"
+		MintedLang "javascript+mozpreproc"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage mql
+	GuiName "MQL"
+	Packages minted
+End
+
+ListingLanguage mscgen
+	GuiName "Mscgen"
+	Packages minted
 End
 
 ListingLanguage MuPAD
@@ -502,14 +1892,159 @@ ListingLanguage MuPAD
 	Packages listings,minted
 End
 
+ListingLanguage mxml
+	GuiName "MXML"
+	Packages minted
+End
+
+ListingLanguage myghty
+	GuiName "Myghty"
+	Dialect "html+myghty"
+		GuiName "HTML Lexer"
+		MintedLang "html+myghty"
+	EndDialect
+	Dialect "css+myghty"
+		GuiName "CSS Lexer"
+		MintedLang "css+myghty"
+	EndDialect
+	Dialect "javascript+myghty"
+		GuiName "JAVAScript Lexer"
+		MintedLang "javascript+myghty"
+	EndDialect
+	Dialect "xml+myghty"
+		GuiName "XML Lexer"
+		MintedLang "xml+myghty"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage mysql
+	GuiName "MySQL"
+	Packages minted
+End
+
+ListingLanguage nasm
+	GuiName "NASM"
+	Packages minted
+End
+
 ListingLanguage NASTRAN
 	GuiName "NASTRAN"
 	Packages listings,minted
 End
 
+ListingLanguage ncl
+	GuiName "NCL"
+	Packages minted
+End
+
+ListingLanguage nemerle
+	GuiName "Nemerle"
+	Packages minted
+End
+
+ListingLanguage nesc
+	GuiName "nesC"
+	Packages minted
+End
+
+ListingLanguage nestedtext
+	GuiName "NestedText"
+	Packages minted
+End
+
+ListingLanguage newlisp
+	GuiName "NewLisp"
+	Packages minted
+End
+
+ListingLanguage newspeak
+	GuiName "Newspeak"
+	Packages minted
+End
+
+ListingLanguage ng2
+	GuiName "Angular2"
+	Dialect "html+ng2"
+		GuiName "HTML Lexer"
+		MintedLang "html+ng2"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage nginx
+	GuiName "Nginx Configuration File"
+	Packages minted
+End
+
+ListingLanguage nimrod
+	GuiName "Nimrod"
+	Packages minted
+End
+
+ListingLanguage nit
+	GuiName "Nit"
+	Packages minted
+End
+
+ListingLanguage nixos
+	GuiName "Nix"
+	Packages minted
+End
+
+ListingLanguage nodejsrepl
+	GuiName "Node.js REPL Console Session"
+	Packages minted
+End
+
+ListingLanguage notmuch
+	GuiName "Notmuch"
+	Packages minted
+End
+
+ListingLanguage nsis
+	GuiName "NSIS"
+	Packages minted
+End
+
+ListingLanguage "numba_ir"
+	GuiName "Numba_IR"
+	Packages minted
+End
+
+ListingLanguage numpy
+	GuiName "NumPy"
+	Packages minted
+End
+
+ListingLanguage nusmv
+	GuiName "NuSMV"
+	Packages minted
+End
+
 ListingLanguage Oberon-2
 	GuiName "Oberon-2"
 	Packages listings
+End
+
+ListingLanguage objdump-nasm
+	GuiName "objdump-nasm"
+	Packages minted
+End
+
+ListingLanguage objdump
+	GuiName "objdump"
+	Packages minted
+End
+
+ListingLanguage objective-c++
+	GuiName "Objective-C++"
+	Packages minted
+End
+
+ListingLanguage objective-j
+	GuiName "Objective-J"
+	Packages minted
 End
 
 ListingLanguage OCL
@@ -529,14 +2064,69 @@ ListingLanguage Octave
 	Packages listings,minted
 End
 
+ListingLanguage odin
+	GuiName "ODIN"
+	Packages minted
+End
+
+ListingLanguage omg-idl
+	GuiName "OMG Interface Definition Language"
+	Packages minted
+End
+
+ListingLanguage ooc
+	GuiName "Ooc"
+	Packages minted
+End
+
 ListingLanguage OORexx
 	GuiName "OORexx"
 	Packages listings
 End
 
+ListingLanguage opa
+	GuiName "Opa"
+	Packages minted
+End
+
+ListingLanguage openedge
+	GuiName "OpenEdge ABL"
+	Packages minted
+End
+
+ListingLanguage openscad
+	GuiName "OpenSCAD"
+	Packages minted
+End
+
+ListingLanguage org
+	GuiName "Org Mode"
+	Packages minted
+End
+
+ListingLanguage output
+	GuiName "Text output"
+	Packages minted
+End
+
 ListingLanguage Oz
 	GuiName "Oz"
 	Packages listings
+End
+
+ListingLanguage pacmanconf
+	GuiName "PacmanConf"
+	Packages minted
+End
+
+ListingLanguage pan
+	GuiName "Pan"
+	Packages minted
+End
+
+ListingLanguage parasail
+	GuiName "ParaSail"
+	Packages minted
 End
 
 ListingLanguage Pascal
@@ -554,19 +2144,84 @@ ListingLanguage Pascal
 	Packages listings,minted
 End
 
+ListingLanguage pawn
+	GuiName "Pawn"
+	Packages minted
+End
+
+ListingLanguage pddl
+	GuiName "PDDL"
+	Packages minted
+End
+
+ListingLanguage peg
+	GuiName "PEG"
+	Packages minted
+End
+
 ListingLanguage Perl
 	GuiName "Perl"
+	Dialect "perl6"
+		GuiName "Perl 6"
+		MintedOnly  1
+		MintedLang "perl6"
+	EndDialect
 	Packages listings,minted
+End
+
+ListingLanguage phix
+	GuiName "Phix"
+	Packages minted
 End
 
 ListingLanguage PHP
 	GuiName "PHP"
+	Dialect "css+php"
+		GuiName "CSS Lexer"
+		MintedOnly  1
+		MintedLang "css+php"
+	EndDialect
+	Dialect "html+php"
+		GuiName "HTML Lexer"
+		MintedOnly  1
+		MintedLang "html+php"
+	EndDialect
+	Dialect "javascript+php"
+		GuiName "JAVAScript Lexer"
+		MintedOnly  1
+		MintedLang "javascript+php"
+	EndDialect
+	Dialect "xml+php"
+		GuiName "XML Lexer"
+		MintedOnly  1
+		MintedLang "xml+php"
+	EndDialect
 	Packages listings,minted
 End
 
-ListingLanguage PL/I
+ListingLanguage pig
+	GuiName "Pig"
+	Packages minted
+End
+
+ListingLanguage pike
+	GuiName "Pike"
+	Packages minted
+End
+
+ListingLanguage pkgconfig
+	GuiName "PkgConfig"
+	Packages minted
+End
+
+ListingLanguage "PL/I"
 	GuiName "PL/I"
 	Packages listings
+End
+
+ListingLanguage plpgsql
+	GuiName "PL/pgSQL"
+	Packages minted
 End
 
 ListingLanguage Plasm
@@ -574,18 +2229,72 @@ ListingLanguage Plasm
 	Packages listings
 End
 
+ListingLanguage pointless
+	GuiName "Pointless"
+	Packages minted
+End
+
+ListingLanguage pony
+	GuiName "Pony"
+	Packages minted
+End
+
+ListingLanguage portugol
+	GuiName "Portugol"
+	Packages minted
+End
+
+ListingLanguage postgresql
+	GuiName "PostgreSQL SQL"
+	Dialect postgres-explain
+		GuiName "PostgreSQL EXPLAIN"
+		MintedLang postgres-explain
+	EndDialect
+	Packages minted
+End
+
 ListingLanguage PostScript
 	GuiName "PostScript"
 	Packages listings,minted
 End
 
+ListingLanguage pot
+	GuiName "Gettext Catalog"
+	Packages minted
+End
+
 ListingLanguage POV
-	GuiName "POV"
+	GuiName "POVRay"
 	Packages listings,minted
+End
+
+ListingLanguage powershell
+	GuiName "PowerShell"
+	Packages minted
+End
+
+ListingLanguage praat
+	GuiName "Praat"
+	Packages minted
+End
+
+ListingLanguage procfile
+	GuiName "Procfile"
+	Packages minted
 End
 
 ListingLanguage Prolog
 	GuiName "Prolog"
+	Dialect "visualprolog"
+		GuiName "Visual"
+		MintedLang "visualprolog"
+		MintedOnly 1
+	EndDialect
+	Dialect "visualprologgrammar"
+		GuiName "Visual Prolog Grammar"
+		MintedLang "visualprologgrammar"
+		MintedOnly 1
+	EndDialect
 	Packages listings,minted
 End
 
@@ -594,9 +2303,79 @@ ListingLanguage Promela
 	Packages listings,minted
 End
 
+ListingLanguage promql
+	GuiName "PromQL"
+	Packages minted
+End
+
+ListingLanguage properties
+	GuiName "Properties"
+	Packages minted
+End
+
+ListingLanguage protobuf
+	GuiName "Protocol Buffer"
+	Packages minted
+End
+
+ListingLanguage prql
+	GuiName "PRQL"
+	Packages minted
+End
+
+ListingLanguage psql
+	GuiName "PostgreSQL Console (psql)"
+	Packages minted
+End
+
 ListingLanguage PSTricks
 	GuiName "PSTricks"
 	Packages listings
+End
+
+ListingLanguage psysh
+	GuiName "PsySH Console Session for PHP"
+	Packages minted
+End
+
+ListingLanguage ptx
+	GuiName "PTX"
+	Packages minted
+End
+
+ListingLanguage pug
+	GuiName "Pug"
+	Packages minted
+End
+
+ListingLanguage puppet
+	GuiName "Puppet"
+	Packages minted
+End
+
+ListingLanguage pwsh-session
+	GuiName "PowerShell Session"
+	Packages minted
+End
+
+ListingLanguage py2tb
+	GuiName "Python 2.x Traceback"
+	Packages minted
+End
+
+ListingLanguage pycon
+	GuiName "Python Console Session"
+	Packages minted
+End
+
+ListingLanguage pypylog
+	GuiName "PyPy Log"
+	Packages minted
+End
+
+ListingLanguage pytb
+	GuiName "Python Traceback"
+	Packages minted
 End
 
 ListingLanguage Python
@@ -613,14 +2392,137 @@ ListingLanguage Python
 	Packages listings,minted
 End
 
+ListingLanguage q
+	GuiName "Q"
+	Packages minted
+End
+
+ListingLanguage qbasic
+	GuiName "QBasic"
+	Packages minted
+End
+
+ListingLanguage qlik
+	GuiName "Qlik"
+	Packages minted
+End
+
+ListingLanguage qml
+	GuiName "QML"
+	Packages minted
+End
+
+ListingLanguage qvto
+	GuiName "QVTO"
+	Packages minted
+End
+
 ListingLanguage R
 	GuiName "R"
 	Packages listings,minted
 End
 
+ListingLanguage racket
+	GuiName "Racket"
+	Packages minted
+End
+
+ListingLanguage ragel
+	GuiName "Ragel"
+	Dialect ragel-c
+		GuiName "Ragel in C Host"
+		MintedLang ragel-c
+	EndDialect
+	Dialect ragel-cpp
+		GuiName "Ragel in CPP Host"
+		MintedLang ragel-cpp
+	EndDialect
+	Dialect ragel-d
+		GuiName "Ragel in D Host"
+		MintedLang ragel-d
+	EndDialect
+	Dialect ragel-em
+		GuiName "Embedded Ragel"
+		MintedLang ragel-em
+	EndDialect
+	Dialect ragel-java
+		GuiName "Ragel in Java Host"
+		MintedLang ragel-java
+	EndDialect
+	Dialect ragel-objc
+		GuiName "Ragel in Objective C Host"
+		MintedLang ragel-objc
+	EndDialect
+	Dialect ragel-ruby
+		GuiName "Ragel in Ruby Host"
+		MintedLang ragel-ruby
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage rbcon
+	GuiName "Ruby irb Session"
+	Packages minted
+End
+
+ListingLanguage rconsole
+	GuiName "RConsole"
+	Packages minted
+End
+
+ListingLanguage rd
+	GuiName "Rd"
+	Packages minted
+End
+
+ListingLanguage reasonml
+	GuiName "ReasonML"
+	Packages minted
+End
+
+ListingLanguage rebol
+	GuiName "REBOL"
+	Packages minted
+End
+
+ListingLanguage red
+	GuiName "Red"
+	Packages minted
+End
+
+ListingLanguage redcode
+	GuiName "Redcode"
+	Packages minted
+End
+
 ListingLanguage Reduce
 	GuiName "Reduce"
 	Packages listings
+End
+
+ListingLanguage registry
+	GuiName "reg"
+	Packages minted
+End
+
+ListingLanguage rego
+	GuiName "Rego"
+	Packages minted
+End
+
+ListingLanguage rell
+	GuiName "Rell"
+	Packages minted
+End
+
+ListingLanguage resourcebundle
+	GuiName "ResourceBundle"
+	Packages minted
+End
+
+ListingLanguage restructuredtext
+	GuiName "reStructuredText"
+	Packages minted
 End
 
 ListingLanguage Rexx
@@ -631,6 +2533,41 @@ ListingLanguage Rexx
 	Packages listings,minted
 End
 
+ListingLanguage ride
+	GuiName "Ride"
+	Packages minted
+End
+
+ListingLanguage rita
+	GuiName "Rita"
+	Packages minted
+End
+
+ListingLanguage rng-compact
+	GuiName "Relax-NG Compact"
+	Packages minted
+End
+
+ListingLanguage roboconf-graph
+	GuiName "Roboconf Graph"
+	Packages minted
+End
+
+ListingLanguage roboconf-instances
+	GuiName "Roboconf Instances"
+	Packages minted
+End
+
+ListingLanguage robotframework
+	GuiName "RobotFramework"
+	Packages minted
+End
+
+ListingLanguage rql
+	GuiName "RQL"
+	Packages minted
+End
+
 ListingLanguage RSL
 	GuiName "RSL"
 	Packages listings,minted
@@ -638,7 +2575,32 @@ End
 
 ListingLanguage Ruby
 	GuiName "Ruby"
+	Dialect "css+ruby"
+		GuiName "CSS Lexer"
+		MintedOnly  1
+		MintedLang "css+ruby"
+	EndDialect
+	Dialect "html+ruby"
+		GuiName "HTML Lexer"
+		MintedOnly  1
+		MintedLang "html+ruby"
+	EndDialect
+	Dialect "javascript+ruby"
+		GuiName "JAVAScript Lexer"
+		MintedOnly  1
+		MintedLang "javascript+ruby"
+	EndDialect
+	Dialect "xml+ruby"
+		GuiName "XML Lexer"
+		MintedOnly  1
+		MintedLang "xml+ruby"
+	EndDialect
 	Packages listings,minted
+End
+
+ListingLanguage rust
+	GuiName "Rust"
+	Packages minted
 End
 
 ListingLanguage S
@@ -650,9 +2612,24 @@ ListingLanguage S
 	Packages listings,minted
 End
 
+ListingLanguage sarl
+	GuiName "SARL"
+	Packages minted
+End
+
 ListingLanguage SAS
 	GuiName "SAS"
 	Packages listings,minted
+End
+
+ListingLanguage sass
+	GuiName "Sass"
+	Packages minted
+End
+
+ListingLanguage savi
+	GuiName "Savi"
+	Packages minted
 End
 
 ListingLanguage Scala
@@ -663,9 +2640,39 @@ ListingLanguage Scala
 	Packages listings,minted
 End
 
+ListingLanguage scaml
+	GuiName "Scaml"
+	Packages minted
+End
+
+ListingLanguage scdoc
+	GuiName "scdoc"
+	Packages minted
+End
+
+ListingLanguage scheme
+	GuiName "Scheme"
+	Packages minted
+End
+
 ListingLanguage Scilab
 	GuiName "Scilab"
 	Packages listings,minted
+End
+
+ListingLanguage scss
+	GuiName "SCSS"
+	Packages minted
+End
+
+ListingLanguage sed
+	GuiName "Sed"
+	Packages minted
+End
+
+ListingLanguage sgf
+	GuiName "SmartGameFormat"
+	Packages minted
 End
 
 ListingLanguage sh
@@ -676,6 +2683,26 @@ End
 ListingLanguage SHELXL
 	GuiName "SHELXL"
 	Packages listings
+End
+
+ListingLanguage shen
+	GuiName "Shen"
+	Packages minted
+End
+
+ListingLanguage shexc
+	GuiName "ShExC"
+	Packages minted
+End
+
+ListingLanguage sieve
+	GuiName "Sieve"
+	Packages minted
+End
+
+ListingLanguage silver
+	GuiName "Silver"
+	Packages minted
 End
 
 ListingLanguage Simula
@@ -696,11 +2723,115 @@ ListingLanguage Simula
 	Packages listings
 End
 
-# Soong
+ListingLanguage singularity
+	GuiName "Singularity"
+	Packages minted
+End
+
+ListingLanguage slash
+	GuiName "Slash"
+	Packages minted
+End
+
+ListingLanguage slim
+	GuiName "Slim"
+	Packages minted
+End
+
+ListingLanguage slurm
+	GuiName "Slurm"
+	Packages minted
+End
+
+ListingLanguage smali
+	GuiName "Smali"
+	Packages minted
+End
+
+ListingLanguage smalltalk
+	GuiName "Smalltalk"
+	Packages minted
+End
+
+ListingLanguage smarty
+	GuiName "Smarty"
+	Dialect "html+smarty"
+		GuiName "HTML Lexer"
+		MintedLang "html+smarty"
+	EndDialect
+	Dialect "css+smarty"
+		GuiName "CSS Lexer"
+		MintedLang "css+smarty"
+	EndDialect
+	Dialect "javascript+smarty"
+		GuiName "JAVAScript Lexer"
+		MintedLang "javascript+smarty"
+	EndDialect
+	Dialect "xml+smarty"
+		GuiName "XML Lexer"
+		MintedLang "xml+smarty"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage smithy
+	GuiName "Smithy"
+	Packages minted
+End
+
+ListingLanguage sml
+	GuiName "Standard ML"
+	Packages minted
+End
+
+ListingLanguage snbt
+	GuiName "SNBT"
+	Packages minted
+End
+
+ListingLanguage snobol
+	GuiName "Snobol"
+	Packages minted
+End
+
+ListingLanguage snowball
+	GuiName "Snowball"
+	Packages minted
+End
+
+ListingLanguage solidity
+	GuiName "Solidity"
+	Packages minted
+End
+
+ListingLanguage Soong
+	GuiName "Soong"
+	Packages minted
+End
+
+ListingLanguage sophia
+	GuiName "Sophia"
+	Packages minted
+End
+
+ListingLanguage sp
+	GuiName "SourcePawn"
+	Packages minted
+End
 
 ListingLanguage SPARQL
 	GuiName "SPARQL"
 	Packages listings,minted
+End
+
+ListingLanguage spec
+	GuiName "RPMSpec"
+	Packages minted
+End
+
+ListingLanguage spice
+	GuiName "Spice"
+	Packages minted
 End
 
 ListingLanguage SQL
@@ -708,9 +2839,89 @@ ListingLanguage SQL
 	Packages listings,minted
 End
 
+ListingLanguage sqlite3
+	GuiName "sqlite3con"
+	Packages minted
+End
+
+ListingLanguage squidconf
+	GuiName "SquidConf"
+	Packages minted
+End
+
+ListingLanguage srcinfo
+	GuiName "Srcinfo"
+	Packages minted
+End
+
+ListingLanguage ssp
+	GuiName "Scalate Server Page"
+	Packages minted
+End
+
+ListingLanguage stan
+	GuiName "Stan"
+	Packages minted
+End
+
+ListingLanguage stata
+	GuiName "Stata"
+	Packages minted
+End
+
+ListingLanguage supercollider
+	GuiName "SuperCollider"
+	Packages minted
+End
+
 ListingLanguage Swift
 	GuiName "Swift"
 	Packages listings,minted
+End
+
+ListingLanguage swig
+	GuiName "SWIG"
+	Packages minted
+End
+
+ListingLanguage systemd
+	GuiName "Systemd"
+	Packages minted
+End
+
+ListingLanguage systemverilog
+	GuiName "systemverilog"
+	Packages minted
+End
+
+ListingLanguage tablegen
+	GuiName "TableGen"
+	Packages minted
+End
+
+ListingLanguage tact
+	GuiName "Tact"
+	Packages minted
+End
+
+ListingLanguage tads3
+	GuiName "TADS 3"
+	Packages minted
+End
+
+ListingLanguage tal
+	GuiName "Tal"
+	Packages minted
+End
+
+ListingLanguage tap
+	GuiName "TAP"
+	Packages minted
+End
+
+ListingLanguage tasm
+	GuiName "TASM"
+	Packages minted
 End
 
 ListingLanguage tcl
@@ -719,6 +2930,46 @@ ListingLanguage tcl
 		GuiName "tk"
 	EndDialect
 	Packages listings,minted
+End
+
+ListingLanguage tcsh
+	GuiName "Tcsh"
+	Packages minted
+End
+
+ListingLanguage tcshcon
+	GuiName "Tcsh Session"
+	Packages minted
+End
+
+ListingLanguage tea
+	GuiName "Tea"
+	Packages minted
+End
+
+ListingLanguage teal
+	GuiName "teal"
+	Packages minted
+End
+
+ListingLanguage teratermmacro
+	GuiName "Tera Term Macro"
+	Packages minted
+End
+
+ListingLanguage termcap
+	GuiName "Termcap"
+	Packages minted
+End
+
+ListingLanguage terminfo
+	GuiName "Terminfo"
+	Packages minted
+End
+
+ListingLanguage terraform
+	GuiName "Terraform"
+	Packages minted
 End
 
 ListingLanguage TeX
@@ -743,14 +2994,226 @@ ListingLanguage TeX
 	Packages listings,minted
 End
 
+ListingLanguage text
+	GuiName "Text only"
+	Packages minted
+End
+
+ListingLanguage thrift
+	GuiName "Thrift"
+	Packages minted
+End
+
+ListingLanguage ti
+	GuiName "ThingsDB"
+	Packages minted
+End
+
+ListingLanguage tid
+	GuiName "tiddler"
+	Packages minted
+End
+
+ListingLanguage tlb
+	GuiName "Tl-b"
+	Packages minted
+End
+
+ListingLanguage tls
+	GuiName "TLS Presentation Language"
+	Packages minted
+End
+
+ListingLanguage tnt
+	GuiName "Typographic Number Theory"
+	Packages minted
+End
+
+ListingLanguage todotxt
+	GuiName "Todotxt"
+	Packages minted
+End
+
+ListingLanguage toml
+	GuiName "TOML"
+	Packages minted
+End
+
+ListingLanguage trac-wiki
+	GuiName "MoinMoin/Trac Wiki markup"
+	Packages minted
+End
+
+ListingLanguage trafficscript
+	GuiName "TrafficScript"
+	Packages minted
+End
+
+ListingLanguage treetop
+	GuiName "Treetop"
+	Packages minted
+End
+
+ListingLanguage tsql
+	GuiName "Transact-SQL"
+	Packages minted
+End
+
+ListingLanguage tsx
+	GuiName "TSX"
+	Packages minted
+End
+
+ListingLanguage turtle
+	GuiName "Turtle"
+	Packages minted
+End
+
+ListingLanguage twig
+	GuiName "Twig"
+	Dialect "html+twig"
+		GuiName "HTML Lexer"
+		MintedLang "html+twig"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage typescript
+	GuiName "TypeScript"
+	Packages minted
+End
+
+ListingLanguage typoscript
+	GuiName "TypoScript"
+	Packages minted
+End
+
+ListingLanguage typoscriptcssdata
+	GuiName "TypoScriptCssData"
+	Packages minted
+End
+
+ListingLanguage typoscripthtmldata
+	GuiName "TypoScriptHtmlData"
+	Packages minted
+End
+
+ListingLanguage typst
+	GuiName "Typst"
+	Packages minted
+End
+
+ListingLanguage ucode
+	GuiName "ucode"
+	Packages minted
+End
+
+ListingLanguage ul4
+	GuiName "UL4"
+	Dialect "css+ul4"
+		GuiName "CSS Lexer"
+		MintedLang "css+ul4"
+	EndDialect
+	Dialect "html+ul4"
+		GuiName "HTML Lexer"
+		MintedLang "html+ul4"
+	EndDialect
+	Dialect "js+ul4"
+		GuiName "JAVAScript Lexer"
+		MintedLang "js+ul4"
+	EndDialect
+	Dialect "py+ul4"
+		GuiName "Python Lexer"
+		MintedLang "py+ul4"
+	EndDialect
+	Dialect "xml+ul4"
+		GuiName "XML Lexer"
+		MintedLang "xml+ul4"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage unicon
+	GuiName "Unicon"
+	Packages minted
+End
+
+ListingLanguage unixconfig
+	GuiName "Unix/Linux Config Files"
+	Packages minted
+End
+
+ListingLanguage urbiscript
+	GuiName "UrbiScript"
+	Packages minted
+End
+
+ListingLanguage urlencoded
+	GuiName "urlencoded"
+	Packages minted
+End
+
+ListingLanguage usd
+	GuiName "USD"
+	Packages minted
+End
+
+ListingLanguage vala
+	GuiName "Vala"
+	Packages minted
+End
+
+ListingLanguage vb.net
+	GuiName "VB.net"
+	Packages minted
+End
+
 ListingLanguage VBScript
 	GuiName "VBScript"
 	Packages listings,minted
 End
 
+ListingLanguage vcl
+	GuiName "VCL"
+	Packages minted
+End
+
+ListingLanguage vclsnippets
+	GuiName "VCLSnippets"
+	Packages minted
+End
+
+ListingLanguage vctreestatus
+	GuiName "VCTreeStatus"
+	Packages minted
+End
+
+ListingLanguage velocity
+	GuiName "Velocity"
+	Dialect "html+velocity"
+		GuiName "HTML Lexer"
+		MintedLang "html+velocity"
+	EndDialect
+	Dialect "xml+velocity"
+		GuiName "XML Lexer"
+		MintedLang "xml+velocity"
+	EndDialect
+	Packages minted
+End
+
+ListingLanguage verifpal
+	GuiName "Verifpal"
+	Packages minted
+End
+
 ListingLanguage Verilog
 	GuiName "Verilog"
 	Packages listings,minted
+End
+
+ListingLanguage vgl
+	GuiName "VGL"
+	Packages minted
 End
 
 ListingLanguage VHDL
@@ -759,6 +3222,11 @@ ListingLanguage VHDL
 		GuiName "AMS"
 	EndDialect
 	Packages listings,minted
+End
+
+ListingLanguage vim
+	GuiName "VimL"
+	Packages minted
 End
 
 ListingLanguage VRML
@@ -770,13 +3238,123 @@ ListingLanguage VRML
 	Packages listings
 End
 
+ListingLanguage vue
+	GuiName "Vue"
+	Packages minted
+End
+
+ListingLanguage vyper
+	GuiName "Vyper"
+	Packages minted
+End
+
+ListingLanguage wast
+	GuiName "WebAssembly"
+	Packages minted
+End
+
+ListingLanguage wdiff
+	GuiName "WDiff"
+	Packages minted
+End
+
+ListingLanguage webidl
+	GuiName "Web IDL"
+	Packages minted
+End
+
+ListingLanguage wgsl
+	GuiName "WebGPU Shading Language"
+	Packages minted
+End
+
+ListingLanguage whiley
+	GuiName "Whiley"
+	Packages minted
+End
+
+ListingLanguage wikitext
+	GuiName "Wikitext"
+	Packages minted
+End
+
+ListingLanguage wowtoc
+	GuiName "World of Warcraft TOC"
+	Packages minted
+End
+
+ListingLanguage wren
+	GuiName "Wren"
+	Packages minted
+End
+
+ListingLanguage x10
+	GuiName "X10"
+	Packages minted
+End
+
 ListingLanguage XML
 	GuiName "XML"
 	Packages listings,minted
 End
 
+ListingLanguage xorg.conf
+	GuiName "Xorg"
+	Packages minted
+End
+
+ListingLanguage xpp
+	GuiName "X++"
+	Packages minted
+End
+
+ListingLanguage xquery
+	GuiName "XQuery"
+	Packages minted
+End
+
 ListingLanguage XSLT
 	GuiName "XSLT"
 	Packages listings,minted
+End
+
+ListingLanguage xtend
+	GuiName "Xtend"
+	Packages minted
+End
+
+ListingLanguage yaml
+	GuiName "YAML"
+	Packages minted
+End
+
+ListingLanguage yang
+	GuiName "YANG"
+	Packages minted
+End
+
+ListingLanguage yara
+	GuiName "YARA"
+	Packages minted
+End
+
+ListingLanguage zeek
+	GuiName "Zeek"
+	Packages minted
+End
+
+ListingLanguage zephir
+	GuiName "Zephir"
+	Packages minted
+End
+
+ListingLanguage zig
+	GuiName "Zig"
+	Packages minted
+End
+
+ListingLanguage zone
+	GuiName "Zone"
+	Packages minted
 End
 
