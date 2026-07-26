@@ -449,7 +449,7 @@ void GuiListings::updateContents()
 			} else {
 				language = arg;
 			}
-			int n = languageCO->findData(toqstr(language));
+			int n = languageCO->findData(toqstr(language), Qt::UserRole, Qt::MatchFixedString);
 			if (n >= 0) {
 				languageCO->setCurrentIndex(n);
 				in_gui = true;
