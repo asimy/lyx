@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX-2.6\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-07-22 09:24+0200\n"
-"PO-Revision-Date: 2026-07-22 07:31+0000\n"
+"POT-Creation-Date: 2026-07-26 17:54+0200\n"
+"PO-Revision-Date: 2026-07-26 16:10+0000\n"
 "Last-Translator: Kornel Benko <kornel@lyx.org>\n"
 "Language-Team: Slovak <kornel@lyx.org>\n"
 "Language: sk\n"
@@ -43602,10 +43602,6 @@ msgstr "Nastavenia štítku"
 msgid "Line Settings"
 msgstr "Nastavenia riadku"
 
-#: src/frontends/qt/GuiListings.cpp:60
-msgid "No language"
-msgstr "Žiadny jazyk"
-
 #: src/frontends/qt/GuiListings.cpp:165
 msgid "Program Listing Settings"
 msgstr "Nastavenia výpisu zdrojového kódu"
@@ -47286,9 +47282,21 @@ msgstr ""
 msgid "default: _minted-<jobname>"
 msgstr "štandard: _minted-<jobname>"
 
-#: src/insets/InsetListingsParams.cpp:768
-msgid "Sets encoding expected by Pygments"
-msgstr "Nastaviť kódovanie očakávané od pygments"
+#: src/insets/InsetListingsParams.cpp:684
+msgid "\\vphantom or similar macro, default: \\vphantom{\\\"Apgjy}"
+msgstr "\\vphantom alebo podobné makro, predvolené: \\vphantom{\\\"Apgjy}"
+
+#: src/insets/InsetListingsParams.cpp:761
+msgid "Sets encoding expected by texminted"
+msgstr "Nastaviť kódovanie očakávané od texminted"
+
+#: src/insets/InsetListingsParams.cpp:764
+msgid "default: Verbatim, or VerbEnv for inline"
+msgstr "Predvolené: Verbatim, alebo VerbEnv v riadku"
+
+#: src/insets/InsetListingsParams.cpp:788
+msgid "Set font encoding used for typesetting code, e.g. T1"
+msgstr "Nastaviť kódovanie používané na sadzbu kódu, napr. T1"
 
 #: src/insets/InsetListingsParams.cpp:778
 msgid "A latex family such as tt, sf, rm"
@@ -47309,16 +47317,6 @@ msgstr "LaTeX-tvar ako napr. n, it, sl, sc"
 #: src/insets/InsetListingsParams.cpp:806
 msgid "A range of lines such as {1,3-4}"
 msgstr "Rozsah riadkov ako napr. {1,3-4}"
-
-#: src/insets/InsetListingsParams.cpp:815
-msgid ""
-"Enter one of the supported languages. However, if you are defining a listing "
-"inset, it is better using the  language combo box, unless you need to enter "
-"a language not offered there, otherwise the combo box will be disabled."
-msgstr ""
-"Vložte jeden z podporovaných jazykov. Keď avšak definujete vložku výpisu, "
-"skúste najprv použiť rozbaľovacie pole pre tam ponúknuté jazyky. Vklad sem "
-"ináč zablokuje toto rozbaľovacie pole."
 
 #: src/insets/InsetListingsParams.cpp:838
 msgid "File encoding used by Pygments for highlighting"
@@ -48461,6 +48459,19 @@ msgstr ""
 #: src/support/userinfo.cpp:44
 msgid "Unknown user"
 msgstr "Neznámy používateľ"
+
+#~ msgid "No language"
+#~ msgstr "Žiadny jazyk"
+
+#~ msgid ""
+#~ "Enter one of the supported languages. However, if you are defining a "
+#~ "listing inset, it is better using the  language combo box, unless you "
+#~ "need to enter a language not offered there, otherwise the combo box will "
+#~ "be disabled."
+#~ msgstr ""
+#~ "Vložte jeden z podporovaných jazykov. Keď avšak definujete vložku výpisu, "
+#~ "skúste najprv použiť rozbaľovacie pole pre tam ponúknuté jazyky. Vklad "
+#~ "sem ináč zablokuje toto rozbaľovacie pole."
 
 #~ msgid "Remarks \\thetheorem."
 #~ msgstr "Pripomienky \\thetheorem."
