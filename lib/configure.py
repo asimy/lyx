@@ -981,7 +981,7 @@ def checkConverterEntries():
         rc_entry = [ r'\converter odt        latex      "%%"	""' ])
     #
     checkProg('an Open Document (Pandoc) -> LaTeX converter', ['pandoc -s -f odt -o $$o -t latex $$i'],
-        rc_entry = [ r'\converter odt3        latex      "%%"	""' ])
+        rc_entry = [ r'\converter odt2        latex      "%%"	""' ])
     #
     checkProg('DocBook converter -> PDF (docbook)',
               ['pandoc -f docbook -t latex --pdf-engine=lualatex --toc -o $$o $$i',  # Since Pandoc 2.0
@@ -1020,7 +1020,7 @@ def checkConverterEntries():
         rc_entry = [ r'\converter latex      rtf        "%%"	"needaux"' ])
     #
     checkProg('a LaTeX -> Open Document (Pandoc) converter', ['pandoc -s -f latex -o $$o -t odt $$i'],
-        rc_entry = [ r'\converter latex      odt3        "%%"	""' ])
+        rc_entry = [ r'\converter latex      odt2        "%%"	""' ])
     #
     checkProg('a LaTeX -> MS Word Office Open XML converter', ['pandoc -s -f latex -o $$o -t docx $$i'],
         rc_entry = [ r'\converter latex      word2       "%%"	""' ])
