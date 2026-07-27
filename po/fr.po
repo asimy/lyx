@@ -362,8 +362,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.5\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-06-04 17:34+0200\n"
-"PO-Revision-Date: 2026-06-04 17:48+0200\n"
+"POT-Creation-Date: 2026-07-26 17:37+0200\n"
+"PO-Revision-Date: 2026-07-27 11:26+0200\n"
 "Last-Translator: Jean-Pierre Chrétien <jeanpierre.chretien@free.fr>\n"
 "Language-Team: lyxfr\n"
 "Language: fr\n"
@@ -1142,14 +1142,14 @@ msgstr "Ajouter &tout"
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
-#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3133
-#: src/frontends/qt/GuiView.cpp:3296 src/frontends/qt/GuiView.cpp:3526
-#: src/frontends/qt/GuiView.cpp:3550 src/frontends/qt/GuiView.cpp:3564
-#: src/frontends/qt/GuiView.cpp:3668 src/frontends/qt/GuiView.cpp:3712
-#: src/frontends/qt/GuiView.cpp:3767 src/frontends/qt/GuiView.cpp:4004
-#: src/frontends/qt/GuiView.cpp:4018 src/frontends/qt/GuiView.cpp:4137
-#: src/frontends/qt/GuiView.cpp:4162 src/frontends/qt/GuiView.cpp:4933
-#: src/frontends/qt/GuiView.cpp:4940 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3134
+#: src/frontends/qt/GuiView.cpp:3297 src/frontends/qt/GuiView.cpp:3527
+#: src/frontends/qt/GuiView.cpp:3551 src/frontends/qt/GuiView.cpp:3565
+#: src/frontends/qt/GuiView.cpp:3669 src/frontends/qt/GuiView.cpp:3713
+#: src/frontends/qt/GuiView.cpp:3768 src/frontends/qt/GuiView.cpp:4005
+#: src/frontends/qt/GuiView.cpp:4019 src/frontends/qt/GuiView.cpp:4138
+#: src/frontends/qt/GuiView.cpp:4163 src/frontends/qt/GuiView.cpp:4934
+#: src/frontends/qt/GuiView.cpp:4941 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "&Annuler"
 
@@ -1205,7 +1205,7 @@ msgstr "&Taille :"
 #: src/frontends/qt/GuiPrintNomencl.cpp:43 src/frontends/qt/GuiTabular.cpp:65
 #: src/frontends/qt/GuiTabular.cpp:66 src/frontends/qt/GuiTabular.cpp:67
 #: src/frontends/qt/GuiTabular.cpp:68 src/frontends/qt/GuiTabularCreate.cpp:105
-#: src/frontends/qt/GuiView.cpp:1270 src/frontends/qt/GuiViewSource.cpp:351
+#: src/frontends/qt/GuiView.cpp:1271 src/frontends/qt/GuiViewSource.cpp:351
 msgid "Default"
 msgstr "Implicite"
 
@@ -1596,8 +1596,8 @@ msgstr "Bo&îtes ombrées :"
 msgid "Pa&ge:"
 msgstr "Pa&ge :"
 
-#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1278
-#: src/frontends/qt/GuiView.cpp:1310
+#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1279
+#: src/frontends/qt/GuiView.cpp:1311
 msgid "Custom Colors"
 msgstr "Couleurs personnalisées"
 
@@ -3785,6 +3785,7 @@ msgid "Insert additional options of the nomencl package here"
 msgstr "Vous pouvez insérer ici d'autres options du paquetage nomencl"
 
 #: src/frontends/qt/ui/NoteUi.ui:23 src/frontends/qt/ui/PhantomUi.ui:23
+#: lib/layouts/cas-common.inc:438
 msgid "Type"
 msgstr "Type"
 
@@ -4385,7 +4386,7 @@ msgid "Reset &All Colors"
 msgstr "Rà&Z pour toutes les couleurs"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:182
-#: src/frontends/qt/GuiApplication.cpp:783 src/frontends/qt/GuiPrefs.h:387
+#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiPrefs.h:387
 msgid "Reset"
 msgstr "RàZ"
 
@@ -7068,8 +7069,8 @@ msgstr "Seulement le corps"
 msgid "Select the output format"
 msgstr "Sélectionner le format de sortie"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4162
-#: src/frontends/qt/GuiView.cpp:4933
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4163
+#: src/frontends/qt/GuiView.cpp:4934
 msgid "&Reload"
 msgstr "&Recharger"
 
@@ -7494,6 +7495,7 @@ msgstr "American Economic Association (AEA)"
 #: lib/layouts/apa.layout:4 lib/layouts/apa6.layout:4 lib/layouts/apa7.layout:4
 #: lib/layouts/arab-article.layout:4 lib/layouts/article-beamer.layout:4
 #: lib/layouts/article.layout:4 lib/layouts/bxjsarticle.layout:4
+#: lib/layouts/cas-dc.layout:4 lib/layouts/cas-sc.layout:4
 #: lib/layouts/chess.layout:4 lib/layouts/copernicus.layout:4
 #: lib/layouts/ctex-article.layout:4 lib/layouts/docbook.layout:4
 #: lib/layouts/doublecol-new.layout:4 lib/layouts/dtk.layout:4
@@ -7567,7 +7569,15 @@ msgstr "TitreCourt"
 #: lib/layouts/apax.inc:228 lib/layouts/apax.inc:250 lib/layouts/apax.inc:277
 #: lib/layouts/apax.inc:305 lib/layouts/apax.inc:599 lib/layouts/apax.inc:629
 #: lib/layouts/bicaption.module:14 lib/layouts/broadway.layout:195
-#: lib/layouts/broadway.layout:213 lib/layouts/cl2emult.layout:42
+#: lib/layouts/broadway.layout:213 lib/layouts/cas-common.inc:43
+#: lib/layouts/cas-common.inc:185 lib/layouts/cas-common.inc:218
+#: lib/layouts/cas-common.inc:251 lib/layouts/cas-common.inc:280
+#: lib/layouts/cas-common.inc:308 lib/layouts/cas-common.inc:345
+#: lib/layouts/cas-common.inc:370 lib/layouts/cas-common.inc:405
+#: lib/layouts/cas-common.inc:458 lib/layouts/cas-common.inc:489
+#: lib/layouts/cas-common.inc:525 lib/layouts/cas-common.inc:554
+#: lib/layouts/cas-common.inc:597 lib/layouts/cas-common.inc:636
+#: lib/layouts/cas-common.inc:681 lib/layouts/cl2emult.layout:42
 #: lib/layouts/cl2emult.layout:64 lib/layouts/cl2emult.layout:82
 #: lib/layouts/copernicus.layout:46 lib/layouts/econsocart.layout:35
 #: lib/layouts/econsocart.layout:66 lib/layouts/ectaart.layout:26
@@ -7656,7 +7666,7 @@ msgstr "Parution de la publication :"
 msgid "JEL"
 msgstr "JEL"
 
-#: lib/layouts/AEA.layout:111
+#: lib/layouts/AEA.layout:111 lib/layouts/cas-common.inc:576
 msgid "JEL:"
 msgstr "JEL :"
 
@@ -7667,20 +7677,21 @@ msgstr "JEL :"
 #: lib/layouts/achemso.layout:199 lib/layouts/acm-sigs.inc:53
 #: lib/layouts/acmart.layout:430 lib/layouts/acmsiggraph-0-92.layout:190
 #: lib/layouts/acmsiggraph.layout:166 lib/layouts/amsdefs.inc:203
-#: lib/layouts/apax.inc:276 lib/layouts/elsart.layout:58
-#: lib/layouts/elsarticle.layout:305 lib/layouts/ijmpc.layout:257
-#: lib/layouts/ijmpc.layout:261 lib/layouts/ijmpd.layout:268
-#: lib/layouts/iopart.layout:232 lib/layouts/isprs.layout:53
-#: lib/layouts/jasatex.layout:236 lib/layouts/jss.layout:90
-#: lib/layouts/kluwer.layout:318 lib/layouts/paper.layout:199
-#: lib/layouts/revtex4-x.inc:180 lib/layouts/revtex4.layout:325
-#: lib/layouts/siamltex.layout:321 lib/layouts/sigplanconf.layout:196
-#: lib/layouts/sn-jnl.layout:123 lib/layouts/spie.layout:42
-#: lib/layouts/svcommon.inc:526 lib/layouts/svcommon.inc:541
-#: lib/layouts/svglobal.layout:112 lib/layouts/svglobal.layout:115
-#: lib/layouts/svglobal3.layout:57 lib/layouts/svglobal3.layout:60
-#: lib/layouts/svjog.layout:116 lib/layouts/svjog.layout:119
-#: lib/layouts/svprobth.layout:145 lib/layouts/svprobth.layout:148
+#: lib/layouts/apax.inc:276 lib/layouts/cas-common.inc:521
+#: lib/layouts/elsart.layout:58 lib/layouts/elsarticle.layout:305
+#: lib/layouts/ijmpc.layout:257 lib/layouts/ijmpc.layout:261
+#: lib/layouts/ijmpd.layout:268 lib/layouts/iopart.layout:232
+#: lib/layouts/isprs.layout:53 lib/layouts/jasatex.layout:236
+#: lib/layouts/jss.layout:90 lib/layouts/kluwer.layout:318
+#: lib/layouts/paper.layout:199 lib/layouts/revtex4-x.inc:180
+#: lib/layouts/revtex4.layout:325 lib/layouts/siamltex.layout:321
+#: lib/layouts/sigplanconf.layout:196 lib/layouts/sn-jnl.layout:123
+#: lib/layouts/spie.layout:42 lib/layouts/svcommon.inc:526
+#: lib/layouts/svcommon.inc:541 lib/layouts/svglobal.layout:112
+#: lib/layouts/svglobal.layout:115 lib/layouts/svglobal3.layout:57
+#: lib/layouts/svglobal3.layout:60 lib/layouts/svjog.layout:116
+#: lib/layouts/svjog.layout:119 lib/layouts/svprobth.layout:145
+#: lib/layouts/svprobth.layout:148
 msgid "Keywords"
 msgstr "Mots-clés"
 
@@ -7688,13 +7699,14 @@ msgstr "Mots-clés"
 #: lib/layouts/aastex63.layout:156 lib/layouts/achemso.layout:202
 #: lib/layouts/acm-sigs.inc:56 lib/layouts/acmsiggraph-0-92.layout:194
 #: lib/layouts/acmsiggraph.layout:170 lib/layouts/apax.inc:292
-#: lib/layouts/econsocart.layout:114 lib/layouts/ectaart.layout:159
-#: lib/layouts/elsarticle.layout:317 lib/layouts/ijmpd.layout:272
-#: lib/layouts/iopart.layout:243 lib/layouts/jasatex.layout:249
-#: lib/layouts/jss.layout:103 lib/layouts/kluwer.layout:325
-#: lib/layouts/paper.layout:202 lib/layouts/revtex4-x.inc:188
-#: lib/layouts/revtex4.layout:330 lib/layouts/sigplanconf.layout:199
-#: lib/layouts/sn-jnl.layout:131 lib/layouts/spie.layout:49
+#: lib/layouts/cas-common.inc:533 lib/layouts/econsocart.layout:114
+#: lib/layouts/ectaart.layout:159 lib/layouts/elsarticle.layout:317
+#: lib/layouts/ijmpd.layout:272 lib/layouts/iopart.layout:243
+#: lib/layouts/jasatex.layout:249 lib/layouts/jss.layout:103
+#: lib/layouts/kluwer.layout:325 lib/layouts/paper.layout:202
+#: lib/layouts/revtex4-x.inc:188 lib/layouts/revtex4.layout:330
+#: lib/layouts/sigplanconf.layout:199 lib/layouts/sn-jnl.layout:131
+#: lib/layouts/spie.layout:49
 msgid "Keywords:"
 msgstr "Mots-clés :"
 
@@ -7707,7 +7719,8 @@ msgstr "Mots-clés :"
 #: lib/layouts/acmsiggraph-0-92.layout:257 lib/layouts/acmsiggraph.layout:197
 #: lib/layouts/acmsiggraph.layout:213 lib/layouts/agutex.layout:146
 #: lib/layouts/amsdefs.inc:110 lib/layouts/apa.layout:81
-#: lib/layouts/apax.inc:249 lib/layouts/cl2emult.layout:93
+#: lib/layouts/apax.inc:249 lib/layouts/cas-common.inc:485
+#: lib/layouts/cas-common.inc:502 lib/layouts/cl2emult.layout:93
 #: lib/layouts/cl2emult.layout:104 lib/layouts/copernicus.layout:234
 #: lib/layouts/db_stdstruct.inc:11 lib/layouts/econsocart.layout:61
 #: lib/layouts/econsocart.layout:74 lib/layouts/ectaart.layout:52
@@ -7823,7 +7836,8 @@ msgid "Text of a note in a figure"
 msgstr "Texte d'une note dans une figure"
 
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1459 lib/layouts/powerdot.layout:228
+#: lib/layouts/beamer.layout:1459 lib/layouts/cas-common.inc:352
+#: lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "Note :"
 
@@ -8829,28 +8843,29 @@ msgstr "algorithmes \\arabic{theorem}"
 #: lib/layouts/acmsiggraph.layout:141 lib/layouts/agutex.layout:56
 #: lib/layouts/amsdefs.inc:27 lib/layouts/apa.layout:42 lib/layouts/apax.inc:38
 #: lib/layouts/beamer.layout:1006 lib/layouts/beamerposter.layout:21
-#: lib/layouts/broadway.layout:194 lib/layouts/cl2emult.layout:41
-#: lib/layouts/copernicus.layout:34 lib/layouts/docbook-book.layout:18
-#: lib/layouts/docbook-chapter.layout:14 lib/layouts/docbook-section.layout:14
-#: lib/layouts/econsocart.layout:25 lib/layouts/ectaart.layout:16
-#: lib/layouts/egs.layout:328 lib/layouts/elsart.layout:91
-#: lib/layouts/elsarticle.layout:59 lib/layouts/entcs.layout:40
-#: lib/layouts/foils.layout:152 lib/layouts/hollywood.layout:354
-#: lib/layouts/ijmpc.layout:113 lib/layouts/ijmpd.layout:118
-#: lib/layouts/iopart.layout:60 lib/layouts/isprs.layout:103
-#: lib/layouts/jasatex.layout:61 lib/layouts/jss.layout:43
-#: lib/layouts/kluwer.layout:114 lib/layouts/latex8.layout:39
-#: lib/layouts/llncs.layout:109 lib/layouts/ltugboat.layout:143
-#: lib/layouts/memoir.layout:269 lib/layouts/moderncv.layout:137
-#: lib/layouts/moderncv.layout:436 lib/layouts/paper.layout:132
-#: lib/layouts/powerdot.layout:44 lib/layouts/revtex.layout:96
-#: lib/layouts/revtex4-x.inc:246 lib/layouts/revtex4.layout:127
-#: lib/layouts/scrclass.inc:215 lib/layouts/scrlettr.layout:243
-#: lib/layouts/scrlttr2.layout:366 lib/layouts/siamltex.layout:193
-#: lib/layouts/simplecv.layout:172 lib/layouts/sn-jnl.layout:52
-#: lib/layouts/stdtitle.inc:13 lib/layouts/svcommon.inc:58
-#: lib/layouts/svcommon.inc:348 lib/layouts/svmult.layout:52
-#: lib/layouts/svprobth.layout:76 lib/layouts/tufte-book.layout:50
+#: lib/layouts/broadway.layout:194 lib/layouts/cas-common.inc:39
+#: lib/layouts/cl2emult.layout:41 lib/layouts/copernicus.layout:34
+#: lib/layouts/docbook-book.layout:18 lib/layouts/docbook-chapter.layout:14
+#: lib/layouts/docbook-section.layout:14 lib/layouts/econsocart.layout:25
+#: lib/layouts/ectaart.layout:16 lib/layouts/egs.layout:328
+#: lib/layouts/elsart.layout:91 lib/layouts/elsarticle.layout:59
+#: lib/layouts/entcs.layout:40 lib/layouts/foils.layout:152
+#: lib/layouts/hollywood.layout:354 lib/layouts/ijmpc.layout:113
+#: lib/layouts/ijmpd.layout:118 lib/layouts/iopart.layout:60
+#: lib/layouts/isprs.layout:103 lib/layouts/jasatex.layout:61
+#: lib/layouts/jss.layout:43 lib/layouts/kluwer.layout:114
+#: lib/layouts/latex8.layout:39 lib/layouts/llncs.layout:109
+#: lib/layouts/ltugboat.layout:143 lib/layouts/memoir.layout:269
+#: lib/layouts/moderncv.layout:137 lib/layouts/moderncv.layout:436
+#: lib/layouts/paper.layout:132 lib/layouts/powerdot.layout:44
+#: lib/layouts/revtex.layout:96 lib/layouts/revtex4-x.inc:246
+#: lib/layouts/revtex4.layout:127 lib/layouts/scrclass.inc:215
+#: lib/layouts/scrlettr.layout:243 lib/layouts/scrlttr2.layout:366
+#: lib/layouts/siamltex.layout:193 lib/layouts/simplecv.layout:172
+#: lib/layouts/sn-jnl.layout:52 lib/layouts/stdtitle.inc:13
+#: lib/layouts/svcommon.inc:58 lib/layouts/svcommon.inc:348
+#: lib/layouts/svmult.layout:52 lib/layouts/svprobth.layout:76
+#: lib/layouts/tufte-book.layout:50
 msgid "Title"
 msgstr "Titre"
 
@@ -8874,26 +8889,26 @@ msgstr "minuscules"
 #: lib/layouts/acmsiggraph.layout:154 lib/layouts/amsdefs.inc:57
 #: lib/layouts/apa.layout:139 lib/layouts/apax.inc:80
 #: lib/layouts/beamer.layout:1070 lib/layouts/beamerposter.layout:31
-#: lib/layouts/broadway.layout:212 lib/layouts/cl2emult.layout:63
-#: lib/layouts/copernicus.layout:61 lib/layouts/econsocart.layout:86
-#: lib/layouts/econsocart.layout:380 lib/layouts/econsocart.layout:383
-#: lib/layouts/ectaart.layout:131 lib/layouts/ectaart.layout:217
-#: lib/layouts/ectaart.layout:220 lib/layouts/egs.layout:374
-#: lib/layouts/elsart.layout:116 lib/layouts/elsarticle.layout:139
-#: lib/layouts/entcs.layout:51 lib/layouts/foils.layout:163
-#: lib/layouts/hollywood.layout:341 lib/layouts/ijmpc.layout:135
-#: lib/layouts/ijmpd.layout:140 lib/layouts/iopart.layout:137
-#: lib/layouts/isprs.layout:81 lib/layouts/jasatex.layout:90
-#: lib/layouts/jss.layout:50 lib/layouts/kluwer.layout:179
-#: lib/layouts/llncs.layout:189 lib/layouts/ltugboat.layout:166
-#: lib/layouts/maa-monthly.layout:63 lib/layouts/memoir.layout:273
-#: lib/layouts/paper.layout:145 lib/layouts/powerdot.layout:71
-#: lib/layouts/revtex.layout:104 lib/layouts/scrclass.inc:235
-#: lib/layouts/siamltex.layout:222 lib/layouts/sigplanconf.layout:150
-#: lib/layouts/sn-jnl.layout:58 lib/layouts/stdtitle.inc:37
-#: lib/layouts/svcommon.inc:371 lib/layouts/svmult.layout:89
-#: lib/layouts/svprobth.layout:93 lib/layouts/tufte-book.layout:55
-#: src/insets/InsetInfo.cpp:287
+#: lib/layouts/broadway.layout:212 lib/layouts/cas-common.inc:214
+#: lib/layouts/cl2emult.layout:63 lib/layouts/copernicus.layout:61
+#: lib/layouts/econsocart.layout:86 lib/layouts/econsocart.layout:380
+#: lib/layouts/econsocart.layout:383 lib/layouts/ectaart.layout:131
+#: lib/layouts/ectaart.layout:217 lib/layouts/ectaart.layout:220
+#: lib/layouts/egs.layout:374 lib/layouts/elsart.layout:116
+#: lib/layouts/elsarticle.layout:139 lib/layouts/entcs.layout:51
+#: lib/layouts/foils.layout:163 lib/layouts/hollywood.layout:341
+#: lib/layouts/ijmpc.layout:135 lib/layouts/ijmpd.layout:140
+#: lib/layouts/iopart.layout:137 lib/layouts/isprs.layout:81
+#: lib/layouts/jasatex.layout:90 lib/layouts/jss.layout:50
+#: lib/layouts/kluwer.layout:179 lib/layouts/llncs.layout:189
+#: lib/layouts/ltugboat.layout:166 lib/layouts/maa-monthly.layout:63
+#: lib/layouts/memoir.layout:273 lib/layouts/paper.layout:145
+#: lib/layouts/powerdot.layout:71 lib/layouts/revtex.layout:104
+#: lib/layouts/scrclass.inc:235 lib/layouts/siamltex.layout:222
+#: lib/layouts/sigplanconf.layout:150 lib/layouts/sn-jnl.layout:58
+#: lib/layouts/stdtitle.inc:37 lib/layouts/svcommon.inc:371
+#: lib/layouts/svmult.layout:89 lib/layouts/svprobth.layout:93
+#: lib/layouts/tufte-book.layout:55 src/insets/InsetInfo.cpp:287
 msgid "Author"
 msgstr "Auteur"
 
@@ -8909,7 +8924,7 @@ msgstr "Une version courte du nom d'auteur"
 msgid "Author Name"
 msgstr "Noms d'auteur"
 
-#: lib/layouts/IEEEtran.layout:174
+#: lib/layouts/IEEEtran.layout:174 lib/layouts/cas-common.inc:731
 msgid "Author name"
 msgstr "Noms d'auteur"
 
@@ -8993,25 +9008,27 @@ msgstr "Annexes"
 #: lib/layouts/agutex.layout:177 lib/layouts/agutex.layout:197
 #: lib/layouts/agutex.layout:223 lib/layouts/amsdefs.inc:266
 #: lib/layouts/apa.layout:244 lib/layouts/beamer.layout:1191
-#: lib/layouts/copernicus.layout:437 lib/layouts/egs.layout:596
-#: lib/layouts/egs.layout:645 lib/layouts/elsarticle.layout:333
-#: lib/layouts/europasscv.layout:540 lib/layouts/europecv.layout:381
-#: lib/layouts/ijmpc.layout:506 lib/layouts/ijmpc.layout:533
-#: lib/layouts/ijmpd.layout:537 lib/layouts/ijmpd.layout:564
-#: lib/layouts/iopart.layout:300 lib/layouts/iopart.layout:325
-#: lib/layouts/iopart.layout:361 lib/layouts/isprs.layout:222
-#: lib/layouts/iucr.layout:258 lib/layouts/iucr.layout:266
-#: lib/layouts/jasatex.layout:287 lib/layouts/jasatex.layout:331
-#: lib/layouts/kluwer.layout:342 lib/layouts/llncs.layout:281
-#: lib/layouts/maa-monthly.layout:80 lib/layouts/maa-monthly.layout:101
-#: lib/layouts/maa-monthly.layout:126 lib/layouts/maa-monthly.layout:145
-#: lib/layouts/moderncv.layout:614 lib/layouts/powerdot.layout:399
-#: lib/layouts/revtex4-x.inc:263 lib/layouts/revtex4.layout:282
-#: lib/layouts/siamltex.layout:340 lib/layouts/sigplanconf.layout:239
-#: lib/layouts/simplecv.layout:199 lib/layouts/sn-jnl.layout:222
-#: lib/layouts/sn-jnl.layout:247 lib/layouts/sn-jnl.layout:260
-#: lib/layouts/sn-jnl.layout:275 lib/layouts/stdstruct.inc:63
-#: lib/layouts/svcommon.inc:626 lib/layouts/svcommon.inc:662
+#: lib/layouts/cas-common.inc:701 lib/layouts/cas-common.inc:724
+#: lib/layouts/cas-common.inc:752 lib/layouts/copernicus.layout:437
+#: lib/layouts/egs.layout:596 lib/layouts/egs.layout:645
+#: lib/layouts/elsarticle.layout:333 lib/layouts/europasscv.layout:540
+#: lib/layouts/europecv.layout:381 lib/layouts/ijmpc.layout:506
+#: lib/layouts/ijmpc.layout:533 lib/layouts/ijmpd.layout:537
+#: lib/layouts/ijmpd.layout:564 lib/layouts/iopart.layout:300
+#: lib/layouts/iopart.layout:325 lib/layouts/iopart.layout:361
+#: lib/layouts/isprs.layout:222 lib/layouts/iucr.layout:258
+#: lib/layouts/iucr.layout:266 lib/layouts/jasatex.layout:287
+#: lib/layouts/jasatex.layout:331 lib/layouts/kluwer.layout:342
+#: lib/layouts/llncs.layout:281 lib/layouts/maa-monthly.layout:80
+#: lib/layouts/maa-monthly.layout:101 lib/layouts/maa-monthly.layout:126
+#: lib/layouts/maa-monthly.layout:145 lib/layouts/moderncv.layout:614
+#: lib/layouts/powerdot.layout:399 lib/layouts/revtex4-x.inc:263
+#: lib/layouts/revtex4.layout:282 lib/layouts/siamltex.layout:340
+#: lib/layouts/sigplanconf.layout:239 lib/layouts/simplecv.layout:199
+#: lib/layouts/sn-jnl.layout:222 lib/layouts/sn-jnl.layout:247
+#: lib/layouts/sn-jnl.layout:260 lib/layouts/sn-jnl.layout:275
+#: lib/layouts/stdstruct.inc:63 lib/layouts/svcommon.inc:626
+#: lib/layouts/svcommon.inc:662
 msgid "BackMatter"
 msgstr "Compléments"
 
@@ -9041,9 +9058,9 @@ msgstr "TitreRevueExpert"
 msgid "Appendix"
 msgstr "Annexe"
 
-#: lib/layouts/IEEEtran.layout:382 lib/layouts/iucr.layout:71
-#: lib/layouts/jss.layout:126 lib/layouts/sn-jnl.layout:54
-#: lib/layouts/sn-jnl.layout:279
+#: lib/layouts/IEEEtran.layout:382 lib/layouts/cas-common.inc:475
+#: lib/layouts/iucr.layout:71 lib/layouts/jss.layout:126
+#: lib/layouts/sn-jnl.layout:54 lib/layouts/sn-jnl.layout:279
 msgid "Short Title"
 msgstr "Titre court"
 
@@ -9057,88 +9074,89 @@ msgstr "Titre court pour l'annexe"
 #: lib/layouts/agutex.layout:219 lib/layouts/amsbook.layout:121
 #: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1190
 #: lib/layouts/book.layout:24 lib/layouts/book.layout:26
-#: lib/layouts/cl2emult.layout:115 lib/layouts/copernicus.layout:433
-#: lib/layouts/egs.layout:644 lib/layouts/elsarticle.layout:329
-#: lib/layouts/foils.layout:241 lib/layouts/ijmpc.layout:529
-#: lib/layouts/ijmpd.layout:560 lib/layouts/jasatex.layout:327
-#: lib/layouts/latex8.layout:130 lib/layouts/llncs.layout:280
-#: lib/layouts/memoir.layout:280 lib/layouts/memoir.layout:282
-#: lib/layouts/moderncv.layout:613 lib/layouts/mwbk.layout:23
-#: lib/layouts/mwbk.layout:25 lib/layouts/mwrep.layout:14
-#: lib/layouts/mwrep.layout:16 lib/layouts/natbibapa.module:3
-#: lib/layouts/powerdot.layout:398 lib/layouts/recipebook.layout:48
-#: lib/layouts/recipebook.layout:50 lib/layouts/report.layout:18
-#: lib/layouts/report.layout:20 lib/layouts/scrbook.layout:36
-#: lib/layouts/scrbook.layout:38 lib/layouts/scrclass.inc:315
-#: lib/layouts/scrreprt.layout:12 lib/layouts/scrreprt.layout:14
-#: lib/layouts/siamltex.layout:339 lib/layouts/simplecv.layout:197
-#: lib/layouts/stdstruct.inc:59 lib/layouts/svcommon.inc:658
-#: lib/layouts/tufte-book.layout:299 lib/layouts/tufte-book.layout:301
-#: lib/layouts/tufte-handout.layout:78 lib/examples/Articles:0
-#: src/frontends/qt/GuiDocument.cpp:1910 src/insets/InsetBibtex.cpp:959
+#: lib/layouts/cas-common.inc:748 lib/layouts/cl2emult.layout:115
+#: lib/layouts/copernicus.layout:433 lib/layouts/egs.layout:644
+#: lib/layouts/elsarticle.layout:329 lib/layouts/foils.layout:241
+#: lib/layouts/ijmpc.layout:529 lib/layouts/ijmpd.layout:560
+#: lib/layouts/jasatex.layout:327 lib/layouts/latex8.layout:130
+#: lib/layouts/llncs.layout:280 lib/layouts/memoir.layout:280
+#: lib/layouts/memoir.layout:282 lib/layouts/moderncv.layout:613
+#: lib/layouts/mwbk.layout:23 lib/layouts/mwbk.layout:25
+#: lib/layouts/mwrep.layout:14 lib/layouts/mwrep.layout:16
+#: lib/layouts/natbibapa.module:3 lib/layouts/powerdot.layout:398
+#: lib/layouts/recipebook.layout:48 lib/layouts/recipebook.layout:50
+#: lib/layouts/report.layout:18 lib/layouts/report.layout:20
+#: lib/layouts/scrbook.layout:36 lib/layouts/scrbook.layout:38
+#: lib/layouts/scrclass.inc:315 lib/layouts/scrreprt.layout:12
+#: lib/layouts/scrreprt.layout:14 lib/layouts/siamltex.layout:339
+#: lib/layouts/simplecv.layout:197 lib/layouts/stdstruct.inc:59
+#: lib/layouts/svcommon.inc:658 lib/layouts/tufte-book.layout:299
+#: lib/layouts/tufte-book.layout:301 lib/layouts/tufte-handout.layout:78
+#: lib/examples/Articles:0 src/frontends/qt/GuiDocument.cpp:1910
+#: src/insets/InsetBibtex.cpp:959
 msgid "Bibliography"
 msgstr "Bibliographie"
 
 #: lib/layouts/IEEEtran.layout:405 lib/layouts/aastex.layout:464
 #: lib/layouts/aastex.layout:485 lib/layouts/agutex.layout:235
 #: lib/layouts/amsdefs.inc:281 lib/layouts/beamer.layout:1205
-#: lib/layouts/cl2emult.layout:130 lib/layouts/copernicus.layout:449
-#: lib/layouts/egs.layout:660 lib/layouts/elsarticle.layout:345
-#: lib/layouts/ijmpc.layout:545 lib/layouts/ijmpd.layout:576
-#: lib/layouts/iopart.layout:337 lib/layouts/iopart.layout:364
-#: lib/layouts/iucr.layout:264 lib/layouts/iucr.layout:271
-#: lib/layouts/jasatex.layout:343 lib/layouts/kluwer.layout:385
-#: lib/layouts/kluwer.layout:398 lib/layouts/llncs.layout:296
-#: lib/layouts/moderncv.layout:629 lib/layouts/siamltex.layout:355
-#: lib/layouts/stdstruct.inc:75 lib/layouts/svcommon.inc:674
-#: src/insets/InsetBibtex.cpp:960 src/insets/InsetBibtex.cpp:1102
-#: src/output_plaintext.cpp:155
+#: lib/layouts/cas-common.inc:764 lib/layouts/cl2emult.layout:130
+#: lib/layouts/copernicus.layout:449 lib/layouts/egs.layout:660
+#: lib/layouts/elsarticle.layout:345 lib/layouts/ijmpc.layout:545
+#: lib/layouts/ijmpd.layout:576 lib/layouts/iopart.layout:337
+#: lib/layouts/iopart.layout:364 lib/layouts/iucr.layout:264
+#: lib/layouts/iucr.layout:271 lib/layouts/jasatex.layout:343
+#: lib/layouts/kluwer.layout:385 lib/layouts/kluwer.layout:398
+#: lib/layouts/llncs.layout:296 lib/layouts/moderncv.layout:629
+#: lib/layouts/siamltex.layout:355 lib/layouts/stdstruct.inc:75
+#: lib/layouts/svcommon.inc:674 src/insets/InsetBibtex.cpp:960
+#: src/insets/InsetBibtex.cpp:1102 src/output_plaintext.cpp:155
 msgid "References"
 msgstr "Références"
 
 #: lib/layouts/IEEEtran.layout:414 lib/layouts/aastex.layout:474
 #: lib/layouts/agutex.layout:244 lib/layouts/amsdefs.inc:293
-#: lib/layouts/beamer.layout:1214 lib/layouts/cl2emult.layout:139
-#: lib/layouts/copernicus.layout:457 lib/layouts/egs.layout:668
-#: lib/layouts/elsarticle.layout:354 lib/layouts/ijmpc.layout:554
-#: lib/layouts/ijmpd.layout:585 lib/layouts/iopart.layout:346
-#: lib/layouts/jasatex.layout:352 lib/layouts/kluwer.layout:410
-#: lib/layouts/llncs.layout:304 lib/layouts/moderncv.layout:639
-#: lib/layouts/powerdot.layout:419 lib/layouts/siamltex.layout:367
-#: lib/layouts/simplecv.layout:211 lib/layouts/stdstruct.inc:92
-#: lib/layouts/svcommon.inc:682
+#: lib/layouts/beamer.layout:1214 lib/layouts/cas-common.inc:773
+#: lib/layouts/cl2emult.layout:139 lib/layouts/copernicus.layout:457
+#: lib/layouts/egs.layout:668 lib/layouts/elsarticle.layout:354
+#: lib/layouts/ijmpc.layout:554 lib/layouts/ijmpd.layout:585
+#: lib/layouts/iopart.layout:346 lib/layouts/jasatex.layout:352
+#: lib/layouts/kluwer.layout:410 lib/layouts/llncs.layout:304
+#: lib/layouts/moderncv.layout:639 lib/layouts/powerdot.layout:419
+#: lib/layouts/siamltex.layout:367 lib/layouts/simplecv.layout:211
+#: lib/layouts/stdstruct.inc:92 lib/layouts/svcommon.inc:682
 msgid "Bib preamble"
 msgstr "Préambule biblio"
 
 #: lib/layouts/IEEEtran.layout:415 lib/layouts/aastex.layout:475
 #: lib/layouts/agutex.layout:245 lib/layouts/amsdefs.inc:294
-#: lib/layouts/beamer.layout:1215 lib/layouts/cl2emult.layout:140
-#: lib/layouts/copernicus.layout:458 lib/layouts/egs.layout:669
-#: lib/layouts/elsarticle.layout:355 lib/layouts/ijmpc.layout:555
-#: lib/layouts/ijmpd.layout:586 lib/layouts/iopart.layout:347
-#: lib/layouts/jasatex.layout:353 lib/layouts/kluwer.layout:411
-#: lib/layouts/llncs.layout:305 lib/layouts/moderncv.layout:640
-#: lib/layouts/powerdot.layout:420 lib/layouts/siamltex.layout:368
-#: lib/layouts/simplecv.layout:212 lib/layouts/stdstruct.inc:93
-#: lib/layouts/svcommon.inc:683
+#: lib/layouts/beamer.layout:1215 lib/layouts/cas-common.inc:774
+#: lib/layouts/cl2emult.layout:140 lib/layouts/copernicus.layout:458
+#: lib/layouts/egs.layout:669 lib/layouts/elsarticle.layout:355
+#: lib/layouts/ijmpc.layout:555 lib/layouts/ijmpd.layout:586
+#: lib/layouts/iopart.layout:347 lib/layouts/jasatex.layout:353
+#: lib/layouts/kluwer.layout:411 lib/layouts/llncs.layout:305
+#: lib/layouts/moderncv.layout:640 lib/layouts/powerdot.layout:420
+#: lib/layouts/siamltex.layout:368 lib/layouts/simplecv.layout:212
+#: lib/layouts/stdstruct.inc:93 lib/layouts/svcommon.inc:683
 msgid "Bibliography Preamble"
 msgstr "Préambule bibliographique"
 
 #: lib/layouts/IEEEtran.layout:416 lib/layouts/aastex.layout:476
 #: lib/layouts/agutex.layout:246 lib/layouts/amsdefs.inc:295
-#: lib/layouts/beamer.layout:1216 lib/layouts/cl2emult.layout:141
-#: lib/layouts/copernicus.layout:459 lib/layouts/egs.layout:670
-#: lib/layouts/elsarticle.layout:356 lib/layouts/ijmpc.layout:556
-#: lib/layouts/ijmpd.layout:587 lib/layouts/iopart.layout:348
-#: lib/layouts/jasatex.layout:354 lib/layouts/kluwer.layout:412
-#: lib/layouts/llncs.layout:306 lib/layouts/moderncv.layout:641
-#: lib/layouts/powerdot.layout:421 lib/layouts/siamltex.layout:369
-#: lib/layouts/simplecv.layout:213 lib/layouts/stdstruct.inc:94
-#: lib/layouts/svcommon.inc:684
+#: lib/layouts/beamer.layout:1216 lib/layouts/cas-common.inc:775
+#: lib/layouts/cl2emult.layout:141 lib/layouts/copernicus.layout:459
+#: lib/layouts/egs.layout:670 lib/layouts/elsarticle.layout:356
+#: lib/layouts/ijmpc.layout:556 lib/layouts/ijmpd.layout:587
+#: lib/layouts/iopart.layout:348 lib/layouts/jasatex.layout:354
+#: lib/layouts/kluwer.layout:412 lib/layouts/llncs.layout:306
+#: lib/layouts/moderncv.layout:641 lib/layouts/powerdot.layout:421
+#: lib/layouts/siamltex.layout:369 lib/layouts/simplecv.layout:213
+#: lib/layouts/stdstruct.inc:94 lib/layouts/svcommon.inc:684
 msgid "LaTeX code to be inserted before the first bibliography item"
 msgstr "Code LaTeX à insérer avant la première entrée bibliographique"
 
-#: lib/layouts/IEEEtran.layout:426
+#: lib/layouts/IEEEtran.layout:426 lib/layouts/cas-common.inc:720
 msgid "Biography"
 msgstr "Biographie"
 
@@ -9273,20 +9291,20 @@ msgstr "Résumé."
 
 #: lib/layouts/RJournal.layout:63 lib/layouts/aa.layout:93
 #: lib/layouts/aapaper.inc:31 lib/layouts/aapaper.layout:87
-#: lib/layouts/amsdefs.inc:141 lib/layouts/dinbrief.layout:339
-#: lib/layouts/econsocart.layout:437 lib/layouts/econsocart.layout:447
-#: lib/layouts/ectaart.layout:77 lib/layouts/egs.layout:315
-#: lib/layouts/elsarticle.layout:222 lib/layouts/entcs.layout:66
-#: lib/layouts/europasscv.layout:112 lib/layouts/europecv.layout:88
-#: lib/layouts/g-brief.layout:193 lib/layouts/g-brief2.layout:43
-#: lib/layouts/g-brief2.layout:782 lib/layouts/ijmpc.layout:158
-#: lib/layouts/ijmpd.layout:163 lib/layouts/iopart.layout:161
-#: lib/layouts/isprs.layout:124 lib/layouts/jss.layout:77
-#: lib/layouts/kluwer.layout:202 lib/layouts/lyxmacros.inc:47
-#: lib/layouts/moderncv.layout:161 lib/layouts/revtex.layout:122
-#: lib/layouts/revtex4-x.inc:121 lib/layouts/revtex4.layout:202
-#: lib/layouts/scrlettr.layout:164 lib/layouts/scrlttr2.layout:59
-#: lib/layouts/siamltex.layout:296
+#: lib/layouts/amsdefs.inc:141 lib/layouts/cas-common.inc:365
+#: lib/layouts/dinbrief.layout:339 lib/layouts/econsocart.layout:437
+#: lib/layouts/econsocart.layout:447 lib/layouts/ectaart.layout:77
+#: lib/layouts/egs.layout:315 lib/layouts/elsarticle.layout:222
+#: lib/layouts/entcs.layout:66 lib/layouts/europasscv.layout:112
+#: lib/layouts/europecv.layout:88 lib/layouts/g-brief.layout:193
+#: lib/layouts/g-brief2.layout:43 lib/layouts/g-brief2.layout:782
+#: lib/layouts/ijmpc.layout:158 lib/layouts/ijmpd.layout:163
+#: lib/layouts/iopart.layout:161 lib/layouts/isprs.layout:124
+#: lib/layouts/jss.layout:77 lib/layouts/kluwer.layout:202
+#: lib/layouts/lyxmacros.inc:47 lib/layouts/moderncv.layout:161
+#: lib/layouts/revtex.layout:122 lib/layouts/revtex4-x.inc:121
+#: lib/layouts/revtex4.layout:202 lib/layouts/scrlettr.layout:164
+#: lib/layouts/scrlttr2.layout:59 lib/layouts/siamltex.layout:296
 msgid "Address"
 msgstr "Adresse"
 
@@ -9296,15 +9314,16 @@ msgstr "Adresse"
 #: lib/layouts/aastex.layout:221 lib/layouts/aastex62.layout:151
 #: lib/layouts/aastex63.layout:159 lib/layouts/achemso.layout:103
 #: lib/layouts/acmart.layout:177 lib/layouts/amsdefs.inc:177
-#: lib/layouts/db_stdcharstyles.inc:72 lib/layouts/db_stdcharstyles.inc:73
-#: lib/layouts/econsocart.layout:425 lib/layouts/ectaart.layout:89
-#: lib/layouts/elsarticle.layout:250 lib/layouts/europasscv.layout:153
-#: lib/layouts/europecv.layout:99 lib/layouts/iopart.layout:182
-#: lib/layouts/iucr.layout:140 lib/layouts/iucr.layout:141
-#: lib/layouts/jasatex.layout:170 lib/layouts/latex8.layout:68
-#: lib/layouts/lettre.layout:52 lib/layouts/lettre.layout:447
-#: lib/layouts/llncs.layout:250 lib/layouts/moderncv.layout:217
-#: lib/layouts/svcommon.inc:779 lib/layouts/svcommon.inc:784
+#: lib/layouts/cas-common.inc:431 lib/layouts/db_stdcharstyles.inc:72
+#: lib/layouts/db_stdcharstyles.inc:73 lib/layouts/econsocart.layout:425
+#: lib/layouts/ectaart.layout:89 lib/layouts/elsarticle.layout:250
+#: lib/layouts/europasscv.layout:153 lib/layouts/europecv.layout:99
+#: lib/layouts/iopart.layout:182 lib/layouts/iucr.layout:140
+#: lib/layouts/iucr.layout:141 lib/layouts/jasatex.layout:170
+#: lib/layouts/latex8.layout:68 lib/layouts/lettre.layout:52
+#: lib/layouts/lettre.layout:447 lib/layouts/llncs.layout:250
+#: lib/layouts/moderncv.layout:217 lib/layouts/svcommon.inc:779
+#: lib/layouts/svcommon.inc:784
 msgid "Email"
 msgstr "E-mail"
 
@@ -9363,11 +9382,11 @@ msgstr "Astronomy & Astrophysics"
 #: lib/layouts/aa.layout:69 lib/layouts/aapaper.inc:9
 #: lib/layouts/aapaper.layout:81 lib/layouts/acm-sigs.inc:10
 #: lib/layouts/acmart.layout:162 lib/layouts/beamer.layout:1043
-#: lib/layouts/beamerposter.layout:26 lib/layouts/kluwer.layout:136
-#: lib/layouts/llncs.layout:135 lib/layouts/scrclass.inc:224
-#: lib/layouts/sigplanconf.layout:138 lib/layouts/svcommon.inc:357
-#: lib/layouts/svprobth.layout:85 lib/layouts/tcolorbox.module:55
-#: lib/layouts/tcolorbox.module:58
+#: lib/layouts/beamerposter.layout:26 lib/layouts/cas-common.inc:88
+#: lib/layouts/kluwer.layout:136 lib/layouts/llncs.layout:135
+#: lib/layouts/scrclass.inc:224 lib/layouts/sigplanconf.layout:138
+#: lib/layouts/svcommon.inc:357 lib/layouts/svprobth.layout:85
+#: lib/layouts/tcolorbox.module:55 lib/layouts/tcolorbox.module:58
 msgid "Subtitle"
 msgstr "SousTitre"
 
@@ -9614,11 +9633,11 @@ msgstr "American Astronomical Society (AASTeX)"
 #: lib/layouts/aastex63.layout:189 lib/layouts/achemso.layout:112
 #: lib/layouts/acmart.layout:211 lib/layouts/aguplus.inc:65
 #: lib/layouts/apa.layout:184 lib/layouts/apax.inc:164
-#: lib/layouts/iucr.layout:193 lib/layouts/jasatex.layout:115
-#: lib/layouts/latex8.layout:92 lib/layouts/maa-monthly.layout:124
-#: lib/layouts/moderncv.layout:446 lib/layouts/revtex4-x.inc:66
-#: lib/layouts/revtex4.layout:144 lib/layouts/sigplanconf.layout:172
-#: lib/layouts/sn-jnl.layout:70
+#: lib/layouts/cas-common.inc:400 lib/layouts/iucr.layout:193
+#: lib/layouts/jasatex.layout:115 lib/layouts/latex8.layout:92
+#: lib/layouts/maa-monthly.layout:124 lib/layouts/moderncv.layout:446
+#: lib/layouts/revtex4-x.inc:66 lib/layouts/revtex4.layout:144
+#: lib/layouts/sigplanconf.layout:172 lib/layouts/sn-jnl.layout:70
 msgid "Affiliation"
 msgstr "Affiliation"
 
@@ -9814,7 +9833,8 @@ msgid "American Astronomical Society (AASTeX v. 6.2)"
 msgstr "American Astronomical Society (AASTeX v. 6.2)"
 
 #: lib/layouts/aastex62.layout:137 lib/layouts/aastex63.layout:145
-#: lib/layouts/ectaart.layout:210 lib/layouts/ectaart.layout:213
+#: lib/layouts/cas-common.inc:329 lib/layouts/ectaart.layout:210
+#: lib/layouts/ectaart.layout:213
 msgid "Corresponding Author"
 msgstr "Auteur référent"
 
@@ -9840,9 +9860,10 @@ msgstr "Saisir les 16 chiffres du code ORCID sous la forme xxxx-xxxx-xxxx-xxxx"
 
 #: lib/layouts/aastex62.layout:184 lib/layouts/aastex63.layout:192
 #: lib/layouts/apa.layout:197 lib/layouts/apax.inc:177
-#: lib/layouts/copernicus.layout:90 lib/layouts/egs.layout:415
-#: lib/layouts/iucr.layout:197 lib/layouts/jss.layout:81
-#: lib/layouts/revtex4-x.inc:80 lib/layouts/revtex4.layout:155
+#: lib/layouts/cas-common.inc:422 lib/layouts/copernicus.layout:90
+#: lib/layouts/egs.layout:415 lib/layouts/iucr.layout:197
+#: lib/layouts/jss.layout:81 lib/layouts/revtex4-x.inc:80
+#: lib/layouts/revtex4.layout:155
 msgid "Affiliation:"
 msgstr "Affiliation :"
 
@@ -10364,9 +10385,10 @@ msgid "Teaser Figure"
 msgstr "Image d'accroche"
 
 #: lib/layouts/acmart.layout:497 lib/layouts/aguplus.inc:111
-#: lib/layouts/copernicus.layout:171 lib/layouts/egs.layout:492
-#: lib/layouts/ijmpc.layout:195 lib/layouts/ijmpc.layout:199
-#: lib/layouts/ijmpd.layout:188 lib/layouts/ijmpd.layout:192
+#: lib/layouts/cas-common.inc:593 lib/layouts/copernicus.layout:171
+#: lib/layouts/egs.layout:492 lib/layouts/ijmpc.layout:195
+#: lib/layouts/ijmpc.layout:199 lib/layouts/ijmpd.layout:188
+#: lib/layouts/ijmpd.layout:192
 msgid "Received"
 msgstr "Reçu"
 
@@ -10777,28 +10799,30 @@ msgstr "En-tête droit"
 msgid "Right Header:"
 msgstr "En-tête droit :"
 
-#: lib/layouts/aguplus.inc:115 lib/layouts/copernicus.layout:176
-#: lib/layouts/egs.layout:505
+#: lib/layouts/aguplus.inc:115 lib/layouts/cas-common.inc:603
+#: lib/layouts/copernicus.layout:176 lib/layouts/egs.layout:505
 msgid "Received:"
 msgstr "Reçu :"
 
-#: lib/layouts/aguplus.inc:119 lib/layouts/copernicus.layout:208
-#: lib/layouts/ijmpc.layout:217 lib/layouts/ijmpc.layout:221
-#: lib/layouts/ijmpd.layout:210 lib/layouts/ijmpd.layout:214
+#: lib/layouts/aguplus.inc:119 lib/layouts/cas-common.inc:613
+#: lib/layouts/copernicus.layout:208 lib/layouts/ijmpc.layout:217
+#: lib/layouts/ijmpc.layout:221 lib/layouts/ijmpd.layout:210
+#: lib/layouts/ijmpd.layout:214
 msgid "Revised"
 msgstr "Révisé"
 
-#: lib/layouts/aguplus.inc:123 lib/layouts/copernicus.layout:214
+#: lib/layouts/aguplus.inc:123 lib/layouts/cas-common.inc:616
+#: lib/layouts/copernicus.layout:214
 msgid "Revised:"
 msgstr "Révisé :"
 
-#: lib/layouts/aguplus.inc:127 lib/layouts/copernicus.layout:183
-#: lib/layouts/egs.layout:514
+#: lib/layouts/aguplus.inc:127 lib/layouts/cas-common.inc:619
+#: lib/layouts/copernicus.layout:183 lib/layouts/egs.layout:514
 msgid "Accepted"
 msgstr "Accepté"
 
-#: lib/layouts/aguplus.inc:131 lib/layouts/copernicus.layout:188
-#: lib/layouts/egs.layout:527
+#: lib/layouts/aguplus.inc:131 lib/layouts/cas-common.inc:622
+#: lib/layouts/copernicus.layout:188 lib/layouts/egs.layout:527
 msgid "Accepted:"
 msgstr "Accepté :"
 
@@ -11306,7 +11330,7 @@ msgstr "SixAffiliations"
 msgid "Note"
 msgstr "Note"
 
-#: lib/layouts/apax.inc:323
+#: lib/layouts/apax.inc:323 lib/layouts/cas-common.inc:321
 msgid "Author Note:"
 msgstr "Note d'auteur :"
 
@@ -11422,7 +11446,7 @@ msgstr "Sur la diapo"
 msgid "Overlay specifications for this item"
 msgstr "Spécifications de recouvrement pour cet élément"
 
-#: lib/layouts/beamer.layout:146
+#: lib/layouts/beamer.layout:146 lib/layouts/cas-common.inc:803
 msgid "Mini Template"
 msgstr "Mini modèle"
 
@@ -12366,6 +12390,352 @@ msgstr "Rapport japonais (paquet BX)"
 #: lib/layouts/bxjsslide.layout:3
 msgid "Japanese Slides (BX Bundle)"
 msgstr "Transparents japonais (paquet BX)"
+
+#: lib/layouts/cas-common.inc:54
+msgid "Title options"
+msgstr "Options de titre"
+
+#: lib/layouts/cas-common.inc:55
+msgid ""
+"Key-value options, e.g. mode=title (default)|alt|sub|trans|transsub|ascii. "
+"Also accepts: size, shape, weight, color, before, after, align."
+msgstr ""
+"Options au format clé-valeur, e.g. mode=title (default)|alt|sub|trans|"
+"transsub|ascii. Accepte également : size, shape, weight, color, before, "
+"after, align."
+
+#: lib/layouts/cas-common.inc:68
+msgid "Alt Title"
+msgstr "Titre alternatif"
+
+#: lib/layouts/cas-common.inc:75
+msgid "Alt Title:"
+msgstr "Titre alternatif :"
+
+#: lib/layouts/cas-common.inc:91
+msgid "Subtitle:"
+msgstr "Sous-titre :"
+
+#: lib/layouts/cas-common.inc:103
+msgid "Translated Title"
+msgstr "Titre traduit"
+
+#: lib/layouts/cas-common.inc:106
+msgid "Trans. Title:"
+msgstr "Titre traduit :"
+
+#: lib/layouts/cas-common.inc:118
+msgid "Translated Subtitle"
+msgstr "Sous-titre traduit"
+
+#: lib/layouts/cas-common.inc:121
+msgid "Trans. Subtitle:"
+msgstr "Sous-titre traduit :"
+
+#: lib/layouts/cas-common.inc:133
+msgid "ASCII Title"
+msgstr "Titre ASCII"
+
+#: lib/layouts/cas-common.inc:136
+msgid "ASCII Title:"
+msgstr "Titre ASCII :"
+
+#: lib/layouts/cas-common.inc:150 lib/layouts/cas-common.inc:163
+msgid "Title Note Mark"
+msgstr "Marque de note de titre"
+
+#: lib/layouts/cas-common.inc:156
+msgid "List of title note marks"
+msgstr "Liste des marques de note de titre"
+
+#: lib/layouts/cas-common.inc:157
+msgid "Comma-separated integers IDs of Title Notes, e.g. 1,2"
+msgstr ""
+"Identificateurs numériques des notes de titre séparés par des virgules, e.g. "
+"1,2"
+
+#: lib/layouts/cas-common.inc:181
+msgid "Title Note"
+msgstr "Note de titre"
+
+#: lib/layouts/cas-common.inc:188 lib/layouts/cas-common.inc:311
+msgid "Note Label"
+msgstr "Étiquette de note"
+
+#: lib/layouts/cas-common.inc:189
+msgid ""
+"Label key for this title footnote (e.g. t1, t2, t3), referenced via the "
+"Title Note Mark inset in the title"
+msgstr ""
+"Étiquette clé pour cette note de bas de page dans le titre (e.g. t1, t2, "
+"t3), référencée par l'insert de note de titre dans le titre."
+
+#: lib/layouts/cas-common.inc:197
+msgid "Title Note:"
+msgstr "Note de titre : "
+
+#: lib/layouts/cas-common.inc:221
+msgid "Affil. ref(s)"
+msgstr "Affil. ref(s)"
+
+#: lib/layouts/cas-common.inc:222
+msgid ""
+"Comma-separated label(s) of affiliated address(es) as defined with Address "
+"or Affiliation (e.g. a1,a2)"
+msgstr ""
+"Étiquettes d'adresse(s) d'affiliation(s) séparées par des virgules, comme "
+"définies via Adresse ou Affiliation (e.g. a1,a2)"
+
+#: lib/layouts/cas-common.inc:226
+msgid "Author options"
+msgstr "Options d'auteur"
+
+#: lib/layouts/cas-common.inc:227
+msgid ""
+"Key-value options (comma-separated):\\n  orcid=<id>\\n  degree=<title>\\n  "
+"role=<role>\\n  prefix=<prefix>\\n  suffix=<suffix>\\n  style=chinese\\n  "
+"deceased=true|false\\n  collab=true|false\\n  type=editor|collab|anon\\n  "
+"twitter=handle\\n  facebook=id\\n  linkedin=id\\n  gplus=id"
+msgstr ""
+"Options au format clé-valeur (séparées par des virgules) :\\n  "
+"orcid=<id>\\n  degree=<title>\\n  role=<role>\\n  prefix=<prefix>\\n  "
+"suffix=<suffix>\\n  style=chinese\\n  deceased=true|false\\n  collab=true|"
+"false\\n  type=editor|collab|anon\\n  twitter=handle\\n  facebook=id\\n  "
+"linkedin=id\\n  gplus=id"
+
+#: lib/layouts/cas-common.inc:247
+msgid "Author Note Mark"
+msgstr "Marque de note d'auteur"
+
+#: lib/layouts/cas-common.inc:255
+msgid "Author note marks"
+msgstr "Marques de note d'auteur"
+
+#: lib/layouts/cas-common.inc:256
+msgid "Integers IDs of Author Notes, e.g. 1 or 1,2"
+msgstr "Identificateurs numériques des notes d'auteur, e.g. 1 ou 1,2"
+
+#: lib/layouts/cas-common.inc:266
+msgid "Author Note Mark:"
+msgstr "Marque de note d'auteur :"
+
+#: lib/layouts/cas-common.inc:276
+msgid "Corresponding Author Mark"
+msgstr "Marque d'auteur référent"
+
+#: lib/layouts/cas-common.inc:284
+msgid "Corresponding author mark"
+msgstr "Marque d'auteur référent"
+
+#: lib/layouts/cas-common.inc:285
+msgid "Integer IDs of Corresponding Author, e.g. 1"
+msgstr "Identificateur numérique d'auteur référent, e.g. 1"
+
+#: lib/layouts/cas-common.inc:295
+msgid "Cor. Author Mark:"
+msgstr "Marque d'auteur référent :"
+
+#: lib/layouts/cas-common.inc:304
+msgid "Author Note"
+msgstr "Note d'auteur"
+
+#: lib/layouts/cas-common.inc:312
+msgid ""
+"Label key for this author footnote (e.g. fn1, fn2); reference it with the "
+"Author Note Mark inset inside Author"
+msgstr ""
+"Étiquette clé pour celle note de bas de page d'auteur (e.g. fn1, fn2) ; à "
+"référencer via l'insert de note d'auteur dans Auteur"
+
+#: lib/layouts/cas-common.inc:332
+msgid "Corresponding Author:"
+msgstr "Auteur référent :"
+
+#: lib/layouts/cas-common.inc:341
+msgid "Non-Numbered Note"
+msgstr "Note non numérotée"
+
+#: lib/layouts/cas-common.inc:373 lib/layouts/econsocart.layout:386
+#: lib/layouts/elsarticle.layout:229
+msgid "Address Label"
+msgstr "Étiquette d'adresse"
+
+#: lib/layouts/cas-common.inc:374
+msgid "Label key for this address (must match the affil. refs given in Author)"
+msgstr ""
+"Étiquette associée à cette adresse (doit correspondre aux références "
+"d'affiliation indiquées dans Auteur)"
+
+#: lib/layouts/cas-common.inc:378
+msgid "Address options"
+msgstr "Option d'adresse"
+
+#: lib/layouts/cas-common.inc:379
+msgid ""
+"Options:\\n  type=regular (default)|alt|addl|custom\\n  name=Custom Type "
+"Name\\n  foot=true (place in page footnote instead of address block)"
+msgstr ""
+"Options:\\n  type=regular (default)|alt|addl|custom\\n  name=Custom Type "
+"Name\\n  foot=true (à placer dans la note de bas de page de la page et non "
+"dans le bloc d'adesse)"
+
+#: lib/layouts/cas-common.inc:408
+msgid "Affiliation Label"
+msgstr "Étiquette d'affiliation"
+
+#: lib/layouts/cas-common.inc:409
+msgid ""
+"Label key for this affiliation (must match the affil. refs given in Author)"
+msgstr ""
+"Étiquette clé pour cette affiliation (doit correspondre aux références "
+"d'affiliation indiquées dans Auteur)"
+
+#: lib/layouts/cas-common.inc:416
+msgid "Affiliation options"
+msgstr "Options d'affiliation"
+
+#: lib/layouts/cas-common.inc:417
+msgid ""
+"Key-value options (comma-separated):\\n  organization={University}, "
+"addressline={Street No.}, postcode={Postcode}, postcodesep={}, city={City}, "
+"country={Country}"
+msgstr ""
+"Options au format clé-valeur (séparées par des virgules) :\\n  "
+"organization={University}, addressline={Street No.}, postcode={Postcode}, "
+"postcodesep={}, city={City}, country={Country}"
+
+#: lib/layouts/cas-common.inc:436 lib/layouts/elsart.layout:178
+#: lib/layouts/lettre.layout:453 lib/layouts/llncs.layout:254
+#: lib/layouts/moderncv.layout:220
+msgid "Email:"
+msgstr "E-mail :"
+
+#: lib/layouts/cas-common.inc:439
+msgid "Leave empty for an email address, or enter 'url' for a URL"
+msgstr "Laisser vide pour une adresse mail, ou saisir « url » pour un URL"
+
+#: lib/layouts/cas-common.inc:454
+msgid "Short Authors"
+msgstr "Noms d'auteurs courts"
+
+#: lib/layouts/cas-common.inc:464
+msgid "Short Authors:"
+msgstr "Noms d'auteurs courts :"
+
+#: lib/layouts/cas-common.inc:478 lib/layouts/jss.layout:129
+msgid "Short Title:"
+msgstr "Titre court :"
+
+#: lib/layouts/cas-common.inc:535
+msgid "Keywords header"
+msgstr "En-tête de mots-clés"
+
+#: lib/layouts/cas-common.inc:536
+msgid "Override the default 'Keywords' header text (default: Keywords)"
+msgstr "Écrase le texte d'en-tête implicite « Keywords »"
+
+#: lib/layouts/cas-common.inc:550
+msgid "MSC Codes"
+msgstr "Codes MSC"
+
+#: lib/layouts/cas-common.inc:560
+msgid "MSC:"
+msgstr "MSC :"
+
+#: lib/layouts/cas-common.inc:562
+msgid "Year"
+msgstr "Année"
+
+#: lib/layouts/cas-common.inc:563
+msgid "MSC year edition, e.g. 2010 or 2020"
+msgstr "Année de publication MSC, e.g. 2010 ou 2020"
+
+#: lib/layouts/cas-common.inc:573
+msgid "JEL Codes"
+msgstr "Codes JEL"
+
+#: lib/layouts/cas-common.inc:581
+msgid "PACS Codes"
+msgstr "Codes PACS"
+
+#: lib/layouts/cas-common.inc:584
+msgid "PACS:"
+msgstr "PACS :"
+
+#: lib/layouts/cas-common.inc:632 lib/layouts/cas-common.inc:643
+msgid "Highlights"
+msgstr "Mises en valeur"
+
+#: lib/layouts/cas-common.inc:646 lib/layouts/cas-common.inc:664
+#: lib/layouts/sectionbox.module:28 lib/layouts/todonotes.module:47
+msgid "Heading"
+msgstr "En-tête"
+
+#: lib/layouts/cas-common.inc:647
+msgid "Override the default 'Highlights' heading"
+msgstr "Écrase l'en-tête implicite « Highlights »"
+
+#: lib/layouts/cas-common.inc:657 lib/layouts/cas-common.inc:661
+msgid "Graphical Abstract"
+msgstr "Résumé graphique"
+
+#: lib/layouts/cas-common.inc:665
+msgid "Override the default 'Graphical Abstract' heading"
+msgstr "Écrase l'en-tête implicite « Graphical Abstract »"
+
+#: lib/layouts/cas-common.inc:677
+msgid "CRediT Role"
+msgstr "CRediT role"
+
+#: lib/layouts/cas-common.inc:687
+msgid "CRediT Role:"
+msgstr "CRediT role :"
+
+#: lib/layouts/cas-common.inc:697
+msgid "Print Credits"
+msgstr "Imprimer les crédits"
+
+#: lib/layouts/cas-common.inc:706
+msgid "Print CRediT Contributions"
+msgstr "Imprimer les contributions CRediT"
+
+#: lib/layouts/cas-common.inc:726
+msgid "Photo file"
+msgstr "Fichier de la photo"
+
+#: lib/layouts/cas-common.inc:727
+msgid "Path to author photo image file (leave empty for text-only biography)"
+msgstr ""
+"Chemin vers le fichier de la photo de l'auteur (laisser vide pour une "
+"biographie en texte seul)"
+
+#: lib/layouts/cas-common.inc:732
+msgid "Author name printed in bold before the biography text"
+msgstr "Nom d'auteur imprimé en gras avant le texte de la biographie"
+
+#: lib/layouts/cas-common.inc:790
+msgid "Table Options"
+msgstr "Options de tableau"
+
+#: lib/layouts/cas-common.inc:791
+msgid "Table Options|O"
+msgstr "Options de tableau|O"
+
+#: lib/layouts/cas-common.inc:793
+msgid "Additional table options"
+msgstr "Autres options de tableau"
+
+#: lib/layouts/cas-common.inc:804
+msgid "Mini template for this list (see CAS manual for details)"
+msgstr "Mini-modèle pour cette liste (voir le manuel CAS pour les détails)"
+
+#: lib/layouts/cas-dc.layout:3 lib/examples/Articles:0
+msgid "Elsevier CAS (Double Column)"
+msgstr "Elsevier CAS (deux colonnes)"
+
+#: lib/layouts/cas-sc.layout:3 lib/examples/Articles:0
+msgid "Elsevier CAS (Single Column)"
+msgstr "Elsevier CAS (colonne unique)"
 
 #: lib/layouts/chess.layout:3 lib/examples/Articles:0
 msgid "Chess"
@@ -13400,10 +13770,6 @@ msgstr "Question"
 msgid "Legend"
 msgstr "Légende"
 
-#: lib/layouts/econsocart.layout:386 lib/layouts/elsarticle.layout:229
-msgid "Address Label"
-msgstr "Étiquette d'adresse"
-
 #: lib/layouts/econsocart.layout:387
 msgid "Label to be used to relate an author and his/her address"
 msgstr "Étiquette utilisée pour relier un.e auteur.e à son adresse"
@@ -13589,11 +13955,6 @@ msgstr "Adresse Auteur"
 #: lib/layouts/revtex4.layout:230
 msgid "Author Email"
 msgstr "E-mail auteur"
-
-#: lib/layouts/elsart.layout:178 lib/layouts/lettre.layout:453
-#: lib/layouts/llncs.layout:254 lib/layouts/moderncv.layout:220
-msgid "Email:"
-msgstr "E-mail :"
 
 #: lib/layouts/elsart.layout:194 lib/layouts/revtex4-x.inc:149
 #: lib/layouts/revtex4.layout:255
@@ -16129,10 +16490,6 @@ msgstr "Titre normal"
 #: lib/layouts/jss.layout:123
 msgid "Plain Title:"
 msgstr "Titre normal :"
-
-#: lib/layouts/jss.layout:129
-msgid "Short Title:"
-msgstr "Titre court :"
 
 #: lib/layouts/jss.layout:132
 msgid "Plain Author"
@@ -18858,10 +19215,6 @@ msgstr "Largeur de boîte de section|s"
 #: lib/layouts/sectionbox.module:24
 msgid "Width of the section Box"
 msgstr "Largeur de la boîte de section"
-
-#: lib/layouts/sectionbox.module:28 lib/layouts/todonotes.module:47
-msgid "Heading"
-msgstr "En-tête"
 
 #: lib/layouts/sectionbox.module:29
 msgid "Section Box Heading"
@@ -32898,7 +33251,7 @@ msgstr "MS Word Office Open XML|O"
 msgid "Table (CSV)"
 msgstr "Tableau (CSV)"
 
-#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1951
+#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
 #: src/mathed/InsetMathMacroTemplate.cpp:548
 msgid "LyX"
 msgstr "LyX"
@@ -33477,8 +33830,8 @@ msgid "Overwrite modified file?"
 msgstr "Écraser le fichier modifié ?"
 
 #: src/Buffer.cpp:1518 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3296
-#: src/frontends/qt/GuiView.cpp:3563 src/frontends/qt/GuiView.cpp:3668
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
+#: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
 msgid "&Overwrite"
 msgstr "É&craser"
 
@@ -33728,7 +34081,7 @@ msgstr "La branche « %1$s » existe déjà."
 msgid "Error viewing the output file."
 msgstr "Erreur lors de l'affichage du fichier imprimable."
 
-#: src/Buffer.cpp:3527 src/frontends/qt/GuiView.cpp:3113
+#: src/Buffer.cpp:3527 src/frontends/qt/GuiView.cpp:3114
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -33815,7 +34168,7 @@ msgstr ""
 msgid "Couldn't export file"
 msgstr "Exportation du fichier impossible"
 
-#: src/Buffer.cpp:4682 src/frontends/qt/GuiView.cpp:3269
+#: src/Buffer.cpp:4682 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "Erreur de nom de fichier"
 
@@ -33833,7 +34186,7 @@ msgstr ""
 "devriez enregistrer le fichier dans un répertoire dont le chemin d'accès ne "
 "contient pas d'espaces."
 
-#: src/Buffer.cpp:4773 src/Buffer.cpp:4803 src/frontends/qt/GuiView.cpp:924
+#: src/Buffer.cpp:4773 src/Buffer.cpp:4803 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "Export du document annulé."
 
@@ -34329,7 +34682,7 @@ msgid "This portion of the document is deleted."
 msgstr "Cette portion du document est supprimée."
 
 #: src/BufferView.cpp:1278 src/BufferView.cpp:2677
-#: src/frontends/qt/GuiView.cpp:4794 src/frontends/qt/GuiView.cpp:4891
+#: src/frontends/qt/GuiView.cpp:4795 src/frontends/qt/GuiView.cpp:4892
 msgid "Absolute filename expected."
 msgstr "Chemin absolu requis."
 
@@ -35419,7 +35772,7 @@ msgstr "&Conserver le fichier"
 msgid "Overwrite &all"
 msgstr "Écraser &tout"
 
-#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:832
+#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:831
 msgid "&Cancel export"
 msgstr "&Annuler l'exportation"
 
@@ -35538,7 +35891,7 @@ msgstr "Nom propre %1$s, "
 msgid "Cannot view file"
 msgstr "Visionnement du fichier impossible"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4426
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4427
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "Fichier inexistant : %1$s"
@@ -36660,7 +37013,7 @@ msgstr "LyX VC : message de journal"
 msgid "(no log message)"
 msgstr "(aucun message de journal)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4289
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4290
 msgid "LyX VC: Log Message"
 msgstr "LyX VC : Message de journal"
 
@@ -36681,7 +37034,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "Revenir à la version enregistrée du document ?"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4940
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4941
 msgid "&Revert"
 msgstr "&Revenir à la Sauvegarde"
 
@@ -36852,7 +37205,7 @@ msgstr " inconnu"
 msgid "Table Style "
 msgstr "Style de tableau "
 
-#: src/Text.cpp:5799 src/frontends/qt/GuiApplication.cpp:1903
+#: src/Text.cpp:5799 src/frontends/qt/GuiApplication.cpp:1896
 msgid "Missing argument"
 msgstr "Paramètre manquant"
 
@@ -37105,7 +37458,7 @@ msgstr "Vérifiez si le paquetage RCS GNU est installé sur votre système."
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4205 src/frontends/qt/GuiView.cpp:4248
+#: src/frontends/qt/GuiView.cpp:4206 src/frontends/qt/GuiView.cpp:4249
 msgid "Revision control error."
 msgstr "Erreur de contrôle de version."
 
@@ -37326,7 +37679,7 @@ msgstr ""
 "Le document %1$s est déjà chargé et a été modifié.\n"
 "Voulez-vous revenir à la version enregistrée et ignorer vos modifications ?"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4931
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4932
 msgid "Reload saved document?"
 msgstr "Revenir à la sauvegarde ?"
 
@@ -37410,7 +37763,7 @@ msgid "This tab contains invalid input. Please fix!"
 msgstr "Cet onglet contient une saisie invalide. Corrigez-le !"
 
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2022 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2015 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "Annuler"
@@ -37648,93 +38001,93 @@ msgstr "Stratégie de tracé : %1$s"
 msgid "About LyX"
 msgstr "À propos de LyX"
 
-#: src/frontends/qt/GuiApplication.cpp:775
+#: src/frontends/qt/GuiApplication.cpp:772
 msgid "About %1"
 msgstr "À propos de %1"
 
-#: src/frontends/qt/GuiApplication.cpp:776 src/frontends/qt/GuiPrefs.cpp:4426
+#: src/frontends/qt/GuiApplication.cpp:773 src/frontends/qt/GuiPrefs.cpp:4426
 msgid "Preferences"
 msgstr "Préférences"
 
-#: src/frontends/qt/GuiApplication.cpp:777
+#: src/frontends/qt/GuiApplication.cpp:774
 msgid "Reconfigure"
 msgstr "Reconfigurer"
 
-#: src/frontends/qt/GuiApplication.cpp:778
+#: src/frontends/qt/GuiApplication.cpp:775
 msgid "Restore Defaults"
 msgstr "Restaurer le réglage implicite"
 
-#: src/frontends/qt/GuiApplication.cpp:779
+#: src/frontends/qt/GuiApplication.cpp:776
 msgid "Quit %1"
 msgstr "Quitter %1"
 
-#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiInclude.cpp:315
+#: src/frontends/qt/GuiApplication.cpp:777 src/frontends/qt/GuiInclude.cpp:315
 #: src/frontends/qt/GuiInclude.cpp:325 src/frontends/qt/GuiInclude.cpp:330
 msgid "&OK"
 msgstr "&OK"
 
-#: src/frontends/qt/GuiApplication.cpp:782
+#: src/frontends/qt/GuiApplication.cpp:779
 msgid "Apply"
 msgstr "Appliquer"
 
-#: src/frontends/qt/GuiApplication.cpp:784
+#: src/frontends/qt/GuiApplication.cpp:781
 msgid "Open"
 msgstr "Ouvir"
 
-#: src/frontends/qt/GuiApplication.cpp:785
+#: src/frontends/qt/GuiApplication.cpp:782
 msgid "Select Color"
 msgstr "Sélectionner une couleur"
 
-#: src/frontends/qt/GuiApplication.cpp:786
+#: src/frontends/qt/GuiApplication.cpp:783
 msgid "Paragraph[[Sectioning]]"
 msgstr "Paragraphe"
 
-#: src/frontends/qt/GuiApplication.cpp:1300
+#: src/frontends/qt/GuiApplication.cpp:1297
 msgid "Nothing to do"
 msgstr "Rien à faire"
 
-#: src/frontends/qt/GuiApplication.cpp:1306
+#: src/frontends/qt/GuiApplication.cpp:1303
 msgid "Unknown action"
 msgstr "Action inconnue"
 
-#: src/frontends/qt/GuiApplication.cpp:1350
+#: src/frontends/qt/GuiApplication.cpp:1347
 msgid "Command not handled"
 msgstr "Commande non gérée"
 
-#: src/frontends/qt/GuiApplication.cpp:1356
+#: src/frontends/qt/GuiApplication.cpp:1353
 msgid "Command disabled"
 msgstr "Commande désactivée"
 
-#: src/frontends/qt/GuiApplication.cpp:1464
+#: src/frontends/qt/GuiApplication.cpp:1461
 #, c-format
 msgid "Bad debug value `%1$s'."
 msgstr "Valeur de débogage incorrecte « %1$s »."
 
-#: src/frontends/qt/GuiApplication.cpp:1493 src/frontends/qt/GuiView.cpp:2574
+#: src/frontends/qt/GuiApplication.cpp:1490 src/frontends/qt/GuiView.cpp:2575
 msgid "Command not allowed without a buffer open"
 msgstr "Commande non autorisée si aucun tampon n'est ouvert"
 
-#: src/frontends/qt/GuiApplication.cpp:1500
+#: src/frontends/qt/GuiApplication.cpp:1497
 msgid "the <LFUN-COMMAND> argument of buffer-forall is not valid"
 msgstr "l'argument <LFUN-COMMAND> de buffer-forall est invalide"
 
-#: src/frontends/qt/GuiApplication.cpp:1577
+#: src/frontends/qt/GuiApplication.cpp:1574
 msgid "Wrong focus!"
 msgstr "Mauvaise cible !"
 
-#: src/frontends/qt/GuiApplication.cpp:1711
+#: src/frontends/qt/GuiApplication.cpp:1708
 msgid "Running configure..."
 msgstr "Lancement de configure..."
 
-#: src/frontends/qt/GuiApplication.cpp:1721
+#: src/frontends/qt/GuiApplication.cpp:1718
 msgid "Reloading configuration..."
 msgstr "Rechargement de la configuration..."
 
-#: src/frontends/qt/GuiApplication.cpp:1731
+#: src/frontends/qt/GuiApplication.cpp:1728
 msgid "System reconfiguration failed"
 msgstr "Échec de la reconfiguration"
 
-#: src/frontends/qt/GuiApplication.cpp:1732
+#: src/frontends/qt/GuiApplication.cpp:1729
 msgid ""
 "The system reconfiguration has failed.\n"
 "Default textclass is used but LyX may\n"
@@ -37746,11 +38099,11 @@ msgstr ""
 "ne pourra peut-être pas fonctionner correctement.\n"
 "Merci de reconfigurer de nouveau si c'est le cas."
 
-#: src/frontends/qt/GuiApplication.cpp:1737
+#: src/frontends/qt/GuiApplication.cpp:1734
 msgid "System reconfigured"
 msgstr "Système reconfiguré"
 
-#: src/frontends/qt/GuiApplication.cpp:1738
+#: src/frontends/qt/GuiApplication.cpp:1735
 msgid ""
 "The system has been reconfigured.\n"
 "You need to restart LyX to make use of any\n"
@@ -37760,75 +38113,71 @@ msgstr ""
 "Il faut redémarrer LyX pour utiliser\n"
 "les classes de document mises à jour."
 
-#: src/frontends/qt/GuiApplication.cpp:1814
+#: src/frontends/qt/GuiApplication.cpp:1811
 msgid "Exiting."
 msgstr "Quitte."
 
-#: src/frontends/qt/GuiApplication.cpp:1816
-msgid "Cancelled"
-msgstr "Annulé"
-
-#: src/frontends/qt/GuiApplication.cpp:1915
+#: src/frontends/qt/GuiApplication.cpp:1908
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "Ouverture du fichier d'aide %1$s..."
 
-#: src/frontends/qt/GuiApplication.cpp:1930
+#: src/frontends/qt/GuiApplication.cpp:1923
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr "Argument incorrect . Doit être 'examples' ou 'templates'."
 
-#: src/frontends/qt/GuiApplication.cpp:1944
+#: src/frontends/qt/GuiApplication.cpp:1937
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "Syntaxe : set-color <nom_lyx> <nom_x11> <nom-inversé_x11"
 
-#: src/frontends/qt/GuiApplication.cpp:1964
+#: src/frontends/qt/GuiApplication.cpp:1957
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr ""
 "Set-color « %1$s » a échoué - la couleur n'est pas définie ou ne peut pas "
 "être redéfinie"
 
-#: src/frontends/qt/GuiApplication.cpp:2070
+#: src/frontends/qt/GuiApplication.cpp:2063
 #, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "Impossible d'itérer plus de %1$d fois"
 
-#: src/frontends/qt/GuiApplication.cpp:2170
+#: src/frontends/qt/GuiApplication.cpp:2163
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr "\"%1$s\" appliqué à %2$d tampon(s)"
 
-#: src/frontends/qt/GuiApplication.cpp:2257
+#: src/frontends/qt/GuiApplication.cpp:2250
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "Les valeurs implicites du document ont été enregistrées dans %1$s"
 
-#: src/frontends/qt/GuiApplication.cpp:2261
+#: src/frontends/qt/GuiApplication.cpp:2254
 msgid "Unable to save document defaults"
 msgstr "Impossible d'enregistrer les valeurs implicites du document"
 
-#: src/frontends/qt/GuiApplication.cpp:2536
-#: src/frontends/qt/GuiApplication.cpp:2551
+#: src/frontends/qt/GuiApplication.cpp:2529
+#: src/frontends/qt/GuiApplication.cpp:2544
 msgid "Unknown function."
 msgstr "Fonction inconnue."
 
-#: src/frontends/qt/GuiApplication.cpp:2785
+#: src/frontends/qt/GuiApplication.cpp:2778
 msgid "partial draw"
 msgstr "tracé partiel"
 
-#: src/frontends/qt/GuiApplication.cpp:2788
+#: src/frontends/qt/GuiApplication.cpp:2781
 msgid "partial draw on backing store"
 msgstr "tracé partiel à partir du tampon mémoire"
 
-#: src/frontends/qt/GuiApplication.cpp:2791
+#: src/frontends/qt/GuiApplication.cpp:2784
 msgid "full draw"
 msgstr "tracé complet"
 
-#: src/frontends/qt/GuiApplication.cpp:3077
+#: src/frontends/qt/GuiApplication.cpp:3070
 msgid "The current document was closed."
 msgstr "Le document courant était fermé."
 
-#: src/frontends/qt/GuiApplication.cpp:3087
+#: src/frontends/qt/GuiApplication.cpp:3080
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -37840,12 +38189,12 @@ msgstr ""
 "\n"
 "Exception : "
 
-#: src/frontends/qt/GuiApplication.cpp:3091
-#: src/frontends/qt/GuiApplication.cpp:3097
+#: src/frontends/qt/GuiApplication.cpp:3084
+#: src/frontends/qt/GuiApplication.cpp:3090
 msgid "Software exception Detected"
 msgstr "Détection d'une exception logicielle"
 
-#: src/frontends/qt/GuiApplication.cpp:3095
+#: src/frontends/qt/GuiApplication.cpp:3088
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
@@ -37853,12 +38202,12 @@ msgstr ""
 "LyX a reçu une exception vraiment sérieuse, il va maintenant essayer "
 "d'enregistrer tous les documents en cours de modification avant de quitter."
 
-#: src/frontends/qt/GuiApplication.cpp:3401
-#: src/frontends/qt/GuiApplication.cpp:3413
+#: src/frontends/qt/GuiApplication.cpp:3394
+#: src/frontends/qt/GuiApplication.cpp:3406
 msgid "Could not find UI definition file"
 msgstr "Fichier descriptif d'interface utilisateur introuvable"
 
-#: src/frontends/qt/GuiApplication.cpp:3402
+#: src/frontends/qt/GuiApplication.cpp:3395
 #, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -37869,11 +38218,11 @@ msgstr ""
 "%1$s.\n"
 "Veuillez vérifier votre installation."
 
-#: src/frontends/qt/GuiApplication.cpp:3408
+#: src/frontends/qt/GuiApplication.cpp:3401
 msgid "Could not find default UI file"
 msgstr "Fichier interface utilisateur implicite introuvable"
 
-#: src/frontends/qt/GuiApplication.cpp:3409
+#: src/frontends/qt/GuiApplication.cpp:3402
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -37881,7 +38230,7 @@ msgstr ""
 "LyX n'a pu trouver le fichier interface utilisateur implicite !\n"
 "Veuillez vérifier votre installation."
 
-#: src/frontends/qt/GuiApplication.cpp:3414
+#: src/frontends/qt/GuiApplication.cpp:3407
 #, c-format
 msgid ""
 "Error while reading the configuration file\n"
@@ -38007,9 +38356,9 @@ msgstr "toutes les entités de références"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3013 src/frontends/qt/GuiView.cpp:3077
-#: src/frontends/qt/GuiView.cpp:3235 src/frontends/qt/GuiView.cpp:3369
-#: src/frontends/qt/GuiView.cpp:3489 src/frontends/qt/GuiView.cpp:3609
+#: src/frontends/qt/GuiView.cpp:3014 src/frontends/qt/GuiView.cpp:3078
+#: src/frontends/qt/GuiView.cpp:3236 src/frontends/qt/GuiView.cpp:3370
+#: src/frontends/qt/GuiView.cpp:3490 src/frontends/qt/GuiView.cpp:3610
 msgid "D&ocuments"
 msgstr "Documents|u"
 
@@ -38176,7 +38525,7 @@ msgstr "Supprimer sur %1"
 #: src/frontends/qt/GuiCharacter.cpp:44 src/frontends/qt/GuiCharacter.cpp:57
 #: src/frontends/qt/GuiCharacter.cpp:78 src/frontends/qt/GuiCharacter.cpp:91
 #: src/frontends/qt/GuiCharacter.cpp:103 src/frontends/qt/GuiCharacter.cpp:114
-#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1269
+#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1270
 msgid "No change"
 msgstr "Inchangé"
 
@@ -38377,10 +38726,10 @@ msgstr "Fichiers %1$s"
 msgid "Choose a filename to save the pasted graphic as"
 msgstr "Choisir le nom de fichier sous lequel enregistrer le graphique collé"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3095
-#: src/frontends/qt/GuiView.cpp:3254 src/frontends/qt/GuiView.cpp:3270
-#: src/frontends/qt/GuiView.cpp:3282 src/frontends/qt/GuiView.cpp:3299
-#: src/frontends/qt/GuiView.cpp:3384 src/frontends/qt/GuiView.cpp:4903
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3096
+#: src/frontends/qt/GuiView.cpp:3255 src/frontends/qt/GuiView.cpp:3271
+#: src/frontends/qt/GuiView.cpp:3283 src/frontends/qt/GuiView.cpp:3300
+#: src/frontends/qt/GuiView.cpp:3385 src/frontends/qt/GuiView.cpp:4904
 msgid "Canceled."
 msgstr "Annulé."
 
@@ -38410,8 +38759,8 @@ msgid "Select document"
 msgstr "Sélectionner le document"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3017 src/frontends/qt/GuiView.cpp:3081
-#: src/frontends/qt/GuiView.cpp:3373 src/frontends/qt/GuiView.cpp:3499
+#: src/frontends/qt/GuiView.cpp:3018 src/frontends/qt/GuiView.cpp:3082
+#: src/frontends/qt/GuiView.cpp:3374 src/frontends/qt/GuiView.cpp:3500
 msgid "LyX Documents (*.lyx)"
 msgstr "Documents LyX (*.lyx)"
 
@@ -39977,17 +40326,17 @@ msgstr ""
 msgid "Select example file"
 msgstr "Choisir le fichier d'exemple"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3078
-#: src/frontends/qt/GuiView.cpp:3236 src/frontends/qt/GuiView.cpp:3370
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3079
+#: src/frontends/qt/GuiView.cpp:3237 src/frontends/qt/GuiView.cpp:3371
 msgid "&Examples"
 msgstr "&Exemples"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3012
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3013
 msgid "Select template file"
 msgstr "Choisir le modèle"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3014
-#: src/frontends/qt/GuiView.cpp:3490
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3015
+#: src/frontends/qt/GuiView.cpp:3491
 msgid "&Templates"
 msgstr "&Modèles"
 
@@ -40109,7 +40458,7 @@ msgstr ""
 "En principe, vous n'avez pas à le modifier puisqu'on utilise la plus grande "
 "largeur d'étiquette de tous les éléments."
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3767
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3768
 msgid "&Close"
 msgstr "&Fermer"
 
@@ -41189,15 +41538,15 @@ msgstr ""
 "Niveau de zoom de la fenêtre de travail. Faire glisser, utiliser Ctrl-+/- ou "
 "Maj-Molette pour ajuster."
 
-#: src/frontends/qt/GuiView.cpp:738 src/frontends/qt/GuiView.cpp:846
-#: src/frontends/qt/GuiView.cpp:1031 src/frontends/qt/Menus.cpp:1936
+#: src/frontends/qt/GuiView.cpp:737 src/frontends/qt/GuiView.cpp:845
+#: src/frontends/qt/GuiView.cpp:1032 src/frontends/qt/Menus.cpp:1936
 #: src/frontends/qt/Menus.cpp:1940 src/frontends/qt/Menus.cpp:1944
 #: src/frontends/qt/Menus.cpp:1948 src/frontends/qt/Menus.cpp:1952
 #: src/frontends/qt/Menus.cpp:1956
 msgid "[[ZOOM]]%1$d%"
 msgstr "%1$d%"
 
-#: src/frontends/qt/GuiView.cpp:754
+#: src/frontends/qt/GuiView.cpp:753
 msgid ""
 "WARNING: LaTeX is allowed to execute external commands for this document. "
 "Right click to change."
@@ -41205,159 +41554,159 @@ msgstr ""
 "AVERTISSEMENT :  LaTeX peut exécuter des commandes externes dans ce "
 "document. Faites un clic droit pour changer."
 
-#: src/frontends/qt/GuiView.cpp:828
+#: src/frontends/qt/GuiView.cpp:827
 msgid "Cancel Export?"
 msgstr "&Annuler l'exportation ?"
 
-#: src/frontends/qt/GuiView.cpp:829
+#: src/frontends/qt/GuiView.cpp:828
 msgid "Do you want to cancel the background export process?"
 msgstr "Voulez-vous arrêter le processus d'exportation en arrière-plan ?"
 
-#: src/frontends/qt/GuiView.cpp:832
+#: src/frontends/qt/GuiView.cpp:831
 msgid "Co&ntinue"
 msgstr "&Continuer"
 
-#: src/frontends/qt/GuiView.cpp:921
+#: src/frontends/qt/GuiView.cpp:920
 #, c-format
 msgid "Successful export to format: %1$s"
 msgstr "Succès de l'exportation au format : %1$s"
 
-#: src/frontends/qt/GuiView.cpp:930
+#: src/frontends/qt/GuiView.cpp:929
 #, c-format
 msgid "Error while exporting format: %1$s"
 msgstr "Erreur à l'exportation au format : %1$s"
 
-#: src/frontends/qt/GuiView.cpp:933
+#: src/frontends/qt/GuiView.cpp:932
 #, c-format
 msgid "Successful preview of format: %1$s"
 msgstr "Succès de l'aperçu du format : %1$s"
 
-#: src/frontends/qt/GuiView.cpp:936
+#: src/frontends/qt/GuiView.cpp:935
 #, c-format
 msgid "Error while previewing format: %1$s"
 msgstr "Erreur au visionnement du format : %1$s"
 
-#: src/frontends/qt/GuiView.cpp:939
+#: src/frontends/qt/GuiView.cpp:938
 #, c-format
 msgid "Conversion cancelled while previewing format: %1$s"
 msgstr "Conversion annulée pendant le visionnement du format : %1$s"
 
-#: src/frontends/qt/GuiView.cpp:1271
+#: src/frontends/qt/GuiView.cpp:1272
 msgid "None[[color]]"
 msgstr "Aucune"
 
-#: src/frontends/qt/GuiView.cpp:1272
+#: src/frontends/qt/GuiView.cpp:1273
 msgid "(Without)[[color]]"
 msgstr "(sans)"
 
-#: src/frontends/qt/GuiView.cpp:1420
+#: src/frontends/qt/GuiView.cpp:1421
 msgid "Exit LyX"
 msgstr "Quitter LyX"
 
-#: src/frontends/qt/GuiView.cpp:1421
+#: src/frontends/qt/GuiView.cpp:1422
 msgid "LyX could not be closed because documents are being processed by LyX."
 msgstr "Impossible de fermer LyX, des documents sont en cours de traitement."
 
-#: src/frontends/qt/GuiView.cpp:1602
+#: src/frontends/qt/GuiView.cpp:1603
 #, c-format
 msgid "%1$d Word"
 msgstr "%1$d mot"
 
-#: src/frontends/qt/GuiView.cpp:1604
+#: src/frontends/qt/GuiView.cpp:1605
 #, c-format
 msgid "%1$d Words"
 msgstr "%1$d mots"
 
-#: src/frontends/qt/GuiView.cpp:1610
+#: src/frontends/qt/GuiView.cpp:1611
 #, c-format
 msgid "%1$d Character"
 msgstr "%1$d caractère"
 
-#: src/frontends/qt/GuiView.cpp:1612
+#: src/frontends/qt/GuiView.cpp:1613
 #, c-format
 msgid "%1$d Characters"
 msgstr "%1$d caractères"
 
-#: src/frontends/qt/GuiView.cpp:1617
+#: src/frontends/qt/GuiView.cpp:1618
 #, c-format
 msgid "%1$d Character (no Blanks)"
 msgstr "%1$d caractère (sans les espaces)"
 
-#: src/frontends/qt/GuiView.cpp:1619
+#: src/frontends/qt/GuiView.cpp:1620
 #, c-format
 msgid "%1$d Characters (no Blanks)"
 msgstr "%1$d caractères (sans les espaces)"
 
-#: src/frontends/qt/GuiView.cpp:1623
+#: src/frontends/qt/GuiView.cpp:1624
 msgid ", [[stats separator]]"
 msgstr ", "
 
-#: src/frontends/qt/GuiView.cpp:1642
+#: src/frontends/qt/GuiView.cpp:1643
 #, c-format
 msgid "%1$s (modified externally)"
 msgstr "%1$s (modifié par une application externe)"
 
-#: src/frontends/qt/GuiView.cpp:1772
+#: src/frontends/qt/GuiView.cpp:1773
 msgid "Welcome to LyX!"
 msgstr "Bienvenue dans LyX !"
 
-#: src/frontends/qt/GuiView.cpp:2421
+#: src/frontends/qt/GuiView.cpp:2422
 msgid "Automatic save done."
 msgstr "Sauvegarde automatique effective."
 
-#: src/frontends/qt/GuiView.cpp:2422
+#: src/frontends/qt/GuiView.cpp:2423
 msgid "Automatic save failed!"
 msgstr "La sauvegarde automatique a échoué !"
 
-#: src/frontends/qt/GuiView.cpp:2502
+#: src/frontends/qt/GuiView.cpp:2503
 msgid "Command not allowed without any document open"
 msgstr "Commande non autorisée si aucun document n'est ouvert"
 
-#: src/frontends/qt/GuiView.cpp:2580
+#: src/frontends/qt/GuiView.cpp:2581
 msgid "Invalid argument of master-buffer-forall"
 msgstr "Argument invalide pour la commande master-buffer-forall"
 
-#: src/frontends/qt/GuiView.cpp:2711
+#: src/frontends/qt/GuiView.cpp:2712
 msgid "Function toolbar-set requires two arguments!"
 msgstr "La fonction toolbar-set nécessite deux arguments !"
 
-#: src/frontends/qt/GuiView.cpp:2718
+#: src/frontends/qt/GuiView.cpp:2719
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr "Argument \"%1$s\" invalide pour la fonction toolbar-set !"
 
-#: src/frontends/qt/GuiView.cpp:2734 src/frontends/qt/GuiView.cpp:2747
-#: src/frontends/qt/GuiView.cpp:2764
+#: src/frontends/qt/GuiView.cpp:2735 src/frontends/qt/GuiView.cpp:2748
+#: src/frontends/qt/GuiView.cpp:2765
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "Barre d'outils inconnue \"%1$s\""
 
-#: src/frontends/qt/GuiView.cpp:2906
+#: src/frontends/qt/GuiView.cpp:2907
 msgid "Zoom level cannot be less than %1$d%."
 msgstr "Le niveau de zoom ne peut être inférieur à %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:2911
+#: src/frontends/qt/GuiView.cpp:2912
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "Le niveau de zoom ne peut pas être supérieur à %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:3041
+#: src/frontends/qt/GuiView.cpp:3042
 msgid "Document not loaded."
 msgstr "Le document n'a pas été chargé."
 
-#: src/frontends/qt/GuiView.cpp:3076
+#: src/frontends/qt/GuiView.cpp:3077
 msgid "Select documents to open"
 msgstr "Choisir les documents à ouvrir"
 
-#: src/frontends/qt/GuiView.cpp:3082
+#: src/frontends/qt/GuiView.cpp:3083
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "Sauvegardes des documents LyX (*.lyx~)"
 
-#: src/frontends/qt/GuiView.cpp:3083 src/frontends/qt/GuiView.cpp:4900
+#: src/frontends/qt/GuiView.cpp:3084 src/frontends/qt/GuiView.cpp:4901
 #: src/frontends/qt/qt_helpers.cpp:691
 msgid "All Files"
 msgstr "Tous les fichiers"
 
-#: src/frontends/qt/GuiView.cpp:3114
+#: src/frontends/qt/GuiView.cpp:3115
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -41368,7 +41717,7 @@ msgstr ""
 "%1$s\n"
 "n'existe pas."
 
-#: src/frontends/qt/GuiView.cpp:3126
+#: src/frontends/qt/GuiView.cpp:3127
 #, c-format
 msgid ""
 "File\n"
@@ -41379,48 +41728,48 @@ msgstr ""
 "%1$s\n"
 "n'existe pas. Créer un fichier vide ?"
 
-#: src/frontends/qt/GuiView.cpp:3130
+#: src/frontends/qt/GuiView.cpp:3131
 msgid "File does not exist"
 msgstr "Fichier inexistant"
 
-#: src/frontends/qt/GuiView.cpp:3132
+#: src/frontends/qt/GuiView.cpp:3133
 msgid "Create &File"
 msgstr "Créer le &fichier"
 
-#: src/frontends/qt/GuiView.cpp:3144
+#: src/frontends/qt/GuiView.cpp:3145
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "Ouverture du document %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3149
+#: src/frontends/qt/GuiView.cpp:3150
 #, c-format
 msgid "Document %1$s opened."
 msgstr "Document %1$s ouvert."
 
-#: src/frontends/qt/GuiView.cpp:3152
+#: src/frontends/qt/GuiView.cpp:3153
 msgid "Version control detected."
 msgstr "Contrôle de version détecté."
 
-#: src/frontends/qt/GuiView.cpp:3154
+#: src/frontends/qt/GuiView.cpp:3155
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "Impossible d'ouvrir le document %1$s"
 
-#: src/frontends/qt/GuiView.cpp:3183
+#: src/frontends/qt/GuiView.cpp:3184
 msgid "Couldn't import file"
 msgstr "Impossible d'importer le fichier"
 
-#: src/frontends/qt/GuiView.cpp:3184
+#: src/frontends/qt/GuiView.cpp:3185
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "Pas d'information pour importer le format %1$s."
 
-#: src/frontends/qt/GuiView.cpp:3231
+#: src/frontends/qt/GuiView.cpp:3232
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "Choisir le fichier %1$s à importer"
 
-#: src/frontends/qt/GuiView.cpp:3266
+#: src/frontends/qt/GuiView.cpp:3267
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
@@ -41429,8 +41778,8 @@ msgstr ""
 "Le nom de fichier « %1$s » n'est pas valide !\n"
 "Importation interrompue."
 
-#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3558
-#: src/frontends/qt/GuiView.cpp:3663
+#: src/frontends/qt/GuiView.cpp:3294 src/frontends/qt/GuiView.cpp:3559
+#: src/frontends/qt/GuiView.cpp:3664
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -41441,33 +41790,33 @@ msgstr ""
 "\n"
 "Voulez-vous écrire par dessus ce document ?"
 
-#: src/frontends/qt/GuiView.cpp:3295 src/frontends/qt/GuiView.cpp:3562
-#: src/frontends/qt/GuiView.cpp:3667
+#: src/frontends/qt/GuiView.cpp:3296 src/frontends/qt/GuiView.cpp:3563
+#: src/frontends/qt/GuiView.cpp:3668
 msgid "Overwrite document?"
 msgstr "Écraser le document ?"
 
-#: src/frontends/qt/GuiView.cpp:3304
+#: src/frontends/qt/GuiView.cpp:3305
 #, c-format
 msgid "Importing %1$s..."
 msgstr "Importe %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3307
+#: src/frontends/qt/GuiView.cpp:3308
 msgid "imported."
 msgstr "importé."
 
-#: src/frontends/qt/GuiView.cpp:3309
+#: src/frontends/qt/GuiView.cpp:3310
 msgid "file not imported!"
 msgstr "fichier non importé !"
 
-#: src/frontends/qt/GuiView.cpp:3335
+#: src/frontends/qt/GuiView.cpp:3336
 msgid "newfile"
 msgstr "nouveau"
 
-#: src/frontends/qt/GuiView.cpp:3368
+#: src/frontends/qt/GuiView.cpp:3369
 msgid "Select LyX document to insert"
 msgstr "Choisir le document à insérer"
 
-#: src/frontends/qt/GuiView.cpp:3415
+#: src/frontends/qt/GuiView.cpp:3416
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -41480,23 +41829,23 @@ msgstr ""
 "Ce sous-répertoire n'existe pas encore.\n"
 "Voulez-vous le créer ?"
 
-#: src/frontends/qt/GuiView.cpp:3420
+#: src/frontends/qt/GuiView.cpp:3421
 msgid "Create Language Directory?"
 msgstr "Créer un répertoire de langue ?"
 
-#: src/frontends/qt/GuiView.cpp:3421 src/frontends/qt/GuiView.cpp:3452
+#: src/frontends/qt/GuiView.cpp:3422 src/frontends/qt/GuiView.cpp:3453
 msgid "&Yes, Create"
 msgstr "&Oui, créer"
 
-#: src/frontends/qt/GuiView.cpp:3421 src/frontends/qt/GuiView.cpp:3452
+#: src/frontends/qt/GuiView.cpp:3422 src/frontends/qt/GuiView.cpp:3453
 msgid "&No, Save Template in Parent Directory"
 msgstr "&Non, enregistrer le modèle dans le répertoire parent"
 
-#: src/frontends/qt/GuiView.cpp:3424 src/frontends/qt/GuiView.cpp:3455
+#: src/frontends/qt/GuiView.cpp:3425 src/frontends/qt/GuiView.cpp:3456
 msgid "Subdirectory creation failed!"
 msgstr "Échec de la création du sous-répertoire !"
 
-#: src/frontends/qt/GuiView.cpp:3425 src/frontends/qt/GuiView.cpp:3456
+#: src/frontends/qt/GuiView.cpp:3426 src/frontends/qt/GuiView.cpp:3457
 msgid ""
 "Could not create subdirectory.\n"
 "The template will be saved in the parent directory."
@@ -41504,7 +41853,7 @@ msgstr ""
 "Impossible de créer le sous-répertoire.\n"
 "Le modèle sera enregistré dans le répertoire parent."
 
-#: src/frontends/qt/GuiView.cpp:3446
+#: src/frontends/qt/GuiView.cpp:3447
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -41517,19 +41866,19 @@ msgstr ""
 "Ce sous-répertoire n'existe pas encore.\n"
 "Voulez-vous le créer ?"
 
-#: src/frontends/qt/GuiView.cpp:3451
+#: src/frontends/qt/GuiView.cpp:3452
 msgid "Create Category Directory?"
 msgstr "Créer un répertoire de catégorie ?"
 
-#: src/frontends/qt/GuiView.cpp:3486
+#: src/frontends/qt/GuiView.cpp:3487
 msgid "Choose a filename to save template as"
 msgstr "Choisir le nom du fichier sous lequel enregistrer le modèle"
 
-#: src/frontends/qt/GuiView.cpp:3487
+#: src/frontends/qt/GuiView.cpp:3488
 msgid "Choose a filename to save document as"
 msgstr "Choisir le nom sous lequel enregistrer le fichier"
 
-#: src/frontends/qt/GuiView.cpp:3521
+#: src/frontends/qt/GuiView.cpp:3522
 #, c-format
 msgid ""
 "The file\n"
@@ -41544,17 +41893,17 @@ msgstr ""
 "Merci de le fermer avant d'essayer de l'écraser.\n"
 "Vouez-vous définir un nouveau nom de fichier ?"
 
-#: src/frontends/qt/GuiView.cpp:3525
+#: src/frontends/qt/GuiView.cpp:3526
 msgid "Chosen File Already Open"
 msgstr "Fichier sélectionné déjà ouvert"
 
-#: src/frontends/qt/GuiView.cpp:3526 src/frontends/qt/GuiView.cpp:3548
-#: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3668
-#: src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3527 src/frontends/qt/GuiView.cpp:3549
+#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3669
+#: src/frontends/qt/GuiView.cpp:3713
 msgid "&Rename"
 msgstr "&Renommer"
 
-#: src/frontends/qt/GuiView.cpp:3541
+#: src/frontends/qt/GuiView.cpp:3542
 #, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -41565,27 +41914,27 @@ msgstr ""
 "\n"
 "Voulez-vous choisir un nouveau nom ?"
 
-#: src/frontends/qt/GuiView.cpp:3546
+#: src/frontends/qt/GuiView.cpp:3547
 msgid "Rename document?"
 msgstr "Renommer le document ?"
 
-#: src/frontends/qt/GuiView.cpp:3546
+#: src/frontends/qt/GuiView.cpp:3547
 msgid "Copy document?"
 msgstr "Copier le document ?"
 
-#: src/frontends/qt/GuiView.cpp:3548
+#: src/frontends/qt/GuiView.cpp:3549
 msgid "&Copy"
 msgstr "&Copier"
 
-#: src/frontends/qt/GuiView.cpp:3608
+#: src/frontends/qt/GuiView.cpp:3609
 msgid "Choose a filename to export the document as"
 msgstr "Choisir le nom sous lequel exporter le fichier"
 
-#: src/frontends/qt/GuiView.cpp:3612
+#: src/frontends/qt/GuiView.cpp:3613
 msgid "Guess from extension (*.*)"
 msgstr "Deviner à partir du suffixe (*.*)"
 
-#: src/frontends/qt/GuiView.cpp:3708
+#: src/frontends/qt/GuiView.cpp:3709
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -41596,15 +41945,15 @@ msgstr ""
 "\n"
 "Voulez-vous renommer le document et essayer à nouveau ?"
 
-#: src/frontends/qt/GuiView.cpp:3711
+#: src/frontends/qt/GuiView.cpp:3712
 msgid "Rename and save?"
 msgstr "Renommer et enregistrer ?"
 
-#: src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3713
 msgid "&Retry"
 msgstr "&Réessayer"
 
-#: src/frontends/qt/GuiView.cpp:3757
+#: src/frontends/qt/GuiView.cpp:3758
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -41622,24 +41971,24 @@ msgstr ""
 "Les documents cachés peuvent être ré-affichés via\n"
 "Affichage->Caché->...\n"
 
-#: src/frontends/qt/GuiView.cpp:3766
+#: src/frontends/qt/GuiView.cpp:3767
 msgid "Close or hide document?"
 msgstr "Fermer ou cacher le document ?"
 
-#: src/frontends/qt/GuiView.cpp:3767
+#: src/frontends/qt/GuiView.cpp:3768
 msgid "&Hide"
 msgstr "&Cacher"
 
-#: src/frontends/qt/GuiView.cpp:3865
+#: src/frontends/qt/GuiView.cpp:3866
 msgid "Close document"
 msgstr "Fermer le document"
 
-#: src/frontends/qt/GuiView.cpp:3866
+#: src/frontends/qt/GuiView.cpp:3867
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr ""
 "Impossible de fermer le document, il est en cours de traitement par LyX."
 
-#: src/frontends/qt/GuiView.cpp:4000 src/frontends/qt/GuiView.cpp:4132
+#: src/frontends/qt/GuiView.cpp:4001 src/frontends/qt/GuiView.cpp:4133
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -41650,16 +41999,16 @@ msgstr ""
 "\n"
 "Voulez-vous enregistrer le document ?"
 
-#: src/frontends/qt/GuiView.cpp:4003 src/frontends/qt/GuiView.cpp:4135
+#: src/frontends/qt/GuiView.cpp:4004 src/frontends/qt/GuiView.cpp:4136
 msgid "Save new document?"
 msgstr "Enregistrer le nouveau document ?"
 
-#: src/frontends/qt/GuiView.cpp:4004 src/frontends/qt/GuiView.cpp:4018
-#: src/frontends/qt/GuiView.cpp:4137
+#: src/frontends/qt/GuiView.cpp:4005 src/frontends/qt/GuiView.cpp:4019
+#: src/frontends/qt/GuiView.cpp:4138
 msgid "&Save"
 msgstr "&Enregistrer"
 
-#: src/frontends/qt/GuiView.cpp:4009
+#: src/frontends/qt/GuiView.cpp:4010
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -41670,7 +42019,7 @@ msgstr ""
 "\n"
 "Voulez-vous enregistrer le document ou ignorer ces modifications ?"
 
-#: src/frontends/qt/GuiView.cpp:4012
+#: src/frontends/qt/GuiView.cpp:4013
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -41681,19 +42030,19 @@ msgstr ""
 "\n"
 "Voulez-vous enregistrer le document ou bien l'abandonner entièrement ?"
 
-#: src/frontends/qt/GuiView.cpp:4016 src/frontends/qt/GuiView.cpp:4129
+#: src/frontends/qt/GuiView.cpp:4017 src/frontends/qt/GuiView.cpp:4130
 msgid "Save changed document?"
 msgstr "Enregistrer le document modifié ?"
 
-#: src/frontends/qt/GuiView.cpp:4016
+#: src/frontends/qt/GuiView.cpp:4017
 msgid "Save document?"
 msgstr "Enregistrer le document ?"
 
-#: src/frontends/qt/GuiView.cpp:4018
+#: src/frontends/qt/GuiView.cpp:4019
 msgid "&Discard"
 msgstr "I&gnorer"
 
-#: src/frontends/qt/GuiView.cpp:4126
+#: src/frontends/qt/GuiView.cpp:4127
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -41704,7 +42053,7 @@ msgstr ""
 "\n"
 "Voulez-vous enregistrer le document ?"
 
-#: src/frontends/qt/GuiView.cpp:4158
+#: src/frontends/qt/GuiView.cpp:4159
 #, c-format
 msgid ""
 "Document \n"
@@ -41716,37 +42065,37 @@ msgstr ""
 "a été modifié par une application externe. Le recharger maintenant ? Toutes "
 "les modifications locales seront perdues."
 
-#: src/frontends/qt/GuiView.cpp:4161
+#: src/frontends/qt/GuiView.cpp:4162
 msgid "Reload externally changed document?"
 msgstr "Recharger le document modifié par une application externe ?"
 
-#: src/frontends/qt/GuiView.cpp:4206
+#: src/frontends/qt/GuiView.cpp:4207
 msgid "Document could not be checked in."
 msgstr "Impossible d'enregistrer les changements."
 
-#: src/frontends/qt/GuiView.cpp:4249
+#: src/frontends/qt/GuiView.cpp:4250
 msgid "Error when setting the locking property."
 msgstr "Erreur lors du positionnement de la propriété de verrouillage."
 
-#: src/frontends/qt/GuiView.cpp:4298
+#: src/frontends/qt/GuiView.cpp:4299
 msgid "Directory is not accessible."
 msgstr "Répertoire inaccessible."
 
-#: src/frontends/qt/GuiView.cpp:4375
+#: src/frontends/qt/GuiView.cpp:4376
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "Ouverture du sous-document %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:4433
+#: src/frontends/qt/GuiView.cpp:4434
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "Pas de tampon pour le fichier : %1$s."
 
-#: src/frontends/qt/GuiView.cpp:4443
+#: src/frontends/qt/GuiView.cpp:4444
 msgid "Inverse Search Failed"
 msgstr "Échec de la recherche inversée"
 
-#: src/frontends/qt/GuiView.cpp:4444
+#: src/frontends/qt/GuiView.cpp:4445
 msgid ""
 "Invalid position requested by inverse search.\n"
 "You may need to update the viewed document."
@@ -41754,35 +42103,35 @@ msgstr ""
 "Position requise par la recherche inversée invalide.\n"
 "Vous devriez peut-être mettre à jour le document dans la visionneuse."
 
-#: src/frontends/qt/GuiView.cpp:4517
+#: src/frontends/qt/GuiView.cpp:4518
 msgid "Export Error"
 msgstr "Exporter l'erreur"
 
-#: src/frontends/qt/GuiView.cpp:4518
+#: src/frontends/qt/GuiView.cpp:4519
 msgid "Error cloning the Buffer."
 msgstr "Erreur lors du clonage du tampon."
 
-#: src/frontends/qt/GuiView.cpp:4669 src/frontends/qt/GuiView.cpp:4695
+#: src/frontends/qt/GuiView.cpp:4670 src/frontends/qt/GuiView.cpp:4696
 msgid "Exporting ..."
 msgstr "Exportation en cours..."
 
-#: src/frontends/qt/GuiView.cpp:4717
+#: src/frontends/qt/GuiView.cpp:4718
 msgid "Preparing externally referenced file ..."
 msgstr "Préparation d'un fichier à référence externe..."
 
-#: src/frontends/qt/GuiView.cpp:4739
+#: src/frontends/qt/GuiView.cpp:4740
 msgid "Previewing ..."
 msgstr "Visionnement en cours..."
 
-#: src/frontends/qt/GuiView.cpp:4801
+#: src/frontends/qt/GuiView.cpp:4802
 msgid "Document not loaded"
 msgstr "Le document n'a pas été chargé"
 
-#: src/frontends/qt/GuiView.cpp:4897
+#: src/frontends/qt/GuiView.cpp:4898
 msgid "Select file to insert"
 msgstr "Choisir le fichier à insérer"
 
-#: src/frontends/qt/GuiView.cpp:4928
+#: src/frontends/qt/GuiView.cpp:4929
 #, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
@@ -41791,7 +42140,7 @@ msgstr ""
 "La version actuelle sera perdue. Êtes-vous sûr de vouloir revenir à la "
 "dernière version enregistrée du document %1$s ?"
 
-#: src/frontends/qt/GuiView.cpp:4935
+#: src/frontends/qt/GuiView.cpp:4936
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
@@ -41800,61 +42149,61 @@ msgstr ""
 "Toutes les modifications seront perdues. Êtes-vous sûr de vouloir revenir à "
 "la dernière version enregistrée du document %1$s ?"
 
-#: src/frontends/qt/GuiView.cpp:4938
+#: src/frontends/qt/GuiView.cpp:4939
 msgid "Revert to saved document?"
 msgstr "Revenir à la sauvegarde du document ?"
 
-#: src/frontends/qt/GuiView.cpp:4955
+#: src/frontends/qt/GuiView.cpp:4956
 msgid "Buffer export reset."
 msgstr "RaZ exportation du tampon."
 
-#: src/frontends/qt/GuiView.cpp:4978
+#: src/frontends/qt/GuiView.cpp:4979
 msgid "Saving all documents..."
 msgstr "Enregistrement de tous les documents..."
 
-#: src/frontends/qt/GuiView.cpp:4988
+#: src/frontends/qt/GuiView.cpp:4989
 msgid "All documents saved."
 msgstr "Tous les documents sont enregistrés."
 
-#: src/frontends/qt/GuiView.cpp:5027
+#: src/frontends/qt/GuiView.cpp:5028
 msgid "Developer mode is now enabled."
 msgstr "Le mode « développeur » est maintenant actif."
 
-#: src/frontends/qt/GuiView.cpp:5029
+#: src/frontends/qt/GuiView.cpp:5030
 msgid "Developer mode is now disabled."
 msgstr "Le mode « développeur » est maintenant inactif."
 
-#: src/frontends/qt/GuiView.cpp:5061
+#: src/frontends/qt/GuiView.cpp:5062
 msgid "Toolbars unlocked."
 msgstr "Barres d'outils déverrouillées."
 
-#: src/frontends/qt/GuiView.cpp:5063
+#: src/frontends/qt/GuiView.cpp:5064
 msgid "Toolbars locked."
 msgstr "Barres d'outils verrouillées."
 
-#: src/frontends/qt/GuiView.cpp:5075
+#: src/frontends/qt/GuiView.cpp:5076
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr "Taille d'icône réglée à %1$dx%2$d."
 
-#: src/frontends/qt/GuiView.cpp:5182
+#: src/frontends/qt/GuiView.cpp:5183
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "%1$s : commande inconnue !"
 
-#: src/frontends/qt/GuiView.cpp:5291
+#: src/frontends/qt/GuiView.cpp:5292
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "Le niveau de zoom est maintenant %1$d% (valeur implicite : %2$d%)"
 
-#: src/frontends/qt/GuiView.cpp:5354
+#: src/frontends/qt/GuiView.cpp:5355
 msgid "Please, preview the document first."
 msgstr "Merci d'afficher d'abord un aperçu du document."
 
-#: src/frontends/qt/GuiView.cpp:5372
+#: src/frontends/qt/GuiView.cpp:5373
 msgid "Couldn't proceed."
 msgstr "Impossible de poursuivre."
 
-#: src/frontends/qt/GuiView.cpp:5752
+#: src/frontends/qt/GuiView.cpp:5753
 msgid "Disable Shell Escape"
 msgstr "Désactiver shell escape"
 
@@ -41867,51 +42216,51 @@ msgstr "Aperçu de code"
 msgid "%1[[preview format name]] Preview"
 msgstr "%1, aperçu"
 
-#: src/frontends/qt/GuiWorkArea.cpp:1530
+#: src/frontends/qt/GuiWorkArea.cpp:1511
 msgid "Close File"
 msgstr "Fermer le fichier"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2180
+#: src/frontends/qt/GuiWorkArea.cpp:2161
 msgid "%1 (read only)"
 msgstr "%1 (en lecture seule)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2188
+#: src/frontends/qt/GuiWorkArea.cpp:2169
 msgid "%1 (modified externally)"
 msgstr "%1 (modifié par une application externe)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2210
+#: src/frontends/qt/GuiWorkArea.cpp:2191
 msgid "&Hide Tab"
 msgstr "&Cacher l'onglet"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2215
+#: src/frontends/qt/GuiWorkArea.cpp:2196
 msgid "&Close Tab"
 msgstr "&Fermer l'onglet"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2219
+#: src/frontends/qt/GuiWorkArea.cpp:2200
 msgid "Close &Other Tabs"
 msgstr "&Fermer les autres onglets"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2221
+#: src/frontends/qt/GuiWorkArea.cpp:2202
 msgid "Close Tabs to the &Right"
 msgstr "Fermer les onglets depuis la &droite"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2223
+#: src/frontends/qt/GuiWorkArea.cpp:2204
 msgid "Close Tabs to the &Left"
 msgstr "Fermer les onglets depuis la &gauche"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2228
+#: src/frontends/qt/GuiWorkArea.cpp:2209
 msgid "Move Tab to &Start"
 msgstr "Déplacer l'onglet au &début"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2230
+#: src/frontends/qt/GuiWorkArea.cpp:2211
 msgid "Move Tab to &End"
 msgstr "Déplacer l'onglet à la f&in"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2235
+#: src/frontends/qt/GuiWorkArea.cpp:2216
 msgid "Open Enclosing &Directory"
 msgstr "Ouvrir le &répertoire contenant"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2280
+#: src/frontends/qt/GuiWorkArea.cpp:2261
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>Le fichier %1 a changé sur le disque.</b>"
 
@@ -42734,19 +43083,19 @@ msgstr "Le cadre externe %1$s n'est pas installé"
 msgid "ERROR: Unknown float type: %1$s"
 msgstr "ERREUR : type de flottant non existant : %1$s"
 
-#: src/insets/InsetFloat.cpp:485
+#: src/insets/InsetFloat.cpp:495
 msgid "float"
 msgstr "flottant"
 
-#: src/insets/InsetFloat.cpp:915
+#: src/insets/InsetFloat.cpp:925
 msgid "Float: "
 msgstr "Flottant : "
 
-#: src/insets/InsetFloat.cpp:918
+#: src/insets/InsetFloat.cpp:928
 msgid "Subfloat: "
 msgstr "Sous-flottant : "
 
-#: src/insets/InsetFloat.cpp:928
+#: src/insets/InsetFloat.cpp:938
 msgid " (sideways)"
 msgstr " (couché)"
 
@@ -44765,6 +45114,9 @@ msgstr ""
 msgid "Unknown user"
 msgstr "Utilisateur inconnu"
 
+#~ msgid "Cancelled"
+#~ msgstr "Annulé"
+
 #~ msgid "Theorem \\thetheorem:"
 #~ msgstr "Théorème \\thetheorem :"
 
@@ -45726,9 +46078,6 @@ msgstr "Utilisateur inconnu"
 #~ msgid "CODEN"
 #~ msgstr "CODEN"
 
-#~ msgid "SS-Code"
-#~ msgstr "Code SS"
-
 #~ msgid "SS-Title"
 #~ msgstr "Titre SS"
 
@@ -46228,9 +46577,6 @@ msgstr "Utilisateur inconnu"
 
 #~ msgid "Caption: "
 #~ msgstr "Légende : "
-
-#~ msgid "Author Note: "
-#~ msgstr "Note d'auteur :"
 
 #~ msgid "ACM Volume: "
 #~ msgstr "Volume ACM :"
@@ -46878,9 +47224,6 @@ msgstr "Utilisateur inconnu"
 
 #~ msgid "Print Document"
 #~ msgstr "Imprimer le document"
-
-#~ msgid "Print to file"
-#~ msgstr "Imprimer vers"
 
 #~ msgid "PostScript files (*.ps)"
 #~ msgstr "Fichiers PostScript (*.ps)"
