@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lyx-japanese\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-06-20 20:53+0900\n"
+"POT-Creation-Date: 2026-07-28 11:08-0400\n"
 "PO-Revision-Date: 2026-07-04 14:22+0900\n"
 "Last-Translator: Koji Yokota <yokota@lyx.org>\n"
 "Language-Team: Japanese\n"
@@ -708,7 +708,7 @@ msgid "Remove the selected branch"
 msgstr "選択した派生枝を削除"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4912 src/Buffer.cpp:4925
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4922 src/Buffer.cpp:4935
 msgid "&Remove"
 msgstr "削除(&R)"
 
@@ -783,8 +783,8 @@ msgstr "未知の派生枝をすべてリストに加える．"
 msgid "Add A&ll"
 msgstr "すべて追加(&L)"
 
-#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1518
-#: src/Buffer.cpp:4886 src/Buffer.cpp:4996 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1528
+#: src/Buffer.cpp:4896 src/Buffer.cpp:5006 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -3370,6 +3370,7 @@ msgid "Insert additional options of the nomencl package here"
 msgstr "ここにはnomenclパッケージの追加オプションを入力してください"
 
 #: src/frontends/qt/ui/NoteUi.ui:23 src/frontends/qt/ui/PhantomUi.ui:23
+#: lib/layouts/cas-common.inc:438
 msgid "Type"
 msgstr "種類"
 
@@ -6955,6 +6956,7 @@ msgstr "American Economic Association (AEA)"
 #: lib/layouts/apa.layout:4 lib/layouts/apa6.layout:4 lib/layouts/apa7.layout:4
 #: lib/layouts/arab-article.layout:4 lib/layouts/article-beamer.layout:4
 #: lib/layouts/article.layout:4 lib/layouts/bxjsarticle.layout:4
+#: lib/layouts/cas-dc.layout:4 lib/layouts/cas-sc.layout:4
 #: lib/layouts/chess.layout:4 lib/layouts/copernicus.layout:4
 #: lib/layouts/ctex-article.layout:4 lib/layouts/docbook.layout:4
 #: lib/layouts/doublecol-new.layout:4 lib/layouts/dtk.layout:4
@@ -7028,7 +7030,15 @@ msgstr "短縮形見出し"
 #: lib/layouts/apax.inc:228 lib/layouts/apax.inc:250 lib/layouts/apax.inc:277
 #: lib/layouts/apax.inc:305 lib/layouts/apax.inc:599 lib/layouts/apax.inc:629
 #: lib/layouts/bicaption.module:14 lib/layouts/broadway.layout:195
-#: lib/layouts/broadway.layout:213 lib/layouts/cl2emult.layout:42
+#: lib/layouts/broadway.layout:213 lib/layouts/cas-common.inc:43
+#: lib/layouts/cas-common.inc:185 lib/layouts/cas-common.inc:218
+#: lib/layouts/cas-common.inc:251 lib/layouts/cas-common.inc:280
+#: lib/layouts/cas-common.inc:308 lib/layouts/cas-common.inc:345
+#: lib/layouts/cas-common.inc:370 lib/layouts/cas-common.inc:405
+#: lib/layouts/cas-common.inc:458 lib/layouts/cas-common.inc:489
+#: lib/layouts/cas-common.inc:525 lib/layouts/cas-common.inc:554
+#: lib/layouts/cas-common.inc:597 lib/layouts/cas-common.inc:636
+#: lib/layouts/cas-common.inc:681 lib/layouts/cl2emult.layout:42
 #: lib/layouts/cl2emult.layout:64 lib/layouts/cl2emult.layout:82
 #: lib/layouts/copernicus.layout:46 lib/layouts/econsocart.layout:35
 #: lib/layouts/econsocart.layout:66 lib/layouts/ectaart.layout:26
@@ -7117,7 +7127,7 @@ msgstr "掲載号："
 msgid "JEL"
 msgstr "JEL"
 
-#: lib/layouts/AEA.layout:111
+#: lib/layouts/AEA.layout:111 lib/layouts/cas-common.inc:576
 msgid "JEL:"
 msgstr "JEL："
 
@@ -7128,20 +7138,21 @@ msgstr "JEL："
 #: lib/layouts/achemso.layout:199 lib/layouts/acm-sigs.inc:53
 #: lib/layouts/acmart.layout:430 lib/layouts/acmsiggraph-0-92.layout:190
 #: lib/layouts/acmsiggraph.layout:166 lib/layouts/amsdefs.inc:203
-#: lib/layouts/apax.inc:276 lib/layouts/elsart.layout:58
-#: lib/layouts/elsarticle.layout:305 lib/layouts/ijmpc.layout:257
-#: lib/layouts/ijmpc.layout:261 lib/layouts/ijmpd.layout:268
-#: lib/layouts/iopart.layout:232 lib/layouts/isprs.layout:53
-#: lib/layouts/jasatex.layout:236 lib/layouts/jss.layout:90
-#: lib/layouts/kluwer.layout:318 lib/layouts/paper.layout:199
-#: lib/layouts/revtex4-x.inc:180 lib/layouts/revtex4.layout:325
-#: lib/layouts/siamltex.layout:321 lib/layouts/sigplanconf.layout:196
-#: lib/layouts/sn-jnl.layout:123 lib/layouts/spie.layout:42
-#: lib/layouts/svcommon.inc:526 lib/layouts/svcommon.inc:541
-#: lib/layouts/svglobal.layout:112 lib/layouts/svglobal.layout:115
-#: lib/layouts/svglobal3.layout:57 lib/layouts/svglobal3.layout:60
-#: lib/layouts/svjog.layout:116 lib/layouts/svjog.layout:119
-#: lib/layouts/svprobth.layout:145 lib/layouts/svprobth.layout:148
+#: lib/layouts/apax.inc:276 lib/layouts/cas-common.inc:521
+#: lib/layouts/elsart.layout:58 lib/layouts/elsarticle.layout:305
+#: lib/layouts/ijmpc.layout:257 lib/layouts/ijmpc.layout:261
+#: lib/layouts/ijmpd.layout:268 lib/layouts/iopart.layout:232
+#: lib/layouts/isprs.layout:53 lib/layouts/jasatex.layout:236
+#: lib/layouts/jss.layout:90 lib/layouts/kluwer.layout:318
+#: lib/layouts/paper.layout:199 lib/layouts/revtex4-x.inc:180
+#: lib/layouts/revtex4.layout:325 lib/layouts/siamltex.layout:321
+#: lib/layouts/sigplanconf.layout:196 lib/layouts/sn-jnl.layout:123
+#: lib/layouts/spie.layout:42 lib/layouts/svcommon.inc:526
+#: lib/layouts/svcommon.inc:541 lib/layouts/svglobal.layout:112
+#: lib/layouts/svglobal.layout:115 lib/layouts/svglobal3.layout:57
+#: lib/layouts/svglobal3.layout:60 lib/layouts/svjog.layout:116
+#: lib/layouts/svjog.layout:119 lib/layouts/svprobth.layout:145
+#: lib/layouts/svprobth.layout:148
 msgid "Keywords"
 msgstr "キーワード"
 
@@ -7149,13 +7160,14 @@ msgstr "キーワード"
 #: lib/layouts/aastex63.layout:156 lib/layouts/achemso.layout:202
 #: lib/layouts/acm-sigs.inc:56 lib/layouts/acmsiggraph-0-92.layout:194
 #: lib/layouts/acmsiggraph.layout:170 lib/layouts/apax.inc:292
-#: lib/layouts/econsocart.layout:114 lib/layouts/ectaart.layout:159
-#: lib/layouts/elsarticle.layout:317 lib/layouts/ijmpd.layout:272
-#: lib/layouts/iopart.layout:243 lib/layouts/jasatex.layout:249
-#: lib/layouts/jss.layout:103 lib/layouts/kluwer.layout:325
-#: lib/layouts/paper.layout:202 lib/layouts/revtex4-x.inc:188
-#: lib/layouts/revtex4.layout:330 lib/layouts/sigplanconf.layout:199
-#: lib/layouts/sn-jnl.layout:131 lib/layouts/spie.layout:49
+#: lib/layouts/cas-common.inc:533 lib/layouts/econsocart.layout:114
+#: lib/layouts/ectaart.layout:159 lib/layouts/elsarticle.layout:317
+#: lib/layouts/ijmpd.layout:272 lib/layouts/iopart.layout:243
+#: lib/layouts/jasatex.layout:249 lib/layouts/jss.layout:103
+#: lib/layouts/kluwer.layout:325 lib/layouts/paper.layout:202
+#: lib/layouts/revtex4-x.inc:188 lib/layouts/revtex4.layout:330
+#: lib/layouts/sigplanconf.layout:199 lib/layouts/sn-jnl.layout:131
+#: lib/layouts/spie.layout:49
 msgid "Keywords:"
 msgstr "キーワード："
 
@@ -7168,7 +7180,8 @@ msgstr "キーワード："
 #: lib/layouts/acmsiggraph-0-92.layout:257 lib/layouts/acmsiggraph.layout:197
 #: lib/layouts/acmsiggraph.layout:213 lib/layouts/agutex.layout:146
 #: lib/layouts/amsdefs.inc:110 lib/layouts/apa.layout:81
-#: lib/layouts/apax.inc:249 lib/layouts/cl2emult.layout:93
+#: lib/layouts/apax.inc:249 lib/layouts/cas-common.inc:485
+#: lib/layouts/cas-common.inc:502 lib/layouts/cl2emult.layout:93
 #: lib/layouts/cl2emult.layout:104 lib/layouts/copernicus.layout:234
 #: lib/layouts/db_stdstruct.inc:11 lib/layouts/econsocart.layout:61
 #: lib/layouts/econsocart.layout:74 lib/layouts/ectaart.layout:52
@@ -7284,7 +7297,8 @@ msgid "Text of a note in a figure"
 msgstr "図註釈の文章"
 
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1459 lib/layouts/powerdot.layout:228
+#: lib/layouts/beamer.layout:1459 lib/layouts/cas-common.inc:352
+#: lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "註釈："
 
@@ -8288,28 +8302,29 @@ msgstr "アルゴリズム \\thechapter.\\arabic{theorem}"
 #: lib/layouts/acmsiggraph.layout:141 lib/layouts/agutex.layout:56
 #: lib/layouts/amsdefs.inc:27 lib/layouts/apa.layout:42 lib/layouts/apax.inc:38
 #: lib/layouts/beamer.layout:1006 lib/layouts/beamerposter.layout:21
-#: lib/layouts/broadway.layout:194 lib/layouts/cl2emult.layout:41
-#: lib/layouts/copernicus.layout:34 lib/layouts/docbook-book.layout:18
-#: lib/layouts/docbook-chapter.layout:14 lib/layouts/docbook-section.layout:14
-#: lib/layouts/econsocart.layout:25 lib/layouts/ectaart.layout:16
-#: lib/layouts/egs.layout:328 lib/layouts/elsart.layout:91
-#: lib/layouts/elsarticle.layout:59 lib/layouts/entcs.layout:40
-#: lib/layouts/foils.layout:152 lib/layouts/hollywood.layout:354
-#: lib/layouts/ijmpc.layout:113 lib/layouts/ijmpd.layout:118
-#: lib/layouts/iopart.layout:60 lib/layouts/isprs.layout:103
-#: lib/layouts/jasatex.layout:61 lib/layouts/jss.layout:43
-#: lib/layouts/kluwer.layout:114 lib/layouts/latex8.layout:39
-#: lib/layouts/llncs.layout:109 lib/layouts/ltugboat.layout:143
-#: lib/layouts/memoir.layout:269 lib/layouts/moderncv.layout:137
-#: lib/layouts/moderncv.layout:436 lib/layouts/paper.layout:132
-#: lib/layouts/powerdot.layout:44 lib/layouts/revtex.layout:96
-#: lib/layouts/revtex4-x.inc:246 lib/layouts/revtex4.layout:127
-#: lib/layouts/scrclass.inc:215 lib/layouts/scrlettr.layout:243
-#: lib/layouts/scrlttr2.layout:366 lib/layouts/siamltex.layout:193
-#: lib/layouts/simplecv.layout:172 lib/layouts/sn-jnl.layout:52
-#: lib/layouts/stdtitle.inc:13 lib/layouts/svcommon.inc:58
-#: lib/layouts/svcommon.inc:348 lib/layouts/svmult.layout:52
-#: lib/layouts/svprobth.layout:76 lib/layouts/tufte-book.layout:50
+#: lib/layouts/broadway.layout:194 lib/layouts/cas-common.inc:39
+#: lib/layouts/cl2emult.layout:41 lib/layouts/copernicus.layout:34
+#: lib/layouts/docbook-book.layout:18 lib/layouts/docbook-chapter.layout:14
+#: lib/layouts/docbook-section.layout:14 lib/layouts/econsocart.layout:25
+#: lib/layouts/ectaart.layout:16 lib/layouts/egs.layout:328
+#: lib/layouts/elsart.layout:91 lib/layouts/elsarticle.layout:59
+#: lib/layouts/entcs.layout:40 lib/layouts/foils.layout:152
+#: lib/layouts/hollywood.layout:354 lib/layouts/ijmpc.layout:113
+#: lib/layouts/ijmpd.layout:118 lib/layouts/iopart.layout:60
+#: lib/layouts/isprs.layout:103 lib/layouts/jasatex.layout:61
+#: lib/layouts/jss.layout:43 lib/layouts/kluwer.layout:114
+#: lib/layouts/latex8.layout:39 lib/layouts/llncs.layout:109
+#: lib/layouts/ltugboat.layout:143 lib/layouts/memoir.layout:269
+#: lib/layouts/moderncv.layout:137 lib/layouts/moderncv.layout:436
+#: lib/layouts/paper.layout:132 lib/layouts/powerdot.layout:44
+#: lib/layouts/revtex.layout:96 lib/layouts/revtex4-x.inc:246
+#: lib/layouts/revtex4.layout:127 lib/layouts/scrclass.inc:215
+#: lib/layouts/scrlettr.layout:243 lib/layouts/scrlttr2.layout:366
+#: lib/layouts/siamltex.layout:193 lib/layouts/simplecv.layout:172
+#: lib/layouts/sn-jnl.layout:52 lib/layouts/stdtitle.inc:13
+#: lib/layouts/svcommon.inc:58 lib/layouts/svcommon.inc:348
+#: lib/layouts/svmult.layout:52 lib/layouts/svprobth.layout:76
+#: lib/layouts/tufte-book.layout:50
 msgid "Title"
 msgstr "表題"
 
@@ -8333,26 +8348,26 @@ msgstr "小文字"
 #: lib/layouts/acmsiggraph.layout:154 lib/layouts/amsdefs.inc:57
 #: lib/layouts/apa.layout:139 lib/layouts/apax.inc:80
 #: lib/layouts/beamer.layout:1070 lib/layouts/beamerposter.layout:31
-#: lib/layouts/broadway.layout:212 lib/layouts/cl2emult.layout:63
-#: lib/layouts/copernicus.layout:61 lib/layouts/econsocart.layout:86
-#: lib/layouts/econsocart.layout:380 lib/layouts/econsocart.layout:383
-#: lib/layouts/ectaart.layout:131 lib/layouts/ectaart.layout:217
-#: lib/layouts/ectaart.layout:220 lib/layouts/egs.layout:374
-#: lib/layouts/elsart.layout:116 lib/layouts/elsarticle.layout:139
-#: lib/layouts/entcs.layout:51 lib/layouts/foils.layout:163
-#: lib/layouts/hollywood.layout:341 lib/layouts/ijmpc.layout:135
-#: lib/layouts/ijmpd.layout:140 lib/layouts/iopart.layout:137
-#: lib/layouts/isprs.layout:81 lib/layouts/jasatex.layout:90
-#: lib/layouts/jss.layout:50 lib/layouts/kluwer.layout:179
-#: lib/layouts/llncs.layout:189 lib/layouts/ltugboat.layout:166
-#: lib/layouts/maa-monthly.layout:63 lib/layouts/memoir.layout:273
-#: lib/layouts/paper.layout:145 lib/layouts/powerdot.layout:71
-#: lib/layouts/revtex.layout:104 lib/layouts/scrclass.inc:235
-#: lib/layouts/siamltex.layout:222 lib/layouts/sigplanconf.layout:150
-#: lib/layouts/sn-jnl.layout:58 lib/layouts/stdtitle.inc:37
-#: lib/layouts/svcommon.inc:371 lib/layouts/svmult.layout:89
-#: lib/layouts/svprobth.layout:93 lib/layouts/tufte-book.layout:55
-#: src/insets/InsetInfo.cpp:287
+#: lib/layouts/broadway.layout:212 lib/layouts/cas-common.inc:214
+#: lib/layouts/cl2emult.layout:63 lib/layouts/copernicus.layout:61
+#: lib/layouts/econsocart.layout:86 lib/layouts/econsocart.layout:380
+#: lib/layouts/econsocart.layout:383 lib/layouts/ectaart.layout:131
+#: lib/layouts/ectaart.layout:217 lib/layouts/ectaart.layout:220
+#: lib/layouts/egs.layout:374 lib/layouts/elsart.layout:116
+#: lib/layouts/elsarticle.layout:139 lib/layouts/entcs.layout:51
+#: lib/layouts/foils.layout:163 lib/layouts/hollywood.layout:341
+#: lib/layouts/ijmpc.layout:135 lib/layouts/ijmpd.layout:140
+#: lib/layouts/iopart.layout:137 lib/layouts/isprs.layout:81
+#: lib/layouts/jasatex.layout:90 lib/layouts/jss.layout:50
+#: lib/layouts/kluwer.layout:179 lib/layouts/llncs.layout:189
+#: lib/layouts/ltugboat.layout:166 lib/layouts/maa-monthly.layout:63
+#: lib/layouts/memoir.layout:273 lib/layouts/paper.layout:145
+#: lib/layouts/powerdot.layout:71 lib/layouts/revtex.layout:104
+#: lib/layouts/scrclass.inc:235 lib/layouts/siamltex.layout:222
+#: lib/layouts/sigplanconf.layout:150 lib/layouts/sn-jnl.layout:58
+#: lib/layouts/stdtitle.inc:37 lib/layouts/svcommon.inc:371
+#: lib/layouts/svmult.layout:89 lib/layouts/svprobth.layout:93
+#: lib/layouts/tufte-book.layout:55 src/insets/InsetInfo.cpp:287
 msgid "Author"
 msgstr "著者"
 
@@ -8368,7 +8383,7 @@ msgstr "著者名の短縮版"
 msgid "Author Name"
 msgstr "著者名"
 
-#: lib/layouts/IEEEtran.layout:174
+#: lib/layouts/IEEEtran.layout:174 lib/layouts/cas-common.inc:731
 msgid "Author name"
 msgstr "著者名"
 
@@ -8452,25 +8467,27 @@ msgstr "付録"
 #: lib/layouts/agutex.layout:177 lib/layouts/agutex.layout:197
 #: lib/layouts/agutex.layout:223 lib/layouts/amsdefs.inc:266
 #: lib/layouts/apa.layout:244 lib/layouts/beamer.layout:1191
-#: lib/layouts/copernicus.layout:437 lib/layouts/egs.layout:596
-#: lib/layouts/egs.layout:645 lib/layouts/elsarticle.layout:333
-#: lib/layouts/europasscv.layout:540 lib/layouts/europecv.layout:381
-#: lib/layouts/ijmpc.layout:506 lib/layouts/ijmpc.layout:533
-#: lib/layouts/ijmpd.layout:537 lib/layouts/ijmpd.layout:564
-#: lib/layouts/iopart.layout:300 lib/layouts/iopart.layout:325
-#: lib/layouts/iopart.layout:361 lib/layouts/isprs.layout:222
-#: lib/layouts/iucr.layout:258 lib/layouts/iucr.layout:266
-#: lib/layouts/jasatex.layout:287 lib/layouts/jasatex.layout:331
-#: lib/layouts/kluwer.layout:342 lib/layouts/llncs.layout:281
-#: lib/layouts/maa-monthly.layout:80 lib/layouts/maa-monthly.layout:101
-#: lib/layouts/maa-monthly.layout:126 lib/layouts/maa-monthly.layout:145
-#: lib/layouts/moderncv.layout:614 lib/layouts/powerdot.layout:399
-#: lib/layouts/revtex4-x.inc:263 lib/layouts/revtex4.layout:282
-#: lib/layouts/siamltex.layout:340 lib/layouts/sigplanconf.layout:239
-#: lib/layouts/simplecv.layout:199 lib/layouts/sn-jnl.layout:222
-#: lib/layouts/sn-jnl.layout:247 lib/layouts/sn-jnl.layout:260
-#: lib/layouts/sn-jnl.layout:275 lib/layouts/stdstruct.inc:63
-#: lib/layouts/svcommon.inc:626 lib/layouts/svcommon.inc:662
+#: lib/layouts/cas-common.inc:701 lib/layouts/cas-common.inc:724
+#: lib/layouts/cas-common.inc:752 lib/layouts/copernicus.layout:437
+#: lib/layouts/egs.layout:596 lib/layouts/egs.layout:645
+#: lib/layouts/elsarticle.layout:333 lib/layouts/europasscv.layout:540
+#: lib/layouts/europecv.layout:381 lib/layouts/ijmpc.layout:506
+#: lib/layouts/ijmpc.layout:533 lib/layouts/ijmpd.layout:537
+#: lib/layouts/ijmpd.layout:564 lib/layouts/iopart.layout:300
+#: lib/layouts/iopart.layout:325 lib/layouts/iopart.layout:361
+#: lib/layouts/isprs.layout:222 lib/layouts/iucr.layout:258
+#: lib/layouts/iucr.layout:266 lib/layouts/jasatex.layout:287
+#: lib/layouts/jasatex.layout:331 lib/layouts/kluwer.layout:342
+#: lib/layouts/llncs.layout:281 lib/layouts/maa-monthly.layout:80
+#: lib/layouts/maa-monthly.layout:101 lib/layouts/maa-monthly.layout:126
+#: lib/layouts/maa-monthly.layout:145 lib/layouts/moderncv.layout:614
+#: lib/layouts/powerdot.layout:399 lib/layouts/revtex4-x.inc:263
+#: lib/layouts/revtex4.layout:282 lib/layouts/siamltex.layout:340
+#: lib/layouts/sigplanconf.layout:239 lib/layouts/simplecv.layout:199
+#: lib/layouts/sn-jnl.layout:222 lib/layouts/sn-jnl.layout:247
+#: lib/layouts/sn-jnl.layout:260 lib/layouts/sn-jnl.layout:275
+#: lib/layouts/stdstruct.inc:63 lib/layouts/svcommon.inc:626
+#: lib/layouts/svcommon.inc:662
 msgid "BackMatter"
 msgstr "後付け"
 
@@ -8500,9 +8517,9 @@ msgstr "ピアレビュー見出し"
 msgid "Appendix"
 msgstr "付録"
 
-#: lib/layouts/IEEEtran.layout:382 lib/layouts/iucr.layout:71
-#: lib/layouts/jss.layout:126 lib/layouts/sn-jnl.layout:54
-#: lib/layouts/sn-jnl.layout:279
+#: lib/layouts/IEEEtran.layout:382 lib/layouts/cas-common.inc:475
+#: lib/layouts/iucr.layout:71 lib/layouts/jss.layout:126
+#: lib/layouts/sn-jnl.layout:54 lib/layouts/sn-jnl.layout:279
 msgid "Short Title"
 msgstr "見出し短縮形"
 
@@ -8516,88 +8533,89 @@ msgstr "附録の見出し短縮形"
 #: lib/layouts/agutex.layout:219 lib/layouts/amsbook.layout:121
 #: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1190
 #: lib/layouts/book.layout:24 lib/layouts/book.layout:26
-#: lib/layouts/cl2emult.layout:115 lib/layouts/copernicus.layout:433
-#: lib/layouts/egs.layout:644 lib/layouts/elsarticle.layout:329
-#: lib/layouts/foils.layout:241 lib/layouts/ijmpc.layout:529
-#: lib/layouts/ijmpd.layout:560 lib/layouts/jasatex.layout:327
-#: lib/layouts/latex8.layout:130 lib/layouts/llncs.layout:280
-#: lib/layouts/memoir.layout:280 lib/layouts/memoir.layout:282
-#: lib/layouts/moderncv.layout:613 lib/layouts/mwbk.layout:23
-#: lib/layouts/mwbk.layout:25 lib/layouts/mwrep.layout:14
-#: lib/layouts/mwrep.layout:16 lib/layouts/natbibapa.module:3
-#: lib/layouts/powerdot.layout:398 lib/layouts/recipebook.layout:48
-#: lib/layouts/recipebook.layout:50 lib/layouts/report.layout:18
-#: lib/layouts/report.layout:20 lib/layouts/scrbook.layout:36
-#: lib/layouts/scrbook.layout:38 lib/layouts/scrclass.inc:315
-#: lib/layouts/scrreprt.layout:12 lib/layouts/scrreprt.layout:14
-#: lib/layouts/siamltex.layout:339 lib/layouts/simplecv.layout:197
-#: lib/layouts/stdstruct.inc:59 lib/layouts/svcommon.inc:658
-#: lib/layouts/tufte-book.layout:299 lib/layouts/tufte-book.layout:301
-#: lib/layouts/tufte-handout.layout:78 lib/examples/Articles:0
-#: src/frontends/qt/GuiDocument.cpp:1910 src/insets/InsetBibtex.cpp:959
+#: lib/layouts/cas-common.inc:748 lib/layouts/cl2emult.layout:115
+#: lib/layouts/copernicus.layout:433 lib/layouts/egs.layout:644
+#: lib/layouts/elsarticle.layout:329 lib/layouts/foils.layout:241
+#: lib/layouts/ijmpc.layout:529 lib/layouts/ijmpd.layout:560
+#: lib/layouts/jasatex.layout:327 lib/layouts/latex8.layout:130
+#: lib/layouts/llncs.layout:280 lib/layouts/memoir.layout:280
+#: lib/layouts/memoir.layout:282 lib/layouts/moderncv.layout:613
+#: lib/layouts/mwbk.layout:23 lib/layouts/mwbk.layout:25
+#: lib/layouts/mwrep.layout:14 lib/layouts/mwrep.layout:16
+#: lib/layouts/natbibapa.module:3 lib/layouts/powerdot.layout:398
+#: lib/layouts/recipebook.layout:48 lib/layouts/recipebook.layout:50
+#: lib/layouts/report.layout:18 lib/layouts/report.layout:20
+#: lib/layouts/scrbook.layout:36 lib/layouts/scrbook.layout:38
+#: lib/layouts/scrclass.inc:315 lib/layouts/scrreprt.layout:12
+#: lib/layouts/scrreprt.layout:14 lib/layouts/siamltex.layout:339
+#: lib/layouts/simplecv.layout:197 lib/layouts/stdstruct.inc:59
+#: lib/layouts/svcommon.inc:658 lib/layouts/tufte-book.layout:299
+#: lib/layouts/tufte-book.layout:301 lib/layouts/tufte-handout.layout:78
+#: lib/examples/Articles:0 src/frontends/qt/GuiDocument.cpp:1910
+#: src/insets/InsetBibtex.cpp:959
 msgid "Bibliography"
 msgstr "書誌情報"
 
 #: lib/layouts/IEEEtran.layout:405 lib/layouts/aastex.layout:464
 #: lib/layouts/aastex.layout:485 lib/layouts/agutex.layout:235
 #: lib/layouts/amsdefs.inc:281 lib/layouts/beamer.layout:1205
-#: lib/layouts/cl2emult.layout:130 lib/layouts/copernicus.layout:449
-#: lib/layouts/egs.layout:660 lib/layouts/elsarticle.layout:345
-#: lib/layouts/ijmpc.layout:545 lib/layouts/ijmpd.layout:576
-#: lib/layouts/iopart.layout:337 lib/layouts/iopart.layout:364
-#: lib/layouts/iucr.layout:264 lib/layouts/iucr.layout:271
-#: lib/layouts/jasatex.layout:343 lib/layouts/kluwer.layout:385
-#: lib/layouts/kluwer.layout:398 lib/layouts/llncs.layout:296
-#: lib/layouts/moderncv.layout:629 lib/layouts/siamltex.layout:355
-#: lib/layouts/stdstruct.inc:75 lib/layouts/svcommon.inc:674
-#: src/insets/InsetBibtex.cpp:960 src/insets/InsetBibtex.cpp:1102
-#: src/output_plaintext.cpp:155
+#: lib/layouts/cas-common.inc:764 lib/layouts/cl2emult.layout:130
+#: lib/layouts/copernicus.layout:449 lib/layouts/egs.layout:660
+#: lib/layouts/elsarticle.layout:345 lib/layouts/ijmpc.layout:545
+#: lib/layouts/ijmpd.layout:576 lib/layouts/iopart.layout:337
+#: lib/layouts/iopart.layout:364 lib/layouts/iucr.layout:264
+#: lib/layouts/iucr.layout:271 lib/layouts/jasatex.layout:343
+#: lib/layouts/kluwer.layout:385 lib/layouts/kluwer.layout:398
+#: lib/layouts/llncs.layout:296 lib/layouts/moderncv.layout:629
+#: lib/layouts/siamltex.layout:355 lib/layouts/stdstruct.inc:75
+#: lib/layouts/svcommon.inc:674 src/insets/InsetBibtex.cpp:960
+#: src/insets/InsetBibtex.cpp:1102 src/output_plaintext.cpp:155
 msgid "References"
 msgstr "参考文献"
 
 #: lib/layouts/IEEEtran.layout:414 lib/layouts/aastex.layout:474
 #: lib/layouts/agutex.layout:244 lib/layouts/amsdefs.inc:293
-#: lib/layouts/beamer.layout:1214 lib/layouts/cl2emult.layout:139
-#: lib/layouts/copernicus.layout:457 lib/layouts/egs.layout:668
-#: lib/layouts/elsarticle.layout:354 lib/layouts/ijmpc.layout:554
-#: lib/layouts/ijmpd.layout:585 lib/layouts/iopart.layout:346
-#: lib/layouts/jasatex.layout:352 lib/layouts/kluwer.layout:410
-#: lib/layouts/llncs.layout:304 lib/layouts/moderncv.layout:639
-#: lib/layouts/powerdot.layout:419 lib/layouts/siamltex.layout:367
-#: lib/layouts/simplecv.layout:211 lib/layouts/stdstruct.inc:92
-#: lib/layouts/svcommon.inc:682
+#: lib/layouts/beamer.layout:1214 lib/layouts/cas-common.inc:773
+#: lib/layouts/cl2emult.layout:139 lib/layouts/copernicus.layout:457
+#: lib/layouts/egs.layout:668 lib/layouts/elsarticle.layout:354
+#: lib/layouts/ijmpc.layout:554 lib/layouts/ijmpd.layout:585
+#: lib/layouts/iopart.layout:346 lib/layouts/jasatex.layout:352
+#: lib/layouts/kluwer.layout:410 lib/layouts/llncs.layout:304
+#: lib/layouts/moderncv.layout:639 lib/layouts/powerdot.layout:419
+#: lib/layouts/siamltex.layout:367 lib/layouts/simplecv.layout:211
+#: lib/layouts/stdstruct.inc:92 lib/layouts/svcommon.inc:682
 msgid "Bib preamble"
 msgstr "書誌プリアンブル"
 
 #: lib/layouts/IEEEtran.layout:415 lib/layouts/aastex.layout:475
 #: lib/layouts/agutex.layout:245 lib/layouts/amsdefs.inc:294
-#: lib/layouts/beamer.layout:1215 lib/layouts/cl2emult.layout:140
-#: lib/layouts/copernicus.layout:458 lib/layouts/egs.layout:669
-#: lib/layouts/elsarticle.layout:355 lib/layouts/ijmpc.layout:555
-#: lib/layouts/ijmpd.layout:586 lib/layouts/iopart.layout:347
-#: lib/layouts/jasatex.layout:353 lib/layouts/kluwer.layout:411
-#: lib/layouts/llncs.layout:305 lib/layouts/moderncv.layout:640
-#: lib/layouts/powerdot.layout:420 lib/layouts/siamltex.layout:368
-#: lib/layouts/simplecv.layout:212 lib/layouts/stdstruct.inc:93
-#: lib/layouts/svcommon.inc:683
+#: lib/layouts/beamer.layout:1215 lib/layouts/cas-common.inc:774
+#: lib/layouts/cl2emult.layout:140 lib/layouts/copernicus.layout:458
+#: lib/layouts/egs.layout:669 lib/layouts/elsarticle.layout:355
+#: lib/layouts/ijmpc.layout:555 lib/layouts/ijmpd.layout:586
+#: lib/layouts/iopart.layout:347 lib/layouts/jasatex.layout:353
+#: lib/layouts/kluwer.layout:411 lib/layouts/llncs.layout:305
+#: lib/layouts/moderncv.layout:640 lib/layouts/powerdot.layout:420
+#: lib/layouts/siamltex.layout:368 lib/layouts/simplecv.layout:212
+#: lib/layouts/stdstruct.inc:93 lib/layouts/svcommon.inc:683
 msgid "Bibliography Preamble"
 msgstr "書誌情報プリアンブル"
 
 #: lib/layouts/IEEEtran.layout:416 lib/layouts/aastex.layout:476
 #: lib/layouts/agutex.layout:246 lib/layouts/amsdefs.inc:295
-#: lib/layouts/beamer.layout:1216 lib/layouts/cl2emult.layout:141
-#: lib/layouts/copernicus.layout:459 lib/layouts/egs.layout:670
-#: lib/layouts/elsarticle.layout:356 lib/layouts/ijmpc.layout:556
-#: lib/layouts/ijmpd.layout:587 lib/layouts/iopart.layout:348
-#: lib/layouts/jasatex.layout:354 lib/layouts/kluwer.layout:412
-#: lib/layouts/llncs.layout:306 lib/layouts/moderncv.layout:641
-#: lib/layouts/powerdot.layout:421 lib/layouts/siamltex.layout:369
-#: lib/layouts/simplecv.layout:213 lib/layouts/stdstruct.inc:94
-#: lib/layouts/svcommon.inc:684
+#: lib/layouts/beamer.layout:1216 lib/layouts/cas-common.inc:775
+#: lib/layouts/cl2emult.layout:141 lib/layouts/copernicus.layout:459
+#: lib/layouts/egs.layout:670 lib/layouts/elsarticle.layout:356
+#: lib/layouts/ijmpc.layout:556 lib/layouts/ijmpd.layout:587
+#: lib/layouts/iopart.layout:348 lib/layouts/jasatex.layout:354
+#: lib/layouts/kluwer.layout:412 lib/layouts/llncs.layout:306
+#: lib/layouts/moderncv.layout:641 lib/layouts/powerdot.layout:421
+#: lib/layouts/siamltex.layout:369 lib/layouts/simplecv.layout:213
+#: lib/layouts/stdstruct.inc:94 lib/layouts/svcommon.inc:684
 msgid "LaTeX code to be inserted before the first bibliography item"
 msgstr "最初の文献項目の前に置かれるLaTeXコード"
 
-#: lib/layouts/IEEEtran.layout:426
+#: lib/layouts/IEEEtran.layout:426 lib/layouts/cas-common.inc:720
 msgid "Biography"
 msgstr "経歴"
 
@@ -8729,20 +8747,20 @@ msgstr "概要."
 
 #: lib/layouts/RJournal.layout:63 lib/layouts/aa.layout:93
 #: lib/layouts/aapaper.inc:31 lib/layouts/aapaper.layout:87
-#: lib/layouts/amsdefs.inc:141 lib/layouts/dinbrief.layout:339
-#: lib/layouts/econsocart.layout:437 lib/layouts/econsocart.layout:447
-#: lib/layouts/ectaart.layout:77 lib/layouts/egs.layout:315
-#: lib/layouts/elsarticle.layout:222 lib/layouts/entcs.layout:66
-#: lib/layouts/europasscv.layout:112 lib/layouts/europecv.layout:88
-#: lib/layouts/g-brief.layout:193 lib/layouts/g-brief2.layout:43
-#: lib/layouts/g-brief2.layout:782 lib/layouts/ijmpc.layout:158
-#: lib/layouts/ijmpd.layout:163 lib/layouts/iopart.layout:161
-#: lib/layouts/isprs.layout:124 lib/layouts/jss.layout:77
-#: lib/layouts/kluwer.layout:202 lib/layouts/lyxmacros.inc:47
-#: lib/layouts/moderncv.layout:161 lib/layouts/revtex.layout:122
-#: lib/layouts/revtex4-x.inc:121 lib/layouts/revtex4.layout:202
-#: lib/layouts/scrlettr.layout:164 lib/layouts/scrlttr2.layout:59
-#: lib/layouts/siamltex.layout:296
+#: lib/layouts/amsdefs.inc:141 lib/layouts/cas-common.inc:365
+#: lib/layouts/dinbrief.layout:339 lib/layouts/econsocart.layout:437
+#: lib/layouts/econsocart.layout:447 lib/layouts/ectaart.layout:77
+#: lib/layouts/egs.layout:315 lib/layouts/elsarticle.layout:222
+#: lib/layouts/entcs.layout:66 lib/layouts/europasscv.layout:112
+#: lib/layouts/europecv.layout:88 lib/layouts/g-brief.layout:193
+#: lib/layouts/g-brief2.layout:43 lib/layouts/g-brief2.layout:782
+#: lib/layouts/ijmpc.layout:158 lib/layouts/ijmpd.layout:163
+#: lib/layouts/iopart.layout:161 lib/layouts/isprs.layout:124
+#: lib/layouts/jss.layout:77 lib/layouts/kluwer.layout:202
+#: lib/layouts/lyxmacros.inc:47 lib/layouts/moderncv.layout:161
+#: lib/layouts/revtex.layout:122 lib/layouts/revtex4-x.inc:121
+#: lib/layouts/revtex4.layout:202 lib/layouts/scrlettr.layout:164
+#: lib/layouts/scrlttr2.layout:59 lib/layouts/siamltex.layout:296
 msgid "Address"
 msgstr "住所"
 
@@ -8752,15 +8770,16 @@ msgstr "住所"
 #: lib/layouts/aastex.layout:221 lib/layouts/aastex62.layout:151
 #: lib/layouts/aastex63.layout:159 lib/layouts/achemso.layout:103
 #: lib/layouts/acmart.layout:177 lib/layouts/amsdefs.inc:177
-#: lib/layouts/db_stdcharstyles.inc:72 lib/layouts/db_stdcharstyles.inc:73
-#: lib/layouts/econsocart.layout:425 lib/layouts/ectaart.layout:89
-#: lib/layouts/elsarticle.layout:250 lib/layouts/europasscv.layout:153
-#: lib/layouts/europecv.layout:99 lib/layouts/iopart.layout:182
-#: lib/layouts/iucr.layout:140 lib/layouts/iucr.layout:141
-#: lib/layouts/jasatex.layout:170 lib/layouts/latex8.layout:68
-#: lib/layouts/lettre.layout:52 lib/layouts/lettre.layout:447
-#: lib/layouts/llncs.layout:250 lib/layouts/moderncv.layout:217
-#: lib/layouts/svcommon.inc:779 lib/layouts/svcommon.inc:784
+#: lib/layouts/cas-common.inc:431 lib/layouts/db_stdcharstyles.inc:72
+#: lib/layouts/db_stdcharstyles.inc:73 lib/layouts/econsocart.layout:425
+#: lib/layouts/ectaart.layout:89 lib/layouts/elsarticle.layout:250
+#: lib/layouts/europasscv.layout:153 lib/layouts/europecv.layout:99
+#: lib/layouts/iopart.layout:182 lib/layouts/iucr.layout:140
+#: lib/layouts/iucr.layout:141 lib/layouts/jasatex.layout:170
+#: lib/layouts/latex8.layout:68 lib/layouts/lettre.layout:52
+#: lib/layouts/lettre.layout:447 lib/layouts/llncs.layout:250
+#: lib/layouts/moderncv.layout:217 lib/layouts/svcommon.inc:779
+#: lib/layouts/svcommon.inc:784
 msgid "Email"
 msgstr "電子メール"
 
@@ -8819,11 +8838,11 @@ msgstr "Astronomy & Astrophysics"
 #: lib/layouts/aa.layout:69 lib/layouts/aapaper.inc:9
 #: lib/layouts/aapaper.layout:81 lib/layouts/acm-sigs.inc:10
 #: lib/layouts/acmart.layout:162 lib/layouts/beamer.layout:1043
-#: lib/layouts/beamerposter.layout:26 lib/layouts/kluwer.layout:136
-#: lib/layouts/llncs.layout:135 lib/layouts/scrclass.inc:224
-#: lib/layouts/sigplanconf.layout:138 lib/layouts/svcommon.inc:357
-#: lib/layouts/svprobth.layout:85 lib/layouts/tcolorbox.module:55
-#: lib/layouts/tcolorbox.module:58
+#: lib/layouts/beamerposter.layout:26 lib/layouts/cas-common.inc:88
+#: lib/layouts/kluwer.layout:136 lib/layouts/llncs.layout:135
+#: lib/layouts/scrclass.inc:224 lib/layouts/sigplanconf.layout:138
+#: lib/layouts/svcommon.inc:357 lib/layouts/svprobth.layout:85
+#: lib/layouts/tcolorbox.module:55 lib/layouts/tcolorbox.module:58
 msgid "Subtitle"
 msgstr "副題"
 
@@ -9070,11 +9089,11 @@ msgstr "American Astronomical Society (AASTeX v. 5)"
 #: lib/layouts/aastex63.layout:189 lib/layouts/achemso.layout:112
 #: lib/layouts/acmart.layout:211 lib/layouts/aguplus.inc:65
 #: lib/layouts/apa.layout:184 lib/layouts/apax.inc:164
-#: lib/layouts/iucr.layout:193 lib/layouts/jasatex.layout:115
-#: lib/layouts/latex8.layout:92 lib/layouts/maa-monthly.layout:124
-#: lib/layouts/moderncv.layout:446 lib/layouts/revtex4-x.inc:66
-#: lib/layouts/revtex4.layout:144 lib/layouts/sigplanconf.layout:172
-#: lib/layouts/sn-jnl.layout:70
+#: lib/layouts/cas-common.inc:400 lib/layouts/iucr.layout:193
+#: lib/layouts/jasatex.layout:115 lib/layouts/latex8.layout:92
+#: lib/layouts/maa-monthly.layout:124 lib/layouts/moderncv.layout:446
+#: lib/layouts/revtex4-x.inc:66 lib/layouts/revtex4.layout:144
+#: lib/layouts/sigplanconf.layout:172 lib/layouts/sn-jnl.layout:70
 msgid "Affiliation"
 msgstr "所属"
 
@@ -9270,7 +9289,8 @@ msgid "American Astronomical Society (AASTeX v. 6.2)"
 msgstr "American Astronomical Society (AASTeX v. 6.2)"
 
 #: lib/layouts/aastex62.layout:137 lib/layouts/aastex63.layout:145
-#: lib/layouts/ectaart.layout:210 lib/layouts/ectaart.layout:213
+#: lib/layouts/cas-common.inc:329 lib/layouts/ectaart.layout:210
+#: lib/layouts/ectaart.layout:213
 msgid "Corresponding Author"
 msgstr "責任著者"
 
@@ -9296,9 +9316,10 @@ msgstr "16桁ORCIDをxxxx-xxxx-xxxx-xxxxの形で入力してください"
 
 #: lib/layouts/aastex62.layout:184 lib/layouts/aastex63.layout:192
 #: lib/layouts/apa.layout:197 lib/layouts/apax.inc:177
-#: lib/layouts/copernicus.layout:90 lib/layouts/egs.layout:415
-#: lib/layouts/iucr.layout:197 lib/layouts/jss.layout:81
-#: lib/layouts/revtex4-x.inc:80 lib/layouts/revtex4.layout:155
+#: lib/layouts/cas-common.inc:422 lib/layouts/copernicus.layout:90
+#: lib/layouts/egs.layout:415 lib/layouts/iucr.layout:197
+#: lib/layouts/jss.layout:81 lib/layouts/revtex4-x.inc:80
+#: lib/layouts/revtex4.layout:155
 msgid "Affiliation:"
 msgstr "所属："
 
@@ -9820,9 +9841,10 @@ msgid "Teaser Figure"
 msgstr "ティーザー画像"
 
 #: lib/layouts/acmart.layout:497 lib/layouts/aguplus.inc:111
-#: lib/layouts/copernicus.layout:171 lib/layouts/egs.layout:492
-#: lib/layouts/ijmpc.layout:195 lib/layouts/ijmpc.layout:199
-#: lib/layouts/ijmpd.layout:188 lib/layouts/ijmpd.layout:192
+#: lib/layouts/cas-common.inc:593 lib/layouts/copernicus.layout:171
+#: lib/layouts/egs.layout:492 lib/layouts/ijmpc.layout:195
+#: lib/layouts/ijmpc.layout:199 lib/layouts/ijmpd.layout:188
+#: lib/layouts/ijmpd.layout:192
 msgid "Received"
 msgstr "Received"
 
@@ -10233,28 +10255,30 @@ msgstr "右ヘッダ"
 msgid "Right Header:"
 msgstr "右ヘッダ："
 
-#: lib/layouts/aguplus.inc:115 lib/layouts/copernicus.layout:176
-#: lib/layouts/egs.layout:505
+#: lib/layouts/aguplus.inc:115 lib/layouts/cas-common.inc:603
+#: lib/layouts/copernicus.layout:176 lib/layouts/egs.layout:505
 msgid "Received:"
 msgstr "受理日："
 
-#: lib/layouts/aguplus.inc:119 lib/layouts/copernicus.layout:208
-#: lib/layouts/ijmpc.layout:217 lib/layouts/ijmpc.layout:221
-#: lib/layouts/ijmpd.layout:210 lib/layouts/ijmpd.layout:214
+#: lib/layouts/aguplus.inc:119 lib/layouts/cas-common.inc:613
+#: lib/layouts/copernicus.layout:208 lib/layouts/ijmpc.layout:217
+#: lib/layouts/ijmpc.layout:221 lib/layouts/ijmpd.layout:210
+#: lib/layouts/ijmpd.layout:214
 msgid "Revised"
 msgstr "改訂"
 
-#: lib/layouts/aguplus.inc:123 lib/layouts/copernicus.layout:214
+#: lib/layouts/aguplus.inc:123 lib/layouts/cas-common.inc:616
+#: lib/layouts/copernicus.layout:214
 msgid "Revised:"
 msgstr "改訂："
 
-#: lib/layouts/aguplus.inc:127 lib/layouts/copernicus.layout:183
-#: lib/layouts/egs.layout:514
+#: lib/layouts/aguplus.inc:127 lib/layouts/cas-common.inc:619
+#: lib/layouts/copernicus.layout:183 lib/layouts/egs.layout:514
 msgid "Accepted"
 msgstr "採択日"
 
-#: lib/layouts/aguplus.inc:131 lib/layouts/copernicus.layout:188
-#: lib/layouts/egs.layout:527
+#: lib/layouts/aguplus.inc:131 lib/layouts/cas-common.inc:622
+#: lib/layouts/copernicus.layout:188 lib/layouts/egs.layout:527
 msgid "Accepted:"
 msgstr "採択日："
 
@@ -10762,7 +10786,7 @@ msgstr "第六所属"
 msgid "Note"
 msgstr "註釈"
 
-#: lib/layouts/apax.inc:323
+#: lib/layouts/apax.inc:323 lib/layouts/cas-common.inc:321
 msgid "Author Note:"
 msgstr "著者註釈："
 
@@ -10878,7 +10902,7 @@ msgstr "対象スライド"
 msgid "Overlay specifications for this item"
 msgstr "この項目の重ね合わせ指定"
 
-#: lib/layouts/beamer.layout:146
+#: lib/layouts/beamer.layout:146 lib/layouts/cas-common.inc:803
 msgid "Mini Template"
 msgstr "小ひな型"
 
@@ -11804,6 +11828,373 @@ msgstr "日本語Report (BXシリーズ)"
 #: lib/layouts/bxjsslide.layout:3
 msgid "Japanese Slides (BX Bundle)"
 msgstr "日本語Slide (BXシリーズ)"
+
+#: lib/layouts/cas-common.inc:54
+#, fuzzy
+msgid "Title options"
+msgstr "様式オプション"
+
+#: lib/layouts/cas-common.inc:55
+msgid ""
+"Key-value options, e.g. mode=title (default)|alt|sub|trans|transsub|ascii. "
+"Also accepts: size, shape, weight, color, before, after, align."
+msgstr ""
+
+#: lib/layouts/cas-common.inc:68
+#, fuzzy
+msgid "Alt Title"
+msgstr "部見出し"
+
+#: lib/layouts/cas-common.inc:75
+#, fuzzy
+msgid "Alt Title:"
+msgstr "表題："
+
+#: lib/layouts/cas-common.inc:91
+#, fuzzy
+msgid "Subtitle:"
+msgstr "副題"
+
+#: lib/layouts/cas-common.inc:103
+#, fuzzy
+msgid "Translated Title"
+msgstr "表題短縮形"
+
+#: lib/layouts/cas-common.inc:106
+#, fuzzy
+msgid "Trans. Title:"
+msgstr "平文表題："
+
+#: lib/layouts/cas-common.inc:118
+#, fuzzy
+msgid "Translated Subtitle"
+msgstr "フレーム小見出し"
+
+#: lib/layouts/cas-common.inc:121
+#, fuzzy
+msgid "Trans. Subtitle:"
+msgstr "フレーム小見出し"
+
+#: lib/layouts/cas-common.inc:133
+#, fuzzy
+msgid "ASCII Title"
+msgstr "表題文"
+
+#: lib/layouts/cas-common.inc:136
+#, fuzzy
+msgid "ASCII Title:"
+msgstr "目次表題："
+
+#: lib/layouts/cas-common.inc:150 lib/layouts/cas-common.inc:163
+#, fuzzy
+msgid "Title Note Mark"
+msgstr "表題註釈マーク"
+
+#: lib/layouts/cas-common.inc:156
+#, fuzzy
+msgid "List of title note marks"
+msgstr "表題註釈マーク"
+
+#: lib/layouts/cas-common.inc:157
+msgid "Comma-separated integers IDs of Title Notes, e.g. 1,2"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:181
+#, fuzzy
+msgid "Title Note"
+msgstr "表題註釈"
+
+#: lib/layouts/cas-common.inc:188 lib/layouts/cas-common.inc:311
+#, fuzzy
+msgid "Note Label"
+msgstr "註釈ラベル"
+
+#: lib/layouts/cas-common.inc:189
+msgid ""
+"Label key for this title footnote (e.g. t1, t2, t3), referenced via the "
+"Title Note Mark inset in the title"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:197
+#, fuzzy
+msgid "Title Note:"
+msgstr "表題註釈："
+
+#: lib/layouts/cas-common.inc:221
+msgid "Affil. ref(s)"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:222
+msgid ""
+"Comma-separated label(s) of affiliated address(es) as defined with Address "
+"or Affiliation (e.g. a1,a2)"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:226
+#, fuzzy
+msgid "Author options"
+msgstr "著者オプション"
+
+#: lib/layouts/cas-common.inc:227
+msgid ""
+"Key-value options (comma-separated):\\n  orcid=<id>\\n  degree=<title>\\n  "
+"role=<role>\\n  prefix=<prefix>\\n  suffix=<suffix>\\n  style=chinese\\n  "
+"deceased=true|false\\n  collab=true|false\\n  type=editor|collab|anon\\n  "
+"twitter=handle\\n  facebook=id\\n  linkedin=id\\n  gplus=id"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:247
+#, fuzzy
+msgid "Author Note Mark"
+msgstr "著者マーク"
+
+#: lib/layouts/cas-common.inc:255
+#, fuzzy
+msgid "Author note marks"
+msgstr "著者マーク"
+
+#: lib/layouts/cas-common.inc:256
+msgid "Integers IDs of Author Notes, e.g. 1 or 1,2"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:266
+#, fuzzy
+msgid "Author Note Mark:"
+msgstr "著者註釈："
+
+#: lib/layouts/cas-common.inc:276
+#, fuzzy
+msgid "Corresponding Author Mark"
+msgstr "責任著者"
+
+#: lib/layouts/cas-common.inc:284
+#, fuzzy
+msgid "Corresponding author mark"
+msgstr "責任著者"
+
+#: lib/layouts/cas-common.inc:285
+#, fuzzy
+msgid "Integer IDs of Corresponding Author, e.g. 1"
+msgstr "責任著者"
+
+#: lib/layouts/cas-common.inc:295
+#, fuzzy
+msgid "Cor. Author Mark:"
+msgstr "共著者マーク"
+
+#: lib/layouts/cas-common.inc:304
+#, fuzzy
+msgid "Author Note"
+msgstr "著者註釈："
+
+#: lib/layouts/cas-common.inc:312
+msgid ""
+"Label key for this author footnote (e.g. fn1, fn2); reference it with the "
+"Author Note Mark inset inside Author"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:332
+#, fuzzy
+msgid "Corresponding Author:"
+msgstr "責任著者"
+
+#: lib/layouts/cas-common.inc:341
+#, fuzzy
+msgid "Non-Numbered Note"
+msgstr "箇条書き(連番)"
+
+#: lib/layouts/cas-common.inc:373 lib/layouts/econsocart.layout:386
+#: lib/layouts/elsarticle.layout:229
+msgid "Address Label"
+msgstr "住所ラベル"
+
+#: lib/layouts/cas-common.inc:374
+#, fuzzy
+msgid "Label key for this address (must match the affil. refs given in Author)"
+msgstr "このアドレスを著者に紐付けるためのラベル"
+
+#: lib/layouts/cas-common.inc:378
+#, fuzzy
+msgid "Address options"
+msgstr "住所オプション"
+
+#: lib/layouts/cas-common.inc:379
+msgid ""
+"Options:\\n  type=regular (default)|alt|addl|custom\\n  name=Custom Type "
+"Name\\n  foot=true (place in page footnote instead of address block)"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:408
+#, fuzzy
+msgid "Affiliation Label"
+msgstr "所属キー"
+
+#: lib/layouts/cas-common.inc:409
+msgid ""
+"Label key for this affiliation (must match the affil. refs given in Author)"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:416
+#, fuzzy
+msgid "Affiliation options"
+msgstr "所属(なし)"
+
+#: lib/layouts/cas-common.inc:417
+msgid ""
+"Key-value options (comma-separated):\\n  organization={University}, "
+"addressline={Street No.}, postcode={Postcode}, postcodesep={}, city={City}, "
+"country={Country}"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:436 lib/layouts/elsart.layout:178
+#: lib/layouts/lettre.layout:453 lib/layouts/llncs.layout:254
+#: lib/layouts/moderncv.layout:220
+msgid "Email:"
+msgstr "電子メール："
+
+#: lib/layouts/cas-common.inc:439
+msgid "Leave empty for an email address, or enter 'url' for a URL"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:454
+#, fuzzy
+msgid "Short Authors"
+msgstr "著者短縮形"
+
+#: lib/layouts/cas-common.inc:464
+#, fuzzy
+msgid "Short Authors:"
+msgstr "著者短縮形"
+
+#: lib/layouts/cas-common.inc:478 lib/layouts/jss.layout:129
+msgid "Short Title:"
+msgstr "見出し短縮形："
+
+#: lib/layouts/cas-common.inc:535
+#, fuzzy
+msgid "Keywords header"
+msgstr "キーワード："
+
+#: lib/layouts/cas-common.inc:536
+msgid "Override the default 'Keywords' header text (default: Keywords)"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:550
+#, fuzzy
+msgid "MSC Codes"
+msgstr "コード"
+
+#: lib/layouts/cas-common.inc:560
+msgid "MSC:"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:562
+#, fuzzy
+msgid "Year"
+msgstr "年"
+
+#: lib/layouts/cas-common.inc:563
+msgid "MSC year edition, e.g. 2010 or 2020"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:573
+#, fuzzy
+msgid "JEL Codes"
+msgstr "コード"
+
+#: lib/layouts/cas-common.inc:581
+#, fuzzy
+msgid "PACS Codes"
+msgstr "郵便番号"
+
+#: lib/layouts/cas-common.inc:584
+#, fuzzy
+msgid "PACS:"
+msgstr "PACS"
+
+#: lib/layouts/cas-common.inc:632 lib/layouts/cas-common.inc:643
+#, fuzzy
+msgid "Highlights"
+msgstr "ハイライト："
+
+#: lib/layouts/cas-common.inc:646 lib/layouts/cas-common.inc:664
+#: lib/layouts/sectionbox.module:28 lib/layouts/todonotes.module:47
+msgid "Heading"
+msgstr "見出し"
+
+#: lib/layouts/cas-common.inc:647
+msgid "Override the default 'Highlights' heading"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:657 lib/layouts/cas-common.inc:661
+#, fuzzy
+msgid "Graphical Abstract"
+msgstr "グラフィック目次項目"
+
+#: lib/layouts/cas-common.inc:665
+msgid "Override the default 'Graphical Abstract' heading"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:677
+msgid "CRediT Role"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:687
+msgid "CRediT Role:"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:697
+#, fuzzy
+msgid "Print Credits"
+msgstr "著作者"
+
+#: lib/layouts/cas-common.inc:706
+#, fuzzy
+msgid "Print CRediT Contributions"
+msgstr "寄稿者一覧"
+
+#: lib/layouts/cas-common.inc:726
+#, fuzzy
+msgid "Photo file"
+msgstr "写真"
+
+#: lib/layouts/cas-common.inc:727
+msgid "Path to author photo image file (leave empty for text-only biography)"
+msgstr ""
+
+#: lib/layouts/cas-common.inc:732
+#, fuzzy
+msgid "Author name printed in bold before the biography text"
+msgstr "最初の文献項目の前に置かれるLaTeXコード"
+
+#: lib/layouts/cas-common.inc:790
+#, fuzzy
+msgid "Table Options"
+msgstr "表キャプション"
+
+#: lib/layouts/cas-common.inc:791
+#, fuzzy
+msgid "Table Options|O"
+msgstr "表キャプション"
+
+#: lib/layouts/cas-common.inc:793
+#, fuzzy
+msgid "Additional table options"
+msgstr "LaTeX追加オプション"
+
+#: lib/layouts/cas-common.inc:804
+#, fuzzy
+msgid "Mini template for this list (see CAS manual for details)"
+msgstr "この一覧の小ひな型(mini template：詳細はbeamer説明書を参照のこと)"
+
+#: lib/layouts/cas-dc.layout:3 lib/examples/Articles:0
+#, fuzzy
+msgid "Elsevier CAS (Double Column)"
+msgstr "Elsevier (廃版)"
+
+#: lib/layouts/cas-sc.layout:3 lib/examples/Articles:0
+msgid "Elsevier CAS (Single Column)"
+msgstr ""
 
 #: lib/layouts/chess.layout:3 lib/examples/Articles:0
 msgid "Chess"
@@ -12830,10 +13221,6 @@ msgstr "問"
 msgid "Legend"
 msgstr "凡例"
 
-#: lib/layouts/econsocart.layout:386 lib/layouts/elsarticle.layout:229
-msgid "Address Label"
-msgstr "住所ラベル"
-
 #: lib/layouts/econsocart.layout:387
 msgid "Label to be used to relate an author and his/her address"
 msgstr "著者とアドレスを紐付けるラベルです"
@@ -13019,11 +13406,6 @@ msgstr "著者の住所"
 #: lib/layouts/revtex4.layout:230
 msgid "Author Email"
 msgstr "著者電子メール"
-
-#: lib/layouts/elsart.layout:178 lib/layouts/lettre.layout:453
-#: lib/layouts/llncs.layout:254 lib/layouts/moderncv.layout:220
-msgid "Email:"
-msgstr "電子メール："
 
 #: lib/layouts/elsart.layout:194 lib/layouts/revtex4-x.inc:149
 #: lib/layouts/revtex4.layout:255
@@ -15535,10 +15917,6 @@ msgstr "平文表題"
 #: lib/layouts/jss.layout:123
 msgid "Plain Title:"
 msgstr "平文表題："
-
-#: lib/layouts/jss.layout:129
-msgid "Short Title:"
-msgstr "見出し短縮形："
 
 #: lib/layouts/jss.layout:132
 msgid "Plain Author"
@@ -18239,10 +18617,6 @@ msgstr "節ボックス幅(S)|S"
 #: lib/layouts/sectionbox.module:24
 msgid "Width of the section Box"
 msgstr "節ボックスの幅"
-
-#: lib/layouts/sectionbox.module:28 lib/layouts/todonotes.module:47
-msgid "Heading"
-msgstr "見出し"
 
 #: lib/layouts/sectionbox.module:29
 msgid "Section Box Heading"
@@ -32660,7 +33034,7 @@ msgstr ""
 msgid "LyX attempted to close a document that had unsaved changes!\n"
 msgstr "LyXは，未保存の変更がある文書を閉じようとしました！\n"
 
-#: src/Buffer.cpp:581 src/Buffer.cpp:1726
+#: src/Buffer.cpp:581 src/Buffer.cpp:1736
 msgid "Save failed! Document is lost."
 msgstr "保存に失敗しました！文書は失われました．"
 
@@ -32690,11 +33064,11 @@ msgstr "\\begin_headerがありません"
 msgid "\\begin_document is missing"
 msgstr "\\begin_documentがありません"
 
-#: src/Buffer.cpp:1076 src/Buffer.cpp:3180
+#: src/Buffer.cpp:1076 src/Buffer.cpp:3190
 msgid "Changes not shown in LaTeX output"
 msgstr "変更箇所はLaTeXの出力に表示されません"
 
-#: src/Buffer.cpp:1077 src/Buffer.cpp:3181
+#: src/Buffer.cpp:1077 src/Buffer.cpp:3191
 msgid ""
 "Changes will not be highlighted in LaTeX output, because xcolor and ulem are "
 "not installed.\n"
@@ -32771,11 +33145,11 @@ msgstr ""
 "%1$s は違うバージョンのLyXファイルですが，変換スクリプトlyx2lyxが見つかりませ"
 "んでした．"
 
-#: src/Buffer.cpp:1418 src/Buffer.cpp:1425
+#: src/Buffer.cpp:1428 src/Buffer.cpp:1435
 msgid "Conversion script failed"
 msgstr "変換スクリプトが失敗しました"
 
-#: src/Buffer.cpp:1419
+#: src/Buffer.cpp:1429
 #, c-format
 msgid ""
 "%1$s is from an older version of LyX and the lyx2lyx script failed to "
@@ -32783,7 +33157,7 @@ msgid ""
 msgstr ""
 "%1$s は旧版のLyXで作成されており，スクリプトlyx2lyxは変換に失敗 しました．"
 
-#: src/Buffer.cpp:1426
+#: src/Buffer.cpp:1436
 #, c-format
 msgid ""
 "%1$s is from a newer version of LyX and the lyx2lyx script failed to convert "
@@ -32791,16 +33165,16 @@ msgid ""
 msgstr ""
 "%1$s は新版のLyXファイルなので，スクリプトlyx2lyxが変換に失敗しました．"
 
-#: src/Buffer.cpp:1505 src/Buffer.cpp:4896 src/Buffer.cpp:5005
+#: src/Buffer.cpp:1515 src/Buffer.cpp:4906 src/Buffer.cpp:5015
 msgid "File is read-only"
 msgstr "ファイルが読込専用です"
 
-#: src/Buffer.cpp:1506
+#: src/Buffer.cpp:1516
 #, c-format
 msgid "The file %1$s cannot be written because it is marked as read-only."
 msgstr "ファイル「%1$s」は，読み込み専用のため書き込むことができません．"
 
-#: src/Buffer.cpp:1515
+#: src/Buffer.cpp:1525
 #, c-format
 msgid ""
 "Document %1$s has been externally modified. Are you sure you want to "
@@ -32809,21 +33183,21 @@ msgstr ""
 "文書 %1$s は他のプログラムによって修正されています．本当にこのファイルに上書"
 "きしますか？"
 
-#: src/Buffer.cpp:1517
+#: src/Buffer.cpp:1527
 msgid "Overwrite modified file?"
 msgstr "修正されているファイルに上書きしますか？"
 
-#: src/Buffer.cpp:1518 src/Exporter.cpp:50
+#: src/Buffer.cpp:1528 src/Exporter.cpp:50
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
 #: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
 msgid "&Overwrite"
 msgstr "上書き(&O)"
 
-#: src/Buffer.cpp:1583
+#: src/Buffer.cpp:1593
 msgid "Backup failure"
 msgstr "バックアップ失敗"
 
-#: src/Buffer.cpp:1584
+#: src/Buffer.cpp:1594
 #, c-format
 msgid ""
 "Cannot create backup file %1$s.\n"
@@ -32832,11 +33206,11 @@ msgstr ""
 "バックアップファイル %1$s を生成することができません．\n"
 "ディレクトリが存在して書込可能になっていることを確認してください．"
 
-#: src/Buffer.cpp:1619 src/Buffer.cpp:1630
+#: src/Buffer.cpp:1629 src/Buffer.cpp:1640
 msgid "Write failure"
 msgstr "書き込みに失敗"
 
-#: src/Buffer.cpp:1620
+#: src/Buffer.cpp:1630
 #, c-format
 msgid ""
 "The file has successfully been saved as:\n"
@@ -32854,7 +33228,7 @@ msgstr ""
 " %3$s\n"
 "にバックアップされています"
 
-#: src/Buffer.cpp:1631
+#: src/Buffer.cpp:1641
 #, c-format
 msgid ""
 "Cannot move saved file to:\n"
@@ -32867,42 +33241,42 @@ msgstr ""
 "しかしこのファイルは %2$s\n"
 "として無事保存されています．"
 
-#: src/Buffer.cpp:1647
+#: src/Buffer.cpp:1657
 #, c-format
 msgid "Saving document %1$s..."
 msgstr "文書を保存中です：%1$s..."
 
-#: src/Buffer.cpp:1662
+#: src/Buffer.cpp:1672
 msgid " could not write file!"
 msgstr " はファイルを書き込めませんでした！"
 
-#: src/Buffer.cpp:1670
+#: src/Buffer.cpp:1680
 msgid " done."
 msgstr "終わりました．"
 
-#: src/Buffer.cpp:1685
+#: src/Buffer.cpp:1695
 #, c-format
 msgid "LyX: Attempting to save document %1$s\n"
 msgstr "LyX：文書「%1$s」を保存しようとしています\n"
 
-#: src/Buffer.cpp:1695 src/Buffer.cpp:1708 src/Buffer.cpp:1722
+#: src/Buffer.cpp:1705 src/Buffer.cpp:1718 src/Buffer.cpp:1732
 #, c-format
 msgid "Saved to %1$s. Phew.\n"
 msgstr "%1$sに保存しました．ひゅぅ．\n"
 
-#: src/Buffer.cpp:1698
+#: src/Buffer.cpp:1708
 msgid "Save failed! Trying again...\n"
 msgstr "保存に失敗しました！再度試みています...\n"
 
-#: src/Buffer.cpp:1712
+#: src/Buffer.cpp:1722
 msgid "Save failed! Trying yet again...\n"
 msgstr "保存に失敗しました！また再度試みています...\n"
 
-#: src/Buffer.cpp:1808
+#: src/Buffer.cpp:1818
 msgid "Iconv software exception Detected"
 msgstr "Iconvソフトウェアで例外エラーが検出されました"
 
-#: src/Buffer.cpp:1809
+#: src/Buffer.cpp:1819
 #, c-format
 msgid ""
 "Please verify that the `iconv' support software is properly installed and "
@@ -32913,12 +33287,12 @@ msgstr ""
 "コード(%1$s)をサポートしていることを確認してください．あるいは，文書→設定→言"
 "語で文字コードを変更してください．"
 
-#: src/Buffer.cpp:1841
+#: src/Buffer.cpp:1851
 #, c-format
 msgid "Uncodable character '%1$s' (code point %2$s)"
 msgstr "「%1$s」はエンコードできません(コードポイント%2$s)．"
 
-#: src/Buffer.cpp:1844
+#: src/Buffer.cpp:1854
 msgid ""
 "Some characters of your document are not representable in specific verbatim "
 "contexts.\n"
@@ -32927,14 +33301,14 @@ msgstr ""
 "お使いの文書には，特定の原文儘の環境では表記できない文字が含まれています．\n"
 "文書文字コードをutf8に変更すると解決するかもしれません．"
 
-#: src/Buffer.cpp:1849
+#: src/Buffer.cpp:1859
 #, c-format
 msgid "Could not find LaTeX command for character '%1$s' (code point %2$s)"
 msgstr ""
 "文字「%1$s」を表すLaTeXコマンドを見つけることができませんでした(コードポイン"
 "ト%2$s)"
 
-#: src/Buffer.cpp:1852
+#: src/Buffer.cpp:1862
 msgid ""
 "Some characters of your document are probably not representable in the "
 "chosen encoding.\n"
@@ -32944,19 +33318,19 @@ msgstr ""
 "す．\n"
 "文書文字コードをutf8に変更すると解決するかもしれません．"
 
-#: src/Buffer.cpp:1860
+#: src/Buffer.cpp:1870
 msgid "iconv conversion failed"
 msgstr "iconvが変換に失敗しました"
 
-#: src/Buffer.cpp:1865
+#: src/Buffer.cpp:1875
 msgid "conversion failed"
 msgstr "変換に失敗しました"
 
-#: src/Buffer.cpp:1980 src/insets/InsetGraphics.cpp:920
+#: src/Buffer.cpp:1990 src/insets/InsetGraphics.cpp:920
 msgid "Uncodable character in file path"
 msgstr "ファイルパスにコード化できない文字があります"
 
-#: src/Buffer.cpp:1982
+#: src/Buffer.cpp:1992
 #, c-format
 msgid ""
 "The path of your document\n"
@@ -32979,31 +33353,31 @@ msgstr ""
 "問題が生じる場合には，(utf8などの)適切な文書文字コードを用いるか，ファイルパ"
 "ス名を変更してください．"
 
-#: src/Buffer.cpp:2073
+#: src/Buffer.cpp:2083
 #, c-format
 msgid "The languages %1$s are only supported by Babel."
 msgstr "言語「%1$s」はBabelでのみサポートされています．"
 
-#: src/Buffer.cpp:2074
+#: src/Buffer.cpp:2084
 #, c-format
 msgid "The language %1$s is only supported by Babel."
 msgstr "言語「%1$s」はBabelでのみサポートされています．"
 
-#: src/Buffer.cpp:2084
+#: src/Buffer.cpp:2094
 #, c-format
 msgid "The languages %1$s are only supported by Polyglossia."
 msgstr "言語「%1$s」はPolyglossiaでのみサポートされています．"
 
-#: src/Buffer.cpp:2085
+#: src/Buffer.cpp:2095
 #, c-format
 msgid "The language %1$s is only supported by Polyglossia."
 msgstr "言語「%1$s」はPolyglossiaでのみサポートされています．"
 
-#: src/Buffer.cpp:2091
+#: src/Buffer.cpp:2101
 msgid "Incompatible Languages!"
 msgstr "互換性のない言語です！"
 
-#: src/Buffer.cpp:2093
+#: src/Buffer.cpp:2103
 #, c-format
 msgid ""
 "You cannot use the following languages together in one LaTeX document "
@@ -33014,28 +33388,28 @@ msgstr ""
 "使用することはできません．\\n\n"
 "%1$s%2$s"
 
-#: src/Buffer.cpp:2414
+#: src/Buffer.cpp:2424
 msgid "Running chktex..."
 msgstr "chktexを実行しています..."
 
-#: src/Buffer.cpp:2433
+#: src/Buffer.cpp:2443
 msgid "chktex failure"
 msgstr "chktexに失敗"
 
-#: src/Buffer.cpp:2434
+#: src/Buffer.cpp:2444
 msgid "Could not run chktex successfully."
 msgstr "Chktexをうまく実行することができませんでした．"
 
-#: src/Buffer.cpp:2858
+#: src/Buffer.cpp:2868
 #, c-format
 msgid "Don't know how to export to format: %1$s"
 msgstr "%1$s形式に書き出す方法を知りません"
 
-#: src/Buffer.cpp:2937
+#: src/Buffer.cpp:2947
 msgid "Branch state changes in master document"
 msgstr "親文書の派生枝の状態が変更されました"
 
-#: src/Buffer.cpp:2938
+#: src/Buffer.cpp:2948
 #, c-format
 msgid ""
 "The state of the branch '%1$s' was changed in the master file. Please make "
@@ -33044,31 +33418,31 @@ msgstr ""
 "派生枝「%1$s」の状態が，親ファイルで変更されました．親ファイルの保存を必ず行"
 "なってください．"
 
-#: src/Buffer.cpp:3007
+#: src/Buffer.cpp:3017
 #, c-format
 msgid "Error exporting to format: %1$s."
 msgstr "%1$s形式への書き出し時にエラーが起こりました．"
 
-#: src/Buffer.cpp:3016
+#: src/Buffer.cpp:3026
 msgid "Error generating literate programming code."
 msgstr "文芸的プログラミングコードを生成するのに失敗しました．"
 
-#: src/Buffer.cpp:3105
+#: src/Buffer.cpp:3115
 #, c-format
 msgid "Branch \"%1$s\" already exists."
 msgstr "派生枝「%1$s」は既に存在しています．"
 
-#: src/Buffer.cpp:3162
+#: src/Buffer.cpp:3172
 msgid "Error viewing the output file."
 msgstr "出力ファイルの閲覧時にエラーが発生しました．"
 
-#: src/Buffer.cpp:3527 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3537 src/frontends/qt/GuiView.cpp:3114
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
 msgstr "無効なファイル名"
 
-#: src/Buffer.cpp:3528 src/insets/ExternalSupport.cpp:401
+#: src/Buffer.cpp:3538 src/insets/ExternalSupport.cpp:401
 #: src/insets/InsetGraphics.cpp:695 src/insets/InsetInclude.cpp:609
 msgid ""
 "The following filename will cause troubles when running the exported file "
@@ -33077,12 +33451,12 @@ msgstr ""
 "以下のファイル名は，書き出したファイルをLaTeXにかけるときに問題を引き起こす "
 "能性があります："
 
-#: src/Buffer.cpp:3533 src/insets/ExternalSupport.cpp:406
+#: src/Buffer.cpp:3543 src/insets/ExternalSupport.cpp:406
 #: src/insets/InsetGraphics.cpp:702 src/insets/InsetInclude.cpp:613
 msgid "Problematic filename for DVI"
 msgstr "DVIで問題を引き起こすファイル名"
 
-#: src/Buffer.cpp:3534 src/insets/ExternalSupport.cpp:407
+#: src/Buffer.cpp:3544 src/insets/ExternalSupport.cpp:407
 #: src/insets/InsetGraphics.cpp:703 src/insets/InsetInclude.cpp:614
 msgid ""
 "The following filename can cause troubles when running the exported file "
@@ -33091,11 +33465,11 @@ msgstr ""
 "以下のファイル名は，書き出したファイルをLaTeXにかけ，DVI出力を開く際に問題を"
 "引き起こします："
 
-#: src/Buffer.cpp:3573 src/insets/InsetBibtex.cpp:349
+#: src/Buffer.cpp:3583 src/insets/InsetBibtex.cpp:349
 msgid "Export Warning!"
 msgstr "書き出しに関する警告！"
 
-#: src/Buffer.cpp:3574
+#: src/Buffer.cpp:3584
 msgid ""
 "There are spaces in the paths to your BibTeX databases.\n"
 "BibTeX will be unable to find them."
@@ -33103,56 +33477,56 @@ msgstr ""
 "BibTeX データベースへのパスに空白が含まれていますので，\n"
 "BibTeX はデータベースを見付けることができません．"
 
-#: src/Buffer.cpp:4251
+#: src/Buffer.cpp:4261
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "段落%1$dのソースコードをプレビューする"
 
-#: src/Buffer.cpp:4256
+#: src/Buffer.cpp:4266
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "段落%1$sから%2$sまでのソースコードをプレビューする"
 
-#: src/Buffer.cpp:4314
+#: src/Buffer.cpp:4324
 msgid "Preview source code"
 msgstr "ソースコードをプレビューする"
 
-#: src/Buffer.cpp:4316
+#: src/Buffer.cpp:4326
 msgid "Preview preamble"
 msgstr "プリアンブルをプレビューする"
 
-#: src/Buffer.cpp:4318
+#: src/Buffer.cpp:4328
 msgid "Preview body"
 msgstr "本文をプレビューする"
 
-#: src/Buffer.cpp:4334
+#: src/Buffer.cpp:4344
 msgid "Plain text does not have a preamble."
 msgstr "平文にはプリアンブルがありません．"
 
-#: src/Buffer.cpp:4478
+#: src/Buffer.cpp:4488
 msgid "Autosaving current document..."
 msgstr "現在の文書を自動保存しています..."
 
-#: src/Buffer.cpp:4608
+#: src/Buffer.cpp:4618
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "%1$sというフォーマットを書き出すのに必要な情報がありません．"
 
-#: src/Buffer.cpp:4612
+#: src/Buffer.cpp:4622
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 "ヒント：TeXフォント以外を使うか入力文字コードを「%1$s」に設定してください"
 
-#: src/Buffer.cpp:4614
+#: src/Buffer.cpp:4624
 msgid "Couldn't export file"
 msgstr "ファイルを書き出すことができませんでした"
 
-#: src/Buffer.cpp:4682 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4692 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "ファイル名エラー"
 
-#: src/Buffer.cpp:4683
+#: src/Buffer.cpp:4693
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -33165,21 +33539,21 @@ msgstr ""
 "へのディレクトリパスには空白が含まれていますが，お使いのTeX頒布はこれを許容し"
 "ません．ファイルを空白が含まれていないディレクトリに保存してください．"
 
-#: src/Buffer.cpp:4773 src/Buffer.cpp:4803 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4783 src/Buffer.cpp:4813 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "文書の書き出しは取り消されました．"
 
-#: src/Buffer.cpp:4806
+#: src/Buffer.cpp:4816
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "文書は%1$sとしてファイル「%2$s」に書き出されました．"
 
-#: src/Buffer.cpp:4813
+#: src/Buffer.cpp:4823
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "文書は%1$sとして書き出されました"
 
-#: src/Buffer.cpp:4882
+#: src/Buffer.cpp:4892
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -33190,23 +33564,23 @@ msgstr ""
 "\n"
 "緊急保存ファイルから復旧しますか？"
 
-#: src/Buffer.cpp:4885
+#: src/Buffer.cpp:4895
 msgid "Load emergency save?"
 msgstr "緊急保存ファイルを読みこみますか？"
 
-#: src/Buffer.cpp:4886
+#: src/Buffer.cpp:4896
 msgid "&Recover"
 msgstr "復旧(&R)"
 
-#: src/Buffer.cpp:4886
+#: src/Buffer.cpp:4896
 msgid "&Load Original"
 msgstr "オリジナルを読み込む(&L)"
 
-#: src/Buffer.cpp:4886
+#: src/Buffer.cpp:4896
 msgid "&Only show difference"
 msgstr "差異のみ表示(&O)"
 
-#: src/Buffer.cpp:4897
+#: src/Buffer.cpp:4907
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -33216,15 +33590,15 @@ msgstr ""
 "込み専用に設定されています．この文書を別のファイルにかならず保存してくださ"
 "い．"
 
-#: src/Buffer.cpp:4904
+#: src/Buffer.cpp:4914
 msgid "Document was successfully recovered."
 msgstr "文書を無事に復旧しました．"
 
-#: src/Buffer.cpp:4906
+#: src/Buffer.cpp:4916
 msgid "Document was NOT successfully recovered."
 msgstr "文書を無事に復旧することができませんでした．"
 
-#: src/Buffer.cpp:4907
+#: src/Buffer.cpp:4917
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -33233,31 +33607,31 @@ msgstr ""
 "緊急保存ファイルを直ちに削除しますか？\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4911 src/Buffer.cpp:4923
+#: src/Buffer.cpp:4921 src/Buffer.cpp:4933
 msgid "Delete emergency file?"
 msgstr "緊急保存ファイルを削除しますか？"
 
-#: src/Buffer.cpp:4912 src/Buffer.cpp:4925
+#: src/Buffer.cpp:4922 src/Buffer.cpp:4935
 msgid "&Keep"
 msgstr "保持(&K)"
 
-#: src/Buffer.cpp:4916
+#: src/Buffer.cpp:4926
 msgid "Emergency file deleted"
 msgstr "緊急保存ファイルを削除しました"
 
-#: src/Buffer.cpp:4917
+#: src/Buffer.cpp:4927
 msgid "Do not forget to save your file now!"
 msgstr "すぐにファイルを保存するようにしてください！"
 
-#: src/Buffer.cpp:4924
+#: src/Buffer.cpp:4934
 msgid "Remove emergency file now?"
 msgstr "緊急保存ファイルを読みこみますか？"
 
-#: src/Buffer.cpp:4947
+#: src/Buffer.cpp:4957
 msgid "Can't rename emergency file!"
 msgstr "緊急保存ファイルを改名することができません！"
 
-#: src/Buffer.cpp:4948
+#: src/Buffer.cpp:4958
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -33267,11 +33641,11 @@ msgstr ""
 "行ってください．あるいは，次回このファイルを読み込もうとしたときに，もう一度"
 "同じことを訊かれますので，その時に上書きすることもできます．"
 
-#: src/Buffer.cpp:4953
+#: src/Buffer.cpp:4963
 msgid "Emergency File Renamed"
 msgstr "緊急保存ファイルが改名されました"
 
-#: src/Buffer.cpp:4954
+#: src/Buffer.cpp:4964
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -33280,7 +33654,7 @@ msgstr ""
 "緊急保存ファイルは\n"
 "%1$sに名称変更されました．"
 
-#: src/Buffer.cpp:4993
+#: src/Buffer.cpp:5003
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -33291,19 +33665,19 @@ msgstr ""
 "\n"
 "代わりにバックアップファイルを読み込みますか？"
 
-#: src/Buffer.cpp:4995
+#: src/Buffer.cpp:5005
 msgid "Load backup?"
 msgstr "バックアップを読み込みますか？"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:5006
 msgid "&Load backup"
 msgstr "バックアップを読み込む(&L)"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:5006
 msgid "Load &original"
 msgstr "オリジナルを読み込む(&O)"
 
-#: src/Buffer.cpp:5006
+#: src/Buffer.cpp:5016
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -33313,25 +33687,25 @@ msgstr ""
 "読み込み専用に設定されています．文書を別のファイルにかならず保存してくださ"
 "い．"
 
-#: src/Buffer.cpp:5398
+#: src/Buffer.cpp:5408
 msgid "Senseless!!! "
 msgstr "意味を成しません！！！ "
 
-#: src/Buffer.cpp:5622
+#: src/Buffer.cpp:5632
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "文書%1$sを再読み込みしました．"
 
-#: src/Buffer.cpp:5625
+#: src/Buffer.cpp:5635
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "文書%1$sの再読み込みができません．"
 
-#: src/Buffer.cpp:5798
+#: src/Buffer.cpp:5808
 msgid "File deleted from disk"
 msgstr "ファイルがディスクから削除されました"
 
-#: src/Buffer.cpp:5799
+#: src/Buffer.cpp:5809
 #, c-format
 msgid ""
 "The file\n"
@@ -33449,8 +33823,8 @@ msgstr ""
 msgid "Document class not available"
 msgstr "文書クラスが利用不能です"
 
-#: src/BufferParams.cpp:2143 src/BufferParams.cpp:2304
-#: src/BufferParams.cpp:2863 src/Encoding.cpp:264 src/Paragraph.cpp:3214
+#: src/BufferParams.cpp:2153 src/BufferParams.cpp:2314
+#: src/BufferParams.cpp:2873 src/Encoding.cpp:264 src/Paragraph.cpp:3214
 #: src/frontends/qt/LaTeXHighlighter.cpp:178
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
@@ -33460,8 +33834,8 @@ msgstr "文書クラスが利用不能です"
 msgid "LyX Warning: "
 msgstr "LyX警告："
 
-#: src/BufferParams.cpp:2144 src/BufferParams.cpp:2305
-#: src/BufferParams.cpp:2864 src/Encoding.cpp:265 src/Paragraph.cpp:3215
+#: src/BufferParams.cpp:2154 src/BufferParams.cpp:2315
+#: src/BufferParams.cpp:2874 src/Encoding.cpp:265 src/Paragraph.cpp:3215
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
@@ -33470,11 +33844,11 @@ msgstr "LyX警告："
 msgid "uncodable character"
 msgstr "コード化できない文字"
 
-#: src/BufferParams.cpp:2157
+#: src/BufferParams.cpp:2167
 msgid "Uncodable character in document metadata"
 msgstr "文書メタデータにコード化できない文字があります"
 
-#: src/BufferParams.cpp:2159
+#: src/BufferParams.cpp:2169
 #, c-format
 msgid ""
 "The metadata of your document contains glyphs that are unknown in the "
@@ -33493,11 +33867,11 @@ msgstr ""
 "(utf8など)適切な文書文字コードを選択するか，\n"
 "メタデータを適切に変更してください．"
 
-#: src/BufferParams.cpp:2318
+#: src/BufferParams.cpp:2328
 msgid "Uncodable character in class options"
 msgstr "クラスオプションにコード化できない文字があります"
 
-#: src/BufferParams.cpp:2320
+#: src/BufferParams.cpp:2330
 #, c-format
 msgid ""
 "The class options of your document contain glyphs that are unknown in the "
@@ -33516,7 +33890,7 @@ msgstr ""
 "適切な文書文字コード(utf8など)を選択するか，\n"
 "クラスオプションを適切に変更してください．"
 
-#: src/BufferParams.cpp:2829
+#: src/BufferParams.cpp:2839
 #, c-format
 msgid ""
 "A layout definition sets the catcode of '@' to 12 ('other') in a context "
@@ -33527,15 +33901,15 @@ msgstr ""
 "であるべきところ，12（「その他」）に設定しています．\n"
 "%1$s修正するか報告してください！"
 
-#: src/BufferParams.cpp:2833
+#: src/BufferParams.cpp:2843
 msgid "Catcode mismatch"
 msgstr "キャットコードの不一致"
 
-#: src/BufferParams.cpp:2877
+#: src/BufferParams.cpp:2887
 msgid "Uncodable character in user preamble"
 msgstr "ユーザープリアンブルにコード化できない文字があります"
 
-#: src/BufferParams.cpp:2879
+#: src/BufferParams.cpp:2889
 #, c-format
 msgid ""
 "The user preamble of your document contains glyphs that are unknown in the "
@@ -33554,7 +33928,7 @@ msgstr ""
 "(utf8など)適切な文書文字コードを選択するか，\n"
 "プリアンブルのコードを適切に変更してください．"
 
-#: src/BufferParams.cpp:3218
+#: src/BufferParams.cpp:3228
 #, c-format
 msgid ""
 "The layout file:\n"
@@ -33569,11 +33943,11 @@ msgstr ""
 "の既定テキストクラスを使用します．LyXは，正し\n"
 "い出力を行うことができないでしょう．"
 
-#: src/BufferParams.cpp:3224
+#: src/BufferParams.cpp:3234
 msgid "Document class not found"
 msgstr "文書クラスが見つかりません"
 
-#: src/BufferParams.cpp:3231
+#: src/BufferParams.cpp:3241
 #, c-format
 msgid ""
 "Due to some error in it, the layout file:\n"
@@ -33588,23 +33962,23 @@ msgstr ""
 "の既定テキストクラスを使用します．LyXは，正しい\n"
 "出力を行わないでしょう．"
 
-#: src/BufferParams.cpp:3237 src/BufferView.cpp:1551 src/BufferView.cpp:1583
+#: src/BufferParams.cpp:3247 src/BufferView.cpp:1551 src/BufferView.cpp:1583
 msgid "Could not load class"
 msgstr "クラスを読み込むことができませんでした"
 
-#: src/BufferParams.cpp:3283
+#: src/BufferParams.cpp:3293
 msgid "Error reading internal layout information"
 msgstr "内部レイアウト情報の読み込みエラーです"
 
-#: src/BufferParams.cpp:3284 src/TextClass.cpp:2033 src/TextClass.cpp:2066
+#: src/BufferParams.cpp:3294 src/TextClass.cpp:2033 src/TextClass.cpp:2066
 msgid "Read Error"
 msgstr "読み込みエラー"
 
-#: src/BufferParams.cpp:4474
+#: src/BufferParams.cpp:4484
 msgid "No bibliography processor found!"
 msgstr "書誌情報処理プログラムが定義されていません！"
 
-#: src/BufferParams.cpp:4476
+#: src/BufferParams.cpp:4486
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -33616,11 +33990,11 @@ msgstr ""
 "グラムも検出されません．書誌情報と文献参照は生成されません．\n"
 "インストールをし直してください！"
 
-#: src/BufferParams.cpp:4484
+#: src/BufferParams.cpp:4494
 msgid "Requested bibliography processor not found!"
 msgstr "要求された書誌情報処理プログラムが見当たりません！"
 
-#: src/BufferParams.cpp:4486
+#: src/BufferParams.cpp:4496
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -33633,6 +34007,15 @@ msgstr ""
 "して「%2$s」をオプションなしで使用します．これによって，書誌情報にエラーや望"
 "ましくない変化が生じる可能性があります．注意してチェックしてください！\n"
 "存在しない処理プログラムをインストールし直すことをおすすめします．"
+
+#: src/BufferParams.cpp:4527
+#, fuzzy
+msgid "Requested bibliography command rejected"
+msgstr "要求された書誌情報処理プログラムが見当たりません！"
+
+#: src/BufferParams.cpp:4528
+msgid "The bibliography processor command contains prohibited characters."
+msgstr ""
 
 #: src/BufferView.cpp:197
 msgid "No more insets"
@@ -34361,7 +34744,7 @@ msgstr ""
 msgid "Security Warning"
 msgstr "セキュリティ上の警告"
 
-#: src/Converter.cpp:345
+#: src/Converter.cpp:345 src/LaTeX.cpp:945
 #, c-format
 msgid ""
 "<p>The following LaTeX backend has been requested to allow execution of "
@@ -34402,7 +34785,7 @@ msgstr ""
 "るには，<b>設定→ファイル処理→変換子</b>を開いて，<b>セキュリティ→needauth変換"
 "子の使用を禁止する</b>のチェックを外してください．)</p>"
 
-#: src/Converter.cpp:373
+#: src/Converter.cpp:373 src/LaTeX.cpp:943
 msgid "A LaTeX backend requires your authorization"
 msgstr "LaTeXバックエンドがあなたの認証を必要としています"
 
@@ -34410,7 +34793,7 @@ msgstr "LaTeXバックエンドがあなたの認証を必要としています"
 msgid "An external converter requires your authorization"
 msgstr "外部変換子があなたの認証を必要としています"
 
-#: src/Converter.cpp:377
+#: src/Converter.cpp:377 src/LaTeX.cpp:952
 msgid ""
 "<p>Should LaTeX backends be allowed to run external programs?</p><p><b>Allow "
 "them only if you trust the origin/sender of the LyX document!</b></p>"
@@ -34426,7 +34809,7 @@ msgstr ""
 "<p>この変換子を実行しますか？</p><p><b>LyX文書の作成者/送付元を信用できる場合"
 "以外は実行しないでください！</b></p>"
 
-#: src/Converter.cpp:384
+#: src/Converter.cpp:384 src/LaTeX.cpp:960 src/LaTeX.cpp:966
 msgid "Do &not allow"
 msgstr "許可しない(&N)"
 
@@ -34434,7 +34817,7 @@ msgstr "許可しない(&N)"
 msgid "Do &not run"
 msgstr "実行しない(&N)"
 
-#: src/Converter.cpp:385
+#: src/Converter.cpp:385 src/LaTeX.cpp:960 src/LaTeX.cpp:966
 msgid "A&llow"
 msgstr "許可する(&L)"
 
@@ -34442,7 +34825,7 @@ msgstr "許可する(&L)"
 msgid "&Run"
 msgstr "実行する(&R)"
 
-#: src/Converter.cpp:387
+#: src/Converter.cpp:387 src/LaTeX.cpp:967
 msgid "&Always allow for this document"
 msgstr "この文書では常に許可する(&A)"
 
@@ -34450,11 +34833,11 @@ msgstr "この文書では常に許可する(&A)"
 msgid "&Always run for this document"
 msgstr "この文書では常に実行する(&A)"
 
-#: src/Converter.cpp:459 src/Converter.cpp:733 src/Converter.cpp:762
+#: src/Converter.cpp:459 src/Converter.cpp:764 src/Converter.cpp:793
 msgid "Converter killed"
 msgstr "変換子は停止されました"
 
-#: src/Converter.cpp:460 src/Converter.cpp:734 src/Converter.cpp:763
+#: src/Converter.cpp:460 src/Converter.cpp:765 src/Converter.cpp:794
 #, c-format
 msgid ""
 "The following converter was killed by the user.\n"
@@ -34463,8 +34846,8 @@ msgstr ""
 "下記の変換子はユーザーによって停止されました．\n"
 "%1$s\n"
 
-#: src/Converter.cpp:479 src/Converter.cpp:791 src/Converter.cpp:814
-#: src/Converter.cpp:856
+#: src/Converter.cpp:479 src/Converter.cpp:822 src/Converter.cpp:845
+#: src/Converter.cpp:887
 msgid "Cannot convert file"
 msgstr "ファイルを変換することができません"
 
@@ -34477,11 +34860,11 @@ msgstr ""
 "%1$s形式のファイルから%2$s形式に変換するための情報がありません．\n"
 "設定で変換子を指定してください．"
 
-#: src/Converter.cpp:602 src/frontends/qt/GuiDocument.cpp:2216
+#: src/Converter.cpp:633 src/frontends/qt/GuiDocument.cpp:2216
 msgid "Pygments driver command not found!"
 msgstr "Pygmentsドライバコマンドが見つかりませんでした！"
 
-#: src/Converter.cpp:603 src/frontends/qt/GuiDocument.cpp:2217
+#: src/Converter.cpp:634 src/frontends/qt/GuiDocument.cpp:2217
 msgid ""
 "The driver command necessary to use the minted package\n"
 "(pygmentize) has not been found. Make sure you have\n"
@@ -34503,15 +34886,15 @@ msgstr ""
 "\n"
 "ここで「driver」にはドライバコマンド名を入れてください．"
 
-#: src/Converter.cpp:709 src/Format.cpp:708 src/Format.cpp:778
+#: src/Converter.cpp:740 src/Format.cpp:708 src/Format.cpp:778
 msgid "Executing command: "
 msgstr "以下のコマンドを実行します："
 
-#: src/Converter.cpp:774
+#: src/Converter.cpp:805
 msgid "Process Killed"
 msgstr "プロセスは停止されました"
 
-#: src/Converter.cpp:775
+#: src/Converter.cpp:806
 #, c-format
 msgid ""
 "The conversion process was killed while running:\n"
@@ -34520,11 +34903,11 @@ msgstr ""
 "%1$s\n"
 "の実行中に変換プロセスが停止されました"
 
-#: src/Converter.cpp:780
+#: src/Converter.cpp:811
 msgid "Process Timed Out"
 msgstr "プロセス時間切れ"
 
-#: src/Converter.cpp:781
+#: src/Converter.cpp:812
 #, c-format
 msgid ""
 "The conversion process:\n"
@@ -34535,15 +34918,15 @@ msgstr ""
 "%1$s\n"
 "は完了前に時間切れとなりました．"
 
-#: src/Converter.cpp:786
+#: src/Converter.cpp:817
 msgid "Build errors"
 msgstr "ビルドエラー"
 
-#: src/Converter.cpp:787
+#: src/Converter.cpp:818
 msgid "There were errors during the build process."
 msgstr "ビルド処理中にエラーがありました．"
 
-#: src/Converter.cpp:792
+#: src/Converter.cpp:823
 #, c-format
 msgid ""
 "An error occurred while running:\n"
@@ -34552,38 +34935,38 @@ msgstr ""
 "%1$s\n"
 "の実行中にエラーが発生しました"
 
-#: src/Converter.cpp:815
+#: src/Converter.cpp:846
 #, c-format
 msgid "Could not move a temporary directory from %1$s to %2$s."
 msgstr "作業ディレクトリを%1$sから%2$sに移動できませんでした．"
 
-#: src/Converter.cpp:858
+#: src/Converter.cpp:889
 #, c-format
 msgid "Could not copy a temporary file from %1$s to %2$s."
 msgstr "作業ファイルを%1$sから%2$s にコピーできませんでした．"
 
-#: src/Converter.cpp:859
+#: src/Converter.cpp:890
 #, c-format
 msgid "Could not move a temporary file from %1$s to %2$s."
 msgstr "作業ファイルを%1$s から %2$s に移動できませんでした．"
 
-#: src/Converter.cpp:899
+#: src/Converter.cpp:930
 msgid "Running LaTeX..."
 msgstr "LaTeXを実行中です..."
 
-#: src/Converter.cpp:916
+#: src/Converter.cpp:948
 msgid "Export canceled"
 msgstr "書き出しは取り消されました"
 
-#: src/Converter.cpp:917
+#: src/Converter.cpp:949
 msgid "The export process was terminated by the user."
 msgstr "書き出し処理はユーザーによって停止されました．"
 
-#: src/Converter.cpp:927
+#: src/Converter.cpp:959
 msgid "Undefined reference"
 msgstr "未定義の参照"
 
-#: src/Converter.cpp:928
+#: src/Converter.cpp:960
 msgid ""
 "Undefined references or citations were found during the build.\n"
 "Please check the warnings in the LaTeX log (Document > LaTeX Log)."
@@ -34591,7 +34974,7 @@ msgstr ""
 "ビルド中に定義されていない参照あるいは引用が検出されました．\n"
 "LaTeXログ中の警告を確認してください(文書→LaTeXログ)．"
 
-#: src/Converter.cpp:940
+#: src/Converter.cpp:972
 #, c-format
 msgid ""
 "LaTeX did not run successfully. Additionally, LyX could not locate the LaTeX "
@@ -34600,11 +34983,11 @@ msgstr ""
 "LaTeXはうまく実行できませんでした．さらにLyXはLaTeXのログ%1$sを見つけ出せませ"
 "んでした．"
 
-#: src/Converter.cpp:943 src/Converter.cpp:950
+#: src/Converter.cpp:975 src/Converter.cpp:982
 msgid "LaTeX failed"
 msgstr "LaTeXが失敗しました"
 
-#: src/Converter.cpp:946
+#: src/Converter.cpp:978
 #, c-format
 msgid ""
 "The external program\n"
@@ -34617,11 +35000,11 @@ msgstr ""
 "がエラーを出して終了しました．外部プログラムのエラーの原因を取り除いてくださ"
 "い(ログをご覧ください)．"
 
-#: src/Converter.cpp:952
+#: src/Converter.cpp:984
 msgid "Output is empty"
 msgstr "出力が空です"
 
-#: src/Converter.cpp:953
+#: src/Converter.cpp:985
 msgid "No output file was generated."
 msgstr "出力ファイルは生成されませんでした．"
 
@@ -34929,28 +35312,28 @@ msgstr ""
 msgid "   options: "
 msgstr "   オプション："
 
-#: src/LaTeX.cpp:65
+#: src/LaTeX.cpp:69
 #, c-format
 msgid "Waiting for LaTeX run number %1$d"
 msgstr "LaTeX実行回数：%1$d回"
 
-#: src/LaTeX.cpp:363
+#: src/LaTeX.cpp:372
 msgid "Running Bibliography Processor."
 msgstr "書誌情報処理器を実行しています．"
 
-#: src/LaTeX.cpp:424
+#: src/LaTeX.cpp:433
 msgid "Re-Running Bibliography Processor."
 msgstr "書誌情報処理器を再実行しています．"
 
-#: src/LaTeX.cpp:466 src/LaTeX.cpp:498
+#: src/LaTeX.cpp:475 src/LaTeX.cpp:507
 msgid "Running Index Processor."
 msgstr "索引処理器を実行しています．"
 
-#: src/LaTeX.cpp:475 src/LaTeX.cpp:507
+#: src/LaTeX.cpp:484 src/LaTeX.cpp:516
 msgid "Index Processor Error"
 msgstr "索引処理器のエラーです"
 
-#: src/LaTeX.cpp:476 src/LaTeX.cpp:508
+#: src/LaTeX.cpp:485 src/LaTeX.cpp:517
 msgid ""
 "The index processor did not run successfully. Please check the output of "
 "View > Messages Pane!"
@@ -34958,27 +35341,27 @@ msgstr ""
 "索引処理機が無事終了しませんでした．表示→メッセージ面の出力を確認してくださ"
 "い！"
 
-#: src/LaTeX.cpp:664
+#: src/LaTeX.cpp:692
 msgid "Running Nomenclature Processor."
 msgstr "用語集処理器を実行しています．"
 
-#: src/LaTeX.cpp:1171
+#: src/LaTeX.cpp:1348
 msgid "(NOTE: The erroneous command is in the preamble)"
 msgstr "(註：プリアンブルに誤ったコマンドがあります)"
 
-#: src/LaTeX.cpp:1663 src/LaTeX.cpp:1669 src/LaTeX.cpp:1678
+#: src/LaTeX.cpp:1840 src/LaTeX.cpp:1846 src/LaTeX.cpp:1855
 msgid "BibTeX error: "
 msgstr "BibTeXエラー："
 
-#: src/LaTeX.cpp:1685
+#: src/LaTeX.cpp:1862
 msgid "Biber error: "
 msgstr "Biberエラー："
 
-#: src/LaTeX.cpp:1714
+#: src/LaTeX.cpp:1891
 msgid "Makeindex error: "
 msgstr "Makeindexエラー："
 
-#: src/LaTeX.cpp:1723
+#: src/LaTeX.cpp:1900
 msgid "Xindy error: "
 msgstr "Xindyエラー："
 
@@ -41065,51 +41448,51 @@ msgstr "コードプレビュー"
 msgid "%1[[preview format name]] Preview"
 msgstr "%1プレビュー"
 
-#: src/frontends/qt/GuiWorkArea.cpp:1530
+#: src/frontends/qt/GuiWorkArea.cpp:1511
 msgid "Close File"
 msgstr "ファイルを閉じる"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2180
+#: src/frontends/qt/GuiWorkArea.cpp:2161
 msgid "%1 (read only)"
 msgstr "%1 (読み込み専用)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2188
+#: src/frontends/qt/GuiWorkArea.cpp:2169
 msgid "%1 (modified externally)"
 msgstr "%1 (外部から変更)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2210
+#: src/frontends/qt/GuiWorkArea.cpp:2191
 msgid "&Hide Tab"
 msgstr "タブを非表示にする(&H)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2215
+#: src/frontends/qt/GuiWorkArea.cpp:2196
 msgid "&Close Tab"
 msgstr "タブを閉じる(&C)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2219
+#: src/frontends/qt/GuiWorkArea.cpp:2200
 msgid "Close &Other Tabs"
 msgstr "他のタブを閉じる(&O)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2221
+#: src/frontends/qt/GuiWorkArea.cpp:2202
 msgid "Close Tabs to the &Right"
 msgstr "右側のタブを閉じる(&R)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2223
+#: src/frontends/qt/GuiWorkArea.cpp:2204
 msgid "Close Tabs to the &Left"
 msgstr "左側のタブを閉じる(&L)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2228
+#: src/frontends/qt/GuiWorkArea.cpp:2209
 msgid "Move Tab to &Start"
 msgstr "タブを先頭に移動する(&S)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2230
+#: src/frontends/qt/GuiWorkArea.cpp:2211
 msgid "Move Tab to &End"
 msgstr "タブを末端に移動する(&E)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2235
+#: src/frontends/qt/GuiWorkArea.cpp:2216
 msgid "Open Enclosing &Directory"
 msgstr "内包しているディレクトリを開く(&D)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2280
+#: src/frontends/qt/GuiWorkArea.cpp:2261
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>ディスク上のファイル %1 は変更されています．</b>"
 
@@ -41929,19 +42312,19 @@ msgstr "外部ひな型%1$sはインストールされていません"
 msgid "ERROR: Unknown float type: %1$s"
 msgstr "エラー：%1$sというフロート型は知りません"
 
-#: src/insets/InsetFloat.cpp:485
+#: src/insets/InsetFloat.cpp:495
 msgid "float"
 msgstr "フロート"
 
-#: src/insets/InsetFloat.cpp:915
+#: src/insets/InsetFloat.cpp:925
 msgid "Float: "
 msgstr "フロート: "
 
-#: src/insets/InsetFloat.cpp:918
+#: src/insets/InsetFloat.cpp:928
 msgid "Subfloat: "
 msgstr "従属フロート: "
 
-#: src/insets/InsetFloat.cpp:928
+#: src/insets/InsetFloat.cpp:938
 msgid " (sideways)"
 msgstr " (横向き)"
 

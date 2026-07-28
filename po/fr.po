@@ -362,7 +362,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.5\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-07-26 17:37+0200\n"
+"POT-Creation-Date: 2026-07-28 11:08-0400\n"
 "PO-Revision-Date: 2026-07-27 11:26+0200\n"
 "Last-Translator: Jean-Pierre Chrétien <jeanpierre.chretien@free.fr>\n"
 "Language-Team: lyxfr\n"
@@ -1062,7 +1062,7 @@ msgid "Remove the selected branch"
 msgstr "Enlever la branche sélectionnée"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4912 src/Buffer.cpp:4925
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4922 src/Buffer.cpp:4935
 msgid "&Remove"
 msgstr "&Enlever"
 
@@ -1137,8 +1137,8 @@ msgstr "Ajouter toutes les branches inconnues à la liste."
 msgid "Add A&ll"
 msgstr "Ajouter &tout"
 
-#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1518
-#: src/Buffer.cpp:4886 src/Buffer.cpp:4996 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1528
+#: src/Buffer.cpp:4896 src/Buffer.cpp:5006 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -33671,7 +33671,7 @@ msgstr ""
 "LyX a tenté de fermer un document comportant des modifications non "
 "enregistrées !\n"
 
-#: src/Buffer.cpp:581 src/Buffer.cpp:1726
+#: src/Buffer.cpp:581 src/Buffer.cpp:1736
 msgid "Save failed! Document is lost."
 msgstr "La sauvegarde a échoué ! Le document est perdu."
 
@@ -33701,11 +33701,11 @@ msgstr "il manque \\begin_header"
 msgid "\\begin_document is missing"
 msgstr "il manque \\begin_document"
 
-#: src/Buffer.cpp:1076 src/Buffer.cpp:3180
+#: src/Buffer.cpp:1076 src/Buffer.cpp:3190
 msgid "Changes not shown in LaTeX output"
 msgstr "Modifications non affichées dans la sortie"
 
-#: src/Buffer.cpp:1077 src/Buffer.cpp:3181
+#: src/Buffer.cpp:1077 src/Buffer.cpp:3191
 msgid ""
 "Changes will not be highlighted in LaTeX output, because xcolor and ulem are "
 "not installed.\n"
@@ -33784,11 +33784,11 @@ msgstr ""
 "%1$s est d'une ancienne version de LyX, et le script de conversion lyx2lyx "
 "est introuvable."
 
-#: src/Buffer.cpp:1418 src/Buffer.cpp:1425
+#: src/Buffer.cpp:1428 src/Buffer.cpp:1435
 msgid "Conversion script failed"
 msgstr "Échec du script de conversion"
 
-#: src/Buffer.cpp:1419
+#: src/Buffer.cpp:1429
 #, c-format
 msgid ""
 "%1$s is from an older version of LyX and the lyx2lyx script failed to "
@@ -33797,7 +33797,7 @@ msgstr ""
 "%1$s vient d'une ancienne version de LyX, et le script lyx2lyx n'a pas "
 "réussi à le convertir."
 
-#: src/Buffer.cpp:1426
+#: src/Buffer.cpp:1436
 #, c-format
 msgid ""
 "%1$s is from a newer version of LyX and the lyx2lyx script failed to convert "
@@ -33806,17 +33806,17 @@ msgstr ""
 "%1$s vient d'une version plus récente de LyX, et le script lyx2lyx n'a pas "
 "réussi à le convertir."
 
-#: src/Buffer.cpp:1505 src/Buffer.cpp:4896 src/Buffer.cpp:5005
+#: src/Buffer.cpp:1515 src/Buffer.cpp:4906 src/Buffer.cpp:5015
 msgid "File is read-only"
 msgstr "Fichier en lecture seule"
 
-#: src/Buffer.cpp:1506
+#: src/Buffer.cpp:1516
 #, c-format
 msgid "The file %1$s cannot be written because it is marked as read-only."
 msgstr ""
 "Le fichier %1$s ne peut pas être écrasé parce qu'il est en lecture seule."
 
-#: src/Buffer.cpp:1515
+#: src/Buffer.cpp:1525
 #, c-format
 msgid ""
 "Document %1$s has been externally modified. Are you sure you want to "
@@ -33825,21 +33825,21 @@ msgstr ""
 "Le document %1$s a été modifié par une application externe.\n"
 "Êtes-vous sûr de vouloir écrire par dessus ce document ?"
 
-#: src/Buffer.cpp:1517
+#: src/Buffer.cpp:1527
 msgid "Overwrite modified file?"
 msgstr "Écraser le fichier modifié ?"
 
-#: src/Buffer.cpp:1518 src/Exporter.cpp:50
+#: src/Buffer.cpp:1528 src/Exporter.cpp:50
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
 #: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
 msgid "&Overwrite"
 msgstr "É&craser"
 
-#: src/Buffer.cpp:1583
+#: src/Buffer.cpp:1593
 msgid "Backup failure"
 msgstr "Échec de la copie de sauvegarde"
 
-#: src/Buffer.cpp:1584
+#: src/Buffer.cpp:1594
 #, c-format
 msgid ""
 "Cannot create backup file %1$s.\n"
@@ -33848,11 +33848,11 @@ msgstr ""
 "LyX n'a pas pu faire de copie de sauvegarde dans %1$s.\n"
 "Veuillez vérifier l'existence du répertoire et ses droits d'écriture."
 
-#: src/Buffer.cpp:1619 src/Buffer.cpp:1630
+#: src/Buffer.cpp:1629 src/Buffer.cpp:1640
 msgid "Write failure"
 msgstr "Échec de l'écriture"
 
-#: src/Buffer.cpp:1620
+#: src/Buffer.cpp:1630
 #, c-format
 msgid ""
 "The file has successfully been saved as:\n"
@@ -33869,7 +33869,7 @@ msgstr ""
 "Le fichier original a été sauvegardé comme :\n"
 "  %3$s"
 
-#: src/Buffer.cpp:1631
+#: src/Buffer.cpp:1641
 #, c-format
 msgid ""
 "Cannot move saved file to:\n"
@@ -33882,42 +33882,42 @@ msgstr ""
 "Mais le fichier a été sauvegardé avec succès en tant que :\n"
 "  %2$s."
 
-#: src/Buffer.cpp:1647
+#: src/Buffer.cpp:1657
 #, c-format
 msgid "Saving document %1$s..."
 msgstr "Enregistrement du document %1$s..."
 
-#: src/Buffer.cpp:1662
+#: src/Buffer.cpp:1672
 msgid " could not write file!"
 msgstr " n'a pu enregistrer le fichier !"
 
-#: src/Buffer.cpp:1670
+#: src/Buffer.cpp:1680
 msgid " done."
 msgstr " terminé."
 
-#: src/Buffer.cpp:1685
+#: src/Buffer.cpp:1695
 #, c-format
 msgid "LyX: Attempting to save document %1$s\n"
 msgstr "LyX : tente de sauvegarder le document %1$s\n"
 
-#: src/Buffer.cpp:1695 src/Buffer.cpp:1708 src/Buffer.cpp:1722
+#: src/Buffer.cpp:1705 src/Buffer.cpp:1718 src/Buffer.cpp:1732
 #, c-format
 msgid "Saved to %1$s. Phew.\n"
 msgstr "Enregistré comme  %1$s. Ouf !\n"
 
-#: src/Buffer.cpp:1698
+#: src/Buffer.cpp:1708
 msgid "Save failed! Trying again...\n"
 msgstr "La sauvegarde a échoué ! LyX  essaie encore...\n"
 
-#: src/Buffer.cpp:1712
+#: src/Buffer.cpp:1722
 msgid "Save failed! Trying yet again...\n"
 msgstr "La sauvegarde a échoué ! Nouvel essai...\n"
 
-#: src/Buffer.cpp:1808
+#: src/Buffer.cpp:1818
 msgid "Iconv software exception Detected"
 msgstr "Détection d'une exception logicielle dans le logiciel iconv"
 
-#: src/Buffer.cpp:1809
+#: src/Buffer.cpp:1819
 #, c-format
 msgid ""
 "Please verify that the `iconv' support software is properly installed and "
@@ -33928,12 +33928,12 @@ msgstr ""
 "accepte l'encodage choisi (%1$s), ou bien modifiez l'encodage via "
 "Documents>Paramètres>Langue."
 
-#: src/Buffer.cpp:1841
+#: src/Buffer.cpp:1851
 #, c-format
 msgid "Uncodable character '%1$s' (code point %2$s)"
 msgstr "Caractère « %1$s » incodable (position du code %2$s)"
 
-#: src/Buffer.cpp:1844
+#: src/Buffer.cpp:1854
 msgid ""
 "Some characters of your document are not representable in specific verbatim "
 "contexts.\n"
@@ -33943,13 +33943,13 @@ msgstr ""
 "certains contextes verbatim.\n"
 "Changer l'encodage du document pour utf8 pourrait améliorer les choses."
 
-#: src/Buffer.cpp:1849
+#: src/Buffer.cpp:1859
 #, c-format
 msgid "Could not find LaTeX command for character '%1$s' (code point %2$s)"
 msgstr ""
 "Commande LaTeX pour le caractère '%1$s' introuvable (point %2$s du code)"
 
-#: src/Buffer.cpp:1852
+#: src/Buffer.cpp:1862
 msgid ""
 "Some characters of your document are probably not representable in the "
 "chosen encoding.\n"
@@ -33959,19 +33959,19 @@ msgstr ""
 "représentables en utilisant l'encodage choisi.\n"
 "Changer l'encodage du document pour utf8 devrait améliorer les choses."
 
-#: src/Buffer.cpp:1860
+#: src/Buffer.cpp:1870
 msgid "iconv conversion failed"
 msgstr "échec conversion iconv"
 
-#: src/Buffer.cpp:1865
+#: src/Buffer.cpp:1875
 msgid "conversion failed"
 msgstr "échec conversion"
 
-#: src/Buffer.cpp:1980 src/insets/InsetGraphics.cpp:920
+#: src/Buffer.cpp:1990 src/insets/InsetGraphics.cpp:920
 msgid "Uncodable character in file path"
 msgstr "Caractère incodable dans le chemin d'accès au fichier"
 
-#: src/Buffer.cpp:1982
+#: src/Buffer.cpp:1992
 #, c-format
 msgid ""
 "The path of your document\n"
@@ -33998,31 +33998,31 @@ msgstr ""
 "exemple utf8)\n"
 "ou modifier le nom du chemin d'accès au fichier."
 
-#: src/Buffer.cpp:2073
+#: src/Buffer.cpp:2083
 #, c-format
 msgid "The languages %1$s are only supported by Babel."
 msgstr "Les langues %1$s ne sont reconnues que par Babel."
 
-#: src/Buffer.cpp:2074
+#: src/Buffer.cpp:2084
 #, c-format
 msgid "The language %1$s is only supported by Babel."
 msgstr "La langue %1$s n'est reconnue que par Babel."
 
-#: src/Buffer.cpp:2084
+#: src/Buffer.cpp:2094
 #, c-format
 msgid "The languages %1$s are only supported by Polyglossia."
 msgstr "Les langues %1$s ne sont reconnues que par Polyglossia."
 
-#: src/Buffer.cpp:2085
+#: src/Buffer.cpp:2095
 #, c-format
 msgid "The language %1$s is only supported by Polyglossia."
 msgstr "La langue %1$s n'est reconnue que par Polyglossia."
 
-#: src/Buffer.cpp:2091
+#: src/Buffer.cpp:2101
 msgid "Incompatible Languages!"
 msgstr "Langues incompatibles !"
 
-#: src/Buffer.cpp:2093
+#: src/Buffer.cpp:2103
 #, c-format
 msgid ""
 "You cannot use the following languages together in one LaTeX document "
@@ -34033,28 +34033,28 @@ msgstr ""
 "LaTeX car elles requièrent des paquetages de langues en conflit.\n"
 "%1$s%2$s"
 
-#: src/Buffer.cpp:2414
+#: src/Buffer.cpp:2424
 msgid "Running chktex..."
 msgstr "Exécution de chktex..."
 
-#: src/Buffer.cpp:2433
+#: src/Buffer.cpp:2443
 msgid "chktex failure"
 msgstr "échec de chktex"
 
-#: src/Buffer.cpp:2434
+#: src/Buffer.cpp:2444
 msgid "Could not run chktex successfully."
 msgstr "Chktex ne s'est pas exécuté correctement."
 
-#: src/Buffer.cpp:2858
+#: src/Buffer.cpp:2868
 #, c-format
 msgid "Don't know how to export to format: %1$s"
 msgstr "Pas d'information pour exporter au format : %1$s"
 
-#: src/Buffer.cpp:2937
+#: src/Buffer.cpp:2947
 msgid "Branch state changes in master document"
 msgstr "L'état de la branche change dans le document maître"
 
-#: src/Buffer.cpp:2938
+#: src/Buffer.cpp:2948
 #, c-format
 msgid ""
 "The state of the branch '%1$s' was changed in the master file. Please make "
@@ -34063,31 +34063,31 @@ msgstr ""
 "L'état de la branche « %1$s » a été changé dans le document maître. Prenez "
 "soin de sauvegarder ce document maître."
 
-#: src/Buffer.cpp:3007
+#: src/Buffer.cpp:3017
 #, c-format
 msgid "Error exporting to format: %1$s."
 msgstr "Erreur à l'exportation au format %1$s."
 
-#: src/Buffer.cpp:3016
+#: src/Buffer.cpp:3026
 msgid "Error generating literate programming code."
 msgstr "Erreur lors de la génération du code de programmation littéraire."
 
-#: src/Buffer.cpp:3105
+#: src/Buffer.cpp:3115
 #, c-format
 msgid "Branch \"%1$s\" already exists."
 msgstr "La branche « %1$s » existe déjà."
 
-#: src/Buffer.cpp:3162
+#: src/Buffer.cpp:3172
 msgid "Error viewing the output file."
 msgstr "Erreur lors de l'affichage du fichier imprimable."
 
-#: src/Buffer.cpp:3527 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3537 src/frontends/qt/GuiView.cpp:3114
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
 msgstr "Nom de fichier invalide"
 
-#: src/Buffer.cpp:3528 src/insets/ExternalSupport.cpp:401
+#: src/Buffer.cpp:3538 src/insets/ExternalSupport.cpp:401
 #: src/insets/InsetGraphics.cpp:695 src/insets/InsetInclude.cpp:609
 msgid ""
 "The following filename will cause troubles when running the exported file "
@@ -34096,12 +34096,12 @@ msgstr ""
 "Le nom de fichier suivant risque de causer des problèmes quand le fichier "
 "exporté sera traité avec LaTeX : "
 
-#: src/Buffer.cpp:3533 src/insets/ExternalSupport.cpp:406
+#: src/Buffer.cpp:3543 src/insets/ExternalSupport.cpp:406
 #: src/insets/InsetGraphics.cpp:702 src/insets/InsetInclude.cpp:613
 msgid "Problematic filename for DVI"
 msgstr "Nom de fichier problématique pour DVI"
 
-#: src/Buffer.cpp:3534 src/insets/ExternalSupport.cpp:407
+#: src/Buffer.cpp:3544 src/insets/ExternalSupport.cpp:407
 #: src/insets/InsetGraphics.cpp:703 src/insets/InsetInclude.cpp:614
 msgid ""
 "The following filename can cause troubles when running the exported file "
@@ -34110,11 +34110,11 @@ msgstr ""
 "Le nom de fichier suivant risque de causer des problèmes quand le fichier "
 "exporté sera traité avec LaTeX, à l'ouverture du fichier DVI : "
 
-#: src/Buffer.cpp:3573 src/insets/InsetBibtex.cpp:349
+#: src/Buffer.cpp:3583 src/insets/InsetBibtex.cpp:349
 msgid "Export Warning!"
 msgstr "Alerte d'exportation !"
 
-#: src/Buffer.cpp:3574
+#: src/Buffer.cpp:3584
 msgid ""
 "There are spaces in the paths to your BibTeX databases.\n"
 "BibTeX will be unable to find them."
@@ -34122,57 +34122,57 @@ msgstr ""
 "Il y a des espaces dans les chemins de vos bases de données BibTeX.\n"
 "BibTeX n'arrivera pas à les trouver."
 
-#: src/Buffer.cpp:4251
+#: src/Buffer.cpp:4261
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Visionner le code LaTeX du paragraphe %1$d"
 
-#: src/Buffer.cpp:4256
+#: src/Buffer.cpp:4266
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Visionner le code LaTeX des paragraphes %1$s à %2$s"
 
-#: src/Buffer.cpp:4314
+#: src/Buffer.cpp:4324
 msgid "Preview source code"
 msgstr "Visionner le code LaTeX"
 
-#: src/Buffer.cpp:4316
+#: src/Buffer.cpp:4326
 msgid "Preview preamble"
 msgstr "Aperçu préambule"
 
-#: src/Buffer.cpp:4318
+#: src/Buffer.cpp:4328
 msgid "Preview body"
 msgstr "Aperçu corps"
 
-#: src/Buffer.cpp:4334
+#: src/Buffer.cpp:4344
 msgid "Plain text does not have a preamble."
 msgstr "Le texte brut ne possède pas de préambule."
 
-#: src/Buffer.cpp:4478
+#: src/Buffer.cpp:4488
 msgid "Autosaving current document..."
 msgstr "Sauvegarde automatique du document..."
 
-#: src/Buffer.cpp:4608
+#: src/Buffer.cpp:4618
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Pas d'information pour exporter au format %1$s."
 
-#: src/Buffer.cpp:4612
+#: src/Buffer.cpp:4622
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 "Astuce : utiliser les polices non-TeX ou positionner l'encodage d'entrée à "
 "« %1$s »"
 
-#: src/Buffer.cpp:4614
+#: src/Buffer.cpp:4624
 msgid "Couldn't export file"
 msgstr "Exportation du fichier impossible"
 
-#: src/Buffer.cpp:4682 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4692 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "Erreur de nom de fichier"
 
-#: src/Buffer.cpp:4683
+#: src/Buffer.cpp:4693
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -34186,21 +34186,21 @@ msgstr ""
 "devriez enregistrer le fichier dans un répertoire dont le chemin d'accès ne "
 "contient pas d'espaces."
 
-#: src/Buffer.cpp:4773 src/Buffer.cpp:4803 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4783 src/Buffer.cpp:4813 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "Export du document annulé."
 
-#: src/Buffer.cpp:4806
+#: src/Buffer.cpp:4816
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Document exporté en tant que %1$s vers le fichier `%2$s'"
 
-#: src/Buffer.cpp:4813
+#: src/Buffer.cpp:4823
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Document exporté en tant que %1$s"
 
-#: src/Buffer.cpp:4882
+#: src/Buffer.cpp:4892
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -34211,23 +34211,23 @@ msgstr ""
 "\n"
 "Voulez-vous récupérer la sauvegarde d'urgence ?"
 
-#: src/Buffer.cpp:4885
+#: src/Buffer.cpp:4895
 msgid "Load emergency save?"
 msgstr "Charger la sauvegarde d'urgence ?"
 
-#: src/Buffer.cpp:4886
+#: src/Buffer.cpp:4896
 msgid "&Recover"
 msgstr "&Récupérer"
 
-#: src/Buffer.cpp:4886
+#: src/Buffer.cpp:4896
 msgid "&Load Original"
 msgstr "&Charger l'original"
 
-#: src/Buffer.cpp:4886
+#: src/Buffer.cpp:4896
 msgid "&Only show difference"
 msgstr "N'afficher &que les différences"
 
-#: src/Buffer.cpp:4897
+#: src/Buffer.cpp:4907
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -34237,15 +34237,15 @@ msgstr ""
 "original %1$s est en lecture seule. Il faudra sauvegarder le document sous "
 "un autre nom."
 
-#: src/Buffer.cpp:4904
+#: src/Buffer.cpp:4914
 msgid "Document was successfully recovered."
 msgstr "Le document a été récupéré correctement."
 
-#: src/Buffer.cpp:4906
+#: src/Buffer.cpp:4916
 msgid "Document was NOT successfully recovered."
 msgstr "Le document n'a PAS été récupéré avec succès."
 
-#: src/Buffer.cpp:4907
+#: src/Buffer.cpp:4917
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -34254,31 +34254,31 @@ msgstr ""
 "Supprimer la sauvegarde d'urgence maintenant ?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4911 src/Buffer.cpp:4923
+#: src/Buffer.cpp:4921 src/Buffer.cpp:4933
 msgid "Delete emergency file?"
 msgstr "Supprimer la sauvegarde d'urgence ?"
 
-#: src/Buffer.cpp:4912 src/Buffer.cpp:4925
+#: src/Buffer.cpp:4922 src/Buffer.cpp:4935
 msgid "&Keep"
 msgstr "&Conserver"
 
-#: src/Buffer.cpp:4916
+#: src/Buffer.cpp:4926
 msgid "Emergency file deleted"
 msgstr "Sauvegarde d'urgence supprimée"
 
-#: src/Buffer.cpp:4917
+#: src/Buffer.cpp:4927
 msgid "Do not forget to save your file now!"
 msgstr "N'oubliez pas d'enregistrer votre fichier maintenant !"
 
-#: src/Buffer.cpp:4924
+#: src/Buffer.cpp:4934
 msgid "Remove emergency file now?"
 msgstr "Supprimer la sauvegarde d'urgence maintenant ?"
 
-#: src/Buffer.cpp:4947
+#: src/Buffer.cpp:4957
 msgid "Can't rename emergency file!"
 msgstr "Impossible de renommer la sauvegarde d'urgence !"
 
-#: src/Buffer.cpp:4948
+#: src/Buffer.cpp:4958
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -34288,11 +34288,11 @@ msgstr ""
 "faire manuellement. Sinon, il vous sera redemandé lors du prochain "
 "chargement de votre fichier, et pourrait écraser votre travail."
 
-#: src/Buffer.cpp:4953
+#: src/Buffer.cpp:4963
 msgid "Emergency File Renamed"
 msgstr "Renommage de la sauvegarde d'urgence"
 
-#: src/Buffer.cpp:4954
+#: src/Buffer.cpp:4964
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -34301,7 +34301,7 @@ msgstr ""
 "Sauvegarde d'urgence renommée comme :\n"
 " %1$s"
 
-#: src/Buffer.cpp:4993
+#: src/Buffer.cpp:5003
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -34312,19 +34312,19 @@ msgstr ""
 "\n"
 "Voulez-vous charger la sauvegarde automatique ?"
 
-#: src/Buffer.cpp:4995
+#: src/Buffer.cpp:5005
 msgid "Load backup?"
 msgstr "Charger la sauvegarde automatique ?"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:5006
 msgid "&Load backup"
 msgstr "&Charger la sauvegarde"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:5006
 msgid "Load &original"
 msgstr "Charger l'&original"
 
-#: src/Buffer.cpp:5006
+#: src/Buffer.cpp:5016
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -34334,25 +34334,25 @@ msgstr ""
 "original %1$s est en lecture seule. Il faudra sauvegarder le document sous "
 "un autre nom."
 
-#: src/Buffer.cpp:5398
+#: src/Buffer.cpp:5408
 msgid "Senseless!!! "
 msgstr "Inapproprié !!! "
 
-#: src/Buffer.cpp:5622
+#: src/Buffer.cpp:5632
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Document %1$s rechargé."
 
-#: src/Buffer.cpp:5625
+#: src/Buffer.cpp:5635
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Impossible de recharger le document %1$s."
 
-#: src/Buffer.cpp:5798
+#: src/Buffer.cpp:5808
 msgid "File deleted from disk"
 msgstr "Fichier effacé sur le disque"
 
-#: src/Buffer.cpp:5799
+#: src/Buffer.cpp:5809
 #, c-format
 msgid ""
 "The file\n"
@@ -34474,8 +34474,8 @@ msgstr ""
 msgid "Document class not available"
 msgstr "Classe de document non disponible"
 
-#: src/BufferParams.cpp:2143 src/BufferParams.cpp:2304
-#: src/BufferParams.cpp:2863 src/Encoding.cpp:264 src/Paragraph.cpp:3214
+#: src/BufferParams.cpp:2153 src/BufferParams.cpp:2314
+#: src/BufferParams.cpp:2873 src/Encoding.cpp:264 src/Paragraph.cpp:3214
 #: src/frontends/qt/LaTeXHighlighter.cpp:178
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
@@ -34485,8 +34485,8 @@ msgstr "Classe de document non disponible"
 msgid "LyX Warning: "
 msgstr "Avertissement LyX : "
 
-#: src/BufferParams.cpp:2144 src/BufferParams.cpp:2305
-#: src/BufferParams.cpp:2864 src/Encoding.cpp:265 src/Paragraph.cpp:3215
+#: src/BufferParams.cpp:2154 src/BufferParams.cpp:2315
+#: src/BufferParams.cpp:2874 src/Encoding.cpp:265 src/Paragraph.cpp:3215
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
@@ -34495,11 +34495,11 @@ msgstr "Avertissement LyX : "
 msgid "uncodable character"
 msgstr "caractère incodable"
 
-#: src/BufferParams.cpp:2157
+#: src/BufferParams.cpp:2167
 msgid "Uncodable character in document metadata"
 msgstr "Caractère incodable dans les métadonnées du document"
 
-#: src/BufferParams.cpp:2159
+#: src/BufferParams.cpp:2169
 #, c-format
 msgid ""
 "The metadata of your document contains glyphs that are unknown in the "
@@ -34518,11 +34518,11 @@ msgstr ""
 "Choisir un encodage approprié pour le document\n"
 "(par exemple utf8) ou modifier les métadonnées de manière appropriée."
 
-#: src/BufferParams.cpp:2318
+#: src/BufferParams.cpp:2328
 msgid "Uncodable character in class options"
 msgstr "Caractère incodable dans les options de classe"
 
-#: src/BufferParams.cpp:2320
+#: src/BufferParams.cpp:2330
 #, c-format
 msgid ""
 "The class options of your document contain glyphs that are unknown in the "
@@ -34541,7 +34541,7 @@ msgstr ""
 "Choisir un encodage approprié (par exemple utf8)\n"
 "ou modifier les options de classe."
 
-#: src/BufferParams.cpp:2829
+#: src/BufferParams.cpp:2839
 #, c-format
 msgid ""
 "A layout definition sets the catcode of '@' to 12 ('other') in a context "
@@ -34552,15 +34552,15 @@ msgstr ""
 "(« other ») dans un contexte où il devrait rester à 11 (« letter ») : \n"
 "%1$s Corrigez ou signalez !"
 
-#: src/BufferParams.cpp:2833
+#: src/BufferParams.cpp:2843
 msgid "Catcode mismatch"
 msgstr "Non concordance du code de catégotie"
 
-#: src/BufferParams.cpp:2877
+#: src/BufferParams.cpp:2887
 msgid "Uncodable character in user preamble"
 msgstr "Caractère incodable dans le préambule utilisateur"
 
-#: src/BufferParams.cpp:2879
+#: src/BufferParams.cpp:2889
 #, c-format
 msgid ""
 "The user preamble of your document contains glyphs that are unknown in the "
@@ -34579,7 +34579,7 @@ msgstr ""
 "Choisir un encodage approprié (par exemple utf8)\n"
 "ou modifier l'orthographe du nom d'auteur."
 
-#: src/BufferParams.cpp:3218
+#: src/BufferParams.cpp:3228
 #, c-format
 msgid ""
 "The layout file:\n"
@@ -34594,11 +34594,11 @@ msgstr ""
 "sera utilisée. LyX ne pourra pas produire\n"
 "un résultat imprimable correct."
 
-#: src/BufferParams.cpp:3224
+#: src/BufferParams.cpp:3234
 msgid "Document class not found"
 msgstr "Classe de document introuvable"
 
-#: src/BufferParams.cpp:3231
+#: src/BufferParams.cpp:3241
 #, c-format
 msgid ""
 "Due to some error in it, the layout file:\n"
@@ -34613,23 +34613,23 @@ msgstr ""
 "sera utilisée. LyX ne pourra pas produire\n"
 "un résultat imprimable correct."
 
-#: src/BufferParams.cpp:3237 src/BufferView.cpp:1551 src/BufferView.cpp:1583
+#: src/BufferParams.cpp:3247 src/BufferView.cpp:1551 src/BufferView.cpp:1583
 msgid "Could not load class"
 msgstr "Chargement de la classe impossible"
 
-#: src/BufferParams.cpp:3283
+#: src/BufferParams.cpp:3293
 msgid "Error reading internal layout information"
 msgstr "Erreur de lecture du format interne"
 
-#: src/BufferParams.cpp:3284 src/TextClass.cpp:2033 src/TextClass.cpp:2066
+#: src/BufferParams.cpp:3294 src/TextClass.cpp:2033 src/TextClass.cpp:2066
 msgid "Read Error"
 msgstr "Erreur de lecture"
 
-#: src/BufferParams.cpp:4474
+#: src/BufferParams.cpp:4484
 msgid "No bibliography processor found!"
 msgstr "Aucun processeur bibliographique n'a été trouvé !"
 
-#: src/BufferParams.cpp:4476
+#: src/BufferParams.cpp:4486
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -34642,11 +34642,11 @@ msgstr ""
 "bibliographie ni références ne seront créées.\n"
 "Merci de réparer votre installation !"
 
-#: src/BufferParams.cpp:4484
+#: src/BufferParams.cpp:4494
 msgid "Requested bibliography processor not found!"
 msgstr "Processeur bibliographique requis introuvable !"
 
-#: src/BufferParams.cpp:4486
+#: src/BufferParams.cpp:4496
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -34660,6 +34660,15 @@ msgstr ""
 "peut en résulter des erreurs ou des modifications non voulues dans la "
 "bibliographie. Vérifiez soigneusement !\n"
 "Vous pourriez installer le processeur manquant."
+
+#: src/BufferParams.cpp:4527
+#, fuzzy
+msgid "Requested bibliography command rejected"
+msgstr "Processeur bibliographique requis introuvable !"
+
+#: src/BufferParams.cpp:4528
+msgid "The bibliography processor command contains prohibited characters."
+msgstr ""
 
 #: src/BufferView.cpp:197
 msgid "No more insets"
@@ -35396,7 +35405,7 @@ msgstr ""
 msgid "Security Warning"
 msgstr "Avertissement de sécurité"
 
-#: src/Converter.cpp:345
+#: src/Converter.cpp:345 src/LaTeX.cpp:945
 #, c-format
 msgid ""
 "<p>The following LaTeX backend has been requested to allow execution of "
@@ -35440,7 +35449,7 @@ msgstr ""
 "&#x25b9; Convertisseurs</i> et décochez <i>Sécurité &#x25b9; Interdire "
 "l’utilisation des convertisseurs needauth</i>.)"
 
-#: src/Converter.cpp:373
+#: src/Converter.cpp:373 src/LaTeX.cpp:943
 msgid "A LaTeX backend requires your authorization"
 msgstr "Un traitement LaTeX requiert votre autorisation"
 
@@ -35448,7 +35457,7 @@ msgstr "Un traitement LaTeX requiert votre autorisation"
 msgid "An external converter requires your authorization"
 msgstr "Un convertisseur extérieur requiert votre autorisation"
 
-#: src/Converter.cpp:377
+#: src/Converter.cpp:377 src/LaTeX.cpp:952
 msgid ""
 "<p>Should LaTeX backends be allowed to run external programs?</p><p><b>Allow "
 "them only if you trust the origin/sender of the LyX document!</b></p>"
@@ -35465,7 +35474,7 @@ msgstr ""
 "<p>Voulez-vous exécuter ce convertisseur ?</p><p><b>Exécuter uniquement si "
 "vous avez confiance dans l'origine ou l’émetteur du document LyX !</b></p>"
 
-#: src/Converter.cpp:384
+#: src/Converter.cpp:384 src/LaTeX.cpp:960 src/LaTeX.cpp:966
 msgid "Do &not allow"
 msgstr "&Ne pas autoriser"
 
@@ -35473,7 +35482,7 @@ msgstr "&Ne pas autoriser"
 msgid "Do &not run"
 msgstr "&Ne pas exécuter"
 
-#: src/Converter.cpp:385
+#: src/Converter.cpp:385 src/LaTeX.cpp:960 src/LaTeX.cpp:966
 msgid "A&llow"
 msgstr "&Autoriser"
 
@@ -35481,7 +35490,7 @@ msgstr "&Autoriser"
 msgid "&Run"
 msgstr "&Exécuter"
 
-#: src/Converter.cpp:387
+#: src/Converter.cpp:387 src/LaTeX.cpp:967
 msgid "&Always allow for this document"
 msgstr "&Toujours autoriser pour ce document"
 
@@ -35489,11 +35498,11 @@ msgstr "&Toujours autoriser pour ce document"
 msgid "&Always run for this document"
 msgstr "Toujours ex&écuter pour ce document"
 
-#: src/Converter.cpp:459 src/Converter.cpp:733 src/Converter.cpp:762
+#: src/Converter.cpp:459 src/Converter.cpp:764 src/Converter.cpp:793
 msgid "Converter killed"
 msgstr "Convertisseur interrompu"
 
-#: src/Converter.cpp:460 src/Converter.cpp:734 src/Converter.cpp:763
+#: src/Converter.cpp:460 src/Converter.cpp:765 src/Converter.cpp:794
 #, c-format
 msgid ""
 "The following converter was killed by the user.\n"
@@ -35502,8 +35511,8 @@ msgstr ""
 "Le convertisseur suivant a été interrompu par l'utilisateur.\n"
 " %1$s\n"
 
-#: src/Converter.cpp:479 src/Converter.cpp:791 src/Converter.cpp:814
-#: src/Converter.cpp:856
+#: src/Converter.cpp:479 src/Converter.cpp:822 src/Converter.cpp:845
+#: src/Converter.cpp:887
 msgid "Cannot convert file"
 msgstr "Conversion du fichier impossible"
 
@@ -35517,11 +35526,11 @@ msgstr ""
 "du format %1$s vers le format %2$s.\n"
 "Définissez un convertisseur dans les préférences."
 
-#: src/Converter.cpp:602 src/frontends/qt/GuiDocument.cpp:2216
+#: src/Converter.cpp:633 src/frontends/qt/GuiDocument.cpp:2216
 msgid "Pygments driver command not found!"
 msgstr "Commande d'activation de pygments introuvable !"
 
-#: src/Converter.cpp:603 src/frontends/qt/GuiDocument.cpp:2217
+#: src/Converter.cpp:634 src/frontends/qt/GuiDocument.cpp:2217
 msgid ""
 "The driver command necessary to use the minted package\n"
 "(pygmentize) has not been found. Make sure you have\n"
@@ -35543,15 +35552,15 @@ msgstr ""
 "\n"
 "où « pilote » est le nom du pilote."
 
-#: src/Converter.cpp:709 src/Format.cpp:708 src/Format.cpp:778
+#: src/Converter.cpp:740 src/Format.cpp:708 src/Format.cpp:778
 msgid "Executing command: "
 msgstr "Exécution de la commande : "
 
-#: src/Converter.cpp:774
+#: src/Converter.cpp:805
 msgid "Process Killed"
 msgstr "Processus interrompu"
 
-#: src/Converter.cpp:775
+#: src/Converter.cpp:806
 #, c-format
 msgid ""
 "The conversion process was killed while running:\n"
@@ -35560,11 +35569,11 @@ msgstr ""
 "Le processus de conversion a été interrompu lors de l'exécution :\n"
 "%1$s"
 
-#: src/Converter.cpp:780
+#: src/Converter.cpp:811
 msgid "Process Timed Out"
 msgstr "Délai d'exécution du processus expiré"
 
-#: src/Converter.cpp:781
+#: src/Converter.cpp:812
 #, c-format
 msgid ""
 "The conversion process:\n"
@@ -35575,15 +35584,15 @@ msgstr ""
 "%1$s\n"
 "a expiré avant la fin."
 
-#: src/Converter.cpp:786
+#: src/Converter.cpp:817
 msgid "Build errors"
 msgstr "Erreurs de compilation"
 
-#: src/Converter.cpp:787
+#: src/Converter.cpp:818
 msgid "There were errors during the build process."
 msgstr "Il y a eu des erreurs pendant la compilation."
 
-#: src/Converter.cpp:792
+#: src/Converter.cpp:823
 #, c-format
 msgid ""
 "An error occurred while running:\n"
@@ -35592,38 +35601,38 @@ msgstr ""
 "Une erreur s'est produite lors de l'exécution :\n"
 "%1$s"
 
-#: src/Converter.cpp:815
+#: src/Converter.cpp:846
 #, c-format
 msgid "Could not move a temporary directory from %1$s to %2$s."
 msgstr "Impossible de déplacer un répertoire temporaire de %1$s à %2$s."
 
-#: src/Converter.cpp:858
+#: src/Converter.cpp:889
 #, c-format
 msgid "Could not copy a temporary file from %1$s to %2$s."
 msgstr "Impossible de copier un fichier temporaire de %1$s vers %2$s."
 
-#: src/Converter.cpp:859
+#: src/Converter.cpp:890
 #, c-format
 msgid "Could not move a temporary file from %1$s to %2$s."
 msgstr "Impossible de déplacer un fichier temporaire de %1$s à %2$s."
 
-#: src/Converter.cpp:899
+#: src/Converter.cpp:930
 msgid "Running LaTeX..."
 msgstr "Exécution de LaTeX..."
 
-#: src/Converter.cpp:916
+#: src/Converter.cpp:948
 msgid "Export canceled"
 msgstr "Exportation annulée"
 
-#: src/Converter.cpp:917
+#: src/Converter.cpp:949
 msgid "The export process was terminated by the user."
 msgstr "Le processus d'exportation a été interrompu par l'utilisateur."
 
-#: src/Converter.cpp:927
+#: src/Converter.cpp:959
 msgid "Undefined reference"
 msgstr "Référence indéfinie"
 
-#: src/Converter.cpp:928
+#: src/Converter.cpp:960
 msgid ""
 "Undefined references or citations were found during the build.\n"
 "Please check the warnings in the LaTeX log (Document > LaTeX Log)."
@@ -35633,7 +35642,7 @@ msgstr ""
 "Veuillez vérifier les avertissements dans le journal LaTeX (Document > "
 "Fichier journal)."
 
-#: src/Converter.cpp:940
+#: src/Converter.cpp:972
 #, c-format
 msgid ""
 "LaTeX did not run successfully. Additionally, LyX could not locate the LaTeX "
@@ -35642,11 +35651,11 @@ msgstr ""
 "LaTeX ne s'est pas exécuté correctement. En plus, LyX n'a pas pu trouver le "
 "fichier journal LaTeX %1$s."
 
-#: src/Converter.cpp:943 src/Converter.cpp:950
+#: src/Converter.cpp:975 src/Converter.cpp:982
 msgid "LaTeX failed"
 msgstr "Échec de LaTeX"
 
-#: src/Converter.cpp:946
+#: src/Converter.cpp:978
 #, c-format
 msgid ""
 "The external program\n"
@@ -35659,11 +35668,11 @@ msgstr ""
 "s'est terminé avec une erreur. Il est recommandé de corriger l'origine de "
 "l'erreur du programme externe (vérifier les journaux). "
 
-#: src/Converter.cpp:952
+#: src/Converter.cpp:984
 msgid "Output is empty"
 msgstr "La sortie est vide"
 
-#: src/Converter.cpp:953
+#: src/Converter.cpp:985
 msgid "No output file was generated."
 msgstr "Aucun fichier imprimable créé."
 
@@ -35974,28 +35983,28 @@ msgstr ""
 msgid "   options: "
 msgstr "   options : "
 
-#: src/LaTeX.cpp:65
+#: src/LaTeX.cpp:69
 #, c-format
 msgid "Waiting for LaTeX run number %1$d"
 msgstr "Attend l'exécution LaTeX n°%1$d"
 
-#: src/LaTeX.cpp:363
+#: src/LaTeX.cpp:372
 msgid "Running Bibliography Processor."
 msgstr "Exécution du processeur bibliographique."
 
-#: src/LaTeX.cpp:424
+#: src/LaTeX.cpp:433
 msgid "Re-Running Bibliography Processor."
 msgstr "Ré-exécution du processeur bibliographique."
 
-#: src/LaTeX.cpp:466 src/LaTeX.cpp:498
+#: src/LaTeX.cpp:475 src/LaTeX.cpp:507
 msgid "Running Index Processor."
 msgstr "Exécution du processeur d'index."
 
-#: src/LaTeX.cpp:475 src/LaTeX.cpp:507
+#: src/LaTeX.cpp:484 src/LaTeX.cpp:516
 msgid "Index Processor Error"
 msgstr "Erreur du processeur d'index"
 
-#: src/LaTeX.cpp:476 src/LaTeX.cpp:508
+#: src/LaTeX.cpp:485 src/LaTeX.cpp:517
 msgid ""
 "The index processor did not run successfully. Please check the output of "
 "View > Messages Pane!"
@@ -36003,27 +36012,27 @@ msgstr ""
 "Le processeur d'index ne s'est pas exécuté correctement. Veuillez vérifier "
 "via Affichage > Panneau des messages !"
 
-#: src/LaTeX.cpp:664
+#: src/LaTeX.cpp:692
 msgid "Running Nomenclature Processor."
 msgstr "Exécution du processeur de la liste des symboles."
 
-#: src/LaTeX.cpp:1171
+#: src/LaTeX.cpp:1348
 msgid "(NOTE: The erroneous command is in the preamble)"
 msgstr "(Nota : la commande incorrecte est dans le préambule)"
 
-#: src/LaTeX.cpp:1663 src/LaTeX.cpp:1669 src/LaTeX.cpp:1678
+#: src/LaTeX.cpp:1840 src/LaTeX.cpp:1846 src/LaTeX.cpp:1855
 msgid "BibTeX error: "
 msgstr "Erreur BibTeX : "
 
-#: src/LaTeX.cpp:1685
+#: src/LaTeX.cpp:1862
 msgid "Biber error: "
 msgstr "Erreur Biber : "
 
-#: src/LaTeX.cpp:1714
+#: src/LaTeX.cpp:1891
 msgid "Makeindex error: "
 msgstr "Erreur makeindex : "
 
-#: src/LaTeX.cpp:1723
+#: src/LaTeX.cpp:1900
 msgid "Xindy error: "
 msgstr "Erreur xindy : "
 

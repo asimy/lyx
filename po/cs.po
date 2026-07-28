@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Lyx 2.4\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-07-15 16:16+0200\n"
+"POT-Creation-Date: 2026-07-28 11:08-0400\n"
 "PO-Revision-Date: 2025-03-28 01:09-0800\n"
 "Last-Translator: Pavel Sanda <sanda@lyx.org>\n"
 "Language-Team: Czech <LL@li.org>\n"
@@ -689,7 +689,7 @@ msgid "Remove the selected branch"
 msgstr "Smazat vybranou větev"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4912 src/Buffer.cpp:4925
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4922 src/Buffer.cpp:4935
 msgid "&Remove"
 msgstr "&Smazat"
 
@@ -764,8 +764,8 @@ msgstr "Přidat všechny neznámé větve do seznamu."
 msgid "Add A&ll"
 msgstr "Přidat &všechny"
 
-#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1518
-#: src/Buffer.cpp:4886 src/Buffer.cpp:4996 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1528
+#: src/Buffer.cpp:4896 src/Buffer.cpp:5006 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -2353,8 +2353,8 @@ msgstr "Typ odkazu"
 
 #: src/frontends/qt/ui/HyperlinkUi.ui:136
 msgid ""
-"Link to the web or any other target with an \"authority\" component (i."
-"e., :// in the URI)"
+"Link to the web or any other target with an \"authority\" component "
+"(i.e., :// in the URI)"
 msgstr "Odkaz na web nebo jiný cíl (za :// v URI)"
 
 #: src/frontends/qt/ui/HyperlinkUi.ui:139
@@ -3590,8 +3590,8 @@ msgstr "mml"
 
 #: src/frontends/qt/ui/OutputUi.ui:604 src/frontends/qt/ui/OutputUi.ui:622
 msgid ""
-"Scaling factor for images that are generated for some LaTeX constructs (e."
-"g., math formulae) in non-LaTeX output."
+"Scaling factor for images that are generated for some LaTeX constructs "
+"(e.g., math formulae) in non-LaTeX output."
 msgstr ""
 "Měřítko pro škálování obrázků generovaných pro některé LaTeX-ové konstrukce "
 "(např. matematické vzorce) ve výstupech nepoužívající LaTeX."
@@ -11899,7 +11899,8 @@ msgid "List of title note marks"
 msgstr "List of title note marks"
 
 #: lib/layouts/cas-common.inc:157
-msgid "Comma-separed integers IDs of Title Notes, e.g. 1,2"
+#, fuzzy
+msgid "Comma-separated integers IDs of Title Notes, e.g. 1,2"
 msgstr "Comma-separed integers IDs of Title Notes, e.g. 1,2"
 
 #: lib/layouts/cas-common.inc:181
@@ -15986,9 +15987,9 @@ msgid ""
 "it depends on R >= 2.14.1. For more info see http://yihui.name/knitr"
 msgstr ""
 "Použít balíček knitr pro dynamické generování reportů. Tento balíček pro "
-"jazyk R musí být naistalován pro správnou funkci modulu: install."
-"packages('knitr'). R je potřebné alespoň ve verzi >= 2.14.1. Další informace "
-"viz http://yihui.name/knitr"
+"jazyk R musí být naistalován pro správnou funkci modulu: "
+"install.packages('knitr'). R je potřebné alespoň ve verzi >= 2.14.1. Další "
+"informace viz http://yihui.name/knitr"
 
 #: lib/layouts/knitr.module:14 lib/layouts/litinsets.inc:12
 #: lib/layouts/sweave.module:14
@@ -33035,7 +33036,7 @@ msgstr "LyX nemohl vytvořit pomocný adresář '%1$s' (možná je zaplněn disk
 msgid "LyX attempted to close a document that had unsaved changes!\n"
 msgstr "LyX se pokusil uzavřít dokument, který obsahuje neuložené změny!\n"
 
-#: src/Buffer.cpp:581 src/Buffer.cpp:1726
+#: src/Buffer.cpp:581 src/Buffer.cpp:1736
 msgid "Save failed! Document is lost."
 msgstr "Uložení se nepovedlo! Dokument je ztracen."
 
@@ -33065,11 +33066,11 @@ msgstr "chybí \\begin_header"
 msgid "\\begin_document is missing"
 msgstr "chybí \\begin_document"
 
-#: src/Buffer.cpp:1076 src/Buffer.cpp:3180
+#: src/Buffer.cpp:1076 src/Buffer.cpp:3190
 msgid "Changes not shown in LaTeX output"
 msgstr "Změny nezobrazeny v LaTeX-ovém výstupu"
 
-#: src/Buffer.cpp:1077 src/Buffer.cpp:3181
+#: src/Buffer.cpp:1077 src/Buffer.cpp:3191
 msgid ""
 "Changes will not be highlighted in LaTeX output, because xcolor and ulem are "
 "not installed.\n"
@@ -33145,34 +33146,34 @@ msgid ""
 msgstr ""
 "%1$s je z odlišné verze LyX-u, ale konverzní skript lyx2lyx nebyl nalezen."
 
-#: src/Buffer.cpp:1418 src/Buffer.cpp:1425
+#: src/Buffer.cpp:1428 src/Buffer.cpp:1435
 msgid "Conversion script failed"
 msgstr "Konverzní skript selhal"
 
-#: src/Buffer.cpp:1419
+#: src/Buffer.cpp:1429
 #, c-format
 msgid ""
 "%1$s is from an older version of LyX and the lyx2lyx script failed to "
 "convert it."
 msgstr "%1$s je ze starší verze LyX-u a skript lyx2lyx selhal při konverzi."
 
-#: src/Buffer.cpp:1426
+#: src/Buffer.cpp:1436
 #, c-format
 msgid ""
 "%1$s is from a newer version of LyX and the lyx2lyx script failed to convert "
 "it."
 msgstr "%1$s je z novější verze LyX-u a skript lyx2lyx selhal při konverzi."
 
-#: src/Buffer.cpp:1505 src/Buffer.cpp:4896 src/Buffer.cpp:5005
+#: src/Buffer.cpp:1515 src/Buffer.cpp:4906 src/Buffer.cpp:5015
 msgid "File is read-only"
 msgstr "Dokument je jen ke čtení"
 
-#: src/Buffer.cpp:1506
+#: src/Buffer.cpp:1516
 #, c-format
 msgid "The file %1$s cannot be written because it is marked as read-only."
 msgstr "Soubor %1$s nelze zapsat, protože je nastaven pouze pro čtení."
 
-#: src/Buffer.cpp:1515
+#: src/Buffer.cpp:1525
 #, c-format
 msgid ""
 "Document %1$s has been externally modified. Are you sure you want to "
@@ -33180,21 +33181,21 @@ msgid ""
 msgstr ""
 "Dokument %1$s byl externě modifikován. Opravdu chcete tento soubor přepsat?"
 
-#: src/Buffer.cpp:1517
+#: src/Buffer.cpp:1527
 msgid "Overwrite modified file?"
 msgstr "Přepsat modifikovaný soubor?"
 
-#: src/Buffer.cpp:1518 src/Exporter.cpp:50
+#: src/Buffer.cpp:1528 src/Exporter.cpp:50
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
 #: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
 msgid "&Overwrite"
 msgstr "&Přepsat"
 
-#: src/Buffer.cpp:1583
+#: src/Buffer.cpp:1593
 msgid "Backup failure"
 msgstr "Zálohování selhalo"
 
-#: src/Buffer.cpp:1584
+#: src/Buffer.cpp:1594
 #, c-format
 msgid ""
 "Cannot create backup file %1$s.\n"
@@ -33203,11 +33204,11 @@ msgstr ""
 "LyX nebyl schopen vytvořit záložní soubor v %1$s.\n"
 "Zkontrolujte, zda-li daný adresář existuje a lze do něj zapisovat."
 
-#: src/Buffer.cpp:1619 src/Buffer.cpp:1630
+#: src/Buffer.cpp:1629 src/Buffer.cpp:1640
 msgid "Write failure"
 msgstr "Chyba zápisu"
 
-#: src/Buffer.cpp:1620
+#: src/Buffer.cpp:1630
 #, c-format
 msgid ""
 "The file has successfully been saved as:\n"
@@ -33224,7 +33225,7 @@ msgstr ""
 "Váš původní soubor byl zálohován do:\n"
 "  %3$s"
 
-#: src/Buffer.cpp:1631
+#: src/Buffer.cpp:1641
 #, c-format
 msgid ""
 "Cannot move saved file to:\n"
@@ -33237,42 +33238,42 @@ msgstr ""
 "Podařilo se ho ovšem uložit jako:\n"
 "  %2$s."
 
-#: src/Buffer.cpp:1647
+#: src/Buffer.cpp:1657
 #, c-format
 msgid "Saving document %1$s..."
 msgstr "Ukládá se %1$s..."
 
-#: src/Buffer.cpp:1662
+#: src/Buffer.cpp:1672
 msgid " could not write file!"
 msgstr " nepodařilo se zapsat soubor!"
 
-#: src/Buffer.cpp:1670
+#: src/Buffer.cpp:1680
 msgid " done."
 msgstr " hotovo."
 
-#: src/Buffer.cpp:1685
+#: src/Buffer.cpp:1695
 #, c-format
 msgid "LyX: Attempting to save document %1$s\n"
 msgstr "LyX: Pokus o uložení dokumentu %1$s\n"
 
-#: src/Buffer.cpp:1695 src/Buffer.cpp:1708 src/Buffer.cpp:1722
+#: src/Buffer.cpp:1705 src/Buffer.cpp:1718 src/Buffer.cpp:1732
 #, c-format
 msgid "Saved to %1$s. Phew.\n"
 msgstr "Úspěšně uloženo do %1$s.\n"
 
-#: src/Buffer.cpp:1698
+#: src/Buffer.cpp:1708
 msgid "Save failed! Trying again...\n"
 msgstr "Uložení se nepovedlo! Nový pokus...\n"
 
-#: src/Buffer.cpp:1712
+#: src/Buffer.cpp:1722
 msgid "Save failed! Trying yet again...\n"
 msgstr "Uložení se nepovedlo! Další pokus...\n"
 
-#: src/Buffer.cpp:1808
+#: src/Buffer.cpp:1818
 msgid "Iconv software exception Detected"
 msgstr "Iconv detekoval softwarovou vyjímku"
 
-#: src/Buffer.cpp:1809
+#: src/Buffer.cpp:1819
 #, c-format
 msgid ""
 "Please verify that the `iconv' support software is properly installed and "
@@ -33282,12 +33283,12 @@ msgstr ""
 "Prosím zkontrolujte že je správně nainstalován `iconv' a podporuje zvolené "
 "kódování (%1$s). Případně zkuste změnit kódování v Dokument>Nastavení>Jazyk."
 
-#: src/Buffer.cpp:1841
+#: src/Buffer.cpp:1851
 #, c-format
 msgid "Uncodable character '%1$s' (code point %2$s)"
 msgstr "Nekódovatelný znak '%1$s' (hodnota %2$s)"
 
-#: src/Buffer.cpp:1844
+#: src/Buffer.cpp:1854
 msgid ""
 "Some characters of your document are not representable in specific verbatim "
 "contexts.\n"
@@ -33297,12 +33298,12 @@ msgstr ""
 "specifickémkontextu.\n"
 "Mohla by pomoci změna kódování dokumentu na utf8."
 
-#: src/Buffer.cpp:1849
+#: src/Buffer.cpp:1859
 #, c-format
 msgid "Could not find LaTeX command for character '%1$s' (code point %2$s)"
 msgstr "Nepodařilo se najít příkaz LaTeX-u pro znak '%1$s' (hodnota %2$s)"
 
-#: src/Buffer.cpp:1852
+#: src/Buffer.cpp:1862
 msgid ""
 "Some characters of your document are probably not representable in the "
 "chosen encoding.\n"
@@ -33312,19 +33313,19 @@ msgstr ""
 "zvoleném kódování.\n"
 "Mohla by pomoci změna kódování dokumentu na utf8."
 
-#: src/Buffer.cpp:1860
+#: src/Buffer.cpp:1870
 msgid "iconv conversion failed"
 msgstr "iconv konverze se nezdařila"
 
-#: src/Buffer.cpp:1865
+#: src/Buffer.cpp:1875
 msgid "conversion failed"
 msgstr "konverze se nezdařila"
 
-#: src/Buffer.cpp:1980 src/insets/InsetGraphics.cpp:920
+#: src/Buffer.cpp:1990 src/insets/InsetGraphics.cpp:920
 msgid "Uncodable character in file path"
 msgstr "Nekódovatelné znaky v cestě k souboru"
 
-#: src/Buffer.cpp:1982
+#: src/Buffer.cpp:1992
 #, c-format
 msgid ""
 "The path of your document\n"
@@ -33347,31 +33348,31 @@ msgstr ""
 "Vyberte vhodné kódování dokumentu (např. utf8)\n"
 "nebo změňte cestu k souboru."
 
-#: src/Buffer.cpp:2073
+#: src/Buffer.cpp:2083
 #, c-format
 msgid "The languages %1$s are only supported by Babel."
 msgstr "Jazyky %1$s jsou podporované pouze Babel-em."
 
-#: src/Buffer.cpp:2074
+#: src/Buffer.cpp:2084
 #, c-format
 msgid "The language %1$s is only supported by Babel."
 msgstr "Jazyk %1$s je podporovaný pouze Babel-em."
 
-#: src/Buffer.cpp:2084
+#: src/Buffer.cpp:2094
 #, c-format
 msgid "The languages %1$s are only supported by Polyglossia."
 msgstr "Jazyky %1$s jsou podporované pouze balíčkem Polyglossia."
 
-#: src/Buffer.cpp:2085
+#: src/Buffer.cpp:2095
 #, c-format
 msgid "The language %1$s is only supported by Polyglossia."
 msgstr "Jazyk %1$s je podporovaný pouze balíčkem Polyglossia."
 
-#: src/Buffer.cpp:2091
+#: src/Buffer.cpp:2101
 msgid "Incompatible Languages!"
 msgstr "Nekompatibilní jazyky!"
 
-#: src/Buffer.cpp:2093
+#: src/Buffer.cpp:2103
 #, c-format
 msgid ""
 "You cannot use the following languages together in one LaTeX document "
@@ -33382,28 +33383,28 @@ msgstr ""
 "neboť vyžadují konfliktní balíčky:\n"
 "%1$s%2$s"
 
-#: src/Buffer.cpp:2414
+#: src/Buffer.cpp:2424
 msgid "Running chktex..."
 msgstr "Spouštím chktex..."
 
-#: src/Buffer.cpp:2433
+#: src/Buffer.cpp:2443
 msgid "chktex failure"
 msgstr "chktex selhal"
 
-#: src/Buffer.cpp:2434
+#: src/Buffer.cpp:2444
 msgid "Could not run chktex successfully."
 msgstr "chktex nelze úspěšně spustit."
 
-#: src/Buffer.cpp:2858
+#: src/Buffer.cpp:2868
 #, c-format
 msgid "Don't know how to export to format: %1$s"
 msgstr "Nedostatek informace pro export do formátu %1$s."
 
-#: src/Buffer.cpp:2937
+#: src/Buffer.cpp:2947
 msgid "Branch state changes in master document"
 msgstr "Stav větve změněn v hlavním dokumentu"
 
-#: src/Buffer.cpp:2938
+#: src/Buffer.cpp:2948
 #, c-format
 msgid ""
 "The state of the branch '%1$s' was changed in the master file. Please make "
@@ -33411,31 +33412,31 @@ msgid ""
 msgstr ""
 "Stav větve '%1$s' změněn v hlavním dokumentu - nezapomeňte na jeho uložení."
 
-#: src/Buffer.cpp:3007
+#: src/Buffer.cpp:3017
 #, c-format
 msgid "Error exporting to format: %1$s."
 msgstr "Chyba při exportu do formátu %1$s."
 
-#: src/Buffer.cpp:3016
+#: src/Buffer.cpp:3026
 msgid "Error generating literate programming code."
 msgstr "Chyba při generování kódu pro dokumnetované programování."
 
-#: src/Buffer.cpp:3105
+#: src/Buffer.cpp:3115
 #, c-format
 msgid "Branch \"%1$s\" already exists."
 msgstr "Větev \"%1$s\" již existuje."
 
-#: src/Buffer.cpp:3162
+#: src/Buffer.cpp:3172
 msgid "Error viewing the output file."
 msgstr "Chyba při zobrazování výstupního souboru."
 
-#: src/Buffer.cpp:3527 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3537 src/frontends/qt/GuiView.cpp:3114
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
 msgstr "Neplatný název souboru"
 
-#: src/Buffer.cpp:3528 src/insets/ExternalSupport.cpp:401
+#: src/Buffer.cpp:3538 src/insets/ExternalSupport.cpp:401
 #: src/insets/InsetGraphics.cpp:695 src/insets/InsetInclude.cpp:609
 msgid ""
 "The following filename will cause troubles when running the exported file "
@@ -33444,12 +33445,12 @@ msgstr ""
 "Následující jméno souboru pravděpodobně způsobí problémy při překladu "
 "exportovaného souboru LaTeX-em: "
 
-#: src/Buffer.cpp:3533 src/insets/ExternalSupport.cpp:406
+#: src/Buffer.cpp:3543 src/insets/ExternalSupport.cpp:406
 #: src/insets/InsetGraphics.cpp:702 src/insets/InsetInclude.cpp:613
 msgid "Problematic filename for DVI"
 msgstr "Problémové pojmenování souboru pro DVI"
 
-#: src/Buffer.cpp:3534 src/insets/ExternalSupport.cpp:407
+#: src/Buffer.cpp:3544 src/insets/ExternalSupport.cpp:407
 #: src/insets/InsetGraphics.cpp:703 src/insets/InsetInclude.cpp:614
 msgid ""
 "The following filename can cause troubles when running the exported file "
@@ -33458,11 +33459,11 @@ msgstr ""
 "Následující jméno souboru pravděpodobně způsobí problémy při překladu "
 "exportovaného souboru LaTeX-em a následném prohlížení DVI: "
 
-#: src/Buffer.cpp:3573 src/insets/InsetBibtex.cpp:349
+#: src/Buffer.cpp:3583 src/insets/InsetBibtex.cpp:349
 msgid "Export Warning!"
 msgstr "Export-varování!"
 
-#: src/Buffer.cpp:3574
+#: src/Buffer.cpp:3584
 msgid ""
 "There are spaces in the paths to your BibTeX databases.\n"
 "BibTeX will be unable to find them."
@@ -33470,55 +33471,55 @@ msgstr ""
 "V cestách k databázím BibTeX-u jsou mezery.\n"
 "BibTeX nebude schopen tyto databáze najít."
 
-#: src/Buffer.cpp:4251
+#: src/Buffer.cpp:4261
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Náhled zdrojového kódu pro odstavec %1$d"
 
-#: src/Buffer.cpp:4256
+#: src/Buffer.cpp:4266
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Náhled zdrojového kódu pro odstavce %1$s - %2$s"
 
-#: src/Buffer.cpp:4314
+#: src/Buffer.cpp:4324
 msgid "Preview source code"
 msgstr "Náhled zdrojového kódu"
 
-#: src/Buffer.cpp:4316
+#: src/Buffer.cpp:4326
 msgid "Preview preamble"
 msgstr "Preambule náhledu"
 
-#: src/Buffer.cpp:4318
+#: src/Buffer.cpp:4328
 msgid "Preview body"
 msgstr "Tělo náhledu"
 
-#: src/Buffer.cpp:4334
+#: src/Buffer.cpp:4344
 msgid "Plain text does not have a preamble."
 msgstr "Prostý text nemá preambuli."
 
-#: src/Buffer.cpp:4478
+#: src/Buffer.cpp:4488
 msgid "Autosaving current document..."
 msgstr "Automatické uložení současného dokumentu"
 
-#: src/Buffer.cpp:4608
+#: src/Buffer.cpp:4618
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Žádná informace pro export formátu %1$s."
 
-#: src/Buffer.cpp:4612
+#: src/Buffer.cpp:4622
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr "Rada: použijte fonty mimo TeX nebo nastavte kódování na '%1$s'"
 
-#: src/Buffer.cpp:4614
+#: src/Buffer.cpp:4624
 msgid "Couldn't export file"
 msgstr "Nelze exportovat soubor"
 
-#: src/Buffer.cpp:4682 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4692 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "Chyba ve jméně souboru"
 
-#: src/Buffer.cpp:4683
+#: src/Buffer.cpp:4693
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -33531,21 +33532,21 @@ msgstr ""
 "obsahuje mezery, které však nejsou povoleny vaší instalací TeX-u. Je třeba "
 "soubor uložit v adresáři neobsahujím mezery."
 
-#: src/Buffer.cpp:4773 src/Buffer.cpp:4803 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4783 src/Buffer.cpp:4813 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "Export dokumentu zrušen."
 
-#: src/Buffer.cpp:4806
+#: src/Buffer.cpp:4816
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Dokument exportován jako %1$s do souboru `%2$s'"
 
-#: src/Buffer.cpp:4813
+#: src/Buffer.cpp:4823
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Dokument exportován jako %1$s"
 
-#: src/Buffer.cpp:4882
+#: src/Buffer.cpp:4892
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -33556,23 +33557,23 @@ msgstr ""
 "\n"
 "Obnovit z nouzového uložení?"
 
-#: src/Buffer.cpp:4885
+#: src/Buffer.cpp:4895
 msgid "Load emergency save?"
 msgstr "Načíst nouzové uložení?"
 
-#: src/Buffer.cpp:4886
+#: src/Buffer.cpp:4896
 msgid "&Recover"
 msgstr "&Obnovit"
 
-#: src/Buffer.cpp:4886
+#: src/Buffer.cpp:4896
 msgid "&Load Original"
 msgstr "&Načíst původní"
 
-#: src/Buffer.cpp:4886
+#: src/Buffer.cpp:4896
 msgid "&Only show difference"
 msgstr "&Pouze ukaž rozdíly"
 
-#: src/Buffer.cpp:4897
+#: src/Buffer.cpp:4907
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -33582,15 +33583,15 @@ msgstr ""
 "má nastaveny atributy pouze pro čtení. Ujistěte se prosím, že jste uložili "
 "tento dokument jako odlišný soubor."
 
-#: src/Buffer.cpp:4904
+#: src/Buffer.cpp:4914
 msgid "Document was successfully recovered."
 msgstr "Dokument byl úspěšně obnoven."
 
-#: src/Buffer.cpp:4906
+#: src/Buffer.cpp:4916
 msgid "Document was NOT successfully recovered."
 msgstr "Dokument NEBYL úspěšně obnoven."
 
-#: src/Buffer.cpp:4907
+#: src/Buffer.cpp:4917
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -33599,31 +33600,31 @@ msgstr ""
 "Smazat nyní soubor s nouzovým uložením?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4911 src/Buffer.cpp:4923
+#: src/Buffer.cpp:4921 src/Buffer.cpp:4933
 msgid "Delete emergency file?"
 msgstr "Smazat nouzové uložení?"
 
-#: src/Buffer.cpp:4912 src/Buffer.cpp:4925
+#: src/Buffer.cpp:4922 src/Buffer.cpp:4935
 msgid "&Keep"
 msgstr "&Ponechat"
 
-#: src/Buffer.cpp:4916
+#: src/Buffer.cpp:4926
 msgid "Emergency file deleted"
 msgstr "Soubor s nouzovým uložením smazán."
 
-#: src/Buffer.cpp:4917
+#: src/Buffer.cpp:4927
 msgid "Do not forget to save your file now!"
 msgstr "Nezapomeňte uložit nyní váš soubor!"
 
-#: src/Buffer.cpp:4924
+#: src/Buffer.cpp:4934
 msgid "Remove emergency file now?"
 msgstr "Smazat nyní soubor s nouzovým uložením?"
 
-#: src/Buffer.cpp:4947
+#: src/Buffer.cpp:4957
 msgid "Can't rename emergency file!"
 msgstr "Nelze přejmenovat soubor nouzového uložení!"
 
-#: src/Buffer.cpp:4948
+#: src/Buffer.cpp:4958
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -33633,11 +33634,11 @@ msgstr ""
 "manuálně. V opačném případě budete při příštím otevření znovu dotázáni a "
 "může dojít k přepsání novější verze vašeho dokumentu. "
 
-#: src/Buffer.cpp:4953
+#: src/Buffer.cpp:4963
 msgid "Emergency File Renamed"
 msgstr "Soubor s nouzovým přejmenován"
 
-#: src/Buffer.cpp:4954
+#: src/Buffer.cpp:4964
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -33646,7 +33647,7 @@ msgstr ""
 "Soubor s nouzovým uložením přejmenován jako:\n"
 " %1$s"
 
-#: src/Buffer.cpp:4993
+#: src/Buffer.cpp:5003
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -33657,19 +33658,19 @@ msgstr ""
 "\n"
 "Načíst místo toho zálohu?"
 
-#: src/Buffer.cpp:4995
+#: src/Buffer.cpp:5005
 msgid "Load backup?"
 msgstr "Načíst zálohu?"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:5006
 msgid "&Load backup"
 msgstr "&Načíst zálohu"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:5006
 msgid "Load &original"
 msgstr "Načíst &původní"
 
-#: src/Buffer.cpp:5006
+#: src/Buffer.cpp:5016
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -33679,25 +33680,25 @@ msgstr ""
 "nastaveny atributy pouze pro čtení. Ujistěte se prosím, že jste uložili "
 "tento dokument jako odlišný soubor."
 
-#: src/Buffer.cpp:5398
+#: src/Buffer.cpp:5408
 msgid "Senseless!!! "
 msgstr "Nesmyslné! "
 
-#: src/Buffer.cpp:5622
+#: src/Buffer.cpp:5632
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Dokument %1$s znovunačten."
 
-#: src/Buffer.cpp:5625
+#: src/Buffer.cpp:5635
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Nelze znovunačíst dokument %1$s"
 
-#: src/Buffer.cpp:5798
+#: src/Buffer.cpp:5808
 msgid "File deleted from disk"
 msgstr "Soubor smazán z disku"
 
-#: src/Buffer.cpp:5799
+#: src/Buffer.cpp:5809
 #, c-format
 msgid ""
 "The file\n"
@@ -33815,8 +33816,8 @@ msgstr ""
 msgid "Document class not available"
 msgstr "Třída dokumentu není dostupná"
 
-#: src/BufferParams.cpp:2143 src/BufferParams.cpp:2304
-#: src/BufferParams.cpp:2863 src/Encoding.cpp:264 src/Paragraph.cpp:3214
+#: src/BufferParams.cpp:2153 src/BufferParams.cpp:2314
+#: src/BufferParams.cpp:2873 src/Encoding.cpp:264 src/Paragraph.cpp:3214
 #: src/frontends/qt/LaTeXHighlighter.cpp:178
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
@@ -33826,8 +33827,8 @@ msgstr "Třída dokumentu není dostupná"
 msgid "LyX Warning: "
 msgstr "Výstraha LyX-u: "
 
-#: src/BufferParams.cpp:2144 src/BufferParams.cpp:2305
-#: src/BufferParams.cpp:2864 src/Encoding.cpp:265 src/Paragraph.cpp:3215
+#: src/BufferParams.cpp:2154 src/BufferParams.cpp:2315
+#: src/BufferParams.cpp:2874 src/Encoding.cpp:265 src/Paragraph.cpp:3215
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
@@ -33836,11 +33837,11 @@ msgstr "Výstraha LyX-u: "
 msgid "uncodable character"
 msgstr "nekódovatelný znak"
 
-#: src/BufferParams.cpp:2157
+#: src/BufferParams.cpp:2167
 msgid "Uncodable character in document metadata"
 msgstr "Nekódovatelné znaky v metadatech dokumentu"
 
-#: src/BufferParams.cpp:2159
+#: src/BufferParams.cpp:2169
 #, c-format
 msgid ""
 "The metadata of your document contains glyphs that are unknown in the "
@@ -33858,11 +33859,11 @@ msgstr ""
 "\n"
 "Vyberte vhodné kódování dokumentu (např. utf8) nebo změnte metadata."
 
-#: src/BufferParams.cpp:2318
+#: src/BufferParams.cpp:2328
 msgid "Uncodable character in class options"
 msgstr "Nekódovatelný znak v nastaveních třídy"
 
-#: src/BufferParams.cpp:2320
+#: src/BufferParams.cpp:2330
 #, c-format
 msgid ""
 "The class options of your document contain glyphs that are unknown in the "
@@ -33881,7 +33882,7 @@ msgstr ""
 "Vyberte vhodné kódování dokumentu (např. utf8) nebo vhodně změnte nastavení "
 "třídy."
 
-#: src/BufferParams.cpp:2829
+#: src/BufferParams.cpp:2839
 #, c-format
 msgid ""
 "A layout definition sets the catcode of '@' to 12 ('other') in a context "
@@ -33892,15 +33893,15 @@ msgstr ""
 "('other') v kontextu, kde by měl zůstat 11 ('letter'):\n"
 "%1$sProsím opravte nebo nahlašte chybu!"
 
-#: src/BufferParams.cpp:2833
+#: src/BufferParams.cpp:2843
 msgid "Catcode mismatch"
 msgstr "Neshoda kategorií znaku (catcode)"
 
-#: src/BufferParams.cpp:2877
+#: src/BufferParams.cpp:2887
 msgid "Uncodable character in user preamble"
 msgstr "Nekódovatelné znaky v uživatelské preambuli"
 
-#: src/BufferParams.cpp:2879
+#: src/BufferParams.cpp:2889
 #, c-format
 msgid ""
 "The user preamble of your document contains glyphs that are unknown in the "
@@ -33918,7 +33919,7 @@ msgstr ""
 "\n"
 "Vyberte vhodné kódování dokumentu (např. utf8) nebo změnte preambuli."
 
-#: src/BufferParams.cpp:3218
+#: src/BufferParams.cpp:3228
 #, c-format
 msgid ""
 "The layout file:\n"
@@ -33932,11 +33933,11 @@ msgstr ""
 "Bude použita třída se standardním rozvržením.\n"
 "LyX nebude schopen vytvořit korektní výstup."
 
-#: src/BufferParams.cpp:3224
+#: src/BufferParams.cpp:3234
 msgid "Document class not found"
 msgstr "Třída dokumentu nenalezena"
 
-#: src/BufferParams.cpp:3231
+#: src/BufferParams.cpp:3241
 #, c-format
 msgid ""
 "Due to some error in it, the layout file:\n"
@@ -33950,23 +33951,23 @@ msgstr ""
 "Bude použita třída se standardním rozvržením.\n"
 "LyX nebude schopen vytvořit korektní výstup."
 
-#: src/BufferParams.cpp:3237 src/BufferView.cpp:1551 src/BufferView.cpp:1583
+#: src/BufferParams.cpp:3247 src/BufferView.cpp:1551 src/BufferView.cpp:1583
 msgid "Could not load class"
 msgstr "Nelze načíst třídu"
 
-#: src/BufferParams.cpp:3283
+#: src/BufferParams.cpp:3293
 msgid "Error reading internal layout information"
 msgstr "Chyba při čtení informací o rozvržení"
 
-#: src/BufferParams.cpp:3284 src/TextClass.cpp:2033 src/TextClass.cpp:2066
+#: src/BufferParams.cpp:3294 src/TextClass.cpp:2033 src/TextClass.cpp:2066
 msgid "Read Error"
 msgstr "Chyba čtení"
 
-#: src/BufferParams.cpp:4474
+#: src/BufferParams.cpp:4484
 msgid "No bibliography processor found!"
 msgstr "Nebyl nalezen generátor bibliografie!"
 
-#: src/BufferParams.cpp:4476
+#: src/BufferParams.cpp:4486
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -33979,11 +33980,11 @@ msgstr ""
 "nebudou vygenerovány.\n"
 "Prosíme opravte svoji instalaci!"
 
-#: src/BufferParams.cpp:4484
+#: src/BufferParams.cpp:4494
 msgid "Requested bibliography processor not found!"
 msgstr "Požadovaný generátor bibliografie nenalezen!"
 
-#: src/BufferParams.cpp:4486
+#: src/BufferParams.cpp:4496
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -33997,6 +33998,15 @@ msgstr ""
 "se může projevit v nečekých změnách v bibliografii, zkontrolujte podrobně "
 "výsledek!\n"
 "Doporučujeme nainstalovat chybějící generátor."
+
+#: src/BufferParams.cpp:4527
+#, fuzzy
+msgid "Requested bibliography command rejected"
+msgstr "Požadovaný generátor bibliografie nenalezen!"
+
+#: src/BufferParams.cpp:4528
+msgid "The bibliography processor command contains prohibited characters."
+msgstr ""
 
 #: src/BufferView.cpp:197
 msgid "No more insets"
@@ -34726,7 +34736,7 @@ msgstr ""
 msgid "Security Warning"
 msgstr "Bezpečnostní upozornění"
 
-#: src/Converter.cpp:345
+#: src/Converter.cpp:345 src/LaTeX.cpp:945
 #, c-format
 msgid ""
 "<p>The following LaTeX backend has been requested to allow execution of "
@@ -34768,7 +34778,7 @@ msgstr ""
 "odškrtněte <i>Bezpečnost &#x25b9; Zákaz použití konvertorů vyžadujících "
 "souhlas</i>.)"
 
-#: src/Converter.cpp:373
+#: src/Converter.cpp:373 src/LaTeX.cpp:943
 msgid "A LaTeX backend requires your authorization"
 msgstr "Backend LaTeX-u vyžaduje vaši autorizaci"
 
@@ -34776,7 +34786,7 @@ msgstr "Backend LaTeX-u vyžaduje vaši autorizaci"
 msgid "An external converter requires your authorization"
 msgstr "Externí konvertor vyžaduje vaši autorizaci"
 
-#: src/Converter.cpp:377
+#: src/Converter.cpp:377 src/LaTeX.cpp:952
 msgid ""
 "<p>Should LaTeX backends be allowed to run external programs?</p><p><b>Allow "
 "them only if you trust the origin/sender of the LyX document!</b></p>"
@@ -34793,7 +34803,7 @@ msgstr ""
 "Přejete si spustit tento konvertor?</p><p><b>Povolte spuštění pouze v "
 "případě, že důvěřujete zdroji/původci dokumentů LyX-u!"
 
-#: src/Converter.cpp:384
+#: src/Converter.cpp:384 src/LaTeX.cpp:960 src/LaTeX.cpp:966
 msgid "Do &not allow"
 msgstr "&Nepovolit"
 
@@ -34801,7 +34811,7 @@ msgstr "&Nepovolit"
 msgid "Do &not run"
 msgstr "N&espouštět"
 
-#: src/Converter.cpp:385
+#: src/Converter.cpp:385 src/LaTeX.cpp:960 src/LaTeX.cpp:966
 msgid "A&llow"
 msgstr "&Povollit"
 
@@ -34809,7 +34819,7 @@ msgstr "&Povollit"
 msgid "&Run"
 msgstr "&Spustit"
 
-#: src/Converter.cpp:387
+#: src/Converter.cpp:387 src/LaTeX.cpp:967
 msgid "&Always allow for this document"
 msgstr "Povolit &vždy pro tento dokument"
 
@@ -34817,11 +34827,11 @@ msgstr "Povolit &vždy pro tento dokument"
 msgid "&Always run for this document"
 msgstr "Vždy sp&ouštět pro tento dokument"
 
-#: src/Converter.cpp:459 src/Converter.cpp:733 src/Converter.cpp:762
+#: src/Converter.cpp:459 src/Converter.cpp:764 src/Converter.cpp:793
 msgid "Converter killed"
 msgstr "Konvertor přerušen"
 
-#: src/Converter.cpp:460 src/Converter.cpp:734 src/Converter.cpp:763
+#: src/Converter.cpp:460 src/Converter.cpp:765 src/Converter.cpp:794
 #, c-format
 msgid ""
 "The following converter was killed by the user.\n"
@@ -34831,8 +34841,8 @@ msgstr ""
 " %1$s\n"
 "byl zrušen uživatelem.\n"
 
-#: src/Converter.cpp:479 src/Converter.cpp:791 src/Converter.cpp:814
-#: src/Converter.cpp:856
+#: src/Converter.cpp:479 src/Converter.cpp:822 src/Converter.cpp:845
+#: src/Converter.cpp:887
 msgid "Cannot convert file"
 msgstr "Soubor nelze konvertovat"
 
@@ -34845,11 +34855,11 @@ msgstr ""
 "Žádná informace pro konverzi souborů formátu %1$s do %2$s.\n"
 "Definujte konvertor v nastaveních."
 
-#: src/Converter.cpp:602 src/frontends/qt/GuiDocument.cpp:2216
+#: src/Converter.cpp:633 src/frontends/qt/GuiDocument.cpp:2216
 msgid "Pygments driver command not found!"
 msgstr "Příkaz ovladače balíčku Pygments nenalezen!"
 
-#: src/Converter.cpp:603 src/frontends/qt/GuiDocument.cpp:2217
+#: src/Converter.cpp:634 src/frontends/qt/GuiDocument.cpp:2217
 msgid ""
 "The driver command necessary to use the minted package\n"
 "(pygmentize) has not been found. Make sure you have\n"
@@ -34869,15 +34879,15 @@ msgstr ""
 "\n"
 "kde 'driver' je jméno příkazu ovladače."
 
-#: src/Converter.cpp:709 src/Format.cpp:708 src/Format.cpp:778
+#: src/Converter.cpp:740 src/Format.cpp:708 src/Format.cpp:778
 msgid "Executing command: "
 msgstr "Spouštění příkazu: "
 
-#: src/Converter.cpp:774
+#: src/Converter.cpp:805
 msgid "Process Killed"
 msgstr "Proces přerušen"
 
-#: src/Converter.cpp:775
+#: src/Converter.cpp:806
 #, c-format
 msgid ""
 "The conversion process was killed while running:\n"
@@ -34886,11 +34896,11 @@ msgstr ""
 "Konverzní proces byl přerušen za běhu:\n"
 "%1$s"
 
-#: src/Converter.cpp:780
+#: src/Converter.cpp:811
 msgid "Process Timed Out"
 msgstr "Čas procesu vypršel"
 
-#: src/Converter.cpp:781
+#: src/Converter.cpp:812
 #, c-format
 msgid ""
 "The conversion process:\n"
@@ -34901,15 +34911,15 @@ msgstr ""
 "%1$s\n"
 "vypršel čas před dokončením."
 
-#: src/Converter.cpp:786
+#: src/Converter.cpp:817
 msgid "Build errors"
 msgstr "Chyby při sestavování"
 
-#: src/Converter.cpp:787
+#: src/Converter.cpp:818
 msgid "There were errors during the build process."
 msgstr "Nastaly chyby během procesu sestavování."
 
-#: src/Converter.cpp:792
+#: src/Converter.cpp:823
 #, c-format
 msgid ""
 "An error occurred while running:\n"
@@ -34918,38 +34928,38 @@ msgstr ""
 "Chyba při běhu:\n"
 "%1$s"
 
-#: src/Converter.cpp:815
+#: src/Converter.cpp:846
 #, c-format
 msgid "Could not move a temporary directory from %1$s to %2$s."
 msgstr "Nelze přesunout pomocný adresář z %1$s do %2$s."
 
-#: src/Converter.cpp:858
+#: src/Converter.cpp:889
 #, c-format
 msgid "Could not copy a temporary file from %1$s to %2$s."
 msgstr "Nelze zkopírovat pomocný soubor z %1$s do %2$s."
 
-#: src/Converter.cpp:859
+#: src/Converter.cpp:890
 #, c-format
 msgid "Could not move a temporary file from %1$s to %2$s."
 msgstr "Nelze přesunout pomocný soubor z %1$s do %2$s."
 
-#: src/Converter.cpp:899
+#: src/Converter.cpp:930
 msgid "Running LaTeX..."
 msgstr "Spouštím LaTeX..."
 
-#: src/Converter.cpp:916
+#: src/Converter.cpp:948
 msgid "Export canceled"
 msgstr "Export zrušen"
 
-#: src/Converter.cpp:917
+#: src/Converter.cpp:949
 msgid "The export process was terminated by the user."
 msgstr "Export byl zrušen uživatelem."
 
-#: src/Converter.cpp:927
+#: src/Converter.cpp:959
 msgid "Undefined reference"
 msgstr "Nedefinovaný odkaz"
 
-#: src/Converter.cpp:928
+#: src/Converter.cpp:960
 msgid ""
 "Undefined references or citations were found during the build.\n"
 "Please check the warnings in the LaTeX log (Document > LaTeX Log)."
@@ -34957,7 +34967,7 @@ msgstr ""
 "Během překladu byly nalezeny nedefinované odkazy nebo citace.\n"
 "Zkontrolujte nahlášená varování v logu LaTeX-u (Dokument > Log LaTeX-u). "
 
-#: src/Converter.cpp:940
+#: src/Converter.cpp:972
 #, c-format
 msgid ""
 "LaTeX did not run successfully. Additionally, LyX could not locate the LaTeX "
@@ -34965,11 +34975,11 @@ msgid ""
 msgstr ""
 "LaTeX neproběhl úspěšně. Navíc nebyl LyX schopen najít výstup LaTeX-u %1$s."
 
-#: src/Converter.cpp:943 src/Converter.cpp:950
+#: src/Converter.cpp:975 src/Converter.cpp:982
 msgid "LaTeX failed"
 msgstr "LaTeX selhal"
 
-#: src/Converter.cpp:946
+#: src/Converter.cpp:978
 #, c-format
 msgid ""
 "The external program\n"
@@ -34982,11 +34992,11 @@ msgstr ""
 "skončil s chybou. Pokuste se opravit příčinu chyby externího programu "
 "prohlédnutím logů."
 
-#: src/Converter.cpp:952
+#: src/Converter.cpp:984
 msgid "Output is empty"
 msgstr "Výstup je prázdný"
 
-#: src/Converter.cpp:953
+#: src/Converter.cpp:985
 msgid "No output file was generated."
 msgstr "Nebyl vygenerován výstupní soubor."
 
@@ -35292,28 +35302,28 @@ msgstr ""
 msgid "   options: "
 msgstr "   volby: "
 
-#: src/LaTeX.cpp:65
+#: src/LaTeX.cpp:69
 #, c-format
 msgid "Waiting for LaTeX run number %1$d"
 msgstr "Čekání na běh LaTeX-u číslo %1$d"
 
-#: src/LaTeX.cpp:363
+#: src/LaTeX.cpp:372
 msgid "Running Bibliography Processor."
 msgstr "Spouštím generátor bibliografie."
 
-#: src/LaTeX.cpp:424
+#: src/LaTeX.cpp:433
 msgid "Re-Running Bibliography Processor."
 msgstr "Další běh generátoru bibliografie."
 
-#: src/LaTeX.cpp:466 src/LaTeX.cpp:498
+#: src/LaTeX.cpp:475 src/LaTeX.cpp:507
 msgid "Running Index Processor."
 msgstr "Spouštím generátor rejstříku."
 
-#: src/LaTeX.cpp:475 src/LaTeX.cpp:507
+#: src/LaTeX.cpp:484 src/LaTeX.cpp:516
 msgid "Index Processor Error"
 msgstr "Chyba generátoru rejstříku."
 
-#: src/LaTeX.cpp:476 src/LaTeX.cpp:508
+#: src/LaTeX.cpp:485 src/LaTeX.cpp:517
 msgid ""
 "The index processor did not run successfully. Please check the output of "
 "View > Messages Pane!"
@@ -35321,27 +35331,27 @@ msgstr ""
 "Genrátor rejstříku skončil s chybou. Prosím zkontrolujte výstup v Prohlížet "
 "> Ladící výpisy!"
 
-#: src/LaTeX.cpp:664
+#: src/LaTeX.cpp:692
 msgid "Running Nomenclature Processor."
 msgstr "Spouštím generátor nomenklatory."
 
-#: src/LaTeX.cpp:1171
+#: src/LaTeX.cpp:1348
 msgid "(NOTE: The erroneous command is in the preamble)"
 msgstr "(Pozn.: Chybný příkaz je v preambuli)"
 
-#: src/LaTeX.cpp:1663 src/LaTeX.cpp:1669 src/LaTeX.cpp:1678
+#: src/LaTeX.cpp:1840 src/LaTeX.cpp:1846 src/LaTeX.cpp:1855
 msgid "BibTeX error: "
 msgstr "Chyba BibTeX-u"
 
-#: src/LaTeX.cpp:1685
+#: src/LaTeX.cpp:1862
 msgid "Biber error: "
 msgstr "Chyba Biber-u: "
 
-#: src/LaTeX.cpp:1714
+#: src/LaTeX.cpp:1891
 msgid "Makeindex error: "
 msgstr "Chyba Makeindex-u: "
 
-#: src/LaTeX.cpp:1723
+#: src/LaTeX.cpp:1900
 msgid "Xindy error: "
 msgstr "Chyba Xindy: "
 
@@ -35799,11 +35809,11 @@ msgstr "Kontrolovat existenci naposledy otevřených souborů."
 
 #: src/LyXRC.cpp:3219
 msgid ""
-"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 -"
-"n38\" Refer to the ChkTeX documentation."
+"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 "
+"-n38\" Refer to the ChkTeX documentation."
 msgstr ""
-"Nastavte způsob spuštění chktex-u. Např. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -"
-"n25 -n30 -n38\" Viz dokumentace ChkTeX-u."
+"Nastavte způsob spuštění chktex-u. Např. \"chktex -n11 -n1 -n3 -n6 -n9 -22 "
+"-n25 -n30 -n38\" Viz dokumentace ChkTeX-u."
 
 #: src/LyXRC.cpp:3226
 msgid ""
@@ -35929,8 +35939,8 @@ msgid ""
 "\"makeindex.sh -m $$lang\"."
 msgstr ""
 "Parametry pro makeindex (viz man makeindex). Lze nastavit alternativní "
-"kompilátor - např. za použití xindy/make-rules by příkaz vypadal \"makeindex."
-"sh -m $$lang\"."
+"kompilátor - např. za použití xindy/make-rules by příkaz vypadal "
+"\"makeindex.sh -m $$lang\"."
 
 #: src/LyXRC.cpp:3308
 msgid "Define the options of the index program for PLaTeX (Japanese LaTeX)."
