@@ -900,6 +900,11 @@ void InsetMathHull::preparePreview(DocIterator const & pos,
 		setfont += from_ascii("\\textbf{");
 		endfont += '}';
 	}
+	ColorCode color = font.fontInfo().color();
+	if (color != Color_none) {
+		setfont += from_ascii("{\\color{" + lcolor.getLaTeXName(color) + "}");
+		endfont += '}';
+	}
 	if (lsize != "normalsize" && !prefixIs(lsize, "error"))
 		setfont += from_ascii("\\" + lsize + '\n');
 
