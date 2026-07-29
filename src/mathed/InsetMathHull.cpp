@@ -901,7 +901,7 @@ void InsetMathHull::preparePreview(DocIterator const & pos,
 		endfont += '}';
 	}
 	ColorCode color = font.fontInfo().color();
-	if (color != Color_none) {
+	if (color != Color_none && color != Color_inherit && color != Color_ignore) {
 		setfont += from_ascii("{\\color{" + lcolor.getLaTeXName(color) + "}");
 		endfont += '}';
 	}
