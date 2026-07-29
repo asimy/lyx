@@ -1706,7 +1706,7 @@ void LyXRC::write(ostream & os, bool ignore_system_lyxrc, string const & name) c
 		if (ignore_system_lyxrc ||
 			color_scheme != system_lyxrc.color_scheme) {
 			os << "# Set color scheme (system|light|dark)\n";
-			os << "\\color_scheme " << color_scheme << '\n';
+			os << "\\color_scheme \"" << color_scheme << "\"\n";
 		}
 		if (tag != RC_LAST)
 			break;
