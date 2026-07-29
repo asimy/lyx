@@ -59,6 +59,10 @@ private Q_SLOTS:
 	void downClicked();
 	void typeChanged();
 
+protected Q_SLOTS:
+	///
+	bool eventFilter(QObject *, QEvent *) override;
+
 private:
 	///
 	bool isBufferDependent() const override { return true; }

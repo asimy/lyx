@@ -17,21 +17,13 @@ What's new
 
 - Improve support for newer minted versions.
 
-* MISCELLANEOUS
-
-- Fix longstanding bug in comparison feature, which missed changes in
-  nested insets (bug #9395).
-
 
 * TEX2LYX IMPROVEMENTS
 
 
 * USER INTERFACE
 
-- Fix autoselect filter on Citation dialog (bug #13333).
-
-- Font changes should not be allowed for passthru environment
-  (e.g. verbatim). Fixes bug #13350.
+- Improve keyboard navigation in Cross-References dialog.
 
 
 * DOCUMENTATION AND LOCALIZATION
@@ -51,9 +43,12 @@ What's new
 
 - Fix captions of starred theorems (bug 13356).
 
+- Font changes should not be allowed for passthru environment
+  (e.g. verbatim). Fixes bug #13350.
 
 * USER INTERFACE
 
+- Fix autoselect filter on Citation dialog (bug #13333).
 
 * INTERNALS
 
@@ -80,4 +75,10 @@ What's new
 
 
 * BUILD/INSTALLATION
+
+
+* MISCELLANEOUS
+
+- Fix longstanding bug in comparison feature, which missed changes in
+  nested insets (bug #9395).
 
