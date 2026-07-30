@@ -7,6 +7,14 @@ changes happened in particular if possible. A good example would be
 
 -----------------------
 
+2026-07-30 Koji Yokota <yokota@lyx.org>
+	* Format incremented to 655:
+	  Support ARGB colors. \color now takes 32bit hexnames instead of 16bit
+	  in the form of:
+	     \color <#AARRGGBB> <#AARRGGBB>
+	  where the first and second arguments are light and dark colors,
+	  respectively.
+
 2026-07-24 Jürgen Spitzmüller <spitz@lyx.org>
 	* Format incremented to 654: Support some specific minted languages.
 	  - These have other names than the listings ones or are categorized as dialects.

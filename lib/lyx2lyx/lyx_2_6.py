@@ -1525,6 +1525,49 @@ def revert_mintedlangs(document):
             lps_res.append(l)
         document.body[k] = "lstparams \"%s\"" % ",".join(lps_res)
 
+def revert_hex32colors(document):
+    """Revert 32bit ARGB hex colors to 16bit RGB"""
+    i = 0
+    while True:
+        i = find_token(document.header, "\\color", i + 1)
+        if i == -1:
+            break
+        cn = get_quoted_value(document.header, "\\color", i, i + 1)
+
+        hex32colors = []
+        hex16colors  = []
+        hex32colors = cn.split()
+        for col in hex32colors:
+            if col.startswith("#"):
+                if len(col) == 9:
+                    hex16colors.append("#" + col[3:])
+                elif len(col) == 7:
+                    hex16colors.append(col)
+            else:
+                hex16colors.append(col)
+        document.header[i] = "\\color %s" % ' '.join(hex16colors)
+
+    i = 0
+    while True:
+        i = find_token(document.body, "\\color", i + 1)
+        if i == -1:
+            return
+        cn = get_quoted_value(document.body, "\\color", i, i + 1)
+
+        hex32colors = []
+        hex16colors  = []
+        hex32colors = cn.split()
+        for col in hex32colors:
+            if col.startswith("#"):
+                if len(col) == 9:
+                    hex16colors.append("#" + col[3:])
+                elif len(col) == 7:
+                    hex16colors.append(col)
+            else:
+                hex16colors.append(col)
+        document.body[i] = "\\color %s" % ' '.join(hex16colors)
+
+
 ##
 # Conversion hub
 #
@@ -1541,11 +1584,13 @@ convert = [
     [651, []],
     [652, [convert_removed_numeric]],
     [653, []],
-    [654, []]
+    [654, []],
+    [655, []]
 ]
 
 
 revert = [
+    [654, [revert_hex32colors]],
     [653, [revert_mintedlangs]],
     [652, [revert_specialfonts]],
     [651, [revert_numeric]],
