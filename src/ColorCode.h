@@ -261,7 +261,7 @@ enum ColorCode {
 	Color_inherit,
 	/// For ignoring updates of a color
 	Color_ignore,
-	Color_max = 500
+	Color_max = 1000
 };
 
 
