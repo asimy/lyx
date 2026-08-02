@@ -473,8 +473,7 @@ void GuiInputMethod::setPreeditStyle(
 	}
 #endif // QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 
-	d->im_state_.composing_mode_ =
-	        d->caret_rel_pos_ == (pos_type)d->preedit_str_.length();
+	d->im_state_.composing_mode_ = d->style_.segments_.size() == 1;
 
 	if (d->im_state_.composing_mode_) {
 		if (d->im_off_in_math_ ||
