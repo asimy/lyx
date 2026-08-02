@@ -206,7 +206,7 @@
       <item row="0" column="0">
        <widget class="QLabel" name="parfillskipLA">
         <property name="text">
-         <string>&amp;Minimum last line free space:</string>
+         <string>&amp;Minimum trailing space:</string>
         </property>
         <property name="buddy">
          <cstring>parfillskipCO</cstring>
@@ -216,7 +216,7 @@
       <item row="0" column="1">
        <widget class="QComboBox" name="parfillskipCO">
         <property name="toolTip">
-         <string>Specifiy the minimum amount of free space in the last line of a paragraph</string>
+         <string>Specify the minimum amount of free space at the end of the final line of a paragraph</string>
         </property>
        </widget>
       </item>
