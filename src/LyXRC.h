@@ -111,7 +111,8 @@ public:
 		RC_JINDEX_COMMAND,
 		RC_KBMAP,
 		RC_KBMAP_PRIMARY,
-		RC_KBMAP_SECONDARY,
+		RC_KBMAP_FOLLOW_LANGUAGE,
+		RC_KBMAP_LANG,
 		RC_LANGUAGE_AUTO_BEGIN,
 		RC_LANGUAGE_AUTO_END,
 		RC_LANGUAGE_COMMAND_BEGIN,
@@ -384,10 +385,12 @@ public:
 	bool spellcheck_notes = true;
 	///
 	bool use_kbmap = false;
-	///
-	std::string primary_kbmap;
-	///
-	std::string secondary_kbmap;
+	/// the keyboard map to load at start-up, if use_kbmap is set
+	std::string default_kbmap;
+	/// select the keyboard map by language instead of default_kbmap
+	bool keymap_follow_language = false;
+	/// keyboard map per language code, used when keymap_follow_language is set
+	std::map<std::string, std::string> keymap_by_language;
 	///
 	std::string lyxpipes;
 	///

@@ -17,6 +17,9 @@
 
 #include "Trans.h"
 
+#include <map>
+#include <string>
+
 
 namespace lyx {
 
@@ -26,42 +29,52 @@ namespace lyx {
  */
 class Intl {
 public:
-	/// which keymap is currently used ?
-	enum Keymap {
-		PRIMARY,
-		SECONDARY
-	};
-
 	Intl();
 
-	/// {en/dis}able the keymap
-	void keyMapOn(bool on);
+	/// select a keymap by name (base name of a .kmap file); false if not found
+	bool selectMap(std::string const & name);
 
-	/// set the primary language keymap
-	void keyMapPrim();
+	/// Turn off key mapping.
+	void deselectMap();
 
-	/// set the secondary language keymap
-	void keyMapSec();
-
-	/// turn on/off key mappings, status in keymapon
-	void toggleKeyMap();
+	/// force-apply like syncActiveMap(); used by keymap-select with no argument
+	void selectDefault(std::string const & langcode);
 
 	/// initialize key mapper
 	void initKeyMapper(bool on);
 
+	/// is keyboard mapping enabled at all (the "Use keyboard map" preference)?
+	bool enabled() const { return use_kbmap_; }
+
+	/// choose the active map automatically from the language at the cursor?
+	bool followLanguage() const { return use_kbmap_ && follow_language_; }
+
+	/// configured keymap for the language, or the default; empty if neither is set
+	std::string mapForLanguage(std::string const & langcode) const;
+
+	/// reapply the target map only if it changed, so manual overrides stick
+	void syncActiveMap(std::string const & langcode);
+
+	/// name of the currently selected map, empty if none
+	std::string const & activeMap() const { return active_map_; }
+
 	// Get the Translation Manager
 	inline TransManager & getTransManager() { return trans; }
 
-	/// using primary or secondary keymap ?
-	Keymap keymap;
-
 private:
-	/// is key mapping enabled ?
-	bool keymapon;
-	/// the primary language keymap
-	std::string & prim_lang;
-	/// the secondary language keymap
-	std::string & sec_lang;
+	/// currently selected map, empty if none
+	std::string active_map_;
+	/// last synced (map, langcode); catches real changes even if the map repeats
+	std::string last_synced_;
+	std::string last_langcode_;
+	/// the "Use keyboard map" preference: master on/off switch
+	bool & use_kbmap_;
+	/// the default keymap, loaded at start-up if enabled
+	std::string & default_lang_;
+	/// select the active map automatically from the language at the cursor?
+	bool & follow_language_;
+	/// per-language map assignments, used when follow_language_ is set
+	std::map<std::string, std::string> & lang_keymaps_;
 	/// the translation manager
 	TransManager trans;
 };

@@ -22,55 +22,88 @@ namespace lyx {
 
 
 Intl::Intl()
-	: keymap(Intl::PRIMARY), keymapon(lyxrc.use_kbmap),
-	prim_lang(lyxrc.primary_kbmap), sec_lang(lyxrc.secondary_kbmap)
+	: use_kbmap_(lyxrc.use_kbmap),
+	  default_lang_(lyxrc.default_kbmap),
+	  follow_language_(lyxrc.keymap_follow_language),
+	  lang_keymaps_(lyxrc.keymap_by_language)
 {
 }
 
 
-void Intl::keyMapOn(bool on)
+bool Intl::selectMap(std::string const & name)
 {
-	keymapon = on;
-
-	if (on) {
-		if (keymap == PRIMARY)
-			keyMapPrim();
-		else
-			keyMapSec();
-	} else {
-		trans.disableKeymap();
+	if (name.empty()) {
+		deselectMap();
+		return true;
 	}
+
+	if (trans.setActive(name) != 0)
+		return false;
+
+	active_map_ = name;
+	return true;
 }
 
 
-void Intl::toggleKeyMap()
+void Intl::deselectMap()
 {
-	if (keymapon && (keymap == PRIMARY))
-		keyMapSec();
-	else if (keymapon)
-		keyMapOn(false);
+	trans.disableKeymap();
+	active_map_.erase();
+}
+
+
+std::string Intl::mapForLanguage(std::string const & langcode) const
+{
+	std::map<std::string, std::string>::const_iterator it =
+		lang_keymaps_.find(langcode);
+	return it == lang_keymaps_.end() ? default_lang_ : it->second;
+}
+
+
+void Intl::syncActiveMap(std::string const & langcode)
+{
+	if (!use_kbmap_) {
+		deselectMap();
+		last_synced_.erase();
+		last_langcode_.erase();
+		return;
+	}
+
+	// a language changemust focre a resync even if it resolves to the
+	// same map name as before (e.g. two languages sharing the default)
+	bool const lang_changed = follow_language_ && langcode != last_langcode_;
+	last_langcode_ = langcode;
+
+	std::string const wanted =
+		follow_language_ ? mapForLanguage(langcode) : default_lang_;
+	if (!lang_changed && wanted == last_synced_)
+		return;
+
+	last_synced_ = wanted;
+	if (wanted.empty())
+		deselectMap();
 	else
-		keyMapPrim();
+		selectMap(wanted);
 }
 
 
-void Intl::keyMapPrim()
+void Intl::selectDefault(std::string const & langcode)
 {
-	if (!trans.setPrimary(prim_lang))
-		trans.enablePrimary();
+	if (!use_kbmap_) {
+		deselectMap();
+		last_synced_.erase();
+		last_langcode_.erase();
+		return;
+	}
 
-	keymapon = true;
-	keymap = PRIMARY;
-}
-
-
-void Intl::keyMapSec()
-{
-	if (!trans.setSecondary(sec_lang))
-		trans.enableSecondary();
-
-	keymapon = true;
-	keymap = SECONDARY;
+	std::string const wanted =
+		follow_language_ ? mapForLanguage(langcode) : default_lang_;
+	last_synced_ = wanted;
+	last_langcode_ = langcode;
+	if (wanted.empty())
+		deselectMap();
+	else
+		selectMap(wanted);
 }
 
 
@@ -78,20 +111,10 @@ void Intl::initKeyMapper(bool on)
 {
 	LYXERR(Debug::INIT, "Initializing key mappings...");
 
-	if (trans.setPrimary(prim_lang) == -1)
-		prim_lang.erase();
-	if (trans.setSecondary(sec_lang) == -1)
-		sec_lang.erase();
-
-	if (prim_lang.empty() && sec_lang.empty())
-		keymapon = false;
-	else
-		keymapon = on;
-
-	keyMapOn(keymapon);
-
-	if (keymapon)
-		keyMapPrim();
+	if (!on || default_lang_.empty() || !selectMap(default_lang_))
+		deselectMap();
+	last_synced_ = active_map_;
+	last_langcode_.erase();
 }
 
 

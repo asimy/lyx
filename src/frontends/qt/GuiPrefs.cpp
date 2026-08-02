@@ -318,8 +318,6 @@ PrefInput::PrefInput(GuiPreferences * form)
 		this, SIGNAL(changed()));
 	connect(firstKeymapED, SIGNAL(textChanged(QString)),
 		this, SIGNAL(changed()));
-	connect(secondKeymapED, SIGNAL(textChanged(QString)),
-		this, SIGNAL(changed()));
 	connect(mouseWheelSpeedSB, SIGNAL(valueChanged(double)),
 		this, SIGNAL(changed()));
 	connect(scrollzoomEnableCB, SIGNAL(clicked()),
@@ -330,6 +328,21 @@ PrefInput::PrefInput(GuiPreferences * form)
 		this, SIGNAL(changed()));
 	connect(mmPasteCB, SIGNAL(toggled(bool)),
 		this, SIGNAL(changed()));
+	connect(keymapFollowLangCB, SIGNAL(clicked()),
+		this, SIGNAL(changed()));
+	connect(keymapLangAddPB, SIGNAL(clicked()),
+		this, SLOT(addKeymapLang()));
+	connect(keymapLangAddPB, SIGNAL(clicked()),
+		this, SIGNAL(changed()));
+	connect(keymapLangRemovePB, SIGNAL(clicked()),
+		this, SLOT(removeKeymapLang()));
+	connect(keymapLangRemovePB, SIGNAL(clicked()),
+		this, SIGNAL(changed()));
+
+	keymapLangED->setValidator(new NoNewLineValidator(keymapLangED));
+
+	keymapLangCO->setModel(guiApp->languageModel());
+	keymapLangCO->setModelColumn(0);
 
 	// reveal checkbox for switching Ctrl and Meta on Mac:
 #ifdef Q_OS_MAC
@@ -342,10 +355,9 @@ PrefInput::PrefInput(GuiPreferences * form)
 
 void PrefInput::applyRC(LyXRC & rc) const
 {
-	// FIXME: can derive CB from the two EDs
+	// FIXME: can derive CB from the ED
 	rc.use_kbmap = keymapCB->isChecked();
-	rc.primary_kbmap = internal_path(fromqstr(firstKeymapED->text()));
-	rc.secondary_kbmap = internal_path(fromqstr(secondKeymapED->text()));
+	rc.default_kbmap = internal_path(fromqstr(firstKeymapED->text()));
 	rc.mouse_wheel_speed = mouseWheelSpeedSB->value();
 	if (scrollzoomEnableCB->isChecked()) {
 		switch (scrollzoomValueCO->currentIndex()) {
@@ -364,15 +376,23 @@ void PrefInput::applyRC(LyXRC & rc) const
 	}
 	rc.mac_dontswap_ctrl_meta  = dontswapCB->isChecked();
 	rc.mouse_middlebutton_paste = mmPasteCB->isChecked();
+
+	rc.keymap_follow_language = keymapFollowLangCB->isChecked();
+	rc.keymap_by_language.clear();
+	for (int i = 0; i < keymapLangLW->count(); ++i) {
+		QListWidgetItem const * item = keymapLangLW->item(i);
+		string const langcode = fromqstr(item->data(Qt::UserRole).toString());
+		string const kmap = internal_path(fromqstr(item->data(Qt::UserRole + 1).toString()));
+		rc.keymap_by_language[langcode] = kmap;
+	}
 }
 
 
 void PrefInput::updateRC(LyXRC const & rc)
 {
-	// FIXME: can derive CB from the two EDs
+	// FIXME: can derive CB from the ED
 	keymapCB->setChecked(rc.use_kbmap);
-	firstKeymapED->setText(toqstr(external_path(rc.primary_kbmap)));
-	secondKeymapED->setText(toqstr(external_path(rc.secondary_kbmap)));
+	firstKeymapED->setText(toqstr(external_path(rc.default_kbmap)));
 	mouseWheelSpeedSB->setValue(rc.mouse_wheel_speed);
 	switch (rc.scroll_wheel_zoom) {
 	case LyXRC::SCROLL_WHEEL_ZOOM_OFF:
@@ -393,6 +413,20 @@ void PrefInput::updateRC(LyXRC const & rc)
 	}
 	dontswapCB->setChecked(rc.mac_dontswap_ctrl_meta);
 	mmPasteCB->setChecked(rc.mouse_middlebutton_paste);
+
+	keymapFollowLangCB->setChecked(rc.keymap_follow_language);
+	keymapLangLW->clear();
+	for (auto const & lang_map : rc.keymap_by_language) {
+		Language const * lang = languages.getLanguage(lang_map.first);
+		QString const langname = lang ? qt_(lang->display())
+			: toqstr(lang_map.first);
+		QString const kmap = toqstr(external_path(lang_map.second));
+		QListWidgetItem * item =
+			new QListWidgetItem(langname + ": " + kmap, keymapLangLW);
+		item->setData(Qt::UserRole, toqstr(lang_map.first));
+		item->setData(Qt::UserRole + 1, kmap);
+	}
+	keymapLangLW->sortItems();
 }
 
 
@@ -410,28 +444,93 @@ void PrefInput::on_firstKeymapPB_clicked(bool)
 }
 
 
-void PrefInput::on_secondKeymapPB_clicked(bool)
-{
-	QString const file = testKeymap(secondKeymapED->text());
-	if (!file.isEmpty())
-		secondKeymapED->setText(file);
-}
-
-
 void PrefInput::on_keymapCB_toggled(bool keymap)
 {
 	firstKeymapLA->setEnabled(keymap);
-	secondKeymapLA->setEnabled(keymap);
 	firstKeymapED->setEnabled(keymap);
-	secondKeymapED->setEnabled(keymap);
 	firstKeymapPB->setEnabled(keymap);
-	secondKeymapPB->setEnabled(keymap);
+	keymapFollowLangCB->setEnabled(keymap);
+	updateKeymapLangEnabled();
 }
 
 
 void PrefInput::on_scrollzoomEnableCB_toggled(bool enabled)
 {
 	scrollzoomValueCO->setEnabled(enabled);
+}
+
+
+void PrefInput::on_keymapFollowLangCB_toggled(bool)
+{
+	updateKeymapLangEnabled();
+}
+
+
+void PrefInput::updateKeymapLangEnabled()
+{
+	bool const enabled = keymapCB->isChecked() && keymapFollowLangCB->isChecked();
+	keymapLangLW->setEnabled(enabled);
+	keymapLangCO->setEnabled(enabled);
+	keymapLangED->setEnabled(enabled);
+	keymapLangPB->setEnabled(enabled);
+	keymapLangAddPB->setEnabled(enabled);
+	keymapLangRemovePB->setEnabled(enabled && keymapLangLW->currentRow() >= 0);
+}
+
+
+void PrefInput::on_keymapLangLW_currentRowChanged(int row)
+{
+	keymapLangRemovePB->setEnabled(row >= 0
+		&& keymapCB->isChecked() && keymapFollowLangCB->isChecked());
+	if (row < 0)
+		return;
+	QListWidgetItem const * item = keymapLangLW->item(row);
+	int const pos = keymapLangCO->findData(item->data(Qt::UserRole));
+	if (pos >= 0)
+		keymapLangCO->setCurrentIndex(pos);
+	keymapLangED->setText(item->data(Qt::UserRole + 1).toString());
+}
+
+
+void PrefInput::on_keymapLangPB_clicked(bool)
+{
+	QString const file = testKeymap(keymapLangED->text());
+	if (!file.isEmpty())
+		keymapLangED->setText(file);
+}
+
+
+void PrefInput::addKeymapLang()
+{
+	int const idx = keymapLangCO->currentIndex();
+	QString const kmap = keymapLangED->text();
+	if (idx < 0 || kmap.isEmpty())
+		return;
+
+	QString const langcode = keymapLangCO->itemData(idx).toString();
+	QString const text = keymapLangCO->currentText() + ": " + kmap;
+
+	// replace any existing entry for this language
+	for (int i = 0; i < keymapLangLW->count(); ++i) {
+		if (keymapLangLW->item(i)->data(Qt::UserRole).toString() == langcode) {
+			delete keymapLangLW->takeItem(i);
+			break;
+		}
+	}
+
+	QListWidgetItem * item = new QListWidgetItem(text, keymapLangLW);
+	item->setData(Qt::UserRole, langcode);
+	item->setData(Qt::UserRole + 1, kmap);
+	keymapLangLW->sortItems();
+	keymapLangLW->setCurrentItem(item);
+}
+
+
+void PrefInput::removeKeymapLang()
+{
+	int const row = keymapLangLW->currentRow();
+	if (row >= 0)
+		delete keymapLangLW->takeItem(row);
 }
 
 
@@ -4573,6 +4672,8 @@ void GuiPreferences::dispatchParams()
 	theBufferList().invalidateConverterCache();
 
 	theMovers() = movers_;
+
+	lyxrc.keymap_by_language = rc_.keymap_by_language;
 
 	for (string const & color : colors_)
 		dispatch(FuncRequest(LFUN_SET_COLOR, color));

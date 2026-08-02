@@ -60,7 +60,7 @@ namespace {
 
 // The format should also be updated in configure.py, and conversion code
 // should be added to prefs2prefs_prefs.py.
-static unsigned int const LYXRC_FILEFORMAT = 42; // Change default of \visual_cursor to true
+static unsigned int const LYXRC_FILEFORMAT = 43; // Migrate \kbmap_secondary to \kbmap_follow_language + \kbmap_lang
 // when adding something to this array keep it sorted!
 LexerKeyword lyxrcTags[] = {
 	{ "\\accept_compound", LyXRC::RC_ACCEPT_COMPOUND },
@@ -132,8 +132,9 @@ LexerKeyword lyxrcTags[] = {
 	{ "\\jbibtex_command", LyXRC::RC_JBIBTEX_COMMAND },
 	{ "\\jindex_command", LyXRC::RC_JINDEX_COMMAND },
 	{ "\\kbmap", LyXRC::RC_KBMAP },
+	{ "\\kbmap_follow_language", LyXRC::RC_KBMAP_FOLLOW_LANGUAGE },
+	{ "\\kbmap_lang", LyXRC::RC_KBMAP_LANG },
 	{ "\\kbmap_primary", LyXRC::RC_KBMAP_PRIMARY },
-	{ "\\kbmap_secondary", LyXRC::RC_KBMAP_SECONDARY },
 	{ "\\language_auto_begin", LyXRC::RC_LANGUAGE_AUTO_BEGIN },
 	{ "\\language_auto_end", LyXRC::RC_LANGUAGE_AUTO_END },
 	{ "\\language_command_begin", LyXRC::RC_LANGUAGE_COMMAND_BEGIN },
@@ -369,24 +370,33 @@ LyXRC::ReturnValues LyXRC::read(Lexer & lexrc, bool check_format)
 				string const kmap(os::internal_path(lexrc.getString()));
 				if (!libFileSearch("kbd", kmap, "kmap").empty()
 				    || kmap.empty()) {
-					primary_kbmap = kmap;
+					default_kbmap = kmap;
 				} else {
 					lexrc.printError("LyX: Keymap `$$Token' not found");
 				}
 			}
 			break;
 
-		case RC_KBMAP_SECONDARY:
-			if (lexrc.next()) {
-				string const kmap(os::internal_path(lexrc.getString()));
-				if (!libFileSearch("kbd", kmap, "kmap").empty()
-					  || kmap.empty()) {
-					secondary_kbmap = kmap;
-				} else {
-					lexrc.printError("LyX: Keymap `$$Token' not found");
-				}
+		case RC_KBMAP_FOLLOW_LANGUAGE:
+			lexrc >> keymap_follow_language;
+			break;
+
+		case RC_KBMAP_LANG: {
+			string lang;
+			if (lexrc.next())
+				lang = lexrc.getString();
+			string kmap;
+			if (lexrc.next())
+				kmap = os::internal_path(lexrc.getString());
+			if (kmap.empty()) {
+				keymap_by_language.erase(lang);
+			} else if (!libFileSearch("kbd", kmap, "kmap").empty()) {
+				keymap_by_language[lang] = kmap;
+			} else {
+				lexrc.printError("LyX: Keymap `$$Token' not found");
 			}
 			break;
+		}
 
 		case RC_PRINTLANDSCAPEFLAG:
 			lexrc >> print_landscape_flag;
@@ -1492,18 +1502,30 @@ void LyXRC::write(ostream & os, bool ignore_system_lyxrc, string const & name) c
 		// fall through
 	case RC_KBMAP_PRIMARY:
 		if (ignore_system_lyxrc ||
-		    primary_kbmap != system_lyxrc.primary_kbmap) {
-			string const path = os::external_path(primary_kbmap);
+		    default_kbmap != system_lyxrc.default_kbmap) {
+			string const path = os::external_path(default_kbmap);
 			os << "\\kbmap_primary \"" << path << "\"\n";
 		}
 		if (tag != RC_LAST)
 			break;
 		// fall through
-	case RC_KBMAP_SECONDARY:
+	case RC_KBMAP_FOLLOW_LANGUAGE:
 		if (ignore_system_lyxrc ||
-		    secondary_kbmap != system_lyxrc.secondary_kbmap) {
-			string const path = os::external_path(secondary_kbmap);
-			os << "\\kbmap_secondary \"" << path << "\"\n";
+		    keymap_follow_language != system_lyxrc.keymap_follow_language) {
+			os << "\\kbmap_follow_language "
+			   << convert<string>(keymap_follow_language) << '\n';
+		}
+		if (tag != RC_LAST)
+			break;
+		// fall through
+	case RC_KBMAP_LANG:
+		if (ignore_system_lyxrc ||
+		    keymap_by_language != system_lyxrc.keymap_by_language) {
+			for (auto const & lang_map : keymap_by_language) {
+				string const path = os::external_path(lang_map.second);
+				os << "\\kbmap_lang \"" << lang_map.first
+				   << "\" \"" << path << "\"\n";
+			}
 		}
 		if (tag != RC_LAST)
 			break;
@@ -2984,7 +3006,8 @@ void actOnUpdatedPrefs(LyXRC const & lyxrc_orig, LyXRC const & lyxrc_new)
 	case LyXRC::RC_INPUT:
 	case LyXRC::RC_KBMAP:
 	case LyXRC::RC_KBMAP_PRIMARY:
-	case LyXRC::RC_KBMAP_SECONDARY:
+	case LyXRC::RC_KBMAP_FOLLOW_LANGUAGE:
+	case LyXRC::RC_KBMAP_LANG:
 	case LyXRC::RC_LANGUAGE_AUTO_BEGIN:
 	case LyXRC::RC_LANGUAGE_AUTO_END:
 	case LyXRC::RC_LANGUAGE_COMMAND_BEGIN:
@@ -3278,8 +3301,15 @@ string const LyXRC::getDescription(LyXRCTags tag)
 
 	case RC_KBMAP:
 	case RC_KBMAP_PRIMARY:
-	case RC_KBMAP_SECONDARY:
 		str = _("Use this to set the correct mapping file for your keyboard. You'll need this if you for instance want to type German documents on an American keyboard.");
+		break;
+
+	case RC_KBMAP_FOLLOW_LANGUAGE:
+		str = _("Select the keyboard map automatically according to the language at the cursor, falling back to the default keyboard map for languages with no assignment of their own.");
+		break;
+
+	case RC_KBMAP_LANG:
+		str = _("Keyboard map to use for a given language when the keyboard map is selected automatically according to language.");
 		break;
 
 	case RC_LANGUAGE_AUTO_BEGIN:

@@ -43,19 +43,6 @@
         </property>
        </widget>
       </item>
-      <item row="2" column="2">
-       <widget class="QPushButton" name="secondKeymapPB">
-        <property name="enabled">
-         <bool>false</bool>
-        </property>
-        <property name="text">
-         <string>&amp;Browse...</string>
-        </property>
-        <property name="autoDefault">
-         <bool>false</bool>
-        </property>
-       </widget>
-      </item>
       <item row="1" column="2">
        <widget class="QPushButton" name="firstKeymapPB">
         <property name="enabled">
@@ -69,33 +56,129 @@
         </property>
        </widget>
       </item>
-      <item row="2" column="0">
-       <widget class="QLabel" name="secondKeymapLA">
-        <property name="enabled">
-         <bool>false</bool>
-        </property>
-        <property name="text">
-         <string>S&amp;econdary:</string>
-        </property>
-        <property name="buddy">
-         <cstring>secondKeymapED</cstring>
-        </property>
-       </widget>
-      </item>
       <item row="1" column="0">
        <widget class="QLabel" name="firstKeymapLA">
         <property name="enabled">
          <bool>false</bool>
         </property>
         <property name="text">
-         <string>&amp;Primary:</string>
+         <string>&amp;Default:</string>
         </property>
         <property name="buddy">
          <cstring>firstKeymapED</cstring>
         </property>
        </widget>
       </item>
-      <item row="3" column="0" colspan="3">
+      <item row="2" column="0" colspan="3">
+       <widget class="QCheckBox" name="keymapFollowLangCB">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="toolTip">
+         <string>If checked, the keyboard map is selected automatically according to the language at the cursor, using the assignments below, falling back to the Default map above for languages without an assignment</string>
+        </property>
+        <property name="text">
+         <string>&amp;Select keyboard map automatically by language</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0" colspan="2">
+       <widget class="QListWidget" name="keymapLangLW">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="toolTip">
+         <string>Keyboard map assigned to each language</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="2">
+       <layout class="QVBoxLayout" name="verticalLayout_kbmaplang">
+        <item>
+         <widget class="QComboBox" name="keymapLangCO">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="toolTip">
+           <string>Language to assign a keyboard map to</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_kbmaplang">
+          <item>
+           <widget class="QLineEdit" name="keymapLangED">
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+            <property name="toolTip">
+             <string>Keyboard map to use for the selected language</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="keymapLangPB">
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+            <property name="text">
+             <string>&amp;Browse...</string>
+            </property>
+            <property name="autoDefault">
+             <bool>false</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QPushButton" name="keymapLangAddPB">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>A&amp;dd</string>
+          </property>
+          <property name="autoDefault">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="keymapLangRemovePB">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>Remo&amp;ve</string>
+          </property>
+          <property name="autoDefault">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_kbmaplang">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item row="4" column="0" colspan="3">
        <widget class="QCheckBox" name="dontswapCB">
         <property name="toolTip">
          <string>macOS specific setting for use with emacs bindings. Takes effect next time LyX is launched.</string>
@@ -104,13 +187,6 @@
          <string>Do not swap Apple and Control keys</string>
         </property>
         <property name="checked">
-         <bool>false</bool>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <widget class="QLineEdit" name="secondKeymapED">
-        <property name="enabled">
          <bool>false</bool>
         </property>
        </widget>
@@ -299,8 +375,13 @@
   <tabstop>keymapCB</tabstop>
   <tabstop>firstKeymapED</tabstop>
   <tabstop>firstKeymapPB</tabstop>
-  <tabstop>secondKeymapED</tabstop>
-  <tabstop>secondKeymapPB</tabstop>
+  <tabstop>keymapFollowLangCB</tabstop>
+  <tabstop>keymapLangLW</tabstop>
+  <tabstop>keymapLangCO</tabstop>
+  <tabstop>keymapLangED</tabstop>
+  <tabstop>keymapLangPB</tabstop>
+  <tabstop>keymapLangAddPB</tabstop>
+  <tabstop>keymapLangRemovePB</tabstop>
   <tabstop>mouseWheelSpeedSB</tabstop>
  </tabstops>
  <includes>

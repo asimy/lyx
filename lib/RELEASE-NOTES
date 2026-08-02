@@ -10,8 +10,22 @@
   argument of the buffer-load-graphics lfun.
 
 
+!!Keyboard maps
+
+- The old primary/secondary keyboard map scheme has been replaced with
+  explicit per-language keyboard maps. Instead of toggling between two
+  fixed maps, a keyboard map can now be selected by name (keymap-select
+  lfun) and, optionally, chosen automatically according to the language
+  at the cursor (Preferences > Language > Keyboard).
+
+
 !!!The following pref variables were added in 2.:
 
+- \kbmap_follow_language: select the keyboard map automatically according
+  to the language at the cursor.
+
+- \kbmap_lang: assigns a keyboard map to a given language, used when
+  \kbmap_follow_language is set.
 
 
 !!!The following pref variables were changed in 2.6:
@@ -24,11 +38,20 @@
 
 !!!The following pref variables are obsoleted in 2.6:
 
+- \kbmap_secondary has been replaced by \kbmap_follow_language and
+  \kbmap_lang (see "Keyboard maps" above).
+
 !!!The following new LyX functions have been introduced in 2.6:
 
 - buffer-load-graphics: triggers preview conversion for every image in
   the current buffer at once, instead of waiting for each image to be
   scrolled into view.
+
+- keymap-select <NAME>: turns on and selects a keyboard map by name
+  (the base name of a .kmap file). If NAME is omitted, any manual
+  selection is dropped and the configured default (or, if
+  \kbmap_follow_language is set, the map for the language at the
+  cursor) is applied again.
 
 !!!The following LyX functions have been changed in 2.6:
 
@@ -37,8 +60,11 @@
 
 - The function language now accepts an additional "local" argument
   which ensures the language switch is an inline one (e.g. \foreignlanguage).
-  
+
 !!!The following LyX functions have been removed in 2.6:
+
+- keymap-primary, keymap-secondary and keymap-toggle have been removed
+  in favor of keymap-select (see above).
 
 !!!The following LyX function has been added and then removed in 2.6 development cycle:
 

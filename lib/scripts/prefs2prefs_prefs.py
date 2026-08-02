@@ -186,6 +186,15 @@
 #   default is true, so this keeps behavior the same for existing
 #   users)
 
+# Incremented to format 43, by ufogiel
+#   Replace \kbmap_secondary (used for the old automatic switch between
+#   a primary and a secondary keyboard map depending on the direction
+#   of the text at the cursor) with \kbmap_follow_language and
+#   \kbmap_lang (explicit per-language keyboard-map assignment).
+#   Existing \kbmap_secondary settings are migrated to a \kbmap_lang
+#   assignment for every right-to-left language in lib/languages, with
+#   \kbmap_follow_language turned on, to approximate prior behavior.
+
 # NOTE: The format should also be updated in LYXRC.cpp and
 # in configure.py (search for lyxrc_fileformat).
 
@@ -558,6 +567,27 @@ def add_visual_cursor_default(lines):
 	lines.append("\\visual_cursor false")
 
 
+# right-to-left languages defined in lib/languages (RTL true)
+rtl_languages = ("arabic_arabtex", "arabic_arabi", "farsi", "hebrew",
+		  "nko", "syriac", "urdu", "uyghur")
+
+def migrate_kbmap_secondary(lines):
+	secondary = None
+	newlines = []
+	for l in lines:
+		if l.strip().lower().startswith("\\kbmap_secondary"):
+			entries = get_format(l)
+			if len(entries) > 1 and entries[1]:
+				secondary = entries[1]
+			continue
+		newlines.append(l)
+	if secondary:
+		newlines.append("\\kbmap_follow_language true")
+		for lang in rtl_languages:
+			newlines.append('\\kbmap_lang "%s" "%s"' % (lang, secondary))
+	lines[:] = newlines
+
+
 # End conversions for LyX 2.5 to 2.6
 ####################################
 
@@ -613,5 +643,6 @@ conversions = [
 	[ 39, []],
     [ 40, [bookmarks_visibility]],
     [ 41, [rename_langpack]],
-	[ 42, [add_visual_cursor_default]]
+	[ 42, [add_visual_cursor_default]],
+	[ 43, [migrate_kbmap_secondary]]
 ]

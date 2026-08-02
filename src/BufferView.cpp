@@ -1006,14 +1006,7 @@ bool BufferView::moveToPosition(pit_type bottom_pit, pos_type bottom_pos,
 
 void BufferView::translateAndInsert(char_type c, Text * t, Cursor & cur)
 {
-	if (d->cursor_.real_current_font.isRightToLeft()) {
-		if (d->intl_.keymap == Intl::PRIMARY)
-			d->intl_.keyMapSec();
-	} else {
-		if (d->intl_.keymap == Intl::SECONDARY)
-			d->intl_.keyMapPrim();
-	}
-
+	d->intl_.syncActiveMap(d->cursor_.real_current_font.language()->lang());
 	d->intl_.getTransManager().translateAndInsert(c, t, cur);
 }
 
@@ -1308,9 +1301,7 @@ bool BufferView::getStatus(FuncRequest const & cmd, FuncStatus & flag)
 	case LFUN_BIBTEX_DATABASE_LIST:
 	case LFUN_STATISTICS:
 	case LFUN_KEYMAP_OFF:
-	case LFUN_KEYMAP_PRIMARY:
-	case LFUN_KEYMAP_SECONDARY:
-	case LFUN_KEYMAP_TOGGLE:
+	case LFUN_KEYMAP_SELECT:
 	case LFUN_INSET_SELECT_ALL:
 	case LFUN_SERVER_GET_XY:
 		flag.setEnabled(true);
@@ -2539,20 +2530,17 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 	}
 
 	case LFUN_KEYMAP_OFF:
-		getIntl().keyMapOn(false);
+		getIntl().deselectMap();
 		break;
 
-	case LFUN_KEYMAP_PRIMARY:
-		getIntl().keyMapPrim();
+	case LFUN_KEYMAP_SELECT: {
+		string const name = cmd.getArg(0);
+		if (name.empty())
+			getIntl().selectDefault(d->cursor_.real_current_font.language()->lang());
+		else if (!getIntl().selectMap(name))
+			message(bformat(_("Keyboard map not found: %1$s"), from_utf8(name)));
 		break;
-
-	case LFUN_KEYMAP_SECONDARY:
-		getIntl().keyMapSec();
-		break;
-
-	case LFUN_KEYMAP_TOGGLE:
-		getIntl().toggleKeyMap();
-		break;
+	}
 
 	case LFUN_DIALOG_SHOW_NEW_INSET: {
 		string const name = cmd.getArg(0);

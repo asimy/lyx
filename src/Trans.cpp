@@ -23,6 +23,8 @@
 #include "support/Lexer.h"
 #include "support/lstrings.h"
 
+#include <utility>
+
 using namespace std;
 using namespace lyx::support;
 
@@ -579,38 +581,25 @@ TransManager::TransManager()
 {}
 
 
-int TransManager::setPrimary(string const & language)
+int TransManager::setActive(string const & name)
 {
-	if (t1_.getName() == language)
+	if (name.empty()) {
+		disableKeymap();
 		return 0;
+	}
 
-	return t1_.load(language);
-}
+	map<string, Trans>::iterator it = maps_.find(name);
+	if (it == maps_.end()) {
+		Trans t;
+		int const res = t.load(name);
+		if (res != 0)
+			return res;
+		it = maps_.emplace(name, std::move(t)).first;
+	}
 
-
-int TransManager::setSecondary(string const & language)
-{
-	if (t2_.getName() == language)
-		return 0;
-
-	return t2_.load(language);
-}
-
-
-void TransManager::enablePrimary()
-{
-	if (t1_.isDefined())
-		active_ = &t1_;
-
-	LYXERR(Debug::KBMAP, "Enabling primary keymap");
-}
-
-
-void TransManager::enableSecondary()
-{
-	if (t2_.isDefined())
-		active_ = &t2_;
-	LYXERR(Debug::KBMAP, "Enabling secondary keymap");
+	active_ = &it->second;
+	LYXERR(Debug::KBMAP, "Enabling keymap `" << name << '\'');
+	return 0;
 }
 
 

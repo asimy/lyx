@@ -186,6 +186,7 @@ logicalmkup
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
 \author -712698321 "Jürgen Spitzmüller"
+\author 673085648 "ufogiel"
 \author 1064312605 "Udi Fogiel"
 \end_header
 
@@ -43793,7 +43794,14 @@ Preferences\SpecialChar menuseparator
 Editing\SpecialChar menuseparator
 Keyboard/Mouse
 \family default
- dialog allows you to choose up to two keyboard mappings,
+ dialog 
+\change_deleted 673085648 1785137856
+allows you to choose up to two keyboard mappings
+\change_inserted 673085648 1785141903
+lets you set a default keyboard map,
+ or have LyX select one automatically according to the language of the text under the cursor
+\change_unchanged
+,
  see section
 \begin_inset space ~
 \end_inset
@@ -43807,7 +43815,14 @@ nolink "false"
 \end_inset
 
 .
+
+\change_deleted 673085648 1785137891
  You can choose primary and secondary keyboard languages and then select which one you want to use.
+
+\change_inserted 673085648 1785141829
+ 
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -55876,14 +55891,30 @@ keyboard
 
 map
 \family default
- and select the keyboard map file named 
+ and 
+\change_deleted 673085648 1785141037
+select the keyboard map file named
+\change_inserted 673085648 1785141079
+set the 
+\family sans
+Default
+\family default
+ field to the keyboard map named
+\change_unchanged
+ 
 \shape italic
-romanian.kmap
+romanian
+\change_deleted 673085648 1785141089
+.kmap
+\change_unchanged
+
 \shape default
 .
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 673085648 1785141098
 You can specify a 
 \family sans
 First
@@ -55917,6 +55948,30 @@ arg   "keymap-toggle"
 \end_inset
 
 .
+\change_inserted 673085648 1785141671
+If you regularly work with more than one language,
+ you can instead let \SpecialChar LyX
+ select the keyboard map automatically according to the language of the text under the cursor:
+ enable Select keyboard map automatically by language and assign a keyboard map to each language you use,
+ in addition to the 
+\family sans
+Default
+\family default
+ map used for languages that don't have their own assignment.
+ You can also switch to any configured keyboard map manually at any time,
+ or turn key mapping off,
+ by binding a key of your choice to the 
+\family sans
+keymap-select
+\family default
+ and 
+\family sans
+keymap-off
+\family default
+ \SpecialChar LyX
+ functions respectively.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard

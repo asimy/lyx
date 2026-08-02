@@ -2422,33 +2422,26 @@ void LyXAction::init()
 		{ LFUN_KEYMAP_OFF, "keymap-off", ReadOnly, Edit },
 
 /*!
- * \var lyx::FuncCode lyx::LFUN_KEYMAP_PRIMARY
- * \li Action: Turn on the primary keyboard map.
+ * \var lyx::FuncCode lyx::LFUN_KEYMAP_SELECT
+ * \li Action: Turn on and select a keyboard map by name.
  * \li Notion: Maps were widely used in past, when X-windows didn't have nowadays
                keyboard support. They can be still used to maintain uniform keyboard
                layout across the various platforms.\n
-               The language is to be set in the Preferences dialog.
- * \li Syntax: keymap-primary
+               The name is the base name of a .kmap file, as configured in the
+               Preferences dialog (e.g. "hebrew" for hebrew.kmap). Keyboard maps
+               can also be selected automatically according to the language at
+               the cursor; see the Preferences dialog. If no name is given,
+               any manual selection is dropped and the map configured in the
+               Preferences dialog is (re-)applied: the default map, or, if
+               automatic selection by language is enabled, the map configured
+               for the language at the cursor.
+ * \li Syntax: keymap-select <NAME>
+ * \li Params: <NAME>: the name of the keyboard map to select; if omitted,
+               return to the configured default.
+ * \li Origin: ufogiel, 27 July 2026
  * \endvar
  */
-		{ LFUN_KEYMAP_PRIMARY, "keymap-primary", ReadOnly, Edit },
-
-/*!
- * \var lyx::FuncCode lyx::LFUN_KEYMAP_SECONDARY
- * \li Action: Turn on the secondary keyboard map.
- * \li Syntax: keymap-secondary
- * \endvar
- */
-		{ LFUN_KEYMAP_SECONDARY, "keymap-secondary", ReadOnly, Edit },
-
-/*!
- * \var lyx::FuncCode lyx::LFUN_KEYMAP_TOGGLE
- * \li Action: Toggles keyboard maps (first/second/off).
- * \li Syntax: keymap-toggle
- * \li Origin: leeming, 30 Mar 2004
- * \endvar
- */
-		{ LFUN_KEYMAP_TOGGLE, "keymap-toggle", ReadOnly, Edit },
+		{ LFUN_KEYMAP_SELECT, "keymap-select", ReadOnly, Edit },
 
 
 /*!

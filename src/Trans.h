@@ -135,6 +135,11 @@ public:
 	Trans() {}
 	///
 	~Trans() { freeKeymap(); }
+	/// defaulted explicitly: the destructor above suppresses these
+	/// implicitly, which would silently turn moves into copies
+	Trans(Trans &&) = default;
+	///
+	Trans & operator=(Trans &&) = default;
 
 	///
 	int load(std::string const & language);
@@ -313,9 +318,7 @@ private:
 	///
 	Trans * active_;
 	///
-	Trans t1_;
-	///
-	Trans t2_;
+	std::map<std::string, Trans> maps_;
 	///
 	static Trans default_;
 	///
@@ -323,14 +326,8 @@ private:
 public:
 	///
 	TransManager();
-	///
-	int setPrimary(std::string const &);
-	///
-	int setSecondary(std::string const &);
-	///
-	void enablePrimary();
-	///
-	void enableSecondary();
+	/// load (if needed) and activate the named keymap; 0 on success, -1 if not found
+	int setActive(std::string const &);
 	///
 	void disableKeymap();
 	///
