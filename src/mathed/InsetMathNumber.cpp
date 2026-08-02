@@ -40,7 +40,7 @@ void InsetMathNumber::metrics(MetricsInfo & mi, Dimension & dim) const
 
 void InsetMathNumber::draw(PainterInfo & pi, int x, int y) const
 {
-	pi.draw(x, y, str_);
+	pi.mathDraw(x, y, str_);
 }
 
 

@@ -46,7 +46,7 @@ void InsetMathString::metrics(MetricsInfo & mi, Dimension & dim) const
 
 void InsetMathString::draw(PainterInfo & pi, int x, int y) const
 {
-	pi.draw(x, y, str_);
+	pi.mathDraw(x, y, str_);
 }
 
 

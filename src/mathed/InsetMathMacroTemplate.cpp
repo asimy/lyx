@@ -386,7 +386,7 @@ void InsetNameWrapper::draw(PainterInfo & pi, int x, int y) const
 	Changer dummy2 = pi.base.font.changeColor(color);
 
 	// draw backslash
-	pi.pain.text(x, y, from_ascii("\\"), pi.base.font);
+	pi.pain.text(x, y, from_ascii("\\"), pi.base.font, frontend::Painter::LtR);
 	x += mathed_string_width(pi.base.font, from_ascii("\\"));
 
 	// draw name

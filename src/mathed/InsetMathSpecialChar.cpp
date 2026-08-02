@@ -69,9 +69,9 @@ void InsetMathSpecialChar::draw(PainterInfo & pi, int x, int y) const
 {
 	if (pi.base.fontname == "mathnormal") {
 		Changer dummy = pi.base.font.changeShape(UP_SHAPE);
-		pi.draw(x, y, char_);
+		pi.mathDraw(x, y, char_);
 	} else {
-		pi.draw(x, y, char_);
+		pi.mathDraw(x, y, char_);
 	}
 }
 

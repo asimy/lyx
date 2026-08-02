@@ -698,7 +698,7 @@ void InsetMathHull::draw(PainterInfo & pi, int x, int y) const
 				pi.pain.fillRectangle(pi.leftx, yy - dimnl.asc,
 					dimnl.width(), dimnl.height(),
 					pi.selected_left ? Color_selection : pi.background_color);
-				pi.draw(pi.leftx, yy, nl);
+				pi.mathDraw(pi.leftx, yy, nl);
 			} else {
 				ColorCode const col = pi.selected_right
 					? Color_selectiontext
@@ -709,7 +709,7 @@ void InsetMathHull::draw(PainterInfo & pi, int x, int y) const
 				pi.pain.fillRectangle(pi.rightx - dimnl.wid, yy - dimnl.asc,
 					dimnl.width(), dimnl.height(),
 					pi.selected_right ? Color_selection : pi.background_color);
-				pi.draw(pi.rightx - dimnl.wid, yy, nl);
+				pi.mathDraw(pi.rightx - dimnl.wid, yy, nl);
 			}
 		}
 	}

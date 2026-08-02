@@ -755,10 +755,10 @@ void InsetMathMacro::draw(PainterInfo & pi, int x, int y) const
 
 	if (d->displayMode_ == DISPLAY_INIT || d->displayMode_ == DISPLAY_INTERACTIVE_INIT) {
 		Changer dummy = pi.base.changeFontSet("lyxtex");
-		pi.pain.text(x, y, from_ascii("\\") + name(), pi.base.font);
+		pi.pain.text(x, y, from_ascii("\\") + name(), pi.base.font, frontend::Painter::LtR);
 	} else if (d->displayMode_ == DISPLAY_UNFOLDED) {
 		Changer dummy = pi.base.changeFontSet("lyxtex");
-		pi.pain.text(x, y, from_ascii("\\"), pi.base.font);
+		pi.pain.text(x, y, from_ascii("\\"), pi.base.font, frontend::Painter::LtR);
 		x += mathed_string_width(pi.base.font, from_ascii("\\")) + 1;
 		cell(0).draw(pi, x, y);
 	} else if (lyxrc.macro_edit_style == LyXRC::MACRO_EDIT_LIST
@@ -777,7 +777,7 @@ void InsetMathMacro::draw(PainterInfo & pi, int x, int y) const
 
 		// draw label
 		docstring label = from_ascii("Macro \\") + name() + from_ascii(": ");
-		pi.pain.text(x, y, label, labelFont);
+		pi.pain.text(x, y, label, labelFont, frontend::Painter::LtR);
 		x += mathed_string_width(labelFont, label);
 
 		// draw definition
@@ -798,9 +798,9 @@ void InsetMathMacro::draw(PainterInfo & pi, int x, int y) const
 
 			// draw label
 			str[1] = '1' + i;
-			pi.pain.text(x, y, str, labelFont);
+			pi.pain.text(x, y, str, labelFont, frontend::Painter::LtR);
 			x += strw1;
-			pi.pain.text(x, y, from_ascii(":"), labelFont);
+			pi.pain.text(x, y, from_ascii(":"), labelFont, frontend::Painter::LtR);
 			x += strw2;
 
 			// draw parameter

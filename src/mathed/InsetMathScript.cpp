@@ -353,7 +353,7 @@ void InsetMathScript::draw(PainterInfo & pi, int x, int y) const
 	else {
 		nuc().setXY(bv, x + dxx(bv), y);
 		if (editing(&bv))
-			pi.draw(x + dxx(bv), y, char_type('.'));
+			pi.mathDraw(x + dxx(bv), y, char_type('.'));
 	}
 	Changer dummy = pi.base.changeScript();
 	if (hasUp())

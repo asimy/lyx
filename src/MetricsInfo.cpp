@@ -205,15 +205,17 @@ PainterInfo::PainterInfo(BufferView * bv, lyx::frontend::Painter & painter)
 {}
 
 
-void PainterInfo::draw(int x, int y, char_type c)
+void PainterInfo::mathDraw(int x, int y, char_type c)
 {
-	pain.text(x, y, c, base.font);
+	// Math content is always LTR.
+	pain.text(x, y, c, base.font, frontend::Painter::LtR);
 }
 
 
-void PainterInfo::draw(int x, int y, docstring const & str)
+void PainterInfo::mathDraw(int x, int y, docstring const & str)
 {
-	pain.text(x, y, str, base.font);
+	// Math content is always LTR.
+	pain.text(x, y, str, base.font, frontend::Painter::LtR);
 }
 
 

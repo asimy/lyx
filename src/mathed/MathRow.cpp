@@ -117,7 +117,7 @@ void drawMarkers(PainterInfo const & pi, MathRow::Element const & e,
 		mathed_string_dim(font, e.inset->name(), namedim);
 		pi.pain.fillRectangle(l, y + dim.des - namedim.height() - 2,
 		                      dim.wid, namedim.height() + 2, Color_mathmacrobg);
-		pi.pain.text(l, y + dim.des - namedim.des - 1, e.inset->name(), font);
+		pi.pain.text(l, y + dim.des - namedim.des - 1, e.inset->name(), font, frontend::Painter::LtR);
 	}
 
 	// Color for corners
@@ -408,12 +408,12 @@ void MathRow::draw(PainterInfo & pi, int x, int const y) const
 			f.setColor(Color_inlinecompletion);
 			// offset the text by e.after to make sure that the
 			// spacing is after the completion, not before.
-			pi.pain.text(x - e.after, y, s1, f);
+			pi.pain.text(x - e.after, y, s1, f, frontend::Painter::LtR);
 			x += mathed_string_width(f, s1);
 		}
 		if (!s2.empty()) {
 			f.setColor(Color_nonunique_inlinecompletion);
-			pi.pain.text(x - e.after, y, s2, f);
+			pi.pain.text(x - e.after, y, s2, f, frontend::Painter::LtR);
 			x += mathed_string_width(f, s2);
 		}
 	}

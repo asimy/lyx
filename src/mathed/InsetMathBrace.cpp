@@ -69,10 +69,10 @@ void InsetMathBrace::draw(PainterInfo & pi, int x, int y) const
 	font.setShape(UP_SHAPE);
 	font.setColor(Color_latex);
 	Dimension t = theFontMetrics(font).dimension('{');
-	pi.pain.text(x, y, '{', font);
+	pi.pain.text(x, y, '{', font, frontend::Painter::LtR);
 	cell(0).draw(pi, x + t.wid, y);
 	Dimension const & dim0 = cell(0).dimension(*pi.base.bv);
-	pi.pain.text(x + t.wid + dim0.width(), y, '}', font);
+	pi.pain.text(x + t.wid + dim0.width(), y, '}', font, frontend::Painter::LtR);
 }
 
 

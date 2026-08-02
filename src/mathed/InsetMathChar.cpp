@@ -165,7 +165,7 @@ void InsetMathChar::draw(PainterInfo & pi, int x, int y) const
 			return;
 		} else if (!slanted(char_) && pi.base.fontname == "mathnormal") {
 			Changer dummy = pi.base.font.changeShape(UP_SHAPE);
-			pi.draw(x, y, char_);
+			pi.mathDraw(x, y, char_);
 			return;
 		} else if (!isASCII(char_) && Encodings::unicodeCharInfo(char_).isUnicodeSymbol()) {
 			bool special_font = (pi.base.fontname == "mathbb" ||
@@ -179,7 +179,7 @@ void InsetMathChar::draw(PainterInfo & pi, int x, int y) const
 			Changer dummy2 = Encodings::isMathAlpha(char_)
 			        ? noChange()
 			        : pi.base.font.changeShape(UP_SHAPE);
-			pi.draw(x, y, char_);
+			pi.mathDraw(x, y, char_);
 			return;
 		}
 	}
@@ -187,7 +187,7 @@ void InsetMathChar::draw(PainterInfo & pi, int x, int y) const
 	if (pi.base.fontname == "mathnormal") {
 		x += max(-theFontMetrics(pi.base.font).lbearing(char_), 0);
 	}
-	pi.draw(x, y, char_);
+	pi.mathDraw(x, y, char_);
 }
 
 

@@ -814,9 +814,9 @@ void mathedSymbolDraw(PainterInfo & pi, int x, int y, latexkeys const * sym)
 				 pi.base.fontname != "mathcal" &&
 				 pi.base.fontname != "mathscr");
 	Changer dummy = change_font ? pi.base.changeFontSet(font) : noChange();
-	pi.draw(x, y, mathedSymbol(pi.base, sym));
+	pi.mathDraw(x, y, mathedSymbol(pi.base, sym));
 	if (bold_upcase_greek)
-		pi.draw(x + 1, y, mathedSymbol(pi.base, sym));
+		pi.mathDraw(x + 1, y, mathedSymbol(pi.base, sym));
 }
 
 
