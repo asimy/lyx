@@ -178,6 +178,8 @@ private:
 	std::map<std::string, std::string> h_custom_colors;
 	std::string h_color;
 	std::string h_defskip;
+	std::string h_parfillskip_type;
+	std::string h_parfillskip_value;
 	bool h_dynamic_quotes;
 	std::string h_float_placement;
 	std::string h_fontcolor;
