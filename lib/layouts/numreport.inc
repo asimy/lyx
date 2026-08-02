@@ -1,7 +1,7 @@
 # Author : André Pönitz
 # This include file contains label definitions for a report-like numbering.
 
-Format 118
+Format 119
 
 Counter chapter
 	GuiName Chapter

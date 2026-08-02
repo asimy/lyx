@@ -2,7 +2,7 @@
 # Author : Martin vermeer <martin.vermeer@hut.fi>
 # Character Styles definition
 
-Format 118
+Format 119
 
 # Error fallback:
 InsetLayout Flex

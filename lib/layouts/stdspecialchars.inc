@@ -2,7 +2,7 @@
 # Standard special characters of LyX
 #
 
-Format 118
+Format 119
 
 Provides stdspecialchars 1
 

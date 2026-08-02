@@ -22,7 +22,7 @@
 # TODO: for DocBook, there is no difference with standard (not starred) environments.
 # How to encode the subtlety?
 
-Format 118
+Format 119
 
 OutlinerName thm "Definitions & Theorems"
 

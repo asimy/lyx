@@ -22,7 +22,7 @@
 # - Proof
 # - Case (by inclusion)
 
-Format 118
+Format 119
 
 Style Theorem
 	Category              Reasoning

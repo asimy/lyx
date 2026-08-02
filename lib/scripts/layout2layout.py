@@ -9,7 +9,7 @@
 # This script will update a .layout file to current format
 
 # The latest layout format is also defined in src/TextClass.cpp
-currentFormat = 118
+currentFormat = 119
 
 
 # Incremented to format 4, 6 April 2007, lasgouttes
@@ -400,6 +400,10 @@ currentFormat = 118
 # Incremented to format 118, 4 July 2026 by spitz
 # New Argument tag IsInherited
 
+# Incremented to format 119, 2 August 2026 by spitz
+# New class tags ParfillskipNone, ParfillskipQuarter
+# and ParfillskipThird
+
 # Do not forget to document format change in Customization
 # Manual (section "Declaring a new text class").
 
@@ -739,7 +743,7 @@ def convert(lines, end_format):
                 i += 1
             continue
 
-        if 101 <= format <= 118:
+        if 101 <= format <= 119:
             # nothing to do.
             i += 1
             continue

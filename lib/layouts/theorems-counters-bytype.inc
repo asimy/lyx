@@ -1,6 +1,6 @@
 # Theorem-like counters, separately for each type of theorem
 
-Format 118
+Format 119
 Counter theorem
 	GuiName Theorem
 	LaTeXName thm

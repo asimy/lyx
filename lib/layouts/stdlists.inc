@@ -6,7 +6,7 @@
 # This include files contains various standard environments for lists.
 
 
-Format 118
+Format 119
 
 Input stdlyxlist.inc
 
