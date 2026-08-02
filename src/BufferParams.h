@@ -45,6 +45,7 @@ class DocumentClass;
 class Encoding;
 class Font;
 class Format;
+class GlueLength;
 class IndicesList;
 class Language;
 class LaTeXFeatures;
@@ -73,6 +74,19 @@ public:
 		ParagraphIndentSeparation,
 		///
 		ParagraphSkipSeparation
+	};
+	///
+	enum ParfillSkip {
+		///
+		ParfillSkipDefault,
+		///
+		ParfillSkipNone,
+		///
+		ParfillSkipThirdLine,
+		///
+		ParfillSkipQuarterLine,
+		///
+		ParfillSkipCustom
 	};
 	///
 	BufferParams();
@@ -111,6 +125,10 @@ public:
 	VSpace const & getDefSkip() const;
 	///
 	void setDefSkip(VSpace const & vs);
+	///
+	GlueLength const & getParfillSkip() const;
+	///
+	void setParFillSkip(GlueLength const & skip);
 
 	///
 	Length const & getMathIndent() const;
@@ -136,6 +154,8 @@ public:
 	 *  articles or by using a little skip like in letters.
 	 */
 	ParagraphSeparation paragraph_separation;
+	///
+	ParfillSkip parfill_skip;
 	///
 	QuoteStyle quotes_style;
 	///
@@ -738,6 +758,8 @@ private:
 	/// Return the actual or an appropriate fallback bibtex command
 	std::string const getBibtexCommand(std::string const & cmd,
 					   bool const warn) const;
+	///
+	std::string const getParfillSkipString() const;
 	///
 	DocumentClassPtr doc_class_;
 	///

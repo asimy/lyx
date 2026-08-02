@@ -7,6 +7,13 @@ changes happened in particular if possible. A good example would be
 
 -----------------------
 
+2026-08-02 Jürgen Spitzmüller <spitz@lyx.org>
+	* Format incremented to 656: Support for parfillskip
+	  New buffer param \parfillskip "<type>" "<glue length>"
+	  where <type> is either of "default", "none", "thirdline",
+	  "quarterline" or "custom", and <glue length> is only used
+	  in the custom case (otherwise an empty string).
+
 2026-07-30 Koji Yokota <yokota@lyx.org>
 	* Format incremented to 655:
 	  Support ARGB colors. \color now takes 32bit hexnames instead of 16bit

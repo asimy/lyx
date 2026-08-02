@@ -292,6 +292,12 @@ protected:
 	std::string parskip_full_;
 	/// Option for half parskip
 	std::string parskip_half_;
+	/// Option for zero parfillskip
+	std::string parfillskip_none_;
+	/// Option for 1/4 parfillskip
+	std::string parfillskip_quarter_;
+	/// Option for 1/3 parfillskip
+	std::string parfillskip_third_;
 	///
 	std::string tablestyle_;
 	///
@@ -493,6 +499,12 @@ public:
 	std::string const & fullparskip() const { return parskip_full_; }
 	///
 	std::string const & halfparskip() const { return parskip_half_; }
+	///
+	std::string const & noneparfillskip() const { return parfillskip_none_; }
+	///
+	std::string const & quarterparfillskip() const { return parfillskip_quarter_; }
+	///
+	std::string const & thirdparfillskip() const { return parfillskip_third_; }
 	///
 	std::string const & pagestyle() const { return pagestyle_; }
 	///

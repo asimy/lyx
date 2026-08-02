@@ -142,6 +142,7 @@ string const Length::asHTMLString() const
 		os << formatFPNumber(val_) << '%';
 		break;
 	case SP:
+	case FIL:
 	case UNIT_NONE:
 		break;
 	}
@@ -251,6 +252,7 @@ double Length::inInch(double text_width, double em_width, double margin) const
 		// but we do not have this information here.
 		result = val_ * em_width * 1.2 / 100;
 		break;
+	case FIL:
 	case Length::UNIT_NONE:
 		result = 0;  // this cannot happen
 		break;

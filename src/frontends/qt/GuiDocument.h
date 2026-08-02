@@ -140,6 +140,7 @@ private Q_SLOTS:
 	void enableIndent(bool);
 	void setSkip(int);
 	void enableSkip(bool);
+	void setParfillSkip(int);
 	void allowMathIndent();
 	void enableMathIndent(int);
 	void browseLayout();

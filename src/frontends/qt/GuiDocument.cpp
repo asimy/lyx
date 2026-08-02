@@ -885,6 +885,15 @@ GuiDocument::GuiDocument(GuiView & lv)
 	connect(textLayoutModule->skipLengthCO, SIGNAL(activated(int)),
 		this, SLOT(change_adaptor()));
 
+	connect(textLayoutModule->parfillskipCO, SIGNAL(activated(int)),
+		this, SLOT(setParfillSkip(int)));
+	connect(textLayoutModule->parfillskipCO, SIGNAL(activated(int)),
+		this, SLOT(change_adaptor()));
+	connect(textLayoutModule->parfillskipLE, SIGNAL(textChanged(const QString &)),
+		this, SLOT(change_adaptor()));
+	connect(textLayoutModule->parfillskipLengthCO, SIGNAL(activated(int)),
+		this, SLOT(change_adaptor()));
+
 	connect(textLayoutModule->indentRB, SIGNAL(toggled(bool)),
 		this, SLOT(enableIndent(bool)));
 	connect(textLayoutModule->skipRB, SIGNAL(toggled(bool)),
@@ -918,6 +927,15 @@ GuiDocument::GuiDocument(GuiView & lv)
 	textLayoutModule->skipCO->addItem(qt_("Medium Skip"), VSpace::MEDSKIP);
 	textLayoutModule->skipCO->addItem(qt_("Big Skip"), VSpace::BIGSKIP);
 	textLayoutModule->skipCO->addItem(qt_("Custom"), VSpace::LENGTH);
+
+	textLayoutModule->parfillskipCO->addItem(qt_("Default"), BufferParams::ParfillSkipDefault);
+	textLayoutModule->parfillskipCO->addItem(qt_("None[[Parfillskip]]"), BufferParams::ParfillSkipNone);
+	textLayoutModule->parfillskipCO->addItem(qt_("1/4 of Line"), BufferParams::ParfillSkipQuarterLine);
+	textLayoutModule->parfillskipCO->addItem(qt_("1/3 of Line"), BufferParams::ParfillSkipThirdLine);
+	textLayoutModule->parfillskipCO->addItem(qt_("Custom"), BufferParams::ParfillSkipCustom);
+	// parfillskip accepts glue length
+	textLayoutModule->parfillskipLE->setValidator(glueLengthValidator(textLayoutModule->parfillskipLE));
+
 	textLayoutModule->lspacingCO->insertItem(
 		Spacing::Single, qt_("Single"));
 	textLayoutModule->lspacingCO->insertItem(
@@ -931,6 +949,8 @@ GuiDocument::GuiDocument(GuiView & lv)
 	bc().addCheckedLineEditPanel(textLayoutModule->indentLE, docPS, N_("Text Layout"));
 	bc().addCheckedLineEdit(textLayoutModule->skipLE, textLayoutModule->skipRB);
 	bc().addCheckedLineEditPanel(textLayoutModule->skipLE, docPS, N_("Text Layout"));
+	bc().addCheckedLineEdit(textLayoutModule->parfillskipLE, textLayoutModule->parfillskipLA);
+	bc().addCheckedLineEditPanel(textLayoutModule->parfillskipLE, docPS, N_("Text Layout"));
 
 	textLayoutModule->tableStyleCO->addItem(qt_("Default"), toqstr("default"));
 	getTableStyles();
@@ -2313,6 +2333,19 @@ void GuiDocument::setSkip(int item)
 	bool const enable = (kind == VSpace::LENGTH);
 	textLayoutModule->skipLE->setEnabled(enable);
 	textLayoutModule->skipLengthCO->setEnabled(enable);
+	// needed to catch empty custom case
+	bc().refresh();
+	isValid();
+}
+
+
+void GuiDocument::setParfillSkip(int item)
+{
+	BufferParams::ParfillSkip kind =
+		BufferParams::ParfillSkip(textLayoutModule->parfillskipCO->itemData(item).toInt());
+	bool const enable = (kind == BufferParams::ParfillSkipCustom);
+	textLayoutModule->parfillskipLE->setEnabled(enable);
+	textLayoutModule->parfillskipLengthCO->setEnabled(enable);
 	// needed to catch empty custom case
 	bc().refresh();
 	isValid();
@@ -4426,6 +4459,16 @@ void GuiDocument::applyView()
 			break;
 		}
 	}
+	bp_.parfill_skip = BufferParams::ParfillSkip(textLayoutModule->parfillskipCO->itemData(
+			textLayoutModule->parfillskipCO->currentIndex()).toInt());
+	if (bp_.parfill_skip == BufferParams::ParfillSkipCustom) {
+		GlueLength parfillskip(widgetsToLength(textLayoutModule->parfillskipLE,
+						 textLayoutModule->parfillskipLengthCO));
+		bp_.setParFillSkip(parfillskip);
+	} else
+		// default
+		bp_.setParFillSkip(GlueLength());
+
 	bp_.tablestyle = fromqstr(textLayoutModule->tableStyleCO->itemData(
 				      textLayoutModule->tableStyleCO->currentIndex()).toString());
 
@@ -5061,6 +5104,12 @@ void GuiDocument::paramsToDialog()
 		}
 		setSkip(textLayoutModule->skipCO->currentIndex());
 	}
+
+	textLayoutModule->parfillskipCO->setCurrentIndex(textLayoutModule->parfillskipCO->findData(bp_.parfill_skip));
+
+	lengthToWidgets(textLayoutModule->parfillskipLE,
+		textLayoutModule->parfillskipLengthCO,
+		bp_.getParfillSkip().asString(), default_unit);
 
 	textLayoutModule->twoColumnCB->setChecked(
 		bp_.columns == 2);

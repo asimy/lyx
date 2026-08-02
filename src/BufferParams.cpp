@@ -75,6 +75,11 @@ static char const * const string_paragraph_separation[] = {
 };
 
 
+static char const * const string_parfill_skip[] = {
+	"default", "none", "thirdline", "quarterline", "custom", ""
+};
+
+
 static char const * const string_quotes_style[] = {
 	"english", "swedish", "german", "polish", "swiss", "danish", "plain",
 	"british", "swedishg", "french", "frenchin", "russian", "cjk", "cjkangle",
@@ -136,6 +141,30 @@ ParSepTranslator const & parseptranslator()
 {
 	static ParSepTranslator const translator =
 		init_parseptranslator();
+	return translator;
+}
+
+
+// ParfillsKIP
+typedef Translator<string, BufferParams::ParfillSkip> ParfillSkipTranslator;
+
+
+ParfillSkipTranslator const init_parfillskiptranslator()
+{
+	ParfillSkipTranslator translator
+		(string_parfill_skip[0], BufferParams::ParfillSkipDefault);
+	translator.addPair(string_parfill_skip[1], BufferParams::ParfillSkipNone);
+	translator.addPair(string_parfill_skip[2], BufferParams::ParfillSkipThirdLine);
+	translator.addPair(string_parfill_skip[3], BufferParams::ParfillSkipQuarterLine);
+	translator.addPair(string_parfill_skip[4], BufferParams::ParfillSkipCustom);
+	return translator;
+}
+
+
+ParfillSkipTranslator const & parfillskiptranslator()
+{
+	static ParfillSkipTranslator const translator =
+		init_parfillskiptranslator();
 	return translator;
 }
 
@@ -353,6 +382,7 @@ public:
 	IndicesList indiceslist;
 	Spacing spacing;
 	Length parindent;
+	GlueLength parfillskip;
 	Length mathindent;
 	/** This is the amount of space used for paragraph_separation "skip",
 	 * and for detached paragraphs in "indented" documents.
@@ -404,6 +434,7 @@ BufferParams::BufferParams()
 	cite_engine_type_ = ENGINE_TYPE_DEFAULT;
 	makeDocumentClass();
 	paragraph_separation = ParagraphIndentSeparation;
+	parfill_skip = ParfillSkipDefault;
 	is_math_indent = false;
 	math_numbering_side = DEFAULT;
 	quotes_style = QuoteStyle::English;
@@ -733,6 +764,41 @@ Length const & BufferParams::getParIndent() const
 void BufferParams::setParIndent(Length const & indent)
 {
 	pimpl_->parindent = indent;
+}
+
+
+GlueLength const & BufferParams::getParfillSkip() const
+{
+	return pimpl_->parfillskip;
+}
+
+
+string const BufferParams::getParfillSkipString() const
+{
+	string res;
+	switch (parfill_skip) {
+	case ParfillSkipDefault:
+		break;
+	case ParfillSkipNone:
+		res = "\\z@ plus 1fil";
+		break;
+	case ParfillSkipThirdLine:
+		res = ".3333\\linewidth plus 1fil";
+		break;
+	case ParfillSkipQuarterLine:
+		res = ".25\\linewidth plus 1fil";
+		break;
+	case ParfillSkipCustom:
+		res = getParfillSkip().asLatexString();
+		break;
+	}
+	return res;
+}
+
+
+void BufferParams::setParFillSkip(GlueLength const & skip)
+{
+	pimpl_->parfillskip = skip;
 }
 
 
@@ -1179,6 +1245,18 @@ string BufferParams::readToken(Lexer & lex, string const & token,
 			if (pimpl_->defskip.kind() == VSpace::DEFSKIP)
 				// that is invalid
 				pimpl_->defskip = VSpace(VSpace::MEDSKIP);
+			break;
+		}
+		if (token == "\\parfillskip") {
+			string type;
+			lex >> type;
+			string val;
+			lex >> val;
+			parfill_skip = parfillskiptranslator().find(type);
+			if (parfill_skip == ParfillSkipCustom)
+				setParFillSkip(GlueLength(val));
+			else
+				setParFillSkip(GlueLength());
 			break;
 		}
 		if (token == "\\is_math_indent") {
@@ -1993,6 +2071,7 @@ void BufferParams::writeFile(ostream & os, Buffer const * buf) const
 		   << (getParIndent().empty() ? "default" : getParIndent().asString());
 	else
 		os << "\n\\defskip " << getDefSkip().asLyXCommand();
+	os << "\n\\parfillskip \"" << string_parfill_skip[parfill_skip] << "\" \"" << getParfillSkip().asString() << "\"";
 	os << "\n\\is_math_indent " << is_math_indent;
 	if (is_math_indent)
 		os << "\n\\math_indentation "
@@ -2366,11 +2445,49 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 		break;
 	}
 
+	bool parfillskip_classopt = false;
 	if (paragraph_separation) {
+		string psopt;
 		if (!tclass.halfparskip().empty() && getDefSkip().kind() == VSpace::HALFLINE)
-			clsoptions << tclass.halfparskip() << ",";
+			psopt = tclass.halfparskip();
 		if (!tclass.fullparskip().empty() && getDefSkip().kind() == VSpace::FULLLINE)
-			clsoptions << tclass.fullparskip() << ",";
+			psopt = tclass.fullparskip();
+		switch (parfill_skip) {
+		case ParfillSkipNone: {
+			if (contains(tclass.noneparfillskip(), "$$PSOPT")) {
+				psopt = subst(tclass.noneparfillskip(), "$$PSOPT", psopt);
+				parfillskip_classopt = true;
+			} else if (!tclass.noneparfillskip().empty()) {
+				clsoptions << tclass.noneparfillskip() << ",";
+				parfillskip_classopt = true;
+			}
+			break;
+		}
+		case ParfillSkipThirdLine: {
+			if (contains(tclass.thirdparfillskip(), "$$PSOPT")) {
+				psopt = subst(tclass.thirdparfillskip(), "$$PSOPT", psopt);
+				parfillskip_classopt = true;
+			} else if (!tclass.thirdparfillskip().empty()) {
+				clsoptions << tclass.thirdparfillskip() << ",";
+				parfillskip_classopt = true;
+			}
+			break;
+		}
+		case ParfillSkipQuarterLine: {
+			if (contains(tclass.quarterparfillskip(), "$$PSOPT")) {
+				psopt = subst(tclass.quarterparfillskip(), "$$PSOPT", psopt);
+				parfillskip_classopt = true;
+			} else if (!tclass.quarterparfillskip().empty()) {
+				clsoptions << tclass.quarterparfillskip() << ",";
+				parfillskip_classopt = true;
+			}
+			break;
+		}
+		case ParfillSkipDefault:
+		case ParfillSkipCustom:
+			break;
+		}
+		clsoptions << psopt << ",";
 	}
 
 	// language should be a parameter to \documentclass
@@ -2748,6 +2865,10 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 				// explicitly reset default (might have been changed
 				// in a class or package)
 				os << "\\parskip=.5\\baselineskip plus 2pt\\relax\n";
+			// parfillskip
+			if (parfill_skip != ParfillSkipDefault)
+				os << "\\setlength{\\parfillskip}{" << getParfillSkipString() << "}\n";
+
 		} else if (!by_class_option) {
 			// load parskip package with required options
 			string psopts;
@@ -2757,6 +2878,16 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 					psopts = "skip={" + psopt + "}";
 				else
 					psopts = "skip=" + psopt;
+			}
+			string const parfill = getParfillSkipString();
+			if (!parfill.empty()) {
+				if (!psopts.empty())
+					psopts += ",";
+				if (contains(parfill, ' '))
+					// glue length has spaces: embrace
+					psopts += "parfill={" + parfill + "}";
+				else
+					psopts += "parfill=" + parfill;
 			}
 			string const xpsopts = getPackageOptions("parskip");
 			if (!xpsopts.empty()) {
@@ -2777,6 +2908,9 @@ bool BufferParams::writeLaTeX(otexstream & os, LaTeXFeatures & features,
 			   << from_utf8(getParIndent().asLatexString())
 			   << "}\n";
 		}
+		// parfillskip
+		if (!parfillskip_classopt && parfill_skip != ParfillSkipDefault)
+			os << "\\setlength{\\parfillskip}{" << getParfillSkipString() << "}\n";
 	}
 
 	if (is_math_indent) {

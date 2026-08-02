@@ -23,6 +23,9 @@ ClassOptions
 	PageSizeFormat       paper=$$s
 	ParskipHalf          parskip=half
 	ParskipFull          parskip=full
+	ParfillskipNone      $$PSOPT-
+	ParfillskipQuarter   $$PSOPT*
+	ParfillskipThird     $$PSOPT+
 End
 
 Style Standard

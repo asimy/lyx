@@ -26,7 +26,6 @@ import unicodedata
 #    get_ert,
 #    hex2ratio,
 #    insert_to_preamble,
-#    latex_length,
 #    length_in_bp,
 #    lyx2latex,
 #    lyx2verbatim,
@@ -37,6 +36,7 @@ import unicodedata
 #    str2bool
 from lyx2lyx_tools import (
     add_to_preamble,
+    latex_length,
     put_cmd_in_ert
 )
 
@@ -1525,6 +1525,7 @@ def revert_mintedlangs(document):
             lps_res.append(l)
         document.body[k] = "lstparams \"%s\"" % ",".join(lps_res)
 
+
 def revert_hex32colors(document):
     """Revert 32bit ARGB hex colors to 16bit RGB"""
     i = 0
@@ -1568,6 +1569,37 @@ def revert_hex32colors(document):
         document.body[i] = "\\color %s" % ' '.join(hex16colors)
 
 
+def revert_parfillskip(document):
+    """Revert parfillskip setting to preamble code"""
+    i = find_token(document.header, "\\parfillskip", 0)
+    if i == -1:
+        return
+
+    # We need to use this regex since split() does not handle quote protection
+    parfillskip = [p for p in re.split("( |\\\".*?\\\"|'.*?')", document.header[i]) if p.strip()]
+    if len(parfillskip) == 0:
+        return
+
+    pfs_type = parfillskip[1].strip('"')
+    pfs_value = parfillskip[2].strip('"')
+    
+    del document.header[i]
+
+    if pfs_type == "default":
+        return
+    preamble = ""
+    if pfs_type == "none":
+        preamble = "\\setlength\\parfillskip{\\z@ plus 1fil}"
+    elif pfs_type == "thirdline":
+        preamble = "\\setlength\\parfillskip{.3333\\linewidth plus 1fil}"
+    elif pfs_type == "quarterline":
+        preamble = "\\setlength\\parfillskip{.25\\linewidth plus 1fil}"
+    elif pfs_type == "custom":
+        preamble = "\\setlength\\parfillskip{%s}" % latex_length(pfs_value)[1]
+
+    if preamble != "":
+        add_to_preamble(document, preamble)
+
 ##
 # Conversion hub
 #
@@ -1585,11 +1617,13 @@ convert = [
     [652, [convert_removed_numeric]],
     [653, []],
     [654, []],
-    [655, []]
+    [655, []],
+    [656, []]
 ]
 
 
 revert = [
+    [655, [revert_parfillskip]],
     [654, [revert_hex32colors]],
     [653, [revert_mintedlangs]],
     [652, [revert_specialfonts]],

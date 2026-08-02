@@ -28,9 +28,10 @@ LengthCombo::LengthCombo(QWidget * parent)
 	: QComboBox(parent)
 {
 	for (int i = 0; i < lyx::num_units; i++) {
-		// mu does not make sense usually
+		// mu and fil do not make sense usually
 		// so it must be added manually, if needed
-		if (QLatin1String(lyx::unit_name[i]) == "mu")
+		if (QLatin1String(lyx::unit_name[i]) == "mu"
+		    || QLatin1String(lyx::unit_name[i]) == "fil")
 			continue;
 		QComboBox::addItem(lyx::qt_(lyx::unit_name_gui[i]),
 			lyx::toqstr(lyx::unit_name[i]));

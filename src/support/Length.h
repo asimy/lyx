@@ -44,6 +44,7 @@ public:
 		DD, ///< Didot point = 1/72 of a French inch, = 0.376mm
 		EM, ///< Width of capital "M" in current font.
 		EX, ///< Height of a small "x" for the current font.
+		FIL, ///< Stretchable space, used as glue.
 		IN, ///< Inch = 25.4mm = 72.27pt = 6.022pc
 		MM, ///< Millimeter = 2.845pt
 		MU, ///< Math unit (18mu = 1em) for positioning in math mode

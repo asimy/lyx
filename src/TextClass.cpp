@@ -137,6 +137,7 @@ TextClass::TextClass()
 	  opt_pagesize_("default|a4|a5|b5|letter|legal|executive"),
 	  opt_pagestyle_("empty|plain|headings|fancy"), fontsize_format_("$$spt"), pagesize_("default"),
 	  pagesize_format_("$$spaper"), pagestyle_("default"), parskip_full_(""), parskip_half_(""),
+	  parfillskip_none_(""), parfillskip_quarter_(""), parfillskip_third_(""),
 	  tablestyle_("default"), docbookroot_("article"), docbookforceabstract_(false),
 	  columns_(1), sides_(OneSide), secnumdepth_(3), tocdepth_(3), outputType_(LATEX),
 	  outputFormat_("latex"), has_output_format_(false), defaultfont_(sane_font), 
@@ -1091,6 +1092,9 @@ void TextClass::readClassOptions(Lexer & lexrc)
 		CO_PAGESIZE,
 		CO_PAGESIZE_FORMAT,
 		CO_PAGESTYLE,
+		CO_PARFILLSKIP_NONE,
+		CO_PARFILLSKIP_QUARTER,
+		CO_PARFILLSKIP_THIRD,
 		CO_PARSKIP_FULL,
 		CO_PARSKIP_HALF,
 		CO_OTHER,
@@ -1105,6 +1109,9 @@ void TextClass::readClassOptions(Lexer & lexrc)
 		{"pagesize",  CO_PAGESIZE },
 		{"pagesizeformat", CO_PAGESIZE_FORMAT },
 		{"pagestyle", CO_PAGESTYLE },
+		{"parfillskipnone", CO_PARFILLSKIP_NONE },
+		{"parfillskipquarter", CO_PARFILLSKIP_QUARTER },
+		{"parfillskipthird", CO_PARFILLSKIP_THIRD },
 		{"parskipfull", CO_PARSKIP_FULL },
 		{"parskiphalf", CO_PARSKIP_HALF }
 	};
@@ -1148,6 +1155,18 @@ void TextClass::readClassOptions(Lexer & lexrc)
 		case CO_PARSKIP_HALF:
 			lexrc.next();
 			parskip_half_ = rtrim(lexrc.getString());
+			break;
+		case CO_PARFILLSKIP_NONE:
+			lexrc.next();
+			parfillskip_none_ = rtrim(lexrc.getString());
+			break;
+		case CO_PARFILLSKIP_QUARTER:
+			lexrc.next();
+			parfillskip_quarter_ = rtrim(lexrc.getString());
+			break;
+		case CO_PARFILLSKIP_THIRD:
+			lexrc.next();
+			parfillskip_third_ = rtrim(lexrc.getString());
 			break;
 		case CO_OTHER:
 			lexrc.next();
