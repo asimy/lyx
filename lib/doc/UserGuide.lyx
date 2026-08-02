@@ -50964,16 +50964,64 @@ Text Layout
 \end_layout
 
 \begin_layout Standard
-You can specify if paragraphs should be separated by 
+
+\change_inserted -712698321 1785684019
+This section offers several customization possibilities with regard to how the text is typeset on the page or displayed in the \SpecialChar LyX
+ workarea.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1785684027
+To begin with,
+ 
+\change_deleted -712698321 1785684028
+Y
+\change_inserted -712698321 1785684028
+y
+\change_unchanged
+ou can specify if paragraphs should be separated by 
 \family sans
 Indentation
 \family default
  or by 
 \family sans
 Vertical space
+\change_inserted -712698321 1785684043
+
 \family default
+,
+ and by which amount of that
+\change_unchanged
 .
- The 
+ 
+\change_inserted -712698321 1785684145
+Via 
+\family sans
+Paragraph Fill
+\family default
+,
+ you can determine whether paragraphs should leave a minimum amount of empty space in their last lines,
+ and which minimum amount this should be (by default,
+ there is always some sort of minimum space in most classes,
+ so the last line of a paragraph is never completely filled).
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1785684172
+Next,
+ you can specify 
+\change_deleted -712698321 1785684173
+T
+\change_inserted -712698321 1785684173
+t
+\change_unchanged
+he
+\change_inserted -712698321 1785684337
+ general
+\change_unchanged
+ 
 \family sans
 Line
 \begin_inset space ~
@@ -50981,15 +51029,37 @@ Line
 
 spacing
 \family default
- and whether it should be a 
+ 
+\change_inserted -712698321 1785684369
+(whereas the spacing in individual paragraphs might be adjusted in the paragraph settings).
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1785684427
+Furthermore,
+ you can set whether the document should use a single-column layout (default in most classes) or 
+\change_deleted -712698321 1785684429
+and 
+\change_unchanged
+whether it should be a 
 \family sans
 Two-column
 \begin_inset space ~
 \end_inset
 
 document
+\change_deleted -712698321 1785684434
+
 \family default
- can also be specified here.
+ can also be specified here
+\change_unchanged
+.
+
+\change_inserted -712698321 1785684436
+ 
+\change_deleted -712698321 1785684436
+
 \end_layout
 
 \begin_layout Standard
@@ -51000,6 +51070,20 @@ Note that \SpecialChar LyX
  and is not part of the WYSIWYM concept.
  However,
  it will be as you specified in the output.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1785684450
+The 
+\family sans
+Default Style
+\family default
+ setting in 
+\family sans
+Table Style
+\family default
+ lets you select which style newly inserted tables should use by default.
 \end_layout
 
 \begin_layout Standard
@@ -51038,6 +51122,8 @@ reference "sec:Display"
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted -712698321 1785684447
 The 
 \family sans
 Default Style
@@ -51047,6 +51133,8 @@ Default Style
 Table Style
 \family default
  lets you select which style newly inserted tables should use by default.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Section

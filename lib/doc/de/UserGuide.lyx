@@ -49747,18 +49747,52 @@ Textformat
 \end_layout
 
 \begin_layout Standard
-Man kann hier festlegen,
- ob Absätze durch Einrückungen oder Abstände getrennt werden sollen.
- Die Zeilenabstände und die Anzahl der Textspalten können ebenfalls hier eingestellt werden.
+Dieser Abschnitt ermöglicht verschiedene Anpassungen bezüglich dessen,
+ wie der Text auf der Seite gesetzt oder im \SpecialChar LyX
+-Arbeitsbereich angezeigt wird.
 \end_layout
 
 \begin_layout Standard
-Es ist zu beachten,
+Man kann hier einerseits festlegen,
+ ob Absätze durch Einrückungen oder Abstände getrennt werden sollen,
+ und wie groß die Einrückung bzw.
+ der Abstand sein soll.
+ Unter 
+\family sans
+Absatzfülle
+\family default
+ können Sie überdies bestimmen,
+ ob Absätze am Ende ihrer letzten Zeile einen bestimmten Leerraum lassen sollen,
+ und wie große dieser mindestens sein soll (die meisten Klassen haben einen solchen Mindestleerraum per Voreinstellung,
+ so dass Absätze niemals ganz gefüllt sind).
+\end_layout
+
+\begin_layout Standard
+Weiterhin können sie die generellen Zeilenabstände des Dokuments festlegen (Zeilenabstände einzelner Absätze kann man in den Absatzeinstellungen bestimmen).
+\end_layout
+
+\begin_layout Standard
+Außerdem können Sie festlegen,
+ ob das Dokument ein ein- oder zweispaltiges Layout verwenden soll (die meisten Klassen verwenden per Voreinstellung einspaltige Layouts).
+ Es ist zu beachten,
  dass \SpecialChar LyX
  keine zwei Spalten oder die eingestellten Zeilenabstände darstellt.
  Dies wäre unpraktisch,
  oft unlesbar und ist nicht Teil des WYSIWYM-Konzepts.
  In der Ausgabe erscheint der Text natürlich wie eingestellt.
+\end_layout
+
+\begin_layout Standard
+Die Option 
+\family sans
+Standardstil
+\family default
+ im Abschnitt 
+\family sans
+Tabellenstil
+\family default
+ legt fest,
+ welcher Tabellenstil für neu eingefügte Tabellen standardmäßig verwendet wird.
 \end_layout
 
 \begin_layout Standard
@@ -49797,19 +49831,6 @@ reference "sec:Anzeige"
 \end_inset
 
 ).
-\end_layout
-
-\begin_layout Standard
-Die Option 
-\family sans
-Standardstil
-\family default
- im Abschnitt 
-\family sans
-Tabellenstil
-\family default
- legt fest,
- welcher Tabellenstil für neu eingefügte Tabellen standardmäßig verwendet wird.
 \end_layout
 
 \begin_layout Section
