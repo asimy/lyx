@@ -401,7 +401,7 @@ def revert_mathref(document):
                                 cmd += "}{"
                             else:
                                 cmd += ","
-                            first = False
+                        first = False
                         cmd += argu
                     cmd += "}"
                     document.body[k] = pretext + cmd + posttext
@@ -431,7 +431,7 @@ def revert_mathref(document):
                                 cmd += "}{"
                             else:
                                 cmd += ","
-                            first = False
+                        first = False
                         cmd += argu
                     cmd += "}"
                     document.body[k] = pretext + cmd + posttext
