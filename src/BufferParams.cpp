@@ -780,7 +780,7 @@ string const BufferParams::getParfillSkipString() const
 	case ParfillSkipDefault:
 		break;
 	case ParfillSkipNone:
-		res = "\\z@ plus 1fil";
+		res = "0pt plus 1fil";
 		break;
 	case ParfillSkipThirdLine:
 		res = ".3333\\linewidth plus 1fil";
