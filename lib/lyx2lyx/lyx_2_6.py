@@ -719,7 +719,7 @@ def revert_hyphen_shorthands(document):
             break
         document.body[i] = document.body[i].replace("\\SpecialChar breakabledash", "")
         lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i) != -1
+        l = find_token_backwards(document.body, "\\lang", i)
         if l > 0:
             line = document.body[l]
             tokenend = len("\\lang ")
@@ -740,7 +740,7 @@ def revert_hyphen_shorthands(document):
             break
         document.body[i] = document.body[i].replace("\\SpecialChar extrasofthyphen", "")
         lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i) != -1
+        l = find_token_backwards(document.body, "\\lang", i)
         if l > 0:
             line = document.body[l]
             tokenend = len("\\lang ")
@@ -796,7 +796,7 @@ def revert_shorthands2(document):
             break
         document.body[i] = document.body[i].replace("\\SpecialChar gendermark", "")
         lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i) != -1
+        l = find_token_backwards(document.body, "\\lang", i)
         if l > 0:
             line = document.body[l]
             tokenend = len("\\lang ")
@@ -814,7 +814,7 @@ def revert_shorthands2(document):
             break
         document.body[i] = document.body[i].replace("\\SpecialChar abbrvdot", "")
         lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i) != -1
+        l = find_token_backwards(document.body, "\\lang", i)
         if l > 0:
             line = document.body[l]
             tokenend = len("\\lang ")
@@ -833,7 +833,7 @@ def revert_shorthands2(document):
             break
         document.body[i] = document.body[i].replace("\\SpecialChar thinspacebreakpoint", "")
         lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i) != -1
+        l = find_token_backwards(document.body, "\\lang", i)
         if l > 0:
             line = document.body[l]
             tokenend = len("\\lang ")
@@ -851,7 +851,7 @@ def revert_shorthands2(document):
             break
         document.body[i] = document.body[i].replace("\\SpecialChar splithyphen", "")
         lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i) != -1
+        l = find_token_backwards(document.body, "\\lang", i)
         if l > 0:
             line = document.body[l]
             tokenend = len("\\lang ")
@@ -877,7 +877,7 @@ def revert_shorthands2(document):
             document.body[i] = document.body[i].replace("\\SpecialChar cyrillicdash_quotative", "")
             repl = "\"--*"
         lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i) != -1
+        l = find_token_backwards(document.body, "\\lang", i)
         if l > 0:
             line = document.body[l]
             tokenend = len("\\lang ")
