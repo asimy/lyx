@@ -250,7 +250,8 @@ Counter::StringMap & Counter::flatLabelStrings(bool in_appendix) const
 }
 
 
-Counters::Counters() : appendix_(false), subfloat_(false), longtable_(false)
+Counters::Counters() : appendix_(false), main_matter_(true), subfloat_(false),
+	longtable_(false)
 {
 	layout_stack_.push_back(nullptr);
 	counter_stack_.push_back(from_ascii(""));
@@ -444,6 +445,7 @@ docstring const & Counters::latexName(docstring const & cntr) const
 void Counters::reset()
 {
 	appendix_ = false;
+	main_matter_ = true;
 	subfloat_ = false;
 	current_float_.erase();
 	for (auto & ctr : counterList_)

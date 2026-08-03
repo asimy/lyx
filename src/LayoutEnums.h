@@ -158,6 +158,18 @@ enum ArgPassThru {
 	PT_TRUE
 };
 
+///
+enum Matter {
+	///
+	MATTER_NONE,
+	///
+	MATTER_FRONT,
+	///
+	MATTER_MAIN,
+	///
+	MATTER_BACK
+};
+
 } // namespace lyx
 
 #endif

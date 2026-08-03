@@ -60,7 +60,7 @@ namespace lyx {
 // You should also run the development/tools/updatelayouts.py script,
 // to update the format of all of our layout files.
 //
-int const LAYOUT_FORMAT = 119; // spitz: ParfillSkip
+int const LAYOUT_FORMAT = 120; // spitz: ProvidesMatters
 
 
 // Layout format for the current lyx file format. Controls which format is
@@ -142,7 +142,7 @@ TextClass::TextClass()
 	  columns_(1), sides_(OneSide), secnumdepth_(3), tocdepth_(3), outputType_(LATEX),
 	  outputFormat_("latex"), has_output_format_(false), defaultfont_(sane_font), 
 	  titletype_(TITLE_COMMAND_AFTER), titlename_("maketitle"),
-	  min_toclevel_(0), max_toclevel_(0), maxcitenames_(2),
+	  min_toclevel_(0), max_toclevel_(0), has_matters_(false), maxcitenames_(2),
 	  cite_full_author_list_(true), bibintoc_(false)
 {}
 
@@ -185,6 +185,7 @@ enum TextClassTags {
 	TC_DEFAULTFONT,
 	TC_SECNUMDEPTH,
 	TC_TOCDEPTH,
+	TC_PROVIDESMATTERS,
 	TC_CLASSOPTIONS,
 	TC_SPECIALCHARS,
 	TC_PREAMBLE,
@@ -278,6 +279,7 @@ LexerKeyword textClassTags[] = {
 	{ "preamble",          TC_PREAMBLE },
 	{ "provideinsetlayout", TC_PROVIDEINSETLAYOUT },
 	{ "provides",          TC_PROVIDES },
+	{ "providesmatters",   TC_PROVIDESMATTERS },
 	{ "providesmodule",    TC_PROVIDESMODULE },
 	{ "providestyle",      TC_PROVIDESTYLE },
 	{ "requires",          TC_REQUIRES },
@@ -659,6 +661,11 @@ TextClass::ReturnValues TextClass::read(Lexer & lexrc, ReadType rt)
 		case TC_TOCDEPTH:
 			lexrc.next();
 			tocdepth_ = lexrc.getInteger();
+			break;
+
+		case TC_PROVIDESMATTERS:
+			if (lexrc.next())
+				has_matters_ = lexrc.getBool();
 			break;
 
 		// First step to support options

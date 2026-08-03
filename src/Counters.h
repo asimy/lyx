@@ -16,6 +16,7 @@
 #define COUNTERS_H
 
 #include "OutputEnums.h"
+#include "LayoutEnums.h"
 
 #include "support/docstring.h"
 
@@ -149,6 +150,8 @@ public:
 	/// \return true on success
 	bool read(support::Lexer & lex, docstring const & name, bool makenew);
 	///
+	void setEnabled(docstring const & ctr, bool const enabled);
+	///
 	void set(docstring const & ctr, int val);
 	///
 	void addto(docstring const & ctr, int val);
@@ -210,6 +213,10 @@ public:
 	bool appendix() const { return appendix_; }
 	/// Set the state variable indicating whether we are in appendix.
 	void appendix(bool a) { appendix_ = a; }
+	/// Are we in main matter?
+	bool mainMatter() const { return main_matter_; }
+	/// Set the state variable indicating whether which matter we are in.
+	void mainMatter(bool m) { main_matter_ = m; }
 	/// Returns the current enclosing float.
 	std::string const & current_float() const { return current_float_; }
 	/// Sets the current enclosing float.
@@ -275,6 +282,8 @@ private:
 	CounterList counterList_;
 	/// Are we in an appendix?
 	bool appendix_;
+	/// Are we in the main matter?
+	bool main_matter_;
 	/// The current enclosing float.
 	std::string current_float_;
 	/// Are we in a subfloat?

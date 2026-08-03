@@ -5405,6 +5405,11 @@ void Buffer::Impl::setLabel(ParIterator & it, UpdateType utype) const
 	}
 	par.params().appendix(counters.appendix());
 
+	if (par.params().startOfMatter() != MATTER_NONE) {
+		counters.mainMatter(par.params().startOfMatter() == MATTER_MAIN);
+	}
+	par.params().mainMatter(counters.mainMatter());
+
 	// Compute the item depth of the paragraph
 	par.itemdepth = getItemDepth(it);
 
@@ -5494,8 +5499,10 @@ void Buffer::Impl::setLabel(ParIterator & it, UpdateType utype) const
 		docstring const & lcounter = layout.counter;
 		if (!lcounter.empty()) {
 			if (layout.toclevel <= bp.secnumdepth
-						&& (layout.latextype != LATEX_ENVIRONMENT
-					|| it.text()->isFirstInSequence(it.pit()))) {
+					&& (layout.latextype != LATEX_ENVIRONMENT
+						|| it.text()->isFirstInSequence(it.pit()))
+					// No numbering for chapters outside of main matter.
+					&& (layout.toclevel != 0 || par.params().mainMatter())) {
 				if (counters.hasCounter(lcounter))
 					counters.step(lcounter, utype);
 				par.params().labelString(par.expandLabel(layout, bp));

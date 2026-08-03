@@ -63,6 +63,14 @@ public:
 	///
 	void appendix(bool);
 	///
+	Matter startOfMatter() const;
+	///
+	void startOfMatter(Matter);
+	///
+	bool mainMatter() const;
+	///
+	void mainMatter(bool);
+	///
 	docstring const & labelString() const;
 	///
 	void labelString(docstring const &);
@@ -101,6 +109,10 @@ private:
 	bool start_of_appendix_;
 	///
 	bool appendix_;
+	///
+	Matter start_of_matter_;
+	///
+	bool main_matter_;
 	///
 	LyXAlignment align_;
 	///

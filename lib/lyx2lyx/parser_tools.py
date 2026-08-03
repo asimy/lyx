@@ -684,6 +684,7 @@ def get_containing_layout(lines, i):
         "\\indent-toggle",
         "\\leftindent",
         "\\start_of_appendix",
+        "\\start_of_matter",
         "\\paragraph_spacing",
         "\\align",
         "\\labelwidthstring",

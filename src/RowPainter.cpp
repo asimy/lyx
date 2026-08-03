@@ -30,6 +30,7 @@
 #include "ParagraphList.h"
 #include "ParagraphParameters.h"
 #include "Text.h"
+#include "TextClass.h"
 #include "TextMetrics.h"
 
 #include "frontends/FontMetrics.h"
@@ -324,12 +325,14 @@ void RowPainter::paintChangeBar() const
 void RowPainter::paintAppendix() const
 {
 	// only draw the appendix frame once (for the main text)
-	if (!par_.params().appendix() || !text_.isMainText())
+	if ((!par_.params().appendix() && par_.params().mainMatter())
+	    || !text_.isMainText())
 		return;
 
 	int y = yo_ - row_.ascent();
 
-	if (par_.params().startOfAppendix())
+	if (par_.params().startOfAppendix()
+	    || par_.params().startOfMatter() != MATTER_NONE)
 		y += 2 * defaultRowHeight();
 
 	pi_.pain.line(1, y, 1, yo_ + row_.descent(), Color_appendix);
@@ -381,7 +384,7 @@ void RowPainter::paintDepthBar() const
 }
 
 
-void RowPainter::paintAppendixStart(int y) const
+void RowPainter::paintMatterStart(int y, docstring const & label) const
 {
 	FontInfo pb_font = sane_font;
 	pb_font.setColor(Color_appendix);
@@ -391,7 +394,6 @@ void RowPainter::paintAppendixStart(int y) const
 	int a = 0;
 	int d = 0;
 
-	docstring const label = _("Appendix");
 	theFontMetrics(pb_font).rectText(label, w, a, d);
 
 	int const text_start = int(xo_ + (tm_.width() - w) / 2);
@@ -423,21 +425,46 @@ void RowPainter::paintTooLargeMarks(bool const left, bool const right) const
 
 void RowPainter::paintFirst() const
 {
+	Layout const & TOCLayout = pi_.base.bv->buffer().params().documentClass().getTOCLayout();
 	Layout const & layout = par_.layout();
 
+	docstring label;
 	// start of appendix?
 	if (par_.params().startOfAppendix())
-	    paintAppendixStart(yo_ - row_.ascent() + 2 * defaultRowHeight());
+		label = _("Appendix");
+	// start of matter?
+	if (par_.params().startOfMatter() != MATTER_NONE) {
+		if (!label.empty())
+			label += " & ";
+		switch (par_.params().startOfMatter()) {
+			case MATTER_FRONT:
+				label += _("Front Matter");
+				break;
+			case MATTER_MAIN:
+				label += _("Main Matter");
+				break;
+			case MATTER_BACK:
+				label += _("Back Matter");
+				break;
+		}
+		// Matters are supported only by book (sectioning toplevel 0)
+		if (TOCLayout.toclevel != 0)
+			label += _(" (Senseless!!!)");
+	}
+	if (!label.empty())
+		paintMatterStart(yo_ - row_.ascent() + 2 * defaultRowHeight(), label);
 
 	bool const is_first =
 		text_.isFirstInSequence(row_.pit()) || !layout.isParagraphGroup();
 	//lyxerr << "paintFirst: " << par_.id() << " is_seq: " << is_seq << endl;
 
-	if (layout.labelIsInline()
-	    && (layout.labeltype != LABEL_STATIC || is_first))
-		paintLabel();
-	else if (is_first && layout.labelIsAbove())
-		paintTopLevelLabel();
+	if (par_.layout().toclevel != 0 || par_.params().mainMatter()) {
+		if (layout.labelIsInline()
+			&& (layout.labeltype != LABEL_STATIC || is_first))
+			paintLabel();
+		else if (is_first && layout.labelIsAbove())
+			paintTopLevelLabel();
+	}
 }
 
 

@@ -569,6 +569,7 @@ Menuset
 		Item "LaTeX Log|L" "dialog-show latexlog"
 		Item "Processing Errors|r" "errors-show"
 		Item "Start Appendix Here|x" "appendix"
+		OptSubmenu "Start Structural Unit Here" "matter"
 		Separator
 		ViewFormats
 		UpdateFormats
@@ -590,6 +591,12 @@ Menuset
 		Item "Accept All Changes (incl. relatives)|p" "ifrelatives master-buffer-forall all-changes-accept"
 		Item "Reject All Changes (incl. relatives)|j" "ifrelatives master-buffer-forall all-changes-reject"
 		Item "Show Changes in Output|S" "changes-output"
+	End
+
+	Menu "matter"
+		OptItem "Front Matter" "matter front"
+		OptItem "Main Matter" "matter main"
+		OptItem "Back Matter" "matter back"
 	End
 
 #

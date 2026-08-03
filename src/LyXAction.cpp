@@ -298,6 +298,16 @@ void LyXAction::init()
  */
 		{ LFUN_APPENDIX, "appendix", Noop, Edit },
 
+/*!
+ * \var lyx::FuncCode lyx::LFUN_MATTER
+ * \li Action: Start (or unstart) matter on the given cursor position.
+ * \li Syntax: matter <type>
+ * \li Params: <type>: front, main, back.
+ * \li Origin: daniel/spitz, 3 Aug 2026
+ * \endvar
+ */
+		{ LFUN_MATTER, "matter", Noop, Edit },
+
 
 /*!
  * \var lyx::FuncCode lyx::LFUN_ARGUMENT_INSERT

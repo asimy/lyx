@@ -54,7 +54,7 @@ private:
 	void paintTextDecoration(Row::Element const & e) const;
 	void paintMisspelledMark(Row::Element const & e) const;
 	void paintChange(Row::Element const & e) const;
-	void paintAppendixStart(int y) const;
+	void paintMatterStart(int y, docstring const & label) const;
 	void paintInset(Row::Element const & e) const;
 
 	/// return the label font for this row (end label when \c end is true)

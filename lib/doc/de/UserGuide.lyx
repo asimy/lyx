@@ -32851,6 +32851,82 @@ In diesem Dialog können Sie aus allen Zählern,
 \end_layout
 
 \begin_layout Section
+Strukturelle Einheiten
+\end_layout
+
+\begin_layout Standard
+Manche Dokumentklassen,
+ besonders die für Bücher,
+ unterstützen die Einteilung von Dokumenten in strukturelle Einheiten,
+ nämlich Vorspann (engl.
+ 
+\begin_inset Quotes gld
+\end_inset
+
+
+\lang english
+front matter
+\lang ngerman
+
+\begin_inset Quotes grd
+\end_inset
+
+,
+ für die Titelei,
+ das Inhaltsverzeichnis,
+ Vorworte usw.),
+ Hauptteil (engl.
+ 
+\begin_inset Quotes gld
+\end_inset
+
+
+\lang english
+main matter
+\lang ngerman
+
+\begin_inset Quotes grd
+\end_inset
+
+) und Nachspann (engl.
+ 
+\begin_inset Quotes gld
+\end_inset
+
+
+\lang english
+back matter
+\lang ngerman
+
+\begin_inset Quotes grd
+\end_inset
+
+,
+ für Anhänge und Ähnliches).
+ Meistens ist der Vorspann anders paginiert (bspw.
+ mit römischen Seitenzahlen),
+ wobei der Hauptteil dann mit Seite
+\begin_inset space ~
+\end_inset
+
+1 beginnt.
+ Der Nachspann verwendet oft keine Abschnittsnummerierung.
+ Wie es genau ausschaut definiert aber die jeweilige Klasse.
+\end_layout
+
+\begin_layout Standard
+In \SpecialChar LyX
+ können Sie diese Einheiten über 
+\family sans
+Dokument\SpecialChar menuseparator
+Strukturelle Einheit hier beginnen 
+\family default
+im Fall der Klassen,
+ die solche Unterteilungen unterstützen,
+ markieren.
+\end_layout
+
+\begin_layout Section
 Anhänge
 \begin_inset CommandInset label
 LatexCommand label

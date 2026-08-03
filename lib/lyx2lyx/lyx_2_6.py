@@ -1600,6 +1600,35 @@ def revert_parfillskip(document):
     if preamble != "":
         add_to_preamble(document, preamble)
 
+
+def revert_matters(document):
+    """Revert \\frontmatter, \\mainmatter and \\backmatter to ERT"""
+
+    for matter in ["front", "main", "back"]:
+        i = 0
+        while True:
+            i = find_token(document.body, "\\start_of_matter " + matter, i)
+            if i == -1:
+                break
+            
+            # Add ERT
+            lay = get_containing_layout(document.body, i)
+            if lay == False:
+                document.warning("Matter has no layout!")
+                i += 1
+                continue
+            beglay = lay[1]
+            endlay = find_end_of_layout(document.body, beglay)
+            if endlay == False:
+                document.warning("Matter has no endlayout!")
+                i += 1
+                continue
+            
+            layb = document.body[beglay]
+            laye = document.body[endlay]
+            document.body[i : i + 1] = put_cmd_in_ert(["\\" + matter + "matter"]) + ["", laye, "", layb]
+            i += 1
+
 ##
 # Conversion hub
 #
@@ -1618,11 +1647,13 @@ convert = [
     [653, []],
     [654, []],
     [655, []],
-    [656, []]
+    [656, []],
+    [657, []]
 ]
 
 
 revert = [
+    [656, [revert_matters]],
     [655, [revert_parfillskip]],
     [654, [revert_hex32colors]],
     [653, [revert_mintedlangs]],

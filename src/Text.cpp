@@ -798,9 +798,11 @@ static void breakParagraph(Text & text, pit_type par_offset, pos_type pos,
 
 	if (!isempty) {
 		bool const soa = par.params().startOfAppendix();
+		Matter const som = par.params().startOfMatter();
 		par.params().clear();
 		// do not lose start of appendix marker (bug 4212)
 		par.params().startOfAppendix(soa);
+		par.params().startOfMatter(som);
 		par.setPlainOrDefaultLayout(bparams.documentClass());
 	}
 
@@ -3294,10 +3296,13 @@ bool Text::deleteEmptyParagraphMechanism(Cursor & cur,
 	               min(old.pit() + 1, old.lastpit()));
 	ParagraphList & plist = old.text()->paragraphs();
 	bool const soa = oldpar.params().startOfAppendix();
+	Matter const som = oldpar.params().startOfMatter();
 	plist.erase(plist.iterator_at(old.pit()));
 	// do not lose start of appendix marker (bug 4212)
 	if (soa && old.pit() < pit_type(plist.size()))
 		plist[old.pit()].params().startOfAppendix(true);
+	if (som != MATTER_NONE && old.pit() < pit_type(plist.size()))
+		plist[old.pit()].params().startOfMatter(som);
 
 	// see #warning (FIXME?) above
 	if (cur.depth() >= old.depth()) {
@@ -4130,6 +4135,27 @@ void Text::dispatch(Cursor & cur, FuncRequest & cmd)
 		cur.recordUndo();
 		par.params().startOfAppendix(start);
 
+		// we can set the refreshing parameters now
+		cur.forceBufferUpdate();
+		break;
+	}
+
+	case LFUN_MATTER: {
+		Paragraph & par = cur.paragraph();
+		docstring const & arg = cmd.argument();
+		Matter start = MATTER_NONE;
+		if (arg == "front") {
+			start = par.params().startOfMatter() == MATTER_FRONT
+						   ? MATTER_NONE : MATTER_FRONT;
+		} else if (arg == "main") {
+			start = par.params().startOfMatter() == MATTER_MAIN
+						   ? MATTER_NONE : MATTER_MAIN;
+		} else if (arg == "back") {
+			start = par.params().startOfMatter() == MATTER_BACK
+						   ? MATTER_NONE : MATTER_BACK;
+		}
+		cur.recordUndo();
+		par.params().startOfMatter(start);
 		// we can set the refreshing parameters now
 		cur.forceBufferUpdate();
 		break;
@@ -6394,6 +6420,24 @@ bool Text::getStatus(Cursor & cur, FuncRequest const & cmd,
 		// in a footnote, or in ERT. But it would make sense in a
 		// branch, so I'm not sure what to do.
 		status.setOnOff(cur.paragraph().params().startOfAppendix());
+		break;
+
+	case LFUN_MATTER:
+		if (!cur.buffer()->params().documentClass().hasMatters()) {
+			enable = false;
+			break;
+		}
+		// FIXME We really should not allow this to be put, e.g.,
+		// in a footnote, or in ERT. But it would make sense in a
+		// branch, so I'm not sure what to do.
+		if (cmd.argument() == "front")
+			status.setOnOff(cur.paragraph().params().startOfMatter() == MATTER_FRONT);
+		else if (cmd.argument() == "main")
+			status.setOnOff(cur.paragraph().params().startOfMatter() == MATTER_MAIN);
+		else if (cmd.argument() == "back")
+			status.setOnOff(cur.paragraph().params().startOfMatter() == MATTER_BACK);
+		else
+			enable = false;
 		break;
 
 	case LFUN_DIALOG_SHOW_NEW_INSET:

@@ -32,8 +32,8 @@ extern char const * const lyx_version_info;
 
 // Do not remove the comment below, so we get merge conflict in
 // independent branches. Instead add your own.
-#define LYX_FORMAT_LYX 656 // spitz: parfillskip
-#define LYX_FORMAT_TEX2LYX 656
+#define LYX_FORMAT_LYX 657 // spitz: matters
+#define LYX_FORMAT_TEX2LYX 657
 
 #if LYX_FORMAT_TEX2LYX != LYX_FORMAT_LYX
 #ifndef _MSC_VER

@@ -516,6 +516,7 @@ enum FuncCode
 	LFUN_ERROR_NEXT,                // spitz 20200101,
 	/// 405
 	LFUN_BUFFER_UPDATE_EXTERNAL,    // spitz 20250406,
+	LFUN_MATTER,                    // spitz/daniel, 20260805
 	LFUN_LASTACTION                 // end of the table
 };
 

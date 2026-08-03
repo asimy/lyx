@@ -1309,14 +1309,15 @@ int TextMetrics::parTopSpacing(pit_type const pit) const
 		        && pars[pit - 1].getDepth() == 0))) {
 		asc += bparams.getDefSkip().inPixels(*bv_);
 	}
-
-	if (par.params().startOfAppendix())
+	// extra row height for start of appendix and matters
+	if (par.params().startOfAppendix() || par.params().startOfMatter() != MATTER_NONE)
 		asc += int(3 * dh);
 
 	// special code for the top label
 	if (layout.labelIsAbove()
 	    && (!layout.isParagraphGroup() || text_->isFirstInSequence(pit))
-	    && !par.labelString().empty()) {
+	    && !par.labelString().empty()
+		&& (layout.toclevel != 0 || par.params().mainMatter())) {
 		FontInfo labelfont = text_->labelFont(par);
 		FontMetrics const & lfm = theFontMetrics(labelfont);
 		asc += int(lfm.maxHeight() * layout.spacing.getValue()
