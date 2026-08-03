@@ -8,7 +8,7 @@
 #   Highlights, Graphical Abstract, CRediT contributions, Biography, Bibliography.
 # Authors: Marco Morandini <marco.morandini@polimi.it>, Jürgen Spitzmüller <spitz@lyx.org>
 
-Format 119
+Format 120
 Input stdclass.inc
 
 Provides hyperref 1

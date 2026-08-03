@@ -7,7 +7,7 @@
 # in stdclass.inc, so any file that includes either of these will get
 # the standard RefPrefix definitions.
 
-Format 119
+Format 120
 
 ModifyStyle Part
 	RefPrefix part

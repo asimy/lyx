@@ -9,7 +9,7 @@
 # modifying the style of the regular sectioning layouts.
 
 
-Format 119
+Format 120
 Style Part*
 	CopyStyle	Part
 	Category	Unnumbered

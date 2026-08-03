@@ -2,7 +2,7 @@
 #
 # Author: Gioele Barabucci
 
-Format 119
+Format 120
 Input stdclass.inc
 
 Columns 2
