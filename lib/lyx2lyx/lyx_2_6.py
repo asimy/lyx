@@ -1278,7 +1278,7 @@ def revert_specialfonts(document):
         del document.header[i]
         i = find_token(document.header, "\\font_roman_special_opts", i)
 
-    sffonts_osf = {}
+    sffonts_opts = {}
     i = find_token(document.header, "\\font_sans_special_opts", 0)
     while i != -1:
         # We need to use this regex since split() does not handle quote protection
@@ -1314,7 +1314,7 @@ def revert_specialfonts(document):
         del document.header[i]
         i = find_token(document.header, "\\font_sans_special_scale", i)
 
-    ttfonts_opts = {}
+    ttfonts_scale = {}
     i = find_token(document.header, "\\font_typewriter_special_scale", 0)
     while i != -1:
         # We need to use this regex since split() does not handle quote protection
@@ -1380,7 +1380,7 @@ def revert_specialfonts(document):
             cmd += "\\babelfont["
             if is_script:
                 cmd += "*"
-            cmd += sfkey.lower() + "]{tt}"
+            cmd += ttkey.lower() + "]{tt}"
         opts = []
         if is_script and ttkey != "Latin":
             opts.append("Script=" + ttkey)
