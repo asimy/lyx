@@ -2241,7 +2241,10 @@ void Preamble::handle_package(Parser &p, string const & name,
 				if (prefixIs(o, "parfill=")) {
 					// get value, unbraced
 					string const content = rtrim(ltrim(token(o, '=', 1), "{"), "}");
-					if (content == "0pt plus 1fil")
+					// any zero value plus 1fil
+					static regex const anyzero("0[a-z]{2} plus 1fil");
+					smatch sub;
+					if (regex_search(content, sub, anyzero))
 						h_parfillskip_type = "none";
 					else if (content == ".3333\\linewidth plus 1fil")
 						h_parfillskip_type = "thirdline";
@@ -3537,7 +3540,10 @@ void Preamble::parse(Parser & p, string const & forceclass,
 				else
 					h_defskip = translate_len(content);
 			} else if (name == "\\parfillskip") {
-				if (content == "0pt plus 1fil")
+				// any zero value plus 1fil
+				static regex const anyzero("0[a-z]{2} plus 1fil");
+				smatch sub;
+				if (regex_search(content, sub, anyzero))
 					h_parfillskip_type = "none";
 				else if (content == ".3333\\linewidth plus 1fil")
 					h_parfillskip_type = "thirdline";
