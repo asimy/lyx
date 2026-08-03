@@ -569,7 +569,7 @@ Menuset
 		Item "LaTeX Log|L" "dialog-show latexlog"
 		Item "Processing Errors|r" "errors-show"
 		Item "Start Appendix Here|x" "appendix"
-		OptSubmenu "Start Structural Unit Here" "matter"
+		OptSubmenu "Start Structural Unit Here|n" "matter"
 		Separator
 		ViewFormats
 		UpdateFormats
@@ -594,9 +594,9 @@ Menuset
 	End
 
 	Menu "matter"
-		OptItem "Front Matter" "matter front"
-		OptItem "Main Matter" "matter main"
-		OptItem "Back Matter" "matter back"
+		OptItem "Front Matter|F" "matter front"
+		OptItem "Main Matter|M" "matter main"
+		OptItem "Back Matter|B" "matter back"
 	End
 
 #
