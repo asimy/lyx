@@ -1617,17 +1617,12 @@ def revert_matters(document):
                 document.warning("Matter has no layout!")
                 i += 1
                 continue
-            beglay = lay[1]
-            endlay = find_end_of_layout(document.body, beglay)
-            if endlay == False:
-                document.warning("Matter has no endlayout!")
-                i += 1
-                continue
             
-            layb = document.body[beglay]
-            laye = document.body[endlay]
-            document.body[i : i + 1] = put_cmd_in_ert(["\\" + matter + "matter"]) + ["", laye, "", layb]
-            i += 1
+            beglay = lay[1]
+            del document.body[i] 
+            ert = put_cmd_in_ert(["\\" + matter + "matter"], as_paragraph=True)
+            document.body[beglay : beglay] = ert
+            i = beglay + len(ert)
 
 ##
 # Conversion hub
