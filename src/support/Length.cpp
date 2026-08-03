@@ -254,7 +254,9 @@ double Length::inInch(double text_width, double em_width, double margin) const
 		break;
 	case FIL:
 	case Length::UNIT_NONE:
-		result = 0;  // this cannot happen
+		// FIL is stretchable glue and UNIT_NONE has no unit;
+		// neither has a fixed length, so treat as 0.
+		result = 0;
 		break;
 	}
 	return result;
