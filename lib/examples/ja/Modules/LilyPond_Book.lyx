@@ -1,10 +1,10 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 656
 \begin_document
 \begin_header
 \save_transient_properties true
 \origin /systemlyxdir/examples/ja/Modules/
-\textclass article
+\textclass jlreq-article
 \use_default_options true
 \begin_modules
 lilypond
@@ -14,25 +14,32 @@ lilypond
 \language_package default
 \inputencoding utf8
 \fontencoding auto
-\font_roman "lmodern" "IPAexMincho"
-\font_sans "default" "IPAexGothic"
-\font_typewriter "default" "IPAGothic"
+\font_roman "lmodern" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
 \font_math "auto" "auto"
 \font_default_family default
-\use_non_tex_fonts false
+\use_non_tex_fonts true
 \font_sc false
 \font_roman_osf false
 \font_sans_osf false
 \font_typewriter_osf false
+\font_roman_special "japanese" "YuMincho"
+\font_sans_special "japanese" "Yu Gothic"
+\font_typewriter_special "japanese" "MS Gothic"
 \font_sf_scale 100 100
 \font_tt_scale 100 100
+\font_sans_special_scale "japanese" "100"
+\font_typewriter_special_scale "japanese" "100"
 \use_microtype false
 \use_dash_ligatures false
 \graphics default
-\default_output_format default
+\default_output_format pdf5
 \output_sync 0
 \bibtex_command default
 \index_command default
+\float_placement class
+\float_alignment class
 \paperfontsize default
 \spacing single
 \use_hyperref true
@@ -82,7 +89,7 @@ lilypond
 \table_alt_row_colors_start 1
 \index Index
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \leftmargin 2cm
 \topmargin 2cm
@@ -92,6 +99,7 @@ lilypond
 \tocdepth 3
 \paragraph_separation indent
 \paragraph_indentation default
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style english
@@ -114,54 +122,6 @@ lilypond
 
 \begin_body
 
-\begin_layout Standard
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-
-\series bold
-Note:
-
-\series default
- Attempting to compile this document to PDF might result in an error.
- This is due to a security measure.
-\end_layout
-
-\begin_layout Plain Layout
-You can solve this by changing the converter 
-\family typewriter
-DVI > PDF (dvipdfm)
-\family default
- to
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-dvipdfmx -i dvipdfmx-unsafe.cfg -o $$o $$i
-\end_layout
-
-\begin_layout Plain Layout
-But be aware that this change should 
-\series bold
-only be applied to trustworthy
-\end_layout
-
-\begin_layout Plain Layout
-
-\series bold
-files
-\series default
-,
- so please only do this change temporarily for documents you trust.
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
 \begin_layout Title
 LilyPond-bookと\SpecialChar LyX
 
@@ -170,10 +130,6 @@ LilyPond-bookと\SpecialChar LyX
 \begin_layout Author
 \SpecialChar LyX
 プロジェクトチーム
-\end_layout
-
-\begin_layout Date
-第2.1.x版
 \end_layout
 
 \begin_layout Abstract
