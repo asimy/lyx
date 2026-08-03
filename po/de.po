@@ -97,8 +97,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.4git\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-08-02 18:37+0200\n"
-"PO-Revision-Date: 2026-08-02 18:47+0200\n"
+"POT-Creation-Date: 2026-08-03 11:43+0200\n"
+"PO-Revision-Date: 2026-08-03 11:45+0200\n"
 "Last-Translator: Jürgen Spitzmüller <spitz@lyx.org>\n"
 "Language-Team: German <lyx-docs@lists.lyx.org>\n"
 "Language: de\n"
@@ -1484,7 +1484,7 @@ msgstr ""
 #: src/frontends/qt/ui/CompareUi.ui:197 src/frontends/qt/ui/ExternalUi.ui:92
 #: src/frontends/qt/ui/GraphicsUi.ui:75 src/frontends/qt/ui/IncludeUi.ui:28
 #: src/frontends/qt/ui/LaTeXUi.ui:171 src/frontends/qt/ui/LyXFilesUi.ui:155
-#: src/frontends/qt/ui/PrefInputUi.ui:131
+#: src/frontends/qt/ui/PrefInputUi.ui:167
 msgid "&Browse..."
 msgstr "&Durchsuchen..."
 
@@ -2181,7 +2181,7 @@ msgstr "&Bereich:"
 #: src/frontends/qt/ui/FontSpecialUi.ui:391
 #: src/frontends/qt/ui/ModulesUi.ui:126 src/frontends/qt/ui/PrefColorsUi.ui:469
 #: src/frontends/qt/ui/PrefConvertersUi.ui:280
-#: src/frontends/qt/ui/PrefInputUi.ui:146 src/frontends/qt/GuiDocument.cpp:2936
+#: src/frontends/qt/ui/PrefInputUi.ui:201 src/frontends/qt/GuiDocument.cpp:2936
 #: src/frontends/qt/GuiDocument.cpp:2979
 msgid "A&dd"
 msgstr "&Hinzufügen"
@@ -4032,7 +4032,7 @@ msgstr "&Doppelseitiges Dokument"
 msgid "Line &spacing"
 msgstr "Zeilen&abstand"
 
-#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2157
+#: src/frontends/qt/ui/ParagraphUi.ui:63 src/Text.cpp:2159
 #: src/frontends/qt/GuiDocument.cpp:940
 msgid "Single"
 msgstr "Einfach"
@@ -4041,7 +4041,7 @@ msgstr "Einfach"
 msgid "1.5"
 msgstr "1,5"
 
-#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2163
+#: src/frontends/qt/ui/ParagraphUi.ui:73 src/Text.cpp:2165
 #: src/frontends/qt/GuiDocument.cpp:944
 msgid "Double"
 msgstr "Doppelt"
@@ -4281,7 +4281,7 @@ msgstr "Das ausgewählte Farbthema entfernen"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:479
 #: src/frontends/qt/ui/PrefConvertersUi.ui:300
-#: src/frontends/qt/ui/PrefInputUi.ui:159
+#: src/frontends/qt/ui/PrefInputUi.ui:233
 #: src/frontends/qt/ui/PrefShortcutsUi.ui:48 src/frontends/qt/GuiPrefs.cpp:4138
 #: src/frontends/qt/GuiPrefs.cpp:4224
 msgid "Remo&ve"
@@ -4924,16 +4924,16 @@ msgstr "Tastatur"
 msgid "Use &keyboard map"
 msgstr "&Tastaturtabelle verwenden"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:52
+#: src/frontends/qt/ui/PrefInputUi.ui:45
+msgid "&Default:"
+msgstr "&Standard:"
+
+#: src/frontends/qt/ui/PrefInputUi.ui:71
 #: src/frontends/qt/ui/PrefShortcutsUi.ui:80
 msgid "Br&owse..."
 msgstr "Du&rchsuchen..."
 
-#: src/frontends/qt/ui/PrefInputUi.ui:65
-msgid "&Default:"
-msgstr "&Standard:"
-
-#: src/frontends/qt/ui/PrefInputUi.ui:78
+#: src/frontends/qt/ui/PrefInputUi.ui:97
 msgid ""
 "If checked, the keyboard map is selected automatically according to the "
 "language at the cursor, using the assignments below, falling back to the "
@@ -4943,23 +4943,23 @@ msgstr ""
 "Sprache unter dem Cursor ausgewählt. Dafür werden die Zuordnungen unten "
 "verwendet. Für Sprachen ohne Zuordnung wird die Standardtabelle verwendet."
 
-#: src/frontends/qt/ui/PrefInputUi.ui:81
+#: src/frontends/qt/ui/PrefInputUi.ui:100
 msgid "&Select keyboard map automatically by language"
 msgstr "Tastaturtabelle automatisch nach Sprache &wählen"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:97
+#: src/frontends/qt/ui/PrefInputUi.ui:116
 msgid "Keyboard map assigned to each language"
 msgstr "Zuordnungen von Tastaturtabellen zu Sprachen"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:109
+#: src/frontends/qt/ui/PrefInputUi.ui:126
 msgid "Language to assign a keyboard map to"
 msgstr "Sprache, der eine Tastaturtabelle zugerodnet werden soll"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:121
+#: src/frontends/qt/ui/PrefInputUi.ui:151
 msgid "Keyboard map to use for the selected language"
 msgstr "Tastaturtabelle, die für die gewählte Sprache verwendet werden soll"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:184
+#: src/frontends/qt/ui/PrefInputUi.ui:269
 msgid ""
 "macOS specific setting for use with emacs bindings. Takes effect next time "
 "LyX is launched."
@@ -4967,19 +4967,19 @@ msgstr ""
 "MacOS-spezifische Einstellung für die Emacs-Tastaturbelegung. Wird beim "
 "nächsten LyX-Neustart wirksam."
 
-#: src/frontends/qt/ui/PrefInputUi.ui:187
+#: src/frontends/qt/ui/PrefInputUi.ui:272
 msgid "Do not swap Apple and Control keys"
 msgstr "Vertausche Apfel- und Control-Taste nicht"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:200
+#: src/frontends/qt/ui/PrefInputUi.ui:285
 msgid "Mouse"
 msgstr "Maus"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:214
+#: src/frontends/qt/ui/PrefInputUi.ui:299
 msgid "&Wheel scrolling speed:"
 msgstr "Mausrad-S&crollgeschwindigkeit:"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:224
+#: src/frontends/qt/ui/PrefInputUi.ui:309
 msgid ""
 "1.0 is the standard scrolling speed with the mouse wheel. Higher values will "
 "speed it up, low values slow it down."
@@ -4987,33 +4987,33 @@ msgstr ""
 "1,0 ist die Standardscrollgeschwindigkeit mit dem Mausrad. Größere Werte "
 "erhöhen die Geschwindigkeit, kleinere verringern sie."
 
-#: src/frontends/qt/ui/PrefInputUi.ui:261
+#: src/frontends/qt/ui/PrefInputUi.ui:346
 msgid ""
 "If this is checked, the middle mouse button will paste the recent selection"
 msgstr ""
 "Aktiviert das Einfügen der Auswahl unter Verwendung der mittleren Maustaste"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:264
+#: src/frontends/qt/ui/PrefInputUi.ui:349
 msgid "&Middle mouse button pasting"
 msgstr "&Mittlere Maustaste fügt Auswahl ein"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:280
+#: src/frontends/qt/ui/PrefInputUi.ui:365
 msgid "Scroll Wheel Zoom"
 msgstr "Textgröße mit dem Mausrad einstellen"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:306
+#: src/frontends/qt/ui/PrefInputUi.ui:389
 msgid "&Enable"
 msgstr "&Aktiv"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:323
+#: src/frontends/qt/ui/PrefInputUi.ui:412
 msgid "Ctrl"
 msgstr "Strg-Taste"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:328 src/insets/InsetInfo.cpp:916
+#: src/frontends/qt/ui/PrefInputUi.ui:417 src/insets/InsetInfo.cpp:916
 msgid "Shift"
 msgstr "Umschalttaste"
 
-#: src/frontends/qt/ui/PrefInputUi.ui:333
+#: src/frontends/qt/ui/PrefInputUi.ui:422
 msgid "Alt"
 msgstr "Alt-Taste"
 
@@ -7040,7 +7040,7 @@ msgstr "Literaturverzeichnis-Eintrag"
 
 #: lib/citeengines/biblatex-chicago.citeengine:154
 #: lib/citeengines/biblatex-natbib.citeengine:152
-#: lib/citeengines/biblatex.citeengine:142 lib/layouts/tufte-book.layout:30
+#: lib/citeengines/biblatex.citeengine:142 lib/layouts/tufte-book.layout:31
 msgid "Full bibliography entry."
 msgstr "Kompletter Literaturverzeichnis-Eintrag"
 
@@ -7620,7 +7620,7 @@ msgstr "Abbildungsanmerkungen"
 #: lib/layouts/achemso.layout:32 lib/layouts/acmart.layout:64
 #: lib/layouts/acmsiggraph-0-92.layout:44 lib/layouts/acmsiggraph.layout:36
 #: lib/layouts/agutex.layout:35 lib/layouts/amsart.layout:33
-#: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:26
+#: lib/layouts/amsbook.layout:35 lib/layouts/apa.layout:26
 #: lib/layouts/apax.inc:22 lib/layouts/beamer.layout:67
 #: lib/layouts/beamer.layout:1237 lib/layouts/beamer.layout:1264
 #: lib/layouts/beamer.layout:1291 lib/layouts/beamer.layout:1416
@@ -7640,8 +7640,8 @@ msgstr "Abbildungsanmerkungen"
 #: lib/layouts/ltx-talk.layout:1250 lib/layouts/ltx-talk.layout:1277
 #: lib/layouts/ltx-talk.layout:1304 lib/layouts/ltx-talk.layout:1334
 #: lib/layouts/ltx-talk.layout:1371 lib/layouts/lyxmacros.inc:13
-#: lib/layouts/maa-monthly.layout:51 lib/layouts/memoir.layout:40
-#: lib/layouts/memoir.layout:202 lib/layouts/memoir.layout:295
+#: lib/layouts/maa-monthly.layout:51 lib/layouts/memoir.layout:41
+#: lib/layouts/memoir.layout:203 lib/layouts/memoir.layout:296
 #: lib/layouts/moderncv.layout:23 lib/layouts/paper.layout:27
 #: lib/layouts/powerdot.layout:121 lib/layouts/powerdot.layout:435
 #: lib/layouts/powerdot.layout:457 lib/layouts/powerdot.layout:479
@@ -7655,7 +7655,7 @@ msgstr "Abbildungsanmerkungen"
 #: lib/layouts/stdlayouts.inc:48 lib/layouts/stdlayouts.inc:70
 #: lib/layouts/stdletter.inc:13 lib/layouts/svcommon.inc:27
 #: lib/layouts/svcommon.inc:711 lib/layouts/svcommon.inc:722
-#: lib/layouts/tufte-book.layout:244
+#: lib/layouts/tufte-book.layout:245
 msgid "MainText"
 msgstr "Haupttext"
 
@@ -8403,7 +8403,7 @@ msgstr "IEEE Transactions"
 #: lib/layouts/achemso.layout:31 lib/layouts/acmart.layout:63
 #: lib/layouts/acmsiggraph-0-92.layout:43 lib/layouts/acmsiggraph.layout:35
 #: lib/layouts/agutex.layout:34 lib/layouts/amsart.layout:32
-#: lib/layouts/amsbook.layout:33 lib/layouts/apa.layout:25
+#: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:25
 #: lib/layouts/apax.inc:21 lib/layouts/beamer.layout:66
 #: lib/layouts/broadway.layout:180 lib/layouts/chess.layout:30
 #: lib/layouts/cl2emult.layout:151 lib/layouts/db_stdclass.inc:16
@@ -8417,7 +8417,7 @@ msgstr "IEEE Transactions"
 #: lib/layouts/kluwer.layout:34 lib/layouts/lettre.layout:37
 #: lib/layouts/llncs.layout:24 lib/layouts/ltugboat.layout:31
 #: lib/layouts/ltx-talk.layout:48 lib/layouts/maa-monthly.layout:50
-#: lib/layouts/memoir.layout:39 lib/layouts/moderncv.layout:22
+#: lib/layouts/memoir.layout:40 lib/layouts/moderncv.layout:22
 #: lib/layouts/paper.layout:26 lib/layouts/powerdot.layout:120
 #: lib/layouts/revtex.layout:23 lib/layouts/revtex4.layout:48
 #: lib/layouts/sciposter.layout:78 lib/layouts/scrclass.inc:31
@@ -8426,7 +8426,7 @@ msgstr "IEEE Transactions"
 #: lib/layouts/simplecv.layout:18 lib/layouts/slides.layout:61
 #: lib/layouts/stdclass.inc:28 lib/layouts/stdinsets.inc:771
 #: lib/layouts/stdletter.inc:12 lib/layouts/svcommon.inc:26
-#: lib/layouts/tufte-book.layout:35 src/insets/InsetRef.cpp:1015
+#: lib/layouts/tufte-book.layout:36 src/insets/InsetRef.cpp:1015
 msgid "Standard"
 msgstr "Standard"
 
@@ -8775,7 +8775,7 @@ msgstr "Algorithmen \\arabic{theorem}"
 #: lib/layouts/jss.layout:43 lib/layouts/kluwer.layout:114
 #: lib/layouts/latex8.layout:39 lib/layouts/llncs.layout:109
 #: lib/layouts/ltugboat.layout:143 lib/layouts/ltx-talk.layout:1015
-#: lib/layouts/memoir.layout:269 lib/layouts/moderncv.layout:137
+#: lib/layouts/memoir.layout:270 lib/layouts/moderncv.layout:137
 #: lib/layouts/moderncv.layout:436 lib/layouts/paper.layout:132
 #: lib/layouts/powerdot.layout:44 lib/layouts/revtex.layout:96
 #: lib/layouts/revtex4-x.inc:246 lib/layouts/revtex4.layout:127
@@ -8784,7 +8784,7 @@ msgstr "Algorithmen \\arabic{theorem}"
 #: lib/layouts/simplecv.layout:172 lib/layouts/sn-jnl.layout:52
 #: lib/layouts/stdtitle.inc:13 lib/layouts/svcommon.inc:58
 #: lib/layouts/svcommon.inc:348 lib/layouts/svmult.layout:60
-#: lib/layouts/svprobth.layout:76 lib/layouts/tufte-book.layout:50
+#: lib/layouts/svprobth.layout:76 lib/layouts/tufte-book.layout:51
 msgid "Title"
 msgstr "Titel"
 
@@ -8821,13 +8821,13 @@ msgstr "Kleinschreibung"
 #: lib/layouts/jasatex.layout:90 lib/layouts/jss.layout:50
 #: lib/layouts/kluwer.layout:179 lib/layouts/llncs.layout:189
 #: lib/layouts/ltugboat.layout:166 lib/layouts/ltx-talk.layout:1077
-#: lib/layouts/maa-monthly.layout:63 lib/layouts/memoir.layout:273
+#: lib/layouts/maa-monthly.layout:63 lib/layouts/memoir.layout:274
 #: lib/layouts/paper.layout:145 lib/layouts/powerdot.layout:71
 #: lib/layouts/revtex.layout:104 lib/layouts/scrclass.inc:238
 #: lib/layouts/siamltex.layout:222 lib/layouts/sigplanconf.layout:150
 #: lib/layouts/sn-jnl.layout:58 lib/layouts/stdtitle.inc:37
 #: lib/layouts/svcommon.inc:371 lib/layouts/svmult.layout:97
-#: lib/layouts/svprobth.layout:93 lib/layouts/tufte-book.layout:55
+#: lib/layouts/svprobth.layout:93 lib/layouts/tufte-book.layout:56
 #: src/insets/InsetInfo.cpp:287
 msgid "Author"
 msgstr "Autor"
@@ -8975,7 +8975,7 @@ msgstr "Peer-Review-Titel"
 #: lib/layouts/ijmpc.layout:504 lib/layouts/ijmpd.layout:533
 #: lib/layouts/ijmpd.layout:535 lib/layouts/kluwer.layout:364
 #: lib/layouts/kluwer.layout:377 lib/layouts/sn-jnl.layout:277
-#: lib/examples/Articles:0 src/RowPainter.cpp:394
+#: lib/examples/Articles:0 src/RowPainter.cpp:434
 msgid "Appendix"
 msgstr "Anhang"
 
@@ -8992,7 +8992,7 @@ msgstr "Kurztitel für den Anhang"
 #: lib/layouts/IEEEtran.layout:389 lib/layouts/aapaper.layout:108
 #: lib/layouts/aapaper.layout:234 lib/layouts/aastex.layout:450
 #: lib/layouts/aguplus.inc:172 lib/layouts/aguplus.inc:174
-#: lib/layouts/agutex.layout:221 lib/layouts/amsbook.layout:121
+#: lib/layouts/agutex.layout:221 lib/layouts/amsbook.layout:122
 #: lib/layouts/amsdefs.inc:265 lib/layouts/beamer.layout:1196
 #: lib/layouts/book.layout:24 lib/layouts/book.layout:26
 #: lib/layouts/cas-common.inc:748 lib/layouts/cl2emult.layout:115
@@ -9001,18 +9001,18 @@ msgstr "Kurztitel für den Anhang"
 #: lib/layouts/ijmpc.layout:530 lib/layouts/ijmpd.layout:561
 #: lib/layouts/jasatex.layout:327 lib/layouts/latex8.layout:130
 #: lib/layouts/llncs.layout:280 lib/layouts/ltx-talk.layout:1206
-#: lib/layouts/memoir.layout:280 lib/layouts/memoir.layout:282
+#: lib/layouts/memoir.layout:281 lib/layouts/memoir.layout:283
 #: lib/layouts/moderncv.layout:613 lib/layouts/mwbk.layout:23
 #: lib/layouts/mwbk.layout:25 lib/layouts/mwrep.layout:14
 #: lib/layouts/mwrep.layout:16 lib/layouts/natbibapa.module:3
-#: lib/layouts/powerdot.layout:399 lib/layouts/recipebook.layout:48
-#: lib/layouts/recipebook.layout:50 lib/layouts/report.layout:18
-#: lib/layouts/report.layout:20 lib/layouts/scrbook.layout:36
-#: lib/layouts/scrbook.layout:38 lib/layouts/scrclass.inc:318
+#: lib/layouts/powerdot.layout:399 lib/layouts/recipebook.layout:49
+#: lib/layouts/recipebook.layout:51 lib/layouts/report.layout:18
+#: lib/layouts/report.layout:20 lib/layouts/scrbook.layout:37
+#: lib/layouts/scrbook.layout:39 lib/layouts/scrclass.inc:318
 #: lib/layouts/scrreprt.layout:12 lib/layouts/scrreprt.layout:14
 #: lib/layouts/siamltex.layout:339 lib/layouts/simplecv.layout:197
 #: lib/layouts/stdstruct.inc:59 lib/layouts/svcommon.inc:658
-#: lib/layouts/tufte-book.layout:302 lib/layouts/tufte-book.layout:304
+#: lib/layouts/tufte-book.layout:303 lib/layouts/tufte-book.layout:305
 #: lib/layouts/tufte-handout.layout:78 lib/examples/Articles:0
 #: src/frontends/qt/GuiDocument.cpp:1981 src/insets/InsetBibtex.cpp:959
 msgid "Bibliography"
@@ -9335,7 +9335,7 @@ msgstr "Schriftverkehr an:"
 #: lib/layouts/aa.layout:196 lib/layouts/aapaper.layout:66
 #: lib/layouts/aapaper.layout:139 lib/layouts/aastex.layout:97
 #: lib/layouts/aguplus.inc:29 lib/layouts/amsart.layout:66
-#: lib/layouts/amsbook.layout:57 lib/layouts/apa.layout:334
+#: lib/layouts/amsbook.layout:58 lib/layouts/apa.layout:334
 #: lib/layouts/apax.inc:433 lib/layouts/beamer.layout:299
 #: lib/layouts/egs.layout:33 lib/layouts/europasscv.layout:264
 #: lib/layouts/europecv.layout:193 lib/layouts/isprs.layout:160
@@ -9343,7 +9343,7 @@ msgstr "Schriftverkehr an:"
 #: lib/layouts/jss.layout:25 lib/layouts/kluwer.layout:63
 #: lib/layouts/latex8.layout:50 lib/layouts/llncs.layout:49
 #: lib/layouts/ltugboat.layout:48 lib/layouts/ltx-talk.layout:284
-#: lib/layouts/memoir.layout:102 lib/layouts/moderncv.layout:321
+#: lib/layouts/memoir.layout:103 lib/layouts/moderncv.layout:321
 #: lib/layouts/numarticle.inc:8 lib/layouts/numreport.inc:15
 #: lib/layouts/numreport.inc:18 lib/layouts/numrevtex.inc:6
 #: lib/layouts/paper.layout:67 lib/layouts/powerdot.layout:242
@@ -9353,7 +9353,7 @@ msgstr "Schriftverkehr an:"
 #: lib/layouts/spie.layout:21 lib/layouts/stdcounters.inc:20
 #: lib/layouts/stdcounters.inc:22 lib/layouts/stdcounters.inc:28
 #: lib/layouts/stdcounters.inc:34 lib/layouts/stdsections.inc:99
-#: lib/layouts/svcommon.inc:220 lib/layouts/tufte-book.layout:114
+#: lib/layouts/svcommon.inc:220 lib/layouts/tufte-book.layout:115
 #: lib/ui/stdtoolbars.inc:131 src/frontends/qt/GuiDocument.cpp:127
 msgid "Section"
 msgstr "Abschnitt"
@@ -9361,33 +9361,33 @@ msgstr "Abschnitt"
 #: lib/layouts/aa.layout:205 lib/layouts/aapaper.layout:70
 #: lib/layouts/aapaper.layout:149 lib/layouts/aastex.layout:110
 #: lib/layouts/aguplus.inc:44 lib/layouts/amsart.layout:107
-#: lib/layouts/amsbook.layout:67 lib/layouts/apa.layout:345
+#: lib/layouts/amsbook.layout:68 lib/layouts/apa.layout:345
 #: lib/layouts/apax.inc:444 lib/layouts/beamer.layout:365
 #: lib/layouts/egs.layout:57 lib/layouts/isprs.layout:172
 #: lib/layouts/iucr.layout:54 lib/layouts/jlreq-common.inc:61
 #: lib/layouts/jss.layout:30 lib/layouts/kluwer.layout:72
 #: lib/layouts/latex8.layout:59 lib/layouts/llncs.layout:58
 #: lib/layouts/ltugboat.layout:70 lib/layouts/ltx-talk.layout:349
-#: lib/layouts/memoir.layout:118 lib/layouts/moderncv.layout:357
+#: lib/layouts/memoir.layout:119 lib/layouts/moderncv.layout:357
 #: lib/layouts/numrevtex.inc:15 lib/layouts/paper.layout:77
 #: lib/layouts/revtex.layout:52 lib/layouts/scrclass.inc:110
 #: lib/layouts/siamltex.layout:403 lib/layouts/simplecv.layout:64
 #: lib/layouts/stdcounters.inc:26 lib/layouts/stdsections.inc:136
-#: lib/layouts/svcommon.inc:229 lib/layouts/tufte-book.layout:147
+#: lib/layouts/svcommon.inc:229 lib/layouts/tufte-book.layout:148
 msgid "Subsection"
 msgstr "Unterabschnitt"
 
 #: lib/layouts/aa.layout:216 lib/layouts/aapaper.layout:74
 #: lib/layouts/aapaper.layout:161 lib/layouts/aastex.layout:123
-#: lib/layouts/amsart.layout:130 lib/layouts/amsbook.layout:76
+#: lib/layouts/amsart.layout:130 lib/layouts/amsbook.layout:77
 #: lib/layouts/apa.layout:355 lib/layouts/apax.inc:454
 #: lib/layouts/beamer.layout:430 lib/layouts/isprs.layout:182
 #: lib/layouts/iucr.layout:63 lib/layouts/jlreq-common.inc:78
 #: lib/layouts/jss.layout:35 lib/layouts/kluwer.layout:82
 #: lib/layouts/llncs.layout:67 lib/layouts/ltugboat.layout:92
-#: lib/layouts/ltx-talk.layout:413 lib/layouts/memoir.layout:134
+#: lib/layouts/ltx-talk.layout:413 lib/layouts/memoir.layout:135
 #: lib/layouts/numrevtex.inc:24 lib/layouts/paper.layout:87
-#: lib/layouts/recipebook.layout:103 lib/layouts/revtex.layout:61
+#: lib/layouts/recipebook.layout:104 lib/layouts/revtex.layout:61
 #: lib/layouts/revtex4-x.inc:39 lib/layouts/revtex4.layout:79
 #: lib/layouts/scrclass.inc:119 lib/layouts/siamltex.layout:412
 #: lib/layouts/stdcounters.inc:32 lib/layouts/stdsections.inc:152
@@ -9410,7 +9410,7 @@ msgstr "Unterunterabschnitt"
 #: lib/layouts/revtex4.layout:135 lib/layouts/scrclass.inc:250
 #: lib/layouts/scrlettr.layout:203 lib/layouts/scrlttr2.layout:322
 #: lib/layouts/siamltex.layout:246 lib/layouts/stdtitle.inc:62
-#: lib/layouts/svcommon.inc:407 lib/layouts/tufte-book.layout:60
+#: lib/layouts/svcommon.inc:407 lib/layouts/tufte-book.layout:61
 #: src/insets/InsetInfo.cpp:288
 msgid "Date"
 msgstr "Datum"
@@ -9875,14 +9875,14 @@ msgstr "American Chemical Society (ACS)"
 #: lib/layouts/iopart.layout:67 lib/layouts/jasatex.layout:75
 #: lib/layouts/ltx-talk.layout:251 lib/layouts/ltx-talk.layout:312
 #: lib/layouts/ltx-talk.layout:377 lib/layouts/ltx-talk.layout:441
-#: lib/layouts/ltx-talk.layout:1030 lib/layouts/memoir.layout:70
+#: lib/layouts/ltx-talk.layout:1030 lib/layouts/memoir.layout:71
 #: lib/layouts/revtex4-x.inc:248 lib/layouts/scrclass.inc:152
 #: lib/layouts/scrclass.inc:165 lib/layouts/scrclass.inc:178
 #: lib/layouts/scrclass.inc:334 lib/layouts/scrclass.inc:359
 #: lib/layouts/siamltex.layout:206 lib/layouts/simplecv.layout:52
 #: lib/layouts/stdinsets.inc:778 lib/layouts/stdsections.inc:32
 #: lib/layouts/stdsections.inc:76 lib/layouts/stdsections.inc:117
-#: lib/layouts/tufte-book.layout:99 lib/layouts/tufte-book.layout:133
+#: lib/layouts/tufte-book.layout:100 lib/layouts/tufte-book.layout:134
 #: lib/layouts/tufte-handout.layout:40
 msgid "Short Title|S"
 msgstr "Kurztitel"
@@ -10372,7 +10372,7 @@ msgstr "Teilrandabbildung"
 #: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1763
 #: lib/layouts/ltx-talk.layout:1703 lib/layouts/powerdot.layout:587
 #: lib/layouts/sciposter.layout:111 lib/layouts/stdfloats.inc:35
-#: lib/layouts/tufte-book.layout:296
+#: lib/layouts/tufte-book.layout:297
 msgid "List of Figures"
 msgstr "Abbildungsverzeichnis"
 
@@ -10387,7 +10387,7 @@ msgstr "Teilrandtabelle"
 #: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1748
 #: lib/layouts/ltx-talk.layout:1688 lib/layouts/powerdot.layout:568
 #: lib/layouts/sciposter.layout:127 lib/layouts/stdfloats.inc:18
-#: lib/layouts/tufte-book.layout:280
+#: lib/layouts/tufte-book.layout:281
 msgid "List of Tables"
 msgstr "Tabellenverzeichnis"
 
@@ -10689,7 +10689,7 @@ msgid "American Geophysical Union (AGUPLUS Manuscript)"
 msgstr "American Geophysical Union (AGUPLUS-Manuskript)"
 
 #: lib/layouts/aguplus.inc:37 lib/layouts/amsart.layout:77
-#: lib/layouts/amsbook.layout:86 lib/layouts/beamer.layout:345
+#: lib/layouts/amsbook.layout:87 lib/layouts/beamer.layout:345
 #: lib/layouts/egs.layout:683 lib/layouts/isprs.layout:192
 #: lib/layouts/jlreq-common.inc:53 lib/layouts/ltx-talk.layout:330
 #: lib/layouts/spie.layout:32 lib/layouts/stdstarsections.inc:45
@@ -10698,7 +10698,7 @@ msgid "Section*"
 msgstr "Abschnitt*"
 
 #: lib/layouts/aguplus.inc:52 lib/layouts/amsart.layout:119
-#: lib/layouts/amsbook.layout:95 lib/layouts/beamer.layout:411
+#: lib/layouts/amsbook.layout:96 lib/layouts/beamer.layout:411
 #: lib/layouts/egs.layout:704 lib/layouts/isprs.layout:203
 #: lib/layouts/jlreq-common.inc:70 lib/layouts/ltx-talk.layout:395
 #: lib/layouts/stdstarsections.inc:61 lib/layouts/svcommon.inc:287
@@ -10706,10 +10706,10 @@ msgid "Subsection*"
 msgstr "Unterabschnitt*"
 
 #: lib/layouts/aguplus.inc:59 lib/layouts/agutex.layout:167
-#: lib/layouts/amsbook.layout:133 lib/layouts/apa.layout:365
+#: lib/layouts/amsbook.layout:134 lib/layouts/apa.layout:365
 #: lib/layouts/apax.inc:464 lib/layouts/egs.layout:78
 #: lib/layouts/kluwer.layout:92 lib/layouts/llncs.layout:76
-#: lib/layouts/ltugboat.layout:112 lib/layouts/memoir.layout:150
+#: lib/layouts/ltugboat.layout:112 lib/layouts/memoir.layout:151
 #: lib/layouts/numrevtex.inc:33 lib/layouts/paper.layout:97
 #: lib/layouts/revtex.layout:70 lib/layouts/revtex4-x.inc:47
 #: lib/layouts/revtex4.layout:88 lib/layouts/scrclass.inc:128
@@ -10976,7 +10976,7 @@ msgstr "Spezialabschnitt*"
 #: lib/layouts/amsart.layout:98 lib/layouts/beamer.layout:347
 #: lib/layouts/beamer.layout:413 lib/layouts/beamer.layout:477
 #: lib/layouts/ltx-talk.layout:332 lib/layouts/ltx-talk.layout:397
-#: lib/layouts/ltx-talk.layout:460 lib/layouts/memoir.layout:257
+#: lib/layouts/ltx-talk.layout:460 lib/layouts/memoir.layout:258
 #: lib/layouts/stdinsets.inc:796 lib/layouts/stdstarsections.inc:15
 #: lib/layouts/stdstarsections.inc:31 lib/layouts/stdstarsections.inc:47
 #: lib/layouts/stdstarsections.inc:63 lib/layouts/stdstarsections.inc:79
@@ -10985,7 +10985,7 @@ msgstr "Spezialabschnitt*"
 msgid "Unnumbered"
 msgstr "Unnummeriert"
 
-#: lib/layouts/amsart.layout:140 lib/layouts/amsbook.layout:103
+#: lib/layouts/amsart.layout:140 lib/layouts/amsbook.layout:104
 #: lib/layouts/beamer.layout:475 lib/layouts/isprs.layout:212
 #: lib/layouts/jlreq-common.inc:87 lib/layouts/ltx-talk.layout:458
 #: lib/layouts/stdstarsections.inc:77 lib/layouts/svcommon.inc:295
@@ -11007,11 +11007,11 @@ msgstr "Unterunterabschnitt*"
 msgid "Books"
 msgstr "Bücher"
 
-#: lib/layouts/amsbook.layout:142
+#: lib/layouts/amsbook.layout:143
 msgid "Chapter Exercises"
 msgstr "Kapitel-Aufgaben"
 
-#: lib/layouts/amsbook.layout:166 lib/layouts/apa.layout:407
+#: lib/layouts/amsbook.layout:167 lib/layouts/apa.layout:407
 #: lib/layouts/apa.layout:445 lib/layouts/apa.layout:487
 #: lib/layouts/apax.inc:507 lib/layouts/apax.inc:545 lib/layouts/apax.inc:587
 #: lib/layouts/beamer.layout:109 lib/layouts/beamer.layout:162
@@ -11032,7 +11032,7 @@ msgstr "Kapitel-Aufgaben"
 msgid "List preamble"
 msgstr "Listenvorspann"
 
-#: lib/layouts/amsbook.layout:167 lib/layouts/apa.layout:408
+#: lib/layouts/amsbook.layout:168 lib/layouts/apa.layout:408
 #: lib/layouts/apa.layout:446 lib/layouts/apa.layout:488
 #: lib/layouts/apax.inc:508 lib/layouts/apax.inc:546 lib/layouts/apax.inc:588
 #: lib/layouts/beamer.layout:110 lib/layouts/beamer.layout:163
@@ -11053,7 +11053,7 @@ msgstr "Listenvorspann"
 msgid "List Preamble"
 msgstr "Listenvorspann"
 
-#: lib/layouts/amsbook.layout:168 lib/layouts/apa.layout:409
+#: lib/layouts/amsbook.layout:169 lib/layouts/apa.layout:409
 #: lib/layouts/apa.layout:447 lib/layouts/apa.layout:489
 #: lib/layouts/apax.inc:509 lib/layouts/apax.inc:547 lib/layouts/apax.inc:589
 #: lib/layouts/beamer.layout:111 lib/layouts/beamer.layout:164
@@ -11226,7 +11226,7 @@ msgstr "Bitmap einpassen"
 
 #: lib/layouts/apa.layout:375 lib/layouts/apax.inc:474
 #: lib/layouts/egs.layout:96 lib/layouts/kluwer.layout:102
-#: lib/layouts/llncs.layout:86 lib/layouts/memoir.layout:166
+#: lib/layouts/llncs.layout:86 lib/layouts/memoir.layout:167
 #: lib/layouts/paper.layout:107 lib/layouts/scrclass.inc:137
 #: lib/layouts/stdcounters.inc:44 lib/layouts/stdsections.inc:178
 #: lib/layouts/svcommon.inc:258
@@ -11378,7 +11378,7 @@ msgstr "Article (Standardklasse)"
 #: lib/layouts/article.layout:21 lib/layouts/beamer.layout:255
 #: lib/layouts/beamer.layout:284 lib/layouts/jlreq-common.inc:11
 #: lib/layouts/ltx-talk.layout:237 lib/layouts/ltx-talk.layout:266
-#: lib/layouts/memoir.layout:68 lib/layouts/mwart.layout:25
+#: lib/layouts/memoir.layout:69 lib/layouts/mwart.layout:25
 #: lib/layouts/paper.layout:55 lib/layouts/scrartcl.layout:22
 #: lib/layouts/scrclass.inc:81 lib/layouts/stdcounters.inc:9
 #: lib/layouts/stdcounters.inc:11 lib/layouts/stdsections.inc:12
@@ -11484,14 +11484,14 @@ msgstr "Die Längste Marke in dieser Liste (gibt die Einzugsbreite vor)"
 #: lib/layouts/foils.layout:46 lib/layouts/ltugboat.layout:49
 #: lib/layouts/ltugboat.layout:71 lib/layouts/ltx-talk.layout:238
 #: lib/layouts/ltx-talk.layout:285 lib/layouts/ltx-talk.layout:350
-#: lib/layouts/ltx-talk.layout:414 lib/layouts/memoir.layout:227
+#: lib/layouts/ltx-talk.layout:414 lib/layouts/memoir.layout:228
 #: lib/layouts/moderncv.layout:322 lib/layouts/powerdot.layout:244
 #: lib/layouts/scrclass.inc:200 lib/layouts/simplecv.layout:33
 #: lib/layouts/stdsections.inc:13 lib/layouts/stdsections.inc:58
 #: lib/layouts/stdsections.inc:100 lib/layouts/svcommon.inc:126
 #: lib/layouts/svcommon.inc:178 lib/layouts/svcommon.inc:192
 #: lib/layouts/svcommon.inc:208 lib/layouts/svcommon.inc:462
-#: lib/layouts/tufte-book.layout:83 lib/layouts/tufte-book.layout:115
+#: lib/layouts/tufte-book.layout:84 lib/layouts/tufte-book.layout:116
 #: lib/layouts/tufte-handout.layout:24
 msgid "Sectioning"
 msgstr "Gliederung"
@@ -11526,7 +11526,7 @@ msgstr ""
 "Überschrift erscheinen soll"
 
 #: lib/layouts/beamer.layout:270 lib/layouts/ltx-talk.layout:252
-#: lib/layouts/memoir.layout:71 lib/layouts/scrclass.inc:153
+#: lib/layouts/memoir.layout:72 lib/layouts/scrclass.inc:153
 #: lib/layouts/stdsections.inc:33 lib/layouts/tufte-handout.layout:41
 msgid "The part as it appears in the table of contents/running headers"
 msgstr "Der Teil, wie er im Inhaltsverzeichnis/Kolumnentitel erscheint"
@@ -11537,7 +11537,7 @@ msgstr "Abschnitt \\arabic{section}"
 
 #: lib/layouts/beamer.layout:328 lib/layouts/ltx-talk.layout:313
 #: lib/layouts/scrclass.inc:179 lib/layouts/simplecv.layout:53
-#: lib/layouts/stdsections.inc:118 lib/layouts/tufte-book.layout:134
+#: lib/layouts/stdsections.inc:118 lib/layouts/tufte-book.layout:135
 msgid "The section as it appears in the table of contents/running headers"
 msgstr ""
 "Der Abschnittstitel, wie er im Inhaltsverzeichnis/Kolumnentitel erscheint"
@@ -13923,7 +13923,7 @@ msgid "Question"
 msgstr "Frage"
 
 #: lib/layouts/econsocart.layout:367 lib/layouts/econsocart.layout:371
-#: lib/layouts/memoir.layout:294
+#: lib/layouts/memoir.layout:295
 msgid "Legend"
 msgstr "Legende"
 
@@ -14253,53 +14253,53 @@ msgstr ""
 #: lib/layouts/endnotes.module:42 lib/layouts/enotez.module:15
 #: lib/layouts/enotez.module:16 lib/layouts/enotez.module:36
 #: lib/layouts/foottoend.module:31 lib/layouts/foottoenotez.module:26
-#: lib/layouts/memoir.layout:309 lib/layouts/memoir.layout:310
+#: lib/layouts/memoir.layout:310 lib/layouts/memoir.layout:311
 msgid "Endnotes"
 msgstr "Endnoten"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/endnotes.module:19
 #: lib/layouts/enotez.module:16 lib/layouts/enotez.module:19
 #: lib/layouts/foottoend.module:16 lib/layouts/foottoenotez.module:17
-#: lib/layouts/jlreq-common.inc:117 lib/layouts/memoir.layout:310
-#: lib/layouts/memoir.layout:313
+#: lib/layouts/jlreq-common.inc:117 lib/layouts/memoir.layout:311
+#: lib/layouts/memoir.layout:314
 msgid "Endnote"
 msgstr "Endnote"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
-#: lib/layouts/memoir.layout:310
+#: lib/layouts/memoir.layout:311
 msgid "endnote"
 msgstr "Endnote"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
-#: lib/layouts/memoir.layout:310
+#: lib/layouts/memoir.layout:311
 msgid "endnotes"
 msgstr "Endnoten"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/endnotes.module:29
 #: lib/layouts/enotez.module:16 lib/layouts/enotez.module:29
-#: lib/layouts/jlreq-common.inc:123 lib/layouts/memoir.layout:310
-#: lib/layouts/memoir.layout:323
+#: lib/layouts/jlreq-common.inc:123 lib/layouts/memoir.layout:311
+#: lib/layouts/memoir.layout:324
 msgid "Endnote ##"
 msgstr "Endnote ##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
-#: lib/layouts/memoir.layout:310
+#: lib/layouts/memoir.layout:311
 msgid "endnote ##"
 msgstr "Endnote ##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
-#: lib/layouts/memoir.layout:310
+#: lib/layouts/memoir.layout:311
 msgid "Endnotes ##"
 msgstr "Endnoten ##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
-#: lib/layouts/memoir.layout:310
+#: lib/layouts/memoir.layout:311
 msgid "endnotes ##"
 msgstr "Endnoten ##"
 
 #: lib/layouts/endnotes.module:32 lib/layouts/endnotes.module:35
 #: lib/layouts/foottoend.module:20 lib/layouts/foottoend.module:23
-#: lib/layouts/memoir.layout:328 lib/layouts/memoir.layout:331
+#: lib/layouts/memoir.layout:329 lib/layouts/memoir.layout:332
 msgid "Notes[[Endnotes]]"
 msgstr "Anmerkungen"
 
@@ -14402,8 +14402,8 @@ msgstr ""
 "Setzt die Gleichungsnummerierung am Abschnittsanfang zurück und stellt der "
 "Gleichungsnummer die Abschnittsnummer voran, bspw. '(2.1)'."
 
-#: lib/layouts/eqs-within-sections.module:17 lib/layouts/scrbook.layout:29
-#: lib/layouts/scrbook.layout:32 lib/layouts/stdcounters.inc:86
+#: lib/layouts/eqs-within-sections.module:17 lib/layouts/scrbook.layout:30
+#: lib/layouts/scrbook.layout:33 lib/layouts/stdcounters.inc:86
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
 #: src/insets/InsetRef.cpp:1016 src/mathed/InsetMathRef.cpp:619
 msgid "Equation"
@@ -16659,6 +16659,7 @@ msgid "Japanese Book (JLReq Class)"
 msgstr "Japanisches Buch (JLReq-Klasse)"
 
 #: lib/layouts/jlreq-book.layout:24 lib/layouts/svcommon.inc:72
+#: src/RowPainter.cpp:441
 msgid "Front Matter"
 msgstr "Vorspann"
 
@@ -16667,6 +16668,7 @@ msgid "--- Front Matter ---"
 msgstr "--- Vorspann ---"
 
 #: lib/layouts/jlreq-book.layout:50 lib/layouts/svcommon.inc:98
+#: src/RowPainter.cpp:444
 msgid "Main Matter"
 msgstr "Hauptteil"
 
@@ -16675,6 +16677,7 @@ msgid "--- Main Matter ---"
 msgstr "--- Hauptteil ---"
 
 #: lib/layouts/jlreq-book.layout:57 lib/layouts/svcommon.inc:105
+#: src/RowPainter.cpp:447
 msgid "Back Matter"
 msgstr "Nachspann"
 
@@ -16695,12 +16698,12 @@ msgid "Subtitle of the part"
 msgstr "Untertitel dieses Teils"
 
 #: lib/layouts/jlreq-common.inc:27 lib/layouts/llncs.layout:42
-#: lib/layouts/memoir.layout:77 lib/layouts/numreport.inc:7
-#: lib/layouts/numreport.inc:11 lib/layouts/recipebook.layout:43
-#: lib/layouts/scrbook.layout:18 lib/layouts/scrclass.inc:88
+#: lib/layouts/memoir.layout:78 lib/layouts/numreport.inc:7
+#: lib/layouts/numreport.inc:11 lib/layouts/recipebook.layout:44
+#: lib/layouts/scrbook.layout:19 lib/layouts/scrclass.inc:88
 #: lib/layouts/stdcounters.inc:15 lib/layouts/stdcounters.inc:16
 #: lib/layouts/stdsections.inc:56 lib/layouts/svcommon.inc:166
-#: lib/layouts/svmult.layout:129 lib/layouts/tufte-book.layout:81
+#: lib/layouts/svmult.layout:129 lib/layouts/tufte-book.layout:82
 msgid "Chapter"
 msgstr "Kapitel"
 
@@ -16708,7 +16711,7 @@ msgstr "Kapitel"
 msgid "Subtitle of the chapter"
 msgstr "Untertitel des Kapitels"
 
-#: lib/layouts/jlreq-common.inc:36 lib/layouts/memoir.layout:93
+#: lib/layouts/jlreq-common.inc:36 lib/layouts/memoir.layout:94
 #: lib/layouts/stdstarsections.inc:29 lib/layouts/svcommon.inc:275
 msgid "Chapter*"
 msgstr "Kapitel*"
@@ -16730,7 +16733,7 @@ msgid "JLReq Setup"
 msgstr "JLReq-Konfiguration"
 
 #: lib/layouts/jlreq-common.inc:158 lib/layouts/jlreq-common.inc:161
-#: lib/layouts/tufte-book.layout:27 lib/layouts/tufte-book.layout:162
+#: lib/layouts/tufte-book.layout:28 lib/layouts/tufte-book.layout:163
 msgid "Sidenote"
 msgstr "Randnotiz (nummeriert)"
 
@@ -21325,110 +21328,110 @@ msgstr "Bemerkung*"
 msgid "Memoir"
 msgstr "Memoir"
 
-#: lib/layouts/memoir.layout:79 lib/layouts/memoir.layout:95
-#: lib/layouts/memoir.layout:104 lib/layouts/memoir.layout:120
-#: lib/layouts/memoir.layout:136 lib/layouts/memoir.layout:152
-#: lib/layouts/memoir.layout:168 lib/layouts/memoir.layout:238
-#: lib/layouts/memoir.layout:260
+#: lib/layouts/memoir.layout:80 lib/layouts/memoir.layout:96
+#: lib/layouts/memoir.layout:105 lib/layouts/memoir.layout:121
+#: lib/layouts/memoir.layout:137 lib/layouts/memoir.layout:153
+#: lib/layouts/memoir.layout:169 lib/layouts/memoir.layout:239
+#: lib/layouts/memoir.layout:261
 msgid "Short Title (TOC)|S"
 msgstr "Kurztitel (Inhaltsverz.)|z"
 
-#: lib/layouts/memoir.layout:80 lib/layouts/memoir.layout:96
+#: lib/layouts/memoir.layout:81 lib/layouts/memoir.layout:97
 msgid "The chapter as it appears in the table of contents"
 msgstr "Der Kapiteltitel, wie er im Inhaltsverzeichnis erscheint"
 
-#: lib/layouts/memoir.layout:84 lib/layouts/memoir.layout:109
-#: lib/layouts/memoir.layout:125 lib/layouts/memoir.layout:141
-#: lib/layouts/memoir.layout:157 lib/layouts/memoir.layout:173
-#: lib/layouts/memoir.layout:243
+#: lib/layouts/memoir.layout:85 lib/layouts/memoir.layout:110
+#: lib/layouts/memoir.layout:126 lib/layouts/memoir.layout:142
+#: lib/layouts/memoir.layout:158 lib/layouts/memoir.layout:174
+#: lib/layouts/memoir.layout:244
 msgid "Short Title (Header)"
 msgstr "Kurztitel (Kopfzeile)"
 
-#: lib/layouts/memoir.layout:85
+#: lib/layouts/memoir.layout:86
 msgid "The chapter as it appears in the running headers"
 msgstr "Der Kapiteltitel, wie er im Kolumnentitel erscheint"
 
-#: lib/layouts/memoir.layout:105
+#: lib/layouts/memoir.layout:106
 msgid "The section as it appears in the table of contents"
 msgstr "Der Abschnittstitel, wie er im Inhaltsverzeichnis erscheint"
 
-#: lib/layouts/memoir.layout:110
+#: lib/layouts/memoir.layout:111
 msgid "The section as it appears in the running headers"
 msgstr "Der Abschnittstitel, wie er in der Kopfzeile erscheint"
 
-#: lib/layouts/memoir.layout:121
+#: lib/layouts/memoir.layout:122
 msgid "The subsection as it appears in the table of contents"
 msgstr "Der Unterabschnittstitel, wie er im Inhaltsverzeichnis erscheint"
 
-#: lib/layouts/memoir.layout:126
+#: lib/layouts/memoir.layout:127
 msgid "The subsection as it appears in the running headers"
 msgstr "Der Unterabschnittstitel, wie er in der Kopfzeile erscheint"
 
-#: lib/layouts/memoir.layout:137
+#: lib/layouts/memoir.layout:138
 msgid "The subsubsection as it appears in the table of contents"
 msgstr "Der Unterunterabschnittstitel, wie er im Inhaltsverzeichnis erscheint"
 
-#: lib/layouts/memoir.layout:142
+#: lib/layouts/memoir.layout:143
 msgid "The subsubsection as it appears in the running headers"
 msgstr "Der Unterunterabschnittstitel, wie er in der Kopfzeile erscheint"
 
-#: lib/layouts/memoir.layout:153
+#: lib/layouts/memoir.layout:154
 msgid "The paragraph as it appears in the table of contents"
 msgstr "Der Paragraphentitel, wie er im Inhaltsverzeichnis erscheint"
 
-#: lib/layouts/memoir.layout:158
+#: lib/layouts/memoir.layout:159
 msgid "The paragraph as it appears in the running headers"
 msgstr "Der Paragraphentitel, wie er in der Kopfzeile erscheint"
 
-#: lib/layouts/memoir.layout:169
+#: lib/layouts/memoir.layout:170
 msgid "The subparagraph as it appears in the table of contents"
 msgstr "Der Unterparagraphentitel, wie er im Inhaltsverzeichnis erscheint"
 
-#: lib/layouts/memoir.layout:174
+#: lib/layouts/memoir.layout:175
 msgid "The subparagraph as it appears in the running headers"
 msgstr "Der Unterparagraphentitel, wie er in der Kopfzeile erscheint"
 
-#: lib/layouts/memoir.layout:182
+#: lib/layouts/memoir.layout:183
 msgid "Chapterprecis"
 msgstr "Kapitelsynopse"
 
-#: lib/layouts/memoir.layout:201
+#: lib/layouts/memoir.layout:202
 msgid "Epigraph"
 msgstr "Epigraph"
 
-#: lib/layouts/memoir.layout:211
+#: lib/layouts/memoir.layout:212
 msgid "Epigraph Source|S"
 msgstr "Epigraph-Quelle"
 
-#: lib/layouts/memoir.layout:212
+#: lib/layouts/memoir.layout:213
 msgid "Source"
 msgstr "Quelle"
 
-#: lib/layouts/memoir.layout:213
+#: lib/layouts/memoir.layout:214
 msgid "The source/author of this epigraph"
 msgstr "Die Quelle/der Autor dieses Epigraphs"
 
-#: lib/layouts/memoir.layout:226
+#: lib/layouts/memoir.layout:227
 msgid "Poemtitle"
 msgstr "Gedichttitel"
 
-#: lib/layouts/memoir.layout:239 lib/layouts/memoir.layout:261
+#: lib/layouts/memoir.layout:240 lib/layouts/memoir.layout:262
 msgid "The poem title as it appears in the table of contents"
 msgstr "Der Gedichttitel, wie er im Inhaltsverzeichnis erscheint"
 
-#: lib/layouts/memoir.layout:244
+#: lib/layouts/memoir.layout:245
 msgid "The poem title as it appears in the running headers"
 msgstr "Der Gedichttitel, wie er in der Kopfzeile erscheint"
 
-#: lib/layouts/memoir.layout:255
+#: lib/layouts/memoir.layout:256
 msgid "Poemtitle*"
 msgstr "Gedichttitel*"
 
-#: lib/layouts/memoir.layout:338
+#: lib/layouts/memoir.layout:339
 msgid "Endnotes (all)"
 msgstr "Endnoten (alle)"
 
-#: lib/layouts/memoir.layout:346
+#: lib/layouts/memoir.layout:347
 msgid "Endnotes (sectioned)"
 msgstr "Endnoten (abschnittsspezifisch)"
 
@@ -22607,31 +22610,31 @@ msgstr "Nur auf Folie (onslide*)"
 msgid "Recipe Book"
 msgstr "Rezeptbuch"
 
-#: lib/layouts/recipebook.layout:44 lib/layouts/scrbook.layout:19
+#: lib/layouts/recipebook.layout:45 lib/layouts/scrbook.layout:20
 msgid "\\thechapter"
 msgstr "\\thechapter"
 
-#: lib/layouts/recipebook.layout:81
+#: lib/layouts/recipebook.layout:82
 msgid "Recipe"
 msgstr "Rezept"
 
-#: lib/layouts/recipebook.layout:88
+#: lib/layouts/recipebook.layout:89
 msgid "Recipe:"
 msgstr "Rezept:"
 
-#: lib/layouts/recipebook.layout:119
+#: lib/layouts/recipebook.layout:120
 msgid "Ingredients"
 msgstr "Zutaten"
 
-#: lib/layouts/recipebook.layout:123
+#: lib/layouts/recipebook.layout:124
 msgid "Ingredients Header"
 msgstr "Zutaten (Kopfzeile)"
 
-#: lib/layouts/recipebook.layout:124
+#: lib/layouts/recipebook.layout:125
 msgid "Specify an optional ingredients header"
 msgstr "Zutaten, wie sie in der Kopfzeile erscheinen"
 
-#: lib/layouts/recipebook.layout:132
+#: lib/layouts/recipebook.layout:133
 msgid "Ingredients:"
 msgstr "Zutaten:"
 
@@ -22923,39 +22926,39 @@ msgstr "Beamer-Aufsatz (KOMA-Script)"
 msgid "KOMA-Script Book"
 msgstr "KOMA-Script-Buch"
 
-#: lib/layouts/scrbook.layout:31
+#: lib/layouts/scrbook.layout:32
 msgid "\\thechapter.\\arabic{equation}"
 msgstr "\\thechapter.\\arabic{equation}"
 
-#: lib/layouts/scrbook.layout:32 lib/layouts/stdcounters.inc:87
+#: lib/layouts/scrbook.layout:33 lib/layouts/stdcounters.inc:87
 #: lib/layouts/subequations.module:18
 msgid "equation"
 msgstr "Gleichung"
 
-#: lib/layouts/scrbook.layout:32 lib/layouts/stdcounters.inc:87
+#: lib/layouts/scrbook.layout:33 lib/layouts/stdcounters.inc:87
 #: lib/layouts/subequations.module:18 src/TocBackend.cpp:301
 #: src/frontends/qt/GuiRef.cpp:560
 msgid "Equations"
 msgstr "Gleichungen"
 
-#: lib/layouts/scrbook.layout:32 lib/layouts/stdcounters.inc:87
+#: lib/layouts/scrbook.layout:33 lib/layouts/stdcounters.inc:87
 #: lib/layouts/subequations.module:18
 msgid "equations"
 msgstr "Gleichungen"
 
-#: lib/layouts/scrbook.layout:32
+#: lib/layouts/scrbook.layout:33
 msgid "Equation (\\thechapter.\\arabic{equation})"
 msgstr "Gleichung (\\thechapter.\\arabic{equation})"
 
-#: lib/layouts/scrbook.layout:32
+#: lib/layouts/scrbook.layout:33
 msgid "equation (\\thechapter.\\arabic{equation})"
 msgstr "Gleichung (\\thechapter.\\arabic{equation})"
 
-#: lib/layouts/scrbook.layout:32
+#: lib/layouts/scrbook.layout:33
 msgid "Equations (\\thechapter.\\arabic{equation})"
 msgstr "Gleichungen (\\thechapter.\\arabic{equation})"
 
-#: lib/layouts/scrbook.layout:32
+#: lib/layouts/scrbook.layout:33
 msgid "equations (\\thechapter.\\arabic{equation})"
 msgstr "Gleichungen (\\thechapter.\\arabic{equation})"
 
@@ -22972,7 +22975,7 @@ msgid "Addchap"
 msgstr "Kapitel (Inhaltsverz.)"
 
 #: lib/layouts/scrclass.inc:166 lib/layouts/stdsections.inc:77
-#: lib/layouts/tufte-book.layout:100
+#: lib/layouts/tufte-book.layout:101
 msgid "The chapter as it appears in the table of contents/running headers"
 msgstr "Der Kapiteltitel, wie er im Inhaltsverzeichnis/Kolumnentitel erscheint"
 
@@ -23928,11 +23931,11 @@ msgstr "Gleichungen (##)"
 msgid "\\fnsymbol{thanks}"
 msgstr "\\fnsymbol{thanks}"
 
-#: lib/layouts/stdfloatnames.inc:8 lib/layouts/tufte-book.layout:261
+#: lib/layouts/stdfloatnames.inc:8 lib/layouts/tufte-book.layout:262
 msgid "Margin Figures"
 msgstr "Randabbildungen"
 
-#: lib/layouts/stdfloatnames.inc:9 lib/layouts/tufte-book.layout:266
+#: lib/layouts/stdfloatnames.inc:9 lib/layouts/tufte-book.layout:267
 msgid "Margin Tables"
 msgstr "Randtabellen"
 
@@ -26252,119 +26255,119 @@ msgstr ""
 msgid "Tufte Book"
 msgstr "Tufte-Buch"
 
-#: lib/layouts/tufte-book.layout:28 lib/layouts/tufte-book.layout:167
+#: lib/layouts/tufte-book.layout:29 lib/layouts/tufte-book.layout:168
 msgid "sidenote"
 msgstr "Randnotiz (numm.)"
 
-#: lib/layouts/tufte-book.layout:29
+#: lib/layouts/tufte-book.layout:30
 msgid "bibl. entry"
 msgstr "Literaturverzeichnis-Eintrag"
 
-#: lib/layouts/tufte-book.layout:187
+#: lib/layouts/tufte-book.layout:188
 msgid "Marginnote"
 msgstr "Randnotiz (nicht nummeriert)"
 
-#: lib/layouts/tufte-book.layout:191
+#: lib/layouts/tufte-book.layout:192
 msgid "marginnote"
 msgstr "Randnotiz (nicht numm.)"
 
-#: lib/layouts/tufte-book.layout:196
+#: lib/layouts/tufte-book.layout:197
 msgid "NewThought"
 msgstr "Neuer Gedanke"
 
-#: lib/layouts/tufte-book.layout:200
+#: lib/layouts/tufte-book.layout:201
 msgid "new thought"
 msgstr "Neuer Gedanke"
 
-#: lib/layouts/tufte-book.layout:214
+#: lib/layouts/tufte-book.layout:215
 msgid "AllCaps"
 msgstr "Versalien"
 
-#: lib/layouts/tufte-book.layout:217
+#: lib/layouts/tufte-book.layout:218
 msgid "allcaps"
 msgstr "Versalien"
 
-#: lib/layouts/tufte-book.layout:229
+#: lib/layouts/tufte-book.layout:230
 msgid "SmallCaps"
 msgstr "Kapitälchen"
 
-#: lib/layouts/tufte-book.layout:232
+#: lib/layouts/tufte-book.layout:233
 msgid "smallcaps"
 msgstr "Kapitälchen"
 
-#: lib/layouts/tufte-book.layout:240
+#: lib/layouts/tufte-book.layout:241
 msgid "Full Width"
 msgstr "Volle Breite"
 
-#: lib/layouts/tufte-book.layout:260 lib/layouts/tufte-book.layout:261
+#: lib/layouts/tufte-book.layout:261 lib/layouts/tufte-book.layout:262
 msgid "Margin Figure"
 msgstr "Randabbildung"
 
-#: lib/layouts/tufte-book.layout:261
+#: lib/layouts/tufte-book.layout:262
 msgid "margin figure"
 msgstr "Randabbildung"
 
-#: lib/layouts/tufte-book.layout:261
+#: lib/layouts/tufte-book.layout:262
 msgid "margin figures"
 msgstr "Randabbildungen"
 
-#: lib/layouts/tufte-book.layout:261
+#: lib/layouts/tufte-book.layout:262
 msgid "Margin Figure ##"
 msgstr "Randabbildung ##"
 
-#: lib/layouts/tufte-book.layout:261
+#: lib/layouts/tufte-book.layout:262
 msgid "margin figure ##"
 msgstr "Randabbildung ##"
 
-#: lib/layouts/tufte-book.layout:261
+#: lib/layouts/tufte-book.layout:262
 msgid "Margin Figures ##"
 msgstr "Randabbildungen ##"
 
-#: lib/layouts/tufte-book.layout:261
+#: lib/layouts/tufte-book.layout:262
 msgid "margin figures ##"
 msgstr "Randabbildungen ##"
 
-#: lib/layouts/tufte-book.layout:265 lib/layouts/tufte-book.layout:266
+#: lib/layouts/tufte-book.layout:266 lib/layouts/tufte-book.layout:267
 msgid "Margin Table"
 msgstr "Randtabelle"
 
-#: lib/layouts/tufte-book.layout:266
+#: lib/layouts/tufte-book.layout:267
 msgid "margin table"
 msgstr "Randtabelle"
 
-#: lib/layouts/tufte-book.layout:266
+#: lib/layouts/tufte-book.layout:267
 msgid "margin tables"
 msgstr "Randtabellen"
 
-#: lib/layouts/tufte-book.layout:266
+#: lib/layouts/tufte-book.layout:267
 msgid "Margin Table ##"
 msgstr "Randtabelle ##"
 
-#: lib/layouts/tufte-book.layout:266
+#: lib/layouts/tufte-book.layout:267
 msgid "margin table ##"
 msgstr "Randtabelle ##"
 
-#: lib/layouts/tufte-book.layout:266
+#: lib/layouts/tufte-book.layout:267
 msgid "Margin Tables ##"
 msgstr "Randtabellen ##"
 
-#: lib/layouts/tufte-book.layout:266
+#: lib/layouts/tufte-book.layout:267
 msgid "margin tables ##"
 msgstr "Randtabellen ##"
 
-#: lib/layouts/tufte-book.layout:272
+#: lib/layouts/tufte-book.layout:273
 msgid "MarginTable"
 msgstr "Randtabelle"
 
-#: lib/layouts/tufte-book.layout:272
+#: lib/layouts/tufte-book.layout:273
 msgid "Sub-MarginTable"
 msgstr "Teilrandtabelle"
 
-#: lib/layouts/tufte-book.layout:288
+#: lib/layouts/tufte-book.layout:289
 msgid "MarginFigure"
 msgstr "Randabbildung"
 
-#: lib/layouts/tufte-book.layout:288
+#: lib/layouts/tufte-book.layout:289
 msgid "Sub-MarginFigure"
 msgstr "Teilrandabbildung"
 
@@ -29719,7 +29722,7 @@ msgid "Copy as Reference|R"
 msgstr "Als Querverweis kopieren|k"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:386 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4956 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4982 src/mathed/InsetMathNest.cpp:869
 msgid "Cut"
 msgstr "Ausschneiden"
 
@@ -29729,7 +29732,7 @@ msgid "Copy"
 msgstr "Kopieren"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:388 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4901
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4927
 #: src/frontends/qt/GuiToolbar.cpp:469 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
@@ -29865,7 +29868,7 @@ msgstr "Nur Marke|M"
 #: lib/ui/stdcontext.inc:624 lib/ui/stdcontext.inc:632
 #: lib/ui/stdcontext.inc:647 lib/ui/stdcontext.inc:664
 #: lib/ui/stdcontext.inc:714 lib/ui/stdcontext.inc:722
-#: lib/ui/stdcontext.inc:784 lib/ui/stdcontext.inc:793 lib/ui/stdmenus.inc:580
+#: lib/ui/stdcontext.inc:784 lib/ui/stdcontext.inc:793 lib/ui/stdmenus.inc:581
 msgid "Settings...|S"
 msgstr "Einstellungen...|E"
 
@@ -30238,7 +30241,7 @@ msgstr "Einfügung spalten|ü"
 msgid "Jump Back to Saved Bookmark|B"
 msgstr "Zum gespeicherten Lesezeichen springen|L"
 
-#: lib/ui/stdcontext.inc:394 lib/ui/stdmenus.inc:605
+#: lib/ui/stdcontext.inc:394 lib/ui/stdmenus.inc:612
 msgid "Forward Search|F"
 msgstr "Vorwärtssuche|V"
 
@@ -30585,7 +30588,7 @@ msgstr "Alle Indexe|A"
 msgid "Subindex|b"
 msgstr "Unterindex|t"
 
-#: lib/ui/stdcontext.inc:740 lib/ui/stdmenus.inc:587
+#: lib/ui/stdcontext.inc:740 lib/ui/stdmenus.inc:588
 msgid "Reject Change|R"
 msgstr "Änderung ablehnen|b"
 
@@ -30865,7 +30868,7 @@ msgstr "Zählerwerte verwalten..."
 msgid "Table|T"
 msgstr "Tabelle|b"
 
-#: lib/ui/stdmenus.inc:131 lib/ui/stdmenus.inc:650
+#: lib/ui/stdmenus.inc:131 lib/ui/stdmenus.inc:657
 msgid "Math|M"
 msgstr "Mathe|M"
 
@@ -31565,237 +31568,253 @@ msgstr "Prozessierungsfehler|r"
 msgid "Start Appendix Here|x"
 msgstr "Anhang hier beginnen|A"
 
-#: lib/ui/stdmenus.inc:575
+#: lib/ui/stdmenus.inc:572
+msgid "Start Structural Unit Here|n"
+msgstr "Strukturelle Einheit hier beginnen|h"
+
+#: lib/ui/stdmenus.inc:576
 msgid "View Master Document|M"
 msgstr "Hauptdokument ansehen|H"
 
-#: lib/ui/stdmenus.inc:576
+#: lib/ui/stdmenus.inc:577
 msgid "Update Master Document|a"
 msgstr "Hauptdokument aktualisieren|m"
 
-#: lib/ui/stdmenus.inc:578
+#: lib/ui/stdmenus.inc:579
 msgid "Compressed|o"
 msgstr "Komprimiert|K"
 
-#: lib/ui/stdmenus.inc:579
+#: lib/ui/stdmenus.inc:580
 msgid "Disable Editing|E"
 msgstr "Für Bearbeitung sperren|B"
 
 # , c-format
 # , c-format
-#: lib/ui/stdmenus.inc:584
+#: lib/ui/stdmenus.inc:585
 msgid "Track Changes|T"
 msgstr "Änderungen verfolgen|v"
 
-#: lib/ui/stdmenus.inc:585
+#: lib/ui/stdmenus.inc:586
 msgid "Merge Changes...|M"
 msgstr "Änderungen akzeptieren oder verwerfen...|z"
 
-#: lib/ui/stdmenus.inc:586
+#: lib/ui/stdmenus.inc:587
 msgid "Accept Change|A"
 msgstr "Änderung akzeptieren|a"
 
-#: lib/ui/stdmenus.inc:588
+#: lib/ui/stdmenus.inc:589
 msgid "Accept All Changes|c"
 msgstr "Alle Änderungen akzeptieren|k"
 
-#: lib/ui/stdmenus.inc:589
+#: lib/ui/stdmenus.inc:590
 msgid "Reject All Changes|e"
 msgstr "Alle Änderungen ablehnen|h"
 
-#: lib/ui/stdmenus.inc:590
+#: lib/ui/stdmenus.inc:591
 msgid "Accept All Changes (incl. relatives)|p"
 msgstr "Alle Änderungen im Dokumentenverbund akzeptieren|l"
 
-#: lib/ui/stdmenus.inc:591
+#: lib/ui/stdmenus.inc:592
 msgid "Reject All Changes (incl. relatives)|j"
 msgstr "Alle Änderungen im Dokumentenverbund ablehnen|n"
 
-#: lib/ui/stdmenus.inc:592
+#: lib/ui/stdmenus.inc:593
 msgid "Show Changes in Output|S"
 msgstr "In der Ausgabe anzeigen|I"
 
+#: lib/ui/stdmenus.inc:597
+msgid "Front Matter|F"
+msgstr "Vorspann|V"
+
+#: lib/ui/stdmenus.inc:598
+msgid "Main Matter|M"
+msgstr "Hauptteil|H"
+
 #: lib/ui/stdmenus.inc:599
+msgid "Back Matter|B"
+msgstr "Nachspann|N"
+
+#: lib/ui/stdmenus.inc:606
 msgid "Bookmarks|B"
 msgstr "Lesezeichen|L"
 
-#: lib/ui/stdmenus.inc:600
+#: lib/ui/stdmenus.inc:607
 msgid "Next Error|E"
 msgstr "Nächster Fehler|F"
 
-#: lib/ui/stdmenus.inc:601
+#: lib/ui/stdmenus.inc:608
 msgid "Next Note|N"
 msgstr "Nächste Notiz|N"
 
-#: lib/ui/stdmenus.inc:602
+#: lib/ui/stdmenus.inc:609
 msgid "Next Change|C"
 msgstr "Nächste Änderung|Ä"
 
-#: lib/ui/stdmenus.inc:603
+#: lib/ui/stdmenus.inc:610
 msgid "Next Cross-Reference|R"
 msgstr "Nächster Querverweis|Q"
 
-#: lib/ui/stdmenus.inc:604
+#: lib/ui/stdmenus.inc:611
 msgid "Go to Label|L"
 msgstr "Gehe zur Marke|M"
 
-#: lib/ui/stdmenus.inc:611
+#: lib/ui/stdmenus.inc:618
 msgid "Save Bookmark 1|S"
 msgstr "Lesezeichen 1 speichern|L"
 
-#: lib/ui/stdmenus.inc:612
+#: lib/ui/stdmenus.inc:619
 msgid "Save Bookmark 2"
 msgstr "Lesezeichen 2 speichern"
 
-#: lib/ui/stdmenus.inc:613
+#: lib/ui/stdmenus.inc:620
 msgid "Save Bookmark 3"
 msgstr "Lesezeichen 3 speichern"
 
-#: lib/ui/stdmenus.inc:614
+#: lib/ui/stdmenus.inc:621
 msgid "Save Bookmark 4"
 msgstr "Lesezeichen 4 speichern"
 
-#: lib/ui/stdmenus.inc:615
+#: lib/ui/stdmenus.inc:622
 msgid "Save Bookmark 5"
 msgstr "Lesezeichen 5 speichern"
 
-#: lib/ui/stdmenus.inc:616
+#: lib/ui/stdmenus.inc:623
 msgid "Clear Bookmarks|C"
 msgstr "Lesezeichen löschen|e"
 
-#: lib/ui/stdmenus.inc:618
+#: lib/ui/stdmenus.inc:625
 msgid "Navigate Back|B"
 msgstr "Gehe zurück|z"
 
-#: lib/ui/stdmenus.inc:627
+#: lib/ui/stdmenus.inc:634
 msgid "Spellchecker...|S"
 msgstr "Rechtschreibprüfung...|R"
 
-#: lib/ui/stdmenus.inc:628
+#: lib/ui/stdmenus.inc:635
 msgid "Thesaurus...|T"
 msgstr "Thesaurus...|T"
 
-#: lib/ui/stdmenus.inc:629
+#: lib/ui/stdmenus.inc:636
 msgid "Statistics...|a"
 msgstr "Statistik...|a"
 
-#: lib/ui/stdmenus.inc:630
+#: lib/ui/stdmenus.inc:637
 msgid "Check TeX|h"
 msgstr "TeX prüfen|p"
 
-#: lib/ui/stdmenus.inc:631
+#: lib/ui/stdmenus.inc:638
 msgid "TeX Information|I"
 msgstr "TeX-Informationen|X"
 
-#: lib/ui/stdmenus.inc:632
+#: lib/ui/stdmenus.inc:639
 msgid "Compare...|C"
 msgstr "Vergleichen...|V"
 
-#: lib/ui/stdmenus.inc:637
+#: lib/ui/stdmenus.inc:644
 msgid "Reconfigure|R"
 msgstr "Neu konfigurieren|k"
 
-#: lib/ui/stdmenus.inc:638
+#: lib/ui/stdmenus.inc:645
 msgid "Preferences...|P"
 msgstr "Einstellungen...|E"
 
-#: lib/ui/stdmenus.inc:645
+#: lib/ui/stdmenus.inc:652
 msgid "Introduction|I"
 msgstr "Einführung|E"
 
-#: lib/ui/stdmenus.inc:646
+#: lib/ui/stdmenus.inc:653
 msgid "Tutorial|T"
 msgstr "Tutorium|T"
 
-#: lib/ui/stdmenus.inc:647
+#: lib/ui/stdmenus.inc:654
 msgid "User's Guide|U"
 msgstr "Benutzerhandbuch|B"
 
-#: lib/ui/stdmenus.inc:648
+#: lib/ui/stdmenus.inc:655
 msgid "Additional Features|F"
 msgstr "Handbuchergänzungen|H"
 
-#: lib/ui/stdmenus.inc:649
+#: lib/ui/stdmenus.inc:656
 msgid "Embedded Objects|O"
 msgstr "Eingebettete Objekte|O"
 
-#: lib/ui/stdmenus.inc:651
+#: lib/ui/stdmenus.inc:658
 msgid "Customization|C"
 msgstr "Anpassung|A"
 
-#: lib/ui/stdmenus.inc:652
+#: lib/ui/stdmenus.inc:659
 msgid "Shortcuts|S"
 msgstr "Tastenkürzel|k"
 
-#: lib/ui/stdmenus.inc:653
+#: lib/ui/stdmenus.inc:660
 msgid "LyX Functions|y"
 msgstr "LyX-Funktionen|y"
 
-#: lib/ui/stdmenus.inc:654
+#: lib/ui/stdmenus.inc:661
 msgid "LaTeX Configuration|L"
 msgstr "LaTeX-Konfiguration|L"
 
-#: lib/ui/stdmenus.inc:655
+#: lib/ui/stdmenus.inc:662
 msgid "Specific Manuals|p"
 msgstr "Spezielle Handbücher|p"
 
-#: lib/ui/stdmenus.inc:657
+#: lib/ui/stdmenus.inc:664
 msgid "About LyX|X"
 msgstr "Über LyX|X"
 
-#: lib/ui/stdmenus.inc:661
+#: lib/ui/stdmenus.inc:668
 msgid "Beamer Presentations|B"
 msgstr "Beamer-Präsentationen|B"
 
-#: lib/ui/stdmenus.inc:662
+#: lib/ui/stdmenus.inc:669
 msgid "Braille|a"
 msgstr "Braille|r"
 
-#: lib/ui/stdmenus.inc:663
+#: lib/ui/stdmenus.inc:670
 msgid "Colored boxes|r"
 msgstr "Farbige Boxen|F"
 
-#: lib/ui/stdmenus.inc:664
+#: lib/ui/stdmenus.inc:671
 msgid "Feynman-diagram|F"
 msgstr "Feynman-Diagramm|y"
 
-#: lib/ui/stdmenus.inc:665
+#: lib/ui/stdmenus.inc:672
 msgid "Knitr|K"
 msgstr "Knitr|K"
 
-#: lib/ui/stdmenus.inc:666
+#: lib/ui/stdmenus.inc:673
 msgid "LilyPond|P"
 msgstr "LilyPond|P"
 
-#: lib/ui/stdmenus.inc:667
+#: lib/ui/stdmenus.inc:674
 msgid "Linguistics|L"
 msgstr "Linguistik|L"
 
-#: lib/ui/stdmenus.inc:668
+#: lib/ui/stdmenus.inc:675
 msgid "Multilingual Captions|C"
 msgstr "Mehrsprachige Legenden|g"
 
-#: lib/ui/stdmenus.inc:669
+#: lib/ui/stdmenus.inc:676
 msgid "Paralist|t"
 msgstr "Absatzlisten (Paralist)|t"
 
-#: lib/ui/stdmenus.inc:670
+#: lib/ui/stdmenus.inc:677
 msgid "PDF comments|D"
 msgstr "PDF-Kommentare|D"
 
-#: lib/ui/stdmenus.inc:671
+#: lib/ui/stdmenus.inc:678
 msgid "PDF forms|o"
 msgstr "PDF-Formulare|o"
 
-#: lib/ui/stdmenus.inc:672
+#: lib/ui/stdmenus.inc:679
 msgid "Hazard and Precautionary Statements|H"
 msgstr "H- und P-Sätze|H"
 
-#: lib/ui/stdmenus.inc:673 lib/configure.py:834
+#: lib/ui/stdmenus.inc:680 lib/configure.py:834
 msgid "Sweave|S"
 msgstr "Sweave|a"
 
-#: lib/ui/stdmenus.inc:674
+#: lib/ui/stdmenus.inc:681
 msgid "XY-pic|X"
 msgstr "XY-Pic|X"
 
@@ -38193,25 +38212,25 @@ msgstr ""
 "%1$s ist schreibgeschützt.\n"
 "Bitte speichern Sie die Datei unter einem neuen Namen."
 
-#: src/Buffer.cpp:5471
+#: src/Buffer.cpp:5476
 msgid "Senseless!!! "
 msgstr "Sinnlos!!! "
 
-#: src/Buffer.cpp:5695
+#: src/Buffer.cpp:5702
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Dokument %1$s neu geladen."
 
-#: src/Buffer.cpp:5698
+#: src/Buffer.cpp:5705
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Kann Dokument %1$s nicht neu laden."
 
-#: src/Buffer.cpp:5871
+#: src/Buffer.cpp:5878
 msgid "File deleted from disk"
 msgstr "Datei von der Festplatte gelöscht"
 
-#: src/Buffer.cpp:5872
+#: src/Buffer.cpp:5879
 #, c-format
 msgid ""
 "The file\n"
@@ -38475,7 +38494,7 @@ msgstr "Konnte Klasse nicht laden"
 msgid "Error reading internal layout information"
 msgstr "Fehler beim Einlesen interner Format-Informationen"
 
-#: src/BufferParams.cpp:3543 src/TextClass.cpp:2130 src/TextClass.cpp:2163
+#: src/BufferParams.cpp:3543 src/TextClass.cpp:2137 src/TextClass.cpp:2170
 msgid "Read Error"
 msgstr "Lesefehler"
 
@@ -39539,15 +39558,15 @@ msgstr "Die Ausgabe ist leer"
 msgid "No output file was generated."
 msgstr "Es wurde keine Ausgabedatei erzeugt."
 
-#: src/Cursor.cpp:411 src/Text.cpp:2180
+#: src/Cursor.cpp:411 src/Text.cpp:2182
 msgid ", Inset: "
 msgstr ", Einfügung: "
 
-#: src/Cursor.cpp:412 src/Text.cpp:2182
+#: src/Cursor.cpp:412 src/Text.cpp:2184
 msgid ", Cell: "
 msgstr ", Zelle: "
 
-#: src/Cursor.cpp:413 src/Text.cpp:2185
+#: src/Cursor.cpp:413 src/Text.cpp:2187
 msgid ", Position: "
 msgstr ", Position: "
 
@@ -40968,6 +40987,10 @@ msgstr ""
 "Die zuvor verwendete Ausrichtung ist mit dem neuen Format nicht möglich.\n"
 "Es wird die Standardeinstellung verwendet."
 
+#: src/RowPainter.cpp:452
+msgid " (Senseless!!!)"
+msgstr "(Sinnlos!!!)"
+
 #: src/Text.cpp:483
 msgid "Unknown Inset"
 msgstr "Unbekannte Einfügung"
@@ -40995,7 +41018,7 @@ msgstr ""
 msgid "Unknown token"
 msgstr "Unbekanntes Token"
 
-#: src/Text.cpp:1012
+#: src/Text.cpp:1014
 msgid ""
 "You cannot insert a space at the beginning of a paragraph. Please read the "
 "Tutorial."
@@ -41003,93 +41026,93 @@ msgstr ""
 "Sie können am Anfang eines Absatzes kein Leerzeichen einfügen. Bitte lesen "
 "Sie das Tutorium."
 
-#: src/Text.cpp:1021
+#: src/Text.cpp:1023
 msgid "You cannot type two spaces this way. Please read the Tutorial."
 msgstr ""
 "Sie können zwei Leerzeichen nicht auf diese Weise eingeben. Bitte lesen Sie "
 "das Tutorium."
 
-#: src/Text.cpp:1032
+#: src/Text.cpp:1034
 msgid "Character is uncodable in this verbatim context."
 msgstr "Das Zeichen ist in diesem unformatierten Absatz nicht kodierbar."
 
-#: src/Text.cpp:2125
+#: src/Text.cpp:2127
 msgid "[Change Tracking] "
 msgstr "[Änderungsverfolgung] "
 
-#: src/Text.cpp:2133
+#: src/Text.cpp:2135
 #, c-format
 msgid "Changed by %1$s[[author]] on %2$s[[date]]. "
 msgstr "Geändert von %1$s[[Autor]] am %2$s[[Datum]]. "
 
-#: src/Text.cpp:2143 src/mathed/InsetMathFont.cpp:214
+#: src/Text.cpp:2145 src/mathed/InsetMathFont.cpp:214
 #: src/mathed/InsetMathFontOld.cpp:111
 #, c-format
 msgid "Font: %1$s"
 msgstr "Schrift: %1$s"
 
-#: src/Text.cpp:2148
+#: src/Text.cpp:2150
 #, c-format
 msgid ", Depth: %1$d"
 msgstr ", Tiefe: %1$d"
 
-#: src/Text.cpp:2154
+#: src/Text.cpp:2156
 msgid ", Spacing: "
 msgstr ", Abstand: "
 
-#: src/Text.cpp:2160 src/frontends/qt/GuiDocument.cpp:942
+#: src/Text.cpp:2162 src/frontends/qt/GuiDocument.cpp:942
 msgid "OneHalf"
 msgstr "Eineinhalb"
 
-#: src/Text.cpp:2166
+#: src/Text.cpp:2168
 msgid "Other ("
 msgstr "Andere ("
 
-#: src/Text.cpp:2177
+#: src/Text.cpp:2179
 msgid ", Style: "
 msgstr ", Stil:"
 
-#: src/Text.cpp:2183
+#: src/Text.cpp:2185
 msgid ", Paragraph: "
 msgstr ", Absatz: "
 
-#: src/Text.cpp:2184
+#: src/Text.cpp:2186
 msgid ", Id: "
 msgstr ", Id: "
 
-#: src/Text.cpp:2194
+#: src/Text.cpp:2196
 msgid ", Char: 0x"
 msgstr ", Zeichen: 0x"
 
-#: src/Text.cpp:2196
+#: src/Text.cpp:2198
 msgid ", Boundary: "
 msgstr ", Grenze: "
 
-#: src/Text.cpp:2816
+#: src/Text.cpp:2818
 msgid "No font change defined."
 msgstr "Keine Schriftänderung definiert."
 
-#: src/Text.cpp:3492
+#: src/Text.cpp:3497
 msgid "Math editor mode"
 msgstr "Mathe-Editor-Modus"
 
-#: src/Text.cpp:3494
+#: src/Text.cpp:3499
 msgid "No valid math formula"
 msgstr "Keine gültige Matheformel"
 
-#: src/Text.cpp:3502 src/mathed/InsetMathNest.cpp:1347
+#: src/Text.cpp:3507 src/mathed/InsetMathNest.cpp:1347
 msgid "Already in regular expression mode"
 msgstr "Bereits im Regexp-Modus"
 
-#: src/Text.cpp:3515
+#: src/Text.cpp:3520
 msgid "Regexp editor mode"
 msgstr "Regexp-Editor-Modus"
 
-#: src/Text.cpp:3935
+#: src/Text.cpp:3940
 msgid "Action flattens document structure"
 msgstr "Vorgang flacht die Dokumentstruktur ab"
 
-#: src/Text.cpp:3936
+#: src/Text.cpp:3941
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
@@ -41100,52 +41123,52 @@ msgstr ""
 "Unterparagraph), auf derselben Stufe sein, da das Ende der Hierarchieskala "
 "nach oben oder unten erreicht ist. Trotzdem fortfahren?"
 
-#: src/Text.cpp:3941
+#: src/Text.cpp:3946
 msgid "&Yes, continue nonetheless"
 msgstr "&Ja, trotzdem fortfahren"
 
-#: src/Text.cpp:3942
+#: src/Text.cpp:3947
 msgid "&No, quit operation"
 msgstr "&Nein, Vorgang abbrechen"
 
-#: src/Text.cpp:4985
+#: src/Text.cpp:5011
 msgid "Layout "
 msgstr "Format "
 
-#: src/Text.cpp:4986 src/Text.cpp:5547
+#: src/Text.cpp:5012 src/Text.cpp:5573
 msgid " not known"
 msgstr " unbekannt"
 
-#: src/Text.cpp:5546
+#: src/Text.cpp:5572
 msgid "Table Style "
 msgstr "Tabellenstil"
 
-#: src/Text.cpp:5757 src/frontends/qt/GuiApplication.cpp:1880
+#: src/Text.cpp:5783 src/frontends/qt/GuiApplication.cpp:1880
 msgid "Missing argument"
 msgstr "Fehlendes Argument"
 
-#: src/Text.cpp:5935
+#: src/Text.cpp:5961
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr "Ungültiges Argument (Zahl größer als Zwischenspeicher)!"
 
-#: src/Text.cpp:5939
+#: src/Text.cpp:5965
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr "Ungültiges Argument (muss eine nicht-negative Zahl sein)!"
 
-#: src/Text.cpp:5944 src/Text.cpp:5958
+#: src/Text.cpp:5970 src/Text.cpp:5984
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr "Angewendete Texteigenschaften: %1$s"
 
-#: src/Text.cpp:5960
+#: src/Text.cpp:5986
 msgid "Invalid argument of textstyle-update"
 msgstr "Ungültiges Argument für textstyle-update"
 
-#: src/Text.cpp:6117
+#: src/Text.cpp:6143
 msgid "Path to thesaurus directory not set!"
 msgstr "Pfad zum Thesaurus-Wörterbuch nicht festlegt!"
 
-#: src/Text.cpp:6118
+#: src/Text.cpp:6144
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -41157,7 +41180,7 @@ msgstr ""
 "Im Benutzerhandbuch, Abschnitt 6.15.11, finden Sie Hinweise,\n"
 "um den Thesaurus einzurichten."
 
-#: src/Text.cpp:6244 src/Text.cpp:6255
+#: src/Text.cpp:6270 src/Text.cpp:6281
 msgid "Paragraph layout set"
 msgstr "Absatzformat festgelegt"
 
@@ -41165,7 +41188,7 @@ msgstr "Absatzformat festgelegt"
 msgid "Plain Layout"
 msgstr "Schlichtes Format"
 
-#: src/TextClass.cpp:370
+#: src/TextClass.cpp:372
 #, c-format
 msgid ""
 "The layout file %1$s has a version unknown to LyX and could thus not be "
@@ -41174,11 +41197,11 @@ msgstr ""
 "Die Version der Layout-Datei %1$s ist in dieser Version von LyX nicht "
 "bekannt. Das Layout konnte daher nicht konvertiert werden."
 
-#: src/TextClass.cpp:372 src/TextClass.cpp:402
+#: src/TextClass.cpp:374 src/TextClass.cpp:404
 msgid "Layout Conversion Error"
 msgstr "Layout-Konvertierungsfehler"
 
-#: src/TextClass.cpp:403
+#: src/TextClass.cpp:405
 msgid ""
 "A local layout of this document has a version unknown to LyX and could thus "
 "not be converted.\n"
@@ -41188,56 +41211,56 @@ msgstr ""
 "Das Format konnte daher nicht konvertiert werden.\n"
 "Bitte prüfen Sie Dokument > Einstellungen > Lokales Format!"
 
-#: src/TextClass.cpp:992 src/TextClass.cpp:1008
+#: src/TextClass.cpp:999 src/TextClass.cpp:1015
 msgid "Missing File"
 msgstr "Fehlende Datei"
 
-#: src/TextClass.cpp:993
+#: src/TextClass.cpp:1000
 msgid "Could not find stdinsets.inc! This may lead to data loss!"
 msgstr ""
 "Kann Datei stdinsets.inc nicht finden! Dies kann zu Datenverlust führen!"
 
-#: src/TextClass.cpp:996 src/TextClass.cpp:1012
+#: src/TextClass.cpp:1003 src/TextClass.cpp:1019
 msgid "Corrupt File"
 msgstr "Beschädigte Datei"
 
-#: src/TextClass.cpp:997
+#: src/TextClass.cpp:1004
 msgid "Could not read stdinsets.inc! This may lead to data loss!"
 msgstr ""
 "Kann Datei stdinsets.inc nicht lesen! Dies kann zu Datenverlust führen!"
 
-#: src/TextClass.cpp:1009
+#: src/TextClass.cpp:1016
 msgid "Could not find stdspecialchars.inc! This may lead to data loss!"
 msgstr ""
 "Kann Datei stdspecialchars.inc nicht finden! Dies kann zu Datenverlust "
 "führen!"
 
-#: src/TextClass.cpp:1013
+#: src/TextClass.cpp:1020
 msgid "Could not read stdspecialchars.inc! This may lead to data loss!"
 msgstr ""
 "Kann Datei stdspecialchars.inc nicht lesen! Dies kann zu Datenverlust führen!"
 
-#: src/TextClass.cpp:1809
+#: src/TextClass.cpp:1816
 #, c-format
 msgid "%1$s ##"
 msgstr "%1$s ##"
 
-#: src/TextClass.cpp:1810
+#: src/TextClass.cpp:1817
 #, c-format
 msgid "%1$s (Float)"
 msgstr "%1$s (Gleitobjekt)"
 
-#: src/TextClass.cpp:1815
+#: src/TextClass.cpp:1822
 #, c-format
 msgid "Sub-%1$s ##"
 msgstr "Unter-%1$s ##"
 
-#: src/TextClass.cpp:1816
+#: src/TextClass.cpp:1823
 #, c-format
 msgid "Sub-%1$s (Float)"
 msgstr "Unter-%1$s (Gleitobjekt)"
 
-#: src/TextClass.cpp:2106
+#: src/TextClass.cpp:2113
 #, c-format
 msgid ""
 "The module %1$s has been requested by\n"
@@ -41251,11 +41274,11 @@ msgstr ""
 "Wenn Sie es erst kürzlich installiert haben,\n"
 "sollten Sie LyX neu konfigurieren.\n"
 
-#: src/TextClass.cpp:2110
+#: src/TextClass.cpp:2117
 msgid "Module not available"
 msgstr "Modul ist nicht verfügbar"
 
-#: src/TextClass.cpp:2117
+#: src/TextClass.cpp:2124
 #, c-format
 msgid ""
 "The module %1$s requires a package that is not\n"
@@ -41274,16 +41297,16 @@ msgstr ""
 "Konsultieren Sie Abschnitt 3.1.2.3 des Benutzerhandbuchs (Module) für "
 "weitere Informationen."
 
-#: src/TextClass.cpp:2124 src/TextClass.cpp:2157
+#: src/TextClass.cpp:2131 src/TextClass.cpp:2164
 msgid "Package not available"
 msgstr "Paket ist nicht verfügbar"
 
-#: src/TextClass.cpp:2129
+#: src/TextClass.cpp:2136
 #, c-format
 msgid "Error reading module %1$s\n"
 msgstr "Fehler beim Lesen von Modul %1$s\n"
 
-#: src/TextClass.cpp:2141
+#: src/TextClass.cpp:2148
 #, c-format
 msgid ""
 "The cite engine %1$s has been requested by\n"
@@ -41297,11 +41320,11 @@ msgstr ""
 "Wenn Sie sie erst kürzlich installiert haben,\n"
 "sollten Sie LyX neu konfigurieren.\n"
 
-#: src/TextClass.cpp:2145
+#: src/TextClass.cpp:2152
 msgid "Cite Engine not available"
 msgstr "Zitierformatdatei nicht verfügbar"
 
-#: src/TextClass.cpp:2150
+#: src/TextClass.cpp:2157
 #, c-format
 msgid ""
 "The cite engine %1$s requires a package that is not\n"
@@ -41320,7 +41343,7 @@ msgstr ""
 "Konsultieren Sie Abschnitt 3.1.2.3 des Benutzerhandbuchs (Module) für "
 "weitere Informationen."
 
-#: src/TextClass.cpp:2162
+#: src/TextClass.cpp:2169
 #, c-format
 msgid "Error reading cite engine %1$s\n"
 msgstr "Fehler beim Lesen der Zitierformatdatei %1$s\n"
@@ -48713,11 +48736,11 @@ msgstr ""
 "Das angegebene Dokument %1$s\n"
 "konnte nicht geöffnet werden."
 
-#: src/output_latex.cpp:1768
+#: src/output_latex.cpp:1783
 msgid "Error in latexParagraphs"
 msgstr "Fehler in latexParagraphs"
 
-#: src/output_latex.cpp:1769
+#: src/output_latex.cpp:1784
 #, c-format
 msgid ""
 "You are using at least one layout (%1$s) intended for the title, after using "
