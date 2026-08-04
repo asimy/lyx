@@ -333,7 +333,7 @@ void RowPainter::paintAppendix() const
 	int y = yo_ - row_.ascent();
 
 	if (par_.params().startOfAppendix()
-	    || par_.params().startOfMatter() != MATTER_NONE)
+	    || !par_.params().startOfMatter().empty())
 		y += 2 * defaultRowHeight();
 
 	pi_.pain.line(1, y, 1, yo_ + row_.descent(), Color_appendix);
@@ -433,26 +433,16 @@ void RowPainter::paintFirst() const
 	if (par_.params().startOfAppendix())
 		label = _("Appendix");
 	// start of matter?
-	if (par_.params().startOfMatter() != MATTER_NONE) {
+	if (!par_.params().startOfMatter().empty()) {
 		if (!label.empty())
 			label += " & ";
-		switch (par_.params().startOfMatter()) {
-			case MATTER_FRONT:
-				label += _("Front Matter");
-				break;
-			case MATTER_MAIN:
-				label += _("Main Matter");
-				break;
-			case MATTER_BACK:
-				label += _("Back Matter");
-				break;
-			case MATTER_NONE:
-				break;
-		}
 		// Matters are supported only by selected classes
-		if (!pi_.base.bv->buffer().params().documentClass().hasMatters())
+		string const matter = par_.params().startOfMatter();
+		if (pi_.base.bv->buffer().params().documentClass().hasMatter(matter))
+			label += translateIfPossible(pi_.base.bv->buffer().params().documentClass().getMatter(matter).guiname);
+		else
 			label = support::bformat(_("%1$s[[matter name]] (%2$s[[not supported qualification]])"),
-						 label, _("not supported!"));
+						 from_utf8(matter), _("not supported!"));
 	}
 	if (!label.empty())
 		paintMatterStart(yo_ - row_.ascent() + 2 * defaultRowHeight(), label);

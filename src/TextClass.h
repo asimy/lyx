@@ -209,8 +209,23 @@ public:
 	std::string const & outputFormat() const { return outputFormat_; }
 	/// Does this class redefine the output format?
 	bool hasOutputFormat() const { return has_output_format_; }
+	///
+	struct DocMatter {
+		///
+		std::string name;
+		///
+		docstring guiname;
+		///
+		docstring menustring;
+		///
+		bool use_counters;
+	};
 	/// Does this class provide \forntmatter, \mainmatter, and \backmatter?
-	bool hasMatters() const { return has_matters_; }
+	bool hasMatter(std::string const & m) const;
+	///
+	DocMatter getMatter(std::string const & m) const;
+	///
+	std::vector<DocMatter> getMatters() const { return matters_; }
 	/// Return the non-localised names for the toc types.
 	std::map<std::string, docstring> const &
 		outlinerNames() const { return outliner_names_; }
@@ -370,8 +385,8 @@ protected:
 	int min_toclevel_;
 	/// The maximal TocLevel of sectioning layouts
 	int max_toclevel_;
-	/// Does this class provide \frontmatter, \mainmatter, and \backmatter?
-	bool has_matters_;
+	///
+	std::vector<DocMatter> matters_;
 	/// Citation formatting information
 	std::map<CiteEngineType, std::map<std::string, std::string> > cite_formats_;
 	/// Citation macros
@@ -415,13 +430,13 @@ private:
 	///
 	void readTitleType(support::Lexer &);
 	///
+	void readMatter(support::Lexer &);
+	///
 	void readMaxCounter(support::Lexer &);
 	///
 	void readClassOptions(support::Lexer &);
 	///
 	void readSpecialChars(support::Lexer &);
-	///
-	void readCharStyle(support::Lexer &, std::string const &);
 	///
 	bool readFloat(support::Lexer &);
 	///

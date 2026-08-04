@@ -1237,21 +1237,8 @@ void TeXOnePar(Buffer const & buf,
 		if (par.params().startOfAppendix()) {
 			os << "\n\\appendix\n";
 		}
-		if (bparams.documentClass().hasMatters()) {
-			switch (par.params().startOfMatter()) {
-				case MATTER_FRONT:
-					os << "\n\\frontmatter\n";
-					break;
-				case MATTER_MAIN:
-					os << "\n\\mainmatter\n";
-					break;
-				case MATTER_BACK:
-					os << "\n\\backmatter\n";
-					break;
-				default:
-					break;
-			}
-		}
+		if (bparams.documentClass().hasMatter(par.params().startOfMatter()))
+			os << "\n\\" << par.params().startOfMatter() << "\n";
 
 		// InTitle commands must use switches (not environments)
 		// inside the commands (see #9332)

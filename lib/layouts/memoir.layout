@@ -8,11 +8,11 @@
 
 
 Format 120
+
 Columns            1
 Sides              2
 SecNumDepth        1
 TocDepth           1
-ProvidesMatters    1
 DefaultStyle       Standard
 PageStyle          Headings
 PageSize           letter
@@ -35,6 +35,37 @@ ClassOptions
 	PageStyle            empty|plain|headings|myheadings|ruled|Ruled|companion
 	Other                oldfontcommands
 End
+
+#
+# Document Divisions
+#
+
+Matter frontmatter
+	GuiName "Front Matter"
+	MenuString "Front Matter|F"
+EndMatter
+
+Matter frontmatter*
+	GuiName "Front Matter (Continuous Pagination)"
+	MenuString "Front Matter (Continuous Pagination)|r"
+EndMatter
+
+Matter mainmatter
+	GuiName "Main Matter"
+	MenuString "Main Matter|M"
+	UseCounters 1
+EndMatter
+
+Matter mainmatter*
+	GuiName "Main Matter (Continuous Pagination)"
+	MenuString "Main Matter (Continuous Pagination)|a"
+	UseCounters 1
+EndMatter
+
+Matter backmatter
+	GuiName "Back Matter"
+	MenuString "Back Matter|B"
+EndMatter
 
 
 Style Standard

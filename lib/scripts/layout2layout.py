@@ -405,7 +405,7 @@ currentFormat = 120
 # and ParfillskipThird
 
 # Incremented to format 120, 3 August 2026 by spitz
-# New class tag ProvidesMatters
+# New class tag Matters
 
 # Do not forget to document format change in Customization
 # Manual (section "Declaring a new text class").

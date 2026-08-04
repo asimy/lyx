@@ -3125,6 +3125,7 @@ dist_layouts_DATA =\
 	layouts/stdletter.inc \
 	layouts/stdlists.inc \
 	layouts/stdlyxlist.inc \
+	layouts/stdmatters.inc \
 	layouts/stdrefprefix.inc \
 	layouts/stdsections.inc \
 	layouts/stdspecialchars.inc \

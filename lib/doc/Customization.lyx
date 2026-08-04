@@ -10650,8 +10650,223 @@ MMMMM
 \end_inset
 
 .)
+\change_inserted -712698321 1785853141
+
 \end_layout
 
+\begin_layout Description
+
+\change_inserted -712698321 1785853353
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853142
+Matter
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853156
+string
+\end_layout
+
+\end_inset
+
+] defines a document division such as 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853142
+
+\backslash
+frontmatter
+\end_layout
+
+\end_inset
+
+,
+ 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853142
+
+\backslash
+mainmatter
+\end_layout
+
+\end_inset
+
+,
+ or 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853142
+
+\backslash
+backmatter
+\end_layout
+
+\end_inset
+
+,
+ if the class provides for this.
+ The definition is terminated by 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853205
+EndMatter
+\end_layout
+
+\end_inset
+
+.
+ Next to the string (which equals to the \SpecialChar LaTeX
+ command without backslash but including options),
+ the definition contains:
+\end_layout
+
+\begin_deeper
+\begin_layout Description
+
+\change_inserted -712698321 1785853319
+\begin_inset Flex Code
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853307
+GuiName
+\begin_inset space ~
+\end_inset
+
+<string>
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+ The name as shown in the workarea
+\end_layout
+
+\begin_layout Description
+
+\change_inserted -712698321 1785853381
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853362
+MenuString
+\begin_inset space ~
+\end_inset
+
+<string>
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+ The string shown in the menu including accelerators
+\end_layout
+
+\begin_layout Description
+
+\change_inserted -712698321 1785853455
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853402
+UseCounters
+\begin_inset space ~
+\end_inset
+
+[
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853402
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853402
+1
+\end_layout
+
+\end_inset
+
+]
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+ Indicates whether section counters are active within this division.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1785853506
+Please refer to the file 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785853480
+stdmatters.inc
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+ for definitions of the standard divisions of book-like classes.
+\change_unchanged
+
+\end_layout
+
+\end_deeper
 \begin_layout Description
 \begin_inset Flex Code
 status collapsed
@@ -11525,105 +11740,6 @@ nolink "false"
 
  for the list of features.
 \change_inserted -712698321 1785747170
-
-\end_layout
-
-\begin_layout Description
-
-\change_inserted -712698321 1785747231
-\begin_inset Flex Code
-status collapsed
-
-\begin_layout Plain Layout
-
-\change_inserted -712698321 1785747178
-ProvidesMatters
-\end_layout
-
-\end_inset
-
- [
-\begin_inset Flex Code
-status collapsed
-
-\begin_layout Plain Layout
-
-\change_inserted -712698321 1785747171
-
-\emph on
-0
-\end_layout
-
-\end_inset
-
-
-\begin_inset space \thinspace{}
-\end_inset
-
-
-\begin_inset Flex Code
-status collapsed
-
-\begin_layout Plain Layout
-
-\change_inserted -712698321 1785747171
-1
-\end_layout
-
-\end_inset
-
-] indicates whether the text class provides for 
-\begin_inset Flex Code
-status collapsed
-
-\begin_layout Plain Layout
-
-\change_inserted -712698321 1785747217
-
-\backslash
-frontmatter
-\change_unchanged
-
-\end_layout
-
-\end_inset
-
-,
- 
-\begin_inset Flex Code
-status collapsed
-
-\begin_layout Plain Layout
-
-\change_inserted -712698321 1785747224
-
-\backslash
-mainmatter
-\change_unchanged
-
-\end_layout
-
-\end_inset
-
-,
- and 
-\begin_inset Flex Code
-status collapsed
-
-\begin_layout Plain Layout
-
-\change_inserted -712698321 1785747231
-
-\backslash
-backmatter
-\change_unchanged
-
-\end_layout
-
-\end_inset
-
- document division.
-\change_unchanged
 
 \end_layout
 

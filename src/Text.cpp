@@ -798,7 +798,7 @@ static void breakParagraph(Text & text, pit_type par_offset, pos_type pos,
 
 	if (!isempty) {
 		bool const soa = par.params().startOfAppendix();
-		Matter const som = par.params().startOfMatter();
+		string const som = par.params().startOfMatter();
 		par.params().clear();
 		// do not lose start of appendix marker (bug 4212)
 		par.params().startOfAppendix(soa);
@@ -3296,12 +3296,12 @@ bool Text::deleteEmptyParagraphMechanism(Cursor & cur,
 	               min(old.pit() + 1, old.lastpit()));
 	ParagraphList & plist = old.text()->paragraphs();
 	bool const soa = oldpar.params().startOfAppendix();
-	Matter const som = oldpar.params().startOfMatter();
+	string const som = oldpar.params().startOfMatter();
 	plist.erase(plist.iterator_at(old.pit()));
 	// do not lose start of appendix marker (bug 4212)
 	if (soa && old.pit() < pit_type(plist.size()))
 		plist[old.pit()].params().startOfAppendix(true);
-	if (som != MATTER_NONE && old.pit() < pit_type(plist.size()))
+	if (!som.empty() && old.pit() < pit_type(plist.size()))
 		plist[old.pit()].params().startOfMatter(som);
 
 	// see #warning (FIXME?) above
@@ -4142,20 +4142,13 @@ void Text::dispatch(Cursor & cur, FuncRequest & cmd)
 
 	case LFUN_MATTER: {
 		Paragraph & par = cur.paragraph();
-		docstring const & arg = cmd.argument();
-		Matter start = MATTER_NONE;
-		if (arg == "frontmatter") {
-			start = par.params().startOfMatter() == MATTER_FRONT
-						   ? MATTER_NONE : MATTER_FRONT;
-		} else if (arg == "mainmatter") {
-			start = par.params().startOfMatter() == MATTER_MAIN
-						   ? MATTER_NONE : MATTER_MAIN;
-		} else if (arg == "backmatter") {
-			start = par.params().startOfMatter() == MATTER_BACK
-						   ? MATTER_NONE : MATTER_BACK;
-		}
+		string const & arg = to_utf8(cmd.argument());
 		cur.recordUndo();
-		par.params().startOfMatter(start);
+		if (arg == par.params().startOfMatter())
+			par.params().startOfMatter(string());
+		else
+			par.params().startOfMatter(arg);
+
 		// we can set the refreshing parameters now
 		cur.forceBufferUpdate();
 		break;
@@ -6422,23 +6415,18 @@ bool Text::getStatus(Cursor & cur, FuncRequest const & cmd,
 		status.setOnOff(cur.paragraph().params().startOfAppendix());
 		break;
 
-	case LFUN_MATTER:
-		if (!cur.buffer()->params().documentClass().hasMatters()) {
+	case LFUN_MATTER: {
+		string const arg = to_utf8(cmd.argument());
+		if (!cur.buffer()->params().documentClass().hasMatter(arg)) {
 			enable = false;
 			break;
 		}
 		// FIXME We really should not allow this to be put, e.g.,
 		// in a footnote, or in ERT. But it would make sense in a
 		// branch, so I'm not sure what to do.
-		if (cmd.argument() == "frontmatter")
-			status.setOnOff(cur.paragraph().params().startOfMatter() == MATTER_FRONT);
-		else if (cmd.argument() == "mainmatter")
-			status.setOnOff(cur.paragraph().params().startOfMatter() == MATTER_MAIN);
-		else if (cmd.argument() == "backmatter")
-			status.setOnOff(cur.paragraph().params().startOfMatter() == MATTER_BACK);
-		else
-			enable = false;
+		status.setOnOff(cur.paragraph().params().startOfMatter() == arg);
 		break;
+	}
 
 	case LFUN_DIALOG_SHOW_NEW_INSET:
 		if (cmd.argument() == "bibitem")

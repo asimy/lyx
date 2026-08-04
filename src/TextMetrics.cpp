@@ -1310,7 +1310,7 @@ int TextMetrics::parTopSpacing(pit_type const pit) const
 		asc += bparams.getDefSkip().inPixels(*bv_);
 	}
 	// extra row height for start of appendix and matters
-	if (par.params().startOfAppendix() || par.params().startOfMatter() != MATTER_NONE)
+	if (par.params().startOfAppendix() || !par.params().startOfMatter().empty())
 		asc += int(3 * dh);
 
 	// special code for the top label

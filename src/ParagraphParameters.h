@@ -63,9 +63,9 @@ public:
 	///
 	void appendix(bool);
 	///
-	Matter startOfMatter() const;
+	std::string startOfMatter() const;
 	///
-	void startOfMatter(Matter);
+	void startOfMatter(std::string const &);
 	///
 	bool mainMatter() const;
 	///
@@ -110,7 +110,7 @@ private:
 	///
 	bool appendix_;
 	///
-	Matter start_of_matter_;
+	std::string start_of_matter_;
 	///
 	bool main_matter_;
 	///

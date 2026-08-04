@@ -60,7 +60,7 @@ namespace lyx {
 // You should also run the development/tools/updatelayouts.py script,
 // to update the format of all of our layout files.
 //
-int const LAYOUT_FORMAT = 120; // spitz: ProvidesMatters
+int const LAYOUT_FORMAT = 120; // spitz: Matters
 
 
 // Layout format for the current lyx file format. Controls which format is
@@ -142,7 +142,7 @@ TextClass::TextClass()
 	  columns_(1), sides_(OneSide), secnumdepth_(3), tocdepth_(3), outputType_(LATEX),
 	  outputFormat_("latex"), has_output_format_(false), defaultfont_(sane_font), 
 	  titletype_(TITLE_COMMAND_AFTER), titlename_("maketitle"),
-	  min_toclevel_(0), max_toclevel_(0), has_matters_(false), maxcitenames_(2),
+	  min_toclevel_(0), max_toclevel_(0), maxcitenames_(2),
 	  cite_full_author_list_(true), bibintoc_(false)
 {}
 
@@ -185,7 +185,7 @@ enum TextClassTags {
 	TC_DEFAULTFONT,
 	TC_SECNUMDEPTH,
 	TC_TOCDEPTH,
-	TC_PROVIDESMATTERS,
+	TC_MATTER,
 	TC_CLASSOPTIONS,
 	TC_SPECIALCHARS,
 	TC_PREAMBLE,
@@ -262,6 +262,7 @@ LexerKeyword textClassTags[] = {
 	{ "inputglobal",       TC_INPUT_GLOBAL },
 	{ "insetlayout",       TC_INSETLAYOUT },
 	{ "leftmargin",        TC_LEFTMARGIN },
+	{ "matter",            TC_MATTER },
 	{ "maxcitenames",      TC_MAXCITENAMES },
 	{ "maxlatexversion",   TC_MAX_LATEX_VERSION },
 	{ "modifyinsetlayout", TC_MODIFYINSETLAYOUT },
@@ -279,7 +280,6 @@ LexerKeyword textClassTags[] = {
 	{ "preamble",          TC_PREAMBLE },
 	{ "provideinsetlayout", TC_PROVIDEINSETLAYOUT },
 	{ "provides",          TC_PROVIDES },
-	{ "providesmatters",   TC_PROVIDESMATTERS },
 	{ "providesmodule",    TC_PROVIDESMODULE },
 	{ "providestyle",      TC_PROVIDESTYLE },
 	{ "requires",          TC_REQUIRES },
@@ -663,9 +663,8 @@ TextClass::ReturnValues TextClass::read(Lexer & lexrc, ReadType rt)
 			tocdepth_ = lexrc.getInteger();
 			break;
 
-		case TC_PROVIDESMATTERS:
-			if (lexrc.next())
-				has_matters_ = lexrc.getBool();
+		case TC_MATTER:
+			readMatter(lexrc);
 			break;
 
 		// First step to support options
@@ -1063,6 +1062,69 @@ void TextClass::readTitleType(Lexer & lexrc)
 		LYXERR0("Unhandled value " << le << " in TextClass::readTitleType.");
 		break;
 	}
+}
+
+
+void TextClass::readMatter(Lexer & lexrc)
+{
+	if (!lexrc.next()) {
+		LYXERR0("Unable to read Matter name!");
+		return;
+	}
+	/// Matter tags
+	enum {
+		///
+		MATTER_GUI_NAME = 1,
+		///
+		MATTER_MENU_STRING,
+		///
+		MATTER_USE_COUNTERS,
+		///
+		MATTER_END
+	};
+
+	LexerKeyword matterTags[] = {
+		{ "endmatter",  MATTER_END },
+		{ "guiname",  MATTER_GUI_NAME },
+		{ "menustring", MATTER_MENU_STRING },
+		{ "usecounters", MATTER_USE_COUNTERS }
+	};
+
+	PushPopHelper pph(lexrc, matterTags);
+
+	DocMatter matter;
+	matter.name = lexrc.getString();
+
+	bool getout = false;
+	while (!getout && lexrc.isOK()) {
+		int le = lexrc.lex();
+		switch (le) {
+		case Lexer::LEX_UNDEF:
+			lexrc.printError("Unknown ClassOption tag `$$Token'");
+			continue;
+		default:
+			break;
+		}
+		switch (le) {
+		case MATTER_GUI_NAME:
+			lexrc.next();
+			matter.guiname = rtrim(lexrc.getDocString());
+			break;
+		case MATTER_MENU_STRING:
+			lexrc.next();
+			matter.menustring = rtrim(lexrc.getDocString());
+			break;
+		case MATTER_USE_COUNTERS:
+			lexrc.next();
+			matter.use_counters = lexrc.getBool();
+			break;
+		case MATTER_END:
+			getout = true;
+			break;
+		}
+	}
+
+	matters_.push_back(matter);
 }
 
 
@@ -1870,6 +1932,26 @@ bool TextClass::hasInsetLayout(docstring const & n) const
 		return false;
 	InsetLayouts::const_iterator it = insetlayoutlist_.find(n);
 	return it != insetlayoutlist_.end();
+}
+
+
+bool TextClass::hasMatter(std::string const & m) const
+{
+	for (auto const & matter : matters_) {
+		if (matter.name == m)
+			return true;
+	}
+	return false;
+}
+
+
+TextClass::DocMatter TextClass::getMatter(std::string const & m) const
+{
+	for (auto const & matter : matters_) {
+		if (matter.name == m)
+			return matter;
+	}
+	return DocMatter();
 }
 
 

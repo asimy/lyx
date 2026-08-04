@@ -41,7 +41,7 @@ static char const * const string_align[] = {
 ParagraphParameters::ParagraphParameters()
 	: noindent_(false),
 		start_of_appendix_(false), appendix_(false),
-		start_of_matter_(MATTER_NONE), main_matter_(true),
+		start_of_matter_(), main_matter_(true),
 	  align_(LYX_ALIGN_LAYOUT), depth_(0)
 {}
 
@@ -133,13 +133,13 @@ void ParagraphParameters::appendix(bool a)
 }
 
 
-Matter ParagraphParameters::startOfMatter() const
+string ParagraphParameters::startOfMatter() const
 {
 	return start_of_matter_;
 }
 
 
-void ParagraphParameters::startOfMatter(Matter som)
+void ParagraphParameters::startOfMatter(string const & som)
 {
 	start_of_matter_ = som;
 }
@@ -235,12 +235,7 @@ void ParagraphParameters::read(Lexer & lex, bool merge)
 		} else if (token == "\\start_of_matter") {
 			lex.next();
 			string const tmp = rtrim(lex.getString());
-			if (tmp == "frontmatter")
-				startOfMatter(MATTER_FRONT);
-			else if (tmp == "mainmatter")
-				startOfMatter(MATTER_MAIN);
-			else if (tmp == "backmatter")
-				startOfMatter(MATTER_BACK);
+			startOfMatter(tmp);
 		} else if (token == "\\paragraph_spacing") {
 			lex.next();
 			string const tmp = rtrim(lex.getString());
@@ -303,17 +298,9 @@ void ParagraphParameters::write(ostream & os) const
 	if (startOfAppendix())
 		os << "\\start_of_appendix\n";
 
-	// Start of front matter?
-	if (startOfMatter() != MATTER_NONE) {
-		string tmp;
-		if (startOfMatter() == MATTER_FRONT)
-			tmp = "frontmatter";
-		else if (startOfMatter() == MATTER_MAIN)
-			tmp = "mainmatter";
-		else if (startOfMatter() == MATTER_BACK)
-			tmp = "backmatter";
-		os << "\\start_of_matter " << tmp << "\n";
-	}
+	// Start of matter?
+	if (!startOfMatter().empty())
+		os << "\\start_of_matter " << startOfMatter() << "\n";
 
 	// Noindent?
 	if (noindent())

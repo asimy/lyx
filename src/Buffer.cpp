@@ -5405,9 +5405,10 @@ void Buffer::Impl::setLabel(ParIterator & it, UpdateType utype) const
 	}
 	par.params().appendix(counters.appendix());
 
-	if (par.params().startOfMatter() != MATTER_NONE) {
-		counters.mainMatter(par.params().startOfMatter() == MATTER_MAIN);
-	}
+	string const matter = par.params().startOfMatter();
+	if (!matter.empty() && textclass.hasMatter(matter))
+		counters.mainMatter(textclass.getMatter(matter).use_counters);
+
 	par.params().mainMatter(counters.mainMatter());
 
 	// Compute the item depth of the paragraph

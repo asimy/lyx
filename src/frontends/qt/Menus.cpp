@@ -206,7 +206,9 @@ public:
 		/** This is the list of logo special chars available */
 		SpecialCharsLogos,
 		/** Options in the Zoom menu **/
-		ZoomOptions
+		ZoomOptions,
+		/** Document Divisions (Matters) **/
+		DocMatters
 	};
 
 	explicit MenuItem(Kind kind) : kind_(kind), optional_(false) {}
@@ -400,6 +402,7 @@ public:
 	void expandCaptions(Buffer const * buf, bool switchcap = false);
 	void expandEnvironmentSeparators(BufferView const *, bool contextmenu = false);
 	void expandQuotes(BufferView const *);
+	void expandDocMatters(Buffer const *);
 	void expandZoomOptions(BufferView const *);
 	///
 	ItemList items_;
@@ -489,6 +492,7 @@ void MenuDefinition::read(Lexer & lex)
 		md_bookmarks,
 		md_charstyles,
 		md_custom,
+		md_docmatters,
 		md_endmenu,
 		md_exportformat,
 		md_exportformats,
@@ -536,6 +540,7 @@ void MenuDefinition::read(Lexer & lex)
 		{ "charstyles", md_charstyles },
 		{ "citestyles", md_citestyles },
 		{ "custom", md_custom },
+		{ "docmatters", md_docmatters },
 		{ "documents", md_documents },
 		{ "end", md_endmenu },
 		{ "environmentseparators", md_env_separators },
@@ -748,10 +753,13 @@ void MenuDefinition::read(Lexer & lex)
 		case md_textbreaksmodify:
 			add(MenuItem(MenuItem::TextBreaksModify));
 			break;
-		
 
 		case md_zoomoptions:
 			add(MenuItem(MenuItem::ZoomOptions));
+			break;
+
+		case md_docmatters:
+			add(MenuItem(MenuItem::DocMatters));
 			break;
 
 		case md_optsubmenu:
@@ -2010,6 +2018,20 @@ void MenuDefinition::expandCaptions(Buffer const * buf, bool switchcap)
 }
 
 
+void MenuDefinition::expandDocMatters(Buffer const * buf)
+{
+	if (!buf)
+		return;
+
+	DocumentClass const & dc = buf->params().documentClass();
+	for (auto const & m : dc.getMatters()) {
+		docstring const gui = m.menustring.empty() ? m.guiname : m.menustring;
+		add(MenuItem(MenuItem::Command, toqstr(translateIfPossible(gui)),
+			     FuncRequest(LFUN_MATTER, from_ascii(m.name))));
+	}
+}
+
+
 void MenuDefinition::expandZoomOptions(BufferView const * bv)
 {
 	if (!bv)
@@ -2692,6 +2714,10 @@ void Menus::Impl::expand(MenuDefinition const & frommenu,
 
 		case MenuItem::ZoomOptions:
 			tomenu.expandZoomOptions(bv);
+			break;
+
+		case MenuItem::DocMatters:
+			tomenu.expandDocMatters(buf);
 			break;
 
 		case MenuItem::Submenu: {
