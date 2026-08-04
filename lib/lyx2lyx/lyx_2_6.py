@@ -1667,6 +1667,30 @@ def revert_matters(document):
         document.body[beglay : beglay] = ert
         i = beglay + len(ert)
 
+
+def convert_svmatters(document):
+    """Convert \\frontmatter, \\mainmatter and \\backmatter style of SV class"""
+
+    if not document.textclass in [
+        "svmono",
+        "svmult"
+    ]:
+        return
+
+    for matter in ["Front Matter", "Main Matter", "Back Matter"]:
+        i = 0
+        while True:
+            i = find_token(document.body, "\\begin_layout %s" % matter, i)
+            if i == -1:
+                break
+            if matter == "Front Matter":
+                document.body[i : i + 1] = ["\\begin_layout Standard", "\\start_of_matter frontmatter"]
+            elif matter == "Main Matter":
+                document.body[i : i + 1] = ["\\begin_layout Standard", "\\start_of_matter mainmatter"]
+            elif matter == "Back Matter":
+                document.body[i : i + 1] = ["\\begin_layout Standard", "\\start_of_matter backmatter"]
+        
+
 ##
 # Conversion hub
 #
@@ -1686,7 +1710,7 @@ convert = [
     [654, []],
     [655, []],
     [656, []],
-    [657, []]
+    [657, [convert_svmatters]]
 ]
 
 
