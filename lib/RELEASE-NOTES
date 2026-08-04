@@ -47,6 +47,10 @@
   the current buffer at once, instead of waiting for each image to be
   scrolled into view.
 
+- matter <TYPE> inserts structural divisions such as \fronmatter,
+  \mainmatter or \backmatter if the class supports it. The <TYPE>
+  argument is the command name without backslash.
+
 - keymap-select <NAME>: turns on and selects a keyboard map by name
   (the base name of a .kmap file). If NAME is omitted, any manual
   selection is dropped and the configured default (or, if
@@ -78,6 +82,9 @@
 !!!The following preferences files have been removed from the tarball in 2.6:
 
 !!!The following metadata files have been added to the tarball in 2.6:
+
+* listinglanguages holds the definition of the programming languages supported
+  by the program listings inset.
 
 !!Changes with respect to external programs and libraries in 2.6:
 
