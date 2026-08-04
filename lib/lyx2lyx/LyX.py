@@ -191,7 +191,7 @@ def trim_eol_binary(line):
     if line[-1] != 10 and line[-1] != 13:
         # May happen for the last line of a document
         return line
-    if line[-2:-1] == 13:
+    if len(line) >= 2 and line[-2] == 13:
         return line[:-2]
     else:
         return line[:-1]
