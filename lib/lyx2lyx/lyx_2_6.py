@@ -1005,12 +1005,14 @@ def revert_numeric(document):
     the regex itself. Merges consecutive plain-content lines before
     matching, since Paragraph::write() soft-wraps long runs
     (column > 500) with a bare newline that isn't a real boundary."""
-    rtl = False
+    default_rtl = get_value(document.header, "\\language") in rtl_languages_numeric
+    rtl = default_rtl
     at_word_start = True
     i = 0
     while i < len(document.body):
         line = document.body[i]
         if line.startswith("\\begin_layout"):
+            rtl = default_rtl
             at_word_start = True
             i += 1
             continue
