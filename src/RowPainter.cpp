@@ -435,7 +435,7 @@ void RowPainter::paintFirst() const
 	// start of matter?
 	if (!par_.params().startOfMatter().empty()) {
 		if (!label.empty())
-			label += " & ";
+			label += _("[[appendix]] & [[matter]]");
 		// Matters are supported only by selected classes
 		string const matter = par_.params().startOfMatter();
 		if (pi_.base.bv->buffer().params().documentClass().hasMatter(matter))
