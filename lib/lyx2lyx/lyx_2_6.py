@@ -627,11 +627,21 @@ def revert_contextual_breaks(document):
             handled = False
             k = i - 1
             while True:
-                k = find_token_backwards(document.body, "\\begin_layout Frame", k)
+                kInit = k
+                poss_frame = -1
+                last_poss_frame = -1
+                # check for the nearest frame
+                for frame in ["Frame", "PlainFrame", "FragileFrame"]:
+                    poss_frame = find_token_backwards(document.body, "\\begin_layout %s" % frame, kInit)
+                    if poss_frame != -1:
+                        if poss_frame > last_poss_frame:
+                            k = poss_frame
+                            last_poss_frame = poss_frame
                 if k == -1:
                     break
                 l = find_end_of_sequence(document.body, k)
                 if l > i:
+                    # break is within frame (this includes nested paragraphs)
                     document.body[i : j + 1] = put_cmd_in_ert("\\framebreak{}")
                     i += 1
                     handled = True
