@@ -94,6 +94,16 @@ int InsetMathSplit::displayColSpace(col_type col) const
 }
 
 
+bool InsetMathSplit::useAlignedOverset() const
+{
+	docstring const base = support::suffixIs(name_, '*')
+		? name_.substr(0, name_.size() - 1) : name_;
+	return base == "align" || base == "alignat" || base == "xalignat"
+		|| base == "xxalignat" || base == "flalign"
+		|| base == "aligned" || base == "alignedat" || base == "split";
+}
+
+
 
 void InsetMathSplit::metrics(MetricsInfo & mi, Dimension & dim) const
 {

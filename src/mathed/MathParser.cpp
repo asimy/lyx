@@ -2074,8 +2074,16 @@ bool Parser::parse1(InsetMathGrid & grid, unsigned flags,
 				}
 
 				else if (l->inset == "underset" || l->inset == "overset") {
-					cell->push_back(createInsetMath(t.cs(), buf));
-					parse(cell->back().nucleus()->cell(1), FLAG_ITEM, mode);
+					MathAtom at = createInsetMath(t.cs(), buf);
+					parse(at.nucleus()->cell(1), FLAG_ITEM, mode);
+					// aligned-overset syntax: \overset{acc}&{base}
+					skipSpaces();
+					if (nextToken().cat() == catAlign) {
+						getToken();
+						if (addCol(grid, cellcol))
+							cell = &grid.cell(grid.index(cellrow, cellcol));
+					}
+					cell->push_back(at);
 					parse(cell->back().nucleus()->cell(0), FLAG_ITEM, mode);
 				}
 

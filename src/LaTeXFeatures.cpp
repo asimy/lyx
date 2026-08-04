@@ -1523,6 +1523,11 @@ string const LaTeXFeatures::getPackages() const
 	    params_.use_package("stackrel") != BufferParams::package_off)
 		packages << "\\usepackage{stackrel}\n";
 
+	// aligned-overset must be loaded after amsmath
+	if (mustProvide("aligned-overset") &&
+	    params_.use_package("aligned-overset") != BufferParams::package_off)
+		packages << "\\usepackage{aligned-overset}\n";
+
 	if (mustProvide("undertilde") &&
 		params_.use_package("undertilde") != BufferParams::package_off)
 		packages << "\\usepackage{undertilde}\n";

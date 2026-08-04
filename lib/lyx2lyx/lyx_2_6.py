@@ -43,7 +43,6 @@ from lyx2lyx_tools import (
 # Uncomment only what you need to import, please (parser_tools):
 #    check_token,
 #    count_pars_in_inset,
-#    del_complete_lines,
 #    del_value,
 #    find_complete_lines, 
 #    find_end_of,
@@ -52,6 +51,7 @@ from lyx2lyx_tools import (
 #    set_bool_value,
 #    is_in_inset
 from parser_tools import (
+    del_complete_lines,
     del_token,
     find_end_of_inset,
     find_end_of_layout,
@@ -1167,6 +1167,293 @@ def revert_lp_polyglossia(document):
         document.header[i] = "\\language_package auto"
 
 
+def convert_use_alignedoverset(document):
+    """insert use_package aligned-overset"""
+    i = find_token(document.header, "\\use_package")
+    if i == -1:
+        document.warning("Malformed LyX document: Can't find \\use_package.")
+        return
+    pkg = "aligned-overset"
+    # Try candidates from most specific (with \let aliases) to least (bare
+    # \usepackage), so a round-tripped block is always removed in full and
+    # no \let alias line is ever left orphaned behind a partial match.
+    candidates = [
+        alignedoverset_preamble_lines(True, True),
+        alignedoverset_preamble_lines(True, False),
+        alignedoverset_preamble_lines(False, True),
+        alignedoverset_preamble_lines(False, False),
+    ]
+    found = False
+    for cand in candidates:
+        if del_complete_lines(
+            document.preamble, ["% Added by lyx2lyx"] + cand
+        ) or del_complete_lines(document.preamble, cand):
+            found = True
+            break
+    document.header.insert(i + 1, "\\use_package " + pkg + " " + ("2" if found else "0"))
+
+
+alignedoverset_align_envs = {
+    "align", "alignat", "xalignat", "xxalignat", "flalign",
+    "aligned", "alignedat", "split",
+}
+
+
+def alignedoverset_read_command(s, pos):
+    """pos points right after a backslash: return (name, endpos)"""
+    m = re.match(r"[a-zA-Z]+", s[pos:])
+    if m:
+        return m.group(0), pos + len(m.group(0))
+    if pos < len(s):
+        return s[pos], pos + 1
+    return "", pos
+
+
+def alignedoverset_matching_brace(s, pos):
+    """s[pos] == '{': return index of the matching '}', or -1"""
+    depth = 0
+    j = pos
+    n = len(s)
+    while j < n:
+        c = s[j]
+        if c == "\\":
+            _, j = alignedoverset_read_command(s, j + 1)
+            continue
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return j
+        j += 1
+    return -1
+
+
+def rewrite_aligned_overset_text(text):
+    """Rewrite &\\overset{acc}{base} to \\lyxoverset{acc}&{base} (ditto
+    underset), for older LyX. Returns (newtext, used_overset,
+    used_underset, changed)."""
+    n = len(text)
+    out = []
+    i = 0
+    # One entry per currently-open \begin{...}, recording whether that
+    # specific environment is itself align-family. This lets a nested
+    # align-family environment (e.g. "aligned" inside "align") get its
+    # own & tabs rewritten independently of what it's nested in.
+    env_stack = []
+    brace_depth = 0
+    used_overset = False
+    used_underset = False
+    changed = False
+
+    while i < n:
+        c = text[i]
+        if c == "\\":
+            name, nexti = alignedoverset_read_command(text, i + 1)
+            if name in ("begin", "end"):
+                m = re.match(r"\{([a-zA-Z]+)(\*?)\}", text[nexti:])
+                if m:
+                    full = text[i:nexti] + text[nexti : nexti + m.end()]
+                    if name == "begin":
+                        env_stack.append(m.group(1) in alignedoverset_align_envs)
+                    elif env_stack:
+                        env_stack.pop()
+                    out.append(full)
+                    i = nexti + m.end()
+                    continue
+            out.append(text[i:nexti])
+            i = nexti
+            continue
+        if c == "{":
+            brace_depth += 1
+            out.append(c)
+            i += 1
+            continue
+        if c == "}":
+            brace_depth -= 1
+            out.append(c)
+            i += 1
+            continue
+        if c == "&" and brace_depth == 0 and env_stack and env_stack[-1]:
+            j = i + 1
+            while j < n and text[j] in " \t\n":
+                j += 1
+            m = re.match(r"\\(overset|underset)\{", text[j:])
+            if m:
+                cmd = m.group(1)
+                b1 = j + m.end() - 1
+                e1 = alignedoverset_matching_brace(text, b1)
+                if e1 != -1 and e1 + 1 < n and text[e1 + 1] == "{":
+                    b2 = e1 + 1
+                    e2 = alignedoverset_matching_brace(text, b2)
+                    if e2 != -1:
+                        acc = text[b1 + 1 : e1]
+                        base = text[b2 + 1 : e2]
+                        newcmd = "lyxoverset" if cmd == "overset" else "lyxunderset"
+                        if cmd == "overset":
+                            used_overset = True
+                        else:
+                            used_underset = True
+                        out.append("\\" + newcmd + "{" + acc + "}&{" + base + "}")
+                        i = e2 + 1
+                        changed = True
+                        continue
+            out.append(c)
+            i += 1
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out), used_overset, used_underset, changed
+
+
+def convert_aligned_overset_text(text):
+    """Inverse of rewrite_aligned_overset_text. Returns (newtext,
+    used_overset, used_underset)."""
+    n = len(text)
+    out = []
+    i = 0
+    used_overset = False
+    used_underset = False
+
+    while i < n:
+        c = text[i]
+        if c == "\\":
+            name, nexti = alignedoverset_read_command(text, i + 1)
+            if name in ("lyxoverset", "lyxunderset"):
+                b1 = nexti
+                if b1 < n and text[b1] == "{":
+                    e1 = alignedoverset_matching_brace(text, b1)
+                    k = e1 + 1
+                    while e1 != -1 and k < n and text[k] in " \t\n":
+                        k += 1
+                    if e1 != -1 and k < n and text[k] == "&":
+                        k += 1
+                        while k < n and text[k] in " \t\n":
+                            k += 1
+                        if k < n and text[k] == "{":
+                            b2 = k
+                            e2 = alignedoverset_matching_brace(text, b2)
+                            if e2 != -1:
+                                acc = text[b1 + 1 : e1]
+                                base = text[b2 + 1 : e2]
+                                newcmd = "overset" if name == "lyxoverset" else "underset"
+                                if name == "lyxoverset":
+                                    used_overset = True
+                                else:
+                                    used_underset = True
+                                out.append("&\\" + newcmd + "{" + acc + "}{" + base + "}")
+                                i = e2 + 1
+                                continue
+            out.append(text[i:nexti])
+            i = nexti
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out), used_overset, used_underset
+
+
+def alignedoverset_preamble_lines(used_overset, used_underset):
+    """The preamble lines revert_alignedoverset_body adds/
+    convert_alignedoverset_body removes, as a single group."""
+    lines = ["\\usepackage{aligned-overset}"]
+    if used_overset:
+        lines.append("\\let\\lyxoverset\\overset")
+    if used_underset:
+        lines.append("\\let\\lyxunderset\\underset")
+    return lines
+
+
+def convert_alignedoverset_body(document):
+    """Undo revert_alignedoverset_body: restore native \\overset/\\underset,
+    drop the \\let aliases. Only does so if the aligned-overset package is
+    set to auto or on; if it is off, \\lyxoverset/\\lyxunderset must stay as
+    is, since rewriting to native \\overset/\\underset without loading the
+    package would silently change the LaTeX output."""
+    pkg = "aligned-overset"
+    regexp = re.compile(r"(\\use_package\s+%s)" % pkg)
+    i = find_re(document.header, regexp, 0)
+    value = "1"  # default is auto
+    if i != -1:
+        value = get_value(document.header, "\\use_package", i).split()[1]
+    if value == "0":
+        return
+    used_overset = False
+    used_underset = False
+    i = 0
+    while True:
+        i = find_token(document.body, "\\begin_inset Formula", i)
+        if i == -1:
+            break
+        j = find_end_of_inset(document.body, i)
+        if j == -1:
+            document.warning(
+                "Malformed LyX document: Can't find end of Formula inset at line "
+                + str(i)
+            )
+            i += 1
+            continue
+        text = "\n".join(document.body[i:j])
+        newtext, uo, uu = convert_aligned_overset_text(text)
+        if uo or uu:
+            document.body[i:j] = newtext.split("\n")
+            j = i + len(newtext.split("\n"))
+            used_overset = used_overset or uo
+            used_underset = used_underset or uu
+        i = j
+    if used_overset or used_underset:
+        lines = alignedoverset_preamble_lines(used_overset, used_underset)
+        if not del_complete_lines(document.preamble, ["% Added by lyx2lyx"] + lines):
+            del_complete_lines(document.preamble, lines)
+
+
+def revert_alignedoverset_body(document):
+    """Make aligned-overset usages readable by an older LyX, preserving
+    LaTeX output via \\let aliases. Returns (used_overset, used_underset)."""
+    used_overset = False
+    used_underset = False
+    i = 0
+    while True:
+        i = find_token(document.body, "\\begin_inset Formula", i)
+        if i == -1:
+            break
+        j = find_end_of_inset(document.body, i)
+        if j == -1:
+            document.warning(
+                "Malformed LyX document: Can't find end of Formula inset at line "
+                + str(i)
+            )
+            i += 1
+            continue
+        text = "\n".join(document.body[i:j])
+        newtext, uo, uu, changed = rewrite_aligned_overset_text(text)
+        if changed:
+            document.body[i:j] = newtext.split("\n")
+            j = i + len(newtext.split("\n"))
+            used_overset = used_overset or uo
+            used_underset = used_underset or uu
+        i = j
+    if used_overset or used_underset:
+        add_to_preamble(document, alignedoverset_preamble_lines(used_overset, used_underset))
+    return used_overset, used_underset
+
+
+def revert_use_alignedoverset(document):
+    "remove use_package aligned-overset"
+    pkg = "aligned-overset"
+    regexp = re.compile(r"(\\use_package\s+%s)" % pkg)
+    i = find_re(document.header, regexp, 0)
+    value = "1"  # default is auto
+    if i != -1:
+        value = get_value(document.header, "\\use_package", i).split()[1]
+        del document.header[i]
+    # rewrite any actual uses so the effect survives in the older format
+    used_overset, used_underset = revert_alignedoverset_body(document)
+    # if the package was forced on but no actual use was found (and thus no
+    # preamble code added above), still load it explicitly
+    if value == "2" and not (used_overset or used_underset):
+        add_to_preamble(document, ["\\usepackage{" + pkg + "}"])
+
+
 def revert_specialfonts(document):
     """Revert language-/script-specific fonts to preamble code"""
 
@@ -1710,11 +1997,13 @@ convert = [
     [654, []],
     [655, []],
     [656, []],
-    [657, [convert_svmatters]]
+    [657, [convert_svmatters]],
+    [658, [convert_use_alignedoverset, convert_alignedoverset_body]]
 ]
 
 
 revert = [
+    [657, [revert_use_alignedoverset]],
     [656, [revert_matters]],
     [655, [revert_parfillskip]],
     [654, [revert_hex32colors]],

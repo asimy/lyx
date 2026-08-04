@@ -8777,6 +8777,104 @@ Modules
 \end_layout
 
 \begin_layout Subsection
+aligned-overset
+\end_layout
+
+\begin_layout Description
+Found:
+ 
+\begin_inset Info
+type  "package"
+arg   "aligned-overset"
+\end_inset
+
+
+\end_layout
+
+\begin_layout Description
+CTAN:
+ 
+\family typewriter
+macros/latex/contrib/aligned-overset/
+\end_layout
+
+\begin_layout Description
+Notes:
+ The package 
+\family sans
+aligned-overset
+\family default
+ lets the base of 
+\family sans
+
+\backslash
+overset
+\family default
+ or 
+\family sans
+
+\backslash
+underset
+\family default
+ serve as the alignment point in an 
+\family sans
+amsmath
+\family default
+ aligned-type environment,
+ instead of the whole overset/underset atom.
+ LyX loads it automatically when 
+\family sans
+
+\backslash
+overset
+\family default
+ or 
+\family sans
+
+\backslash
+underset
+\family default
+ is entered as the first item of a non-first cell in an 
+\family sans
+align
+\family default
+,
+ 
+\family sans
+alignat
+\family default
+,
+ 
+\family sans
+xalignat
+\family default
+,
+ 
+\family sans
+xxalignat
+\family default
+,
+ or 
+\family sans
+flalign
+\family default
+ environment;
+ the alignment tab that would otherwise precede the inset is then written inside the 
+\family sans
+
+\backslash
+overset
+\family default
+/
+\family sans
+
+\backslash
+underset
+\family default
+ call itself.
+\end_layout
+
+\begin_layout Subsection
 breakurl
 \end_layout
 

@@ -206,6 +206,9 @@ public:
 	virtual int border() const;
 	///
 	virtual bool handlesMulticolumn() const { return false; }
+	/// whether \overset/\underset leading a non-first cell of a row
+	/// should be rewritten as \overset{accent}&{base}
+	virtual bool useAlignedOverset() const { return false; }
 
 	///
 	void writeMath(TeXMathStream & os) const override;
@@ -240,6 +243,8 @@ protected:
 	int cellYOffset(BufferView const &, idx_type idx) const;
 	/// Width of cell, taking combined columns into account
 	int cellWidth(idx_type idx) const;
+	/// calculate shift needed for aligned-overset item
+	int alignedOversetDelta(BufferView const &, idx_type idx) const;
 	///
 	virtual int leftMargin() const { return 0; }
 	///

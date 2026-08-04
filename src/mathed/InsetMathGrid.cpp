@@ -48,6 +48,22 @@ using namespace lyx::support;
 
 namespace lyx {
 
+namespace {
+
+// If \p md leads with \overset or \underset, return that inset, else nullptr.
+InsetMath const * alignedOversetLead(MathData const & md)
+{
+	if (md.empty())
+		return nullptr;
+	InsetMath const * in = md[0].nucleus();
+	if (in && (in->lyxCode() == MATH_OVERSET_CODE || in->lyxCode() == MATH_UNDERSET_CODE))
+		return in;
+	return nullptr;
+}
+
+} // namespace
+
+
 static docstring verboseHLine(int n)
 {
 	docstring res;
@@ -442,7 +458,10 @@ void InsetMathGrid::metrics(MetricsInfo & mi, Dimension & dim) const
 		for (row_type row = 0; row < nrows(); ++row) {
 			idx_type const i = index(row, col);
 			if (cellinfo_[i].multi != CELL_PART_OF_MULTICOLUMN) {
-				int const w = cell(i).dimension(bv).wid;
+				int w = cell(i).dimension(bv).wid;
+				// aligned-overset use extra padding
+				if (col + 1 < ncols())
+					w += alignedOversetDelta(bv, index(row, col + 1));
 				col_type const cols = ncellcols(i);
 				if (cols > 1 && nrows() > 1) {
 					col_type last = col+cols-1;
@@ -905,6 +924,24 @@ void InsetMathGrid::swapCol(col_type col)
 }
 
 
+int InsetMathGrid::alignedOversetDelta(BufferView const & bv, idx_type idx) const
+{
+	if (!useAlignedOverset() || col(idx) == 0)
+		return 0;
+	if (cellinfo_[idx].multi == CELL_PART_OF_MULTICOLUMN)
+		return 0;
+	if (buffer().params().use_package("aligned-overset") == BufferParams::package_off)
+		return 0;
+	InsetMath const * lead = alignedOversetLead(cell(idx));
+	if (!lead)
+		return 0;
+	int const dim0 = lead->cell(0).dimension(bv).wid;
+	int const dim1 = lead->cell(1).dimension(bv).width();
+	int const boxwid = max(dim1, dim0) + 4;
+	return boxwid / 2 - dim0 / 2 + 2;
+}
+
+
 int InsetMathGrid::cellXOffset(BufferView const & bv, idx_type idx) const
 {
 	if (cellinfo_[idx].multi == CELL_PART_OF_MULTICOLUMN)
@@ -913,10 +950,22 @@ int InsetMathGrid::cellXOffset(BufferView const & bv, idx_type idx) const
 	int x = colinfo_[c].offset;
 	char align = displayColAlign(idx);
 	Dimension const & celldim = cell(idx).dimension(bv);
+	// A leading aligned-overset item is shifted left by its own overhang
+	int const own_delta = alignedOversetDelta(bv, idx);
+	if (own_delta > 0)
+		return x - own_delta;
+	// A cell immediately before one that leads with an aligned-overset
+	// item has extra width
+	int next_delta = 0;
+	if (col(idx) + 1 < ncols()) {
+		idx_type const nexti = index(row(idx), col(idx) + 1);
+		next_delta = alignedOversetDelta(bv, nexti);
+	}
+	int const w = celldim.wid + next_delta;
 	if (align == 'r' || align == 'R')
-		x += cellWidth(idx) - celldim.wid;
+		x += cellWidth(idx) - w;
 	if (align == 'c' || align == 'C')
-		x += (cellWidth(idx) - celldim.wid) / 2;
+		x += (cellWidth(idx) - w) / 2;
 	return x;
 }
 
@@ -1238,6 +1287,13 @@ void InsetMathGrid::validate(LaTeXFeatures & features) const
 			"border-left: thin solid black; vertical-align: middle; padding-left: 0.5ex;}\n"
 			"table.mathtable td {text-align: left; border: none;}");
 	}
+	if (useAlignedOverset() && features.runparams().isLaTeX()
+	    && features.bufferParams().use_package("aligned-overset") != BufferParams::package_off) {
+		for (row_type row = 0; row < nrows(); ++row)
+			for (col_type col = 1; col < ncols(); ++col)
+				if (alignedOversetLead(cell(index(row, col))))
+					features.require("aligned-overset");
+	}
 	InsetMathNest::validate(features);
 }
 
@@ -1258,6 +1314,8 @@ void InsetMathGrid::writeMath(TeXMathStream & os,
 	// is no longer necessary
 	bool const fragile = os.fragile()
 			&& !LaTeXFeatures::isAvailableAtLeastFrom("LaTeX", 2021, 06);
+	bool const use_aligned_overset = os.latex() && useAlignedOverset()
+			&& buffer().params().use_package("aligned-overset") != BufferParams::package_off;
 	for (row_type row = beg_row; row < end_row; ++row) {
 		os << verboseHLine(rowinfo_[row].lines);
 		// don't write & and empty cells at end of line,
@@ -1286,7 +1344,9 @@ void InsetMathGrid::writeMath(TeXMathStream & os,
 				continue;
 			}
 			Changer dummy = os.changeRowEntry(entry);
-			if (cellinfo_[idx].multi == CELL_BEGIN_OF_MULTICOLUMN) {
+			bool const multicol_begin =
+				cellinfo_[idx].multi == CELL_BEGIN_OF_MULTICOLUMN;
+			if (multicol_begin) {
 				size_t s = col + 1;
 				while (s < ncols() &&
 				       cellinfo_[index(row, s)].multi == CELL_PART_OF_MULTICOLUMN)
@@ -1296,12 +1356,34 @@ void InsetMathGrid::writeMath(TeXMathStream & os,
 				   << "}{" << cellinfo_[idx].align
 				   << "}{";
 			}
-			os << cell(idx);
+			// & \overset{acc}{base} -> \overset{acc}&{base} (aligned-overset)
+			InsetMath const * lead_overset =
+				(col > beg_col && !multicol_begin && use_aligned_overset)
+					? alignedOversetLead(cell(idx)) : nullptr;
+			if (lead_overset) {
+				os << (lead_overset->lyxCode() == MATH_OVERSET_CODE ?
+				       from_ascii("\\overset{") : from_ascii("\\underset{"))
+				   << lead_overset->cell(1) << "}&{" << lead_overset->cell(0) << '}';
+				for (size_t i = 1; i < cell(idx).size(); ++i)
+					os << cell(idx)[i];
+			} else {
+				os << cell(idx);
+			}
 			if (os.pendingBrace())
 				ModeSpecifier specifier(os, TEXT_MODE);
-			if (cellinfo_[idx].multi == CELL_BEGIN_OF_MULTICOLUMN)
+			if (multicol_begin)
 				os << '}';
-			os << eocString(col + nccols - 1, lastcol);
+			docstring const eoc = eocString(col + nccols - 1, lastcol);
+			bool suppress_eoc = false;
+			if (!eoc.empty() && col + nccols < end_col) {
+				idx_type const nextidx = index(row, col + nccols);
+				if (cellinfo_[nextidx].multi != CELL_BEGIN_OF_MULTICOLUMN &&
+				    use_aligned_overset &&
+				    alignedOversetLead(cell(nextidx)))
+					suppress_eoc = true;
+			}
+			if (!suppress_eoc)
+				os << eoc;
 			col += nccols;
 		}
 		eol(os, row, fragile, os.latex(), last_eoln);

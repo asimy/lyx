@@ -41,6 +41,8 @@ public:
 	///
 	void validate(LaTeXFeatures & features) const override;
 	///
+	bool useAlignedOverset() const override;
+	///
 	int defaultColSpace(col_type) override { return 0; }
 	///
 	int displayColSpace(col_type col) const override;

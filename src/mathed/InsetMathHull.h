@@ -110,6 +110,8 @@ public:
 
 	/// get type
 	HullType getType() const override;
+	///
+	bool useAlignedOverset() const override;
 	/// is mutation implemented for this type?
 	static bool isMutable(HullType type);
 	/// change type

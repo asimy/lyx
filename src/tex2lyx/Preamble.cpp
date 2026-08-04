@@ -1068,6 +1068,7 @@ Preamble::Preamble() : one_language(true), default_language("english"),
 	h_crossref_package        = "prettyref";
 	h_use_minted              = false;
 	h_use_xcolor_svgnames     = false;
+	h_use_packages["aligned-overset"] = "0";
 	h_use_packages["amsmath"]    = "1";
 	h_use_packages["amssymb"]    = "0";
 	h_use_packages["cancel"]     = "0";
@@ -2073,7 +2074,7 @@ void Preamble::handle_package(Parser &p, string const & name,
 		||	is_known(name, known_typewriter_font_packages) || is_known(name, known_math_font_packages))
 		;
 	//"On". See the enum Package in BufferParams.h if you thought that "2" should have been "42"
-	else if (name == "amsmath" || name == "amssymb" || name == "cancel" ||
+	else if (name == "aligned-overset" || name == "amsmath" || name == "amssymb" || name == "cancel" ||
 	         name == "esint" || name == "mhchem" || name == "mathdots" ||
 	         name == "mathtools" || name == "stackrel" ||
 		 name == "stmaryrd" || name == "undertilde") {

@@ -1163,6 +1163,21 @@ bool InsetMathHull::numberedType() const
 }
 
 
+bool InsetMathHull::useAlignedOverset() const
+{
+	switch (type_) {
+	case hullAlign:
+	case hullAlignAt:
+	case hullXAlignAt:
+	case hullXXAlignAt:
+	case hullFlAlign:
+		return true;
+	default:
+		return false;
+	}
+}
+
+
 void InsetMathHull::validate(LaTeXFeatures & features) const
 {
 	if (features.runparams().isLaTeX()) {

@@ -575,6 +575,9 @@ map<string, string> const & BufferParams::auto_packages()
 		static Mutex mutex;
 		Mutex::Locker locker(&mutex);
 		// adding a package here implies a file format change!
+		packages["aligned-overset"] =
+			N_("The LaTeX package aligned-overset is only used if \\overset or \\underset "
+			   "is used as the first item in a cell of an aligned math environment");
 		packages["amsmath"] =
 			N_("The LaTeX package amsmath is only used if AMS formula types or symbols from the AMS math toolbars are inserted into formulas");
 		packages["amssymb"] =

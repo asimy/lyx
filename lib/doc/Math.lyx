@@ -149,6 +149,9 @@
   }
   \DeclareUnicodeCharacter{212B}{\AA}
 \fi
+% Added by lyx2lyx
+\usepackage{aligned-overset}
+\let\lyxoverset\overset
 \end_preamble
 \options bibliography=totoc,index=totoc,BCOR7.5mm,titlepage,captions=tableheading
 \use_default_options false
@@ -261,6 +264,7 @@ logicalmkup
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 673085648 "ufogiel"
 \author 2090250301 "fcan"
 \end_header
 
@@ -32373,6 +32377,115 @@ Indented
 \end_inset
 
 pt space was inserted at the beginning of the first column.
+\change_inserted 673085648 1785840161
+
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted 673085648 1785840195
+Alignment Point Inside overset/underset
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 673085648 1785841460
+In an aligned environments,
+ if a cell starts with 
+\series bold
+
+\backslash
+overset
+\series default
+/
+\series bold
+
+\backslash
+underset
+\series default
+,
+ the alignment point sits at the edge of the whole overset/underset atom —
+ which is as wide as whichever of the base or the accent is wider.
+ If the accent (e.g.
+\begin_inset space \space{}
+\end_inset
+
+
+\series bold
+
+\backslash
+text{
+\series default
+Def
+\series bold
+}
+\series default
+) is wider than the base (e.g.
+\begin_inset space \space{}
+\end_inset
+
+=),
+ the visual alignment point ends up offset from where the reader expects it (the base),
+ which looks wrong when several rows are meant to line up on that base character.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 673085648 1785841464
+As of \SpecialChar LyX
+2.6 if 
+\series bold
+
+\backslash
+overset
+\series default
+/
+\series bold
+
+\backslash
+underset
+\series default
+ is used as the first item in a cell not in the first column (i.e.
+ right after a &) and 
+\family sans
+Document\SpecialChar menuseparator
+Settings\SpecialChar menuseparator
+Math Options\SpecialChar menuseparator
+aligned-overset
+\family default
+ is loaded then the format of the aligned-overset package will be used,
+ and e.g.
+\begin_inset space \space{}
+\end_inset
+
+
+\series bold
+&
+\backslash
+overset{
+\backslash
+text{Def}}{=}
+\series default
+ will be exported as 
+\series bold
+
+\backslash
+overset{
+\backslash
+text{Def}}&{=}
+\series default
+.
+\begin_inset Formula 
+\begin{align*}
+f(x)\lyxoverset{\text{Def}} & {=}x+x\\
+ & =2x
+\end{align*}
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
