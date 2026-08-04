@@ -181,6 +181,36 @@ def revert_xref_defs(document, prfx, form, counter, alias):
             )
 
 
+def split_respecting_groups(s):
+    """
+    Split a comma-separated string on top-level commas only,
+    ignoring commas that are inside a group
+    ("a, {b, c}, d" => ['a', '{b, c}', 'd']).
+    Also strips whitespace from each resulting item.
+    """
+    items = []
+    depth = 0
+    current = []
+
+    for char in s:
+        if char == '{':
+            depth += 1
+            current.append(char)
+        elif char == '}':
+            depth -= 1
+            current.append(char)
+        elif char == ',' and depth == 0:
+            items.append(''.join(current).strip())
+            current = []
+        else:
+            current.append(char)
+
+    # add the last item
+    if current:
+        items.append(''.join(current).strip())
+
+    return items
+
 
 ###############################################################################
 ###
@@ -1526,7 +1556,7 @@ def revert_mintedlangs(document):
         if k == -1:
             continue
         lp = get_quoted_value(document.body, "lstparams", k)
-        lps = lp.split(",")
+        lps = split_respecting_groups(lp)
         lps_res = []
         for l in lps:
             if "language=" in l:
