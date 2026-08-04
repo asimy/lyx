@@ -1644,25 +1644,28 @@ def revert_parfillskip(document):
 def revert_matters(document):
     """Revert \\frontmatter, \\mainmatter and \\backmatter to ERT"""
 
-    for matter in ["front", "main", "back"]:
-        i = 0
-        while True:
-            i = find_token(document.body, "\\start_of_matter " + matter, i)
-            if i == -1:
-                break
-            
-            # Add ERT
-            lay = get_containing_layout(document.body, i)
-            if lay == False:
-                document.warning("Matter has no layout!")
-                i += 1
-                continue
-            
-            beglay = lay[1]
+    i = 0
+    while True:
+        i = find_token(document.body, "\\start_of_matter ", i)
+        if i == -1:
+            break
+        matter = get_value(document.body, "\\start_of_matter", i)
+        if matter == "":
             del document.body[i] 
-            ert = put_cmd_in_ert(["\\" + matter + "matter"], as_paragraph=True)
-            document.body[beglay : beglay] = ert
-            i = beglay + len(ert)
+            break
+        
+        # Add ERT
+        lay = get_containing_layout(document.body, i)
+        if lay == False:
+            document.warning("Matter has no layout!")
+            i += 1
+            continue
+          
+        beglay = lay[1]
+        del document.body[i]
+        ert = put_cmd_in_ert(["\\" + matter], as_paragraph=True)
+        document.body[beglay : beglay] = ert
+        i = beglay + len(ert)
 
 ##
 # Conversion hub

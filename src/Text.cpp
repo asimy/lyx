@@ -4144,13 +4144,13 @@ void Text::dispatch(Cursor & cur, FuncRequest & cmd)
 		Paragraph & par = cur.paragraph();
 		docstring const & arg = cmd.argument();
 		Matter start = MATTER_NONE;
-		if (arg == "front") {
+		if (arg == "frontmatter") {
 			start = par.params().startOfMatter() == MATTER_FRONT
 						   ? MATTER_NONE : MATTER_FRONT;
-		} else if (arg == "main") {
+		} else if (arg == "mainmatter") {
 			start = par.params().startOfMatter() == MATTER_MAIN
 						   ? MATTER_NONE : MATTER_MAIN;
-		} else if (arg == "back") {
+		} else if (arg == "backmatter") {
 			start = par.params().startOfMatter() == MATTER_BACK
 						   ? MATTER_NONE : MATTER_BACK;
 		}
@@ -6430,11 +6430,11 @@ bool Text::getStatus(Cursor & cur, FuncRequest const & cmd,
 		// FIXME We really should not allow this to be put, e.g.,
 		// in a footnote, or in ERT. But it would make sense in a
 		// branch, so I'm not sure what to do.
-		if (cmd.argument() == "front")
+		if (cmd.argument() == "frontmatter")
 			status.setOnOff(cur.paragraph().params().startOfMatter() == MATTER_FRONT);
-		else if (cmd.argument() == "main")
+		else if (cmd.argument() == "mainmatter")
 			status.setOnOff(cur.paragraph().params().startOfMatter() == MATTER_MAIN);
-		else if (cmd.argument() == "back")
+		else if (cmd.argument() == "backmatter")
 			status.setOnOff(cur.paragraph().params().startOfMatter() == MATTER_BACK);
 		else
 			enable = false;

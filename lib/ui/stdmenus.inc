@@ -594,9 +594,9 @@ Menuset
 	End
 
 	Menu "matter"
-		OptItem "Front Matter|F" "matter front"
-		OptItem "Main Matter|M" "matter main"
-		OptItem "Back Matter|B" "matter back"
+		OptItem "Front Matter|F" "matter frontmatter"
+		OptItem "Main Matter|M" "matter mainmatter"
+		OptItem "Back Matter|B" "matter backmatter"
 	End
 
 #

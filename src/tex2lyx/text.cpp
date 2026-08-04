@@ -3945,63 +3945,15 @@ void parse_text(Parser & p, ostream & os, unsigned flags, bool outer,
 			continue;
 		}
 
-		if (t.cs() == "frontmatter") {
-			context.add_par_extra_stuff("\\start_of_matter front\n");
+		if (t.cs() == "frontmatter" || t.cs() == "mainmatter" || t.cs() == "backmatter") {
+			context.add_par_extra_stuff("\\start_of_matter " + t.cs() + "\n");
 			// We need to start a new paragraph. Otherwise the
-			// frontmatter in 'bla\frontmatter\chapter{' would start
+			// switch in 'bla\<type>matter\chapter{' would start
 			// too late.
 			context.new_paragraph(os);
 			// We need to make sure that the paragraph is
 			// generated even if it is empty. Otherwise the
-			// frontmatter in '\par\frontmatter\par\chapter{' would
-			// start too late.
-			context.check_layout(os);
-			// FIXME: This is a hack to prevent paragraph
-			// deletion if it is empty. Handle this better!
-			output_comment(p, os,
-				"dummy comment inserted by tex2lyx to "
-				"ensure that this paragraph is not empty",
-				context);
-			// Both measures above may generate an additional
-			// empty paragraph, but that does not hurt, because
-			// whitespace does not matter here.
-			eat_whitespace(p, os, context, true);
-			continue;
-		}
-
-		if (t.cs() == "mainmatter") {
-			context.add_par_extra_stuff("\\start_of_matter main\n");
-			// We need to start a new paragraph. Otherwise the
-			// mainmatter in 'bla\mainmatter\chapter{' would start
-			// too late.
-			context.new_paragraph(os);
-			// We need to make sure that the paragraph is
-			// generated even if it is empty. Otherwise the
-			// mainmatter in '\par\mainmatter\par\chapter{' would
-			// start too late.
-			context.check_layout(os);
-			// FIXME: This is a hack to prevent paragraph
-			// deletion if it is empty. Handle this better!
-			output_comment(p, os,
-				"dummy comment inserted by tex2lyx to "
-				"ensure that this paragraph is not empty",
-				context);
-			// Both measures above may generate an additional
-			// empty paragraph, but that does not hurt, because
-			// whitespace does not matter here.
-			eat_whitespace(p, os, context, true);
-			continue;
-		}
-
-		if (t.cs() == "backmatter") {
-			context.add_par_extra_stuff("\\start_of_matter back\n");
-			// We need to start a new paragraph. Otherwise the
-			// mainmatter in 'bla\mainmatter\chapter{' would start
-			// too late.
-			context.new_paragraph(os);
-			// We need to make sure that the paragraph is
-			// generated even if it is empty. Otherwise the
-			// mainmatter in '\par\mainmatter\par\chapter{' would
+			// switch in '\par\<type>matter\par\chapter{' would
 			// start too late.
 			context.check_layout(os);
 			// FIXME: This is a hack to prevent paragraph

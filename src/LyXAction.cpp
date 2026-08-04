@@ -302,7 +302,7 @@ void LyXAction::init()
  * \var lyx::FuncCode lyx::LFUN_MATTER
  * \li Action: Start (or unstart) matter on the given cursor position.
  * \li Syntax: matter <type>
- * \li Params: <type>: front, main, back.
+ * \li Params: <type>: frontmatter, mainmatter, backmatter.
  * \li Origin: daniel/spitz, 3 Aug 2026
  * \endvar
  */

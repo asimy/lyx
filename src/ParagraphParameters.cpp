@@ -235,11 +235,11 @@ void ParagraphParameters::read(Lexer & lex, bool merge)
 		} else if (token == "\\start_of_matter") {
 			lex.next();
 			string const tmp = rtrim(lex.getString());
-			if (tmp == "front")
+			if (tmp == "frontmatter")
 				startOfMatter(MATTER_FRONT);
-			else if (tmp == "main")
+			else if (tmp == "mainmatter")
 				startOfMatter(MATTER_MAIN);
-			else if (tmp == "back")
+			else if (tmp == "backmatter")
 				startOfMatter(MATTER_BACK);
 		} else if (token == "\\paragraph_spacing") {
 			lex.next();
@@ -307,11 +307,11 @@ void ParagraphParameters::write(ostream & os) const
 	if (startOfMatter() != MATTER_NONE) {
 		string tmp;
 		if (startOfMatter() == MATTER_FRONT)
-			tmp = "front";
+			tmp = "frontmatter";
 		else if (startOfMatter() == MATTER_MAIN)
-			tmp = "main";
+			tmp = "mainmatter";
 		else if (startOfMatter() == MATTER_BACK)
-			tmp = "back";
+			tmp = "backmatter";
 		os << "\\start_of_matter " << tmp << "\n";
 	}
 
