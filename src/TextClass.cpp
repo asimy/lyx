@@ -1078,6 +1078,8 @@ void TextClass::readMatter(Lexer & lexrc)
 		///
 		MATTER_MENU_STRING,
 		///
+		MATTER_SUBMENU,
+		///
 		MATTER_USE_COUNTERS,
 		///
 		MATTER_END
@@ -1087,6 +1089,7 @@ void TextClass::readMatter(Lexer & lexrc)
 		{ "endmatter",  MATTER_END },
 		{ "guiname",  MATTER_GUI_NAME },
 		{ "menustring", MATTER_MENU_STRING },
+		{ "submenu", MATTER_SUBMENU },
 		{ "usecounters", MATTER_USE_COUNTERS }
 	};
 
@@ -1113,6 +1116,10 @@ void TextClass::readMatter(Lexer & lexrc)
 		case MATTER_MENU_STRING:
 			lexrc.next();
 			matter.menustring = rtrim(lexrc.getDocString());
+			break;
+		case MATTER_SUBMENU:
+			lexrc.next();
+			matter.submenu = rtrim(lexrc.getDocString());
 			break;
 		case MATTER_USE_COUNTERS:
 			lexrc.next();

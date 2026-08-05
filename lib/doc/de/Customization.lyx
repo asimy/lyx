@@ -9261,7 +9261,7 @@ GuiName
 \end_inset
 
  Der Name,
- der im Arbeitsbereich angezeigt wird
+ der im Arbeitsbereich angezeigt wird.
 \end_layout
 
 \begin_layout Description
@@ -9280,7 +9280,26 @@ MenuString
 
  Die Zeichenklette,
  die im Menü erscheint (inkl.
- Tastenkürzel)
+ Tastenkürzel).
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+SubMenu
+\begin_inset space ~
+\end_inset
+
+<string>
+\end_layout
+
+\end_inset
+
+ Verschiebt die Funktion in ein Untermenü mit der angegebenen Bezeichnung.
+ Verwenden Sie dies,
+ wenn die Klasse viele Varianten von Strukturierungsbefehlen bietet.
 \end_layout
 
 \begin_layout Description

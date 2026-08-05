@@ -43,110 +43,137 @@ DocBookRoot		book
 
 Matter frontmatter
 	GuiName "Front Matter"
-	MenuString "Front Matter|F"
+	SubMenu "Front Matter|F"
+	MenuString "Default|D"
 EndMatter
 
 Matter frontmatter*
 	GuiName "Front Matter (Continuous Pagination)"
-	MenuString "Front Matter (Continuous Pagination)|r"
+	SubMenu "Front Matter|F"
+	MenuString "Continuous Pagination|C"
 EndMatter
 
 Matter frontmatter[arabic]
 	GuiName "Front Matter (Arabic Pagination)"
-	MenuString "Front Matter (Arabic Pagination)|o"
+	SubMenu "Front Matter|F"
+	MenuString "Arabic Pagination|A"
 EndMatter
 
 Matter frontmatter[roman]
 	GuiName "Front Matter (Lowercase Roman Pagination)"
-	MenuString "Front Matter (Lowercase Roman Pagination)|n"
+	SubMenu "Front Matter|F"
+	MenuString "Lowercase Roman Pagination|o"
 EndMatter
 
 Matter frontmatter[Roman]
 	GuiName "Front Matter (Uppercase Roman Pagination)"
-	MenuString "Front Matter (Uppercase Roman Pagination)|t"
+	SubMenu "Front Matter|F"
+	MenuString "Uppercase Roman Pagination|R"
 EndMatter
 
 Matter frontmatter[alph]
 	GuiName "Front Matter (Lowercase Alphabetic Pagination)"
-	MenuString "Front Matter (Lowercase Alphabetic Pagination)|L"
+	SubMenu "Front Matter|F"
+	MenuString "Lowercase Alphabetic Pagination|p"
 EndMatter
 
 Matter frontmatter[Alph]
 	GuiName "Front Matter (Uppercase Alphabetic Pagination)"
-	MenuString "Front Matter (Uppercase Alphabetic Pagination)|U"
+	SubMenu "Front Matter|F"
+	MenuString "Uppercase Alphabetic Pagination|b"
 EndMatter
 
 Matter mainmatter
 	GuiName "Main Matter"
-	MenuString "Main Matter|M"
+	SubMenu "Main Matter|M"
+	MenuString "Default|D"
 	UseCounters 1
 EndMatter
 
 Matter mainmatter*
 	GuiName "Main Matter (Continuous Pagination)"
-	MenuString "Main Matter (Continuous Pagination)|a"
+	SubMenu "Main Matter|M"
+	MenuString "Continuous Pagination|C"
 	UseCounters 1
 EndMatter
 
 Matter frontmatter[arabic]
 	GuiName "Main Matter (Arabic Pagination)"
-	MenuString "Main Matter (Arabic Pagination)|i"
+	SubMenu "Main Matter|M"
+	MenuString "Arabic Pagination|A"
 	UseCounters 1
 EndMatter
 
 Matter mainmatter[roman]
 	GuiName "Main Matter (Lowercase Roman Pagination)"
-	MenuString "Main Matter (Lowercase Roman Pagination)|w"
+	SubMenu "Main Matter|M"
+	MenuString "Lowercase Roman Pagination|o"
 	UseCounters 1
 EndMatter
 
 Matter mainmatter[Roman]
 	GuiName "Main Matter (Uppercase Roman Pagination)"
-	MenuString "Main Matter (Uppercase Roman Pagination)|c"
+	SubMenu "Main Matter|M"
+	MenuString "Uppercase Roman Pagination|R"
 	UseCounters 1
 EndMatter
 
 Matter mainmatter[alph]
 	GuiName "Main Matter (Lowercase Alphabetic Pagination)"
-	MenuString "Main Matter (Lowercase Alphabetic Pagination)|s"
+	SubMenu "Main Matter|M"
+	MenuString "Lowercase Alphabetic Pagination|p"
 	UseCounters 1
 EndMatter
 
 Matter mainmatter[Alph]
 	GuiName "Main Matter (Uppercase Alphabetic Pagination)"
-	MenuString "Main Matter (Uppercase Alphabetic Pagination)|p"
+	SubMenu "Main Matter|M"
+	MenuString "Uppercase Alphabetic Pagination|b"
 	UseCounters 1
 EndMatter
 
 Matter backmatter
 	GuiName "Back Matter"
-	MenuString "Back Matter|B"
+	SubMenu "Back Matter|B"
+	MenuString "Default|D"
+EndMatter
+
+Matter backmatter*
+	GuiName "Back Matter (Continuous Pagination)"
+	SubMenu "Back Matter|B"
+	MenuString "Continuous Pagination|C"
 EndMatter
 
 Matter backmatter[arabic]
 	GuiName "Back Matter (Arabic Pagination)"
-	MenuString "Back Matter (Arabic Pagination)|k"
+	SubMenu "Back Matter|B"
+	MenuString "Arabic Pagination|A"
 EndMatter
 
 Matter backmatter[roman]
 	GuiName "Back Matter (Lowercase Roman Pagination)"
-	MenuString "Back Matter (Lowercase Roman Pagination)|e"
+	SubMenu "Back Matter|B"
+	MenuString "Lowercase Roman Pagination|o"
 EndMatter
 
 Matter backmatter[Roman]
 	GuiName "Back Matter (Uppercase Roman Pagination)"
-	MenuString "Back Matter (Uppercase Roman Pagination)|g"
+	SubMenu "Back Matter|B"
+	MenuString "Uppercase Roman Pagination|R"
 EndMatter
 
 Matter backmatter[alph]
 	GuiName "Back Matter (Lowercase Alphabetic Pagination)"
-	MenuString "Back Matter (Lowercase Alphabetic Pagination)|h"
+	SubMenu "Back Matter|B"
+	MenuString "Lowercase Alphabetic Pagination|p"
 EndMatter
 
 Matter backmatter[Alph]
 	GuiName "Back Matter (Uppercase Alphabetic Pagination)"
-	MenuString "Back Matter (Uppercase Alphabetic Pagination)"
+	SubMenu "Back Matter|B"
+	MenuString "Uppercase Alphabetic Pagination|b"
 EndMatter
+
 
 # There is no abstract environment in scrbook.cls
 NoStyle Abstract

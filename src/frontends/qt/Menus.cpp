@@ -2024,10 +2024,36 @@ void MenuDefinition::expandDocMatters(Buffer const * buf)
 		return;
 
 	DocumentClass const & dc = buf->params().documentClass();
+	vector<MenuDefinition> submenus;
 	for (auto const & m : dc.getMatters()) {
 		docstring const gui = m.menustring.empty() ? m.guiname : m.menustring;
-		add(MenuItem(MenuItem::Command, toqstr(translateIfPossible(gui)),
-			     FuncRequest(LFUN_MATTER, from_ascii(m.name))));
+		if (m.submenu.empty())
+			add(MenuItem(MenuItem::Command, toqstr(translateIfPossible(gui)),
+				     FuncRequest(LFUN_MATTER, from_ascii(m.name))));
+		else {
+			QString sname = toqstr(m.submenu);
+			bool have_submenu = false;
+			for (auto & sm : submenus) {
+				if (sm.name() == sname) {
+					sm.add(MenuItem(MenuItem::Command, toqstr(translateIfPossible(gui)),
+						       FuncRequest(LFUN_MATTER, from_ascii(m.name))));
+					have_submenu = true;
+					break;
+				}
+			}
+			if (!have_submenu) {
+				MenuDefinition md(sname);
+				md.add(MenuItem(MenuItem::Command, toqstr(translateIfPossible(gui)),
+						FuncRequest(LFUN_MATTER, from_ascii(m.name))));
+				submenus.push_back(md);
+			}
+		}
+	}
+	// append submenus
+	for (auto const & sm : submenus) {
+		MenuItem item(MenuItem::Submenu, qt_(sm.name()));
+		item.setSubmenu(sm);
+		add(item);
 	}
 }
 

@@ -10664,6 +10664,8 @@ status collapsed
 
 \change_inserted -712698321 1785853142
 Matter
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -10676,6 +10678,8 @@ status collapsed
 
 \change_inserted -712698321 1785853156
 string
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -10690,6 +10694,8 @@ status collapsed
 
 \backslash
 frontmatter
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -10705,6 +10711,8 @@ status collapsed
 
 \backslash
 mainmatter
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -10720,6 +10728,8 @@ status collapsed
 
 \backslash
 backmatter
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -10734,6 +10744,8 @@ status collapsed
 
 \change_inserted -712698321 1785853205
 EndMatter
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -10747,7 +10759,7 @@ EndMatter
 \begin_deeper
 \begin_layout Description
 
-\change_inserted -712698321 1785853319
+\change_inserted -712698321 1785905337
 \begin_inset Flex Code
 status open
 
@@ -10765,12 +10777,12 @@ GuiName
 
 \end_inset
 
- The name as shown in the workarea
+ The name as shown in the workarea.
 \end_layout
 
 \begin_layout Description
 
-\change_inserted -712698321 1785853381
+\change_inserted -712698321 1785905336
 \begin_inset Flex Code
 status collapsed
 
@@ -10788,7 +10800,29 @@ MenuString
 
 \end_inset
 
- The string shown in the menu including accelerators
+ The string shown in the menu including accelerators.
+\end_layout
+
+\begin_layout Description
+
+\change_inserted -712698321 1785905491
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1785905234
+SubMenu
+\begin_inset space ~
+\end_inset
+
+<string>
+\end_layout
+
+\end_inset
+
+ Put the function in a submenu with the given label.
+ Use this if you have many variants of a matter.
 \end_layout
 
 \begin_layout Description
@@ -10814,6 +10848,8 @@ status collapsed
 
 \emph on
 0
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -10830,6 +10866,8 @@ status collapsed
 
 \change_inserted -712698321 1785853402
 1
+\change_unchanged
+
 \end_layout
 
 \end_inset

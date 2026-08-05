@@ -218,6 +218,8 @@ public:
 		///
 		docstring menustring;
 		///
+		docstring submenu;
+		///
 		bool use_counters;
 	};
 	/// Does this class provide \forntmatter, \mainmatter, and \backmatter?

@@ -42,29 +42,34 @@ End
 
 Matter frontmatter
 	GuiName "Front Matter"
-	MenuString "Front Matter|F"
+	SubMenu "Front Matter|F"
+	MenuString "Default|D"
 EndMatter
 
 Matter frontmatter*
 	GuiName "Front Matter (Continuous Pagination)"
-	MenuString "Front Matter (Continuous Pagination)|r"
+	SubMenu "Front Matter|F"
+	MenuString "Continuous Pagination|C"
 EndMatter
 
 Matter mainmatter
 	GuiName "Main Matter"
-	MenuString "Main Matter|M"
+	SubMenu "Main Matter|M"
+	MenuString "Default|D"
 	UseCounters 1
 EndMatter
 
 Matter mainmatter*
 	GuiName "Main Matter (Continuous Pagination)"
-	MenuString "Main Matter (Continuous Pagination)|a"
+	SubMenu "Main Matter|M"
+	MenuString "Continuous Pagination|C"
 	UseCounters 1
 EndMatter
 
 Matter backmatter
 	GuiName "Back Matter"
-	MenuString "Back Matter|B"
+	SubMenu "Back Matter|B"
+	MenuString "Default|D"
 EndMatter
 
 
