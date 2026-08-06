@@ -293,7 +293,7 @@ export/export/latex/languages/uk-babel-date-missing-chars-with-ascii_pdf5_texF
 
 # Putting the following as the first line of the LaTeX file is a workaround:
 # \RequirePackage[2020-02-02]{latexrelease}
-export/templates/Articles/Journal_of_the_Acoustical_Society_of_America_%28JASA%29.*(dvi|pdf|lyx22|lyx23|lyx24).*
+export/templates/Articles/Journal_of_the_Acoustical_Society_of_America_%28JASA%29.*(dvi|pdf|lyx22|lyx23|lyx24|lyx25).*
 
 # It is not high priority to look into the underlying cause of these two
 # failures since TeX fonts are not commonly used with LuaTeX and the ectaart
@@ -322,7 +322,7 @@ export/export/latex/languages/supported-languages_polyglossia-XeTeX_pdf4_systemF
 
 # https://github.com/texjporg/platex/issues/107
 # There is a fix but it has not been released yet.
-export/examples/ja/Modules/Linguistics_lyx(22|23|24)
+export/examples/ja/Modules/Linguistics_lyx(22|23|24|25)
 export/examples/ja/Modules/Linguistics_(dvi|pdf|pdf3)$
 export/export/latex/inputenc-utf8-platex_pdf3?
 #
