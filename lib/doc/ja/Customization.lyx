@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 642
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 658
 \begin_document
 \begin_header
 \save_transient_properties false
@@ -129,6 +129,7 @@ End
 \pdf_quoted_options "driverfallback=dvipdfmx, linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue,pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
 \papersize default
 \use_geometry false
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -167,12 +168,13 @@ End
 \end_branch
 \index 索引
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \secnumdepth 3
 \tocdepth 3
 \paragraph_separation indent
 \paragraph_indentation default
+\parfillskip "default" ""
 \is_math_indent 1
 \math_indentation default
 \math_numbering_side default
@@ -209,7 +211,7 @@ End
 \SpecialChar LyX
 開発チーム
 \begin_inset Foot
-status collapsed
+status open
 
 \begin_layout Plain Layout
 \noindent
@@ -238,7 +240,7 @@ literal "false"
 \begin_inset Newline newline
 \end_inset
 
-第2.4.x版
+第2.5.x版
 \end_layout
 
 \begin_layout Standard
@@ -8895,6 +8897,42 @@ nolink "false"
 status collapsed
 
 \begin_layout Plain Layout
+Color
+\end_layout
+
+\end_inset
+
+ テキストクラスまたはモジュールに固有の色彩を追加で定義します．
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+EndColor
+\end_layout
+
+\end_inset
+
+で終えなくてはなりません．詳細については，
+
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "subsec:色彩の説明"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+を参照してください．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
 CiteFramework
 \end_layout
 
@@ -9069,6 +9107,82 @@ nolink "false"
 \end_inset
 
 節を参照してください．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+CrossrefNeedDef
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+cleveref
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+prettyref
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+refstyle
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+zref
+\end_layout
+
+\end_inset
+
+] （指定したパッケージの）整形された参照の定義を生成する必要があるか否か（パッケージはコンマ区切りで複数指定できます）．パッケージがこのレイアウトに関連して\SpecialChar LaTeX
+コマンド（もしくはカウンタ）をサポートしていないときに使用してください．公式なレイアウトファイルに対してこれを追加した場合には，
+ファイルフォーマットの変更を宣言する必要があります（モデルについては，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+lyx_2_6.py
+\end_layout
+
+\end_inset
+
+中の
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+revert_ling_xrefs
+\end_layout
+
+\end_inset
+
+メソッドを参照してください）．
 \end_layout
 
 \begin_layout Description
@@ -9748,6 +9862,169 @@ MMMMM
 status collapsed
 
 \begin_layout Plain Layout
+Matter
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+frontmatter
+\end_layout
+
+\end_inset
+
+・
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+mainmatter
+\end_layout
+
+\end_inset
+
+・
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+backmatter
+\end_layout
+
+\end_inset
+
+のような文書区切りを，
+クラスがサポートしている場合に定義します．この定義は，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+EndMatter
+\end_layout
+
+\end_inset
+
+で終わらなくてはなりません．（\SpecialChar LaTeX
+コマンドのオプションを保持しつつバックスラッシュを削除した）文字列の次に，
+以下の定義が続きます．
+\end_layout
+
+\begin_deeper
+\begin_layout Description
+\begin_inset Flex Code
+status open
+
+\begin_layout Plain Layout
+GuiName
+\begin_inset space ~
+\end_inset
+
+<文字列>
+\end_layout
+
+\end_inset
+
+ 作業領域に表示される名称．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status open
+
+\begin_layout Plain Layout
+MenuString
+\begin_inset space ~
+\end_inset
+
+<文字列>
+\end_layout
+
+\end_inset
+
+ メニューに表示される文字列（アクセラレータを含む）．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status open
+
+\begin_layout Plain Layout
+SubMenu
+\begin_inset space ~
+\end_inset
+
+<文字列>
+\end_layout
+
+\end_inset
+
+ 指定したラベルのサブメニューに関数を置きます．matterの派生が複数ある場合，
+これを使用してください．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status open
+
+\begin_layout Plain Layout
+UseCounters
+\begin_inset space ~
+\end_inset
+
+[
+\emph on
+0
+\emph default
+,1]
+\end_layout
+
+\end_inset
+
+ この区切り内で節カウンタが有効かどうかを指定します．
+\end_layout
+
+\begin_layout Standard
+book派生のクラスにおける標準的な区切りの定義については，
+ファイル
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+stdmatters.inc
+\end_layout
+
+\end_inset
+
+を参照してください．
+\end_layout
+
+\end_deeper
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
 MaxCiteNames
 \end_layout
 
@@ -9777,6 +10054,41 @@ nolink "false"
 \end_inset
 
 節参照）．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+MaxLaTeXVersion
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+yyyy/mm/dd
+\end_layout
+
+\end_inset
+
+] このテキストクラスが動作する最新の\SpecialChar LaTeX2e
+リリースのリリース日を必要ならば指定します．これは，
+当該リリースをエミュレートするのに
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+latexrelease
+\end_layout
+
+\end_inset
+
+パッケージを用います．
 \end_layout
 
 \begin_layout Description
@@ -10691,6 +11003,43 @@ status collapsed
 status collapsed
 
 \begin_layout Plain Layout
+SpecialChar
+\end_layout
+
+\end_inset
+
+ 新しい特殊文字を定義します．詳細については
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "subsec:特殊文字"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+を参照してください．
+\lang japanese
+「
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+End
+\end_layout
+
+\end_inset
+
+」で閉じる必要があります．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
 Style
 \end_layout
 
@@ -11363,6 +11712,185 @@ parskip
 status collapsed
 
 \begin_layout Plain Layout
+ParfillskipNone
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] このクラスが，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+parfillskip
+\end_layout
+
+\end_inset
+
+をゼロにするオプションを持っていればここに指定してください（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+parfullskip=none
+\end_layout
+
+\end_inset
+
+）．これは
+\emph on
+parskip
+\emph default
+パッケージを使わないでオプションを出力します．オプションが（KOMAクラスのように）parskipオプションと結合される場合，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+$$PSOPT
+\end_layout
+
+\end_inset
+
+プレースホルダを使用することができます（たとえば，
+KOMAで
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+$$PSOPT-
+\end_layout
+
+\end_inset
+
+を使うと
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+ParskipFull parskip=full
+\end_layout
+
+\end_inset
+
+と一緒に
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+parskip=full-
+\end_layout
+
+\end_inset
+
+を出力します）．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+ParfillskipQuarter
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+ParfillskipNone
+\end_layout
+
+\end_inset
+
+と類似ですが，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+parfillskip
+\end_layout
+
+\end_inset
+
+を行の４分の１にします．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+ParfillskipThird
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+ParfillskipNone
+\end_layout
+
+\end_inset
+
+と類似ですが，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+parfillskip
+\end_layout
+
+\end_inset
+
+を行の３分の１にします．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
 Other
 \end_layout
 
@@ -11705,6 +12233,58 @@ status collapsed
 次の段落とを分離する垂直空白．次の段落が別のレイアウト型である場合，
 分離幅は足し上げられるのではなく，
 最大値がとられます．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+BreakCommand
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+<コマンド>
+\end_layout
+
+\end_inset
+
+] [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+<GUI文字列>
+\end_layout
+
+\end_inset
+
+] このレイアウトに固有のテキスト区切りを定義します．コマンドは先頭の文字列を除いて指定します（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+BreakCommand framebreak 
+\begin_inset Quotes eld
+\end_inset
+
+Frame Break
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+）．
 \end_layout
 
 \begin_layout Description
@@ -15529,9 +16109,12 @@ TheoremCrossRefName
 
 \end_inset
 
- この定理に対する整形された相互参照のラベルで使用される名前です．これは，
+ この定理に対する整形された相互参照のラベルで使用される（英語）名です．これは，
 ある相互参照パッケージが，
-特定の定理型に対して定義を提供していない場合に使用されます．つねに最初の文字を大文字で綴るようにしてください（例：
+特定の定理型に対して定義を提供していない場合で，
+自動的に多言語に翻訳されない場合に使用されます．相互参照以外では，
+文書自身のこの定理の名前（「caption」）を定義するのに使用されますので，
+つねに指定されなくてはなりません．つねに最初の文字を大文字で綴るようにしてください（例：
 「Theorem」）．
 \end_layout
 
@@ -16579,6 +17162,82 @@ status collapsed
 \end_inset
 
 を指定してください．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+CrossrefNeedDef
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+cleveref
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+prettyref
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+refstyle
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+zref
+\end_layout
+
+\end_inset
+
+] （指定したパッケージの）整形された参照の定義を生成する必要があるか否か（パッケージはコンマ区切りで複数指定できます）．パッケージがこのレイアウトに関連して\SpecialChar LaTeX
+コマンド（もしくはカウンタ）をサポートしていないときに使用してください．公式なレイアウトファイルに対してこれを追加した場合には，
+ファイルフォーマットの変更を宣言する必要があります（モデルについては，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+lyx_2_6.py
+\end_layout
+
+\end_inset
+
+中の
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+revert_ling_xrefs
+\end_layout
+
+\end_inset
+
+メソッドを参照してください）．
 \end_layout
 
 \begin_layout Description
@@ -18258,7 +18917,7 @@ BgColor
 
 \end_inset
 
- [
+ 
 \begin_inset Flex Code
 status collapsed
 
@@ -18268,7 +18927,19 @@ status collapsed
 
 \end_inset
 
-] 差込枠の背景色．使用できる色名一覧は第
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+<ダークカラー名>
+\end_layout
+
+\end_inset
+
+] 差込枠の背景色．２つの色が指定されると，
+最初の色がライトモード，
+２番目の色がダークモードで使用されます．使用できる色名一覧は第
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "chap:色名"
@@ -18277,6 +18948,58 @@ nolink "false"
 \end_inset
 
 節参照．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+BreakCommand
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+<コマンド>
+\end_layout
+
+\end_inset
+
+] [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+<GUI文字列>
+\end_layout
+
+\end_inset
+
+] このレイアウトに固有のテキスト区切りを定義します．コマンドは先頭の文字列を除いて指定します（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+BreakCommand columnbreak 
+\begin_inset Quotes eld
+\end_inset
+
+Column Break
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+）．
 \end_layout
 
 \begin_layout Description
@@ -18355,6 +19078,102 @@ CopyStyle Flex:<名称>
 status collapsed
 
 \begin_layout Plain Layout
+Counter
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+<名称>
+\end_layout
+
+\end_inset
+
+] この差込枠が使用して刻むカウンタ．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+CrossrefNeedDef
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+cleveref
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+prettyref
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+refstyle
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+zref
+\end_layout
+
+\end_inset
+
+] （指定したパッケージの）整形された参照の定義を生成する必要があるか否か（パッケージはコンマ区切りで複数指定できます）．パッケージがこのレイアウトに関連して\SpecialChar LaTeX
+コマンド（もしくはカウンタ）をサポートしていないときに使用してください．公式なレイアウトファイルに対してこれを追加した場合には，
+ファイルフォーマットの変更を宣言する必要があります（モデルについては，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+lyx_2_6.py
+\end_layout
+
+\end_inset
+
+中の
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+revert_ling_xrefs
+\end_layout
+
+\end_inset
+
+メソッドを参照してください）．
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
 CustomPars
 \end_layout
 
@@ -18388,6 +19207,45 @@ status collapsed
 
 ] 段落を設定するのに，
 段落設定ダイアログをユーザが使えるかどうかを指定します．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+CustomPars
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+,
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] このダイアログをカスタマイズするための段落設定をユーザが使用できるかどうかを指定します．
 \end_layout
 
 \begin_layout Description
@@ -19305,7 +20163,37 @@ status collapsed
 \lang japanese
 ボタンなどに差込枠のラベルとして表示されるもの．差込枠型によっては（\SpecialChar TeX
 コードや派生枝），
-ラベルが動的に変更されます．
+ラベルが動的に変更されます．差込枠がカウンタを持っている場合には，
+プレースホルダ
+\lang japanese
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+##
+\end_layout
+
+\end_inset
+
+
+\lang japanese
+を使ってラベルにカウンタを表示させることができます（例：
+「脚註##」）．さらに，
+他のカウンタ値を参照するときには，
+ラベル文字列に
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "subsec:カウンタ"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+に説明されている整形コマンドを入れることができます．
 \end_layout
 
 \begin_layout Description
@@ -19523,6 +20411,49 @@ LatexName
 status collapsed
 
 \begin_layout Plain Layout
+SimpleCommand
+\end_layout
+
+\end_inset
+
+ は，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\emph on
+LatexName
+\end_layout
+
+\end_inset
+
+と同様，
+必須引数がないコマンドです．コマンドは
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Argument
+\end_layout
+
+\end_inset
+
+で定義された引数をとることがあります．その場合，
+引数は開閉可能差込枠に挿入することができ，
+それは引数差込枠のみが許されます．引数が定義されていなければ，
+差込枠は，
+単なるボタンで開くことはできません．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
 Environment
 \end_layout
 
@@ -19571,6 +20502,16 @@ LatexName[LatexParam]{\SpecialChar ldots
 \end_layout
 
 \begin_layout Standard
+あるいは
+\end_layout
+
+\begin_layout LyX-Code
+
+\backslash
+LatexName[LatexParam]
+\end_layout
+
+\begin_layout Standard
 のようになるか，
 
 \end_layout
@@ -19586,6 +20527,17 @@ end{LatexName}.
 
 \begin_layout Standard
 となります．
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+[LatexParam]
+\end_layout
+
+\end_inset
+
+の代わりに，
+必須もしくはオプション引数があるかもしれません（全くないこともあります）．
 \end_layout
 
 \end_deeper
@@ -20772,6 +21724,41 @@ status collapsed
 ] この差込枠の内容をスペルチェックするか否か．既定値は真です．
 \end_layout
 
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+StepParentCounter
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] 差込枠の開始時にこの差込枠のカウンタの親カウンタを１つ上げます．
+\end_layout
+
 \begin_layout Subsection
 引数
 \begin_inset CommandInset label
@@ -21737,6 +22724,59 @@ status collapsed
 status collapsed
 
 \begin_layout Plain Layout
+IsInherited
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] 1に設定された場合は，
+引数は継承され，
+内部の差込枠に出力されます．これは，
+差込枠自身が，
+（フロートのように）設定経由で引数に入力を追加する可能性がある場合に使用されます．
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+InsetLayout
+\end_layout
+
+\end_inset
+
+の引数のみでサポートされています．
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
 IsTocCaption
 \end_layout
 
@@ -21952,6 +22992,1016 @@ item
 からは他の方法ではアクセス不能な場所です）出力されます．このようにして，
 ユーザーは各リストに（長さ等の）再定義を入れることができます．既定では，
 これらの引数は区切り文字を持ちません．
+\end_layout
+
+\begin_layout Subsection
+特殊文字
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:特殊文字"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+ここでは，
+特定の\SpecialChar LaTeX
+やXHTMLあるいはDocBook出力を必要とする特殊文字や整形コマンド，
+ロゴがどのように定義されるかを説明します．標準定義は，
+ファイル
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+stdspecialchars.inc
+\end_layout
+
+\end_inset
+
+に含まれており，
+各クラス用に自動的に読み込まれます．しかしながら，
+その定義を修正したい場合には，
+レイアウトファイルに
+\end_layout
+
+\begin_layout LyX-Code
+Input stdspecialchars.inc
+\end_layout
+
+\begin_layout Standard
+を追記して，
+手動で読み込む必要があります．
+\end_layout
+
+\begin_layout Standard
+また，
+言語定義によっては，
+（いわゆるbabel短縮形のような）言語固有の特殊文字を定義しているものもあります．これらは
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+IgnoreLanguage
+\end_layout
+
+\end_inset
+
+フラグを使って上書きすることができます（以下参照）．
+\end_layout
+
+\begin_layout Standard
+定義は常に
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+SpecialChar <名称>
+\end_layout
+
+\end_inset
+
+で始まり，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+End
+\end_layout
+
+\end_inset
+
+で終わります．これらのタグの間に，
+新規特殊文字を作成したり，
+既存のものを修正するために，
+以下の指定をおくことができます：
+
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+CanBreakAfter
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+に設定すると，
+空白が続かなければ，
+作業領域の行はこの後に改行することができます．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Font
+\end_layout
+
+\end_inset
+
+ 作業領域中の文字を表示するのに使用されるフォント．
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "subsec:フォント指定"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+を参照のこと．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+ForceLTR
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] 左書き出力を強制します．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+IgnoreLanguage
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] これを真に設定すると，
+定義は言語固有の定義によって上書きされません．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+IsChar
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] これを
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+に設定すると，
+特殊文字は単語中の一文字として扱われます．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+IsLetter
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] これを
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+に設定すると，
+特殊文字は文字として扱われます．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+LaTeXOutput
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+[文字列]
+\end_layout
+
+\end_inset
+
+ \SpecialChar LaTeX
+に出力されるテキストもしくはコマンド． 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\end_layout
+
+\end_inset
+
+や
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Quotes qld
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+のような特殊文字はエスケープする必要があります（
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\backslash
+
+\end_layout
+
+\end_inset
+
+，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\begin_inset Quotes qld
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+）．単独のユニコード16進数値（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+0x002e
+\end_layout
+
+\end_inset
+
+）やそのスペース区切りの列（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Quotes qld
+\end_inset
+
+0x2009 0x2014 0x2009
+\begin_inset Quotes qld
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+）をとることができます．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+LaTeXOutputRTL
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+[文字列]
+\end_layout
+
+\end_inset
+
+ 右書きコンテキストで\SpecialChar LaTeX
+に出力するのに用いられる代替的なテキストやコマンド．
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+LaTeXOutput
+\end_layout
+
+\end_inset
+
+と同様に，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\end_layout
+
+\end_inset
+
+や
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Quotes qld
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+のような特殊文字はエスケープする必要があります（
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\backslash
+
+\end_layout
+
+\end_inset
+
+，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\begin_inset Quotes qld
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+）．単独のユニコード16進数値（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+0x002e
+\end_layout
+
+\end_inset
+
+）やそのスペース区切りの列（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Quotes qld
+\end_inset
+
+0x2009 0x2014 0x2009
+\begin_inset Quotes qld
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+）をとることができます．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+LaTeXOutputUTF8
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+[文字列]
+\end_layout
+
+\end_inset
+
+ UTF-8エンコーディングで\SpecialChar LaTeX
+に出力するのに用いられる代替的なテキストやコマンド．
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+LaTeXOutput
+\end_layout
+
+\end_inset
+
+と同様に，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\end_layout
+
+\end_inset
+
+や
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Quotes qld
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+のような特殊文字はエスケープする必要があります（
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\backslash
+
+\end_layout
+
+\end_inset
+
+，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\begin_inset Quotes qld
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+）．単独のユニコード16進数値（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+0x002e
+\end_layout
+
+\end_inset
+
+）やそのスペース区切りの列（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Quotes qld
+\end_inset
+
+0x2009 0x2014 0x2009
+\begin_inset Quotes qld
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+）をとることができます．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+LyXOutput
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+[文字列]
+\end_layout
+
+\end_inset
+
+ 作業領域に出力されるテキスト．これは，
+原文儘のテキストであったり，
+単独もしくはスペース区切りのユニコード16進数値（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+0x002e
+\end_layout
+
+\end_inset
+
+）であったりします．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+NeedProtect
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+,
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] 脆弱なコンテクストにおいて，
+このコマンドが
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+protect
+\end_layout
+
+\end_inset
+
+で保護されるべきかどうか．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+PlainTextOutput
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+[文字列]
+\end_layout
+
+\end_inset
+
+ 平文の書き出しに出力されるテキスト．これは，
+原文儘のテキストであったり，
+単独もしくはスペース区切りのユニコード16進数値（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+0x002e
+\end_layout
+
+\end_inset
+
+）であったりします．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+MenuString
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+[文字列]
+\end_layout
+
+\end_inset
+
+ メニューの文字列．文字列に
+\begin_inset Quotes eld
+\end_inset
+
+|
+\begin_inset Quotes erd
+\end_inset
+
+で区切った文字を加えることでアクセラレータを定義することができます（例：
+
+\begin_inset Quotes eld
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+私の文字(M)|M
+\end_layout
+
+\end_inset
+
+
+\begin_inset Quotes erd
+\end_inset
+
+）．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Requires
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] このクラスが機能
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+を必要とするか否か．複数の機能がある場合にはカンマで区切らなくてはなりません．サポートされている機能しか指定できません（機能の詳細については
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:関数一覧"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+を参照のこと）．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Tooltip
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] 文字にマウスをホバーした際に表示されるオプションのツールチップ．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Type
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+型
+\end_layout
+
+\end_inset
+
+] 特殊文字の型．
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+specialchar
+\end_layout
+
+\end_inset
+
+・
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+formatting
+\end_layout
+
+\end_inset
+
+・
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+logo
+\end_layout
+
+\end_inset
+
+のいずれかをとります．これは，
+メニューからアクセスできる場所を決定します．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+XHTMLOutput
+\end_layout
+
+\end_inset
+
+ XHTMLとDocBookに出力されるテキストもしくはエンティティ（例：
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+&#x2026;
+\end_layout
+
+\end_inset
+
+）．
 \end_layout
 
 \begin_layout Subsection
@@ -22684,7 +24734,19 @@ status collapsed
 
 \end_inset
 
-] 有効な引数については，
+] [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] このフォントの色．２つの色が指定されると，
+最初のものはライトモードで使われ，
+２つめはダークモードで使用されます．有効な引数については，
 付録
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -23136,11 +25198,376 @@ giant
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
+name "subsec:色彩の説明"
+
+\end_inset
+
+色彩の指定
+\end_layout
+
+\begin_layout Standard
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Color
+\end_layout
+
+\end_inset
+
+ブロックはテキストやフレーム，
+ボックス等に使われる色を以下のように定義します．
+\end_layout
+
+\begin_layout LyX-Code
+Color <色名>
+\end_layout
+
+\begin_layout LyX-Code
+  \SpecialChar ldots
+
+\end_layout
+
+\begin_layout LyX-Code
+EndColor
+\end_layout
+
+\begin_layout Standard
+用例については，
+\SpecialChar LyX
+同梱の
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+latexcolors
+\end_layout
+
+\end_inset
+
+ファイルを参照してください．下記のコマンドが利用可能です：
+
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Category
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+].
+ 色彩コンボボックス中でのこの色が並べられるカテゴリ．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+ColorModel
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+xcolor
+\end_layout
+
+\end_inset
+
+パッケージでカテゴリ化されている色彩モデル（dvipsnames,
+ svgnames,
+ x11names）．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+CMYK
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] 色のCMYK値（
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+SVGClash 1
+\end_layout
+
+\end_inset
+
+でのみ必要とされます）．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+GuiName
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] GUI中で表示される色名．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+HexName
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] 色の１６進数値で先頭の
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+#
+\end_layout
+
+\end_inset
+
+をとったもの．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+LaTeXName
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] 色の\SpecialChar LaTeX
+名．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Requires
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] この色を生成するのに必要とされるパッケージのコンマ区切りリスト．
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+ColorModel
+\end_layout
+
+\end_inset
+
+が指定されていると，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+xcolor
+\end_layout
+
+\end_inset
+
+パッケージは自動的に必要とされます．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+SVGClash
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+,
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] これは，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+xcolor
+\end_layout
+
+\end_inset
+
+パッケージで提供される色に固有のもので，
+その色名のいくつかは
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+dvipsnames
+\end_layout
+
+\end_inset
+
+および
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+svgnames
+\end_layout
+
+\end_inset
+
+モデルと衝突します．この場合，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+SVGClash 1
+\end_layout
+
+\end_inset
+
+を設定して，
+CMYK値を指定します．すると，
+\SpecialChar LyX
+は
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+dvipsnames
+\end_layout
+
+\end_inset
+
+モデルのフォールバック色を定義して使用します．
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
 name "subsec:引用エンジンの説明"
 
 \end_inset
 
-引用エンジンの説明
+引用エンジンの指定
 \end_layout
 
 \begin_layout Standard
