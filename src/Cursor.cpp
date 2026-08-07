@@ -2317,32 +2317,36 @@ bool Cursor::upDownInText(bool up)
 		// if there is a selection, we stay out of any inset,
 		// and just jump to the right position:
 		Cursor old = *this;
-		int next_row = row;
-		if (up) {
-			if (row > 0) {
-				--next_row;
-			} else if (pit() > 0) {
-				--pit();
-				TextMetrics & tm2 = bv_->textMetrics(text());
-				if (!tm2.contains(pit()))
-					tm2.newParMetricsUp();
-				ParagraphMetrics const & pmcur = tm2.parMetrics(pit());
-				next_row = pmcur.rows().size() - 1;
+		size_t next_row = row;
+		do {
+			if (up) {
+				if (next_row > 0) {
+					--next_row;
+				} else if (pit() > 0) {
+					--pit();
+					if (!tm.contains(pit()))
+						tm.newParMetricsUp();
+					ParagraphMetrics const & pmcur = tm.parMetrics(pit());
+					next_row = pmcur.rows().size() - 1;
+				} else
+					break;
+			} else {
+				if (next_row + 1 < pm.rows().size()) {
+					++next_row;
+				} else if (pit() + 1 < int(text()->paragraphs().size())) {
+					++pit();
+					if (!tm.contains(pit()))
+						tm.newParMetricsDown();
+					next_row = 0;
+				} else
+					break;
 			}
-		} else {
-			if (row + 1 < int(pm.rows().size())) {
-				++next_row;
-			} else if (pit() + 1 < int(text()->paragraphs().size())) {
-				++pit();
-				TextMetrics & tm2 = bv_->textMetrics(text());
-				if (!tm2.contains(pit()))
-					tm2.newParMetricsDown();
-				next_row = 0;
-			}
-		}
 
-		Row const & real_next_row = tm.parMetrics(pit()).rows()[next_row];
-		tie(pos(), boundary()) = tm.getPosNearX(real_next_row, xo);
+			Row const & real_next_row = tm.parMetrics(pit()).rows()[next_row];
+			int x = xo;
+			tie(pos(), boundary()) = tm.getPosNearX(real_next_row, x);
+		} while(tm.parMetrics(pit()).getRowIndex(pos(), boundary()) != next_row);
+
 		// When selection==false, this is done by TextMetrics::editXY
 		setCurrentFont();
 
