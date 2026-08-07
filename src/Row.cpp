@@ -500,11 +500,15 @@ bool Row::setExtraWidth(int w)
 
 pair<pos_type, bool> Row::x2pos(int & x) const
 {
+	// empty row case is easy.
+	if (empty()) {
+		x = left_margin;
+		return { pos(), end_boundary() };
+	}
+
 	pos_type retpos = pos();
 	bool boundary = false;
-	if (empty())
-		x = left_margin;
-	else if (x <= left_margin) {
+	if (x <= left_margin) {
 		retpos = front().left_pos();
 		x = left_margin;
 	} else if (x >= width()) {
@@ -540,15 +544,13 @@ pair<pos_type, bool> Row::x2pos(int & x) const
 			boundary = true;
 	}
 
-	if (empty())
-		boundary = end_boundary();
 	/** This tests for the case where the cursor is set at the end
 	 * of a row which has been broken due something else than a
 	 * separator (a display inset or a forced breaking of the
 	 * row). We know that there is a separator when the end of the
 	 * row is larger than the end of its last element.
 	 */
-	else if (retpos == back().endpos && back().endpos == endpos()) {
+	if (retpos == back().endpos && back().endpos == endpos()) {
 		// FIXME: need a row flag here to say that cursor cannot be at the end
 		Inset const * inset = back().inset;
 		if (inset && (inset->lyxCode() == NEWLINE_CODE
