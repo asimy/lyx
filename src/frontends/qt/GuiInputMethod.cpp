@@ -1008,6 +1008,7 @@ QVariant GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 	switch (query) {
 	// The widget accepts input method input
 	case Qt::ImEnabled: {
+		toggleInputMethodAcceptance();
 		if (d->im_state_.enabled_)
 			LYXERR(Debug::KEY, msg << "\"true\"");
 		else
