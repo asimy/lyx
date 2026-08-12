@@ -1705,15 +1705,12 @@ void PrefColors::cacheAllThemes()
 	guiApp->setOverrideCursor(QCursor(Qt::WaitCursor));
 	themes_cache_.clear();
 	theme_names_cache_.clear();
-	// back up lcolor since readTheme() and LyXRC::read() change lcolor
-	ColorSet const backup = lcolor;
 	LyXRC dummyrc;
 	for (int id = 0; id < themesLW->count(); ++id) {
 		FileName const fn(fromqstr(theme_fullpaths_[id]));
 		themes_cache_.push_back(readTheme(fn, dummyrc));
 		theme_names_cache_.push_back(themesLW->item(id)->text());
 	}
-	lcolor = backup;
 	guiApp->restoreOverrideCursor();
 }
 
@@ -1722,13 +1719,15 @@ ColorNamePairs PrefColors::readTheme(FileName const & fullpath, LyXRC & rc) cons
 {
 	ColorNamePairs colors;
 	colors.resize(lcolors_.size());
-	// read RC colors to extern ColorSet lcolor
-	rc.read(fullpath, true);
+	// Read the theme into a local ColorSet; the global lcolor is untouched.
+	// The copy preserves runtime-added (branch/index) color names so that
+	// \set_color lines for them still resolve.
+	ColorSet themeset = lcolor;
+	rc.read(fullpath, true, &themeset);
 	for (size_type row = 0; row < lcolors_.size(); ++row) {
-		// get colors from extern lcolor
 		colors[size_t(row)] =
-		    {getCurrentColor(lcolors_[row], false).name(QColor::HexArgb),
-		     getCurrentColor(lcolors_[row], true).name(QColor::HexArgb)};
+		    {toqstr(themeset.get32bitHexName(lcolors_[row], false)),
+		     toqstr(themeset.get32bitHexName(lcolors_[row], true))};
 	}
 	return colors;
 }

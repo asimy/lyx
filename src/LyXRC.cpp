@@ -237,12 +237,12 @@ void oldFontFormat(string & family, string & foundry)
 } // namespace
 
 
-bool LyXRC::read(FileName const & filename, bool check_format)
+bool LyXRC::read(FileName const & filename, bool check_format, ColorSet * colors)
 {
 	Lexer lexrc(lyxrcTags);
 	lexrc.setFile(filename);
 	LYXERR(Debug::LYXRC, "Reading '" << filename << "'...");
-	ReturnValues retval = read(lexrc, check_format);
+	ReturnValues retval = read(lexrc, check_format, colors);
 	if (!check_format || retval != FormatMismatch)
 		return retval == ReadOK;
 
@@ -261,7 +261,7 @@ bool LyXRC::read(FileName const & filename, bool check_format)
 		Lexer lexrc2(lyxrcTags);
 		lexrc2.setFile(tempfile);
 		LYXERR(Debug::LYXRC, "Reading '" << tempfile << "'...");
-		retval = read(lexrc2, check_format);
+		retval = read(lexrc2, check_format, colors);
 		if (retval == FormatMismatch)
 			LYXERR0("Conversion failed for " << filename.absFileName());
 	}
@@ -271,17 +271,19 @@ bool LyXRC::read(FileName const & filename, bool check_format)
 
 // don't need to worry about conversion, because this is always
 // from an internal source
-bool LyXRC::read(istream & is)
+bool LyXRC::read(istream & is, ColorSet * colors)
 {
 	Lexer lexrc(lyxrcTags);
 	lexrc.setStream(is);
 	LYXERR(Debug::LYXRC, "Reading istream...");
-	return read(lexrc, false) == ReadOK;
+	return read(lexrc, false, colors) == ReadOK;
 }
 
 
-LyXRC::ReturnValues LyXRC::read(Lexer & lexrc, bool check_format)
+LyXRC::ReturnValues LyXRC::read(Lexer & lexrc, bool check_format, ColorSet * colors)
 {
+	// \set_color lines below mutate this set; default to the global lcolor
+	ColorSet & cs = colors ? *colors : lcolor;
 	if (lyxerr.debugging(Debug::PARSER))
 		lexrc.printTable(lyxerr);
 
@@ -677,13 +679,13 @@ LyXRC::ReturnValues LyXRC::read(Lexer & lexrc, bool check_format)
 				x11_darkname = lexrc.getString();
 
 			ColorCode const col =
-				lcolor.getFromLyXName(lyx_name);
+				cs.getFromLyXName(lyx_name);
 			if (col == Color_none ||
 			    col == Color_inherit ||
 			    col == Color_ignore)
 				break;
 
-			if (!lcolor.setColor(col, x11_name, x11_darkname))
+			if (!cs.setColor(col, x11_name, x11_darkname))
 				LYXERR0("Bad lyxrc set_color for " << lyx_name);
 			LYXERR(Debug::LYXRC, "Set " << lyx_name << "(" << col << ") to "
 			       << x11_name << " and " << x11_darkname);

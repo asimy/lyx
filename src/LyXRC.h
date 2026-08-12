@@ -36,6 +36,8 @@ class FileName;
 class Lexer;
 }
 
+class ColorSet;
+
 /// This contains the runtime configuration of LyX
 class LyXRC
 {
@@ -206,9 +208,11 @@ public:
 	/// \param check_format: whether to try to convert the file format,
 	/// if it is not current. this should only be true, really, for the
 	/// user's own preferences file.
-	bool read(support::FileName const & filename, bool check_format);
+	// colors: ColorSet that \set_color lines mutate; nullptr -> global lcolor
+	bool read(support::FileName const & filename, bool check_format,
+	          ColorSet * colors = nullptr);
 	///
-	bool read(std::istream &);
+	bool read(std::istream &, ColorSet * colors = nullptr);
 private:
 	enum ReturnValues {
 		ReadOK,
@@ -216,7 +220,8 @@ private:
 		FormatMismatch
 	};
 	///
-	ReturnValues read(support::Lexer &, bool check_format);
+	ReturnValues read(support::Lexer &, bool check_format,
+	                  ColorSet * colors = nullptr);
 public:
 	///
 	typedef std::set<std::string> CommandSet;
