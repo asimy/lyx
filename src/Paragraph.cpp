@@ -4605,7 +4605,8 @@ docstring Paragraph::asString(pos_type beg, pos_type end, int options, const Out
 	    && d->layout_->labeltype != LABEL_MANUAL
 	    && !d->params_.labelString().empty()) {
 		os << d->params_.labelString();
-		if (layout().labelIsAbove() && !runparams->find_effective())
+		if (layout().labelIsAbove()
+		    && (runparams == nullptr || !runparams->find_effective()))
 			os << "\n\n";
 		else
 			os << " ";
