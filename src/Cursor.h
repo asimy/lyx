@@ -160,7 +160,8 @@ public:
 
 	///
 	docstring selectionAsString(bool const with_label,
-				    bool const skipdelete = false) const;
+				    bool const skipdelete = false,
+				    bool const latex = false) const;
 	/// get some interesting description of top position
 	void info(odocstream & os, bool devel_mode) const;
 	///

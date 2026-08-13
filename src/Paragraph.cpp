@@ -4599,6 +4599,7 @@ docstring Paragraph::asString(int options) const
 docstring Paragraph::asString(pos_type beg, pos_type end, int options, const OutputParams * runparams) const
 {
 	odocstringstream os;
+	otexstream ots(os);
 
 	if (beg == 0
 	    && options & AS_STR_LABEL
@@ -4617,9 +4618,12 @@ docstring Paragraph::asString(pos_type beg, pos_type end, int options, const Out
 			continue;
 		char_type const c = d->text_[i];
 		if (isPrintable(c) || c == '\t'
-		    || (c == '\n' && (options & AS_STR_NEWLINES)))
-			os.put(c);
-		else if (c == META_INSET && (options & AS_STR_INSETS)) {
+		    || (c == '\n' && (options & AS_STR_NEWLINES))) {
+			if (options & AS_STR_LATEX)
+				ots.put(c);
+			else
+				os.put(c);
+		} else if (c == META_INSET && (options & AS_STR_INSETS)) {
 			if (c == META_INSET && (options & AS_STR_PLAINTEXT)) {
 				LASSERT(runparams != nullptr, return docstring());
 				if (runparams->find_effective() && getInset(i)->findUsesToString())
@@ -4632,7 +4636,12 @@ docstring Paragraph::asString(pos_type beg, pos_type end, int options, const Out
 				OutputParams rp(&buf.params().encoding());
 				Font const font(inherit_font, buf.params().language);
 				rp.local_font = &font;
-				otexstream ots(os);
+				getInset(i)->latex(ots, rp);
+			} else if (c == META_INSET && (options & AS_STR_LATEX)) {
+				Buffer const & buf = getInset(i)->buffer();
+				OutputParams rp(&buf.params().encoding());
+				Font const font(inherit_font, buf.params().language);
+				rp.local_font = &font;
 				getInset(i)->latex(ots, rp);
 			} else {
 				getInset(i)->toString(os);

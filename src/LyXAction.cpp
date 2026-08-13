@@ -1435,7 +1435,8 @@ void LyXAction::init()
 /*!
  * \var lyx::FuncCode lyx::LFUN_COPY
  * \li Action: Copies the current selection to the clipboard.
- * \li Syntax: copy
+ * \li Syntax: copy [<type>]
+ * \li Params: <type>: type of copy, possible values: plain (= default), latex
  * \endvar
  */
 		{ LFUN_COPY, "copy", ReadOnly, Edit },

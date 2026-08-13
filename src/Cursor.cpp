@@ -340,7 +340,8 @@ docstring parbreak(CursorData const * cur)
 }
 
 
-docstring CursorData::selectionAsString(bool const with_label, bool const skipdelete) const
+docstring CursorData::selectionAsString(bool const with_label, bool const skipdelete,
+					bool const latex) const
 {
 	if (!selection())
 		return docstring();
@@ -358,6 +359,11 @@ docstring CursorData::selectionAsString(bool const with_label, bool const skipde
 				? AS_STR_LABEL | AS_STR_INSETS | AS_STR_SKIPDELETE
 				: AS_STR_INSETS | AS_STR_SKIPDELETE;
 		seq_label = AS_STR_INSETS | AS_STR_SKIPDELETE;
+	}
+
+	if (latex) {
+		label |= AS_STR_LATEX;
+		seq_label |= AS_STR_LATEX;
 	}
 
 	idx_type const startidx = selBegin().idx();

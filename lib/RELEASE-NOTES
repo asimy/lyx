@@ -65,6 +65,10 @@
 - The function language now accepts an additional "local" argument
   which ensures the language switch is an inline one (e.g. \foreignlanguage).
 
+- The function copy now accepts an optional argument "latex" which will cause
+  LyX to copy the selection in its LaTeX representation to the external clipboard.
+  The argument "plain" is equal to the default (copy as plain text string).
+
 !!!The following LyX functions have been removed in 2.6:
 
 - keymap-primary, keymap-secondary and keymap-toggle have been removed

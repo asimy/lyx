@@ -5968,12 +5968,14 @@ void InsetTabular::doDispatch(Cursor & cur, FuncRequest & cmd)
 		}
 		break;
 
-	case LFUN_COPY:
+	case LFUN_COPY: {
+		bool const latex = cmd.getArg(0) == "latex";
 		if (cur.selIsMultiCell())
-			copySelection(cur);
+			copySelection(cur, latex);
 		else
 			cell(cur.idx())->dispatch(cur, cmd);
 		break;
+	}
 
 	case LFUN_CUT:
 		if (cur.selIsMultiCell()) {
@@ -8127,7 +8129,7 @@ void InsetTabular::tabularFeatures(Cursor & cur,
 }
 
 
-bool InsetTabular::copySelection(Cursor & cur)
+bool InsetTabular::copySelection(Cursor & cur, bool const latex)
 {
 	if (!cur.selection())
 		return false;
@@ -8154,11 +8156,21 @@ bool InsetTabular::copySelection(Cursor & cur)
 
 	paste_tabular->setBuffer(tabular.buffer());
 
-	odocstringstream os;
-	OutputParams const runparams(nullptr);
-	paste_tabular->plaintext(os, runparams, 0, true, '\t', INT_MAX);
-	// Needed for the "Edit->Paste recent" menu and the system clipboard.
-	cap::copySelection(cur, os.str());
+	if (latex) {
+		otexstringstream ots;
+		Buffer const & buf = paste_tabular->buffer();
+		OutputParams runparams(&buf.params().encoding());
+		Font const font(inherit_font, buf.params().language);
+		runparams.local_font = &font;
+		paste_tabular->latex(ots, runparams);
+		cap::copySelection(cur, ots.str());
+	} else {
+		OutputParams const runparams(nullptr);
+		odocstringstream os;
+		paste_tabular->plaintext(os, runparams, 0, true, '\t', INT_MAX);
+		// Needed for the "Edit->Paste recent" menu and the system clipboard.
+		cap::copySelection(cur, os.str());
+	}
 
 	// mark tabular stack dirty
 	// FIXME: this is a workaround for bug 1919. Should be removed for 1.5,

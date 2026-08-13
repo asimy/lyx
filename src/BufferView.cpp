@@ -1420,9 +1420,15 @@ bool BufferView::getStatus(FuncRequest const & cmd, FuncStatus & flag)
 		break;
 	}
 
-	case LFUN_COPY:
+	case LFUN_COPY: {
+		string const arg = cmd.getArg(0);
+		if (!arg.empty() && arg != "latex" && arg != "plain") {
+			flag.setEnabled(false);
+			break;
+		}
 		flag.setEnabled(cur.selection());
 		break;
+	}
 
 	case LFUN_STATISTICS_REFERENCE_CLAMP: {
 		// disable optitem reset if clamp not used
@@ -2670,7 +2676,8 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 		break;
 	}
 
-	case LFUN_COPY:
+	case LFUN_COPY: {
+		bool const latex = cmd.getArg(0) == "latex";
 		// With multi-cell table content, we pass down to the inset
 		if (cur.inTexted() && cur.selection()
 		    && cur.selectionBegin().idx() != cur.selectionEnd().idx()) {
@@ -2678,9 +2685,13 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 			dispatched = dr.dispatched();
 			break;
 		}
-		cap::copySelection(cur);
-		cur.message(_("Copy"));
+		cap::copySelection(cur, latex);
+		if (latex)
+			cur.message(_("Copy as LaTeX"));
+		else
+			cur.message(_("Copy"));
 		break;
+	}
 
 	case LFUN_SERVER_GET_XY: {
 		Point const p = getPos(cursor());
