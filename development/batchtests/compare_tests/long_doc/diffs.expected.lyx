@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 636
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 658
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -69,6 +69,7 @@
 \pdf_quoted_options "linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue, pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
 \papersize a4
 \use_geometry false
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -86,7 +87,7 @@
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
+\justification default
 \crossref_package prettyref
 \use_formatted_ref 0
 \use_minted 0
@@ -101,12 +102,13 @@
 \table_alt_row_colors_start 1
 \index Index
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \secnumdepth 3
 \tocdepth 2
 \paragraph_separation indent
 \paragraph_indentation default
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style english
@@ -219,7 +221,7 @@ What is \SpecialChar LyX
 
 \begin_layout Standard
 
-\change_deleted 1660427103 1742976964
+\change_deleted 1660427103 1786609849
 \SpecialChar LyX
  is a program that provides a modern approach to writing documents with a computer by using a markup language paradigm,
  an approach that breaks with the obsolete tradition of the 
@@ -312,7 +314,7 @@ what you're doing
 style
 \emph default
 .
-\change_deleted 1660427103 1742976964
+\change_deleted 1660427103 1786609849
 
 \begin_inset Foot
 status collapsed
@@ -512,56 +514,56 @@ do
  is missing some cool function.
  It simply means that it isn't the right tool for the job —
  you don't use a screwdriver to dr
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609849
 ive in nails.
 \end_layout
 
 \begin_layout Standard
 
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609849
 Yes,
  that's all.
  If you cut and paste the section,
  it will automat
 \change_unchanged
 i
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609849
 cally be renumbered —
  e
 \change_unchanged
 v
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609849
 erywhere.
  And if you enter references to that section corr
 \change_unchanged
 e
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609850
 ctly (by
 \change_unchanged
  in
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609850
 serting
 \change_unchanged
  
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609850
 cross-refere
 \change_unchanged
 n
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609850
 ce t
 \change_unchanged
 a
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609850
 gs),
  \SpecialChar LyX
  will automatically update them all throughout the f
 \change_unchanged
 il
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609850
 e 
 \change_unchanged
 s
-\change_inserted 1660427103 1742976964
+\change_inserted 1660427103 1786609850
 o that you never,
  ever type a section number
 \change_unchanged
@@ -571,7 +573,7 @@ o that you never,
 \begin_layout Subsection
 Differences between \SpecialChar LyX
  and Other 
-\change_inserted 1660427103 1742976965
+\change_inserted 1660427103 1786609850
 (Crappy) 
 \change_unchanged
 Word Processors
