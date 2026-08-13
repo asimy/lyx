@@ -4922,7 +4922,8 @@ void Text::dispatch(Cursor & cur, FuncRequest & cmd)
 		cap::replaceSelection(cur);
 
 		// without argument?
-		string const arg = to_utf8(cmd.argument());
+		string const arg = cmd.getArg(0);
+		bool const ignore_internal = cmd.getArg(1) == "force";
 		if (arg.empty()) {
 			bool tryGraphics = true;
 			if (theClipboard().isInternal())
@@ -4941,7 +4942,7 @@ void Text::dispatch(Cursor & cur, FuncRequest & cmd)
 		} else if (arg == "html" || arg == "latex") {
 			Clipboard::TextType type = (arg == "html") ?
 				Clipboard::HtmlTextType : Clipboard::LaTeXTextType;
-			pasteClipboardText(cur, bv->buffer().errorList("Paste"), true, type);
+			pasteClipboardText(cur, bv->buffer().errorList("Paste"), true, type, ignore_internal);
 		} else {
 			Clipboard::GraphicsType type = Clipboard::AnyGraphicsType;
 			if (arg == "pdf")
@@ -6842,7 +6843,7 @@ bool Text::getStatus(Cursor & cur, FuncRequest const & cmd,
 		}
 
 		// we have an argument
-		string const arg = to_utf8(cmd.argument());
+		string const arg = cmd.getArg(0);
 		if (isStrUnsignedInt(arg)) {
 			// it's a number and therefore means the internal stack
 			unsigned int n = convert<unsigned int>(arg);

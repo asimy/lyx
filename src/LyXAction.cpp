@@ -3474,9 +3474,11 @@ void LyXAction::init()
 /*!
  * \var lyx::FuncCode lyx::LFUN_PASTE
  * \li Action: Pastes material (text or picture) from the active clipboard.
- * \li Syntax: paste [<TYPE>|<NUM>]
+ * \li Syntax: paste [<TYPE>|<NUM>] [force]
  * \li Params: <TYPE>: emf|pdf|png|jpeg|linkback|wmf|latex|html \n
                <NUM>: number of the selection in the internal clipboard stack to be pasted.
+               force: if this is specified with latex or html, the conversion is enforced
+                      even if the string comes from the internal clipboard.
  * \endvar
  */
 		{ LFUN_PASTE, "paste", Noop, Edit },

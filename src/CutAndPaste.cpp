@@ -1302,11 +1302,11 @@ bool pasteFromTemp(Cursor & cur, ErrorList & errorList)
 
 
 bool pasteClipboardText(Cursor & cur, ErrorList & errorList, bool asParagraphs,
-                        Clipboard::TextType type)
+                        Clipboard::TextType type, bool const ignore_internal)
 {
 	// Use internal clipboard if it is the most recent one
 	// This overrides asParagraphs and type on purpose!
-	if (theClipboard().isInternal())
+	if (theClipboard().isInternal() && !ignore_internal)
 		return pasteFromStack(cur, errorList, 0);
 
 	// First try LyX format

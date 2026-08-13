@@ -68,6 +68,10 @@
 - The function copy now accepts an optional argument "latex" which will cause
   LyX to copy the selection in its LaTeX representation to the external clipboard.
   The argument "plain" is equal to the default (copy as plain text string).
+  
+- The function paste now has a second optional argument "force" that will enforce
+  conversion with the first argument "latex" or "html" even if the pasted string
+  comes from the internal clipboard.
 
 !!!The following LyX functions have been removed in 2.6:
 
