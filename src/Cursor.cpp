@@ -350,10 +350,15 @@ docstring CursorData::selectionAsString(bool const with_label, bool const skipde
 
 	int label = with_label
 		? AS_STR_LABEL | AS_STR_INSETS : AS_STR_INSETS;
-	if (skipdelete)
+	// In STATIC, ABOVE and CENTERED sequences, the label
+	// is only added to the first paragraph
+	int seq_label = AS_STR_INSETS;
+	if (skipdelete) {
 		label = with_label
 				? AS_STR_LABEL | AS_STR_INSETS | AS_STR_SKIPDELETE
 				: AS_STR_INSETS | AS_STR_SKIPDELETE;
+		seq_label = AS_STR_INSETS | AS_STR_SKIPDELETE;
+	}
 
 	idx_type const startidx = selBegin().idx();
 	idx_type const endidx = selEnd().idx();
@@ -382,12 +387,28 @@ docstring CursorData::selectionAsString(bool const with_label, bool const skipde
 	// The paragraphs in between (if any)
 	for (pit_type pit = startpit + 1; pit != endpit; ++pit) {
 		Paragraph const & par = pars[pit];
-		result += par.asString(0, par.size(), label)
+		Layout const & lay = par.layout();
+		bool const is_first =
+			text()->isFirstInSequence(pit) || !lay.isParagraphGroup();
+		// The actual label depends on the label type and whether this
+		// is the first paragraph in a sequence
+		int act_label = (lay.labelIsInline()
+				&& (lay.labeltype != LABEL_STATIC || is_first))
+				|| (is_first && lay.labelIsAbove()) ? label : seq_label;
+		result += par.asString(0, par.size(), act_label)
 			+ parbreak(this);
 	}
 
 	// Last paragraph in selection
-	result += pars[endpit].asString(0, endpos, label);
+	Layout const & lay = pars[endpit].layout();
+	bool const is_first =
+		text()->isFirstInSequence(endpit) || !lay.isParagraphGroup();
+	// The actual label depends on the label type and whether this
+	// is the first paragraph in a sequence
+	int act_label = (lay.labelIsInline()
+			&& (lay.labeltype != LABEL_STATIC || is_first))
+			|| (is_first && lay.labelIsAbove()) ? label : seq_label;
+	result += pars[endpit].asString(0, endpos, act_label);
 
 	return result;
 }

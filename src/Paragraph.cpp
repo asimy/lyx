@@ -4596,15 +4596,20 @@ docstring Paragraph::asString(int options) const
 }
 
 
-docstring Paragraph::asString(pos_type beg, pos_type end, int options, const OutputParams *runparams) const
+docstring Paragraph::asString(pos_type beg, pos_type end, int options, const OutputParams * runparams) const
 {
 	odocstringstream os;
 
 	if (beg == 0
 	    && options & AS_STR_LABEL
 	    && d->layout_->labeltype != LABEL_MANUAL
-	    && !d->params_.labelString().empty())
-		os << d->params_.labelString() << ' ';
+	    && !d->params_.labelString().empty()) {
+		os << d->params_.labelString();
+		if (layout().labelIsAbove() && !runparams->find_effective())
+			os << "\n\n";
+		else
+			os << " ";
+	}
 
 	for (pos_type i = beg; i < end; ++i) {
 		if ((options & AS_STR_SKIPDELETE) && isDeleted(i))
