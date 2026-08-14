@@ -107,6 +107,7 @@ Menuset
 		Separator
 		Item "Cut" "cut"
 		Item "Copy" "copy"
+		Submenu "Copy Special|y" "edit_copy"
 		Item "Paste" "paste"
 		Submenu "Paste Recent|e" "edit_pasterecent"
 		Submenu "Paste Special" "edit_paste"
@@ -156,6 +157,12 @@ Menuset
 # This is in the Table submenu instead for now.
 #	OptItem "Table Settings...|a" "inset-settings tabular"
 		OptItem "Table Settings...|a" "layout-tabular"
+	End
+
+	Menu "edit_copy"
+		Item "Copy as LaTeX|L" "copy latex"
+		Item "Copy as XHTML|H" "copy xhtml"
+		Item "Copy as DocBook|D" "copy docbook"
 	End
 
 	Menu "edit_paste"
