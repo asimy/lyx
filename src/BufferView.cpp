@@ -1423,7 +1423,7 @@ bool BufferView::getStatus(FuncRequest const & cmd, FuncStatus & flag)
 	case LFUN_COPY: {
 		string const arg = cmd.getArg(0);
 		if (!arg.empty() && arg != "latex" && arg != "plain"
-		     && arg != "html" && arg != "docbook") {
+		     && arg != "xhtml" && arg != "docbook") {
 			flag.setEnabled(false);
 			break;
 		}
@@ -2689,7 +2689,7 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 		int option = AS_STR_NONE;
 		if (type == "latex")
 			option = AS_STR_LATEX;
-		else if (type == "html")
+		else if (type == "xhtml")
 			option = AS_STR_XHTML;
 		else if (type == "docbook")
 			option = AS_STR_DOCBOOK;
