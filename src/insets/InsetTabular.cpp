@@ -5969,9 +5969,16 @@ void InsetTabular::doDispatch(Cursor & cur, FuncRequest & cmd)
 		break;
 
 	case LFUN_COPY: {
-		bool const latex = cmd.getArg(0) == "latex";
+		string const type = cmd.getArg(0);
+		int option = AS_STR_NONE;
+		if (type == "latex")
+			option = AS_STR_LATEX;
+		else if (type == "html")
+			option = AS_STR_XHTML;
+		else if (type == "docbook")
+			option = AS_STR_DOCBOOK;
 		if (cur.selIsMultiCell())
-			copySelection(cur, latex);
+			copySelection(cur, option);
 		else
 			cell(cur.idx())->dispatch(cur, cmd);
 		break;
@@ -8129,7 +8136,7 @@ void InsetTabular::tabularFeatures(Cursor & cur,
 }
 
 
-bool InsetTabular::copySelection(Cursor & cur, bool const latex)
+bool InsetTabular::copySelection(Cursor & cur, int const type)
 {
 	if (!cur.selection())
 		return false;
@@ -8156,7 +8163,7 @@ bool InsetTabular::copySelection(Cursor & cur, bool const latex)
 
 	paste_tabular->setBuffer(tabular.buffer());
 
-	if (latex) {
+	if (type == AS_STR_LATEX) {
 		otexstringstream ots;
 		Buffer const & buf = paste_tabular->buffer();
 		OutputParams runparams(&buf.params().encoding());
@@ -8164,6 +8171,18 @@ bool InsetTabular::copySelection(Cursor & cur, bool const latex)
 		runparams.local_font = &font;
 		paste_tabular->latex(ots, runparams);
 		cap::copySelection(cur, ots.str());
+	} else if (type == AS_STR_XHTML || type == AS_STR_DOCBOOK) {
+		odocstringstream os;
+		XMLStream xs(os);
+		Buffer const & buf = paste_tabular->buffer();
+		OutputParams runparams(&buf.params().encoding());
+		Font const font(inherit_font, buf.params().language);
+		runparams.local_font = &font;
+		if (type == AS_STR_XHTML)
+			paste_tabular->xhtml(xs, runparams);
+		else
+			paste_tabular->docbook(xs, runparams);
+		cap::copySelection(cur, os.str());
 	} else {
 		OutputParams const runparams(nullptr);
 		odocstringstream os;

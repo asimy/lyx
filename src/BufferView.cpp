@@ -1422,7 +1422,8 @@ bool BufferView::getStatus(FuncRequest const & cmd, FuncStatus & flag)
 
 	case LFUN_COPY: {
 		string const arg = cmd.getArg(0);
-		if (!arg.empty() && arg != "latex" && arg != "plain") {
+		if (!arg.empty() && arg != "latex" && arg != "plain"
+		     && arg != "html" && arg != "docbook") {
 			flag.setEnabled(false);
 			break;
 		}
@@ -2677,7 +2678,6 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 	}
 
 	case LFUN_COPY: {
-		bool const latex = cmd.getArg(0) == "latex";
 		// With multi-cell table content, we pass down to the inset
 		if (cur.inTexted() && cur.selection()
 		    && cur.selectionBegin().idx() != cur.selectionEnd().idx()) {
@@ -2685,9 +2685,17 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 			dispatched = dr.dispatched();
 			break;
 		}
-		cap::copySelection(cur, latex);
-		if (latex)
-			cur.message(_("Copy as LaTeX"));
+		string const type = cmd.getArg(0);
+		int option = AS_STR_NONE;
+		if (type == "latex")
+			option = AS_STR_LATEX;
+		else if (type == "html")
+			option = AS_STR_XHTML;
+		else if (type == "docbook")
+			option = AS_STR_DOCBOOK;
+		cap::copySelection(cur, option);
+		if (!type.empty())
+			cur.message(bformat(_("Copy to Format: %1$s"), from_ascii(type)));
 		else
 			cur.message(_("Copy"));
 		break;

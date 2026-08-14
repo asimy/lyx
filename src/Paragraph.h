@@ -130,7 +130,9 @@ enum AsStringParameter
 	AS_STR_SKIPDELETE = 8, ///< Skip deleted text in change tracking.
 	AS_STR_PLAINTEXT = 16, ///< Don't export formatting when descending into insets.
 	AS_STR_MATHED = 32, ///< Use a format suitable for mathed (eg. for InsetRef).
-	AS_STR_LATEX = 64 ///< LaTeX output.
+	AS_STR_LATEX = 64, ///< LaTeX output.
+	AS_STR_XHTML = 128, ///< XHTML output.
+	AS_STR_DOCBOOK = 256 ///< DocBook output.
 };
 
 

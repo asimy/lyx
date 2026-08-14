@@ -4600,6 +4600,7 @@ docstring Paragraph::asString(pos_type beg, pos_type end, int options, const Out
 {
 	odocstringstream os;
 	otexstream ots(os);
+	XMLStream xs(os);
 
 	if (beg == 0
 	    && options & AS_STR_LABEL
@@ -4621,6 +4622,8 @@ docstring Paragraph::asString(pos_type beg, pos_type end, int options, const Out
 		    || (c == '\n' && (options & AS_STR_NEWLINES))) {
 			if (options & AS_STR_LATEX)
 				ots.put(c);
+			else if (options & AS_STR_XHTML || options & AS_STR_DOCBOOK)
+				xs << c;
 			else
 				os.put(c);
 		} else if (c == META_INSET && (options & AS_STR_INSETS)) {
@@ -4643,6 +4646,18 @@ docstring Paragraph::asString(pos_type beg, pos_type end, int options, const Out
 				Font const font(inherit_font, buf.params().language);
 				rp.local_font = &font;
 				getInset(i)->latex(ots, rp);
+			} else if (c == META_INSET && (options & AS_STR_XHTML)) {
+				Buffer const & buf = getInset(i)->buffer();
+				OutputParams rp(&buf.params().encoding());
+				Font const font(inherit_font, buf.params().language);
+				rp.local_font = &font;
+				getInset(i)->xhtml(xs, rp);
+			} else if (c == META_INSET && (options & AS_STR_DOCBOOK)) {
+				Buffer const & buf = getInset(i)->buffer();
+				OutputParams rp(&buf.params().encoding());
+				Font const font(inherit_font, buf.params().language);
+				rp.local_font = &font;
+				getInset(i)->docbook(xs, rp);
 			} else {
 				getInset(i)->toString(os);
 			}

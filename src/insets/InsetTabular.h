@@ -1311,7 +1311,7 @@ private:
 	///
 	int cellYPos(idx_type cell) const;
 	///
-	bool copySelection(Cursor & cur, bool const latex = false);
+	bool copySelection(Cursor & cur, int const type = AS_STR_NONE);
 	///
 	bool pasteClipboard(Cursor & cur);
 	///

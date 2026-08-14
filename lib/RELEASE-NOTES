@@ -65,9 +65,10 @@
 - The function language now accepts an additional "local" argument
   which ensures the language switch is an inline one (e.g. \foreignlanguage).
 
-- The function copy now accepts an optional argument "latex" which will cause
-  LyX to copy the selection in its LaTeX representation to the external clipboard.
-  The argument "plain" is equal to the default (copy as plain text string).
+- The function copy now accepts an optional argument which will cause
+  LyX to copy the selection in a special representation to the external clipboard.
+  Supported values are "latex", "docbook", and "xhtml", as well as "plain" which
+  is equal to the default (copy as plain text string).
   
 - The function paste now has a second optional argument "force" that will enforce
   conversion with the first argument "latex" or "html" even if the pasted string
