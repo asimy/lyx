@@ -5973,7 +5973,7 @@ void InsetTabular::doDispatch(Cursor & cur, FuncRequest & cmd)
 		int option = AS_STR_NONE;
 		if (type == "latex")
 			option = AS_STR_LATEX;
-		else if (type == "html")
+		else if (type == "xhtml")
 			option = AS_STR_XHTML;
 		else if (type == "docbook")
 			option = AS_STR_DOCBOOK;
