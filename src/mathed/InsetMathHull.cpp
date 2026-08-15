@@ -2773,13 +2773,12 @@ void InsetMathHull::xhtml(XMLStream & xs, OutputParams const & op) const
 		if (success) {
 			string const name_space_declaration = "xmlns='http://www.w3.org/1998/Math/MathML'";
 			if (getType() == hullSimple)
-			    xs << xml::StartTag("math", name_space_declaration, true);
+				xs << xml::StartTag("math", name_space_declaration, true);
 			else {
-	            if (!xs.isLastTagCR())
-	                 xs << xml::CR();
-	            xs << xml::StartTag("math", name_space_declaration + " display='block'", true);
-		    }
-
+				if (!xs.isLastTagCR())
+					xs << xml::CR();
+				xs << xml::StartTag("math", name_space_declaration + " display='block'", true);
+			}
 			xs << XMLStream::ESCAPE_NONE
 			   << os.str();
 
