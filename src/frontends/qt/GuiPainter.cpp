@@ -290,14 +290,14 @@ void GuiPainter::text(int x, int y, char_type c, FontInfo const & f, Direction c
 
 void GuiPainter::text(int x, int y, docstring const & s, FontInfo const & f, Direction const dir)
 {
-	text(x, y, s, f, dir, 0.0, 0.0);
+	text(x, y, s, f, dir, 0.0, 0.0, false, false);
 }
 
 
 void GuiPainter::text(int x, int y, docstring const & s,
                       FontInfo const & f, Direction const dir,
                       double const wordspacing, double const tw,
-                      bool const invert)
+                      bool const invert, bool const shape)
 {
 	//LYXERR0("text: x=" << x << ", s=" << s);
 	if (s.empty())
@@ -336,11 +336,17 @@ void GuiPainter::text(int x, int y, docstring const & s,
 		// Brighten that for workarea display (#13218)
 		rc.mergeColor = Color_foreground;
 	setQPainterPen(computeColor(rc));
-	if (dir != Auto) {
+	if (dir != Auto && shape) {
 		auto ptl = fm.getTextLayout(s, dir == RtL, wordspacing);
 		QTextLine const & tline = ptl->lineForTextPosition(0);
 		ptl->draw(this, QPointF(x, y - tline.ascent()));
 	} else {
+		if (dir == Auto)
+			setLayoutDirection(Qt::LayoutDirectionAuto);
+		else if (dir == RtL)
+			setLayoutDirection(Qt::RightToLeft);
+		else
+			setLayoutDirection(Qt::LeftToRight);
 		if (font() != ff)
 			setFont(ff);
 		drawText(x, y, str);

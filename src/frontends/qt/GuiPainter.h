@@ -202,10 +202,11 @@ private:
 		Qt::PenJoinStyle js = Qt::BevelJoin);
 
 	// Real text() method
+	// shape = false skips Qt's text shaper for raw math glyph draws.
 	void text(int x, int y, docstring const & s,
 		  FontInfo const & f, Direction const dir,
 		  double const wordspacing, double tw,
-		  bool const invert = false);
+		  bool const invert = false, bool const shape = true);
 
 	QColor current_color_;
 	Painter::line_style current_ls_;
