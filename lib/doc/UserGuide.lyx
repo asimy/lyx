@@ -1432,6 +1432,22 @@ arg   "copy"
 \end_inset
 
 
+\change_inserted -712698321 1786885591
+
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted -712698321 1786885596
+
+\family sans
+Copy
+\begin_inset space ~
+\end_inset
+
+Special
+\change_unchanged
+
 \end_layout
 
 \begin_layout Itemize
@@ -1557,9 +1573,33 @@ arg   "dialog-toggle findreplace"
 \end_layout
 
 \begin_layout Standard
-The first three are self-explanatory.
+
+\change_deleted -712698321 1786885617
+The first three
+\change_inserted -712698321 1786885622
+
+\family sans
+Cut
+\family default
+,
+ 
+\family sans
+Copy
+\family default
+,
+ and 
+\family sans
+Paste
+\change_unchanged
+
+\family default
+ are self-explanatory.
  You can also copy text between \SpecialChar LyX
- and other programs using 
+ and other programs using
+\change_inserted -712698321 1786885656
+ those functions
+\change_deleted -712698321 1786885661
+ 
 \family sans
 Cut
 \family default
@@ -1571,6 +1611,8 @@ Copy
  and 
 \family sans
 Paste
+\change_unchanged
+
 \family default
 .
  
@@ -1600,6 +1642,65 @@ Recent
 \family default
  shows you a list of the last several strings you have pasted.
  You can insert one at the current cursor position by clicking on a list entry.
+\change_inserted -712698321 1786885695
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1786886236
+The submenu 
+\family sans
+Copy
+\begin_inset space ~
+\end_inset
+
+Special
+\family default
+ allows you to copy selected text to the external clipboard in specific forms:
+ in their \SpecialChar LaTeX
+,
+ XHTML,
+ and DocBook representations (i.
+\begin_inset space \thinspace{}
+\end_inset
+
+e.,
+ the way it would be exported by \SpecialChar LyX
+ to those formats).
+ Furthermore,
+ there is a 
+\family sans
+Plain Text (without Labels)
+\family default
+ variant available in the submenu.
+ This is similar to the default 
+\family sans
+Copy
+\family default
+ action,
+ with one difference:
+ it does not prepend a label (such as 
+\begin_inset Quotes eld
+\end_inset
+
+Abstract
+\begin_inset Quotes erd
+\end_inset
+
+,
+ 
+\begin_inset Quotes eld
+\end_inset
+
+Theorem
+\begin_inset Quotes erd
+\end_inset
+
+ or even the number of an enumerated list paragraph) to the copy if the paragraph has such a label assigned.
+ It really only gives you the text under selection.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -44957,7 +45058,12 @@ nolink "false"
 \begin_layout Subsection
 Cut,
  Copy,
- Paste,
+ 
+\change_inserted -712698321 1786885565
+Copy Special,
+ 
+\change_unchanged
+Paste,
  Paste Recent,
  Paste Special
 \end_layout

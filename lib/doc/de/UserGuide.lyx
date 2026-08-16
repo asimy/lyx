@@ -1376,6 +1376,16 @@ arg   "copy"
 \begin_layout Itemize
 
 \family sans
+Kopieren
+\begin_inset space \space{}
+\end_inset
+
+(speziell)
+\end_layout
+
+\begin_layout Itemize
+
+\family sans
 Einfügen
 \family default
 
@@ -1484,9 +1494,7 @@ arg   "dialog-show findreplace"
 \end_layout
 
 \begin_layout Standard
-Die ersten drei sind selbsterklärend.
- Sie können auch Text zwischen \SpecialChar LyX
- und anderen Programmen durch 
+
 \family sans
 Ausschneiden
 \family default
@@ -1499,7 +1507,9 @@ Ausschneiden
 \family sans
 Einfügen
 \family default
- kopieren.
+ sind selbsterklärend.
+ Sie können auch Text zwischen \SpecialChar LyX
+ und anderen Programmen mithilfe dieser Funktionen kopieren.
  
 \family sans
 Ausschneiden
@@ -1538,6 +1548,61 @@ Auswahl)
 \family default
  listet die zuletzt eingefügten Textstücke auf.
  Durch anklicken können Sie eins davon an der momentanen Cursorposition einfügen.
+\end_layout
+
+\begin_layout Standard
+Das Untermenü 
+\family sans
+Kopieren
+\begin_inset space \space{}
+\end_inset
+
+(speziell)
+\family default
+ ermöglicht es Ihnen,
+ ausgewählten Text in spezifischen Formaten in die externe Zwischenablage zu kopieren:
+ \SpecialChar LaTeX
+,
+ XHTML und DocBook (d.
+\begin_inset space \thinspace{}
+\end_inset
+
+h.
+ so,
+ wie er von \SpecialChar LyX
+ in diese Formate exportiert werden würde).
+ Außerdem bietet das Untermenü eine Variante 
+\family sans
+Einfacher Text (ohne Marken)
+\family default
+.
+ Diese ist ähnlich wie die normale Aktion 
+\family sans
+Kopieren
+\family default
+,
+ mit einem entscheidenden Unterschied:
+ Sie stellt dem kopierten Texte anders als die Standardfunktion keine Marke (wie 
+\begin_inset Quotes gld
+\end_inset
+
+Abstract
+\begin_inset Quotes grd
+\end_inset
+
+,
+ 
+\begin_inset Quotes gld
+\end_inset
+
+Theorem
+\begin_inset Quotes grd
+\end_inset
+
+ oder die Nummer in einer nummerierten Liste) voran,
+ wenn dem Absatz eine solche Marke zugewiesen ist.
+ Kopiert wird nur der Text,
+ der ausgewählt wurde.
 \end_layout
 
 \begin_layout Standard
@@ -43864,6 +43929,7 @@ nolink "false"
 \begin_layout Subsection
 Ausschneiden,
  Kopieren,
+ Kopieren (speziell),
  Einfügen,
  Einfügen (vorherige Auswahl),
  Einfügen (speziell)
