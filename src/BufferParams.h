@@ -646,7 +646,8 @@ public:
 		MathML3 = 4,
 		HTML = 1,
 		Images = 2,
-		LaTeX = 3
+		LaTeX = 3,
+		MathJax = 5
 	};
 	/// what to use for math output. present choices are above
 	MathOutput html_math_output;

@@ -2803,6 +2803,22 @@ void InsetMathHull::xhtml(XMLStream & xs, OutputParams const & op) const
 		}
 		// In case of failure, generate an image.
 	}
+	if (mathtype == BufferParams::MathJax) {
+		// Unfortunately, we cannot use latexString() because we want
+		// \(...\) rather than $...$.
+		// The returned value already has the correct escaping for HTML.
+		docstring const latex = mathAsLatex();
+
+		// FIXME XHTML
+		// probably should allow for some kind of customization here
+		docstring const starttag = (getType() == hullSimple) ? from_ascii("\\(") : from_ascii("\\[");
+		docstring const endtag = (getType() == hullSimple) ? from_ascii("\\)") : from_ascii("\\]");
+		xs << starttag
+		   << XMLStream::ESCAPE_NONE << latex
+		   << endtag
+		   << xml::CR();
+		success = true;
+	}
 
 	// what we actually want is this:
 	// if (

@@ -1978,7 +1978,16 @@ def convert_svmatters(document):
                 document.body[i : i + 1] = ["\\begin_layout Standard", "\\start_of_matter mainmatter"]
             elif matter == "Back Matter":
                 document.body[i : i + 1] = ["\\begin_layout Standard", "\\start_of_matter backmatter"]
-        
+
+
+def revert_mathjax(document):
+    """Revert MathJax XHTML math output to default (MathMLCore)"""
+    i = find_token(document.header, "\\html_math_output", 0)
+    if i == -1:
+        return
+    
+    if get_value(document.header, "\\html_math_output", i) == "5":
+        document.header[i] = "\\html_math_output 0"
 
 ##
 # Conversion hub
@@ -2000,11 +2009,13 @@ convert = [
     [655, []],
     [656, []],
     [657, [convert_svmatters]],
-    [658, [convert_use_alignedoverset, convert_alignedoverset_body]]
+    [658, [convert_use_alignedoverset, convert_alignedoverset_body]],
+    [659, []]
 ]
 
 
 revert = [
+    [658, [revert_mathjax]],
     [657, [revert_use_alignedoverset]],
     [656, [revert_matters]],
     [655, [revert_parfillskip]],

@@ -2323,6 +2323,13 @@ Buffer::ExportStatus Buffer::writeLyXHTMLSource(odocstream & os,
 		         xml::escapeString(doctitle, XMLStream::ESCAPE_ALL))
 		   << "</title>\n";
 
+		if (params().html_math_output == BufferParams::MathJax)
+			os << "\n<script id=\"MathJax-script\" "
+			   << "async=\"async\" "
+			   << "src=\"https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js\">"
+			   << "</script>"
+			   << "\n\n";
+
 		docstring styles = features.getTClassHTMLPreamble();
 		if (!styles.empty())
 			os << "\n<!-- Text Class Preamble -->\n" << styles << '\n';
@@ -4631,6 +4638,9 @@ void Buffer::setMathFlavor(OutputParams & op) const
 		break;
 	case BufferParams::LaTeX:
 		op.math_flavor = OutputParams::MathAsLaTeX;
+		break;
+	case BufferParams::MathJax:
+		op.math_flavor = OutputParams::MathAsMathJax;
 		break;
 	}
 }

@@ -58,7 +58,8 @@ public:
 		MathAsMathML3,
 		MathAsHTML,
 		MathAsImages,
-		MathAsLaTeX
+		MathAsLaTeX,
+		MathAsMathJax
 	};
 
 	enum TableCell {
