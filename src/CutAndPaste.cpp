@@ -1045,9 +1045,9 @@ void cutSelectionToTemp(Cursor & cur, bool realcut)
 }
 
 
-void copySelection(Cursor const & cur, int const option)
+void copySelection(Cursor const & cur, int const option, bool const with_label)
 {
-	copySelection(cur, cur.selectionAsString(true, true, option));
+	copySelection(cur, cur.selectionAsString(with_label, true, option));
 }
 
 

@@ -163,6 +163,7 @@ Menuset
 		Item "Copy as LaTeX|L" "copy latex"
 		Item "Copy as XHTML|H" "copy xhtml"
 		Item "Copy as DocBook|D" "copy docbook"
+		Item "Copy as Plain Text (without Labels)|T" "copy plain"
 	End
 
 	Menu "edit_paste"

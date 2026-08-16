@@ -2693,7 +2693,8 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 			option = AS_STR_XHTML;
 		else if (type == "docbook")
 			option = AS_STR_DOCBOOK;
-		cap::copySelection(cur, option);
+		bool const with_label = type != "plain";
+		cap::copySelection(cur, option, with_label);
 		if (!type.empty())
 			cur.message(bformat(_("Copy to Format: %1$s"), from_ascii(type)));
 		else
