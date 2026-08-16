@@ -753,25 +753,26 @@ void GuiWorkArea::contextMenuEvent(QContextMenuEvent * e)
 		// the menu name is set on mouse press
 		name = d->context_menu_name_;
 	else {
-		QPoint pos = e->pos();
 		Cursor const & cur = d->buffer_view_->cursor();
+		int x, y;
+		cur.getPos(x, y);
 		if (e->reason() == QContextMenuEvent::Keyboard && cur.inTexted()) {
 			// Do not access the context menu of math right in front of before
 			// the cursor. This does not work when the cursor is in text.
 			Inset * inset = cur.paragraph().getInset(cur.pos());
 			if (inset && inset->asInsetMath())
-				--pos.rx();
+				--x;
 			else if (cur.pos() > 0) {
 				inset = cur.paragraph().getInset(cur.pos() - 1);
 				if (inset)
-					++pos.rx();
+					++x;
 			}
 		}
 		if (e->reason() == QContextMenuEvent::Keyboard)
 			// Subtract the top margin, see #12811
-			pos.setY(pos.y() - d->buffer_view_->topMargin());
+			y -= d->buffer_view_->topMargin();
 
-		name = d->buffer_view_->contextMenu(pos.x(), pos.y());
+		name = d->buffer_view_->contextMenu(x, y);
 	}
 
 	if (name.empty()) {
