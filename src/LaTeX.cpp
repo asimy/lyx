@@ -940,17 +940,17 @@ bool checkProcessorAuth(string const & doc_fname, string const & command)
 		return true;
 
 	docstring const title =
-		_("A LaTeX backend requires your authorization");
+		_("A bibliography or index processor requires your authorization");
 	docstring const warning = bformat(
-		_("<p>The following LaTeX backend has been requested "
-		  "to allow execution of external programs:</p>"
+		_("<p>The following bibliography or index processor has been "
+		  "requested to run as an external program:</p>"
 		  "<center><p>%1$s</p></center>"
-		  "<p>The external programs can execute arbitrary commands on "
+		  "<p>Such processors can execute arbitrary commands on "
 		  "your system, including dangerous ones, if instructed to do "
 		  "so by a maliciously crafted LyX document.</p>"),
 		from_utf8("<tt>" + command + "</tt>"))
-		+ _("<p>Should LaTeX backends be allowed to run external "
-		    "programs?</p><p><b>Allow them only if you trust the "
+		+ _("<p>Should this processor be allowed to run?</p>"
+		    "<p><b>Allow it only if you trust the "
 		    "origin/sender of the LyX document!</b></p>");
 
 	// No document identity (preview, clone, import): cannot persist a
