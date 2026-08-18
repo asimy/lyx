@@ -761,9 +761,9 @@ void Compare::Impl::diff_i(DocRangePair const & rp)
 	// the strings were completely different, or we found a middle
 	// snake and we can split the string into two parts to process.
 	if (L_ses == 0)
-		// Two the same strings (this must be a very rare case, because
-		// usually this will be part of a snake adjacent to these strings).
-		writeToDestBuffer(rp.o);
+		// Two the same strings at this level, but nested insets may still
+		// differ - processSnake recurses into them via diffInset().
+		processSnake(rp);
 
 	else if (middle_snake.o.empty()) {
 		// Two totally different strings
