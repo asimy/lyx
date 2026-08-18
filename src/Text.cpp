@@ -2807,6 +2807,13 @@ void Text::setFont(BufferView const & bv, CursorSlice const & begin,
 			continue;
 		pit_type const pit = dit.pit();
 		pos_type const pos = dit.pos();
+		// Do not apply font changes to passthru (e.g. Verbatim)
+		// paragraphs: they would be output as literal LaTeX code
+		// (\textcolor{...}{...} etc.) rather than rendered (bug 13350).
+		// Checking per position also covers a selection that spans
+		// both passthru and normal paragraphs.
+		if (pars_[pit].isPassThru())
+			continue;
 		Inset * inset = pars_[pit].getInset(pos);
 		if (inset && inset->resetFontEdit()) {
 			// We need to propagate the font change to all
@@ -7121,7 +7128,7 @@ bool Text::getStatus(Cursor & cur, FuncRequest const & cmd,
 	}
 
 	case LFUN_TEXTSTYLE_APPLY:
-		enable = !freeFonts.empty();
+		enable = !freeFonts.empty() && !cur.paragraph().isPassThru();
 		break;
 
 	case LFUN_WORD_DELETE_FORWARD:
