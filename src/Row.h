@@ -285,6 +285,10 @@ public:
 	void last(bool b) { last_ = b; }
 	///
 	bool last() const { return last_; }
+	/// set horizontal position for this row and the flowing insets that it contains
+	void setXRecursive(int x) const;
+	///
+	int x() const { return x_; }
 
 	///
 	Dimension const & dim() const { return dim_; }
@@ -314,9 +318,9 @@ public:
 	void checkChangeBar();
 
 	/// The offset of the left-most cursor position on the row
-	int left_x() const;
+	int left_x(bool skip_virtual = false) const;
 	/// The offset of the right-most cursor position on the row
-	int right_x() const;
+	int right_x(bool skip_virtual = false) const;
 
 	// Set the extra spacing for every expanding character in STRING-type
 	// elements.  \param w is the total amount of extra width for the row to be
@@ -324,8 +328,8 @@ public:
 	bool setExtraWidth(int w);
 
 	/** Return character position and boundary value that are the
-	 *  closest to pixel position \param x. The value \param x is
-	 *  adjusted to the actual pixel position.
+	 *  closest to screen pixel position \param x. The value \param x
+	 *  is adjusted to the actual pixel position.
 	 */
 	std::pair<pos_type, bool> x2pos(int & x) const;
 	/** Return the pixel position that corresponds to the position and
@@ -494,6 +498,8 @@ private:
 	bool first_ = false;
 	// true when the row is the last of the paragraph
 	bool last_ = false;
+	// horizontal position of the row in screen coordinates
+	mutable int x_ = 0;
 };
 
 std::ostream & operator<<(std::ostream & os, Row::Elements const & elts);

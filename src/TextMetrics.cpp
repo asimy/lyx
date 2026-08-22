@@ -241,6 +241,16 @@ void setDimensionRecursive(BufferView * bv, ParagraphMetrics & pm)
 }
 
 
+void TextMetrics::updatePosCache(pit_type pit, int y) const
+{
+	setPositionRecursive(par_metrics_[pit], y);
+
+	frontend::NullPainter np;
+	PainterInfo pi(bv_, np);
+	drawParagraph(pi, pit, origin_.x, y);
+}
+
+
 void TextMetrics::newParMetricsDown()
 {
 	pair<pit_type, ParagraphMetrics> const & last = *par_metrics_.rbegin();
@@ -250,8 +260,7 @@ void TextMetrics::newParMetricsDown()
 
 	// do it and update its position.
 	redoParagraph(pit);
-	setPositionRecursive(par_metrics_[pit], last.second.bottom() + par_metrics_[pit].ascent());
-	updatePosCache(pit);
+	updatePosCache(pit, last.second.bottom() + par_metrics_[pit].ascent());
 }
 
 
@@ -264,8 +273,7 @@ void TextMetrics::newParMetricsUp()
 	pit_type const pit = first.first - 1;
 	// do it and update its position.
 	redoParagraph(pit);
-	setPositionRecursive(par_metrics_[pit], first.second.top() - par_metrics_[pit].descent());
-	updatePosCache(pit);
+	updatePosCache(pit, first.second.top() - par_metrics_[pit].descent());
 }
 
 
@@ -320,14 +328,6 @@ void TextMetrics::updateMetrics(pit_type const anchor_pit, int const anchor_ypos
 		<< " y2 = " << y2
 		<< " pit1 = " << pit1
 		<< " pit2 = " << pit2);
-}
-
-
-void TextMetrics::updatePosCache(pit_type pit) const
-{
-	frontend::NullPainter np;
-	PainterInfo pi(bv_, np);
-	drawParagraph(pi, pit, origin_.x, par_metrics_[pit].position());
 }
 
 
@@ -519,13 +519,10 @@ Row newRow(TextMetrics const & tm, pit_type pit, pos_type pos, bool is_rtl,
 class CollectInfo {
 public:
 	//
-	CollectInfo(Row::iterator const & it, BufferView & bv, bool rtl, int offset)
+	CollectInfo(Row::iterator const & it, BufferView & bv, bool rtl)
 		: bv_(bv), inset_(const_cast<Inset *>(it->inset)), pos_(it->pos), rtl_(rtl),
 		  itbeg_(next(it)), tm_(bv_.textMetrics(inset_->getText(0))),
-		  pm_(tm_.resetParMetrics(0))
-	{
-		tm_.offset(offset);
-	}
+		  pm_(tm_.resetParMetrics(0)) {}
 	//
 	void itbeg(Row::iterator const & it) { itbeg_ = it; }
 	//
@@ -540,9 +537,9 @@ public:
 		// move elements in the newly created row
 		// FIXME: use std::make_move_iterator
 		rb.insert(rb.end(), itbeg_, itend);
+		rb.endpos(rb.empty() ? rb.pos() : (rb.back().endpos + rb.back().trimmed));
 		// make sure that the RTL elements are in reverse ordering
 		rb.reverseRTL();
-		rb.endpos(rb.empty() ? rb.pos() : (rb.back().endpos + rb.back().trimmed));
 		setRowMargins(rb, tm_, itbeg_->pos);
 		// replace them with a single INSETROW element
 		auto begidx = itbeg_ - row.begin();
@@ -616,8 +613,7 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 			switch(it->type) {
 			case Row::INSETBEGIN: {
 				// a new inset collect
-				int const offset = partial_width + it->full_width() - leftMargin(row.pit());
-				lst.emplace_front(it, bv, it->isRTL(), offset);
+				lst.emplace_front(it, bv, it->isRTL());
 				break;
 			}
 			case Row::INSETEND: {
@@ -1804,12 +1800,10 @@ pair<pos_type, bool> TextMetrics::getPosNearX(Row const & row, int & x) const
 	/// x Paragraph coordinate is always 0 for main text anyway.
 
 	// Adapt to cursor row scroll offset if applicable.
-	int const offset = bv_->horizScrollOffset(text_, row.pit(), row.pos())
-		+ (row.pos() > 0 ? offset_ : 0);
-
-	x += offset - origin_.x;
+	int const offset = bv_->horizScrollOffset(text_, row.pit(), row.pos());
+	x += offset;
 	auto [pos, boundary] = row.x2pos(x);
-	x -= offset - origin_.x;
+	x -= offset;
 
 	//LYXERR0("getPosNearX ==> pos=" << pos << ", boundary=" << boundary);
 	return make_pair(pos, boundary);
@@ -1951,12 +1945,9 @@ void TextMetrics::setCursorFromCoordinates(Cursor & cur, int x, int y)
 Row::Element const * TextMetrics::checkInsetHit(Row const & row, int x) const
 {
 	// Adapt to cursor row scroll offset if applicable.
-	int const scrolloffset = bv_->horizScrollOffset(text_, row.pit(), row.pos());
-	x += scrolloffset - origin_.x;
-	if (row.pos() > 0)
-		x += offset_;
+	x += bv_->horizScrollOffset(text_, row.pit(), row.pos());
 
-	int xx = row.left_margin;
+	int xx = row.left_x();
 	for (auto const & e : row) {
 		if (xx > x)
 			break;
@@ -2310,10 +2301,10 @@ void TextMetrics::spellCheckRows(PainterInfo & pi, pit_type const pit) const
 }
 
 
+// FIXME: rows know their horizontal position. Parameter x can be removed (and probably y too)
 void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const x, int y) const
 {
 	ParagraphMetrics const & pm = par_metrics_[pit];
-	size_t const nrows = pm.rows().size();
 	if (pm.rows().empty())
 		return;
 	int const wh = bv_->workHeight();
@@ -2329,15 +2320,11 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 
 	// Use fast lane in nodraw stage.
 	if (pi.pain.isNull()) {
-		for (size_t i = 0; i != nrows; ++i) {
-
-			Row const & row = pm.rows()[i];
+		for (auto & row : pm.rows()) {
+			row.setXRecursive(x);
 			// Adapt to cursor row scroll offset if applicable.
-			int row_x = x - bv_->horizScrollOffset(text_, pit, row.pos());
-			// Adapt to flowing inset first row offset if relevant
-			if (i > 0)
-				row_x -= offset_;
-			else
+			int const row_x = row.x() - bv_->horizScrollOffset(text_, pit, row.pos());
+			if (!row.first())
 				y += row.ascent();
 
 			// It is not needed to draw on screen if we are not inside
@@ -2362,8 +2349,14 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 		theSession().bookmarks().bookmarksInPar(bv_->buffer().fileName(), pm.id());
 
 	for (Row const & row : pm.rows()) {
+		// Sanity check
+		if (x != row.x()) {
+			LYXERR0(__func__ << " Fixing incorrect row position" << _v_(row.x()) << " to new value" <<_v_(x));
+			row.setXRecursive(x);
+		}
+
 		// Adapt to cursor row scroll offset if applicable.
-		int row_x = x - bv_->horizScrollOffset(text_, pit, row.pos());
+		int const offset = bv_->horizScrollOffset(text_, pit, row.pos());
 		if (!row.first())
 			y += row.ascent();
 
@@ -2376,7 +2369,7 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 			continue;
 		}
 
-		RowPainter rp(pi, *text_, row, row_x, y);
+		RowPainter rp(pi, *text_, row, x - offset, y);
 
 		// Don't paint the row if a full repaint has not been requested
 		// and if it has not changed.
@@ -2385,8 +2378,8 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 			// unchanged.
 			rp.paintOnlyInsets();
 			rp.paintTooLargeMarks(
-				row_x + row.left_x() < bv_->leftMargin(),
-				row_x + row.right_x() > bv_->workWidth() - bv_->rightMargin());
+				row.left_x(true) - offset < bv_->leftMargin(),
+				row.right_x(true) - offset > bv_->workWidth() - bv_->rightMargin());
 			row.changed(false);
 			y += row.descent();
 			continue;
@@ -2407,7 +2400,7 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 		    && (row.selection() || pi.full_repaint || row.changed())) {
 			string const foreword = text_->isMainText() ? "main  text redraw "
 				: "inset text redraw ";
-			LYXERR0(foreword << "@(" << row_x << "," << y << ") " << "pit=" << pit
+			LYXERR0(foreword << "@(" << x - offset << "," << y << ") " << "pit=" << pit
 					<< " row=" << &row - &pm.rows().front()
 			        << (row.selection() ? " row_selection": "")
 			        << (pi.full_repaint ? " full_repaint" : "")
@@ -2430,8 +2423,8 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 			rp.paintLast();
 		rp.paintAllElements();
 		rp.paintTooLargeMarks(
-			row_x + row.left_x() < bv_->leftMargin(),
-			row_x + row.right_x() > bv_->workWidth() - bv_->rightMargin());
+			row.left_x(true) - offset < bv_->leftMargin(),
+			row.right_x(true) - offset > bv_->workWidth() - bv_->rightMargin());
 		// indicate bookmarks presence in margin
 		if (lyxrc.bookmarks_visibility == LyXRC::BMK_MARGIN)
 			for (auto const & bp_p : bpl)
@@ -2453,7 +2446,7 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 		FontInfo fi(sane_font);
 		fi.setSize(TINY_SIZE);
 		fi.setColor(Color_red);
-		pi.pain.text(row_x, y, convert<docstring>(count), fi);
+		pi.pain.text(x - offset, y, convert<docstring>(count), fi);
 #endif
 
 		// Restore full_repaint status.

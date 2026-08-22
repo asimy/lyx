@@ -985,10 +985,6 @@ Point InsetText::coordOffset(BufferView const & bv, CursorSlice const & sl, bool
 	ParagraphMetrics const & pm = tm.parMetrics(sl.pit());
 	auto [index, p] = pm.getRowIndexAndPoint(sl.pos(), boundary);
 
-	p.x += tm.origin().x;
-	if (isFlowing(bv) && index > 0)
-		p.x -= tm.offset();
-
 	if (!text().isMainText()) {
 		for (pit_type pit = 0; pit < sl.pit(); ++pit)
 			p.y += tm.parMetrics(pit).height();

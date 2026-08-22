@@ -422,6 +422,7 @@ ostream & operator<<(ostream & os, Row::Elements const & elts)
 ostream & operator<<(ostream & os, Row const & row)
 {
 	os << " pit: " << row.pit_ << " pos: " << row.pos_ << " end: " << row.end_
+	   << " xpos: " << row.x_
 	   << " left_margin: " << row.left_margin
 	   << " width: " << row.dim_.wid
 	   << " right_margin: " << row.right_margin
@@ -433,7 +434,7 @@ ostream & operator<<(ostream & os, Row const & row)
 	   << " flushed: " << row.flushed_
 	   << " rtl=" << row.rtl_ << "\n";
 	// We cannot use the operator above, unfortunately
-	double x = row.left_margin;
+	double x = row.left_x();
 	for (Row::Element const & e : row.elements_) {
 		os << "x=" << x << " => " << e << endl;
 		x += e.full_width();
@@ -442,30 +443,48 @@ ostream & operator<<(ostream & os, Row const & row)
 }
 
 
-int Row::left_x() const
+void Row::setXRecursive(int x) const
 {
-	double x = left_margin;
-	const_iterator const end = elements_.end();
-	const_iterator cit = elements_.begin();
-	while (cit != end && cit->isVirtual()) {
-		x += cit->full_width();
-		++cit;
+	x_ = x;
+	x += left_margin;
+	for (auto const & e : elements_) {
+		if (e.type == INSETROW)
+			e.irow->setXRecursive(x);
+		x += e.full_width();
+	}
+}
+
+
+int Row::left_x(bool skip_virtual) const
+{
+	double x = x_ + left_margin;
+
+	if (skip_virtual) {
+		const_iterator const end = elements_.end();
+		const_iterator cit = elements_.begin();
+		while (cit != end && cit->isVirtual()) {
+			x += cit->full_width();
+			++cit;
+		}
 	}
 	return support::iround(x);
 }
 
 
-int Row::right_x() const
+int Row::right_x(bool skip_virtual) const
 {
-	double x = dim_.wid;
-	const_iterator const begin = elements_.begin();
-	const_iterator cit = elements_.end();
-	while (cit != begin) {
-		--cit;
-		if (cit->isVirtual())
-			x -= cit->full_width();
-		else
-			break;
+	double x = x_ + dim_.wid;
+
+	if (skip_virtual) {
+		const_iterator const begin = elements_.begin();
+		const_iterator cit = elements_.end();
+		while (cit != begin) {
+			--cit;
+			if (cit->isVirtual())
+				x -= cit->full_width();
+			else
+				break;
+		}
 	}
 	return support::iround(x);
 }
@@ -502,20 +521,20 @@ pair<pos_type, bool> Row::x2pos(int & x) const
 {
 	// empty row case is easy.
 	if (empty()) {
-		x = left_margin;
+		x = left_x();
 		return { pos(), end_boundary() };
 	}
 
 	pos_type retpos = pos();
 	bool boundary = false;
-	if (x <= left_margin) {
+	if (x <= left_x()) {
 		retpos = front().left_pos();
-		x = left_margin;
-	} else if (x >= width()) {
+		x = left_x();
+	} else if (x >= right_x()) {
 		retpos = back().right_pos();
-		x = width();
+		x = right_x();
 	} else {
-		double w = left_margin;
+		double w = left_x();
 		const_iterator cit = begin();
 		const_iterator cend = end();
 		for ( ; cit != cend; ++cit) {
@@ -872,7 +891,7 @@ void Row::reverseRTL()
 std::pair<Row::const_iterator const, double>
 Row::findElementHelper(pos_type const i, bool boundary) const
 {
-	double x = left_margin;
+	double x = left_x();
 	// To handle cursor at the end of paragraph, pretend boundary is true.
 	if (i == endpos() && last())
 		boundary = true;

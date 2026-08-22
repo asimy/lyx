@@ -100,9 +100,10 @@ public:
 	bool metrics(MetricsInfo const & mi, Dimension & dim, int min_width = 0);
 
 	/// The "nodraw" drawing stage for one single paragraph: set the
-	/// positions of the insets contained in this paragraph in metrics
-	/// cache. Related to BufferView::updatePosCache.
-	void updatePosCache(pit_type pit) const;
+	/// vertical position of this paragraph and the positions of the
+	/// insets that it contains in metrics cache. Related to
+	/// BufferView::updatePosCache.
+	void updatePosCache(pit_type pit, int y) const;
 
 	/// Gets the fully instantiated font at a given position in a paragraph.
 	/// Basically the same routine as Paragraph::getFont() in Paragraph.cpp.
@@ -148,11 +149,6 @@ public:
 	void clear() { par_metrics_.clear(); }
 	/// Is cache of paragraph metrics empty ?
 	bool empty() const { return par_metrics_.empty(); }
-
-	///
-	void offset(int ofs) { offset_ = ofs; }
-	///
-	int offset() const { return offset_; }
 
 	///
 	int ascent() const { return dim_.asc; }
@@ -292,13 +288,6 @@ private:
 	bool tight_ = false;
 	// Where the text was at draw time
 	mutable Point origin_;
-	/** horizontal offset wrt inset origin. The semantics is as follows:
-	 *  - the first row starts at origin.x_,
-	 *  - the others start at origin.x_ - offset_.
-	 * offset_ is 0 for non-flowing insets.
-	 * This value is set before computing the metrics of the inset.
-	 **/
-	int offset_ = 0;
 
 
 // temporary public:

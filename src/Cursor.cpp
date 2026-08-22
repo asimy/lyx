@@ -1369,7 +1369,7 @@ void Cursor::posVisToRowExtremity(bool left)
 	Row const & row = textRow();
 	// Looking for extremities is like clicking on the left or the
 	// right of the row.
-	int x = tm.origin().x - (row.first() ? 0 : tm.offset()) + (left ? 0 : row.width());
+	int x = left ? row.left_x() : row.right_x();
 	auto [p, b] = tm.getPosNearX(row, x);
 	pos() = p;
 	boundary(b);

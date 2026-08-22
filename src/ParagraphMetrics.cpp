@@ -110,8 +110,8 @@ ParagraphMetrics::getRowIndexAndPoint(pos_type pos, bool boundary) const
 
 	// This makes a difference when the first row is empty (e.g. before display math)
 	if (pos == 0 && boundary) {
-		p.x = rows_.front().left_margin;
-		p.y = rows_.front().ascent();
+		Row const & front = rows_.front();
+		p = { front.left_x(), front.ascent() };
 		return { 0, p };
 	}
 
