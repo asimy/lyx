@@ -62,6 +62,7 @@ Style Theorem*
 	TheoremName           thm*
 	TheoremCounter        none
 	TheoremLaTeXName      theoremname
+	TheoremCrossRefName   Theorem
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\theoremname}{_(Theorem)}}
 	EndBabelPreamble
@@ -81,6 +82,7 @@ Style Corollary*
 	TheoremName           cor*
 	TheoremCounter        none
 	TheoremLaTeXName      corollaryname
+	TheoremCrossRefName   Corollary
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\corollaryname}{_(Corollary)}}
 	EndBabelPreamble
@@ -99,6 +101,7 @@ Style Lemma*
 	TheoremName           lem*
 	TheoremCounter        none
 	TheoremLaTeXName      lemmaname
+	TheoremCrossRefName   Lemma
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\lemmaname}{_(Lemma)}}
 	EndBabelPreamble
@@ -117,6 +120,7 @@ Style Proposition*
 	TheoremName           prop*
 	TheoremCounter        none
 	TheoremLaTeXName      propositionname
+	TheoremCrossRefName   Proposition
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\propositionname}{_(Proposition)}}
 	EndBabelPreamble
@@ -135,6 +139,7 @@ Style Conjecture*
 	TheoremName           conjecture*
 	TheoremCounter        none
 	TheoremLaTeXName      conjecturename
+	TheoremCrossRefName   Conjecture
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\conjecturename}{_(Conjecture)}}
 	EndBabelPreamble
@@ -153,6 +158,7 @@ Style Fact*
 	TheoremName           fact*
 	TheoremCounter        none
 	TheoremLaTeXName      factname
+	TheoremCrossRefName   Fact
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\factname}{_(Fact)}}
 	EndBabelPreamble
@@ -180,6 +186,7 @@ Style Definition*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      definitionname
+	TheoremCrossRefName   Definition
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\definitionname}{_(Definition)}}
 	EndBabelPreamble
@@ -199,6 +206,7 @@ Style Example*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      examplename
+	TheoremCrossRefName   Example
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\examplename}{_(Example)}}
 	EndBabelPreamble
@@ -216,6 +224,7 @@ Style Problem*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      problemname
+	TheoremCrossRefName   Problem
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\problemname}{_(Problem)}}
 	EndBabelPreamble
@@ -235,6 +244,7 @@ Style Exercise*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      exercisename
+	TheoremCrossRefName   Exercise
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\exercisename}{_(Exercise)}}
 	EndBabelPreamble
@@ -254,6 +264,7 @@ Style Solution*
 	TheoremStyle          definition
 	TheoremCounter        none
 	TheoremLaTeXName      solutionname
+	TheoremCrossRefName   Solution
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\solutionname}{_(Solution)}}
 	EndBabelPreamble
@@ -281,6 +292,7 @@ Style Remark*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      remarkname
+	TheoremCrossRefName   Remark
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\remarkname}{_(Remark)}}
 	EndBabelPreamble
@@ -300,6 +312,7 @@ Style Claim*
 	TheoremStyle          remark
 	TheoremCounter        none
 	TheoremLaTeXName      claimname
+	TheoremCrossRefName   Claim
 	BabelPreamble
 	  \addto\captions$$lang{\renewcommand{\claimname}{_(Claim)}}
 	EndBabelPreamble
