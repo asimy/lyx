@@ -12447,11 +12447,40 @@ status collapsed
 \end_inset
 
  gesetzt werden.
- \SpecialChar LyX
- erzeugt in diesem Falls sich \SpecialChar LyX
- nicht im \SpecialChar LaTeX
--Modus befindet,
- erzeugt es für jedes zusätzliche Leerzeichen ein geschütztes Leerzeichen.
+ Falls 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Passthru 1
+\end_layout
+
+\end_inset
+
+ nicht gesetzt ist,
+ erzeugt \SpecialChar LyX
+ für jedes zusätzliche Leerzeichen ein geschütztes Leerzeichen.
+ 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+FreeSpacing
+\end_layout
+
+\end_inset
+
+ impliziert 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+KeepEmpty
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Description
