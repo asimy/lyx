@@ -1737,7 +1737,7 @@ void Layout::write(ostream & os) const
 	if (!escape_chars.empty())
 		os << "\tEscapeChars " << to_utf8(escape_chars) << '\n';
 	if (!pass_thru_chars.empty())
-		os << "\tPassThruChars " << to_utf8(pass_thru_chars) << '\n';
+		os << "\tPassThruChars \"" << to_utf8(pass_thru_chars) << "\"\n";
 	os << "\tParbreakIsNewline " << parbreak_is_newline << '\n';
 	switch (spacing.getSpace()) {
 	case Spacing::Double:
