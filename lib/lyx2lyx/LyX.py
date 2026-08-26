@@ -818,6 +818,11 @@ class LyX_base:
             self.warning("Malformed LyX document: Can't find end of local layout!")
             return
 
+        # If we have a Format declaration, this should come first
+        f = find_token(self.header, "Format ", i, j)
+        if f != -1:
+            i = f
+
         self.header[i + 1 : i + 1] = new_layout
 
     def del_local_layout(self, layout_def):
