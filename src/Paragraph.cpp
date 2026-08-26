@@ -639,7 +639,7 @@ bool Paragraph::isChanged(pos_type start, pos_type end) const
 }
 
 // FIXME: Ideally the diverse isChanged() methods should account for that!
-bool Paragraph::hasChangedInsets(pos_type start, pos_type end) const
+bool Paragraph::hasInsets(pos_type start, pos_type end, bool changed_only) const
 {
 	LASSERT(start >= 0 && start <= size(), return false);
 	LASSERT(end > start && end <= size() + 1, return false);
@@ -649,7 +649,7 @@ bool Paragraph::hasChangedInsets(pos_type start, pos_type end) const
 			continue;
 		if (icit.pos >= end)
 			break;
-		if (icit.inset && icit.inset->isChanged())
+		if (icit.inset && (!changed_only || icit.inset->isChanged()))
 			return true;
 	}
 	return false;

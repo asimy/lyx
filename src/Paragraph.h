@@ -283,8 +283,13 @@ public:
 	/// is there a change within the given range (does not
 	/// check contained paragraphs)
 	bool isChanged(pos_type start, pos_type end) const;
+	/// Is there an inset in the range [start, end)? With \p changed_only,
+	/// count only insets that carry a tracked change.
+	bool hasInsets(pos_type start, pos_type end,
+		bool changed_only = false) const;
 	/// Are there insets containing changes in the range?
-	bool hasChangedInsets(pos_type start, pos_type end) const;
+	bool hasChangedInsets(pos_type start, pos_type end) const
+		{ return hasInsets(start, end, true); }
 	/// is there an unchanged char at the given pos ?
 	bool isChanged(pos_type pos) const;
 	/// is there a change in the paragraph ?
