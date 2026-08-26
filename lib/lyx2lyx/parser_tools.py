@@ -289,10 +289,11 @@ def has_token(lines, token, directory=""):
         fn = get_quoted_value(lines, "filename", i, j)
         if directory:
             fn = os.path.join(directory, fn)
-        with open(fn) as f:
-            for line in f:
-                if line.startswith(token):
-                    return True
+        if fn.endswith(".lyx") and os.path.isfile(fn):
+            with open(fn) as f:
+                for line in f:
+                    if line.startswith(token):
+                        return True
         i += 1
         
     return False
