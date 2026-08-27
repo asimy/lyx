@@ -2056,7 +2056,7 @@ def revert_alltt(document):
 
     i = 0
     while True:
-        i = find_token(document.body, "\\begin_layout Code", i)
+        i = find_token_exact(document.body, "\\begin_layout Code", i)
         if i == -1:
             return
 
