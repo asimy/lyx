@@ -560,10 +560,15 @@ FileName const createLyXTmpDir(FileName const & deflt)
 	if (deflt.empty() || deflt == package().system_temp_dir())
 		return createTmpDir(package().system_temp_dir(), "lyx_tmpdir");
 
+	// TODO cross-platform divergence flagged - check needed on non existent
+	// parent dirs - on windows creates missing parents(to check), on linux 
+	// mkdir fails and we fallback to system temp below (checked)
 	if (deflt.createDirectory(0777))
 		return deflt;
 
-	if (deflt.isDirWritable()) {
+	// check dir first - dead link, plain file or missing parent dir will make
+	// isDirWritable assert (crash from user's POV)
+	if (deflt.isDirectory() && deflt.isDirWritable()) {
 		// deflt could not be created because it
 		// did exist already, so let's create our own
 		// dir inside deflt.
