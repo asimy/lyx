@@ -71,7 +71,7 @@
   LyX to copy the selection in a special representation to the external clipboard.
   Supported values are "latex", "docbook", and "xhtml", as well as "plain" which
   is equal to the default (copy as plain text string).
-  
+
 - The function paste now has a second optional argument "force" that will enforce
   conversion with the first argument "latex" or "html" even if the pasted string
   comes from the internal clipboard.
@@ -85,6 +85,11 @@
 
 !!!The following layout-related changes has been done in 2.6 development cycle:
 
+- The layout "LyX-Code" (used by most document classes) has been replaced by a new
+  layout, "Code". This employs the established alltt package and environment rather
+  than rolling an own (rather deficient) definition. Since the output of the old
+  and new layout is not identical, old documents will retain the LyX-Code layout
+  as a local layout (see Document > Settings > Local Layout).
 
 !!!The following LyX documents have been moved in 2.6:
 

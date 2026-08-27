@@ -557,7 +557,7 @@ Style Frame
 	Standard,Itemize,Enumerate,Description,FrameTitle,FrameSubtitle,Column,
 	Columns,ColumnsCenterAligned,ColumnsTopAligned,Pause,Overprint,OverlayArea,Only,Block,
 	ExampleBlock,AlertBlock,Bibliography,Quotation,Quote,Verse,Corollary,Definition,Definitions,
-	Example,Examples,Fact,Lemma,Proof,Theorem,LyX-Code
+	Example,Examples,Fact,Lemma,Proof,Theorem,Code
   EndAutoNests
   NeedCProtect    -1
 End
@@ -746,7 +746,7 @@ Style Columns
   AutoNests 
 	Standard,Column,Itemize,Enumerate,Description,Pause,Overprint,OverlayArea,Only,Block,
 	ExampleBlock,AlertBlock,Bibliography,Quotation,Quote,Verse,Corollary,Definition,Definitions,
-	Example,Examples,Fact,Lemma,Proof,Theorem,LyX-Code
+	Example,Examples,Fact,Lemma,Proof,Theorem,Code
   EndAutoNests
 End
 
@@ -982,7 +982,7 @@ Style Block
   EndArgument
   AutoNests 
 	Standard,Itemize,Enumerate,Description,Pause,Overprint,OverlayArea,Only,Quotation,
-	Quote,Verse,Corollary,Definition,Definitions,Example,Examples,Fact,Lemma,Proof,Theorem,LyX-Code
+	Quote,Verse,Corollary,Definition,Definitions,Example,Examples,Fact,Lemma,Proof,Theorem,Code
   EndAutoNests
 End
 
@@ -1351,7 +1351,7 @@ Style Corollary
     Tooltip        "Additional text appended to the theorem header"
   EndArgument
   AutoNests 
-	Standard,Itemize,Enumerate,Description,Pause,Overprint,OverlayArea,Only,LyX-Code
+	Standard,Itemize,Enumerate,Description,Pause,Overprint,OverlayArea,Only,Code
   EndAutoNests
 End
 
@@ -1412,41 +1412,30 @@ End
 # MISC.
 #
 
-Style LyX-Code
-  Category         MainText
-  Margin           Static
-  LatexType        Environment
-  LatexName        lyxcode
-  NextNoIndent     1
-  LeftMargin       MMM
-  RightMargin      MMM
-  TopSep           0.5
-  BottomSep        0.5
-  Align            Left
-  AlignPossible    Block, Left, Right, Center
-  LabelType        No_Label
-  FreeSpacing      1
-  Preamble
-  \newenvironment{lyxcode}
-    {\par\begin{list}{}{
-      \setlength{\rightmargin}{\leftmargin}
-      \setlength{\listparindent}{0pt}% needed for AMS classes
-      \raggedright
-      \setlength{\itemsep}{0pt}
-      \setlength{\parsep}{0pt}
-      \normalfont\ttfamily}%
-     \def\{{\char`\{}
-     \def\}{\char`\}}
-     \def\textasciitilde{\char`\~}
-     \item[]}
-    {\end{list}}
-  EndPreamble
+Style Code
+  Category              MainText
+  Margin                Static
+  LatexType             Environment
+  LatexName             alltt
+  NextNoIndent          1
+  TopSep                0.7
+  BottomSep             0.7
+  Align                 Left
+  AlignPossible         Block, Left, Right, Center
+  LabelType             No_Label
+  FreeSpacing           1
+  KeepEmpty             1
+  Newline               0
+  ParbreakIsNewline     1
+  PassThruChars         " ~$"
+  Requires              alltt
   Font
-    Family         Typewriter
+    Family              Typewriter
   EndFont
   DocBookTag            programlisting
   DocBookTagType        paragraph
-  DocBookAttr			language='lyx'
+# FIXME: check this!
+  DocBookAttr           language='lyx'
 End
  
 Style NoteItem

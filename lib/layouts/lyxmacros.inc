@@ -9,40 +9,30 @@
 
 
 Format 120
-Style LyX-Code
+
+Style Code
 	Category              MainText
-	Margin                Static
 	LatexType             Environment
-	LatexName             lyxcode
-	NextNoIndent          1
-	LeftMargin            MMM
-	RightMargin           MMM
-	TopSep                0.5
-	BottomSep             0.5
+	LatexName             alltt
+	TopSep                0.7
+	BottomSep             0.7
 	Align                 Left
 	AlignPossible         Block, Left, Right, Center
 	LabelType             No_Label
 	FreeSpacing           1
-	Preamble
-		\newenvironment{lyxcode}
-			{\par\begin{list}{}{
-				\setlength{\rightmargin}{\leftmargin}
-				\setlength{\listparindent}{0pt}% needed for AMS classes
-				\raggedright
-				\setlength{\itemsep}{0pt}
-				\setlength{\parsep}{0pt}
-				\normalfont\ttfamily}%
-			 \item[]}
-			{\end{list}}
-	EndPreamble
+	KeepEmpty             1
+	NewLine               0
+	ParbreakIsNewline     1
+	PassThruChars         " ~$"
+	Requires              alltt
 	Font
 	  Family              Typewriter
 	EndFont
 	DocBookTag            programlisting
-    DocBookTagType        paragraph
-	DocBookAttr			  language='lyx'
+	DocBookTagType        paragraph
+# FIXME: check this!
+	DocBookAttr           language='lyx'
 End
-
 
 Style Address
 	Category	      FrontMatter

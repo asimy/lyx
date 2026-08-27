@@ -1261,7 +1261,10 @@ void InsetMathHull::header_writeMath(TeXMathStream & os) const
 	case hullSimple:
 		if (os.ulemCmd())
 			os << "\\mbox{";
-		os << '$';
+		if (os.LaTeXDelims())
+			os << "\\(";
+		else
+			os << '$';
 		os.startOuterRow();
 		if (cell(0).empty())
 			os << ' ';
@@ -1326,7 +1329,10 @@ void InsetMathHull::footer_writeMath(TeXMathStream & os) const
 		break;
 
 	case hullSimple:
-		os << '$';
+		if (os.LaTeXDelims())
+			os << "\\)";
+		else
+			os << '$';
 		if (os.ulemCmd())
 			os << "}";
 		break;

@@ -61,6 +61,7 @@ from parser_tools import (
     find_token,
     find_token_backwards,
     find_token_exact,
+    has_token,
     get_bool_value,
     get_containing_inset,
     get_containing_layout,
@@ -1989,6 +1990,80 @@ def revert_mathjax(document):
     if get_value(document.header, "\\html_math_output", i) == "5":
         document.header[i] = "\\html_math_output 0"
 
+
+lyxcode_local_layout = [
+    "### Inserted by lyx2lyx (legacy LyX-Code) ###",
+    "Style LyX-Code",
+	"	Category              MainText",
+	"	Margin                Static",
+	"	LatexType             Environment",
+	"	LatexName             lyxcode",
+	"	NextNoIndent          1",
+	"	LeftMargin            MMM",
+	"	RightMargin           MMM",
+	"	TopSep                0.5",
+	"	BottomSep             0.5",
+	"	Align                 Left",
+	"	AlignPossible         Block, Left, Right, Center",
+	"	LabelType             No_Label",
+	"	FreeSpacing           1",
+	"	Preamble",
+	"		\\newenvironment{lyxcode}",
+	"			{\\par\\begin{list}{}{",
+	"				\\setlength{\\rightmargin}{\\leftmargin}",
+	"				\\setlength{\\listparindent}{0pt}% needed for AMS classes",
+	"				\\raggedright",
+	"				\\setlength{\\itemsep}{0pt}",
+	"				\\setlength{\\parsep}{0pt}",
+	"				\\normalfont\\ttfamily}%",
+	"			 \\item[]}",
+	"			{\\end{list}}",
+	"	EndPreamble",
+	"	Font",
+	"	  Family              Typewriter",
+	"	EndFont",
+	"	DocBookTag            programlisting",
+	"	DocBookTagType        paragraph",
+	"	DocBookAttr           language='lyx'",
+    "End",
+    "### End of insertion by lyx2lyx (legacy LyX-Code) ###" "",
+]
+
+
+def convert_lyxcode(document):
+    """Convert LyX-Code to local layout"""
+
+    if has_token(document.body, "\\begin_layout LyX-Code", document.dir):
+        document.append_local_layout(lyxcode_local_layout)
+
+
+def revert_lyxcode(document):
+    """Revert LyX-Code local layout"""
+
+    i = find_token(document.body, "\\begin_layout LyX-Code", 0)
+    if i == -1:
+        return
+
+    document.del_local_layout(lyxcode_local_layout)
+
+
+def revert_alltt(document):
+    """Revert Code layout to LyX-Code"""
+
+    if document.textclass == "jss":
+        # this is a different Code
+        return
+
+    i = 0
+    while True:
+        i = find_token(document.body, "\\begin_layout Code", i)
+        if i == -1:
+            return
+
+        # This is not ideal, but the closest we can get
+        document.body[i] = "\\begin_layout LyX-Code"
+
+
 ##
 # Conversion hub
 #
@@ -2010,11 +2085,13 @@ convert = [
     [656, []],
     [657, [convert_svmatters]],
     [658, [convert_use_alignedoverset, convert_alignedoverset_body]],
-    [659, []]
+    [659, []],
+    [660, [convert_lyxcode]]
 ]
 
 
 revert = [
+    [659, [revert_alltt, revert_lyxcode]],
     [658, [revert_mathjax]],
     [657, [revert_use_alignedoverset]],
     [656, [revert_matters]],

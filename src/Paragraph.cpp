@@ -1018,7 +1018,10 @@ bool Paragraph::Private::simpleTeXBlanks(BufferParams const & bparams,
 		os.texrow().start(owner_->id(), i + 1);
 		column = 0;
 	} else if (style.free_spacing) {
-		os << '~';
+		// Some free spacing allows for multiple blanks
+		// so let ::latex() output them as is
+		if (!contains(style.pass_thru_chars, ' '))
+			os << '~';
 	} else {
 		os << ' ';
 	}
@@ -1066,7 +1069,8 @@ void Paragraph::Private::latexInset(BufferParams const & bparams,
 				open_font = false;
 			}
 
-			if (running_font.fontInfo().family() == TYPEWRITER_FAMILY)
+			if (running_font.fontInfo().family() == TYPEWRITER_FAMILY
+			     && !contains(style.pass_thru_chars, ' '))
 				os << '~';
 
 			basefont = owner_->getLayoutFont(bparams, outerfont);
@@ -1209,7 +1213,11 @@ void Paragraph::Private::latexInset(BufferParams const & bparams,
 	try {
 		runparams.lastid = id_;
 		runparams.lastpos = i;
-		inset->latex(os, runparams);
+		if (!style.pass_thru_chars.empty())
+			runparams.pass_thru_chars += style.pass_thru_chars;
+		if ((inset->lyxCode() != NEWLINE_CODE && inset->lyxCode() != SEPARATOR_CODE)
+		    || style.newline_allowed)
+			inset->latex(os, runparams);
 	} catch (EncodingException & e) {
 		// add location information and throw again.
 		e.par_id = id_;

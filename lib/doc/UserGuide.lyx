@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 660
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -118,6 +118,7 @@ logicalmkup
 \pdf_quoted_options "linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue, pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
 \papersize default
 \use_geometry false
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -161,12 +162,13 @@ logicalmkup
 \end_branch
 \index Index
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \secnumdepth 3
 \tocdepth 2
 \paragraph_separation skip
 \defskip halfline
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style english
@@ -9443,22 +9445,41 @@ Special Environments
 \end_layout
 
 \begin_layout Subsubsection
+
+\change_deleted -712698321 1787652013
 \SpecialChar LyX
 
 \family sans
--Code
+-
+\change_unchanged
+Code
 \begin_inset Index idx
 range none
 pageformat default
-status collapsed
+status open
 
 \begin_layout Plain Layout
+
+\change_deleted -712698321 1787652005
 \SpecialChar LyX
--Code
+-
+\change_unchanged
+Code
 \end_layout
 
 \end_inset
 
+
+\change_inserted -712698321 1787652010
+
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Code"
+
+\end_inset
+
+
+\change_deleted -712698321 1787652010
 
 \begin_inset CommandInset label
 LatexCommand label
@@ -9467,18 +9488,30 @@ name "subsec:LyX-Code"
 \end_inset
 
 
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
 The 
+\change_deleted -712698321 1787652015
+
 \family sans
 \SpecialChar LyX
--Code
+-
+\change_unchanged
+Code
 \family default
- environment is a \SpecialChar LyX
+ environment 
+\change_deleted -712698321 1787652026
+is a \SpecialChar LyX
  extension.
- It type-sets text in a typewriter-style font.
- It also treats the 
+ It 
+\change_unchanged
+type-sets text in a typewriter-style font.
+ 
+\change_deleted -712698321 1787652085
+It also treats the 
 \family sans
 Space
 \family default
@@ -9488,9 +9521,13 @@ status collapsed
 
 \begin_layout Plain Layout
 In the 
+\change_deleted -712698321 1787652037
+
 \family sans
 \SpecialChar LyX
--Code
+-
+\change_unchanged
+Code
 \family default
  environment,
  the 
@@ -9510,10 +9547,16 @@ Space
 
 \end_inset
 
+
+\change_unchanged
  
+\change_deleted -712698321 1787652062
+
 \family sans
 \SpecialChar LyX
--Code
+-
+\change_unchanged
+Code
 \family default
 ,
  
@@ -9524,10 +9567,22 @@ Verbatim
 \family sans
 Verbatim
 \family default
-* are the only environments in which you can type multiple whitespaces in \SpecialChar LyX
+* are the only environments in which you can type multiple 
+\change_deleted -712698321 1787652074
+whitespaces
+\change_inserted -712698321 1787652075
+blanks
+\change_unchanged
+ in \SpecialChar LyX
 .
- If you need to insert blank lines,
- you will still need to use 
+ 
+\change_deleted -712698321 1787740463
+If you need to insert blank lines,
+ you will still need to use
+\change_inserted -712698321 1787740465
+Both
+\change_unchanged
+ 
 \begin_inset Info
 type  "shortcut"
 arg   "newline-insert newline"
@@ -9537,14 +9592,49 @@ arg   "newline-insert newline"
 \family typewriter
 break-line
 \family default
- function).
+ function)
+\change_inserted -712698321 1787740475
+ and
+\change_deleted -712698321 1787740477
+.
+
+\change_unchanged
  
 \family sans
 Return
 \family default
- breaks paragraphs.
- Note,
+ break
+\change_deleted -712698321 1787740481
+s
+\change_unchanged
+ 
+\change_inserted -712698321 1787740492
+lines
+\change_deleted -712698321 1787740509
+paragraphs
+\change_unchanged
+.
+ 
+\change_inserted -712698321 1787740579
+You can enter (multiple) blank lines just by pressing 
+\family sans
+Return
+\family default
+ (but not 
+\begin_inset Info
+type  "shortcut"
+arg   "newline-insert newline"
+\end_inset
+
+) repeatedly.
+ 
+\change_unchanged
+Note
+\change_deleted -712698321 1787740547
+,
  however,
+
+\change_unchanged
  that 
 \family sans
 Return
@@ -9552,26 +9642,43 @@ Return
  does not reset the paragraph environment.
  So,
  when you finish using the 
+\change_deleted -712698321 1787652102
+
 \family sans
 \SpecialChar LyX
--Code
+-
+\change_unchanged
+Code
 \family default
  environment,
  you will need to change the paragraph environment yourself.
  Also,
  you can nest the 
+\change_deleted -712698321 1787652110
+
 \family sans
 \SpecialChar LyX
--Code
+-
+\change_unchanged
+Code
 \family default
  environment inside of others.
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted -712698321 1787740744
 There are a few quirks with this environment:
+\change_inserted -712698321 1787740747
+Note also:
+ 
+\change_deleted -712698321 1787740750
+
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted -712698321 1787740750
 You cannot use 
 \begin_inset Info
 type  "shortcut"
@@ -9600,6 +9707,8 @@ arg   "newline-insert newline"
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted -712698321 1787740750
 You cannot follow a 
 \begin_inset Info
 type  "shortcut"
@@ -9620,6 +9729,8 @@ arg   "command-alternatives math-space ; space-insert protected"
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted -712698321 1787740750
 You cannot have an empty paragraph or an empty line.
  You must put at least one 
 \family sans
@@ -9644,7 +9755,7 @@ real
  You get the typewriter double quotes with 
 \begin_inset Info
 type  "shortcut"
-arg   "self-insert \""
+arg   "quote-insert outer auto plain"
 \end_inset
 
 .
@@ -9654,29 +9765,35 @@ arg   "self-insert \""
 Here is an example:
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 #include <stdio.h>
+\change_inserted -712698321 1787660179
+
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
+
+\end_layout
+
+\begin_layout Code
 int main(void)
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 {
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
     printf("Hello World!
 \backslash
 n");
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
     return 0;
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 }
 \end_layout
 
@@ -9694,9 +9811,13 @@ Hello world!
 
 \begin_layout Standard
 
+\change_deleted -712698321 1787652466
+
 \family sans
 \SpecialChar LyX
--Code
+-
+\change_unchanged
+Code
 \family default
  has one purpose:
  to typeset code,
@@ -9754,11 +9875,17 @@ The
 Verbatim
 \family default
  environment is similar to the 
+\change_deleted -712698321 1787656295
+
 \family sans
 \SpecialChar LyX
--Code
+-
+\change_unchanged
+Code
 \family default
- environment with the difference that its content will be treated like a computer console text.
+ environment with the difference that 
+\change_deleted -712698321 1787660542
+its content will be treated like a computer console text.
  
 \family sans
 Verbatim
@@ -9777,11 +9904,40 @@ Return
 \family sans
 Space
 \family default
- key is treated like a normal space in text (not as a non-breaking space) and you can have empty lines.
- In contrary to 
+ key is treated like a normal space in text (not as a non-breaking space) and you can have empty lines
+\change_inserted -712698321 1787660648
+every \SpecialChar LaTeX
+ output will be output 
+\emph on
+verbatim
+\emph default
+ (as the name says),
+ i.
+\begin_inset space \thinspace{}
+\end_inset
+
+e.,
+ as code,
+ not in its processed form
+\change_unchanged
+.
+ 
+\change_inserted -712698321 1787660654
+Hence,
+ 
+\change_deleted -712698321 1787660655
+I
+\change_inserted -712698321 1787660655
+i
+\change_unchanged
+n contrary to 
+\change_deleted -712698321 1787660876
+
 \family sans
 \SpecialChar LyX
--Code,
+-
+\change_unchanged
+Code,
 
 \family default
  
@@ -9793,6 +9949,10 @@ Verbatim
 
 \begin_layout Itemize
 have a certain language and a text style
+\change_inserted -712698321 1787660661
+ or
+\change_unchanged
+
 \end_layout
 
 \begin_layout Itemize
@@ -9853,11 +10013,31 @@ Verbatim*
 \family sans
 Verbatim
 \family default
- with the difference that spaces appear in the output as the character '
+ with the difference that spaces appear in the output as the character 
+\change_inserted -712698321 1787660685
+
+\begin_inset Quotes els
+\end_inset
+
+
+\change_deleted -712698321 1787660685
+'
+\change_unchanged
+
 \begin_inset space \textvisiblespace{}
 \end_inset
 
-'.
+
+\change_deleted -712698321 1787660687
+'
+\change_inserted -712698321 1787660700
+
+\begin_inset Quotes ers
+\end_inset
+
+
+\change_unchanged
+.
  An example:
 \end_layout
 
@@ -10155,9 +10335,13 @@ List
 
 \begin_layout Itemize
 
+\change_deleted -712698321 1787661102
+
 \family sans
 \SpecialChar LyX
--Code
+-
+\change_unchanged
+Code
 \end_layout
 
 \begin_layout Itemize
@@ -11261,13 +11445,17 @@ Example 2:
  Inheritance
 \end_layout
 
-\begin_layout LyX-Code
-This is the LyX-Code environment,
+\begin_layout Code
+This is the 
+\change_deleted -712698321 1787653584
+LyX-
+\change_unchanged
+Code environment,
  at level #1,
  the outermost
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 level.
   Now we will enter 
 \family sans
@@ -11309,8 +11497,12 @@ Notice how the nested
 Enumerate
 \family default
  not only inherits its margins from its parent environment (
+\change_deleted -712698321 1787661108
+
 \family sans
-LyX-Code
+LyX-
+\change_unchanged
+Code
 \family default
 ),
  but also inherits its font and spacing!
@@ -33372,7 +33564,7 @@ LaTeX
 :
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 
 \backslash
 urlstyle{<xx>}
@@ -33407,7 +33599,7 @@ same
  use this instead:
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 
 \backslash
 def
@@ -33424,7 +33616,7 @@ URLs will break between lines at certain characters,
  namely:
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 .
  @ 
 \backslash
@@ -39941,7 +40133,7 @@ literal "true"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage clearpage
+\begin_inset Textbreak clearpage
 \end_inset
 
 
@@ -41031,7 +41223,7 @@ literal "true"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage clearpage
+\begin_inset Textbreak clearpage
 \end_inset
 
 
@@ -58660,7 +58852,7 @@ textwidth
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 The bibliography on the following page was created with the 
@@ -60051,7 +60243,7 @@ https://wiki.lyx.org/Windows/Japanese
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 

@@ -1591,7 +1591,8 @@ void TeXOnePar(Buffer const & buf,
 	// we don't need a newline for the last paragraph!!!
 	// Note from JMarc: we will re-add a \n explicitly in
 	// TeXEnvironment, because it is needed in this case
-	if (nextpar && !os.afterParbreak() && !last_was_separator && !last_multipar_command) {
+	if (nextpar && (!os.afterParbreak() || nextpar->allowEmpty())
+	    && !last_was_separator && !last_multipar_command) {
 		if (!text.inset().getLayout().parbreakIgnored() && !merged_par)
 			// Make sure to start a new line
 			os << breakln;
@@ -1615,7 +1616,9 @@ void TeXOnePar(Buffer const & buf,
 			// environment and the alignment of the current and next
 			// paragraph is unchanged, or
 			// (case 5) the current alignment is changed and a
-			// standard paragraph follows.
+			// standard paragraph follows, or
+			// (case 6) the current paragraph is empty and we allow
+			// empty pars
 			DocumentClass const & tclass = bparams.documentClass();
 			if ((style == next_layout
 			     && !style.parbreak_is_newline
@@ -1638,7 +1641,8 @@ void TeXOnePar(Buffer const & buf,
 				&& style.align == par.getAlign(bparams)
 				&& next_layout.align == nextpar->getAlign(bparams))
 			    || (style.align != par.getAlign(bparams)
-				&& tclass.isDefaultLayout(next_layout))) {
+				&& tclass.isDefaultLayout(next_layout))
+			    || (par.empty() && par.allowEmpty())) {
 				// and omit paragraph break if it has been deleted with ct
 				// and changes are not shown in output
 				if (!merged_par) {
@@ -1837,7 +1841,7 @@ void latexParagraphs(Buffer const & buf,
 		} else {
 			// This is the last par
 			Paragraph const & cpar = paragraphs.at(pit);
-			if ( !cpar.empty()
+			if (!cpar.empty()
 			    && cpar.isDeleted(0, cpar.size()) && !output_changes) {
 				if (!cpar.parEndChange().deleted())
 					os << '\n' << '\n';

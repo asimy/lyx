@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 660
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -125,6 +125,7 @@ logicalmkup
 \pdf_quoted_options "linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue, pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
 \papersize default
 \use_geometry false
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -168,12 +169,13 @@ logicalmkup
 \end_branch
 \index Stichwortverzeichnis
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \secnumdepth 3
 \tocdepth 2
 \paragraph_separation skip
 \defskip halfline
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style german
@@ -9075,19 +9077,14 @@ Besondere Umgebungen
 \end_layout
 
 \begin_layout Subsubsection
-
-\family sans
-L
-\family default
-yX-Code
+Code
 \begin_inset Index idx
 range none
 pageformat default
-status collapsed
+status open
 
 \begin_layout Plain Layout
-\SpecialChar LyX
--Code
+Code
 \end_layout
 
 \end_inset
@@ -9095,7 +9092,7 @@ status collapsed
 
 \begin_inset CommandInset label
 LatexCommand label
-name "subsec:LyX-Code"
+name "subsec:Code"
 
 \end_inset
 
@@ -9105,43 +9102,12 @@ name "subsec:LyX-Code"
 \begin_layout Standard
 Die 
 \family sans
-\SpecialChar LyX
--Code
-\family default
--Umgebung ist noch eine \SpecialChar LyX
--Erweiterung von \SpecialChar LaTeX
-.
- Sie setzt Text in einem Schreibmaschinenschriftart und behandelt 
-\family sans
-Leertaste
-\family default
- wie ein festes Leerzeichen.
-\begin_inset Foot
-status collapsed
-
-\begin_layout Plain Layout
-In der 
-\family sans
-\SpecialChar LyX
-
-\family default
--
-\family sans
 Code
 \family default
--Umgebung wird die Leertaste als geschütztes Leerzeichen behandelt anstatt als 
-\family typewriter
-End-of-word
-\family default
--Markierung.
-\end_layout
-
-\end_inset
-
+-Umgebung setzt Text in einem Schreibmaschinenschriftart.
  
 \family sans
-\SpecialChar LyX
--Code
+Code
 \family default
 ,
  
@@ -9153,17 +9119,25 @@ und
 Unformatiert
 \family default
 * sind die einzigen Umgebungen in denen die Leertaste mehrfach hintereinander benutzt werden kann.
- Für Leerzeilen muss man 
+ Sowohl 
 \family sans
 Strg+Eingabe
 \family default
- eingeben (die Zeilenumbruch-Funktion).
- 
+ (die Zeilenumbruch-Funktion) als auch 
 \family sans
 Eingabe
 \family default
- beendet Absätze.
- Beachten Sie aber,
+ bewirken einfache Zeilenumbrüche.
+ Leere Zeilen können Sie durch wiederholtes Drücken von 
+\family sans
+Eingabe
+\family default
+ (nicht jedoch 
+\family sans
+Strg+Eingabe
+\family default
+) erhalten.
+ Beachten Sie,
  dass 
 \family sans
 Eingabe
@@ -9175,78 +9149,31 @@ nicht
  die Absatzumgebung zurücksetzt.
  Wenn man also die 
 \family sans
-\SpecialChar LyX
--Code
+Code
 \family default
 -Umgebung verlassen will,
  muss man das durch Wahl einer anderen Umgebung machen.
  
 \family sans
-\SpecialChar LyX
--Code
+Code
 \family default
 -Umgebungen kann man auch in andere schachteln.
 \end_layout
 
 \begin_layout Standard
-Diese Umgebung hat ein paar Besonderheiten:
-\end_layout
-
-\begin_layout Itemize
-Am Anfang eines neuen Absatzes kann man 
-\family sans
-Strg+Eingabe
-\family default
- nicht benutzen (das heißt auf 
-\family sans
-Eingabe
-\family default
- kann kein 
-\family sans
-Strg+Eingabe
-\family default
- folgen).
-\end_layout
-
-\begin_layout Itemize
-Auf 
-\family sans
-Strg+Eingabe
-\family default
- kann keine 
-\family sans
-Leertaste
-\family default
- folgen,
- aber 
-\family sans
-Strg+Leertaste
-\family default
-.
-\end_layout
-
-\begin_layout Itemize
-In der Druckausgabe gibt es keine leeren Absätze und keine leeren Zeilen.
- Sie müssen in jeder leeren Zeile mindestens einmal die Leertaste drücken.
-\end_layout
-
-\begin_layout Itemize
-Ein Schreibmaschinen-Anführungszeichen erreichen Sie nicht durch Eingabe von 
+Beachten Sie auch:
+ Ein Schreibmaschinen-Anführungszeichen erreichen Sie nicht durch Eingabe von 
 \family sans
 ",
 
 \family default
- weil das ein reales Anführungszeichen erzeugt.
- Sie erhalten es stattdessen über das Menü 
-\family sans
-Einfügen\SpecialChar menuseparator
-Sonderzeichen\SpecialChar menuseparator
-Nicht-typographisches
-\begin_inset space ~
+ weil das ein typografisches Anführungszeichen erzeugt.
+ Sie erhalten es stattdessen über 
+\begin_inset Info
+type  "shortcut"
+arg   "quote-insert outer auto plain"
 \end_inset
 
-Anführungszeichen
-\family default
 .
 \end_layout
 
@@ -9254,33 +9181,33 @@ Anführungszeichen
 Hier ist ein Beispiel:
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 #include<stdio.h>
 \end_layout
 
-\begin_layout LyX-Code
- 
+\begin_layout Code
+
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 int main(void)
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 {
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
     printf("Hallo Welt!
 \backslash
 n");
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
     return 0;
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 }
 \end_layout
 
@@ -9299,8 +9226,7 @@ Hallo Welt!
 \begin_layout Standard
 
 \family sans
-\SpecialChar LyX
--Code
+Code
 \family default
  hat einen Zweck:
  Code zu schreiben,
@@ -9377,47 +9303,33 @@ Die
 \family sans
 Unformatiert
 \family default
- Umgebung ist ähnlich zur 
+-Umgebung ist ähnlich zur 
 \family sans
-\SpecialChar LyX
--Code
+Code
 \family default
- Umgebung,
+-Umgebung,
  mit dem Unterschied,
- dass sein Inhalt wie ein Computer-Konsolentext behandelt wird.
- 
-\family sans
-Unformatiert
-\family default
- hat daher keine Absätze so dass 
-\family sans
-Eingabe
-\family default
- Zeilen umbricht.
- Verglichen mit 
-\family sans
-\SpecialChar LyX
--Code
-\family default
- wird die 
-\family sans
-Leertaste
-\family default
- wie ein normales Leerzeichen im Text behandelt (nicht als geschütztes Leerzeichen) und man kann leere Zeilen haben.
+ dass jeglicher \SpecialChar LaTeX
+-Code wörtlich (eben 
+\emph on
+unformatiert
+\emph default
+) ausgegeben wird,
+ also als Code,
+ nicht in prozessierter Form.
  Im Gegensatz zu 
 \family sans
-\SpecialChar LyX
--Code
+Code
 \family default
  kann 
 \family sans
 Unformatiert
 \family default
- keine
+ daher keine
 \end_layout
 
 \begin_layout Itemize
-bestimmte Sprache und keinen Textstil haben
+bestimmte Sprache und keinen Textstil haben oder
 \end_layout
 
 \begin_layout Itemize
@@ -9479,11 +9391,19 @@ Unformatiert
 \family default
 ,
  mit dem Unterschied,
- dass Leerzeichen in der Ausgabe mit dem Zeichen '
+ dass Leerzeichen in der Ausgabe mit dem Zeichen 
+\begin_inset Quotes gls
+\end_inset
+
+
 \begin_inset space \textvisiblespace{}
 \end_inset
 
-' angezeigt werden.
+
+\begin_inset Quotes grs
+\end_inset
+
+ angezeigt werden.
  Ein Beispiel:
 \end_layout
 
@@ -9879,8 +9799,7 @@ Liste
 \begin_layout Itemize
 
 \family sans
-\SpecialChar LyX
--Code
+Code
 \end_layout
 
 \begin_layout Itemize
@@ -10907,17 +10826,16 @@ Beispiel 2:
  Vererbung
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 Dies ist die 
 \family sans
-\SpecialChar LyX
--Code
+Code
 \family default
 -Umgebung auf Stufe 1,
  der äußersten Stufe.
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 Jetzt werden wir Eingabe drücken,
  dann 
 \family sans
@@ -10931,7 +10849,7 @@ Alt+Eingabe+Rechts
 werden wir zur
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 
 \family sans
 Aufzählung
@@ -10939,7 +10857,6 @@ Aufzählung
 -Umgebung wechseln.
 \end_layout
 
-\begin_deeper
 \begin_layout Enumerate
 Dies ist die 
 \family sans
@@ -10948,6 +10865,7 @@ Aufzählung
 -Umgebung auf Stufe 2.
 \end_layout
 
+\begin_deeper
 \begin_layout Enumerate
 Sehen Sie,
  wie die geschachtelte 
@@ -10959,8 +10877,7 @@ ein\SpecialChar softhyphen
 stel\SpecialChar softhyphen
 lung der Elternumgebung (
 \family sans
-\SpecialChar LyX
--Code
+Code
 \family default
 ) erbt,
  sondern auch Schriftart und Leerzeichen!
@@ -20191,61 +20108,6 @@ Objekte
  Handbuchs beschrieben.
 \end_layout
 
-\begin_layout Description
-Bemerkung:
- Wenn Sie manuelle Trennhilfen innerhalb einer 
-\family sans
-LyX-Code
-\family default
--Umgebung benötigen,
- müssen Sie statt 
-\family sans
-Strg+
-\family default
-
-\begin_inset space \thinspace{}
-\end_inset
-
-- 
-\begin_inset Flex Code
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
--
-\end_layout
-
-\end_inset
-
- oder 
-\begin_inset Flex Code
-status collapsed
-
-\begin_layout Plain Layout
-"-
-\end_layout
-
-\end_inset
-
- als \SpecialChar TeX
--Code benutzen,
- weil \SpecialChar LyX
- mit 
-\family sans
-Strg+
-\family default
-
-\begin_inset space \thinspace{}
-\end_inset
-
-- in 
-\family sans
-LyX-Code
-\family default
--Umgebungen (noch) nicht klarkommt.
-\end_layout
-
 \begin_layout Subsubsection
 Eigenheiten der deutschen Sprache
 \end_layout
@@ -22185,7 +22047,7 @@ Natürlich kann \SpecialChar LyX
  Wenn Schusterjungen trotzdem auftreten und Sie stören,
  können Sie im \SpecialChar LaTeX
 -Vorspann Ihres Dokuments die Befehle
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -32504,7 +32366,7 @@ LaTeX
  folgendes einfügen:
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 
 \backslash
 urlstyle{<xx>}
@@ -32537,7 +32399,7 @@ same
  Für kursive URLs verwenden Sie stattdessen dies:
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 
 \backslash
 def
@@ -32554,7 +32416,7 @@ URLs werden am Zeilenende nur nach bestimmten Zeichen umbrochen,
  nämlich:
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Code
 .
  @ 
 \backslash
@@ -39118,7 +38980,7 @@ name "subsec:DocBook-roh"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage clearpage
+\begin_inset Textbreak clearpage
 \end_inset
 
 
@@ -40104,7 +39966,7 @@ literal "true"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage clearpage
+\begin_inset Textbreak clearpage
 \end_inset
 
 
@@ -56952,7 +56814,7 @@ linewidth
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 Das Literaturverzeichnis auf der folgenden Seite wurde mit einer Literaturverzeichnis-Umgebung erzeugt.
@@ -58379,7 +58241,7 @@ https://wiki.lyx.org/Windows/Japanese
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 

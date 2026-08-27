@@ -415,7 +415,7 @@ End
 
 NoStyle Chapter
 NoStyle Chapter*
-NoStyle LyX-Code
+NoStyle Code
 NoStyle Right_Address
 NoStyle Subparagraph
 NoStyle Subparagraph*

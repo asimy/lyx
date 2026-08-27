@@ -376,6 +376,9 @@ const char * const known_lyx_packages[] = {"amsbsy", "amsmath", "amssymb",
 "tipx", "tone", "ulem", "url", "varioref", "verbatim", "wrapfig", "xcolor", "xltabular",
 "xunicode", "zref-clever", "zref-vario", 0};
 
+/// obsoleted LyX environments
+char const * const obsoleted_environments[] = {"lyxcode", 0};
+
 // codes used to remove packages that are loaded automatically by LyX.
 // Syntax: package_beg_sep<name>package_mid_sep<package loading code>package_end_sep
 const char package_beg_sep = '\001';
@@ -3444,7 +3447,7 @@ void Preamble::parse(Parser & p, string const & forceclass,
 			string const opt2 = p.getFullOpt();
 			string const beg = p.verbatim_item();
 			string const end = p.verbatim_item();
-			if (!in_lyx_preamble) {
+			if (!in_lyx_preamble || is_known(name, obsoleted_environments)) {
 				h_preamble << "\\newenvironment{" << name
 				           << '}' << opt1 << opt2 << '{'
 				           << beg << "}{" << end << '}';
