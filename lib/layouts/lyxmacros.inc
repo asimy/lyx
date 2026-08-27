@@ -23,7 +23,7 @@ Style Code
 	KeepEmpty             1
 	NewLine               0
 	ParbreakIsNewline     1
-	PassThruChars         " ~$"
+	PassThruChars         " ~$^_"
 	Requires              alltt
 	Font
 	  Family              Typewriter

@@ -212,10 +212,10 @@ public:
 	Encoding const * encoding() const { return encoding_; }
 	///
 	docstring escapeChars() const { return escape_chars_; }
-	/// record whether we have to use LaTeX inline delimiters
-	void useLaTeXDelims(bool ltd) { latex_delims_ = ltd; }
-	/// tell whether to use LaTeX inline delimiters
-	bool LaTeXDelims() const { return latex_delims_; }
+	///
+	void setPassThruChars(docstring const & s) { pass_thru_chars_ = s; }
+	///
+	docstring passThruChars() const { return pass_thru_chars_; }
 
 	/// Temporarily change the TexRow information about the outer row entry.
 	Changer changeRowEntry(TexRow::RowEntry const & entry);
@@ -263,7 +263,7 @@ private:
 	///
 	docstring escape_chars_;
 	///
-	bool latex_delims_ = false;
+	docstring pass_thru_chars_;
 };
 
 ///

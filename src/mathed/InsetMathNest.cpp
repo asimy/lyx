@@ -380,8 +380,7 @@ void InsetMathNest::latex(otexstream & os, OutputParams const & runparams) const
 	wi.canBreakLine(os.canBreakLine());
 	Changer dummy = wi.changeRowEntry(TexRow::textEntry(runparams.lastid,
 	                                                    runparams.lastpos));
-	// Use LaTeX inline delimiters if $ is a pass-thru char
-	wi.useLaTeXDelims(support::contains(runparams.pass_thru_chars, '$'));
+	wi.setPassThruChars(runparams.pass_thru_chars);
 	writeMath(wi);
 	// Reset parbreak and command termination status after a math inset.
 	os.lastChar(0);

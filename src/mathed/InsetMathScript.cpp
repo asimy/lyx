@@ -25,6 +25,7 @@
 
 #include "support/debug.h"
 #include "support/lassert.h"
+#include "support/lstrings.h"
 
 
 using namespace std;
@@ -517,18 +518,28 @@ void InsetMathScript::writeMath(TeXMathStream & os) const
 		os << "{}";
 
 	if (hasUp() /*&& !up().empty()*/) {
+		docstring const m = support::contains(os.passThruChars(), '^')
+				? from_ascii("\\sp")
+				: from_ascii("^");
 		// insert space if up() is empty or an empty brace inset
 		// (see bug 8305)
 		if (os.latex() && (up().empty() ||
 		    (up().size() == 1 && up().back()->asBraceInset() &&
-		     up().back()->asBraceInset()->cell(0).empty())))
-			os << "^ {}";
-		else
-			os << "^{" << up() << '}';
+		     up().back()->asBraceInset()->cell(0).empty()))) {
+			os << m;
+			if (m == "^")
+				os << " ";
+			os << "{}";
+		} else
+			os << m << "{" << up() << '}';
 	}
 
-	if (hasDown() /*&& !down().empty()*/)
-		os << "_{" << down() << '}';
+	if (hasDown() /*&& !down().empty()*/) {
+		docstring const m = support::contains(os.passThruChars(), '_')
+				? from_ascii("\\sb")
+				: from_ascii("_");
+		os << m << "{" << down() << '}';
+	}
 
 	// Avoid double superscript errors by writing an
 	// empty group {} when a prime immediately follows

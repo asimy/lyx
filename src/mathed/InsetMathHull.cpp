@@ -1261,7 +1261,7 @@ void InsetMathHull::header_writeMath(TeXMathStream & os) const
 	case hullSimple:
 		if (os.ulemCmd())
 			os << "\\mbox{";
-		if (os.LaTeXDelims())
+		if (support::contains(os.passThruChars(), '$'))
 			os << "\\(";
 		else
 			os << '$';
@@ -1329,7 +1329,7 @@ void InsetMathHull::footer_writeMath(TeXMathStream & os) const
 		break;
 
 	case hullSimple:
-		if (os.LaTeXDelims())
+		if (support::contains(os.passThruChars(), '$'))
 			os << "\\)";
 		else
 			os << '$';
