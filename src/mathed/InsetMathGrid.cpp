@@ -1879,11 +1879,6 @@ bool InsetMathGrid::getStatus(Cursor & cur, FuncRequest const & cmd,
 		status.setEnabled(cur.idx() != cur.lastidx());
 		return true;
 
-	case LFUN_CELL_BACKWARD:
-	case LFUN_CELL_FORWARD:
-		status.setEnabled(true);
-		return true;
-
 	default:
 		break;
 	}

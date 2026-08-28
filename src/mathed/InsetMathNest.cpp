@@ -225,7 +225,12 @@ bool InsetMathNest::idxPrev(Cursor & cur) const
 
 bool InsetMathNest::idxBackward(Cursor & cur) const
 {
-	return idxPrev(cur);
+	LASSERT(&cur.inset() == this, return false);
+	if (cur.idx() == 0)
+		return false;
+	--cur.idx();
+	cur.pos() = cur.lastpos();
+	return true;
 }
 
 
@@ -1862,6 +1867,11 @@ bool InsetMathNest::getStatus(Cursor & cur, FuncRequest const & cmd,
 			flag.setEnabled(false);
 		return true;
 	}
+
+	case LFUN_CELL_BACKWARD:
+	case LFUN_CELL_FORWARD:
+		flag.setEnabled(true);
+		return true;
 
 	default:
 		ret = false;
