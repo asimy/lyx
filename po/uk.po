@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: uk\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-07-28 11:08-0400\n"
+"POT-Creation-Date: 2026-08-28 14:07-0400\n"
 "PO-Revision-Date: 2025-05-27 18:29+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -702,7 +702,7 @@ msgid "Remove the selected branch"
 msgstr "Вилучити вибрану базу даних"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4922 src/Buffer.cpp:4935
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4954 src/Buffer.cpp:4967
 msgid "&Remove"
 msgstr "Ви&лучити"
 
@@ -777,8 +777,8 @@ msgstr "Додати до списку всі невідомі гілки."
 msgid "Add A&ll"
 msgstr "Дод&ати всі"
 
-#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1528
-#: src/Buffer.cpp:4896 src/Buffer.cpp:5006 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
+#: src/Buffer.cpp:4928 src/Buffer.cpp:5038 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -5594,7 +5594,7 @@ msgstr "&У:"
 msgid "The (sub-)document from which the available labels are displayed"
 msgstr "Документ (піддокумент), з якого буде показано доступні мітки"
 
-#: src/frontends/qt/ui/RefUi.ui:108 src/frontends/qt/GuiRef.cpp:992
+#: src/frontends/qt/ui/RefUi.ui:108 src/frontends/qt/GuiRef.cpp:995
 msgid "Available &Labels:"
 msgstr "&Доступні мітки:"
 
@@ -5627,11 +5627,11 @@ msgstr "Групувати список доступних міток за пр�
 msgid "Grou&p"
 msgstr "Гр&упувати"
 
-#: src/frontends/qt/ui/RefUi.ui:318 src/frontends/qt/GuiRef.cpp:714
+#: src/frontends/qt/ui/RefUi.ui:318 src/frontends/qt/GuiRef.cpp:717
 msgid "Jump to the selected label"
 msgstr "Перейти до позначеної мітки"
 
-#: src/frontends/qt/ui/RefUi.ui:321 src/frontends/qt/GuiRef.cpp:713
+#: src/frontends/qt/ui/RefUi.ui:321 src/frontends/qt/GuiRef.cpp:716
 msgid "&Go to Label"
 msgstr "&Перейти до мітки"
 
@@ -5643,35 +5643,35 @@ msgstr "Фор&мат посилань:"
 msgid "Adjust the style of the cross-reference"
 msgstr "Скоригувати стиль перехресних посилань"
 
-#: src/frontends/qt/ui/RefUi.ui:355 src/frontends/qt/GuiRef.cpp:590
+#: src/frontends/qt/ui/RefUi.ui:355 src/frontends/qt/GuiRef.cpp:593
 msgid "<reference>"
 msgstr "<посилання>"
 
-#: src/frontends/qt/ui/RefUi.ui:360 src/frontends/qt/GuiRef.cpp:591
+#: src/frontends/qt/ui/RefUi.ui:360 src/frontends/qt/GuiRef.cpp:594
 msgid "(<reference>)"
 msgstr "<посилання>"
 
-#: src/frontends/qt/ui/RefUi.ui:365 src/frontends/qt/GuiRef.cpp:592
+#: src/frontends/qt/ui/RefUi.ui:365 src/frontends/qt/GuiRef.cpp:595
 msgid "<page>"
 msgstr "<сторінка>"
 
-#: src/frontends/qt/ui/RefUi.ui:370 src/frontends/qt/GuiRef.cpp:595
+#: src/frontends/qt/ui/RefUi.ui:370 src/frontends/qt/GuiRef.cpp:598
 msgid "on page <page>"
 msgstr "на сторінці <номер>"
 
-#: src/frontends/qt/ui/RefUi.ui:375 src/frontends/qt/GuiRef.cpp:596
+#: src/frontends/qt/ui/RefUi.ui:375 src/frontends/qt/GuiRef.cpp:599
 msgid "<reference> on page <page>"
 msgstr "<посилання> на сторінці <номер>"
 
-#: src/frontends/qt/ui/RefUi.ui:380 src/frontends/qt/GuiRef.cpp:598
+#: src/frontends/qt/ui/RefUi.ui:380 src/frontends/qt/GuiRef.cpp:601
 msgid "Formatted reference"
 msgstr "форматоване посилання"
 
-#: src/frontends/qt/ui/RefUi.ui:385 src/frontends/qt/GuiRef.cpp:597
+#: src/frontends/qt/ui/RefUi.ui:385 src/frontends/qt/GuiRef.cpp:600
 msgid "Textual reference"
 msgstr "Текстуальний відповідник"
 
-#: src/frontends/qt/ui/RefUi.ui:390 src/frontends/qt/GuiRef.cpp:599
+#: src/frontends/qt/ui/RefUi.ui:390 src/frontends/qt/GuiRef.cpp:602
 msgid "Label only"
 msgstr "Лише мітка"
 
@@ -6297,7 +6297,7 @@ msgstr "Повторити цей рядок як шапку на кожній (
 
 #: src/frontends/qt/ui/TabularUi.ui:1670 src/frontends/qt/ui/TabularUi.ui:1707
 #: src/frontends/qt/ui/TabularUi.ui:1748 src/frontends/qt/ui/TabularUi.ui:1779
-#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:683
+#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:682
 #: src/insets/InsetBranch.cpp:81 src/insets/InsetBranch.cpp:84
 msgid "on"
 msgstr "увімкнено"
@@ -7480,7 +7480,8 @@ msgstr "Текст нотатки на таблиці"
 #: lib/layouts/theorems-order.inc:7 lib/layouts/theorems-sec-bytype.module:56
 #: lib/layouts/theorems-sec.module:15 lib/layouts/theorems-sec.module:35
 #: lib/layouts/theorems-starred-equivalents.inc:6
-#: lib/layouts/theorems-starred.inc:66 lib/layouts/theorems-std.module:15
+#: lib/layouts/theorems-starred.inc:65 lib/layouts/theorems-starred.inc:67
+#: lib/layouts/theorems-std.module:15
 #: lib/layouts/theorems-without-preamble.inc:34
 #: lib/layouts/theorems-without-preamble.inc:38
 #: lib/layouts/theorems-without-preamble.inc:72
@@ -7585,7 +7586,7 @@ msgstr "Випадок \\thecase."
 #: lib/layouts/theorems-counters-bytype.inc:61
 #: lib/layouts/theorems-order.inc:73 lib/layouts/theorems-sec-bytype.module:111
 #: lib/layouts/theorems-starred-equivalents.inc:61
-#: lib/layouts/theorems-starred.inc:304
+#: lib/layouts/theorems-starred.inc:315 lib/layouts/theorems-starred.inc:317
 #: lib/layouts/theorems-without-preamble.inc:438
 #: lib/layouts/theorems-without-preamble.inc:441
 #: lib/layouts/theorems-without-preamble.inc:443
@@ -7646,7 +7647,7 @@ msgstr "Умова"
 #: lib/layouts/theorems-counters-bytype.inc:25
 #: lib/layouts/theorems-order.inc:31 lib/layouts/theorems-sec-bytype.module:76
 #: lib/layouts/theorems-starred-equivalents.inc:26
-#: lib/layouts/theorems-starred.inc:139
+#: lib/layouts/theorems-starred.inc:142 lib/layouts/theorems-starred.inc:144
 #: lib/layouts/theorems-without-preamble.inc:178
 #: lib/layouts/theorems-without-preamble.inc:181
 #: lib/layouts/theorems-without-preamble.inc:194
@@ -7674,7 +7675,7 @@ msgstr "Припущення"
 #: lib/layouts/theorems-counters-bytype.inc:10
 #: lib/layouts/theorems-order.inc:13 lib/layouts/theorems-sec-bytype.module:61
 #: lib/layouts/theorems-starred-equivalents.inc:11
-#: lib/layouts/theorems-starred.inc:85
+#: lib/layouts/theorems-starred.inc:85 lib/layouts/theorems-starred.inc:87
 #: lib/layouts/theorems-without-preamble.inc:86
 #: lib/layouts/theorems-without-preamble.inc:89
 #: lib/layouts/theorems-without-preamble.inc:95
@@ -7719,7 +7720,7 @@ msgstr "Критерій"
 #: lib/layouts/theorems-counters-bytype.inc:33
 #: lib/layouts/theorems-order.inc:37 lib/layouts/theorems-sec-bytype.module:86
 #: lib/layouts/theorems-starred-equivalents.inc:31
-#: lib/layouts/theorems-starred.inc:184
+#: lib/layouts/theorems-starred.inc:189 lib/layouts/theorems-starred.inc:191
 #: lib/layouts/theorems-without-preamble.inc:231
 #: lib/layouts/theorems-without-preamble.inc:234
 #: lib/layouts/theorems-without-preamble.inc:248
@@ -7744,7 +7745,7 @@ msgstr "Визначення"
 #: lib/layouts/theorems-counters-bytype.inc:38
 #: lib/layouts/theorems-order.inc:43 lib/layouts/theorems-sec-bytype.module:91
 #: lib/layouts/theorems-starred-equivalents.inc:36
-#: lib/layouts/theorems-starred.inc:203
+#: lib/layouts/theorems-starred.inc:209 lib/layouts/theorems-starred.inc:211
 #: lib/layouts/theorems-without-preamble.inc:262
 #: lib/layouts/theorems-without-preamble.inc:265
 #: lib/layouts/theorems-without-preamble.inc:272
@@ -7769,7 +7770,7 @@ msgstr "Приклад"
 #: lib/layouts/theorems-counters-bytype.inc:46
 #: lib/layouts/theorems-order.inc:55 lib/layouts/theorems-sec-bytype.module:101
 #: lib/layouts/theorems-starred-equivalents.inc:51
-#: lib/layouts/theorems-starred.inc:239
+#: lib/layouts/theorems-starred.inc:247 lib/layouts/theorems-starred.inc:249
 #: lib/layouts/theorems-without-preamble.inc:289
 #: lib/layouts/theorems-without-preamble.inc:315
 #: lib/layouts/theorems-without-preamble.inc:391
@@ -7799,7 +7800,7 @@ msgstr "Вправа"
 #: lib/layouts/theorems-counters-bytype.inc:15
 #: lib/layouts/theorems-order.inc:19 lib/layouts/theorems-sec-bytype.module:66
 #: lib/layouts/theorems-starred-equivalents.inc:16
-#: lib/layouts/theorems-starred.inc:103
+#: lib/layouts/theorems-starred.inc:104 lib/layouts/theorems-starred.inc:106
 #: lib/layouts/theorems-without-preamble.inc:109
 #: lib/layouts/theorems-without-preamble.inc:112
 #: lib/layouts/theorems-without-preamble.inc:118
@@ -7841,7 +7842,7 @@ msgstr "Позначення"
 #: lib/layouts/theorems-counters-bytype.inc:42
 #: lib/layouts/theorems-order.inc:49 lib/layouts/theorems-sec-bytype.module:96
 #: lib/layouts/theorems-starred-equivalents.inc:46
-#: lib/layouts/theorems-starred.inc:220
+#: lib/layouts/theorems-starred.inc:227 lib/layouts/theorems-starred.inc:229
 #: lib/layouts/theorems-without-preamble.inc:284
 #: lib/layouts/theorems-without-preamble.inc:287
 #: lib/layouts/theorems-without-preamble.inc:295
@@ -7868,7 +7869,7 @@ msgstr "Задача"
 #: lib/layouts/theorems-counters-bytype.inc:20
 #: lib/layouts/theorems-order.inc:25 lib/layouts/theorems-sec-bytype.module:71
 #: lib/layouts/theorems-starred-equivalents.inc:21
-#: lib/layouts/theorems-starred.inc:121
+#: lib/layouts/theorems-starred.inc:123 lib/layouts/theorems-starred.inc:125
 #: lib/layouts/theorems-without-preamble.inc:132
 #: lib/layouts/theorems-without-preamble.inc:135
 #: lib/layouts/theorems-without-preamble.inc:141
@@ -7894,7 +7895,7 @@ msgstr "Твердження"
 #: lib/layouts/theorems-counters-bytype.inc:56
 #: lib/layouts/theorems-order.inc:67 lib/layouts/theorems-sec-bytype.module:106
 #: lib/layouts/theorems-starred-equivalents.inc:56
-#: lib/layouts/theorems-starred.inc:285
+#: lib/layouts/theorems-starred.inc:295 lib/layouts/theorems-starred.inc:297
 #: lib/layouts/theorems-without-preamble.inc:415
 #: lib/layouts/theorems-without-preamble.inc:418
 #: lib/layouts/theorems-without-preamble.inc:425
@@ -7952,7 +7953,7 @@ msgstr "Примітка \\theremark."
 #: lib/layouts/theorems-counters-bytype.inc:51
 #: lib/layouts/theorems-order.inc:61
 #: lib/layouts/theorems-starred-equivalents.inc:41
-#: lib/layouts/theorems-starred.inc:258
+#: lib/layouts/theorems-starred.inc:267 lib/layouts/theorems-starred.inc:269
 #: lib/layouts/theorems-without-preamble.inc:348
 #: lib/layouts/theorems-without-preamble.inc:351
 #: lib/layouts/theorems-without-preamble.inc:358
@@ -11570,7 +11571,7 @@ msgid "Verse"
 msgstr "Вірші"
 
 #: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
-#: lib/layouts/theorems-starred.inc:80
+#: lib/layouts/theorems-starred.inc:81
 msgid "Corollary."
 msgstr "Наслідок"
 
@@ -11584,7 +11585,7 @@ msgid "Action Specifications|S"
 msgstr "Специфікації дії|ц"
 
 #: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
-#: lib/layouts/theorems-starred.inc:171
+#: lib/layouts/theorems-starred.inc:177
 msgid "Definition."
 msgstr "Визначення."
 
@@ -11599,7 +11600,7 @@ msgstr "Визначення"
 msgid "Definitions."
 msgstr "Визначення."
 
-#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:197
+#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:204
 msgid "Example."
 msgstr "Приклад."
 
@@ -11627,7 +11628,7 @@ msgstr "Приклади."
 #: lib/layouts/theorems-chap-bytype.module:81
 #: lib/layouts/theorems-counters-bytype.inc:29
 #: lib/layouts/theorems-sec-bytype.module:81
-#: lib/layouts/theorems-starred.inc:157
+#: lib/layouts/theorems-starred.inc:161 lib/layouts/theorems-starred.inc:163
 #: lib/layouts/theorems-without-preamble.inc:208
 #: lib/layouts/theorems-without-preamble.inc:211
 #: lib/layouts/theorems-without-preamble.inc:217
@@ -11636,12 +11637,12 @@ msgstr "Приклади."
 msgid "Fact"
 msgstr "Факт"
 
-#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:152
+#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:157
 msgid "Fact."
 msgstr "Факт."
 
 #: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
-#: lib/layouts/theorems-starred.inc:98
+#: lib/layouts/theorems-starred.inc:100
 msgid "Lemma."
 msgstr "Лема."
 
@@ -14679,26 +14680,26 @@ msgid "Theorem*"
 msgstr "Теорема*"
 
 #: lib/layouts/foils.layout:331 lib/layouts/siamltex.layout:95
-#: lib/layouts/theorems-order.inc:22 lib/layouts/theorems-starred.inc:95
+#: lib/layouts/theorems-order.inc:22 lib/layouts/theorems-starred.inc:97
 msgid "Lemma*"
 msgstr "Лема*"
 
 #: lib/layouts/foils.layout:338 lib/layouts/siamltex.layout:85
-#: lib/layouts/theorems-order.inc:16 lib/layouts/theorems-starred.inc:77
+#: lib/layouts/theorems-order.inc:16 lib/layouts/theorems-starred.inc:78
 msgid "Corollary*"
 msgstr "Наслідок*"
 
 #: lib/layouts/foils.layout:345 lib/layouts/siamltex.layout:105
-#: lib/layouts/theorems-order.inc:28 lib/layouts/theorems-starred.inc:113
+#: lib/layouts/theorems-order.inc:28 lib/layouts/theorems-starred.inc:116
 msgid "Proposition*"
 msgstr "Твердження*"
 
-#: lib/layouts/foils.layout:348 lib/layouts/theorems-starred.inc:116
+#: lib/layouts/foils.layout:348 lib/layouts/theorems-starred.inc:119
 msgid "Proposition."
 msgstr "Твердження"
 
 #: lib/layouts/foils.layout:352 lib/layouts/siamltex.layout:134
-#: lib/layouts/theorems-order.inc:40 lib/layouts/theorems-starred.inc:167
+#: lib/layouts/theorems-order.inc:40 lib/layouts/theorems-starred.inc:173
 msgid "Definition*"
 msgstr "Визначення*"
 
@@ -16997,7 +16998,7 @@ msgid "Case #."
 msgstr "Варіант #."
 
 #: lib/layouts/llncs.layout:342 lib/layouts/svmono.layout:99
-#: lib/layouts/theorems-starred.inc:298
+#: lib/layouts/theorems-starred.inc:310
 msgid "Claim."
 msgstr "Твердження."
 
@@ -17150,7 +17151,7 @@ msgid "Title of acknowledgment"
 msgstr "Заголовок подяк"
 
 #: lib/layouts/maa-monthly.layout:181 lib/layouts/theorems-order.inc:70
-#: lib/layouts/theorems-starred.inc:268
+#: lib/layouts/theorems-starred.inc:279
 msgid "Remark*"
 msgstr "Зауваження*"
 
@@ -19182,7 +19183,7 @@ msgid "Society for Industrial and Applied Mathematics (SIAM)"
 msgstr "Society for Industrial and Applied Mathematics (SIAM)"
 
 #: lib/layouts/siamltex.layout:114 lib/layouts/theorems-order.inc:34
-#: lib/layouts/theorems-starred.inc:131
+#: lib/layouts/theorems-starred.inc:135
 msgid "Conjecture*"
 msgstr "Припущення*"
 
@@ -20294,7 +20295,7 @@ msgstr "Нетипова кольорова панель 5"
 #: lib/layouts/theorems-ams-bytype.inc:67
 #: lib/layouts/theorems-ams-chap-bytype.inc:110 lib/layouts/theorems-ams.inc:64
 #: lib/layouts/theorems-bytype.inc:61 lib/layouts/theorems-named.module:46
-#: lib/layouts/theorems.inc:64
+#: lib/layouts/theorems-starred.inc:65 lib/layouts/theorems.inc:64
 msgid "theorem"
 msgstr "теорема"
 
@@ -20314,7 +20315,8 @@ msgstr "теореми"
 
 #: lib/layouts/theorems-ams-bytype.inc:88
 #: lib/layouts/theorems-ams-chap-bytype.inc:132 lib/layouts/theorems-ams.inc:86
-#: lib/layouts/theorems-bytype.inc:81 lib/layouts/theorems.inc:86
+#: lib/layouts/theorems-bytype.inc:81 lib/layouts/theorems-starred.inc:85
+#: lib/layouts/theorems.inc:86
 msgid "corollary"
 msgstr "наслідок"
 
@@ -20333,7 +20335,7 @@ msgstr "наслідки"
 #: lib/layouts/theorems-ams-bytype.inc:108
 #: lib/layouts/theorems-ams-chap-bytype.inc:153
 #: lib/layouts/theorems-ams.inc:108 lib/layouts/theorems-bytype.inc:102
-#: lib/layouts/theorems.inc:108
+#: lib/layouts/theorems-starred.inc:104 lib/layouts/theorems.inc:108
 msgid "lemma"
 msgstr "лема"
 
@@ -20354,7 +20356,7 @@ msgstr "леми"
 #: lib/layouts/theorems-ams-bytype.inc:129
 #: lib/layouts/theorems-ams-chap-bytype.inc:175
 #: lib/layouts/theorems-ams.inc:130 lib/layouts/theorems-bytype.inc:123
-#: lib/layouts/theorems.inc:131
+#: lib/layouts/theorems-starred.inc:123 lib/layouts/theorems.inc:131
 msgid "proposition"
 msgstr "твердження"
 
@@ -20375,7 +20377,7 @@ msgstr "твердження"
 #: lib/layouts/theorems-ams-bytype.inc:149
 #: lib/layouts/theorems-ams-chap-bytype.inc:197
 #: lib/layouts/theorems-ams.inc:151 lib/layouts/theorems-bytype.inc:143
-#: lib/layouts/theorems.inc:152
+#: lib/layouts/theorems-starred.inc:142 lib/layouts/theorems.inc:152
 msgid "conjecture"
 msgstr "припущення"
 
@@ -20403,7 +20405,7 @@ msgstr "Факт \\thefact."
 #: lib/layouts/theorems-ams-bytype.inc:170
 #: lib/layouts/theorems-ams-chap-bytype.inc:218
 #: lib/layouts/theorems-ams.inc:173 lib/layouts/theorems-bytype.inc:164
-#: lib/layouts/theorems.inc:174
+#: lib/layouts/theorems-starred.inc:161 lib/layouts/theorems.inc:174
 msgid "fact"
 msgstr "факт"
 
@@ -20431,7 +20433,7 @@ msgstr "Означення \\thedefinition."
 #: lib/layouts/theorems-ams-bytype.inc:200
 #: lib/layouts/theorems-ams-chap-bytype.inc:249
 #: lib/layouts/theorems-ams.inc:204 lib/layouts/theorems-bytype.inc:194
-#: lib/layouts/theorems.inc:205
+#: lib/layouts/theorems-starred.inc:189 lib/layouts/theorems.inc:205
 msgid "definition"
 msgstr "визначення"
 
@@ -20452,7 +20454,7 @@ msgstr "Приклад \\theexample."
 #: lib/layouts/theorems-ams-bytype.inc:221
 #: lib/layouts/theorems-ams-chap-bytype.inc:271
 #: lib/layouts/theorems-ams.inc:225 lib/layouts/theorems-bytype.inc:215
-#: lib/layouts/theorems.inc:226
+#: lib/layouts/theorems-starred.inc:209 lib/layouts/theorems.inc:226
 msgid "example"
 msgstr "приклад"
 
@@ -20473,7 +20475,7 @@ msgstr "Задача \\theproblem."
 #: lib/layouts/theorems-ams-bytype.inc:240
 #: lib/layouts/theorems-ams-chap-bytype.inc:291
 #: lib/layouts/theorems-ams.inc:244 lib/layouts/theorems-bytype.inc:234
-#: lib/layouts/theorems.inc:246
+#: lib/layouts/theorems-starred.inc:227 lib/layouts/theorems.inc:246
 msgid "problem"
 msgstr "задача"
 
@@ -20501,7 +20503,7 @@ msgstr "Вправа \\theexercise."
 #: lib/layouts/theorems-ams-bytype.inc:263
 #: lib/layouts/theorems-ams-chap-bytype.inc:315
 #: lib/layouts/theorems-ams.inc:267 lib/layouts/theorems-bytype.inc:257
-#: lib/layouts/theorems.inc:269
+#: lib/layouts/theorems-starred.inc:247 lib/layouts/theorems.inc:269
 msgid "exercise"
 msgstr "вправа"
 
@@ -20522,7 +20524,7 @@ msgstr "вправи"
 #: lib/layouts/theorems-ams-bytype.inc:285
 #: lib/layouts/theorems-ams-chap-bytype.inc:338
 #: lib/layouts/theorems-ams.inc:289 lib/layouts/theorems-bytype.inc:279
-#: lib/layouts/theorems.inc:291
+#: lib/layouts/theorems-starred.inc:267 lib/layouts/theorems.inc:291
 msgid "solution"
 msgstr "розв'язок"
 
@@ -20543,7 +20545,7 @@ msgstr "розв'язки"
 #: lib/layouts/theorems-ams-bytype.inc:315
 #: lib/layouts/theorems-ams-chap-bytype.inc:369
 #: lib/layouts/theorems-ams.inc:320 lib/layouts/theorems-bytype.inc:309
-#: lib/layouts/theorems.inc:322
+#: lib/layouts/theorems-starred.inc:295 lib/layouts/theorems.inc:322
 msgid "remark"
 msgstr "примітка"
 
@@ -20557,7 +20559,7 @@ msgstr "примітки"
 #: lib/layouts/theorems-ams-bytype.inc:336
 #: lib/layouts/theorems-ams-chap-bytype.inc:391
 #: lib/layouts/theorems-ams.inc:341 lib/layouts/theorems-bytype.inc:330
-#: lib/layouts/theorems.inc:343
+#: lib/layouts/theorems-starred.inc:315 lib/layouts/theorems.inc:343
 msgid "claim"
 msgstr "вимога"
 
@@ -21837,23 +21839,23 @@ msgstr "Іменована теорема"
 msgid "Named Theorem."
 msgstr "Іменована теорема."
 
-#: lib/layouts/theorems-order.inc:46 lib/layouts/theorems-starred.inc:194
+#: lib/layouts/theorems-order.inc:46 lib/layouts/theorems-starred.inc:201
 msgid "Example*"
 msgstr "Приклад*"
 
-#: lib/layouts/theorems-order.inc:52 lib/layouts/theorems-starred.inc:211
+#: lib/layouts/theorems-order.inc:52 lib/layouts/theorems-starred.inc:219
 msgid "Problem*"
 msgstr "Задача*"
 
-#: lib/layouts/theorems-order.inc:58 lib/layouts/theorems-starred.inc:230
+#: lib/layouts/theorems-order.inc:58 lib/layouts/theorems-starred.inc:239
 msgid "Exercise*"
 msgstr "Вправа*"
 
-#: lib/layouts/theorems-order.inc:64 lib/layouts/theorems-starred.inc:249
+#: lib/layouts/theorems-order.inc:64 lib/layouts/theorems-starred.inc:259
 msgid "Solution*"
 msgstr "Розв'язування*"
 
-#: lib/layouts/theorems-order.inc:76 lib/layouts/theorems-starred.inc:295
+#: lib/layouts/theorems-order.inc:76 lib/layouts/theorems-starred.inc:307
 msgid "Claim*"
 msgstr "Вимога*"
 
@@ -22072,27 +22074,27 @@ msgstr "Алгоритм \\arabic{theorem}"
 msgid "algorithms \\thesection.\\arabic{theorem}"
 msgstr "Алгоритм \\arabic{theorem}"
 
-#: lib/layouts/theorems-starred.inc:134
+#: lib/layouts/theorems-starred.inc:138
 msgid "Conjecture."
 msgstr "Припущення."
 
-#: lib/layouts/theorems-starred.inc:149
+#: lib/layouts/theorems-starred.inc:154
 msgid "Fact*"
 msgstr "Факт*"
 
-#: lib/layouts/theorems-starred.inc:214
+#: lib/layouts/theorems-starred.inc:222
 msgid "Problem."
 msgstr "Задача."
 
-#: lib/layouts/theorems-starred.inc:233
+#: lib/layouts/theorems-starred.inc:242
 msgid "Exercise."
 msgstr "Вправа."
 
-#: lib/layouts/theorems-starred.inc:252
+#: lib/layouts/theorems-starred.inc:262
 msgid "Solution."
 msgstr "Розв’язування."
 
-#: lib/layouts/theorems-starred.inc:271
+#: lib/layouts/theorems-starred.inc:282
 msgid "Remark."
 msgstr "Зауваження."
 
@@ -25782,7 +25784,7 @@ msgid "Copy as Reference|R"
 msgstr "Копіювати як посилання|с"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4994 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:869
 msgid "Cut"
 msgstr "Вирізати"
 
@@ -25792,8 +25794,8 @@ msgid "Copy"
 msgstr "Копіювати"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4939
-#: src/frontends/qt/GuiToolbar.cpp:470 src/mathed/InsetMathGrid.cpp:1571
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
+#: src/frontends/qt/GuiToolbar.cpp:467 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
 msgstr "Вставити"
@@ -33271,15 +33273,15 @@ msgstr "HTML (MS Word)"
 msgid "LyXBlogger"
 msgstr "LyXBlogger"
 
-#: lib/configure.py:1286 lib/examples/Articles:0
+#: lib/configure.py:1289 lib/examples/Articles:0
 msgid "Gnuplot"
 msgstr "Gnuplot"
 
-#: lib/configure.py:1393
+#: lib/configure.py:1396
 msgid "LyX Archive (zip)"
 msgstr "Архів LyX (zip)"
 
-#: lib/configure.py:1396
+#: lib/configure.py:1399
 msgid "LyX Archive (tar.gz)"
 msgstr "Архів LyX (tar.gz)"
 
@@ -33590,11 +33592,11 @@ msgstr "Немає року"
 msgid "Bibliography entry not found!"
 msgstr "Запис бібліографії не знайдено!"
 
-#: src/Buffer.cpp:444
+#: src/Buffer.cpp:445
 msgid "Disk Error: "
 msgstr "Дискова помилка: "
 
-#: src/Buffer.cpp:445
+#: src/Buffer.cpp:446
 #, c-format
 msgid ""
 "LyX could not create the temporary directory '%1$s' (Disk is full maybe?)"
@@ -33602,45 +33604,45 @@ msgstr ""
 "LyX не вдалося створити тимчасовий каталог `%1$s' (Можливо, немає місця на "
 "диску?)"
 
-#: src/Buffer.cpp:577
+#: src/Buffer.cpp:578
 msgid "LyX attempted to close a document that had unsaved changes!\n"
 msgstr "LyX намагається закрити документ, у який внесено незбережені зміни!\n"
 
-#: src/Buffer.cpp:581 src/Buffer.cpp:1736
+#: src/Buffer.cpp:582 src/Buffer.cpp:1737
 msgid "Save failed! Document is lost."
 msgstr "Не вдалося зберегти! Документ втрачено."
 
-#: src/Buffer.cpp:583
+#: src/Buffer.cpp:584
 msgid "Attempting to close changed document!"
 msgstr "Спроба закрити документ зі змінами!"
 
-#: src/Buffer.cpp:592
+#: src/Buffer.cpp:593
 #, c-format
 msgid "Could not remove the temporary directory %1$s"
 msgstr "Неможливо створити тимчасову теку %1$s"
 
-#: src/Buffer.cpp:1032 src/Text.cpp:617
+#: src/Buffer.cpp:1033 src/Text.cpp:617
 #, c-format
 msgid "Unknown token: %1$s %2$s\n"
 msgstr "Невідома позначка: %1$s %2$s\n"
 
-#: src/Buffer.cpp:1036 src/Buffer.cpp:1042 src/Buffer.cpp:1066
+#: src/Buffer.cpp:1037 src/Buffer.cpp:1043 src/Buffer.cpp:1067
 msgid "Document header error"
 msgstr "Помилка у головній частині"
 
-#: src/Buffer.cpp:1041
+#: src/Buffer.cpp:1042
 msgid "\\begin_header is missing"
 msgstr "відсутнє \\begin_header"
 
-#: src/Buffer.cpp:1065
+#: src/Buffer.cpp:1066
 msgid "\\begin_document is missing"
 msgstr "відсутнє \\begin_document"
 
-#: src/Buffer.cpp:1076 src/Buffer.cpp:3190
+#: src/Buffer.cpp:1077 src/Buffer.cpp:3191
 msgid "Changes not shown in LaTeX output"
 msgstr "У виведенні LaTeX зміни не показано"
 
-#: src/Buffer.cpp:1077 src/Buffer.cpp:3191
+#: src/Buffer.cpp:1078 src/Buffer.cpp:3192
 msgid ""
 "Changes will not be highlighted in LaTeX output, because xcolor and ulem are "
 "not installed.\n"
@@ -33652,26 +33654,26 @@ msgstr ""
 "Будь ласка встановіть обидва пакунки або перевизначте \\lyxadded та "
 "\\lyxdeleted у преамбулі LaTeX."
 
-#: src/Buffer.cpp:1119 src/BufferParams.cpp:487 src/frontends/qt/GuiLog.cpp:257
-#: src/insets/InsetIndex.cpp:1292
+#: src/Buffer.cpp:1120 src/BufferParams.cpp:487 src/frontends/qt/GuiLog.cpp:257
+#: src/insets/InsetIndex.cpp:1296
 msgid "Index"
 msgstr "Індекс"
 
-#: src/Buffer.cpp:1242
+#: src/Buffer.cpp:1243
 msgid "File Not Found"
 msgstr "Файл не знайдено"
 
-#: src/Buffer.cpp:1243
+#: src/Buffer.cpp:1244
 #, c-format
 msgid "Unable to open file `%1$s'."
 msgstr "Не вдалося відкрити файл «%1$s»."
 
-#: src/Buffer.cpp:1275
+#: src/Buffer.cpp:1276
 #, c-format
 msgid "%1$s ended unexpectedly, which means that it is probably corrupted."
 msgstr "%1$s несподівано обривається і отже мабуть пошкоджений."
 
-#: src/Buffer.cpp:1278
+#: src/Buffer.cpp:1279
 #, c-format
 msgid ""
 "The converted version of %1$s to current LyX format ended unexpectedly, "
@@ -33682,20 +33684,20 @@ msgstr ""
 "завершуються, що означає, що дані файла, ймовірно, пошкоджено.\n"
 "Перетворений файл буде зберігатися у %2$s, доки працює основна програма LyX."
 
-#: src/Buffer.cpp:1284 src/Buffer.cpp:1355
+#: src/Buffer.cpp:1285 src/Buffer.cpp:1356
 msgid "Document format failure"
 msgstr "Стиль документа помилковий"
 
-#: src/Buffer.cpp:1356
+#: src/Buffer.cpp:1357
 #, c-format
 msgid "%1$s is not a readable LyX document."
 msgstr "%1$s не є придатним для читання документом LyX."
 
-#: src/Buffer.cpp:1383
+#: src/Buffer.cpp:1384
 msgid "Conversion failed"
 msgstr "Перетворення не вдалося"
 
-#: src/Buffer.cpp:1384
+#: src/Buffer.cpp:1385
 #, c-format
 msgid ""
 "%1$s is from a different version of LyX, but a temporary file for converting "
@@ -33704,11 +33706,11 @@ msgstr ""
 "%1$s походить з іншої версії LyX, але тимчасовий файл для перетворення не "
 "може бути створений."
 
-#: src/Buffer.cpp:1394
+#: src/Buffer.cpp:1395
 msgid "Conversion script not found"
 msgstr "Журнал керування версіями не знайдено."
 
-#: src/Buffer.cpp:1395
+#: src/Buffer.cpp:1396
 #, c-format
 msgid ""
 "%1$s is from a different version of LyX, but the conversion script lyx2lyx "
@@ -33717,11 +33719,11 @@ msgstr ""
 "%1$s походить з іншої версії LyX, але скрипт перетворення lyx2lyx не "
 "знайдено."
 
-#: src/Buffer.cpp:1428 src/Buffer.cpp:1435
+#: src/Buffer.cpp:1429 src/Buffer.cpp:1436
 msgid "Conversion script failed"
 msgstr "Неможливо знайти сценарій перетворення."
 
-#: src/Buffer.cpp:1429
+#: src/Buffer.cpp:1430
 #, c-format
 msgid ""
 "%1$s is from an older version of LyX and the lyx2lyx script failed to "
@@ -33730,7 +33732,7 @@ msgstr ""
 "%1$s походить зі старішої версії LyX, скрипт lyx2lyx не зміг його "
 "перетворити."
 
-#: src/Buffer.cpp:1436
+#: src/Buffer.cpp:1437
 #, c-format
 msgid ""
 "%1$s is from a newer version of LyX and the lyx2lyx script failed to convert "
@@ -33739,18 +33741,18 @@ msgstr ""
 "%1$s походить з новішої версії LyX, отже скрипт lyx2lyx не зміг його "
 "перетворити."
 
-#: src/Buffer.cpp:1515 src/Buffer.cpp:4906 src/Buffer.cpp:5015
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4938 src/Buffer.cpp:5047
 msgid "File is read-only"
 msgstr "Документ доступний лише для читання"
 
-#: src/Buffer.cpp:1516
+#: src/Buffer.cpp:1517
 #, c-format
 msgid "The file %1$s cannot be written because it is marked as read-only."
 msgstr ""
 "Запис до файл %1$s неможливий, оскільки цей файл позначено як призначений "
 "лише для читання."
 
-#: src/Buffer.cpp:1525
+#: src/Buffer.cpp:1526
 #, c-format
 msgid ""
 "Document %1$s has been externally modified. Are you sure you want to "
@@ -33759,21 +33761,21 @@ msgstr ""
 "Документ %1$s було змінено зовнішньою програмою. ви справді бажаєте "
 "перезаписати цей файл?"
 
-#: src/Buffer.cpp:1527
+#: src/Buffer.cpp:1528
 msgid "Overwrite modified file?"
 msgstr "Перезаписати змінений файл?"
 
-#: src/Buffer.cpp:1528 src/Exporter.cpp:50
+#: src/Buffer.cpp:1529 src/Exporter.cpp:50
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
 #: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
 msgid "&Overwrite"
 msgstr "&Перезаписати"
 
-#: src/Buffer.cpp:1593
+#: src/Buffer.cpp:1594
 msgid "Backup failure"
 msgstr "Помилка резервного копіювання"
 
-#: src/Buffer.cpp:1594
+#: src/Buffer.cpp:1595
 #, c-format
 msgid ""
 "Cannot create backup file %1$s.\n"
@@ -33782,11 +33784,11 @@ msgstr ""
 "Не вдалося створити файл резервної копії %1$s.\n"
 "Будь ласка перевірте чи існує відповідна тека і чи доступна вона для запису."
 
-#: src/Buffer.cpp:1629 src/Buffer.cpp:1640
+#: src/Buffer.cpp:1630 src/Buffer.cpp:1641
 msgid "Write failure"
 msgstr "Помилка запису"
 
-#: src/Buffer.cpp:1630
+#: src/Buffer.cpp:1631
 #, c-format
 msgid ""
 "The file has successfully been saved as:\n"
@@ -33803,7 +33805,7 @@ msgstr ""
 "Резервну копію початкового файла збережено як\n"
 "  %3$s"
 
-#: src/Buffer.cpp:1641
+#: src/Buffer.cpp:1642
 #, c-format
 msgid ""
 "Cannot move saved file to:\n"
@@ -33816,42 +33818,42 @@ msgstr ""
 "Але файл успішно збережено як\n"
 "  %2$s."
 
-#: src/Buffer.cpp:1657
+#: src/Buffer.cpp:1658
 #, c-format
 msgid "Saving document %1$s..."
 msgstr "Зберігається документ %1$s…"
 
-#: src/Buffer.cpp:1672
+#: src/Buffer.cpp:1673
 msgid " could not write file!"
 msgstr " не вдалося записати до файла!"
 
-#: src/Buffer.cpp:1680
+#: src/Buffer.cpp:1681
 msgid " done."
 msgstr " виконано."
 
-#: src/Buffer.cpp:1695
+#: src/Buffer.cpp:1696
 #, c-format
 msgid "LyX: Attempting to save document %1$s\n"
 msgstr "LyX: Спроба зберегти документ  %1$s\n"
 
-#: src/Buffer.cpp:1705 src/Buffer.cpp:1718 src/Buffer.cpp:1732
+#: src/Buffer.cpp:1706 src/Buffer.cpp:1719 src/Buffer.cpp:1733
 #, c-format
 msgid "Saved to %1$s. Phew.\n"
 msgstr "Здається, вдалося зберегти до %1$s. Уфф…\n"
 
-#: src/Buffer.cpp:1708
+#: src/Buffer.cpp:1709
 msgid "Save failed! Trying again...\n"
 msgstr "Помилка збереження файла! Повторна спроба…\n"
 
-#: src/Buffer.cpp:1722
+#: src/Buffer.cpp:1723
 msgid "Save failed! Trying yet again...\n"
 msgstr "Помилка збереження файла! Ще одна спроба…\n"
 
-#: src/Buffer.cpp:1818
+#: src/Buffer.cpp:1819
 msgid "Iconv software exception Detected"
 msgstr "Виявлено виключення під час роботи Iconv"
 
-#: src/Buffer.cpp:1819
+#: src/Buffer.cpp:1820
 #, c-format
 msgid ""
 "Please verify that the `iconv' support software is properly installed and "
@@ -33862,12 +33864,12 @@ msgstr ""
 "і що у програмі передбачено підтримку вибраного кодування (%1$s), або "
 "змініть кодування за допомогою пункту меню «Документ > Параметри > Мова»."
 
-#: src/Buffer.cpp:1851
+#: src/Buffer.cpp:1852
 #, c-format
 msgid "Uncodable character '%1$s' (code point %2$s)"
 msgstr "Непридатний до кодування символ «%1$s» (позиція у таблиці %2$s)"
 
-#: src/Buffer.cpp:1854
+#: src/Buffer.cpp:1855
 msgid ""
 "Some characters of your document are not representable in specific verbatim "
 "contexts.\n"
@@ -33877,12 +33879,12 @@ msgstr ""
 "контексті.\n"
 "Допомогти може зміна кодування документа на utf8."
 
-#: src/Buffer.cpp:1859
+#: src/Buffer.cpp:1860
 #, c-format
 msgid "Could not find LaTeX command for character '%1$s' (code point %2$s)"
 msgstr "Не вдалося знайти команди LaTeX для символу «%1$s» (кодова точка %2$s)"
 
-#: src/Buffer.cpp:1862
+#: src/Buffer.cpp:1863
 msgid ""
 "Some characters of your document are probably not representable in the "
 "chosen encoding.\n"
@@ -33892,19 +33894,19 @@ msgstr ""
 "кодуванні.\n"
 "Допомогти може зміна кодування документа на utf8."
 
-#: src/Buffer.cpp:1870
+#: src/Buffer.cpp:1871
 msgid "iconv conversion failed"
 msgstr "Спроба перетворення iconv зазнала невдачі"
 
-#: src/Buffer.cpp:1875
+#: src/Buffer.cpp:1876
 msgid "conversion failed"
 msgstr "невдале перетворення"
 
-#: src/Buffer.cpp:1990 src/insets/InsetGraphics.cpp:920
+#: src/Buffer.cpp:1991 src/insets/InsetGraphics.cpp:920
 msgid "Uncodable character in file path"
 msgstr "Непридатні для кодування символи у шляху до файла"
 
-#: src/Buffer.cpp:1992
+#: src/Buffer.cpp:1993
 #, c-format
 msgid ""
 "The path of your document\n"
@@ -33929,31 +33931,31 @@ msgstr ""
 "Виберіть належне кодування документа (наприклад, utf8)\n"
 "або змініть шлях до файла."
 
-#: src/Buffer.cpp:2083
+#: src/Buffer.cpp:2084
 #, c-format
 msgid "The languages %1$s are only supported by Babel."
 msgstr "Підтримку мов %1$s передбачено лише у Babel."
 
-#: src/Buffer.cpp:2084
+#: src/Buffer.cpp:2085
 #, c-format
 msgid "The language %1$s is only supported by Babel."
 msgstr "Підтримку мови %1$s передбачено лише у Babel."
 
-#: src/Buffer.cpp:2094
+#: src/Buffer.cpp:2095
 #, c-format
 msgid "The languages %1$s are only supported by Polyglossia."
 msgstr "Підтримку мов %1$s передбачено лише у Polyglossia."
 
-#: src/Buffer.cpp:2095
+#: src/Buffer.cpp:2096
 #, c-format
 msgid "The language %1$s is only supported by Polyglossia."
 msgstr "Підтримку мови %1$s передбачено лише у Polyglossia."
 
-#: src/Buffer.cpp:2101
+#: src/Buffer.cpp:2102
 msgid "Incompatible Languages!"
 msgstr "Несумісні мови!"
 
-#: src/Buffer.cpp:2103
+#: src/Buffer.cpp:2104
 #, c-format
 msgid ""
 "You cannot use the following languages together in one LaTeX document "
@@ -33964,28 +33966,28 @@ msgstr ""
 "оскільки для їхнього використання потрібні різні мовні пакунки:\n"
 "%1$s%2$s"
 
-#: src/Buffer.cpp:2424
+#: src/Buffer.cpp:2425
 msgid "Running chktex..."
 msgstr "Запуск chktex…"
 
-#: src/Buffer.cpp:2443
+#: src/Buffer.cpp:2444
 msgid "chktex failure"
 msgstr "chktex-помилка"
 
-#: src/Buffer.cpp:2444
+#: src/Buffer.cpp:2445
 msgid "Could not run chktex successfully."
 msgstr "Chktex закінчив роботу успішно."
 
-#: src/Buffer.cpp:2868
+#: src/Buffer.cpp:2869
 #, c-format
 msgid "Don't know how to export to format: %1$s"
 msgstr "Немає інформації для експортування у формат %1$s"
 
-#: src/Buffer.cpp:2947
+#: src/Buffer.cpp:2948
 msgid "Branch state changes in master document"
 msgstr "Зміни у стані гілки у головному документі"
 
-#: src/Buffer.cpp:2948
+#: src/Buffer.cpp:2949
 #, c-format
 msgid ""
 "The state of the branch '%1$s' was changed in the master file. Please make "
@@ -33994,31 +33996,31 @@ msgstr ""
 "У головному файлі було змінено стан гілки «%1$s». Не забудьте зберегти "
 "головний файл."
 
-#: src/Buffer.cpp:3017
+#: src/Buffer.cpp:3018
 #, c-format
 msgid "Error exporting to format: %1$s."
 msgstr "Помилка під час спроби експортування до формату %1$s."
 
-#: src/Buffer.cpp:3026
+#: src/Buffer.cpp:3027
 msgid "Error generating literate programming code."
 msgstr "Помилка під час спроби створити буквальний текст програми."
 
-#: src/Buffer.cpp:3115
+#: src/Buffer.cpp:3116
 #, c-format
 msgid "Branch \"%1$s\" already exists."
 msgstr "Гілка з назвою «%1$s» вже існує."
 
-#: src/Buffer.cpp:3172
+#: src/Buffer.cpp:3173
 msgid "Error viewing the output file."
 msgstr "Помилка під час спроби переглянути файл результатів."
 
-#: src/Buffer.cpp:3537 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3114
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
 msgstr "Некоректна назва файла"
 
-#: src/Buffer.cpp:3538 src/insets/ExternalSupport.cpp:401
+#: src/Buffer.cpp:3539 src/insets/ExternalSupport.cpp:401
 #: src/insets/InsetGraphics.cpp:695 src/insets/InsetInclude.cpp:609
 msgid ""
 "The following filename will cause troubles when running the exported file "
@@ -34027,12 +34029,12 @@ msgstr ""
 "Нижчезазначена назва файла ймовірно спричинить проблеми під час обробки "
 "експортованого файла LaTeX: "
 
-#: src/Buffer.cpp:3543 src/insets/ExternalSupport.cpp:406
+#: src/Buffer.cpp:3544 src/insets/ExternalSupport.cpp:406
 #: src/insets/InsetGraphics.cpp:702 src/insets/InsetInclude.cpp:613
 msgid "Problematic filename for DVI"
 msgstr "Проблемна назва файла для DVI"
 
-#: src/Buffer.cpp:3544 src/insets/ExternalSupport.cpp:407
+#: src/Buffer.cpp:3545 src/insets/ExternalSupport.cpp:407
 #: src/insets/InsetGraphics.cpp:703 src/insets/InsetInclude.cpp:614
 msgid ""
 "The following filename can cause troubles when running the exported file "
@@ -34041,11 +34043,11 @@ msgstr ""
 "Нижчезазначена назва файла ймовірно спричинить проблеми під час обробки "
 "експортованого файла LaTeX і відкриття створеного файла DVI: "
 
-#: src/Buffer.cpp:3583 src/insets/InsetBibtex.cpp:349
+#: src/Buffer.cpp:3584 src/insets/InsetBibtex.cpp:349
 msgid "Export Warning!"
 msgstr "Попередження під час експорту!"
 
-#: src/Buffer.cpp:3584
+#: src/Buffer.cpp:3585
 msgid ""
 "There are spaces in the paths to your BibTeX databases.\n"
 "BibTeX will be unable to find them."
@@ -34053,57 +34055,57 @@ msgstr ""
 "У шляхах до баз даних BibTeX присутні пробіли.\n"
 "BibTeX їх не знайде."
 
-#: src/Buffer.cpp:4261
+#: src/Buffer.cpp:4293
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Перегляд коду джерела для абзацу %1$d"
 
-#: src/Buffer.cpp:4266
+#: src/Buffer.cpp:4298
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Попередній перегляд коду джерела з параграфа %1$s до %2$s"
 
-#: src/Buffer.cpp:4324
+#: src/Buffer.cpp:4356
 msgid "Preview source code"
 msgstr "Попередній перегляд джерела"
 
-#: src/Buffer.cpp:4326
+#: src/Buffer.cpp:4358
 msgid "Preview preamble"
 msgstr "Преамбула попереднього перегляду"
 
-#: src/Buffer.cpp:4328
+#: src/Buffer.cpp:4360
 msgid "Preview body"
 msgstr "Текст попереднього перегляду"
 
-#: src/Buffer.cpp:4344
+#: src/Buffer.cpp:4376
 msgid "Plain text does not have a preamble."
 msgstr "У простого тексту не буває преамбули."
 
-#: src/Buffer.cpp:4488
+#: src/Buffer.cpp:4520
 msgid "Autosaving current document..."
 msgstr "Автозбереження поточного документа…"
 
-#: src/Buffer.cpp:4618
+#: src/Buffer.cpp:4650
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Немає інформації для імпортування з %1$s"
 
-#: src/Buffer.cpp:4622
+#: src/Buffer.cpp:4654
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 "підказка: скористайтеся шрифтами поза TeX або встановіть кодування вхідних "
 "даних «%1$s»"
 
-#: src/Buffer.cpp:4624
+#: src/Buffer.cpp:4656
 msgid "Couldn't export file"
 msgstr "Неможливо експортувати файл"
 
-#: src/Buffer.cpp:4692 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4724 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "Помилкова назва файла"
 
-#: src/Buffer.cpp:4693
+#: src/Buffer.cpp:4725
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -34116,21 +34118,21 @@ msgstr ""
 "містить пробіли, але встановлена версія TeX не може використовувати такі "
 "шляхи. Вам слід зберегти файл до каталогу, назва якого не містить пробілів."
 
-#: src/Buffer.cpp:4783 src/Buffer.cpp:4813 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4815 src/Buffer.cpp:4845 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "Експорт документа скасовано."
 
-#: src/Buffer.cpp:4816
+#: src/Buffer.cpp:4848
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Документ експортовано як %1$s у файл `%2$s'"
 
-#: src/Buffer.cpp:4823
+#: src/Buffer.cpp:4855
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Документ експортовано як %1$s"
 
-#: src/Buffer.cpp:4892
+#: src/Buffer.cpp:4924
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -34141,23 +34143,23 @@ msgstr ""
 "\n"
 "Відновити?"
 
-#: src/Buffer.cpp:4895
+#: src/Buffer.cpp:4927
 msgid "Load emergency save?"
 msgstr "Завантажити аварійну копію?"
 
-#: src/Buffer.cpp:4896
+#: src/Buffer.cpp:4928
 msgid "&Recover"
 msgstr "&Відновити"
 
-#: src/Buffer.cpp:4896
+#: src/Buffer.cpp:4928
 msgid "&Load Original"
 msgstr "&Завантажити оригінал"
 
-#: src/Buffer.cpp:4896
+#: src/Buffer.cpp:4928
 msgid "&Only show difference"
 msgstr "По&казати лише відмінності"
 
-#: src/Buffer.cpp:4907
+#: src/Buffer.cpp:4939
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -34167,15 +34169,15 @@ msgstr ""
 "як придатний лише для читання. Будь ласка, збережіть документ до файла з "
 "іншою назвою."
 
-#: src/Buffer.cpp:4914
+#: src/Buffer.cpp:4946
 msgid "Document was successfully recovered."
 msgstr "Документ було успішно відновлено."
 
-#: src/Buffer.cpp:4916
+#: src/Buffer.cpp:4948
 msgid "Document was NOT successfully recovered."
 msgstr "Не вдалося відновити документ."
 
-#: src/Buffer.cpp:4917
+#: src/Buffer.cpp:4949
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -34184,31 +34186,31 @@ msgstr ""
 "Вилучити аварійну копію?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4921 src/Buffer.cpp:4933
+#: src/Buffer.cpp:4953 src/Buffer.cpp:4965
 msgid "Delete emergency file?"
 msgstr "Вилучити файл аварійної копії?"
 
-#: src/Buffer.cpp:4922 src/Buffer.cpp:4935
+#: src/Buffer.cpp:4954 src/Buffer.cpp:4967
 msgid "&Keep"
 msgstr "&Зберегти"
 
-#: src/Buffer.cpp:4926
+#: src/Buffer.cpp:4958
 msgid "Emergency file deleted"
 msgstr "Аварійну копію вилучено"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4959
 msgid "Do not forget to save your file now!"
 msgstr "Не забудьте зберегти ваш файл!"
 
-#: src/Buffer.cpp:4934
+#: src/Buffer.cpp:4966
 msgid "Remove emergency file now?"
 msgstr "Вилучити аварійну копію?"
 
-#: src/Buffer.cpp:4957
+#: src/Buffer.cpp:4989
 msgid "Can't rename emergency file!"
 msgstr "Не вдалося перейменувати файл аварійної копії!"
 
-#: src/Buffer.cpp:4958
+#: src/Buffer.cpp:4990
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -34218,11 +34220,11 @@ msgstr ""
 "вручну. Якщо ви цього не зробите, програма попросить про це знову під час "
 "наступної вашої спроби завантажити цей файл і може перезаписати вашу роботу."
 
-#: src/Buffer.cpp:4963
+#: src/Buffer.cpp:4995
 msgid "Emergency File Renamed"
 msgstr "Файл аварійної копії перейменовано"
 
-#: src/Buffer.cpp:4964
+#: src/Buffer.cpp:4996
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -34231,7 +34233,7 @@ msgstr ""
 "Файл аварійної копії перейменовано так:\n"
 " %1$s"
 
-#: src/Buffer.cpp:5003
+#: src/Buffer.cpp:5035
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -34242,19 +34244,19 @@ msgstr ""
 "\n"
 "Завантажити її?"
 
-#: src/Buffer.cpp:5005
+#: src/Buffer.cpp:5037
 msgid "Load backup?"
 msgstr "Повернутися до резервної?"
 
-#: src/Buffer.cpp:5006
+#: src/Buffer.cpp:5038
 msgid "&Load backup"
 msgstr "&Завантажити резервну"
 
-#: src/Buffer.cpp:5006
+#: src/Buffer.cpp:5038
 msgid "Load &original"
 msgstr "Завантажити &оригінал"
 
-#: src/Buffer.cpp:5016
+#: src/Buffer.cpp:5048
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -34264,25 +34266,25 @@ msgstr ""
 "як придатний лише для читання. Будь ласка, збережіть документ до файла з "
 "іншою назвою."
 
-#: src/Buffer.cpp:5408
+#: src/Buffer.cpp:5440
 msgid "Senseless!!! "
 msgstr "Немає сенсу!!! "
 
-#: src/Buffer.cpp:5632
+#: src/Buffer.cpp:5664
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Документ %1$s перевантажено."
 
-#: src/Buffer.cpp:5635
+#: src/Buffer.cpp:5667
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Не вдалося перезавантажити документ %1$s."
 
-#: src/Buffer.cpp:5808
+#: src/Buffer.cpp:5840
 msgid "File deleted from disk"
 msgstr "Файл вилучено з диска"
 
-#: src/Buffer.cpp:5809
+#: src/Buffer.cpp:5841
 #, c-format
 msgid ""
 "The file\n"
@@ -34408,7 +34410,7 @@ msgstr "Документ неможливо зберегти!"
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
 #: src/insets/InsetListings.cpp:299 src/insets/InsetListings.cpp:307
-#: src/insets/InsetListings.cpp:332 src/mathed/InsetMathMacro.cpp:1173
+#: src/insets/InsetListings.cpp:332 src/mathed/InsetMathMacro.cpp:1168
 #: src/mathed/MathExtern.cpp:1605 src/mathed/MathExtern.cpp:1679
 msgid "LyX Warning: "
 msgstr "Попередження LyX: "
@@ -34418,7 +34420,7 @@ msgstr "Попередження LyX: "
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
-#: src/mathed/InsetMathMacro.cpp:1174 src/mathed/MathExtern.cpp:1606
+#: src/mathed/InsetMathMacro.cpp:1169 src/mathed/MathExtern.cpp:1606
 #: src/mathed/MathExtern.cpp:1680
 msgid "uncodable character"
 msgstr "непридатний для кодування символ"
@@ -35327,7 +35329,7 @@ msgstr ""
 msgid "Security Warning"
 msgstr "Попередження щодо небезпеки"
 
-#: src/Converter.cpp:345 src/LaTeX.cpp:945
+#: src/Converter.cpp:345
 #, c-format
 msgid ""
 "<p>The following LaTeX backend has been requested to allow execution of "
@@ -35370,7 +35372,7 @@ msgstr ""
 "&#x25b9; Перетворювачі</i> і зніміть позначку з пункту <i>Безпека &#x25b9; "
 "Заборонити перетворення needauth</i>.)"
 
-#: src/Converter.cpp:373 src/LaTeX.cpp:943
+#: src/Converter.cpp:373
 msgid "A LaTeX backend requires your authorization"
 msgstr "Модуль LaTeX потребує вашого уповноваження"
 
@@ -35378,7 +35380,7 @@ msgstr "Модуль LaTeX потребує вашого уповноважен�
 msgid "An external converter requires your authorization"
 msgstr "Зовнішній засіб перетворення потребує розпізнавання користувача"
 
-#: src/Converter.cpp:377 src/LaTeX.cpp:952
+#: src/Converter.cpp:377
 msgid ""
 "<p>Should LaTeX backends be allowed to run external programs?</p><p><b>Allow "
 "them only if you trust the origin/sender of the LyX document!</b></p>"
@@ -35933,23 +35935,52 @@ msgstr ""
 msgid "Running Nomenclature Processor."
 msgstr "Виконується обробник номенклатури."
 
-#: src/LaTeX.cpp:1348
+#: src/LaTeX.cpp:943
+#, fuzzy
+msgid "A bibliography or index processor requires your authorization"
+msgstr "Зовнішній засіб перетворення потребує розпізнавання користувача"
+
+#: src/LaTeX.cpp:945
+#, fuzzy, c-format
+msgid ""
+"<p>The following bibliography or index processor has been requested to run "
+"as an external program:</p><center><p>%1$s</p></center><p>Such processors "
+"can execute arbitrary commands on your system, including dangerous ones, if "
+"instructed to do so by a maliciously crafted LyX document.</p>"
+msgstr ""
+"<p>Вказаним нижче модулем LaTeX надіслано запит щодо дозволу на виконання "
+"зовнішньої програми:</p><center><p>%1$s</p></center><p>Зовнішні програми "
+"можуть виконувати у вашій системі довільні команди, зокрема небезпечні, якщо "
+"у спеціально створеному зловмисниками документі LyX містяться відповідні "
+"команди.</p>"
+
+#: src/LaTeX.cpp:952
+#, fuzzy
+msgid ""
+"<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
+"trust the origin/sender of the LyX document!</b></p>"
+msgstr ""
+"<p>Чи слід дозволяти модулям LaTeX запускати зовнішні програми?</"
+"p><p><b>Надавайте такий дозвіл, лише якщо ви повністю довіряєте походженню "
+"та відправнику документа LyX!</b></p>"
+
+#: src/LaTeX.cpp:1355
 msgid "(NOTE: The erroneous command is in the preamble)"
 msgstr "(Зауваження: помилкова команда у преамбулі)"
 
-#: src/LaTeX.cpp:1840 src/LaTeX.cpp:1846 src/LaTeX.cpp:1855
+#: src/LaTeX.cpp:1851 src/LaTeX.cpp:1857 src/LaTeX.cpp:1866
 msgid "BibTeX error: "
 msgstr "Помилка BibTeX: "
 
-#: src/LaTeX.cpp:1862
+#: src/LaTeX.cpp:1873
 msgid "Biber error: "
 msgstr "Помилка biber: "
 
-#: src/LaTeX.cpp:1891
+#: src/LaTeX.cpp:1902
 msgid "Makeindex error: "
 msgstr "Помилка makeindex: "
 
-#: src/LaTeX.cpp:1900
+#: src/LaTeX.cpp:1911
 msgid "Xindy error: "
 msgstr "Помилка Xindy: "
 
@@ -37049,31 +37080,31 @@ msgstr ", Симв: 0x"
 msgid ", Boundary: "
 msgstr ", Границя: "
 
-#: src/Text.cpp:2847
+#: src/Text.cpp:2854
 msgid "No font change defined."
 msgstr "Не визначено зміну шрифту."
 
-#: src/Text.cpp:3524
+#: src/Text.cpp:3531
 msgid "Math editor mode"
 msgstr "Математичний режим"
 
-#: src/Text.cpp:3526
+#: src/Text.cpp:3533
 msgid "No valid math formula"
 msgstr "Некоректна математична формула"
 
-#: src/Text.cpp:3534 src/mathed/InsetMathNest.cpp:1350
+#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1350
 msgid "Already in regular expression mode"
 msgstr "Вже працюємо у режимі формальних виразів"
 
-#: src/Text.cpp:3547
+#: src/Text.cpp:3554
 msgid "Regexp editor mode"
 msgstr "Режим редактора рег. виразів"
 
-#: src/Text.cpp:3961
+#: src/Text.cpp:3968
 msgid "Action flattens document structure"
 msgstr "Дія спрощує структуру документа"
 
-#: src/Text.cpp:3962
+#: src/Text.cpp:3969
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
@@ -37083,52 +37114,52 @@ msgstr ""
 "раніше, опиняться на одному рівні, оскільки вже не буде нижчого або вищого "
 "рівня заголовків. Виконати дію?"
 
-#: src/Text.cpp:3967
+#: src/Text.cpp:3974
 msgid "&Yes, continue nonetheless"
 msgstr "&Так, продовжувати попри це"
 
-#: src/Text.cpp:3968
+#: src/Text.cpp:3975
 msgid "&No, quit operation"
 msgstr "&Ні, перервати дію"
 
-#: src/Text.cpp:5028
+#: src/Text.cpp:5035
 msgid "Layout "
 msgstr "Формат "
 
-#: src/Text.cpp:5029 src/Text.cpp:5590
+#: src/Text.cpp:5036 src/Text.cpp:5597
 msgid " not known"
 msgstr " невідомий"
 
-#: src/Text.cpp:5589
+#: src/Text.cpp:5596
 msgid "Table Style "
 msgstr "Стиль таблиці "
 
-#: src/Text.cpp:5799 src/frontends/qt/GuiApplication.cpp:1896
+#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1896
 msgid "Missing argument"
 msgstr "Відсутній аргумент"
 
-#: src/Text.cpp:5966
+#: src/Text.cpp:5973
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr "Некоректний аргумент (число перевищує розмір стека)!"
 
-#: src/Text.cpp:5970
+#: src/Text.cpp:5977
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr "Некоректний аргумент (мало бути невід'ємне число)!"
 
-#: src/Text.cpp:5975 src/Text.cpp:5989
+#: src/Text.cpp:5982 src/Text.cpp:5996
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr "Застосовано властивості тексту: %1$s"
 
-#: src/Text.cpp:5991
+#: src/Text.cpp:5998
 msgid "Invalid argument of textstyle-update"
 msgstr "Некоректний аргумент textstyle-update"
 
-#: src/Text.cpp:6148
+#: src/Text.cpp:6155
 msgid "Path to thesaurus directory not set!"
 msgstr "Не встановлено шлях до каталогу тезауруса!"
 
-#: src/Text.cpp:6149
+#: src/Text.cpp:6156
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -37140,7 +37171,7 @@ msgstr ""
 "Будь ласка, зверніться до розділу 6.15.1 підручника для користувачів,\n"
 "де наведено настанови із налаштовування."
 
-#: src/Text.cpp:6275 src/Text.cpp:6286
+#: src/Text.cpp:6282 src/Text.cpp:6293
 msgid "Paragraph layout set"
 msgstr "Встановлено розміщення абзацу"
 
@@ -37292,8 +37323,8 @@ msgstr "Помилка під час читання рушій посилань 
 msgid "MISSING: "
 msgstr "НЕ ВИСТАЧАЄ: "
 
-#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1030
-#: src/insets/InsetIndex.cpp:1065
+#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1031
+#: src/insets/InsetIndex.cpp:1066
 msgid "unknown type!"
 msgstr "Невідомий тип!"
 
@@ -37302,7 +37333,7 @@ msgstr "Невідомий тип!"
 msgid "Index Entries (%1$s)"
 msgstr "Записи покажчика (%1$s)"
 
-#: src/TocBackend.cpp:292 src/frontends/qt/GuiRef.cpp:559
+#: src/TocBackend.cpp:292 src/frontends/qt/GuiRef.cpp:562
 #: src/insets/InsetTOC.cpp:75
 msgid "Table of Contents"
 msgstr "Зміст"
@@ -37335,7 +37366,7 @@ msgstr "Дочірні документи"
 msgid "Graphics[[listof]]"
 msgstr "Графіка[[listof]]"
 
-#: src/TocBackend.cpp:301 src/frontends/qt/GuiRef.cpp:570
+#: src/TocBackend.cpp:301 src/frontends/qt/GuiRef.cpp:573
 msgid "Equations"
 msgstr "Рівняння"
 
@@ -40830,11 +40861,11 @@ msgstr "Встановити"
 msgid "Cross-reference"
 msgstr "Перехресне посилання"
 
-#: src/frontends/qt/GuiRef.cpp:68 src/frontends/qt/GuiRef.cpp:993
+#: src/frontends/qt/GuiRef.cpp:68 src/frontends/qt/GuiRef.cpp:996
 msgid "All available labels"
 msgstr "Усі доступні мітки"
 
-#: src/frontends/qt/GuiRef.cpp:69 src/frontends/qt/GuiRef.cpp:994
+#: src/frontends/qt/GuiRef.cpp:69 src/frontends/qt/GuiRef.cpp:997
 msgid "Enter string to filter the list of available labels"
 msgstr "Введіть рядок для фільтрування списку доступних міток"
 
@@ -40862,21 +40893,21 @@ msgstr "діапазон (від 1 до 2)"
 msgid "Update the label list"
 msgstr "Оновити список міток"
 
-#: src/frontends/qt/GuiRef.cpp:241
+#: src/frontends/qt/GuiRef.cpp:244
 msgid "Unsupported setting!"
 msgstr "Непідтримувані налаштування!"
 
-#: src/frontends/qt/GuiRef.cpp:242
+#: src/frontends/qt/GuiRef.cpp:245
 msgid "The reference type you selected allows for maximally two target labels."
 msgstr ""
 "Вибраний вами тип посилань надає змогу використовувати не більше двох міток "
 "призначення."
 
-#: src/frontends/qt/GuiRef.cpp:462
+#: src/frontends/qt/GuiRef.cpp:465
 msgid "Label creation error!"
 msgstr "Помилка при створенні мітки!"
 
-#: src/frontends/qt/GuiRef.cpp:463
+#: src/frontends/qt/GuiRef.cpp:466
 msgid ""
 "Could not auto-generate label for this target.\n"
 "Please insert a label manually."
@@ -40884,39 +40915,39 @@ msgstr ""
 "Не вдалося автоматично створити мітку для цього призначення.\n"
 "Будь ласка, вставте мітку вручну."
 
-#: src/frontends/qt/GuiRef.cpp:557
+#: src/frontends/qt/GuiRef.cpp:560
 msgid "Existing Labels"
 msgstr "Наявні мітки"
 
-#: src/frontends/qt/GuiRef.cpp:594
+#: src/frontends/qt/GuiRef.cpp:597
 msgid "page <page>"
 msgstr "сторінка <page>"
 
-#: src/frontends/qt/GuiRef.cpp:706
+#: src/frontends/qt/GuiRef.cpp:709
 msgid "&Go Back"
 msgstr "&Назад"
 
-#: src/frontends/qt/GuiRef.cpp:707
+#: src/frontends/qt/GuiRef.cpp:710
 msgid "Jump back to the original cursor location"
 msgstr "Повернутися до початкового розташування курсора"
 
-#: src/frontends/qt/GuiRef.cpp:797 src/frontends/qt/GuiRef.cpp:818
+#: src/frontends/qt/GuiRef.cpp:800 src/frontends/qt/GuiRef.cpp:821
 msgid "<No prefix>"
 msgstr "<Немає префіксу>"
 
-#: src/frontends/qt/GuiRef.cpp:998
+#: src/frontends/qt/GuiRef.cpp:1001
 msgid "Available &Targets:"
 msgstr "Д&оступні призначення:"
 
-#: src/frontends/qt/GuiRef.cpp:999
+#: src/frontends/qt/GuiRef.cpp:1002
 msgid "All available targets"
 msgstr "Усі доступні призначення"
 
-#: src/frontends/qt/GuiRef.cpp:1000
+#: src/frontends/qt/GuiRef.cpp:1003
 msgid "Enter string to filter the list of available targets"
 msgstr "Введіть рядок для фільтрування списку доступних призначень"
 
-#: src/frontends/qt/GuiRef.cpp:1096
+#: src/frontends/qt/GuiRef.cpp:1184
 msgid "Unknown[[ref target]]"
 msgstr "Невідома[[ref target]]"
 
@@ -41340,46 +41371,46 @@ msgstr "Для цієї мови тезауруса немає!"
 msgid "Outline"
 msgstr "Структура"
 
-#: src/frontends/qt/GuiToolbar.cpp:451
+#: src/frontends/qt/GuiToolbar.cpp:448
 msgid "&Reset to default (keep language)"
 msgstr "П&овернутися до типового (зберегти мову)"
 
-#: src/frontends/qt/GuiToolbar.cpp:452
+#: src/frontends/qt/GuiToolbar.cpp:449
 msgid "Reset all font settings to their defaults but keep language settings"
 msgstr "Відновити усі типові параметри шрифтів, але зберегти параметри мови"
 
-#: src/frontends/qt/GuiToolbar.cpp:457
+#: src/frontends/qt/GuiToolbar.cpp:454
 msgid "Reset to default (including &language)"
 msgstr "Відновити типове (включно з &мовою)"
 
-#: src/frontends/qt/GuiToolbar.cpp:458
+#: src/frontends/qt/GuiToolbar.cpp:455
 msgid "Reset all font settings and the language to their defaults"
 msgstr "Відновити усі типові параметри шрифтів та мови"
 
-#: src/frontends/qt/GuiToolbar.cpp:671
+#: src/frontends/qt/GuiToolbar.cpp:670
 msgid "auto"
 msgstr "авто"
 
-#: src/frontends/qt/GuiToolbar.cpp:673
+#: src/frontends/qt/GuiToolbar.cpp:672
 #, c-format
 msgid "Toolbar \"%1$s\" does not support state \"auto\""
 msgstr "Для панелі інструментів «%1$s» не передбачено підтримки стану «auto»"
 
-#: src/frontends/qt/GuiToolbar.cpp:680 src/insets/InsetBranch.cpp:81
+#: src/frontends/qt/GuiToolbar.cpp:679 src/insets/InsetBranch.cpp:81
 #: src/insets/InsetBranch.cpp:84
 msgid "off"
 msgstr "вимкнено"
 
-#: src/frontends/qt/GuiToolbar.cpp:687 src/frontends/qt/GuiToolbar.cpp:727
+#: src/frontends/qt/GuiToolbar.cpp:686 src/frontends/qt/GuiToolbar.cpp:726
 #, c-format
 msgid "Toolbar \"%1$s\" state set to %2$s"
 msgstr "Стан панелі інструментів \"%1$s\" встановлено у значення %2$s"
 
-#: src/frontends/qt/GuiToolbar.cpp:724
+#: src/frontends/qt/GuiToolbar.cpp:723
 msgid "movable"
 msgstr "рухома"
 
-#: src/frontends/qt/GuiToolbar.cpp:726
+#: src/frontends/qt/GuiToolbar.cpp:725
 msgid "immovable"
 msgstr "нерухома"
 
@@ -42101,51 +42132,51 @@ msgstr "Перегляд коду"
 msgid "%1[[preview format name]] Preview"
 msgstr "Попередній перегляд %1"
 
-#: src/frontends/qt/GuiWorkArea.cpp:1511
+#: src/frontends/qt/GuiWorkArea.cpp:1512
 msgid "Close File"
 msgstr "Закрити файл"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2161
+#: src/frontends/qt/GuiWorkArea.cpp:2162
 msgid "%1 (read only)"
 msgstr "%1 (лише читання)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2169
+#: src/frontends/qt/GuiWorkArea.cpp:2170
 msgid "%1 (modified externally)"
 msgstr "%1 (змінено ззовні)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2191
+#: src/frontends/qt/GuiWorkArea.cpp:2192
 msgid "&Hide Tab"
 msgstr "С&ховати вкладку"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2196
+#: src/frontends/qt/GuiWorkArea.cpp:2197
 msgid "&Close Tab"
 msgstr "З&акрити вкладку"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2200
+#: src/frontends/qt/GuiWorkArea.cpp:2201
 msgid "Close &Other Tabs"
 msgstr "Закрити ін&ші вкладки"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2202
+#: src/frontends/qt/GuiWorkArea.cpp:2203
 msgid "Close Tabs to the &Right"
 msgstr "Закрити вкладки п&раворуч"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2204
+#: src/frontends/qt/GuiWorkArea.cpp:2205
 msgid "Close Tabs to the &Left"
 msgstr "Закрити вкладки &ліворуч"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2209
+#: src/frontends/qt/GuiWorkArea.cpp:2210
 msgid "Move Tab to &Start"
 msgstr "Пересунути вкладку на &початок"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2212
 msgid "Move Tab to &End"
 msgstr "Пересунути вкладку у &кінець"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2216
+#: src/frontends/qt/GuiWorkArea.cpp:2217
 msgid "Open Enclosing &Directory"
 msgstr "Відкрити &каталог об'єкта"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2261
+#: src/frontends/qt/GuiWorkArea.cpp:2262
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>Вміст файла %1 змінено на диску.</b>"
 
@@ -42744,7 +42775,7 @@ msgid "active"
 msgstr "задіяно"
 
 #: src/insets/InsetBranch.cpp:72 src/insets/InsetBranch.cpp:74
-#: src/insets/InsetIndex.cpp:1300
+#: src/insets/InsetIndex.cpp:1304
 msgid "non-active"
 msgstr "незадіяно"
 
@@ -43281,35 +43312,35 @@ msgstr ""
 msgid "Empty index subentry!"
 msgstr "Порожній підзапис покажчика!"
 
-#: src/insets/InsetIndex.cpp:1023
+#: src/insets/InsetIndex.cpp:1024
 msgid "Index Entry"
 msgstr "Запис покажчика"
 
-#: src/insets/InsetIndex.cpp:1040
+#: src/insets/InsetIndex.cpp:1041
 msgid "Pagination format:"
 msgstr "Формат нумерації сторінок:"
 
-#: src/insets/InsetIndex.cpp:1042
+#: src/insets/InsetIndex.cpp:1043
 msgid "bold"
 msgstr "жирний"
 
-#: src/insets/InsetIndex.cpp:1044
+#: src/insets/InsetIndex.cpp:1045
 msgid "italic"
 msgstr "курсив"
 
-#: src/insets/InsetIndex.cpp:1046
+#: src/insets/InsetIndex.cpp:1047
 msgid "emphasized"
 msgstr "виділений"
 
-#: src/insets/InsetIndex.cpp:1297
+#: src/insets/InsetIndex.cpp:1301
 msgid "Unknown index type!"
 msgstr "Невідомий тип покажчика!"
 
-#: src/insets/InsetIndex.cpp:1298
+#: src/insets/InsetIndex.cpp:1302
 msgid "All indexes"
 msgstr "Всі покажчики"
 
-#: src/insets/InsetIndex.cpp:1302
+#: src/insets/InsetIndex.cpp:1306
 msgid "subindex"
 msgstr "підпокажчик"
 
@@ -44477,11 +44508,11 @@ msgstr "Не можу змінити число рядків в '%1$s'"
 msgid "Can't change number of columns in '%1$s'"
 msgstr "Не можу змінити кількість колонок до '%1$s'"
 
-#: src/mathed/InsetMathMacro.cpp:1198
+#: src/mathed/InsetMathMacro.cpp:1193
 msgid "Uncodable characters in math macro"
 msgstr "Непридатні для кодування символи у макросі формул"
 
-#: src/mathed/InsetMathMacro.cpp:1199
+#: src/mathed/InsetMathMacro.cpp:1194
 #, c-format
 msgid ""
 "The macro name '%1$s' contains a character\n"
@@ -44492,7 +44523,7 @@ msgstr ""
 "який не можна закодувати у поточному кодуванні (%2$s).\n"
 "Будь ласка, виправте цей макрос."
 
-#: src/mathed/InsetMathMacro.cpp:1356 src/mathed/InsetMathMacro.cpp:1362
+#: src/mathed/InsetMathMacro.cpp:1351 src/mathed/InsetMathMacro.cpp:1357
 #, c-format
 msgid "Macro: %1$s"
 msgstr "Макрос: %1$s"

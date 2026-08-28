@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lyx 2.2.0\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-07-28 11:08-0400\n"
+"POT-Creation-Date: 2026-08-28 14:07-0400\n"
 "PO-Revision-Date: 2016-04-07 10:07+0200\n"
 "Last-Translator: Helge Hafting <helge.hafting@ntnu.no>\n"
 "Language-Team: norsk <no@li.org>\n"
@@ -727,7 +727,7 @@ msgid "Remove the selected branch"
 msgstr "Fjern den valgte dokumentgrenen"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4922 src/Buffer.cpp:4935
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4954 src/Buffer.cpp:4967
 msgid "&Remove"
 msgstr "&Fjern"
 
@@ -803,8 +803,8 @@ msgstr "Legg alle ukjente dokumentgrener til listen."
 msgid "Add A&ll"
 msgstr "Legg til a&lle"
 
-#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1528
-#: src/Buffer.cpp:4896 src/Buffer.cpp:5006 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
+#: src/Buffer.cpp:4928 src/Buffer.cpp:5038 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -5587,7 +5587,7 @@ msgstr "buffer"
 msgid "The (sub-)document from which the available labels are displayed"
 msgstr ""
 
-#: src/frontends/qt/ui/RefUi.ui:108 src/frontends/qt/GuiRef.cpp:992
+#: src/frontends/qt/ui/RefUi.ui:108 src/frontends/qt/GuiRef.cpp:995
 #, fuzzy
 msgid "Available &Labels:"
 msgstr "&Tilgjengelige dokumentgrener:"
@@ -5624,12 +5624,12 @@ msgstr "Grupper merker etter prefiks (f.eks. \"sec:\")"
 msgid "Grou&p"
 msgstr "Gru&ppér"
 
-#: src/frontends/qt/ui/RefUi.ui:318 src/frontends/qt/GuiRef.cpp:714
+#: src/frontends/qt/ui/RefUi.ui:318 src/frontends/qt/GuiRef.cpp:717
 #, fuzzy
 msgid "Jump to the selected label"
 msgstr "Flytt markøren til referansen"
 
-#: src/frontends/qt/ui/RefUi.ui:321 src/frontends/qt/GuiRef.cpp:713
+#: src/frontends/qt/ui/RefUi.ui:321 src/frontends/qt/GuiRef.cpp:716
 msgid "&Go to Label"
 msgstr "&Gå til merket"
 
@@ -5643,35 +5643,35 @@ msgstr "Referanse:"
 msgid "Adjust the style of the cross-reference"
 msgstr "Br&uk \"refstyle\" (ikke \"prettyref\") for kryssreferanser"
 
-#: src/frontends/qt/ui/RefUi.ui:355 src/frontends/qt/GuiRef.cpp:590
+#: src/frontends/qt/ui/RefUi.ui:355 src/frontends/qt/GuiRef.cpp:593
 msgid "<reference>"
 msgstr "<referansenr>"
 
-#: src/frontends/qt/ui/RefUi.ui:360 src/frontends/qt/GuiRef.cpp:591
+#: src/frontends/qt/ui/RefUi.ui:360 src/frontends/qt/GuiRef.cpp:594
 msgid "(<reference>)"
 msgstr "(<referansenr>)"
 
-#: src/frontends/qt/ui/RefUi.ui:365 src/frontends/qt/GuiRef.cpp:592
+#: src/frontends/qt/ui/RefUi.ui:365 src/frontends/qt/GuiRef.cpp:595
 msgid "<page>"
 msgstr "<side>"
 
-#: src/frontends/qt/ui/RefUi.ui:370 src/frontends/qt/GuiRef.cpp:595
+#: src/frontends/qt/ui/RefUi.ui:370 src/frontends/qt/GuiRef.cpp:598
 msgid "on page <page>"
 msgstr "på side <side>"
 
-#: src/frontends/qt/ui/RefUi.ui:375 src/frontends/qt/GuiRef.cpp:596
+#: src/frontends/qt/ui/RefUi.ui:375 src/frontends/qt/GuiRef.cpp:599
 msgid "<reference> on page <page>"
 msgstr "<referansenr> på side <side>"
 
-#: src/frontends/qt/ui/RefUi.ui:380 src/frontends/qt/GuiRef.cpp:598
+#: src/frontends/qt/ui/RefUi.ui:380 src/frontends/qt/GuiRef.cpp:601
 msgid "Formatted reference"
 msgstr "Formattert referanse"
 
-#: src/frontends/qt/ui/RefUi.ui:385 src/frontends/qt/GuiRef.cpp:597
+#: src/frontends/qt/ui/RefUi.ui:385 src/frontends/qt/GuiRef.cpp:600
 msgid "Textual reference"
 msgstr "referere teksten"
 
-#: src/frontends/qt/ui/RefUi.ui:390 src/frontends/qt/GuiRef.cpp:599
+#: src/frontends/qt/ui/RefUi.ui:390 src/frontends/qt/GuiRef.cpp:602
 #, fuzzy
 msgid "Label only"
 msgstr "Etikettfarge"
@@ -6325,7 +6325,7 @@ msgstr "Bruk denne raden som førsterad på hver side (utenom den første)"
 
 #: src/frontends/qt/ui/TabularUi.ui:1670 src/frontends/qt/ui/TabularUi.ui:1707
 #: src/frontends/qt/ui/TabularUi.ui:1748 src/frontends/qt/ui/TabularUi.ui:1779
-#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:683
+#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:682
 #: src/insets/InsetBranch.cpp:81 src/insets/InsetBranch.cpp:84
 msgid "on"
 msgstr "på"
@@ -7509,7 +7509,8 @@ msgstr "Teksten til en merknad til en tabell"
 #: lib/layouts/theorems-order.inc:7 lib/layouts/theorems-sec-bytype.module:56
 #: lib/layouts/theorems-sec.module:15 lib/layouts/theorems-sec.module:35
 #: lib/layouts/theorems-starred-equivalents.inc:6
-#: lib/layouts/theorems-starred.inc:66 lib/layouts/theorems-std.module:15
+#: lib/layouts/theorems-starred.inc:65 lib/layouts/theorems-starred.inc:67
+#: lib/layouts/theorems-std.module:15
 #: lib/layouts/theorems-without-preamble.inc:34
 #: lib/layouts/theorems-without-preamble.inc:38
 #: lib/layouts/theorems-without-preamble.inc:72
@@ -7615,7 +7616,7 @@ msgstr "Tilfelle \\thecase."
 #: lib/layouts/theorems-counters-bytype.inc:61
 #: lib/layouts/theorems-order.inc:73 lib/layouts/theorems-sec-bytype.module:111
 #: lib/layouts/theorems-starred-equivalents.inc:61
-#: lib/layouts/theorems-starred.inc:304
+#: lib/layouts/theorems-starred.inc:315 lib/layouts/theorems-starred.inc:317
 #: lib/layouts/theorems-without-preamble.inc:438
 #: lib/layouts/theorems-without-preamble.inc:441
 #: lib/layouts/theorems-without-preamble.inc:443
@@ -7676,7 +7677,7 @@ msgstr "Forutsetning"
 #: lib/layouts/theorems-counters-bytype.inc:25
 #: lib/layouts/theorems-order.inc:31 lib/layouts/theorems-sec-bytype.module:76
 #: lib/layouts/theorems-starred-equivalents.inc:26
-#: lib/layouts/theorems-starred.inc:139
+#: lib/layouts/theorems-starred.inc:142 lib/layouts/theorems-starred.inc:144
 #: lib/layouts/theorems-without-preamble.inc:178
 #: lib/layouts/theorems-without-preamble.inc:181
 #: lib/layouts/theorems-without-preamble.inc:194
@@ -7704,7 +7705,7 @@ msgstr "Konjektur"
 #: lib/layouts/theorems-counters-bytype.inc:10
 #: lib/layouts/theorems-order.inc:13 lib/layouts/theorems-sec-bytype.module:61
 #: lib/layouts/theorems-starred-equivalents.inc:11
-#: lib/layouts/theorems-starred.inc:85
+#: lib/layouts/theorems-starred.inc:85 lib/layouts/theorems-starred.inc:87
 #: lib/layouts/theorems-without-preamble.inc:86
 #: lib/layouts/theorems-without-preamble.inc:89
 #: lib/layouts/theorems-without-preamble.inc:95
@@ -7749,7 +7750,7 @@ msgstr "Kriterie"
 #: lib/layouts/theorems-counters-bytype.inc:33
 #: lib/layouts/theorems-order.inc:37 lib/layouts/theorems-sec-bytype.module:86
 #: lib/layouts/theorems-starred-equivalents.inc:31
-#: lib/layouts/theorems-starred.inc:184
+#: lib/layouts/theorems-starred.inc:189 lib/layouts/theorems-starred.inc:191
 #: lib/layouts/theorems-without-preamble.inc:231
 #: lib/layouts/theorems-without-preamble.inc:234
 #: lib/layouts/theorems-without-preamble.inc:248
@@ -7774,7 +7775,7 @@ msgstr "Definisjon"
 #: lib/layouts/theorems-counters-bytype.inc:38
 #: lib/layouts/theorems-order.inc:43 lib/layouts/theorems-sec-bytype.module:91
 #: lib/layouts/theorems-starred-equivalents.inc:36
-#: lib/layouts/theorems-starred.inc:203
+#: lib/layouts/theorems-starred.inc:209 lib/layouts/theorems-starred.inc:211
 #: lib/layouts/theorems-without-preamble.inc:262
 #: lib/layouts/theorems-without-preamble.inc:265
 #: lib/layouts/theorems-without-preamble.inc:272
@@ -7799,7 +7800,7 @@ msgstr "Eksempel"
 #: lib/layouts/theorems-counters-bytype.inc:46
 #: lib/layouts/theorems-order.inc:55 lib/layouts/theorems-sec-bytype.module:101
 #: lib/layouts/theorems-starred-equivalents.inc:51
-#: lib/layouts/theorems-starred.inc:239
+#: lib/layouts/theorems-starred.inc:247 lib/layouts/theorems-starred.inc:249
 #: lib/layouts/theorems-without-preamble.inc:289
 #: lib/layouts/theorems-without-preamble.inc:315
 #: lib/layouts/theorems-without-preamble.inc:391
@@ -7829,7 +7830,7 @@ msgstr "Oppgave"
 #: lib/layouts/theorems-counters-bytype.inc:15
 #: lib/layouts/theorems-order.inc:19 lib/layouts/theorems-sec-bytype.module:66
 #: lib/layouts/theorems-starred-equivalents.inc:16
-#: lib/layouts/theorems-starred.inc:103
+#: lib/layouts/theorems-starred.inc:104 lib/layouts/theorems-starred.inc:106
 #: lib/layouts/theorems-without-preamble.inc:109
 #: lib/layouts/theorems-without-preamble.inc:112
 #: lib/layouts/theorems-without-preamble.inc:118
@@ -7871,7 +7872,7 @@ msgstr "Notasjon"
 #: lib/layouts/theorems-counters-bytype.inc:42
 #: lib/layouts/theorems-order.inc:49 lib/layouts/theorems-sec-bytype.module:96
 #: lib/layouts/theorems-starred-equivalents.inc:46
-#: lib/layouts/theorems-starred.inc:220
+#: lib/layouts/theorems-starred.inc:227 lib/layouts/theorems-starred.inc:229
 #: lib/layouts/theorems-without-preamble.inc:284
 #: lib/layouts/theorems-without-preamble.inc:287
 #: lib/layouts/theorems-without-preamble.inc:295
@@ -7898,7 +7899,7 @@ msgstr "Problem"
 #: lib/layouts/theorems-counters-bytype.inc:20
 #: lib/layouts/theorems-order.inc:25 lib/layouts/theorems-sec-bytype.module:71
 #: lib/layouts/theorems-starred-equivalents.inc:21
-#: lib/layouts/theorems-starred.inc:121
+#: lib/layouts/theorems-starred.inc:123 lib/layouts/theorems-starred.inc:125
 #: lib/layouts/theorems-without-preamble.inc:132
 #: lib/layouts/theorems-without-preamble.inc:135
 #: lib/layouts/theorems-without-preamble.inc:141
@@ -7924,7 +7925,7 @@ msgstr "Proposisjon"
 #: lib/layouts/theorems-counters-bytype.inc:56
 #: lib/layouts/theorems-order.inc:67 lib/layouts/theorems-sec-bytype.module:106
 #: lib/layouts/theorems-starred-equivalents.inc:56
-#: lib/layouts/theorems-starred.inc:285
+#: lib/layouts/theorems-starred.inc:295 lib/layouts/theorems-starred.inc:297
 #: lib/layouts/theorems-without-preamble.inc:415
 #: lib/layouts/theorems-without-preamble.inc:418
 #: lib/layouts/theorems-without-preamble.inc:425
@@ -7983,7 +7984,7 @@ msgstr "Merknad \\theremark."
 #: lib/layouts/theorems-counters-bytype.inc:51
 #: lib/layouts/theorems-order.inc:61
 #: lib/layouts/theorems-starred-equivalents.inc:41
-#: lib/layouts/theorems-starred.inc:258
+#: lib/layouts/theorems-starred.inc:267 lib/layouts/theorems-starred.inc:269
 #: lib/layouts/theorems-without-preamble.inc:348
 #: lib/layouts/theorems-without-preamble.inc:351
 #: lib/layouts/theorems-without-preamble.inc:358
@@ -11701,7 +11702,7 @@ msgid "Verse"
 msgstr "Vers"
 
 #: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
-#: lib/layouts/theorems-starred.inc:80
+#: lib/layouts/theorems-starred.inc:81
 msgid "Corollary."
 msgstr "Korollar."
 
@@ -11715,7 +11716,7 @@ msgid "Action Specifications|S"
 msgstr "Aksjonspesifikasjon|s"
 
 #: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
-#: lib/layouts/theorems-starred.inc:171
+#: lib/layouts/theorems-starred.inc:177
 msgid "Definition."
 msgstr "Definisjon."
 
@@ -11730,7 +11731,7 @@ msgstr "Definisjoner"
 msgid "Definitions."
 msgstr "Definisjoner."
 
-#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:197
+#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:204
 msgid "Example."
 msgstr "Eksempel."
 
@@ -11758,7 +11759,7 @@ msgstr "Eksempler."
 #: lib/layouts/theorems-chap-bytype.module:81
 #: lib/layouts/theorems-counters-bytype.inc:29
 #: lib/layouts/theorems-sec-bytype.module:81
-#: lib/layouts/theorems-starred.inc:157
+#: lib/layouts/theorems-starred.inc:161 lib/layouts/theorems-starred.inc:163
 #: lib/layouts/theorems-without-preamble.inc:208
 #: lib/layouts/theorems-without-preamble.inc:211
 #: lib/layouts/theorems-without-preamble.inc:217
@@ -11767,12 +11768,12 @@ msgstr "Eksempler."
 msgid "Fact"
 msgstr "Faktum"
 
-#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:152
+#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:157
 msgid "Fact."
 msgstr "Faktum."
 
 #: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
-#: lib/layouts/theorems-starred.inc:98
+#: lib/layouts/theorems-starred.inc:100
 msgid "Lemma."
 msgstr "Lemma."
 
@@ -14862,26 +14863,26 @@ msgid "Theorem*"
 msgstr "Teorem*"
 
 #: lib/layouts/foils.layout:331 lib/layouts/siamltex.layout:95
-#: lib/layouts/theorems-order.inc:22 lib/layouts/theorems-starred.inc:95
+#: lib/layouts/theorems-order.inc:22 lib/layouts/theorems-starred.inc:97
 msgid "Lemma*"
 msgstr "Lemma*"
 
 #: lib/layouts/foils.layout:338 lib/layouts/siamltex.layout:85
-#: lib/layouts/theorems-order.inc:16 lib/layouts/theorems-starred.inc:77
+#: lib/layouts/theorems-order.inc:16 lib/layouts/theorems-starred.inc:78
 msgid "Corollary*"
 msgstr "Korollar*"
 
 #: lib/layouts/foils.layout:345 lib/layouts/siamltex.layout:105
-#: lib/layouts/theorems-order.inc:28 lib/layouts/theorems-starred.inc:113
+#: lib/layouts/theorems-order.inc:28 lib/layouts/theorems-starred.inc:116
 msgid "Proposition*"
 msgstr "Proposisjon*"
 
-#: lib/layouts/foils.layout:348 lib/layouts/theorems-starred.inc:116
+#: lib/layouts/foils.layout:348 lib/layouts/theorems-starred.inc:119
 msgid "Proposition."
 msgstr "Proposisjon."
 
 #: lib/layouts/foils.layout:352 lib/layouts/siamltex.layout:134
-#: lib/layouts/theorems-order.inc:40 lib/layouts/theorems-starred.inc:167
+#: lib/layouts/theorems-order.inc:40 lib/layouts/theorems-starred.inc:173
 msgid "Definition*"
 msgstr "Definisjon*"
 
@@ -17275,7 +17276,7 @@ msgid "Case #."
 msgstr "Sak #."
 
 #: lib/layouts/llncs.layout:342 lib/layouts/svmono.layout:99
-#: lib/layouts/theorems-starred.inc:298
+#: lib/layouts/theorems-starred.inc:310
 msgid "Claim."
 msgstr "Påstand."
 
@@ -17444,7 +17445,7 @@ msgid "Title of acknowledgment"
 msgstr "takk til"
 
 #: lib/layouts/maa-monthly.layout:181 lib/layouts/theorems-order.inc:70
-#: lib/layouts/theorems-starred.inc:268
+#: lib/layouts/theorems-starred.inc:279
 msgid "Remark*"
 msgstr "Merknad*"
 
@@ -19525,7 +19526,7 @@ msgid "Society for Industrial and Applied Mathematics (SIAM)"
 msgstr "Society for Industrial and Applied Mathematics (SIAM)"
 
 #: lib/layouts/siamltex.layout:114 lib/layouts/theorems-order.inc:34
-#: lib/layouts/theorems-starred.inc:131
+#: lib/layouts/theorems-starred.inc:135
 msgid "Conjecture*"
 msgstr "Konjektur*"
 
@@ -20683,7 +20684,7 @@ msgstr "Egendefinert fargeboks 5"
 #: lib/layouts/theorems-ams-bytype.inc:67
 #: lib/layouts/theorems-ams-chap-bytype.inc:110 lib/layouts/theorems-ams.inc:64
 #: lib/layouts/theorems-bytype.inc:61 lib/layouts/theorems-named.module:46
-#: lib/layouts/theorems.inc:64
+#: lib/layouts/theorems-starred.inc:65 lib/layouts/theorems.inc:64
 #, fuzzy
 msgid "theorem"
 msgstr "teoremer"
@@ -20705,7 +20706,8 @@ msgstr "teoremer"
 
 #: lib/layouts/theorems-ams-bytype.inc:88
 #: lib/layouts/theorems-ams-chap-bytype.inc:132 lib/layouts/theorems-ams.inc:86
-#: lib/layouts/theorems-bytype.inc:81 lib/layouts/theorems.inc:86
+#: lib/layouts/theorems-bytype.inc:81 lib/layouts/theorems-starred.inc:85
+#: lib/layouts/theorems.inc:86
 #, fuzzy
 msgid "corollary"
 msgstr "Korollar"
@@ -20727,7 +20729,7 @@ msgstr "Korollar"
 #: lib/layouts/theorems-ams-bytype.inc:108
 #: lib/layouts/theorems-ams-chap-bytype.inc:153
 #: lib/layouts/theorems-ams.inc:108 lib/layouts/theorems-bytype.inc:102
-#: lib/layouts/theorems.inc:108
+#: lib/layouts/theorems-starred.inc:104 lib/layouts/theorems.inc:108
 #, fuzzy
 msgid "lemma"
 msgstr "Lemma"
@@ -20751,7 +20753,7 @@ msgstr "Lemma"
 #: lib/layouts/theorems-ams-bytype.inc:129
 #: lib/layouts/theorems-ams-chap-bytype.inc:175
 #: lib/layouts/theorems-ams.inc:130 lib/layouts/theorems-bytype.inc:123
-#: lib/layouts/theorems.inc:131
+#: lib/layouts/theorems-starred.inc:123 lib/layouts/theorems.inc:131
 #, fuzzy
 msgid "proposition"
 msgstr "Proposisjon"
@@ -20775,7 +20777,7 @@ msgstr "Proposisjon"
 #: lib/layouts/theorems-ams-bytype.inc:149
 #: lib/layouts/theorems-ams-chap-bytype.inc:197
 #: lib/layouts/theorems-ams.inc:151 lib/layouts/theorems-bytype.inc:143
-#: lib/layouts/theorems.inc:152
+#: lib/layouts/theorems-starred.inc:142 lib/layouts/theorems.inc:152
 #, fuzzy
 msgid "conjecture"
 msgstr "Konjektur"
@@ -20806,7 +20808,7 @@ msgstr "Faktum \\thefact."
 #: lib/layouts/theorems-ams-bytype.inc:170
 #: lib/layouts/theorems-ams-chap-bytype.inc:218
 #: lib/layouts/theorems-ams.inc:173 lib/layouts/theorems-bytype.inc:164
-#: lib/layouts/theorems.inc:174
+#: lib/layouts/theorems-starred.inc:161 lib/layouts/theorems.inc:174
 msgid "fact"
 msgstr ""
 
@@ -20835,7 +20837,7 @@ msgstr "Definisjon \\\\thedefinition."
 #: lib/layouts/theorems-ams-bytype.inc:200
 #: lib/layouts/theorems-ams-chap-bytype.inc:249
 #: lib/layouts/theorems-ams.inc:204 lib/layouts/theorems-bytype.inc:194
-#: lib/layouts/theorems.inc:205
+#: lib/layouts/theorems-starred.inc:189 lib/layouts/theorems.inc:205
 #, fuzzy
 msgid "definition"
 msgstr "Definisjon"
@@ -20858,7 +20860,7 @@ msgstr "Eksempel \\theexample."
 #: lib/layouts/theorems-ams-bytype.inc:221
 #: lib/layouts/theorems-ams-chap-bytype.inc:271
 #: lib/layouts/theorems-ams.inc:225 lib/layouts/theorems-bytype.inc:215
-#: lib/layouts/theorems.inc:226
+#: lib/layouts/theorems-starred.inc:209 lib/layouts/theorems.inc:226
 #, fuzzy
 msgid "example"
 msgstr "Eksempel"
@@ -20881,7 +20883,7 @@ msgstr "Problem \\theproblem."
 #: lib/layouts/theorems-ams-bytype.inc:240
 #: lib/layouts/theorems-ams-chap-bytype.inc:291
 #: lib/layouts/theorems-ams.inc:244 lib/layouts/theorems-bytype.inc:234
-#: lib/layouts/theorems.inc:246
+#: lib/layouts/theorems-starred.inc:227 lib/layouts/theorems.inc:246
 #, fuzzy
 msgid "problem"
 msgstr "Problem"
@@ -20912,7 +20914,7 @@ msgstr "Oppgave \\theexercise."
 #: lib/layouts/theorems-ams-bytype.inc:263
 #: lib/layouts/theorems-ams-chap-bytype.inc:315
 #: lib/layouts/theorems-ams.inc:267 lib/layouts/theorems-bytype.inc:257
-#: lib/layouts/theorems.inc:269
+#: lib/layouts/theorems-starred.inc:247 lib/layouts/theorems.inc:269
 #, fuzzy
 msgid "exercise"
 msgstr "Oppgave"
@@ -20936,7 +20938,7 @@ msgstr "Oppgave"
 #: lib/layouts/theorems-ams-bytype.inc:285
 #: lib/layouts/theorems-ams-chap-bytype.inc:338
 #: lib/layouts/theorems-ams.inc:289 lib/layouts/theorems-bytype.inc:279
-#: lib/layouts/theorems.inc:291
+#: lib/layouts/theorems-starred.inc:267 lib/layouts/theorems.inc:291
 #, fuzzy
 msgid "solution"
 msgstr "Løsning"
@@ -20960,7 +20962,7 @@ msgstr "Løsning"
 #: lib/layouts/theorems-ams-bytype.inc:315
 #: lib/layouts/theorems-ams-chap-bytype.inc:369
 #: lib/layouts/theorems-ams.inc:320 lib/layouts/theorems-bytype.inc:309
-#: lib/layouts/theorems.inc:322
+#: lib/layouts/theorems-starred.inc:295 lib/layouts/theorems.inc:322
 #, fuzzy
 msgid "remark"
 msgstr "Merknad"
@@ -20976,7 +20978,7 @@ msgstr "Merknader"
 #: lib/layouts/theorems-ams-bytype.inc:336
 #: lib/layouts/theorems-ams-chap-bytype.inc:391
 #: lib/layouts/theorems-ams.inc:341 lib/layouts/theorems-bytype.inc:330
-#: lib/layouts/theorems.inc:343
+#: lib/layouts/theorems-starred.inc:315 lib/layouts/theorems.inc:343
 #, fuzzy
 msgid "claim"
 msgstr "Påstand"
@@ -22307,23 +22309,23 @@ msgstr "Navngitt teorem"
 msgid "Named Theorem."
 msgstr "Navngitt teorem."
 
-#: lib/layouts/theorems-order.inc:46 lib/layouts/theorems-starred.inc:194
+#: lib/layouts/theorems-order.inc:46 lib/layouts/theorems-starred.inc:201
 msgid "Example*"
 msgstr "Eksempel"
 
-#: lib/layouts/theorems-order.inc:52 lib/layouts/theorems-starred.inc:211
+#: lib/layouts/theorems-order.inc:52 lib/layouts/theorems-starred.inc:219
 msgid "Problem*"
 msgstr "Problem*"
 
-#: lib/layouts/theorems-order.inc:58 lib/layouts/theorems-starred.inc:230
+#: lib/layouts/theorems-order.inc:58 lib/layouts/theorems-starred.inc:239
 msgid "Exercise*"
 msgstr "Oppgave*"
 
-#: lib/layouts/theorems-order.inc:64 lib/layouts/theorems-starred.inc:249
+#: lib/layouts/theorems-order.inc:64 lib/layouts/theorems-starred.inc:259
 msgid "Solution*"
 msgstr "Løsning*"
 
-#: lib/layouts/theorems-order.inc:76 lib/layouts/theorems-starred.inc:295
+#: lib/layouts/theorems-order.inc:76 lib/layouts/theorems-starred.inc:307
 msgid "Claim*"
 msgstr "Påstand*"
 
@@ -22544,27 +22546,27 @@ msgstr "Algoritme \\arabic{theorem}"
 msgid "algorithms \\thesection.\\arabic{theorem}"
 msgstr "Algoritme \\arabic{theorem}"
 
-#: lib/layouts/theorems-starred.inc:134
+#: lib/layouts/theorems-starred.inc:138
 msgid "Conjecture."
 msgstr "Konjektur."
 
-#: lib/layouts/theorems-starred.inc:149
+#: lib/layouts/theorems-starred.inc:154
 msgid "Fact*"
 msgstr "Faktum*"
 
-#: lib/layouts/theorems-starred.inc:214
+#: lib/layouts/theorems-starred.inc:222
 msgid "Problem."
 msgstr "Problem."
 
-#: lib/layouts/theorems-starred.inc:233
+#: lib/layouts/theorems-starred.inc:242
 msgid "Exercise."
 msgstr "Oppgave."
 
-#: lib/layouts/theorems-starred.inc:252
+#: lib/layouts/theorems-starred.inc:262
 msgid "Solution."
 msgstr "Løsning."
 
-#: lib/layouts/theorems-starred.inc:271
+#: lib/layouts/theorems-starred.inc:282
 msgid "Remark."
 msgstr "Merknad."
 
@@ -26474,7 +26476,7 @@ msgid "Copy as Reference|R"
 msgstr "Kopier som kryssreferanse"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4994 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:869
 msgid "Cut"
 msgstr "Klipp"
 
@@ -26484,8 +26486,8 @@ msgid "Copy"
 msgstr "Kopier"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4939
-#: src/frontends/qt/GuiToolbar.cpp:470 src/mathed/InsetMathGrid.cpp:1571
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
+#: src/frontends/qt/GuiToolbar.cpp:467 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
 msgstr "Lim inn"
@@ -34120,15 +34122,15 @@ msgstr "HTML (MS Word)"
 msgid "LyXBlogger"
 msgstr "LyXBlogger"
 
-#: lib/configure.py:1286 lib/examples/Articles:0
+#: lib/configure.py:1289 lib/examples/Articles:0
 msgid "Gnuplot"
 msgstr ""
 
-#: lib/configure.py:1393
+#: lib/configure.py:1396
 msgid "LyX Archive (zip)"
 msgstr "LyX arkiv (zip)"
 
-#: lib/configure.py:1396
+#: lib/configure.py:1399
 msgid "LyX Archive (tar.gz)"
 msgstr "LyX arkiv (tar.gz)"
 
@@ -34498,56 +34500,56 @@ msgstr "Uten årstall"
 msgid "Bibliography entry not found!"
 msgstr "Fant ikke bibliografiinnslaget!"
 
-#: src/Buffer.cpp:444
+#: src/Buffer.cpp:445
 msgid "Disk Error: "
 msgstr "Diskfeil: "
 
-#: src/Buffer.cpp:445
+#: src/Buffer.cpp:446
 #, c-format
 msgid ""
 "LyX could not create the temporary directory '%1$s' (Disk is full maybe?)"
 msgstr "Kunne ikke opprette den midlertidige mappa '%1$s' (Full disk kanskje?)"
 
-#: src/Buffer.cpp:577
+#: src/Buffer.cpp:578
 msgid "LyX attempted to close a document that had unsaved changes!\n"
 msgstr "LyX prøvde å stenge et dokument hvis endringer ikke var lagret!\n"
 
-#: src/Buffer.cpp:581 src/Buffer.cpp:1736
+#: src/Buffer.cpp:582 src/Buffer.cpp:1737
 #, fuzzy
 msgid "Save failed! Document is lost."
 msgstr "Lagring mislyktes! Æsj. Mistet dokumentet."
 
-#: src/Buffer.cpp:583
+#: src/Buffer.cpp:584
 msgid "Attempting to close changed document!"
 msgstr "Forsøker å stenge et endret dokument!"
 
-#: src/Buffer.cpp:592
+#: src/Buffer.cpp:593
 #, c-format
 msgid "Could not remove the temporary directory %1$s"
 msgstr "Kunne ikke fjerne den midlertidige mappa %1$s"
 
-#: src/Buffer.cpp:1032 src/Text.cpp:617
+#: src/Buffer.cpp:1033 src/Text.cpp:617
 #, c-format
 msgid "Unknown token: %1$s %2$s\n"
 msgstr "Ukjent symbol: %1$s %2$s\n"
 
-#: src/Buffer.cpp:1036 src/Buffer.cpp:1042 src/Buffer.cpp:1066
+#: src/Buffer.cpp:1037 src/Buffer.cpp:1043 src/Buffer.cpp:1067
 msgid "Document header error"
 msgstr "Feil i dokumenthodet"
 
-#: src/Buffer.cpp:1041
+#: src/Buffer.cpp:1042
 msgid "\\begin_header is missing"
 msgstr "\\begin_header mangler"
 
-#: src/Buffer.cpp:1065
+#: src/Buffer.cpp:1066
 msgid "\\begin_document is missing"
 msgstr "\\begin_document mangler"
 
-#: src/Buffer.cpp:1076 src/Buffer.cpp:3190
+#: src/Buffer.cpp:1077 src/Buffer.cpp:3191
 msgid "Changes not shown in LaTeX output"
 msgstr "Endringer vises ikke i LaTeX"
 
-#: src/Buffer.cpp:1077 src/Buffer.cpp:3191
+#: src/Buffer.cpp:1078 src/Buffer.cpp:3192
 #, fuzzy
 msgid ""
 "Changes will not be highlighted in LaTeX output, because xcolor and ulem are "
@@ -34560,26 +34562,26 @@ msgstr ""
 "Vennligst installer disse, eller omdefiner \\lyxadded og \\lyxdeleted\n"
 "i LaTeX preamble."
 
-#: src/Buffer.cpp:1119 src/BufferParams.cpp:487 src/frontends/qt/GuiLog.cpp:257
-#: src/insets/InsetIndex.cpp:1292
+#: src/Buffer.cpp:1120 src/BufferParams.cpp:487 src/frontends/qt/GuiLog.cpp:257
+#: src/insets/InsetIndex.cpp:1296
 msgid "Index"
 msgstr "Register"
 
-#: src/Buffer.cpp:1242
+#: src/Buffer.cpp:1243
 msgid "File Not Found"
 msgstr "Fant ikke fila"
 
-#: src/Buffer.cpp:1243
+#: src/Buffer.cpp:1244
 #, c-format
 msgid "Unable to open file `%1$s'."
 msgstr "Kunne ikke åpne fila `%1$s'."
 
-#: src/Buffer.cpp:1275
+#: src/Buffer.cpp:1276
 #, c-format
 msgid "%1$s ended unexpectedly, which means that it is probably corrupted."
 msgstr "%1$s tok uventet slutt, filen er sannsynligvis korrupt."
 
-#: src/Buffer.cpp:1278
+#: src/Buffer.cpp:1279
 #, c-format
 msgid ""
 "The converted version of %1$s to current LyX format ended unexpectedly, "
@@ -34587,20 +34589,20 @@ msgid ""
 "You can find the converted file at %2$s while LyX is running."
 msgstr ""
 
-#: src/Buffer.cpp:1284 src/Buffer.cpp:1355
+#: src/Buffer.cpp:1285 src/Buffer.cpp:1356
 msgid "Document format failure"
 msgstr "Feil med dokumentformatet"
 
-#: src/Buffer.cpp:1356
+#: src/Buffer.cpp:1357
 #, c-format
 msgid "%1$s is not a readable LyX document."
 msgstr "%1$s er ikke et leselig LyX-dokument."
 
-#: src/Buffer.cpp:1383
+#: src/Buffer.cpp:1384
 msgid "Conversion failed"
 msgstr "Kunne ikke konvertere"
 
-#: src/Buffer.cpp:1384
+#: src/Buffer.cpp:1385
 #, c-format
 msgid ""
 "%1$s is from a different version of LyX, but a temporary file for converting "
@@ -34609,11 +34611,11 @@ msgstr ""
 "%1$s ble laget med en annen versjon av LyX, men en midlertidig fil for "
 "konvertering kunne ikke bli laget."
 
-#: src/Buffer.cpp:1394
+#: src/Buffer.cpp:1395
 msgid "Conversion script not found"
 msgstr "Fant ikke konverteringsscriptet"
 
-#: src/Buffer.cpp:1395
+#: src/Buffer.cpp:1396
 #, c-format
 msgid ""
 "%1$s is from a different version of LyX, but the conversion script lyx2lyx "
@@ -34622,11 +34624,11 @@ msgstr ""
 "%1$s er fra en annen versjon av LyX, men konverteringsskriptet lyx2lyx var "
 "ikke å finne."
 
-#: src/Buffer.cpp:1428 src/Buffer.cpp:1435
+#: src/Buffer.cpp:1429 src/Buffer.cpp:1436
 msgid "Conversion script failed"
 msgstr "Konverteringsscriptet mislyktes"
 
-#: src/Buffer.cpp:1429
+#: src/Buffer.cpp:1430
 #, c-format
 msgid ""
 "%1$s is from an older version of LyX and the lyx2lyx script failed to "
@@ -34635,7 +34637,7 @@ msgstr ""
 "%1$s er fra en annen versjon av LyX, men konverteringsscriptet lyx2lyx "
 "mislyktes med konverteringen."
 
-#: src/Buffer.cpp:1436
+#: src/Buffer.cpp:1437
 #, c-format
 msgid ""
 "%1$s is from a newer version of LyX and the lyx2lyx script failed to convert "
@@ -34644,16 +34646,16 @@ msgstr ""
 "%1$s er fra en nyere versjon av LyX, men konverteringsscriptet lyx2lyx "
 "mislyktes med konverteringen."
 
-#: src/Buffer.cpp:1515 src/Buffer.cpp:4906 src/Buffer.cpp:5015
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4938 src/Buffer.cpp:5047
 msgid "File is read-only"
 msgstr "Filen er ikke skrivbar"
 
-#: src/Buffer.cpp:1516
+#: src/Buffer.cpp:1517
 #, c-format
 msgid "The file %1$s cannot be written because it is marked as read-only."
 msgstr "Kan ikke skrive til filen %1$s fordi den bare er lesbar."
 
-#: src/Buffer.cpp:1525
+#: src/Buffer.cpp:1526
 #, c-format
 msgid ""
 "Document %1$s has been externally modified. Are you sure you want to "
@@ -34661,21 +34663,21 @@ msgid ""
 msgstr ""
 "Dokumentet %1$s er endret utenfor LyX. Sikker på at du vil skrive over filen?"
 
-#: src/Buffer.cpp:1527
+#: src/Buffer.cpp:1528
 msgid "Overwrite modified file?"
 msgstr "Overskrive endret fil?"
 
-#: src/Buffer.cpp:1528 src/Exporter.cpp:50
+#: src/Buffer.cpp:1529 src/Exporter.cpp:50
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
 #: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
 msgid "&Overwrite"
 msgstr "&Overskrive"
 
-#: src/Buffer.cpp:1593
+#: src/Buffer.cpp:1594
 msgid "Backup failure"
 msgstr "Sikkerhetskopi mislyktes"
 
-#: src/Buffer.cpp:1594
+#: src/Buffer.cpp:1595
 #, c-format
 msgid ""
 "Cannot create backup file %1$s.\n"
@@ -34684,11 +34686,11 @@ msgstr ""
 "Kan ikke lage sikkerhetskopien %1$s.\n"
 "Vennligst sjekk at mappen fins og er skrivbar."
 
-#: src/Buffer.cpp:1629 src/Buffer.cpp:1640
+#: src/Buffer.cpp:1630 src/Buffer.cpp:1641
 msgid "Write failure"
 msgstr "Skrivefeil"
 
-#: src/Buffer.cpp:1630
+#: src/Buffer.cpp:1631
 #, c-format
 msgid ""
 "The file has successfully been saved as:\n"
@@ -34705,7 +34707,7 @@ msgstr ""
 "Originalfilen din ble sikkerhetskopiert til:\n"
 "  %3$s"
 
-#: src/Buffer.cpp:1641
+#: src/Buffer.cpp:1642
 #, c-format
 msgid ""
 "Cannot move saved file to:\n"
@@ -34718,42 +34720,42 @@ msgstr ""
 "Men filen ble lagret som:\n"
 "  %2$s."
 
-#: src/Buffer.cpp:1657
+#: src/Buffer.cpp:1658
 #, c-format
 msgid "Saving document %1$s..."
 msgstr "Lagrer dokument %1$s..."
 
-#: src/Buffer.cpp:1672
+#: src/Buffer.cpp:1673
 msgid " could not write file!"
 msgstr " kunne ikke skrive filen!"
 
-#: src/Buffer.cpp:1680
+#: src/Buffer.cpp:1681
 msgid " done."
 msgstr " ferdig."
 
-#: src/Buffer.cpp:1695
+#: src/Buffer.cpp:1696
 #, c-format
 msgid "LyX: Attempting to save document %1$s\n"
 msgstr "LyX: Forsøker å lagre dokument %1$s\n"
 
-#: src/Buffer.cpp:1705 src/Buffer.cpp:1718 src/Buffer.cpp:1732
+#: src/Buffer.cpp:1706 src/Buffer.cpp:1719 src/Buffer.cpp:1733
 #, c-format
 msgid "Saved to %1$s. Phew.\n"
 msgstr "Lagret til %1$s. Puh.\n"
 
-#: src/Buffer.cpp:1708
+#: src/Buffer.cpp:1709
 msgid "Save failed! Trying again...\n"
 msgstr "Lagring mislyktes! Prøver igjen...\n"
 
-#: src/Buffer.cpp:1722
+#: src/Buffer.cpp:1723
 msgid "Save failed! Trying yet again...\n"
 msgstr "Lagring mislyktes! Prøver ennå en gang...\n"
 
-#: src/Buffer.cpp:1818
+#: src/Buffer.cpp:1819
 msgid "Iconv software exception Detected"
 msgstr "Problemer med iconv-programmet. (software exception)"
 
-#: src/Buffer.cpp:1819
+#: src/Buffer.cpp:1820
 #, c-format
 msgid ""
 "Please verify that the `iconv' support software is properly installed and "
@@ -34761,12 +34763,12 @@ msgid ""
 "Document>Settings>Language."
 msgstr ""
 
-#: src/Buffer.cpp:1851
+#: src/Buffer.cpp:1852
 #, fuzzy, c-format
 msgid "Uncodable character '%1$s' (code point %2$s)"
 msgstr "Fant ikke LaTeX-kommando for tegnet '%1$s' (kodepunkt %2$s)"
 
-#: src/Buffer.cpp:1854
+#: src/Buffer.cpp:1855
 #, fuzzy
 msgid ""
 "Some characters of your document are not representable in specific verbatim "
@@ -34776,12 +34778,12 @@ msgstr ""
 "Noen tegn i dokumentet kan ikke representeres i den valgte tegnkodingen.\n"
 "Å bytte tegnkoding til utf8 kan hjelpe."
 
-#: src/Buffer.cpp:1859
+#: src/Buffer.cpp:1860
 #, c-format
 msgid "Could not find LaTeX command for character '%1$s' (code point %2$s)"
 msgstr "Fant ikke LaTeX-kommando for tegnet '%1$s' (kodepunkt %2$s)"
 
-#: src/Buffer.cpp:1862
+#: src/Buffer.cpp:1863
 msgid ""
 "Some characters of your document are probably not representable in the "
 "chosen encoding.\n"
@@ -34790,19 +34792,19 @@ msgstr ""
 "Noen tegn i dokumentet kan ikke representeres i den valgte tegnkodingen.\n"
 "Å bytte tegnkoding til utf8 kan hjelpe."
 
-#: src/Buffer.cpp:1870
+#: src/Buffer.cpp:1871
 msgid "iconv conversion failed"
 msgstr "'iconv' fikk ikke til å konvertere"
 
-#: src/Buffer.cpp:1875
+#: src/Buffer.cpp:1876
 msgid "conversion failed"
 msgstr "kunne ikke konvertere"
 
-#: src/Buffer.cpp:1990 src/insets/InsetGraphics.cpp:920
+#: src/Buffer.cpp:1991 src/insets/InsetGraphics.cpp:920
 msgid "Uncodable character in file path"
 msgstr "Umulig spesialtegn i stien"
 
-#: src/Buffer.cpp:1992
+#: src/Buffer.cpp:1993
 #, c-format
 msgid ""
 "The path of your document\n"
@@ -34826,32 +34828,32 @@ msgstr ""
 "Blir det problemer, velg en passende koding, (som utf8)\n"
 "eller forandre stien til dokumentet."
 
-#: src/Buffer.cpp:2083
+#: src/Buffer.cpp:2084
 #, c-format
 msgid "The languages %1$s are only supported by Babel."
 msgstr ""
 
-#: src/Buffer.cpp:2084
+#: src/Buffer.cpp:2085
 #, c-format
 msgid "The language %1$s is only supported by Babel."
 msgstr ""
 
-#: src/Buffer.cpp:2094
+#: src/Buffer.cpp:2095
 #, c-format
 msgid "The languages %1$s are only supported by Polyglossia."
 msgstr ""
 
-#: src/Buffer.cpp:2095
+#: src/Buffer.cpp:2096
 #, c-format
 msgid "The language %1$s is only supported by Polyglossia."
 msgstr ""
 
-#: src/Buffer.cpp:2101
+#: src/Buffer.cpp:2102
 #, fuzzy
 msgid "Incompatible Languages!"
 msgstr "Inkompatibelt kommandonavn."
 
-#: src/Buffer.cpp:2103
+#: src/Buffer.cpp:2104
 #, c-format
 msgid ""
 "You cannot use the following languages together in one LaTeX document "
@@ -34859,28 +34861,28 @@ msgid ""
 "%1$s%2$s"
 msgstr ""
 
-#: src/Buffer.cpp:2424
+#: src/Buffer.cpp:2425
 msgid "Running chktex..."
 msgstr "Kjører chktex..."
 
-#: src/Buffer.cpp:2443
+#: src/Buffer.cpp:2444
 msgid "chktex failure"
 msgstr "chktex mislyktes"
 
-#: src/Buffer.cpp:2444
+#: src/Buffer.cpp:2445
 msgid "Could not run chktex successfully."
 msgstr "Mislyktes med chktex."
 
-#: src/Buffer.cpp:2868
+#: src/Buffer.cpp:2869
 #, c-format
 msgid "Don't know how to export to format: %1$s"
 msgstr "Ingen informasjon om å eksportere til formatet %1$s"
 
-#: src/Buffer.cpp:2947
+#: src/Buffer.cpp:2948
 msgid "Branch state changes in master document"
 msgstr "Endringer i grentilstand i hoveddokument"
 
-#: src/Buffer.cpp:2948
+#: src/Buffer.cpp:2949
 #, c-format
 msgid ""
 "The state of the branch '%1$s' was changed in the master file. Please make "
@@ -34889,32 +34891,32 @@ msgstr ""
 "Tilstanden til grenen '%1$s' ble endret i hoveddokumentet. Pass på å lagre "
 "det."
 
-#: src/Buffer.cpp:3017
+#: src/Buffer.cpp:3018
 #, c-format
 msgid "Error exporting to format: %1$s."
 msgstr "Mislyktes med å eksportere til formatet %1$s."
 
-#: src/Buffer.cpp:3026
+#: src/Buffer.cpp:3027
 #, fuzzy
 msgid "Error generating literate programming code."
 msgstr "Ingen bygge-logfil for \"literate programming\" funnet."
 
-#: src/Buffer.cpp:3115
+#: src/Buffer.cpp:3116
 #, c-format
 msgid "Branch \"%1$s\" already exists."
 msgstr "Dokumentgrenen \"%1$s\" fins fra før."
 
-#: src/Buffer.cpp:3172
+#: src/Buffer.cpp:3173
 msgid "Error viewing the output file."
 msgstr "Feil ved visning av ut-fil."
 
-#: src/Buffer.cpp:3537 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3114
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
 msgstr "Ugyldig filnavn"
 
-#: src/Buffer.cpp:3538 src/insets/ExternalSupport.cpp:401
+#: src/Buffer.cpp:3539 src/insets/ExternalSupport.cpp:401
 #: src/insets/InsetGraphics.cpp:695 src/insets/InsetInclude.cpp:609
 msgid ""
 "The following filename will cause troubles when running the exported file "
@@ -34923,12 +34925,12 @@ msgstr ""
 "Det følgende filnavnet vil skape problemer når den eksporterte filen "
 "behandles av LaTeX: "
 
-#: src/Buffer.cpp:3543 src/insets/ExternalSupport.cpp:406
+#: src/Buffer.cpp:3544 src/insets/ExternalSupport.cpp:406
 #: src/insets/InsetGraphics.cpp:702 src/insets/InsetInclude.cpp:613
 msgid "Problematic filename for DVI"
 msgstr "Problematisk filnavn for DVI"
 
-#: src/Buffer.cpp:3544 src/insets/ExternalSupport.cpp:407
+#: src/Buffer.cpp:3545 src/insets/ExternalSupport.cpp:407
 #: src/insets/InsetGraphics.cpp:703 src/insets/InsetInclude.cpp:614
 msgid ""
 "The following filename can cause troubles when running the exported file "
@@ -34937,11 +34939,11 @@ msgstr ""
 "Det følgende filnavnet vil sannsynligvis skape problemer når den eksporterte "
 "filen behandles av LaTeX, og behandles videre som DVI: "
 
-#: src/Buffer.cpp:3583 src/insets/InsetBibtex.cpp:349
+#: src/Buffer.cpp:3584 src/insets/InsetBibtex.cpp:349
 msgid "Export Warning!"
 msgstr "Eksport-advarsel!"
 
-#: src/Buffer.cpp:3584
+#: src/Buffer.cpp:3585
 msgid ""
 "There are spaces in the paths to your BibTeX databases.\n"
 "BibTeX will be unable to find them."
@@ -34949,56 +34951,56 @@ msgstr ""
 "Det er mellomrom i stien til BibTeX-databasene.\n"
 "BibTeX kommer derfor ikke til å finne dem."
 
-#: src/Buffer.cpp:4261
+#: src/Buffer.cpp:4293
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Forhåndsvist kildekode for avsnitt %1$d"
 
-#: src/Buffer.cpp:4266
+#: src/Buffer.cpp:4298
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Forhåndsvist kildekode for avsnittene %1$s til %2$s"
 
-#: src/Buffer.cpp:4324
+#: src/Buffer.cpp:4356
 msgid "Preview source code"
 msgstr "Forhåndsvist kildekode"
 
-#: src/Buffer.cpp:4326
+#: src/Buffer.cpp:4358
 msgid "Preview preamble"
 msgstr "Forhåndsvisning 'preamble'"
 
-#: src/Buffer.cpp:4328
+#: src/Buffer.cpp:4360
 #, fuzzy
 msgid "Preview body"
 msgstr "Forhåndsvisning klar"
 
-#: src/Buffer.cpp:4344
+#: src/Buffer.cpp:4376
 msgid "Plain text does not have a preamble."
 msgstr "Enkel tekst har ikke 'preamble'."
 
-#: src/Buffer.cpp:4488
+#: src/Buffer.cpp:4520
 msgid "Autosaving current document..."
 msgstr "Autolagrer gjelende dokument..."
 
-#: src/Buffer.cpp:4618
+#: src/Buffer.cpp:4650
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Ingen informasjon om å eksportere formatet %1$s."
 
-#: src/Buffer.cpp:4622
+#: src/Buffer.cpp:4654
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 
-#: src/Buffer.cpp:4624
+#: src/Buffer.cpp:4656
 msgid "Couldn't export file"
 msgstr "Kunne ikke eksportere fil"
 
-#: src/Buffer.cpp:4692 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4724 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "Feil med filnavnet"
 
-#: src/Buffer.cpp:4693
+#: src/Buffer.cpp:4725
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -35007,21 +35009,21 @@ msgid ""
 "save the file to a directory whose name does not contain spaces."
 msgstr ""
 
-#: src/Buffer.cpp:4783 src/Buffer.cpp:4813 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4815 src/Buffer.cpp:4845 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "Avbrøt eksport av dokumentet."
 
-#: src/Buffer.cpp:4816
+#: src/Buffer.cpp:4848
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Dokumentet eksportert som %1$s til filen `%2$s'"
 
-#: src/Buffer.cpp:4823
+#: src/Buffer.cpp:4855
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Dokumentet eksportert som %1$s"
 
-#: src/Buffer.cpp:4892
+#: src/Buffer.cpp:4924
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -35032,24 +35034,24 @@ msgstr ""
 "\n"
 "Gjenopprette det nødlagrede dokumentet?"
 
-#: src/Buffer.cpp:4895
+#: src/Buffer.cpp:4927
 msgid "Load emergency save?"
 msgstr "Åpne nødlagret fil?"
 
-#: src/Buffer.cpp:4896
+#: src/Buffer.cpp:4928
 msgid "&Recover"
 msgstr "&Gjenopprett"
 
-#: src/Buffer.cpp:4896
+#: src/Buffer.cpp:4928
 msgid "&Load Original"
 msgstr "&Åpne originalen"
 
-#: src/Buffer.cpp:4896
+#: src/Buffer.cpp:4928
 #, fuzzy
 msgid "&Only show difference"
 msgstr "forskjeller"
 
-#: src/Buffer.cpp:4907
+#: src/Buffer.cpp:4939
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -35058,15 +35060,15 @@ msgstr ""
 "Lyktes med å åpne nødlagret fil, men originalen %1$s kan ikke overskrives. "
 "Pass på å lagre dokumentet med et annet filnavn."
 
-#: src/Buffer.cpp:4914
+#: src/Buffer.cpp:4946
 msgid "Document was successfully recovered."
 msgstr "Dokumentet ble berget."
 
-#: src/Buffer.cpp:4916
+#: src/Buffer.cpp:4948
 msgid "Document was NOT successfully recovered."
 msgstr "Dokumentet ble IKKE berget."
 
-#: src/Buffer.cpp:4917
+#: src/Buffer.cpp:4949
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -35075,51 +35077,51 @@ msgstr ""
 "Fjerne nødlagret fil nå?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4921 src/Buffer.cpp:4933
+#: src/Buffer.cpp:4953 src/Buffer.cpp:4965
 msgid "Delete emergency file?"
 msgstr "Slette nødlagret fil?"
 
-#: src/Buffer.cpp:4922 src/Buffer.cpp:4935
+#: src/Buffer.cpp:4954 src/Buffer.cpp:4967
 msgid "&Keep"
 msgstr "&Behold"
 
-#: src/Buffer.cpp:4926
+#: src/Buffer.cpp:4958
 msgid "Emergency file deleted"
 msgstr "Nødlagret fil slettet"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4959
 msgid "Do not forget to save your file now!"
 msgstr "Ikke glem å lagre filen din nå!"
 
-#: src/Buffer.cpp:4934
+#: src/Buffer.cpp:4966
 msgid "Remove emergency file now?"
 msgstr "Fjerne nødlagret fil nå?"
 
-#: src/Buffer.cpp:4957
+#: src/Buffer.cpp:4989
 #, fuzzy
 msgid "Can't rename emergency file!"
 msgstr "Slette nødlagret fil?"
 
-#: src/Buffer.cpp:4958
+#: src/Buffer.cpp:4990
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
 "this file, and may over-write your own work."
 msgstr ""
 
-#: src/Buffer.cpp:4963
+#: src/Buffer.cpp:4995
 #, fuzzy
 msgid "Emergency File Renamed"
 msgstr "Nødlagret fil slettet"
 
-#: src/Buffer.cpp:4964
+#: src/Buffer.cpp:4996
 #, fuzzy, c-format
 msgid ""
 "Emergency file renamed as:\n"
 " %1$s"
 msgstr "Nødlagret fil slettet"
 
-#: src/Buffer.cpp:5003
+#: src/Buffer.cpp:5035
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -35130,19 +35132,19 @@ msgstr ""
 "\n"
 "Åpne sikkerhetskopien i stedet?"
 
-#: src/Buffer.cpp:5005
+#: src/Buffer.cpp:5037
 msgid "Load backup?"
 msgstr "Åpne sikkerhetskopi i stedet?"
 
-#: src/Buffer.cpp:5006
+#: src/Buffer.cpp:5038
 msgid "&Load backup"
 msgstr "&Åpne sikkerhetskopien"
 
-#: src/Buffer.cpp:5006
+#: src/Buffer.cpp:5038
 msgid "Load &original"
 msgstr "Åpne &originalen"
 
-#: src/Buffer.cpp:5016
+#: src/Buffer.cpp:5048
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -35151,25 +35153,25 @@ msgstr ""
 "En sikkerhetskopi er lest inn, men originalfilen %1$s kan ikke\n"
 "overskrives. Pass på å lagre dokumentet med et annet filnavn."
 
-#: src/Buffer.cpp:5408
+#: src/Buffer.cpp:5440
 msgid "Senseless!!! "
 msgstr "Gir ikke mening! "
 
-#: src/Buffer.cpp:5632
+#: src/Buffer.cpp:5664
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Dokument %1$s gjenåpnet."
 
-#: src/Buffer.cpp:5635
+#: src/Buffer.cpp:5667
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Kunne ikke gjenåpne dokument %1$s."
 
-#: src/Buffer.cpp:5808
+#: src/Buffer.cpp:5840
 msgid "File deleted from disk"
 msgstr ""
 
-#: src/Buffer.cpp:5809
+#: src/Buffer.cpp:5841
 #, c-format
 msgid ""
 "The file\n"
@@ -35289,7 +35291,7 @@ msgstr "Dokumentklassen er ikke tilgjengelig"
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
 #: src/insets/InsetListings.cpp:299 src/insets/InsetListings.cpp:307
-#: src/insets/InsetListings.cpp:332 src/mathed/InsetMathMacro.cpp:1173
+#: src/insets/InsetListings.cpp:332 src/mathed/InsetMathMacro.cpp:1168
 #: src/mathed/MathExtern.cpp:1605 src/mathed/MathExtern.cpp:1679
 msgid "LyX Warning: "
 msgstr "LyX advarsel: "
@@ -35299,7 +35301,7 @@ msgstr "LyX advarsel: "
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
-#: src/mathed/InsetMathMacro.cpp:1174 src/mathed/MathExtern.cpp:1606
+#: src/mathed/InsetMathMacro.cpp:1169 src/mathed/MathExtern.cpp:1606
 #: src/mathed/MathExtern.cpp:1680
 msgid "uncodable character"
 msgstr "tegn som ikke kan kodes"
@@ -36226,7 +36228,7 @@ msgstr ""
 msgid "Security Warning"
 msgstr "Neste &advarsel"
 
-#: src/Converter.cpp:345 src/LaTeX.cpp:945
+#: src/Converter.cpp:345
 #, c-format
 msgid ""
 "<p>The following LaTeX backend has been requested to allow execution of "
@@ -36256,7 +36258,7 @@ msgid ""
 "i>.)"
 msgstr ""
 
-#: src/Converter.cpp:373 src/LaTeX.cpp:943
+#: src/Converter.cpp:373
 msgid "A LaTeX backend requires your authorization"
 msgstr ""
 
@@ -36264,7 +36266,7 @@ msgstr ""
 msgid "An external converter requires your authorization"
 msgstr ""
 
-#: src/Converter.cpp:377 src/LaTeX.cpp:952
+#: src/Converter.cpp:377
 msgid ""
 "<p>Should LaTeX backends be allowed to run external programs?</p><p><b>Allow "
 "them only if you trust the origin/sender of the LyX document!</b></p>"
@@ -36804,24 +36806,43 @@ msgstr ""
 msgid "Running Nomenclature Processor."
 msgstr "Kjører register-program."
 
-#: src/LaTeX.cpp:1348
+#: src/LaTeX.cpp:943
+msgid "A bibliography or index processor requires your authorization"
+msgstr ""
+
+#: src/LaTeX.cpp:945
+#, c-format
+msgid ""
+"<p>The following bibliography or index processor has been requested to run "
+"as an external program:</p><center><p>%1$s</p></center><p>Such processors "
+"can execute arbitrary commands on your system, including dangerous ones, if "
+"instructed to do so by a maliciously crafted LyX document.</p>"
+msgstr ""
+
+#: src/LaTeX.cpp:952
+msgid ""
+"<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
+"trust the origin/sender of the LyX document!</b></p>"
+msgstr ""
+
+#: src/LaTeX.cpp:1355
 msgid "(NOTE: The erroneous command is in the preamble)"
 msgstr ""
 
-#: src/LaTeX.cpp:1840 src/LaTeX.cpp:1846 src/LaTeX.cpp:1855
+#: src/LaTeX.cpp:1851 src/LaTeX.cpp:1857 src/LaTeX.cpp:1866
 msgid "BibTeX error: "
 msgstr "BibTeX feil: "
 
-#: src/LaTeX.cpp:1862
+#: src/LaTeX.cpp:1873
 msgid "Biber error: "
 msgstr "Biber feil: "
 
-#: src/LaTeX.cpp:1891
+#: src/LaTeX.cpp:1902
 #, fuzzy
 msgid "Makeindex error: "
 msgstr "Biber feil: "
 
-#: src/LaTeX.cpp:1900
+#: src/LaTeX.cpp:1911
 #, fuzzy
 msgid "Xindy error: "
 msgstr "Biber feil: "
@@ -37879,84 +37900,84 @@ msgstr ", tegn: 0x"
 msgid ", Boundary: "
 msgstr ", grense: "
 
-#: src/Text.cpp:2847
+#: src/Text.cpp:2854
 msgid "No font change defined."
 msgstr "Ingen skriftendring definert."
 
-#: src/Text.cpp:3524
+#: src/Text.cpp:3531
 msgid "Math editor mode"
 msgstr "Matte editerings modus"
 
-#: src/Text.cpp:3526
+#: src/Text.cpp:3533
 msgid "No valid math formula"
 msgstr "Ingen gyldig matematisk formel"
 
-#: src/Text.cpp:3534 src/mathed/InsetMathNest.cpp:1350
+#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1350
 msgid "Already in regular expression mode"
 msgstr "Allerede i modus for regulære uttrykk"
 
-#: src/Text.cpp:3547
+#: src/Text.cpp:3554
 msgid "Regexp editor mode"
 msgstr "Modus for regulære uttrykk"
 
-#: src/Text.cpp:3961
+#: src/Text.cpp:3968
 msgid "Action flattens document structure"
 msgstr ""
 
-#: src/Text.cpp:3962
+#: src/Text.cpp:3969
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
 "heading level. Continue still?"
 msgstr ""
 
-#: src/Text.cpp:3967
+#: src/Text.cpp:3974
 msgid "&Yes, continue nonetheless"
 msgstr ""
 
-#: src/Text.cpp:3968
+#: src/Text.cpp:3975
 msgid "&No, quit operation"
 msgstr ""
 
-#: src/Text.cpp:5028
+#: src/Text.cpp:5035
 msgid "Layout "
 msgstr "Stil "
 
-#: src/Text.cpp:5029 src/Text.cpp:5590
+#: src/Text.cpp:5036 src/Text.cpp:5597
 msgid " not known"
 msgstr " ukjent"
 
-#: src/Text.cpp:5589
+#: src/Text.cpp:5596
 #, fuzzy
 msgid "Table Style "
 msgstr "Tabellmerknad"
 
-#: src/Text.cpp:5799 src/frontends/qt/GuiApplication.cpp:1896
+#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1896
 msgid "Missing argument"
 msgstr "Mangler argument"
 
-#: src/Text.cpp:5966
+#: src/Text.cpp:5973
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr ""
 
-#: src/Text.cpp:5970
+#: src/Text.cpp:5977
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr ""
 
-#: src/Text.cpp:5975 src/Text.cpp:5989
+#: src/Text.cpp:5982 src/Text.cpp:5996
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr ""
 
-#: src/Text.cpp:5991
+#: src/Text.cpp:5998
 msgid "Invalid argument of textstyle-update"
 msgstr ""
 
-#: src/Text.cpp:6148
+#: src/Text.cpp:6155
 msgid "Path to thesaurus directory not set!"
 msgstr "Sti til synonymordbøker er ikke satt!"
 
-#: src/Text.cpp:6149
+#: src/Text.cpp:6156
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -37967,7 +37988,7 @@ msgstr ""
 "Synonymordboka fungerer ikke.\n"
 "Se avsnitt 6.15.1 i håndboka for instruksjoner."
 
-#: src/Text.cpp:6275 src/Text.cpp:6286
+#: src/Text.cpp:6282 src/Text.cpp:6293
 msgid "Paragraph layout set"
 msgstr "Avsnittstil satt"
 
@@ -38116,8 +38137,8 @@ msgstr "Feil med å laste inn modul %1$s\n"
 msgid "MISSING: "
 msgstr ""
 
-#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1030
-#: src/insets/InsetIndex.cpp:1065
+#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1031
+#: src/insets/InsetIndex.cpp:1066
 msgid "unknown type!"
 msgstr "ukjent type!"
 
@@ -38126,7 +38147,7 @@ msgstr "ukjent type!"
 msgid "Index Entries (%1$s)"
 msgstr "Nøkkelord (%1$s)"
 
-#: src/TocBackend.cpp:292 src/frontends/qt/GuiRef.cpp:559
+#: src/TocBackend.cpp:292 src/frontends/qt/GuiRef.cpp:562
 #: src/insets/InsetTOC.cpp:75
 msgid "Table of Contents"
 msgstr "Innholdsfortegnelse"
@@ -38160,7 +38181,7 @@ msgstr "Underdokumenter"
 msgid "Graphics[[listof]]"
 msgstr "Grafikk"
 
-#: src/TocBackend.cpp:301 src/frontends/qt/GuiRef.cpp:570
+#: src/TocBackend.cpp:301 src/frontends/qt/GuiRef.cpp:573
 msgid "Equations"
 msgstr "Ligninger"
 
@@ -41663,12 +41684,12 @@ msgstr "På"
 msgid "Cross-reference"
 msgstr "Kryssreferanse"
 
-#: src/frontends/qt/GuiRef.cpp:68 src/frontends/qt/GuiRef.cpp:993
+#: src/frontends/qt/GuiRef.cpp:68 src/frontends/qt/GuiRef.cpp:996
 #, fuzzy
 msgid "All available labels"
 msgstr "Tilgjengelige maler"
 
-#: src/frontends/qt/GuiRef.cpp:69 src/frontends/qt/GuiRef.cpp:994
+#: src/frontends/qt/GuiRef.cpp:69 src/frontends/qt/GuiRef.cpp:997
 #, fuzzy
 msgid "Enter string to filter the list of available labels"
 msgstr "Skriv inn tekst for å filtrere referanselisten"
@@ -41698,63 +41719,63 @@ msgstr ""
 msgid "Update the label list"
 msgstr "Oppdater referanselisten"
 
-#: src/frontends/qt/GuiRef.cpp:241
+#: src/frontends/qt/GuiRef.cpp:244
 #, fuzzy
 msgid "Unsupported setting!"
 msgstr "Inkludering som ikke støttes"
 
-#: src/frontends/qt/GuiRef.cpp:242
+#: src/frontends/qt/GuiRef.cpp:245
 msgid "The reference type you selected allows for maximally two target labels."
 msgstr ""
 
-#: src/frontends/qt/GuiRef.cpp:462
+#: src/frontends/qt/GuiRef.cpp:465
 msgid "Label creation error!"
 msgstr ""
 
-#: src/frontends/qt/GuiRef.cpp:463
+#: src/frontends/qt/GuiRef.cpp:466
 msgid ""
 "Could not auto-generate label for this target.\n"
 "Please insert a label manually."
 msgstr ""
 
-#: src/frontends/qt/GuiRef.cpp:557
+#: src/frontends/qt/GuiRef.cpp:560
 #, fuzzy
 msgid "Existing Labels"
 msgstr "Ligningsetikett"
 
-#: src/frontends/qt/GuiRef.cpp:594
+#: src/frontends/qt/GuiRef.cpp:597
 #, fuzzy
 msgid "page <page>"
 msgstr "på side <side>"
 
-#: src/frontends/qt/GuiRef.cpp:706
+#: src/frontends/qt/GuiRef.cpp:709
 msgid "&Go Back"
 msgstr "&Tilbake"
 
-#: src/frontends/qt/GuiRef.cpp:707
+#: src/frontends/qt/GuiRef.cpp:710
 msgid "Jump back to the original cursor location"
 msgstr ""
 
-#: src/frontends/qt/GuiRef.cpp:797 src/frontends/qt/GuiRef.cpp:818
+#: src/frontends/qt/GuiRef.cpp:800 src/frontends/qt/GuiRef.cpp:821
 msgid "<No prefix>"
 msgstr "<Ingen forstavelse>"
 
-#: src/frontends/qt/GuiRef.cpp:998
+#: src/frontends/qt/GuiRef.cpp:1001
 #, fuzzy
 msgid "Available &Targets:"
 msgstr "&Tilgjengelige dokumentgrener:"
 
-#: src/frontends/qt/GuiRef.cpp:999
+#: src/frontends/qt/GuiRef.cpp:1002
 #, fuzzy
 msgid "All available targets"
 msgstr "Tilgjengelige maler"
 
-#: src/frontends/qt/GuiRef.cpp:1000
+#: src/frontends/qt/GuiRef.cpp:1003
 #, fuzzy
 msgid "Enter string to filter the list of available targets"
 msgstr "Skriv inn tekst for å filtrere referanselisten"
 
-#: src/frontends/qt/GuiRef.cpp:1096
+#: src/frontends/qt/GuiRef.cpp:1184
 #, fuzzy
 msgid "Unknown[[ref target]]"
 msgstr "Ukjent opsjon"
@@ -42186,51 +42207,51 @@ msgstr "Ingen synonymordbok tilgjengelig for dette språket!"
 msgid "Outline"
 msgstr "Innhold"
 
-#: src/frontends/qt/GuiToolbar.cpp:451
+#: src/frontends/qt/GuiToolbar.cpp:448
 #, fuzzy
 msgid "&Reset to default (keep language)"
 msgstr "Still fargen tilbake til standard"
 
-#: src/frontends/qt/GuiToolbar.cpp:452
+#: src/frontends/qt/GuiToolbar.cpp:449
 #, fuzzy
 msgid "Reset all font settings to their defaults but keep language settings"
 msgstr "Tilbake til standardinnstillinger for dokumentklassen"
 
-#: src/frontends/qt/GuiToolbar.cpp:457
+#: src/frontends/qt/GuiToolbar.cpp:454
 #, fuzzy
 msgid "Reset to default (including &language)"
 msgstr "Alle linjer av"
 
-#: src/frontends/qt/GuiToolbar.cpp:458
+#: src/frontends/qt/GuiToolbar.cpp:455
 #, fuzzy
 msgid "Reset all font settings and the language to their defaults"
 msgstr "Tilbake til standardinnstillinger for dokumentklassen"
 
-#: src/frontends/qt/GuiToolbar.cpp:671
+#: src/frontends/qt/GuiToolbar.cpp:670
 msgid "auto"
 msgstr "auto"
 
-#: src/frontends/qt/GuiToolbar.cpp:673
+#: src/frontends/qt/GuiToolbar.cpp:672
 #, fuzzy, c-format
 msgid "Toolbar \"%1$s\" does not support state \"auto\""
 msgstr "Verktøylinje \"%1$s\" tilstand satt til %2$s"
 
-#: src/frontends/qt/GuiToolbar.cpp:680 src/insets/InsetBranch.cpp:81
+#: src/frontends/qt/GuiToolbar.cpp:679 src/insets/InsetBranch.cpp:81
 #: src/insets/InsetBranch.cpp:84
 msgid "off"
 msgstr "av"
 
-#: src/frontends/qt/GuiToolbar.cpp:687 src/frontends/qt/GuiToolbar.cpp:727
+#: src/frontends/qt/GuiToolbar.cpp:686 src/frontends/qt/GuiToolbar.cpp:726
 #, c-format
 msgid "Toolbar \"%1$s\" state set to %2$s"
 msgstr "Verktøylinje \"%1$s\" tilstand satt til %2$s"
 
-#: src/frontends/qt/GuiToolbar.cpp:724
+#: src/frontends/qt/GuiToolbar.cpp:723
 #, fuzzy
 msgid "movable"
 msgstr "Tabell"
 
-#: src/frontends/qt/GuiToolbar.cpp:726
+#: src/frontends/qt/GuiToolbar.cpp:725
 msgid "immovable"
 msgstr ""
 
@@ -42956,56 +42977,56 @@ msgstr "Forhåndsvisning"
 msgid "%1[[preview format name]] Preview"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:1511
+#: src/frontends/qt/GuiWorkArea.cpp:1512
 msgid "Close File"
 msgstr "Lukk"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2161
+#: src/frontends/qt/GuiWorkArea.cpp:2162
 msgid "%1 (read only)"
 msgstr "%1 (skrivebeskyttet)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2169
+#: src/frontends/qt/GuiWorkArea.cpp:2170
 #, fuzzy
 msgid "%1 (modified externally)"
 msgstr "Rediger filen eksternt"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2191
+#: src/frontends/qt/GuiWorkArea.cpp:2192
 #, fuzzy
 msgid "&Hide Tab"
 msgstr "Gjem fane"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2196
+#: src/frontends/qt/GuiWorkArea.cpp:2197
 #, fuzzy
 msgid "&Close Tab"
 msgstr "Lukk fane"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2200
+#: src/frontends/qt/GuiWorkArea.cpp:2201
 #, fuzzy
 msgid "Close &Other Tabs"
 msgstr "Lukk fane"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2202
+#: src/frontends/qt/GuiWorkArea.cpp:2203
 msgid "Close Tabs to the &Right"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2204
+#: src/frontends/qt/GuiWorkArea.cpp:2205
 msgid "Close Tabs to the &Left"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2209
+#: src/frontends/qt/GuiWorkArea.cpp:2210
 msgid "Move Tab to &Start"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2212
 msgid "Move Tab to &End"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2216
+#: src/frontends/qt/GuiWorkArea.cpp:2217
 #, fuzzy
 msgid "Open Enclosing &Directory"
 msgstr "&Åpne mappa med filene"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2261
+#: src/frontends/qt/GuiWorkArea.cpp:2262
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr ""
 
@@ -43610,7 +43631,7 @@ msgid "active"
 msgstr "aktiv"
 
 #: src/insets/InsetBranch.cpp:72 src/insets/InsetBranch.cpp:74
-#: src/insets/InsetIndex.cpp:1300
+#: src/insets/InsetIndex.cpp:1304
 msgid "non-active"
 msgstr "inaktiv"
 
@@ -44152,38 +44173,38 @@ msgstr ""
 msgid "Empty index subentry!"
 msgstr "Sett inn nøkkelord for registeret"
 
-#: src/insets/InsetIndex.cpp:1023
+#: src/insets/InsetIndex.cpp:1024
 msgid "Index Entry"
 msgstr "Nøkkelord"
 
-#: src/insets/InsetIndex.cpp:1040
+#: src/insets/InsetIndex.cpp:1041
 #, fuzzy
 msgid "Pagination format:"
 msgstr "Datoformat:"
 
-#: src/insets/InsetIndex.cpp:1042
+#: src/insets/InsetIndex.cpp:1043
 msgid "bold"
 msgstr ""
 
-#: src/insets/InsetIndex.cpp:1044
+#: src/insets/InsetIndex.cpp:1045
 #, fuzzy
 msgid "italic"
 msgstr "Kursiv"
 
-#: src/insets/InsetIndex.cpp:1046
+#: src/insets/InsetIndex.cpp:1047
 #, fuzzy
 msgid "emphasized"
 msgstr "Uthevet"
 
-#: src/insets/InsetIndex.cpp:1297
+#: src/insets/InsetIndex.cpp:1301
 msgid "Unknown index type!"
 msgstr "Ukjent registertype!"
 
-#: src/insets/InsetIndex.cpp:1298
+#: src/insets/InsetIndex.cpp:1302
 msgid "All indexes"
 msgstr "Alle registre"
 
-#: src/insets/InsetIndex.cpp:1302
+#: src/insets/InsetIndex.cpp:1306
 msgid "subindex"
 msgstr "underregister"
 
@@ -45398,12 +45419,12 @@ msgstr "Kan ikke forandre antall rader i '%1$s'"
 msgid "Can't change number of columns in '%1$s'"
 msgstr "Kan ikke endre antall kolonner i '%1$s'"
 
-#: src/mathed/InsetMathMacro.cpp:1198
+#: src/mathed/InsetMathMacro.cpp:1193
 #, fuzzy
 msgid "Uncodable characters in math macro"
 msgstr "umulig tegn i forfatternavn"
 
-#: src/mathed/InsetMathMacro.cpp:1199
+#: src/mathed/InsetMathMacro.cpp:1194
 #, c-format
 msgid ""
 "The macro name '%1$s' contains a character\n"
@@ -45411,7 +45432,7 @@ msgid ""
 "Please fix this macro."
 msgstr ""
 
-#: src/mathed/InsetMathMacro.cpp:1356 src/mathed/InsetMathMacro.cpp:1362
+#: src/mathed/InsetMathMacro.cpp:1351 src/mathed/InsetMathMacro.cpp:1357
 #, c-format
 msgid "Macro: %1$s"
 msgstr "Makro: %1$s"

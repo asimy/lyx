@@ -25,7 +25,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zh_CN\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-07-28 11:08-0400\n"
+"POT-Creation-Date: 2026-08-28 14:07-0400\n"
 "PO-Revision-Date: 2025-12-24 22:04+0800\n"
 "Last-Translator: Jiaxu Zi <3119932298@qq.com>\n"
 "Language-Team: 简体中文 <lyx-docs@lists.lyx.org>\n"
@@ -710,7 +710,7 @@ msgid "Remove the selected branch"
 msgstr "删除选中分支"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4922 src/Buffer.cpp:4935
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4954 src/Buffer.cpp:4967
 msgid "&Remove"
 msgstr "删除(&R)"
 
@@ -785,8 +785,8 @@ msgstr "添加所有未知分支。"
 msgid "Add A&ll"
 msgstr "添加所有(&L)"
 
-#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1528
-#: src/Buffer.cpp:4896 src/Buffer.cpp:5006 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
+#: src/Buffer.cpp:4928 src/Buffer.cpp:5038 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -5368,7 +5368,7 @@ msgstr "所在文档(&I)[[buffer]]:"
 msgid "The (sub-)document from which the available labels are displayed"
 msgstr "需要显示可用标签的 (子) 文档"
 
-#: src/frontends/qt/ui/RefUi.ui:108 src/frontends/qt/GuiRef.cpp:992
+#: src/frontends/qt/ui/RefUi.ui:108 src/frontends/qt/GuiRef.cpp:995
 msgid "Available &Labels:"
 msgstr "可用标签(&L):"
 
@@ -5401,11 +5401,11 @@ msgstr "将可用标签按前缀分组 (如\"sec:\")"
 msgid "Grou&p"
 msgstr "分组(&P)"
 
-#: src/frontends/qt/ui/RefUi.ui:318 src/frontends/qt/GuiRef.cpp:714
+#: src/frontends/qt/ui/RefUi.ui:318 src/frontends/qt/GuiRef.cpp:717
 msgid "Jump to the selected label"
 msgstr "跳至选定标签"
 
-#: src/frontends/qt/ui/RefUi.ui:321 src/frontends/qt/GuiRef.cpp:713
+#: src/frontends/qt/ui/RefUi.ui:321 src/frontends/qt/GuiRef.cpp:716
 msgid "&Go to Label"
 msgstr "跳至标签(&G)"
 
@@ -5417,35 +5417,35 @@ msgstr "引用格式(&M):"
 msgid "Adjust the style of the cross-reference"
 msgstr "调整交叉引用的样式"
 
-#: src/frontends/qt/ui/RefUi.ui:355 src/frontends/qt/GuiRef.cpp:590
+#: src/frontends/qt/ui/RefUi.ui:355 src/frontends/qt/GuiRef.cpp:593
 msgid "<reference>"
 msgstr "<引用内容>"
 
-#: src/frontends/qt/ui/RefUi.ui:360 src/frontends/qt/GuiRef.cpp:591
+#: src/frontends/qt/ui/RefUi.ui:360 src/frontends/qt/GuiRef.cpp:594
 msgid "(<reference>)"
 msgstr "(<引用内容>)"
 
-#: src/frontends/qt/ui/RefUi.ui:365 src/frontends/qt/GuiRef.cpp:592
+#: src/frontends/qt/ui/RefUi.ui:365 src/frontends/qt/GuiRef.cpp:595
 msgid "<page>"
 msgstr "<页码>"
 
-#: src/frontends/qt/ui/RefUi.ui:370 src/frontends/qt/GuiRef.cpp:595
+#: src/frontends/qt/ui/RefUi.ui:370 src/frontends/qt/GuiRef.cpp:598
 msgid "on page <page>"
 msgstr "在<页码>页"
 
-#: src/frontends/qt/ui/RefUi.ui:375 src/frontends/qt/GuiRef.cpp:596
+#: src/frontends/qt/ui/RefUi.ui:375 src/frontends/qt/GuiRef.cpp:599
 msgid "<reference> on page <page>"
 msgstr "<引用内容>在<页码>页"
 
-#: src/frontends/qt/ui/RefUi.ui:380 src/frontends/qt/GuiRef.cpp:598
+#: src/frontends/qt/ui/RefUi.ui:380 src/frontends/qt/GuiRef.cpp:601
 msgid "Formatted reference"
 msgstr "格式化的引用"
 
-#: src/frontends/qt/ui/RefUi.ui:385 src/frontends/qt/GuiRef.cpp:597
+#: src/frontends/qt/ui/RefUi.ui:385 src/frontends/qt/GuiRef.cpp:600
 msgid "Textual reference"
 msgstr "原文引用"
 
-#: src/frontends/qt/ui/RefUi.ui:390 src/frontends/qt/GuiRef.cpp:599
+#: src/frontends/qt/ui/RefUi.ui:390 src/frontends/qt/GuiRef.cpp:602
 msgid "Label only"
 msgstr "仅标签"
 
@@ -6045,7 +6045,7 @@ msgstr "在每页重复此行为表头 (第一页除外)"
 
 #: src/frontends/qt/ui/TabularUi.ui:1670 src/frontends/qt/ui/TabularUi.ui:1707
 #: src/frontends/qt/ui/TabularUi.ui:1748 src/frontends/qt/ui/TabularUi.ui:1779
-#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:683
+#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:682
 #: src/insets/InsetBranch.cpp:81 src/insets/InsetBranch.cpp:84
 msgid "on"
 msgstr "打开"
@@ -7209,7 +7209,8 @@ msgstr "表中注释的文本"
 #: lib/layouts/theorems-order.inc:7 lib/layouts/theorems-sec-bytype.module:56
 #: lib/layouts/theorems-sec.module:15 lib/layouts/theorems-sec.module:35
 #: lib/layouts/theorems-starred-equivalents.inc:6
-#: lib/layouts/theorems-starred.inc:66 lib/layouts/theorems-std.module:15
+#: lib/layouts/theorems-starred.inc:65 lib/layouts/theorems-starred.inc:67
+#: lib/layouts/theorems-std.module:15
 #: lib/layouts/theorems-without-preamble.inc:34
 #: lib/layouts/theorems-without-preamble.inc:38
 #: lib/layouts/theorems-without-preamble.inc:72
@@ -7312,7 +7313,7 @@ msgstr "情形 \\thecase."
 #: lib/layouts/theorems-counters-bytype.inc:61
 #: lib/layouts/theorems-order.inc:73 lib/layouts/theorems-sec-bytype.module:111
 #: lib/layouts/theorems-starred-equivalents.inc:61
-#: lib/layouts/theorems-starred.inc:304
+#: lib/layouts/theorems-starred.inc:315 lib/layouts/theorems-starred.inc:317
 #: lib/layouts/theorems-without-preamble.inc:438
 #: lib/layouts/theorems-without-preamble.inc:441
 #: lib/layouts/theorems-without-preamble.inc:443
@@ -7373,7 +7374,7 @@ msgstr "条件"
 #: lib/layouts/theorems-counters-bytype.inc:25
 #: lib/layouts/theorems-order.inc:31 lib/layouts/theorems-sec-bytype.module:76
 #: lib/layouts/theorems-starred-equivalents.inc:26
-#: lib/layouts/theorems-starred.inc:139
+#: lib/layouts/theorems-starred.inc:142 lib/layouts/theorems-starred.inc:144
 #: lib/layouts/theorems-without-preamble.inc:178
 #: lib/layouts/theorems-without-preamble.inc:181
 #: lib/layouts/theorems-without-preamble.inc:194
@@ -7401,7 +7402,7 @@ msgstr "猜想"
 #: lib/layouts/theorems-counters-bytype.inc:10
 #: lib/layouts/theorems-order.inc:13 lib/layouts/theorems-sec-bytype.module:61
 #: lib/layouts/theorems-starred-equivalents.inc:11
-#: lib/layouts/theorems-starred.inc:85
+#: lib/layouts/theorems-starred.inc:85 lib/layouts/theorems-starred.inc:87
 #: lib/layouts/theorems-without-preamble.inc:86
 #: lib/layouts/theorems-without-preamble.inc:89
 #: lib/layouts/theorems-without-preamble.inc:95
@@ -7446,7 +7447,7 @@ msgstr "准则"
 #: lib/layouts/theorems-counters-bytype.inc:33
 #: lib/layouts/theorems-order.inc:37 lib/layouts/theorems-sec-bytype.module:86
 #: lib/layouts/theorems-starred-equivalents.inc:31
-#: lib/layouts/theorems-starred.inc:184
+#: lib/layouts/theorems-starred.inc:189 lib/layouts/theorems-starred.inc:191
 #: lib/layouts/theorems-without-preamble.inc:231
 #: lib/layouts/theorems-without-preamble.inc:234
 #: lib/layouts/theorems-without-preamble.inc:248
@@ -7471,7 +7472,7 @@ msgstr "定义"
 #: lib/layouts/theorems-counters-bytype.inc:38
 #: lib/layouts/theorems-order.inc:43 lib/layouts/theorems-sec-bytype.module:91
 #: lib/layouts/theorems-starred-equivalents.inc:36
-#: lib/layouts/theorems-starred.inc:203
+#: lib/layouts/theorems-starred.inc:209 lib/layouts/theorems-starred.inc:211
 #: lib/layouts/theorems-without-preamble.inc:262
 #: lib/layouts/theorems-without-preamble.inc:265
 #: lib/layouts/theorems-without-preamble.inc:272
@@ -7496,7 +7497,7 @@ msgstr "示例"
 #: lib/layouts/theorems-counters-bytype.inc:46
 #: lib/layouts/theorems-order.inc:55 lib/layouts/theorems-sec-bytype.module:101
 #: lib/layouts/theorems-starred-equivalents.inc:51
-#: lib/layouts/theorems-starred.inc:239
+#: lib/layouts/theorems-starred.inc:247 lib/layouts/theorems-starred.inc:249
 #: lib/layouts/theorems-without-preamble.inc:289
 #: lib/layouts/theorems-without-preamble.inc:315
 #: lib/layouts/theorems-without-preamble.inc:391
@@ -7526,7 +7527,7 @@ msgstr "练习"
 #: lib/layouts/theorems-counters-bytype.inc:15
 #: lib/layouts/theorems-order.inc:19 lib/layouts/theorems-sec-bytype.module:66
 #: lib/layouts/theorems-starred-equivalents.inc:16
-#: lib/layouts/theorems-starred.inc:103
+#: lib/layouts/theorems-starred.inc:104 lib/layouts/theorems-starred.inc:106
 #: lib/layouts/theorems-without-preamble.inc:109
 #: lib/layouts/theorems-without-preamble.inc:112
 #: lib/layouts/theorems-without-preamble.inc:118
@@ -7568,7 +7569,7 @@ msgstr "符号表"
 #: lib/layouts/theorems-counters-bytype.inc:42
 #: lib/layouts/theorems-order.inc:49 lib/layouts/theorems-sec-bytype.module:96
 #: lib/layouts/theorems-starred-equivalents.inc:46
-#: lib/layouts/theorems-starred.inc:220
+#: lib/layouts/theorems-starred.inc:227 lib/layouts/theorems-starred.inc:229
 #: lib/layouts/theorems-without-preamble.inc:284
 #: lib/layouts/theorems-without-preamble.inc:287
 #: lib/layouts/theorems-without-preamble.inc:295
@@ -7595,7 +7596,7 @@ msgstr "问题"
 #: lib/layouts/theorems-counters-bytype.inc:20
 #: lib/layouts/theorems-order.inc:25 lib/layouts/theorems-sec-bytype.module:71
 #: lib/layouts/theorems-starred-equivalents.inc:21
-#: lib/layouts/theorems-starred.inc:121
+#: lib/layouts/theorems-starred.inc:123 lib/layouts/theorems-starred.inc:125
 #: lib/layouts/theorems-without-preamble.inc:132
 #: lib/layouts/theorems-without-preamble.inc:135
 #: lib/layouts/theorems-without-preamble.inc:141
@@ -7621,7 +7622,7 @@ msgstr "命题"
 #: lib/layouts/theorems-counters-bytype.inc:56
 #: lib/layouts/theorems-order.inc:67 lib/layouts/theorems-sec-bytype.module:106
 #: lib/layouts/theorems-starred-equivalents.inc:56
-#: lib/layouts/theorems-starred.inc:285
+#: lib/layouts/theorems-starred.inc:295 lib/layouts/theorems-starred.inc:297
 #: lib/layouts/theorems-without-preamble.inc:415
 #: lib/layouts/theorems-without-preamble.inc:418
 #: lib/layouts/theorems-without-preamble.inc:425
@@ -7676,7 +7677,7 @@ msgstr "备注\\theremark."
 #: lib/layouts/theorems-counters-bytype.inc:51
 #: lib/layouts/theorems-order.inc:61
 #: lib/layouts/theorems-starred-equivalents.inc:41
-#: lib/layouts/theorems-starred.inc:258
+#: lib/layouts/theorems-starred.inc:267 lib/layouts/theorems-starred.inc:269
 #: lib/layouts/theorems-without-preamble.inc:348
 #: lib/layouts/theorems-without-preamble.inc:351
 #: lib/layouts/theorems-without-preamble.inc:358
@@ -11220,7 +11221,7 @@ msgid "Verse"
 msgstr "诗歌(Verse)"
 
 #: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
-#: lib/layouts/theorems-starred.inc:80
+#: lib/layouts/theorems-starred.inc:81
 msgid "Corollary."
 msgstr "推论."
 
@@ -11234,7 +11235,7 @@ msgid "Action Specifications|S"
 msgstr "动作设置(S)|S"
 
 #: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
-#: lib/layouts/theorems-starred.inc:171
+#: lib/layouts/theorems-starred.inc:177
 msgid "Definition."
 msgstr "定义."
 
@@ -11249,7 +11250,7 @@ msgstr "定义"
 msgid "Definitions."
 msgstr "定义."
 
-#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:197
+#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:204
 msgid "Example."
 msgstr "示例."
 
@@ -11277,7 +11278,7 @@ msgstr "示例."
 #: lib/layouts/theorems-chap-bytype.module:81
 #: lib/layouts/theorems-counters-bytype.inc:29
 #: lib/layouts/theorems-sec-bytype.module:81
-#: lib/layouts/theorems-starred.inc:157
+#: lib/layouts/theorems-starred.inc:161 lib/layouts/theorems-starred.inc:163
 #: lib/layouts/theorems-without-preamble.inc:208
 #: lib/layouts/theorems-without-preamble.inc:211
 #: lib/layouts/theorems-without-preamble.inc:217
@@ -11286,12 +11287,12 @@ msgstr "示例."
 msgid "Fact"
 msgstr "事实"
 
-#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:152
+#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:157
 msgid "Fact."
 msgstr "事实."
 
 #: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
-#: lib/layouts/theorems-starred.inc:98
+#: lib/layouts/theorems-starred.inc:100
 msgid "Lemma."
 msgstr "引理."
 
@@ -14272,26 +14273,26 @@ msgid "Theorem*"
 msgstr "定理*"
 
 #: lib/layouts/foils.layout:331 lib/layouts/siamltex.layout:95
-#: lib/layouts/theorems-order.inc:22 lib/layouts/theorems-starred.inc:95
+#: lib/layouts/theorems-order.inc:22 lib/layouts/theorems-starred.inc:97
 msgid "Lemma*"
 msgstr "引理*"
 
 #: lib/layouts/foils.layout:338 lib/layouts/siamltex.layout:85
-#: lib/layouts/theorems-order.inc:16 lib/layouts/theorems-starred.inc:77
+#: lib/layouts/theorems-order.inc:16 lib/layouts/theorems-starred.inc:78
 msgid "Corollary*"
 msgstr "推论*"
 
 #: lib/layouts/foils.layout:345 lib/layouts/siamltex.layout:105
-#: lib/layouts/theorems-order.inc:28 lib/layouts/theorems-starred.inc:113
+#: lib/layouts/theorems-order.inc:28 lib/layouts/theorems-starred.inc:116
 msgid "Proposition*"
 msgstr "命题*"
 
-#: lib/layouts/foils.layout:348 lib/layouts/theorems-starred.inc:116
+#: lib/layouts/foils.layout:348 lib/layouts/theorems-starred.inc:119
 msgid "Proposition."
 msgstr "命题."
 
 #: lib/layouts/foils.layout:352 lib/layouts/siamltex.layout:134
-#: lib/layouts/theorems-order.inc:40 lib/layouts/theorems-starred.inc:167
+#: lib/layouts/theorems-order.inc:40 lib/layouts/theorems-starred.inc:173
 msgid "Definition*"
 msgstr "定义*"
 
@@ -16518,7 +16519,7 @@ msgid "Case #."
 msgstr "情形#."
 
 #: lib/layouts/llncs.layout:342 lib/layouts/svmono.layout:99
-#: lib/layouts/theorems-starred.inc:298
+#: lib/layouts/theorems-starred.inc:310
 msgid "Claim."
 msgstr "声明."
 
@@ -16671,7 +16672,7 @@ msgid "Title of acknowledgment"
 msgstr "致谢标题"
 
 #: lib/layouts/maa-monthly.layout:181 lib/layouts/theorems-order.inc:70
-#: lib/layouts/theorems-starred.inc:268
+#: lib/layouts/theorems-starred.inc:279
 msgid "Remark*"
 msgstr "备注*"
 
@@ -18668,7 +18669,7 @@ msgid "Society for Industrial and Applied Mathematics (SIAM)"
 msgstr "工业与应用数学学会 (SIAM)"
 
 #: lib/layouts/siamltex.layout:114 lib/layouts/theorems-order.inc:34
-#: lib/layouts/theorems-starred.inc:131
+#: lib/layouts/theorems-starred.inc:135
 msgid "Conjecture*"
 msgstr "猜想*"
 
@@ -19745,7 +19746,7 @@ msgstr "自定义彩色文本框类型 5"
 #: lib/layouts/theorems-ams-bytype.inc:67
 #: lib/layouts/theorems-ams-chap-bytype.inc:110 lib/layouts/theorems-ams.inc:64
 #: lib/layouts/theorems-bytype.inc:61 lib/layouts/theorems-named.module:46
-#: lib/layouts/theorems.inc:64
+#: lib/layouts/theorems-starred.inc:65 lib/layouts/theorems.inc:64
 msgid "theorem"
 msgstr "定理"
 
@@ -19765,7 +19766,8 @@ msgstr "定理"
 
 #: lib/layouts/theorems-ams-bytype.inc:88
 #: lib/layouts/theorems-ams-chap-bytype.inc:132 lib/layouts/theorems-ams.inc:86
-#: lib/layouts/theorems-bytype.inc:81 lib/layouts/theorems.inc:86
+#: lib/layouts/theorems-bytype.inc:81 lib/layouts/theorems-starred.inc:85
+#: lib/layouts/theorems.inc:86
 msgid "corollary"
 msgstr "推论"
 
@@ -19784,7 +19786,7 @@ msgstr "推论"
 #: lib/layouts/theorems-ams-bytype.inc:108
 #: lib/layouts/theorems-ams-chap-bytype.inc:153
 #: lib/layouts/theorems-ams.inc:108 lib/layouts/theorems-bytype.inc:102
-#: lib/layouts/theorems.inc:108
+#: lib/layouts/theorems-starred.inc:104 lib/layouts/theorems.inc:108
 msgid "lemma"
 msgstr "引理"
 
@@ -19805,7 +19807,7 @@ msgstr "引理"
 #: lib/layouts/theorems-ams-bytype.inc:129
 #: lib/layouts/theorems-ams-chap-bytype.inc:175
 #: lib/layouts/theorems-ams.inc:130 lib/layouts/theorems-bytype.inc:123
-#: lib/layouts/theorems.inc:131
+#: lib/layouts/theorems-starred.inc:123 lib/layouts/theorems.inc:131
 msgid "proposition"
 msgstr "命题"
 
@@ -19826,7 +19828,7 @@ msgstr "命题"
 #: lib/layouts/theorems-ams-bytype.inc:149
 #: lib/layouts/theorems-ams-chap-bytype.inc:197
 #: lib/layouts/theorems-ams.inc:151 lib/layouts/theorems-bytype.inc:143
-#: lib/layouts/theorems.inc:152
+#: lib/layouts/theorems-starred.inc:142 lib/layouts/theorems.inc:152
 msgid "conjecture"
 msgstr "猜想"
 
@@ -19854,7 +19856,7 @@ msgstr "事实\\thefact."
 #: lib/layouts/theorems-ams-bytype.inc:170
 #: lib/layouts/theorems-ams-chap-bytype.inc:218
 #: lib/layouts/theorems-ams.inc:173 lib/layouts/theorems-bytype.inc:164
-#: lib/layouts/theorems.inc:174
+#: lib/layouts/theorems-starred.inc:161 lib/layouts/theorems.inc:174
 msgid "fact"
 msgstr "事实"
 
@@ -19882,7 +19884,7 @@ msgstr "定义\\arabic{definition}."
 #: lib/layouts/theorems-ams-bytype.inc:200
 #: lib/layouts/theorems-ams-chap-bytype.inc:249
 #: lib/layouts/theorems-ams.inc:204 lib/layouts/theorems-bytype.inc:194
-#: lib/layouts/theorems.inc:205
+#: lib/layouts/theorems-starred.inc:189 lib/layouts/theorems.inc:205
 msgid "definition"
 msgstr "定义"
 
@@ -19903,7 +19905,7 @@ msgstr "示例\\theexample."
 #: lib/layouts/theorems-ams-bytype.inc:221
 #: lib/layouts/theorems-ams-chap-bytype.inc:271
 #: lib/layouts/theorems-ams.inc:225 lib/layouts/theorems-bytype.inc:215
-#: lib/layouts/theorems.inc:226
+#: lib/layouts/theorems-starred.inc:209 lib/layouts/theorems.inc:226
 msgid "example"
 msgstr "示例"
 
@@ -19924,7 +19926,7 @@ msgstr "问题\\theproblem."
 #: lib/layouts/theorems-ams-bytype.inc:240
 #: lib/layouts/theorems-ams-chap-bytype.inc:291
 #: lib/layouts/theorems-ams.inc:244 lib/layouts/theorems-bytype.inc:234
-#: lib/layouts/theorems.inc:246
+#: lib/layouts/theorems-starred.inc:227 lib/layouts/theorems.inc:246
 msgid "problem"
 msgstr "问题"
 
@@ -19952,7 +19954,7 @@ msgstr "练习\\theexercise."
 #: lib/layouts/theorems-ams-bytype.inc:263
 #: lib/layouts/theorems-ams-chap-bytype.inc:315
 #: lib/layouts/theorems-ams.inc:267 lib/layouts/theorems-bytype.inc:257
-#: lib/layouts/theorems.inc:269
+#: lib/layouts/theorems-starred.inc:247 lib/layouts/theorems.inc:269
 msgid "exercise"
 msgstr "练习"
 
@@ -19973,7 +19975,7 @@ msgstr "练习"
 #: lib/layouts/theorems-ams-bytype.inc:285
 #: lib/layouts/theorems-ams-chap-bytype.inc:338
 #: lib/layouts/theorems-ams.inc:289 lib/layouts/theorems-bytype.inc:279
-#: lib/layouts/theorems.inc:291
+#: lib/layouts/theorems-starred.inc:267 lib/layouts/theorems.inc:291
 msgid "solution"
 msgstr "解答"
 
@@ -19994,7 +19996,7 @@ msgstr "解答"
 #: lib/layouts/theorems-ams-bytype.inc:315
 #: lib/layouts/theorems-ams-chap-bytype.inc:369
 #: lib/layouts/theorems-ams.inc:320 lib/layouts/theorems-bytype.inc:309
-#: lib/layouts/theorems.inc:322
+#: lib/layouts/theorems-starred.inc:295 lib/layouts/theorems.inc:322
 msgid "remark"
 msgstr "备注"
 
@@ -20008,7 +20010,7 @@ msgstr "备注"
 #: lib/layouts/theorems-ams-bytype.inc:336
 #: lib/layouts/theorems-ams-chap-bytype.inc:391
 #: lib/layouts/theorems-ams.inc:341 lib/layouts/theorems-bytype.inc:330
-#: lib/layouts/theorems.inc:343
+#: lib/layouts/theorems-starred.inc:315 lib/layouts/theorems.inc:343
 msgid "claim"
 msgstr "声明"
 
@@ -21153,23 +21155,23 @@ msgstr "带名称定理"
 msgid "Named Theorem."
 msgstr "带名称定理."
 
-#: lib/layouts/theorems-order.inc:46 lib/layouts/theorems-starred.inc:194
+#: lib/layouts/theorems-order.inc:46 lib/layouts/theorems-starred.inc:201
 msgid "Example*"
 msgstr "示例*"
 
-#: lib/layouts/theorems-order.inc:52 lib/layouts/theorems-starred.inc:211
+#: lib/layouts/theorems-order.inc:52 lib/layouts/theorems-starred.inc:219
 msgid "Problem*"
 msgstr "问题*"
 
-#: lib/layouts/theorems-order.inc:58 lib/layouts/theorems-starred.inc:230
+#: lib/layouts/theorems-order.inc:58 lib/layouts/theorems-starred.inc:239
 msgid "Exercise*"
 msgstr "练习*"
 
-#: lib/layouts/theorems-order.inc:64 lib/layouts/theorems-starred.inc:249
+#: lib/layouts/theorems-order.inc:64 lib/layouts/theorems-starred.inc:259
 msgid "Solution*"
 msgstr "解答*"
 
-#: lib/layouts/theorems-order.inc:76 lib/layouts/theorems-starred.inc:295
+#: lib/layouts/theorems-order.inc:76 lib/layouts/theorems-starred.inc:307
 msgid "Claim*"
 msgstr "声明*"
 
@@ -21349,27 +21351,27 @@ msgstr "算法 \\thesection.\\arabic{theorem}"
 msgid "algorithms \\thesection.\\arabic{theorem}"
 msgstr "算法 \\thesection.\\arabic{theorem}"
 
-#: lib/layouts/theorems-starred.inc:134
+#: lib/layouts/theorems-starred.inc:138
 msgid "Conjecture."
 msgstr "猜想."
 
-#: lib/layouts/theorems-starred.inc:149
+#: lib/layouts/theorems-starred.inc:154
 msgid "Fact*"
 msgstr "事实*"
 
-#: lib/layouts/theorems-starred.inc:214
+#: lib/layouts/theorems-starred.inc:222
 msgid "Problem."
 msgstr "问题."
 
-#: lib/layouts/theorems-starred.inc:233
+#: lib/layouts/theorems-starred.inc:242
 msgid "Exercise."
 msgstr "练习."
 
-#: lib/layouts/theorems-starred.inc:252
+#: lib/layouts/theorems-starred.inc:262
 msgid "Solution."
 msgstr "解答."
 
-#: lib/layouts/theorems-starred.inc:271
+#: lib/layouts/theorems-starred.inc:282
 msgid "Remark."
 msgstr "备注."
 
@@ -25138,7 +25140,7 @@ msgid "Copy as Reference|R"
 msgstr "复制为引用(R)...|R"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:4994 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:869
 msgid "Cut"
 msgstr "剪切"
 
@@ -25148,8 +25150,8 @@ msgid "Copy"
 msgstr "复制"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4939
-#: src/frontends/qt/GuiToolbar.cpp:470 src/mathed/InsetMathGrid.cpp:1571
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
+#: src/frontends/qt/GuiToolbar.cpp:467 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:839
 msgid "Paste"
 msgstr "粘贴"
@@ -32612,15 +32614,15 @@ msgstr "HTML (MS Word)"
 msgid "LyXBlogger"
 msgstr "LyXBlogger"
 
-#: lib/configure.py:1286 lib/examples/Articles:0
+#: lib/configure.py:1289 lib/examples/Articles:0
 msgid "Gnuplot"
 msgstr "Gnuplot"
 
-#: lib/configure.py:1393
+#: lib/configure.py:1396
 msgid "LyX Archive (zip)"
 msgstr "LyX 压缩文档 (zip)"
 
-#: lib/configure.py:1396
+#: lib/configure.py:1399
 msgid "LyX Archive (tar.gz)"
 msgstr "LyX 压缩文档 (tar.gz)"
 
@@ -32935,55 +32937,55 @@ msgstr "未知年份"
 msgid "Bibliography entry not found!"
 msgstr "找不到参考文献条目！"
 
-#: src/Buffer.cpp:444
+#: src/Buffer.cpp:445
 msgid "Disk Error: "
 msgstr "磁盘错误: "
 
-#: src/Buffer.cpp:445
+#: src/Buffer.cpp:446
 #, c-format
 msgid ""
 "LyX could not create the temporary directory '%1$s' (Disk is full maybe?)"
 msgstr "LyX 无法创建临时目录“%1$s” (可能是磁盘已满)"
 
-#: src/Buffer.cpp:577
+#: src/Buffer.cpp:578
 msgid "LyX attempted to close a document that had unsaved changes!\n"
 msgstr "LyX 试图关闭未保存的文档！\n"
 
-#: src/Buffer.cpp:581 src/Buffer.cpp:1736
+#: src/Buffer.cpp:582 src/Buffer.cpp:1737
 msgid "Save failed! Document is lost."
 msgstr "保存文件失败! 文档丢失."
 
-#: src/Buffer.cpp:583
+#: src/Buffer.cpp:584
 msgid "Attempting to close changed document!"
 msgstr "LyX: 试图关闭修改后的文档！"
 
-#: src/Buffer.cpp:592
+#: src/Buffer.cpp:593
 #, c-format
 msgid "Could not remove the temporary directory %1$s"
 msgstr "无法删除临时目录 %1$s"
 
-#: src/Buffer.cpp:1032 src/Text.cpp:617
+#: src/Buffer.cpp:1033 src/Text.cpp:617
 #, c-format
 msgid "Unknown token: %1$s %2$s\n"
 msgstr "未知关键词:  %1$s %2$s\n"
 
-#: src/Buffer.cpp:1036 src/Buffer.cpp:1042 src/Buffer.cpp:1066
+#: src/Buffer.cpp:1037 src/Buffer.cpp:1043 src/Buffer.cpp:1067
 msgid "Document header error"
 msgstr "文档头出错"
 
-#: src/Buffer.cpp:1041
+#: src/Buffer.cpp:1042
 msgid "\\begin_header is missing"
 msgstr "\\begin_header 缺失"
 
-#: src/Buffer.cpp:1065
+#: src/Buffer.cpp:1066
 msgid "\\begin_document is missing"
 msgstr "\\begin_document 缺失"
 
-#: src/Buffer.cpp:1076 src/Buffer.cpp:3190
+#: src/Buffer.cpp:1077 src/Buffer.cpp:3191
 msgid "Changes not shown in LaTeX output"
 msgstr "改变项没有输出至 LaTeX 输出"
 
-#: src/Buffer.cpp:1077 src/Buffer.cpp:3191
+#: src/Buffer.cpp:1078 src/Buffer.cpp:3192
 msgid ""
 "Changes will not be highlighted in LaTeX output, because xcolor and ulem are "
 "not installed.\n"
@@ -32993,26 +32995,26 @@ msgstr ""
 "修订标记不会在 LaTeX 输出文档中高亮显示，原因是未安装 xcolor 和 ulem 宏包。\n"
 "请安装这两个宏包，或在 LaTeX 导言区重新定义 \\lyxadded 和 \\lyxdeleted 命令。"
 
-#: src/Buffer.cpp:1119 src/BufferParams.cpp:487 src/frontends/qt/GuiLog.cpp:257
-#: src/insets/InsetIndex.cpp:1292
+#: src/Buffer.cpp:1120 src/BufferParams.cpp:487 src/frontends/qt/GuiLog.cpp:257
+#: src/insets/InsetIndex.cpp:1296
 msgid "Index"
 msgstr "索引"
 
-#: src/Buffer.cpp:1242
+#: src/Buffer.cpp:1243
 msgid "File Not Found"
 msgstr "文件未找到"
 
-#: src/Buffer.cpp:1243
+#: src/Buffer.cpp:1244
 #, c-format
 msgid "Unable to open file `%1$s'."
 msgstr "无法打开文件 %1$s。"
 
-#: src/Buffer.cpp:1275
+#: src/Buffer.cpp:1276
 #, c-format
 msgid "%1$s ended unexpectedly, which means that it is probably corrupted."
 msgstr "%1$s 非正常结束，它可能是无效的。"
 
-#: src/Buffer.cpp:1278
+#: src/Buffer.cpp:1279
 #, c-format
 msgid ""
 "The converted version of %1$s to current LyX format ended unexpectedly, "
@@ -33020,86 +33022,86 @@ msgid ""
 "You can find the converted file at %2$s while LyX is running."
 msgstr ""
 
-#: src/Buffer.cpp:1284 src/Buffer.cpp:1355
+#: src/Buffer.cpp:1285 src/Buffer.cpp:1356
 msgid "Document format failure"
 msgstr "文档格式错误"
 
-#: src/Buffer.cpp:1356
+#: src/Buffer.cpp:1357
 #, c-format
 msgid "%1$s is not a readable LyX document."
 msgstr "%1$s 不是可读取的 LyX 文档。"
 
-#: src/Buffer.cpp:1383
+#: src/Buffer.cpp:1384
 msgid "Conversion failed"
 msgstr "转换出错"
 
-#: src/Buffer.cpp:1384
+#: src/Buffer.cpp:1385
 #, c-format
 msgid ""
 "%1$s is from a different version of LyX, but a temporary file for converting "
 "it could not be created."
 msgstr "%1$s 来自其他版本的 LyX，但无法创建转换版本用的临时文件。"
 
-#: src/Buffer.cpp:1394
+#: src/Buffer.cpp:1395
 msgid "Conversion script not found"
 msgstr "未找到转换脚本"
 
-#: src/Buffer.cpp:1395
+#: src/Buffer.cpp:1396
 #, c-format
 msgid ""
 "%1$s is from a different version of LyX, but the conversion script lyx2lyx "
 "could not be found."
 msgstr "%1$s 来自其他版本的 LyX，但转换脚本 lyx2lyx 无法找到。"
 
-#: src/Buffer.cpp:1428 src/Buffer.cpp:1435
+#: src/Buffer.cpp:1429 src/Buffer.cpp:1436
 msgid "Conversion script failed"
 msgstr "转换脚本执行出错"
 
-#: src/Buffer.cpp:1429
+#: src/Buffer.cpp:1430
 #, c-format
 msgid ""
 "%1$s is from an older version of LyX and the lyx2lyx script failed to "
 "convert it."
 msgstr "%1$s 来自较老版本的 LyX,，但 lyx2lyx 脚本无法转换。"
 
-#: src/Buffer.cpp:1436
+#: src/Buffer.cpp:1437
 #, c-format
 msgid ""
 "%1$s is from a newer version of LyX and the lyx2lyx script failed to convert "
 "it."
 msgstr "%1$s 来自较新版本的 LyX,，但 lyx2lyx 脚本无法转换。"
 
-#: src/Buffer.cpp:1515 src/Buffer.cpp:4906 src/Buffer.cpp:5015
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4938 src/Buffer.cpp:5047
 msgid "File is read-only"
 msgstr "文件只读"
 
-#: src/Buffer.cpp:1516
+#: src/Buffer.cpp:1517
 #, c-format
 msgid "The file %1$s cannot be written because it is marked as read-only."
 msgstr "文件 %1$s 是只读的，不能写入。"
 
-#: src/Buffer.cpp:1525
+#: src/Buffer.cpp:1526
 #, c-format
 msgid ""
 "Document %1$s has been externally modified. Are you sure you want to "
 "overwrite this file?"
 msgstr "文件 %1$s 已被其它程序修改，您要覆盖它吗？"
 
-#: src/Buffer.cpp:1527
+#: src/Buffer.cpp:1528
 msgid "Overwrite modified file?"
 msgstr "覆盖已修改的文件？"
 
-#: src/Buffer.cpp:1528 src/Exporter.cpp:50
+#: src/Buffer.cpp:1529 src/Exporter.cpp:50
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
 #: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
 msgid "&Overwrite"
 msgstr "覆盖(&O)"
 
-#: src/Buffer.cpp:1593
+#: src/Buffer.cpp:1594
 msgid "Backup failure"
 msgstr "备份失败"
 
-#: src/Buffer.cpp:1594
+#: src/Buffer.cpp:1595
 #, c-format
 msgid ""
 "Cannot create backup file %1$s.\n"
@@ -33108,11 +33110,11 @@ msgstr ""
 "不能创建备份文件 %1$s.\n"
 "请确定目录存在且可以写入。"
 
-#: src/Buffer.cpp:1629 src/Buffer.cpp:1640
+#: src/Buffer.cpp:1630 src/Buffer.cpp:1641
 msgid "Write failure"
 msgstr "写入失败"
 
-#: src/Buffer.cpp:1630
+#: src/Buffer.cpp:1631
 #, c-format
 msgid ""
 "The file has successfully been saved as:\n"
@@ -33129,7 +33131,7 @@ msgstr ""
 "您的原始文件已备份到:\n"
 "  %3$s"
 
-#: src/Buffer.cpp:1641
+#: src/Buffer.cpp:1642
 #, c-format
 msgid ""
 "Cannot move saved file to:\n"
@@ -33142,42 +33144,42 @@ msgstr ""
 "但该文件已保存为:\n"
 "  %2$s。"
 
-#: src/Buffer.cpp:1657
+#: src/Buffer.cpp:1658
 #, c-format
 msgid "Saving document %1$s..."
 msgstr "正在保存文件 %1$s..."
 
-#: src/Buffer.cpp:1672
+#: src/Buffer.cpp:1673
 msgid " could not write file!"
 msgstr " 文件无法写入！"
 
-#: src/Buffer.cpp:1680
+#: src/Buffer.cpp:1681
 msgid " done."
 msgstr " 完成。"
 
-#: src/Buffer.cpp:1695
+#: src/Buffer.cpp:1696
 #, c-format
 msgid "LyX: Attempting to save document %1$s\n"
 msgstr "LyX: 试图保存文档  %1$s\n"
 
-#: src/Buffer.cpp:1705 src/Buffer.cpp:1718 src/Buffer.cpp:1732
+#: src/Buffer.cpp:1706 src/Buffer.cpp:1719 src/Buffer.cpp:1733
 #, c-format
 msgid "Saved to %1$s. Phew.\n"
 msgstr "成功保存文档到 %1$s。呼……\n"
 
-#: src/Buffer.cpp:1708
+#: src/Buffer.cpp:1709
 msgid "Save failed! Trying again...\n"
 msgstr "保存失败！重试...\n"
 
-#: src/Buffer.cpp:1722
+#: src/Buffer.cpp:1723
 msgid "Save failed! Trying yet again...\n"
 msgstr "保存失败! 再次重试...\n"
 
-#: src/Buffer.cpp:1818
+#: src/Buffer.cpp:1819
 msgid "Iconv software exception Detected"
 msgstr "发现 Iconv 异常"
 
-#: src/Buffer.cpp:1819
+#: src/Buffer.cpp:1820
 #, c-format
 msgid ""
 "Please verify that the `iconv' support software is properly installed and "
@@ -33185,12 +33187,12 @@ msgid ""
 "Document>Settings>Language."
 msgstr ""
 
-#: src/Buffer.cpp:1851
+#: src/Buffer.cpp:1852
 #, c-format
 msgid "Uncodable character '%1$s' (code point %2$s)"
 msgstr "无法找到适合的 LaTeX 命令处理字符 '%1$s' (代码位置 %2$s)"
 
-#: src/Buffer.cpp:1854
+#: src/Buffer.cpp:1855
 msgid ""
 "Some characters of your document are not representable in specific verbatim "
 "contexts.\n"
@@ -33199,12 +33201,12 @@ msgstr ""
 "文档中的部分字符无法用所选编码表示。\n"
 "将文档编码更改为 utf8 可能会有所帮助。"
 
-#: src/Buffer.cpp:1859
+#: src/Buffer.cpp:1860
 #, c-format
 msgid "Could not find LaTeX command for character '%1$s' (code point %2$s)"
 msgstr "无法找到适合的 LaTeX 命令处理字符 '%1$s' (code point %2$s)。"
 
-#: src/Buffer.cpp:1862
+#: src/Buffer.cpp:1863
 msgid ""
 "Some characters of your document are probably not representable in the "
 "chosen encoding.\n"
@@ -33213,19 +33215,19 @@ msgstr ""
 "部分字符可能无法用所选编码表示。\n"
 "您可以尝试把文档编码转为 utf8。"
 
-#: src/Buffer.cpp:1870
+#: src/Buffer.cpp:1871
 msgid "iconv conversion failed"
 msgstr "iconv 转换出错"
 
-#: src/Buffer.cpp:1875
+#: src/Buffer.cpp:1876
 msgid "conversion failed"
 msgstr "转换出错"
 
-#: src/Buffer.cpp:1990 src/insets/InsetGraphics.cpp:920
+#: src/Buffer.cpp:1991 src/insets/InsetGraphics.cpp:920
 msgid "Uncodable character in file path"
 msgstr "文件路径中存在非法字符"
 
-#: src/Buffer.cpp:1992
+#: src/Buffer.cpp:1993
 #, c-format
 msgid ""
 "The path of your document\n"
@@ -33246,31 +33248,31 @@ msgstr ""
 "\n"
 "请选择合适的编码 (如 utf8) 或更改文件路径。"
 
-#: src/Buffer.cpp:2083
+#: src/Buffer.cpp:2084
 #, c-format
 msgid "The languages %1$s are only supported by Babel."
 msgstr "“%1$s”只有 Babel 支持。"
 
-#: src/Buffer.cpp:2084
+#: src/Buffer.cpp:2085
 #, c-format
 msgid "The language %1$s is only supported by Babel."
 msgstr "“%1$s”只有 Babel 支持。"
 
-#: src/Buffer.cpp:2094
+#: src/Buffer.cpp:2095
 #, c-format
 msgid "The languages %1$s are only supported by Polyglossia."
 msgstr "“%1$s”只有 Polyglossia 支持。"
 
-#: src/Buffer.cpp:2095
+#: src/Buffer.cpp:2096
 #, c-format
 msgid "The language %1$s is only supported by Polyglossia."
 msgstr "“%1$s”只有 Polyglossia 支持。"
 
-#: src/Buffer.cpp:2101
+#: src/Buffer.cpp:2102
 msgid "Incompatible Languages!"
 msgstr "语言不兼容！"
 
-#: src/Buffer.cpp:2103
+#: src/Buffer.cpp:2104
 #, c-format
 msgid ""
 "You cannot use the following languages together in one LaTeX document "
@@ -33280,82 +33282,82 @@ msgstr ""
 "您不能在一个 LaTeX 文档中使用下列发生冲突的语言包:\n"
 "%1$s%2$s"
 
-#: src/Buffer.cpp:2424
+#: src/Buffer.cpp:2425
 msgid "Running chktex..."
 msgstr "执行 chktex..."
 
-#: src/Buffer.cpp:2443
+#: src/Buffer.cpp:2444
 msgid "chktex failure"
 msgstr "chktex 执行出错"
 
-#: src/Buffer.cpp:2444
+#: src/Buffer.cpp:2445
 msgid "Could not run chktex successfully."
 msgstr "无法正确执行 chktex。"
 
-#: src/Buffer.cpp:2868
+#: src/Buffer.cpp:2869
 #, c-format
 msgid "Don't know how to export to format: %1$s"
 msgstr "不知道如何导出此格式: %1$s"
 
-#: src/Buffer.cpp:2947
+#: src/Buffer.cpp:2948
 msgid "Branch state changes in master document"
 msgstr "主文档分支状态改变"
 
-#: src/Buffer.cpp:2948
+#: src/Buffer.cpp:2949
 #, c-format
 msgid ""
 "The state of the branch '%1$s' was changed in the master file. Please make "
 "sure to save the master."
 msgstr "分支“%1$s”的状态在主文件里已修改。请务必保存主文档。"
 
-#: src/Buffer.cpp:3017
+#: src/Buffer.cpp:3018
 #, c-format
 msgid "Error exporting to format: %1$s."
 msgstr "导出此格式错误: %1$s."
 
-#: src/Buffer.cpp:3026
+#: src/Buffer.cpp:3027
 msgid "Error generating literate programming code."
 msgstr "不能生成文字化编程码。"
 
-#: src/Buffer.cpp:3115
+#: src/Buffer.cpp:3116
 #, c-format
 msgid "Branch \"%1$s\" already exists."
 msgstr "分支“%1$s”已存在。"
 
-#: src/Buffer.cpp:3172
+#: src/Buffer.cpp:3173
 msgid "Error viewing the output file."
 msgstr "查看输出文件出错。"
 
-#: src/Buffer.cpp:3537 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3114
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
 msgstr "无效文件名"
 
-#: src/Buffer.cpp:3538 src/insets/ExternalSupport.cpp:401
+#: src/Buffer.cpp:3539 src/insets/ExternalSupport.cpp:401
 #: src/insets/InsetGraphics.cpp:695 src/insets/InsetInclude.cpp:609
 msgid ""
 "The following filename will cause troubles when running the exported file "
 "through LaTeX: "
 msgstr "以下文件名可能导致导出 LaTeX 时错误: "
 
-#: src/Buffer.cpp:3543 src/insets/ExternalSupport.cpp:406
+#: src/Buffer.cpp:3544 src/insets/ExternalSupport.cpp:406
 #: src/insets/InsetGraphics.cpp:702 src/insets/InsetInclude.cpp:613
 msgid "Problematic filename for DVI"
 msgstr "对 DVI 而言有问题的文件名"
 
-#: src/Buffer.cpp:3544 src/insets/ExternalSupport.cpp:407
+#: src/Buffer.cpp:3545 src/insets/ExternalSupport.cpp:407
 #: src/insets/InsetGraphics.cpp:703 src/insets/InsetInclude.cpp:614
 msgid ""
 "The following filename can cause troubles when running the exported file "
 "through LaTeX and opening the resulting DVI: "
 msgstr "以下文件名可能导致导出 LaTeX 并打开 DVI 文件时错误: "
 
-#: src/Buffer.cpp:3583 src/insets/InsetBibtex.cpp:349
+#: src/Buffer.cpp:3584 src/insets/InsetBibtex.cpp:349
 msgid "Export Warning!"
 msgstr "导出警告!"
 
-#: src/Buffer.cpp:3584
+#: src/Buffer.cpp:3585
 msgid ""
 "There are spaces in the paths to your BibTeX databases.\n"
 "BibTeX will be unable to find them."
@@ -33363,55 +33365,55 @@ msgstr ""
 "您的 BibTeX 数据库文件名中有空格.\n"
 "BibTeX 将不能找到此文件."
 
-#: src/Buffer.cpp:4261
+#: src/Buffer.cpp:4293
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "预览段落 %1$d 的源代码"
 
-#: src/Buffer.cpp:4266
+#: src/Buffer.cpp:4298
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "预览段落  %1$s 至  %2$s 段落之源代码"
 
-#: src/Buffer.cpp:4324
+#: src/Buffer.cpp:4356
 msgid "Preview source code"
 msgstr "预览源文件"
 
-#: src/Buffer.cpp:4326
+#: src/Buffer.cpp:4358
 msgid "Preview preamble"
 msgstr "预览导言区"
 
-#: src/Buffer.cpp:4328
+#: src/Buffer.cpp:4360
 msgid "Preview body"
 msgstr "预览正文"
 
-#: src/Buffer.cpp:4344
+#: src/Buffer.cpp:4376
 msgid "Plain text does not have a preamble."
 msgstr "纯文本没有导言区。"
 
-#: src/Buffer.cpp:4488
+#: src/Buffer.cpp:4520
 msgid "Autosaving current document..."
 msgstr "自动保存当前文档..."
 
-#: src/Buffer.cpp:4618
+#: src/Buffer.cpp:4650
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "无导出格式 %1$s 的信息."
 
-#: src/Buffer.cpp:4622
+#: src/Buffer.cpp:4654
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr "提示：使用非TeX字体或将输入编码设置为“%1$s”"
 
-#: src/Buffer.cpp:4624
+#: src/Buffer.cpp:4656
 msgid "Couldn't export file"
 msgstr "无法导出文件"
 
-#: src/Buffer.cpp:4692 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4724 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "文件名出错"
 
-#: src/Buffer.cpp:4693
+#: src/Buffer.cpp:4725
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -33420,21 +33422,21 @@ msgid ""
 "save the file to a directory whose name does not contain spaces."
 msgstr ""
 
-#: src/Buffer.cpp:4783 src/Buffer.cpp:4813 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4815 src/Buffer.cpp:4845 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "文档导出已取消。"
 
-#: src/Buffer.cpp:4816
+#: src/Buffer.cpp:4848
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "文档 %1$s 导出为 `%2$s'"
 
-#: src/Buffer.cpp:4823
+#: src/Buffer.cpp:4855
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "文档导出为 %1$s"
 
-#: src/Buffer.cpp:4892
+#: src/Buffer.cpp:4924
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -33445,23 +33447,23 @@ msgstr ""
 "\n"
 "使用此紧急版本吧?"
 
-#: src/Buffer.cpp:4895
+#: src/Buffer.cpp:4927
 msgid "Load emergency save?"
 msgstr "读入紧急保存的版本吗？"
 
-#: src/Buffer.cpp:4896
+#: src/Buffer.cpp:4928
 msgid "&Recover"
 msgstr "恢复(&R)"
 
-#: src/Buffer.cpp:4896
+#: src/Buffer.cpp:4928
 msgid "&Load Original"
 msgstr "读取原版本(&L)"
 
-#: src/Buffer.cpp:4896
+#: src/Buffer.cpp:4928
 msgid "&Only show difference"
 msgstr "仅显示差异(&O)"
 
-#: src/Buffer.cpp:4907
+#: src/Buffer.cpp:4939
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -33470,15 +33472,15 @@ msgstr ""
 "已加载紧急备份文件。但原始文件“%1$s”是只读的。请保证将该文件另存为不同的文"
 "件。"
 
-#: src/Buffer.cpp:4914
+#: src/Buffer.cpp:4946
 msgid "Document was successfully recovered."
 msgstr "文档已被成功修复。"
 
-#: src/Buffer.cpp:4916
+#: src/Buffer.cpp:4948
 msgid "Document was NOT successfully recovered."
 msgstr "文档 未 被成功修复。"
 
-#: src/Buffer.cpp:4917
+#: src/Buffer.cpp:4949
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -33487,31 +33489,31 @@ msgstr ""
 "现在删除紧急保存的文件吗？\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4921 src/Buffer.cpp:4933
+#: src/Buffer.cpp:4953 src/Buffer.cpp:4965
 msgid "Delete emergency file?"
 msgstr "删除紧急保存的文件吗？"
 
-#: src/Buffer.cpp:4922 src/Buffer.cpp:4935
+#: src/Buffer.cpp:4954 src/Buffer.cpp:4967
 msgid "&Keep"
 msgstr "保留(&K)"
 
-#: src/Buffer.cpp:4926
+#: src/Buffer.cpp:4958
 msgid "Emergency file deleted"
 msgstr "紧急保存的文件已删除"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4959
 msgid "Do not forget to save your file now!"
 msgstr "别忘了现在保存你的文件！"
 
-#: src/Buffer.cpp:4934
+#: src/Buffer.cpp:4966
 msgid "Remove emergency file now?"
 msgstr "现在删除紧急保存的文件吗？"
 
-#: src/Buffer.cpp:4957
+#: src/Buffer.cpp:4989
 msgid "Can't rename emergency file!"
 msgstr "无法重命名紧急文件！"
 
-#: src/Buffer.cpp:4958
+#: src/Buffer.cpp:4990
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -33520,11 +33522,11 @@ msgstr ""
 "LyX未能重命名应急文件。您应手动进行重命名。否则，您下次尝试加载此文件时将再次"
 "被询问，并可能会覆盖您自己的工作。"
 
-#: src/Buffer.cpp:4963
+#: src/Buffer.cpp:4995
 msgid "Emergency File Renamed"
 msgstr "紧急文件已重命名"
 
-#: src/Buffer.cpp:4964
+#: src/Buffer.cpp:4996
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -33533,7 +33535,7 @@ msgstr ""
 "紧急文件重命名为：\n"
 "%1$s"
 
-#: src/Buffer.cpp:5003
+#: src/Buffer.cpp:5035
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -33544,19 +33546,19 @@ msgstr ""
 "\n"
 "读取备份版本?"
 
-#: src/Buffer.cpp:5005
+#: src/Buffer.cpp:5037
 msgid "Load backup?"
 msgstr "读取备份版本?"
 
-#: src/Buffer.cpp:5006
+#: src/Buffer.cpp:5038
 msgid "&Load backup"
 msgstr "读取备份(&L)"
 
-#: src/Buffer.cpp:5006
+#: src/Buffer.cpp:5038
 msgid "Load &original"
 msgstr "读取原版本(&O)"
 
-#: src/Buffer.cpp:5016
+#: src/Buffer.cpp:5048
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -33564,25 +33566,25 @@ msgid ""
 msgstr ""
 "已加载备份文件。但原始文件“%1$s”是只读的。请保证将该文件另存为不同的文件。"
 
-#: src/Buffer.cpp:5408
+#: src/Buffer.cpp:5440
 msgid "Senseless!!! "
 msgstr "无意义!!! "
 
-#: src/Buffer.cpp:5632
+#: src/Buffer.cpp:5664
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "文档 %1$s 已重新加载。"
 
-#: src/Buffer.cpp:5635
+#: src/Buffer.cpp:5667
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "无法重新加载文档 %1$s。"
 
-#: src/Buffer.cpp:5808
+#: src/Buffer.cpp:5840
 msgid "File deleted from disk"
 msgstr "从磁盘删除的文件"
 
-#: src/Buffer.cpp:5809
+#: src/Buffer.cpp:5841
 #, c-format
 msgid ""
 "The file\n"
@@ -33690,7 +33692,7 @@ msgstr "未知文档类"
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
 #: src/insets/InsetListings.cpp:299 src/insets/InsetListings.cpp:307
-#: src/insets/InsetListings.cpp:332 src/mathed/InsetMathMacro.cpp:1173
+#: src/insets/InsetListings.cpp:332 src/mathed/InsetMathMacro.cpp:1168
 #: src/mathed/MathExtern.cpp:1605 src/mathed/MathExtern.cpp:1679
 msgid "LyX Warning: "
 msgstr "LyX 警告: "
@@ -33700,7 +33702,7 @@ msgstr "LyX 警告: "
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
-#: src/mathed/InsetMathMacro.cpp:1174 src/mathed/MathExtern.cpp:1606
+#: src/mathed/InsetMathMacro.cpp:1169 src/mathed/MathExtern.cpp:1606
 #: src/mathed/MathExtern.cpp:1680
 msgid "uncodable character"
 msgstr "无法编码的字符"
@@ -34591,7 +34593,7 @@ msgstr ""
 msgid "Security Warning"
 msgstr "安全警告"
 
-#: src/Converter.cpp:345 src/LaTeX.cpp:945
+#: src/Converter.cpp:345
 #, fuzzy, c-format
 msgid ""
 "<p>The following LaTeX backend has been requested to allow execution of "
@@ -34630,7 +34632,7 @@ msgstr ""
 "首选项 &#x25b9; 文件处理 &#x25b9; 转换器</i> 并取消选中： <i>安全 &#x25b9; 禁"
 "止使用需要验证的转换器</i>。)"
 
-#: src/Converter.cpp:373 src/LaTeX.cpp:943
+#: src/Converter.cpp:373
 msgid "A LaTeX backend requires your authorization"
 msgstr "一个 LaTeX 后端需要您许可"
 
@@ -34638,7 +34640,7 @@ msgstr "一个 LaTeX 后端需要您许可"
 msgid "An external converter requires your authorization"
 msgstr "一个外部转换器需要您许可"
 
-#: src/Converter.cpp:377 src/LaTeX.cpp:952
+#: src/Converter.cpp:377
 msgid ""
 "<p>Should LaTeX backends be allowed to run external programs?</p><p><b>Allow "
 "them only if you trust the origin/sender of the LyX document!</b></p>"
@@ -35176,23 +35178,49 @@ msgstr ""
 msgid "Running Nomenclature Processor."
 msgstr "正在运行术语处理。"
 
-#: src/LaTeX.cpp:1348
+#: src/LaTeX.cpp:943
+#, fuzzy
+msgid "A bibliography or index processor requires your authorization"
+msgstr "一个外部转换器需要您许可"
+
+#: src/LaTeX.cpp:945
+#, fuzzy, c-format
+msgid ""
+"<p>The following bibliography or index processor has been requested to run "
+"as an external program:</p><center><p>%1$s</p></center><p>Such processors "
+"can execute arbitrary commands on your system, including dangerous ones, if "
+"instructed to do so by a maliciously crafted LyX document.</p>"
+msgstr ""
+"<p>以下 LaTeX 后端被要求允许执行外部程序：</p><center><p><tt>%1$s</tt></p></"
+"center><p>外部程序可以在您的机器上任意运行，恶意代码也不例外，只要它被包含在"
+"精心设计的 LyX 文档里即可。</p>"
+
+#: src/LaTeX.cpp:952
+#, fuzzy
+msgid ""
+"<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
+"trust the origin/sender of the LyX document!</b></p>"
+msgstr ""
+"<p>您要允许 LaTeX 后端执行外部程序吗？</p><p><b>只有当您信任该 LyX 文档的作者"
+"或发送该文档的人时才能允许！</b></p>"
+
+#: src/LaTeX.cpp:1355
 msgid "(NOTE: The erroneous command is in the preamble)"
 msgstr "(注意: 出错的命令在导言区)"
 
-#: src/LaTeX.cpp:1840 src/LaTeX.cpp:1846 src/LaTeX.cpp:1855
+#: src/LaTeX.cpp:1851 src/LaTeX.cpp:1857 src/LaTeX.cpp:1866
 msgid "BibTeX error: "
 msgstr "BibTeX 出错: "
 
-#: src/LaTeX.cpp:1862
+#: src/LaTeX.cpp:1873
 msgid "Biber error: "
 msgstr "Biber 错误: "
 
-#: src/LaTeX.cpp:1891
+#: src/LaTeX.cpp:1902
 msgid "Makeindex error: "
 msgstr "Makeindex 错误: "
 
-#: src/LaTeX.cpp:1900
+#: src/LaTeX.cpp:1911
 msgid "Xindy error: "
 msgstr "Xindy 错误: "
 
@@ -36189,83 +36217,83 @@ msgstr ", 章: 0x"
 msgid ", Boundary: "
 msgstr ", 边界: "
 
-#: src/Text.cpp:2847
+#: src/Text.cpp:2854
 msgid "No font change defined."
 msgstr "未修改字体。"
 
-#: src/Text.cpp:3524
+#: src/Text.cpp:3531
 msgid "Math editor mode"
 msgstr "数学编辑模式"
 
-#: src/Text.cpp:3526
+#: src/Text.cpp:3533
 msgid "No valid math formula"
 msgstr "非法数学公式"
 
-#: src/Text.cpp:3534 src/mathed/InsetMathNest.cpp:1350
+#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1350
 msgid "Already in regular expression mode"
 msgstr "已经在正则表达式模式下"
 
-#: src/Text.cpp:3547
+#: src/Text.cpp:3554
 msgid "Regexp editor mode"
 msgstr "正则表达式编辑模式"
 
-#: src/Text.cpp:3961
+#: src/Text.cpp:3968
 msgid "Action flattens document structure"
 msgstr "该操作将损坏文档结构"
 
-#: src/Text.cpp:3962
+#: src/Text.cpp:3969
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
 "heading level. Continue still?"
 msgstr ""
 
-#: src/Text.cpp:3967
+#: src/Text.cpp:3974
 msgid "&Yes, continue nonetheless"
 msgstr "是的，继续"
 
-#: src/Text.cpp:3968
+#: src/Text.cpp:3975
 msgid "&No, quit operation"
 msgstr "不，退出操作"
 
-#: src/Text.cpp:5028
+#: src/Text.cpp:5035
 msgid "Layout "
 msgstr "显示布局 "
 
-#: src/Text.cpp:5029 src/Text.cpp:5590
+#: src/Text.cpp:5036 src/Text.cpp:5597
 msgid " not known"
 msgstr " 未知"
 
-#: src/Text.cpp:5589
+#: src/Text.cpp:5596
 msgid "Table Style "
 msgstr "表格样式"
 
-#: src/Text.cpp:5799 src/frontends/qt/GuiApplication.cpp:1896
+#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1896
 msgid "Missing argument"
 msgstr "缺失参数"
 
-#: src/Text.cpp:5966
+#: src/Text.cpp:5973
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr "无效参数（数量超过堆栈大小）！"
 
-#: src/Text.cpp:5970
+#: src/Text.cpp:5977
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr "无效参数（必须是非负数）！"
 
-#: src/Text.cpp:5975 src/Text.cpp:5989
+#: src/Text.cpp:5982 src/Text.cpp:5996
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr "应用的文本属性：%1$s"
 
-#: src/Text.cpp:5991
+#: src/Text.cpp:5998
 msgid "Invalid argument of textstyle-update"
 msgstr "字体样式更新参数无效"
 
-#: src/Text.cpp:6148
+#: src/Text.cpp:6155
 msgid "Path to thesaurus directory not set!"
 msgstr "未设置同义词词典目录！"
 
-#: src/Text.cpp:6149
+#: src/Text.cpp:6156
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -36275,7 +36303,7 @@ msgstr ""
 "未指定同义词词典目录。同义词词典不可用。\n"
 "请参考用户手册 6.15.1 节来设置。"
 
-#: src/Text.cpp:6275 src/Text.cpp:6286
+#: src/Text.cpp:6282 src/Text.cpp:6293
 msgid "Paragraph layout set"
 msgstr "段落布局"
 
@@ -36413,8 +36441,8 @@ msgstr "读取引用引擎 %1$s 错误\n"
 msgid "MISSING: "
 msgstr "缺少："
 
-#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1030
-#: src/insets/InsetIndex.cpp:1065
+#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1031
+#: src/insets/InsetIndex.cpp:1066
 msgid "unknown type!"
 msgstr "未知类型！"
 
@@ -36423,7 +36451,7 @@ msgstr "未知类型！"
 msgid "Index Entries (%1$s)"
 msgstr "索引项 (%1$s)"
 
-#: src/TocBackend.cpp:292 src/frontends/qt/GuiRef.cpp:559
+#: src/TocBackend.cpp:292 src/frontends/qt/GuiRef.cpp:562
 #: src/insets/InsetTOC.cpp:75
 msgid "Table of Contents"
 msgstr "目录"
@@ -36456,7 +36484,7 @@ msgstr "子文档"
 msgid "Graphics[[listof]]"
 msgstr "图像[[listof]]"
 
-#: src/TocBackend.cpp:301 src/frontends/qt/GuiRef.cpp:570
+#: src/TocBackend.cpp:301 src/frontends/qt/GuiRef.cpp:573
 msgid "Equations"
 msgstr "公式"
 
@@ -39822,11 +39850,11 @@ msgstr "设置"
 msgid "Cross-reference"
 msgstr "交叉引用"
 
-#: src/frontends/qt/GuiRef.cpp:68 src/frontends/qt/GuiRef.cpp:993
+#: src/frontends/qt/GuiRef.cpp:68 src/frontends/qt/GuiRef.cpp:996
 msgid "All available labels"
 msgstr "所有可用标签"
 
-#: src/frontends/qt/GuiRef.cpp:69 src/frontends/qt/GuiRef.cpp:994
+#: src/frontends/qt/GuiRef.cpp:69 src/frontends/qt/GuiRef.cpp:997
 msgid "Enter string to filter the list of available labels"
 msgstr "输入字符串来过滤标签列表"
 
@@ -39854,19 +39882,19 @@ msgstr "范围（1 至 2）"
 msgid "Update the label list"
 msgstr "更新标签列表"
 
-#: src/frontends/qt/GuiRef.cpp:241
+#: src/frontends/qt/GuiRef.cpp:244
 msgid "Unsupported setting!"
 msgstr "不支持的设置！"
 
-#: src/frontends/qt/GuiRef.cpp:242
+#: src/frontends/qt/GuiRef.cpp:245
 msgid "The reference type you selected allows for maximally two target labels."
 msgstr ""
 
-#: src/frontends/qt/GuiRef.cpp:462
+#: src/frontends/qt/GuiRef.cpp:465
 msgid "Label creation error!"
 msgstr "标签创建失败！"
 
-#: src/frontends/qt/GuiRef.cpp:463
+#: src/frontends/qt/GuiRef.cpp:466
 msgid ""
 "Could not auto-generate label for this target.\n"
 "Please insert a label manually."
@@ -39874,39 +39902,39 @@ msgstr ""
 "无法为该目标自动生成标签。\n"
 "请手动插入标签。"
 
-#: src/frontends/qt/GuiRef.cpp:557
+#: src/frontends/qt/GuiRef.cpp:560
 msgid "Existing Labels"
 msgstr "已有标签"
 
-#: src/frontends/qt/GuiRef.cpp:594
+#: src/frontends/qt/GuiRef.cpp:597
 msgid "page <page>"
 msgstr "<page>页"
 
-#: src/frontends/qt/GuiRef.cpp:706
+#: src/frontends/qt/GuiRef.cpp:709
 msgid "&Go Back"
 msgstr "返回 (&G)"
 
-#: src/frontends/qt/GuiRef.cpp:707
+#: src/frontends/qt/GuiRef.cpp:710
 msgid "Jump back to the original cursor location"
 msgstr "切换回原本的光标位置"
 
-#: src/frontends/qt/GuiRef.cpp:797 src/frontends/qt/GuiRef.cpp:818
+#: src/frontends/qt/GuiRef.cpp:800 src/frontends/qt/GuiRef.cpp:821
 msgid "<No prefix>"
 msgstr "<没有前缀>"
 
-#: src/frontends/qt/GuiRef.cpp:998
+#: src/frontends/qt/GuiRef.cpp:1001
 msgid "Available &Targets:"
 msgstr "可用目标项："
 
-#: src/frontends/qt/GuiRef.cpp:999
+#: src/frontends/qt/GuiRef.cpp:1002
 msgid "All available targets"
 msgstr "所有可用目标"
 
-#: src/frontends/qt/GuiRef.cpp:1000
+#: src/frontends/qt/GuiRef.cpp:1003
 msgid "Enter string to filter the list of available targets"
 msgstr "输入字符串以筛选可用目标列表"
 
-#: src/frontends/qt/GuiRef.cpp:1096
+#: src/frontends/qt/GuiRef.cpp:1184
 msgid "Unknown[[ref target]]"
 msgstr "未知[[ref target]]"
 
@@ -40328,46 +40356,46 @@ msgstr "没有可用于此语言的词库！"
 msgid "Outline"
 msgstr "目录"
 
-#: src/frontends/qt/GuiToolbar.cpp:451
+#: src/frontends/qt/GuiToolbar.cpp:448
 msgid "&Reset to default (keep language)"
 msgstr "重置为默认值（保留语言） (&R)"
 
-#: src/frontends/qt/GuiToolbar.cpp:452
+#: src/frontends/qt/GuiToolbar.cpp:449
 msgid "Reset all font settings to their defaults but keep language settings"
 msgstr "将所有字体设置重置为默认值，但保留语言设置"
 
-#: src/frontends/qt/GuiToolbar.cpp:457
+#: src/frontends/qt/GuiToolbar.cpp:454
 msgid "Reset to default (including &language)"
 msgstr "重置为默认值（包括语言(&L)）"
 
-#: src/frontends/qt/GuiToolbar.cpp:458
+#: src/frontends/qt/GuiToolbar.cpp:455
 msgid "Reset all font settings and the language to their defaults"
 msgstr "将所有字体设置和语言重置为默认值"
 
-#: src/frontends/qt/GuiToolbar.cpp:671
+#: src/frontends/qt/GuiToolbar.cpp:670
 msgid "auto"
 msgstr "自动"
 
-#: src/frontends/qt/GuiToolbar.cpp:673
+#: src/frontends/qt/GuiToolbar.cpp:672
 #, c-format
 msgid "Toolbar \"%1$s\" does not support state \"auto\""
 msgstr "工具栏 \"%1$s\" 不支持“自动”状态"
 
-#: src/frontends/qt/GuiToolbar.cpp:680 src/insets/InsetBranch.cpp:81
+#: src/frontends/qt/GuiToolbar.cpp:679 src/insets/InsetBranch.cpp:81
 #: src/insets/InsetBranch.cpp:84
 msgid "off"
 msgstr "关闭"
 
-#: src/frontends/qt/GuiToolbar.cpp:687 src/frontends/qt/GuiToolbar.cpp:727
+#: src/frontends/qt/GuiToolbar.cpp:686 src/frontends/qt/GuiToolbar.cpp:726
 #, c-format
 msgid "Toolbar \"%1$s\" state set to %2$s"
 msgstr "工具栏 \"%1$s\" 状态设置为 %2$s"
 
-#: src/frontends/qt/GuiToolbar.cpp:724
+#: src/frontends/qt/GuiToolbar.cpp:723
 msgid "movable"
 msgstr "可移动"
 
-#: src/frontends/qt/GuiToolbar.cpp:726
+#: src/frontends/qt/GuiToolbar.cpp:725
 msgid "immovable"
 msgstr "不可移动"
 
@@ -41074,51 +41102,51 @@ msgstr "代码预览"
 msgid "%1[[preview format name]] Preview"
 msgstr "%1 预览"
 
-#: src/frontends/qt/GuiWorkArea.cpp:1511
+#: src/frontends/qt/GuiWorkArea.cpp:1512
 msgid "Close File"
 msgstr "关闭文件"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2161
+#: src/frontends/qt/GuiWorkArea.cpp:2162
 msgid "%1 (read only)"
 msgstr "%1 (只读)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2169
+#: src/frontends/qt/GuiWorkArea.cpp:2170
 msgid "%1 (modified externally)"
 msgstr "%1 (已在外部修改)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2191
+#: src/frontends/qt/GuiWorkArea.cpp:2192
 msgid "&Hide Tab"
 msgstr "隐藏选项卡(&H)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2196
+#: src/frontends/qt/GuiWorkArea.cpp:2197
 msgid "&Close Tab"
 msgstr "关闭选项卡(&C)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2200
+#: src/frontends/qt/GuiWorkArea.cpp:2201
 msgid "Close &Other Tabs"
 msgstr "关闭其他标签页(&O)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2202
+#: src/frontends/qt/GuiWorkArea.cpp:2203
 msgid "Close Tabs to the &Right"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2204
+#: src/frontends/qt/GuiWorkArea.cpp:2205
 msgid "Close Tabs to the &Left"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2209
+#: src/frontends/qt/GuiWorkArea.cpp:2210
 msgid "Move Tab to &Start"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2212
 msgid "Move Tab to &End"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2216
+#: src/frontends/qt/GuiWorkArea.cpp:2217
 msgid "Open Enclosing &Directory"
 msgstr "打开所在目录(&D)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2261
+#: src/frontends/qt/GuiWorkArea.cpp:2262
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>文件 %1 在磁盘上被改变。</b>"
 
@@ -41708,7 +41736,7 @@ msgid "active"
 msgstr "活动"
 
 #: src/insets/InsetBranch.cpp:72 src/insets/InsetBranch.cpp:74
-#: src/insets/InsetIndex.cpp:1300
+#: src/insets/InsetIndex.cpp:1304
 msgid "non-active"
 msgstr "非活动"
 
@@ -42229,35 +42257,35 @@ msgstr ""
 msgid "Empty index subentry!"
 msgstr "空的索引子项！"
 
-#: src/insets/InsetIndex.cpp:1023
+#: src/insets/InsetIndex.cpp:1024
 msgid "Index Entry"
 msgstr "索引项"
 
-#: src/insets/InsetIndex.cpp:1040
+#: src/insets/InsetIndex.cpp:1041
 msgid "Pagination format:"
 msgstr "分页格式："
 
-#: src/insets/InsetIndex.cpp:1042
+#: src/insets/InsetIndex.cpp:1043
 msgid "bold"
 msgstr "粗体"
 
-#: src/insets/InsetIndex.cpp:1044
+#: src/insets/InsetIndex.cpp:1045
 msgid "italic"
 msgstr "斜体"
 
-#: src/insets/InsetIndex.cpp:1046
+#: src/insets/InsetIndex.cpp:1047
 msgid "emphasized"
 msgstr "强调"
 
-#: src/insets/InsetIndex.cpp:1297
+#: src/insets/InsetIndex.cpp:1301
 msgid "Unknown index type!"
 msgstr "未知的索引类型！"
 
-#: src/insets/InsetIndex.cpp:1298
+#: src/insets/InsetIndex.cpp:1302
 msgid "All indexes"
 msgstr "所有索引"
 
-#: src/insets/InsetIndex.cpp:1302
+#: src/insets/InsetIndex.cpp:1306
 msgid "subindex"
 msgstr "子索引"
 
@@ -43398,11 +43426,11 @@ msgstr "无法改变行数至 '%1$s'"
 msgid "Can't change number of columns in '%1$s'"
 msgstr "无法改变列数至 '%1$s'"
 
-#: src/mathed/InsetMathMacro.cpp:1198
+#: src/mathed/InsetMathMacro.cpp:1193
 msgid "Uncodable characters in math macro"
 msgstr "数学宏中的无法解码字符"
 
-#: src/mathed/InsetMathMacro.cpp:1199
+#: src/mathed/InsetMathMacro.cpp:1194
 #, c-format
 msgid ""
 "The macro name '%1$s' contains a character\n"
@@ -43412,7 +43440,7 @@ msgstr ""
 "宏名称“%1$s”包含一个在当前编码（%2$s）中无法解码的字符。\n"
 "请修复此宏。"
 
-#: src/mathed/InsetMathMacro.cpp:1356 src/mathed/InsetMathMacro.cpp:1362
+#: src/mathed/InsetMathMacro.cpp:1351 src/mathed/InsetMathMacro.cpp:1357
 #, c-format
 msgid "Macro: %1$s"
 msgstr "宏: %1$s"
