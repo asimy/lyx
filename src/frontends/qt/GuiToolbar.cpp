@@ -511,7 +511,7 @@ void DynamicMenuButton::loadFlexInsets()
 			d->text_class_->insetLayouts();
 	for (auto const & iit : inset_layouts) {
 		InsetLayout const & il = iit.second;
-		if (il.lyxtype() != ftype)
+		if (il.lyxtype() != ftype || !il.obsoleted_by().empty())
 			continue;
 		docstring const name = iit.first;
 		QString const loc_item = toqstr(translateIfPossible(
