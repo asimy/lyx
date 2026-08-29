@@ -31,7 +31,7 @@ namespace frontend {
 Action::Action(FuncRequest func, QIcon const & ltr_icon, QString const & text,
                QString const & tooltip, QObject * parent,
                QIcon const & rtl_icon)
-	: Action(make_shared<FuncRequest>(move(func)), ltr_icon, text, tooltip,
+	: Action(make_shared<FuncRequest>(std::move(func)), ltr_icon, text, tooltip,
 	         parent, rtl_icon)
 {}
 
