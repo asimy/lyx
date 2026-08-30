@@ -291,9 +291,10 @@ def has_token(lines, token, directory=""):
             fn = os.path.join(directory, fn)
         if fn.endswith(".lyx") and os.path.isfile(fn):
             with open(fn) as f:
-                for line in f:
-                    if line.startswith(token):
-                        return True
+                clines = [line.rstrip() for line in f]
+                cdir = os.path.dirname(fn)
+                if has_token(clines, token, cdir):
+                    return True
         i += 1
         
     return False
