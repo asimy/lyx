@@ -2026,7 +2026,7 @@ lyxcode_local_layout = [
 	"	DocBookTagType        paragraph",
 	"	DocBookAttr           language='lyx'",
     "End",
-    "### End of insertion by lyx2lyx (legacy LyX-Code) ###" "",
+    "### End of insertion by lyx2lyx (legacy LyX-Code) ###"
 ]
 
 
@@ -2039,10 +2039,6 @@ def convert_lyxcode(document):
 
 def revert_lyxcode(document):
     """Revert LyX-Code local layout"""
-
-    i = find_token(document.body, "\\begin_layout LyX-Code", 0)
-    if i == -1:
-        return
 
     document.del_local_layout(lyxcode_local_layout)
 
