@@ -1129,9 +1129,11 @@ void InsetText::checkIntitleContext(ParIterator const & it)
 
 void InsetText::updateBuffer(ParIterator const & it, UpdateType utype, bool const deleted)
 {
+	LATTEST(it.nextInset() == this);
+	// Descend into this inset explicitly, because forwardPos() does
+	// not enter insets that are not active (e.g. InsetInfo).
 	ParIterator it2 = it;
-	it2.forwardPos();
-	LASSERT(&it2.inset() == this && it2.pit() == 0, return);
+	it2.push_back(CursorSlice(*this));
 	if (producesOutput()) {
 		InsetLayout const & il = getLayout();
 		bool const save_layouts = utype == OutputUpdate && il.htmlisblock();
