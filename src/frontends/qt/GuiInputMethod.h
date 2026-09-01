@@ -52,12 +52,6 @@ public:
 			return start_ == another.start_ && length_ == another.length_ &&
 			        char_format_ == another.char_format_;
 		}
-		PreeditSegment & operator=(const PreeditSegment & another) {
-			start_ = another.start_;
-			length_ = another.length_;
-			char_format_ = another.char_format_;
-			return *this;
-		}
 	};
 
 	struct PreeditStyle {
