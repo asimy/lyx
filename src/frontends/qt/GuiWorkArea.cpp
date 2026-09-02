@@ -377,7 +377,7 @@ void GuiWorkArea::toggleCaret()
 
 void GuiWorkArea::scheduleRedraw(bool update_metrics)
 {
-	if (!isVisible() || view().busy())
+	if (!isVisible())
 		// No need to redraw in this case.
 		return;
 
@@ -1885,7 +1885,8 @@ void TabWorkArea::on_currentTabChanged(int i)
 	GuiWorkArea * wa = workArea(i);
 	LASSERT(wa, return);
 	wa->setUpdatesEnabled(true);
-	wa->scheduleRedraw(true);
+	if (!wa->view().busy())
+		wa->scheduleRedraw(true);
 	wa->setFocus();
 	// if the work area did change,
 	// inform the view and dialogs
