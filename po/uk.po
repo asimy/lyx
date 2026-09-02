@@ -2,22 +2,22 @@
 # Copyright (C) 2008 - 2017 LyX Developers
 # This file is distributed under the same license as the LyX package.
 #
-# Yuri Chornoivan <yurchor@ukr.net>, 2007-2017, 2018, 2022-2025.
+# SPDX-FileCopyrightText: 2007-2017, 2018, 2022-2025, 2026 Yuri Chornoivan <yurchor@ukr.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: uk\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
 "POT-Creation-Date: 2026-08-28 14:07-0400\n"
-"PO-Revision-Date: 2025-05-27 18:29+0300\n"
+"PO-Revision-Date: 2026-09-02 18:47+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 23.04.3\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Lokalize 25.12.1\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<"
+"=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/frontends/qt/ui/AboutUi.ui:27
 msgid "Version"
@@ -1201,9 +1201,8 @@ msgid "All aut&hors"
 msgstr "&Усі автори"
 
 #: src/frontends/qt/ui/ColorUi.ui:39
-#, fuzzy
 msgid "Alternating table row colors"
-msgstr "&Чергування кольорів рядків таблиці"
+msgstr "Чергування кольорів рядків таблиці"
 
 #: src/frontends/qt/ui/ColorUi.ui:47 src/frontends/qt/ui/TabularUi.ui:1514
 msgid "O&dd rows:"
@@ -1214,22 +1213,20 @@ msgid "&Even rows:"
 msgstr "П&арні рядки:"
 
 #: src/frontends/qt/ui/ColorUi.ui:104
-#, fuzzy
 msgid "Start with r&ow:"
-msgstr "По&чати з рядка:"
+msgstr "Почати з рядка:"
 
 #: src/frontends/qt/ui/ColorUi.ui:152
 msgid "Background Colors"
 msgstr "Кольори тла"
 
 #: src/frontends/qt/ui/ColorUi.ui:163
-#, fuzzy
 msgid "Shaded bo&xes:"
-msgstr "Затінені панелі:"
+msgstr "Затінені па&нелі:"
 
 #: src/frontends/qt/ui/ColorUi.ui:173
 msgid "Pa&ge:"
-msgstr ""
+msgstr "С&торінка:"
 
 #: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1279
 #: src/frontends/qt/GuiView.cpp:1311
@@ -1250,7 +1247,6 @@ msgid "Rename the selected color"
 msgstr "Перейменувати вибраний колір"
 
 #: src/frontends/qt/ui/ColorUi.ui:267
-#, fuzzy
 msgid "Rena&me..."
 msgstr "Пере&йменувати…"
 
@@ -1283,14 +1279,12 @@ msgid "Font Colors"
 msgstr "Кольори шрифтів"
 
 #: src/frontends/qt/ui/ColorUi.ui:357
-#, fuzzy
 msgid "Ma&in text:"
-msgstr "Основний текст:"
+msgstr "&Основний текст:"
 
 #: src/frontends/qt/ui/ColorUi.ui:367
-#, fuzzy
 msgid "Greyed-o&ut notes:"
-msgstr "Висірені примітки:"
+msgstr "Висі&рені примітки:"
 
 #: src/frontends/qt/ui/ColorUi.ui:430
 msgid "Table &border color:"
@@ -2832,7 +2826,8 @@ msgstr "Вікно зворотної реакції"
 
 #: src/frontends/qt/ui/ListingsSettingsUi.ui:95
 msgid "Choose the LaTeX package for code syntax highlighting"
-msgstr "Виберіть пакунок LaTeX для підсвічування синтаксичних конструкцій коду"
+msgstr ""
+"Виберіть пакунок LaTeX для підсвічування синтаксичних конструкцій коду"
 
 #: src/frontends/qt/ui/ListingsSettingsUi.ui:98
 msgid "&Syntax Highlighting Package:"
@@ -3522,7 +3517,8 @@ msgid "Put fra&gile content out of moving arguments"
 msgstr "Розташувати нест&абільні дані поза рухомими аргументами"
 
 #: src/frontends/qt/ui/OutputUi.ui:179
-msgid "Enable forward/reverse search between editor and output (e.g., SyncTeX)"
+msgid ""
+"Enable forward/reverse search between editor and output (e.g., SyncTeX)"
 msgstr ""
 "Увімкнути прямий/зворотний пошук між редактором і програмою перегляду "
 "(наприклад, SyncTeX)"
@@ -3928,14 +3924,12 @@ msgid "Verti&cal Phantom"
 msgstr "&Вертикальний фантом"
 
 #: src/frontends/qt/ui/PreambleUi.ui:24
-#, fuzzy
 msgid "LaTe&X"
-msgstr "LaTeX"
+msgstr "LaTe&X"
 
 #: src/frontends/qt/ui/PreambleUi.ui:41
-#, fuzzy
 msgid "&HTML"
-msgstr "&XHTML"
+msgstr "&HTML"
 
 #: src/frontends/qt/ui/PreambleUi.ui:61
 msgid "Find in preamble"
@@ -4029,9 +4023,8 @@ msgid "Apply &immediately"
 msgstr "Застосовувати не&гайно"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:212
-#, fuzzy
 msgid "Undo/Redo"
-msgstr "Механізм Скасування/Повторення"
+msgstr "Скасування/Повторення"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:222
 msgid "&Color Settings:"
@@ -4063,21 +4056,19 @@ msgstr "&Темна"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:351
 msgid "Clea&r[[colorPrefDialog]]"
-msgstr ""
+msgstr "О&чистити"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:358
-#, fuzzy
 msgid "&By color"
-msgstr "Колір &рядка:"
+msgstr "За &кольором"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:388
 msgid "Enter a string to filter colors"
 msgstr "Введіть рядок для фільтрування списку кольорів"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:391
-#, fuzzy
 msgid "by color name"
-msgstr "Введіть нову назву кольору"
+msgstr "за назвою кольору"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:466
 msgid "Add the current color set as a theme"
@@ -4356,13 +4347,14 @@ msgid "&Underline change tracking additions"
 msgstr "Під&креслювати додавання стеження за змінами"
 
 #: src/frontends/qt/ui/PrefDisplayUi.ui:145
-#, fuzzy
 msgid "Display &bookmarks:"
-msgstr "Зберегти закладку"
+msgstr "Показ з&акладок:"
 
 #: src/frontends/qt/ui/PrefDisplayUi.ui:155
 msgid "Select whether and how bookmarks should be visualized in the workarea"
 msgstr ""
+"Виберіть, чи слід візуалізувати закладки у робочій області, і як це слід роби"
+"ти"
 
 #: src/frontends/qt/ui/PrefDocHandlingUi.ui:26
 msgid "Session Handling"
@@ -4470,7 +4462,8 @@ msgid "Use s&ingle instance"
 msgstr "&Єдиний екземпляр"
 
 #: src/frontends/qt/ui/PrefDocHandlingUi.ui:197
-msgid "Whether to place close button on each tab or only one in the top right."
+msgid ""
+"Whether to place close button on each tab or only one in the top right."
 msgstr ""
 "Визначає, слід додавати кнопку закриття на кожній вкладці чи лише одну "
 "кнопку закриття вгорі праворуч."
@@ -5404,13 +5397,13 @@ msgid "User interface &style:"
 msgstr "Сти&ль інтерфейсу користувача:"
 
 #: src/frontends/qt/ui/PrefUi.ui:118
-#, fuzzy
 msgid ""
 "You can override the system's color scheme here if the selected style "
 "supports multiple schemes and the platform theme supports mode switching."
 msgstr ""
 "Тут ви можете перевизначити схему кольорів системи, якщо у вибраному стилі "
-"передбачено підтримку декількох схем."
+"передбачено підтримку декількох схем і тема платформи підтримує перемикання р"
+"ежиму."
 
 #: src/frontends/qt/ui/PrefUi.ui:128
 msgid "C&olor scheme:"
@@ -5508,7 +5501,8 @@ msgid "Select the index that shall be printed at this place of the document."
 msgstr "Оберіть покажчик, який має бути надруковано у цьому місці документа."
 
 #: src/frontends/qt/ui/PrintindexUi.ui:64
-msgid "Check if this index should be part (e.g., a section) of the former one."
+msgid ""
+"Check if this index should be part (e.g., a section) of the former one."
 msgstr ""
 "Позначте, якщо цей покажчик має бути частиною (наприклад, розділом) "
 "попереднього."
@@ -5909,7 +5903,8 @@ msgid "S&uggestions:"
 msgstr "П&ропозиції:"
 
 #: src/frontends/qt/ui/SpellcheckerUi.ui:152
-msgid "Replace all occurrences of the word in the document with current choice"
+msgid ""
+"Replace all occurrences of the word in the document with current choice"
 msgstr "Замінити усі відповідники слова у документі поточним вибором"
 
 #: src/frontends/qt/ui/SpellcheckerUi.ui:155
@@ -5968,19 +5963,16 @@ msgid "&Display all"
 msgstr "&Показати всі"
 
 #: src/frontends/qt/ui/TabularCreateUi.ui:121
-#, fuzzy
 msgid "Insert a table that can spread across multiple pages"
-msgstr "Оберіть для таблиць, розміром у декілька сторінок"
+msgstr "Вставити таблицю, яка може продовжуватися на кількох сторінках"
 
 #: src/frontends/qt/ui/TabularCreateUi.ui:124
-#, fuzzy
 msgid "&Multi-page table"
 msgstr "&Багатосторінкова таблиця"
 
 #: src/frontends/qt/ui/TabularCreateUi.ui:131
-#, fuzzy
 msgid "With ca&ption"
-msgstr "Bicaption"
+msgstr "З п&ідписом"
 
 #: src/frontends/qt/ui/TabularCreateUi.ui:142
 msgid "&Style:"
@@ -6143,9 +6135,8 @@ msgid "Set Borders"
 msgstr "Встановити рамки"
 
 #: src/frontends/qt/ui/TabularUi.ui:1080
-#, fuzzy
 msgid "Click to set borders of the current (selected) cell(s)"
-msgstr "Скинути типові параметри для поточного класу"
+msgstr "Натисніть, щоб встановити рамки поточних (позначених) комірок"
 
 #: src/frontends/qt/ui/TabularUi.ui:1093
 msgid "All Borders"
@@ -6247,9 +6238,8 @@ msgid "&Border color:"
 msgstr "Колір &рамки:"
 
 #: src/frontends/qt/ui/TabularUi.ui:1506
-#, fuzzy
 msgid "Alternating row colors"
-msgstr "&Чергування кольорів рядків"
+msgstr "Чергування кольорів рядків"
 
 #: src/frontends/qt/ui/TabularUi.ui:1571
 msgid "&Start with row:"
@@ -6481,9 +6471,8 @@ msgid "Two-&column document"
 msgstr "Дво&колонковий документ"
 
 #: src/frontends/qt/ui/TextLayoutUi.ui:340
-#, fuzzy
 msgid "Use &justification in LyX work area:"
-msgstr "В&ирівнювання у робочій області LyX"
+msgstr "В&ирівнювання у робочій області LyX:"
 
 #: src/frontends/qt/ui/ThesaurusUi.ui:33
 msgid "Language of the thesaurus"
@@ -7549,20 +7538,18 @@ msgstr "Варіант ##"
 
 #: lib/layouts/AEA.layout:212 lib/layouts/elsart.layout:546
 #: lib/layouts/theorems-without-preamble.inc:458
-#, fuzzy
 msgid "case ##"
-msgstr "Варіант ##"
+msgstr "варіант ##"
 
 #: lib/layouts/AEA.layout:212 lib/layouts/elsart.layout:546
 #: lib/layouts/theorems-without-preamble.inc:458
-#, fuzzy
 msgid "Cases ##"
-msgstr "Варіант ##"
+msgstr "Варіанти ##"
 
 #: lib/layouts/AEA.layout:212 lib/layouts/elsart.layout:546
 #: lib/layouts/theorems-without-preamble.inc:458
 msgid "cases ##"
-msgstr ""
+msgstr "варіанти ##"
 
 #: lib/layouts/AEA.layout:219 lib/layouts/theorems-without-preamble.inc:464
 msgid "Case \\thecase."
@@ -7913,23 +7900,20 @@ msgstr "Примітка ##"
 #: lib/layouts/AEA.layout:351 lib/layouts/ijmpd.layout:452
 #: lib/layouts/theorems-counters-bytype.inc:58
 #: lib/layouts/theorems-without-preamble.inc:416
-#, fuzzy
 msgid "remark ##"
-msgstr "Примітка ##"
+msgstr "примітка ##"
 
 #: lib/layouts/AEA.layout:351 lib/layouts/ijmpd.layout:452
 #: lib/layouts/theorems-counters-bytype.inc:58
 #: lib/layouts/theorems-without-preamble.inc:416
-#, fuzzy
 msgid "Remarks ##"
-msgstr "Примітка ##"
+msgstr "Примітки ##"
 
 #: lib/layouts/AEA.layout:351 lib/layouts/ijmpd.layout:452
 #: lib/layouts/theorems-counters-bytype.inc:58
 #: lib/layouts/theorems-without-preamble.inc:416
-#, fuzzy
 msgid "remarks ##"
-msgstr "Примітка ##"
+msgstr "примітки ##"
 
 #: lib/layouts/AEA.layout:356 lib/layouts/ijmpc.layout:439
 #: lib/layouts/ijmpd.layout:455 lib/layouts/theorems-ams-bytype.inc:302
@@ -7969,21 +7953,18 @@ msgstr "Розв'язування ##"
 
 #: lib/layouts/AEA.layout:366 lib/layouts/theorems-counters-bytype.inc:53
 #: lib/layouts/theorems-without-preamble.inc:349
-#, fuzzy
 msgid "solution ##"
-msgstr "Розв'язування ##"
+msgstr "розв'язування ##"
 
 #: lib/layouts/AEA.layout:366 lib/layouts/theorems-counters-bytype.inc:53
 #: lib/layouts/theorems-without-preamble.inc:349
-#, fuzzy
 msgid "Solutions ##"
 msgstr "Розв'язування ##"
 
 #: lib/layouts/AEA.layout:366 lib/layouts/theorems-counters-bytype.inc:53
 #: lib/layouts/theorems-without-preamble.inc:349
-#, fuzzy
 msgid "solutions ##"
-msgstr "Розв'язування ##"
+msgstr "розв'язування ##"
 
 #: lib/layouts/AEA.layout:373 lib/layouts/theorems-ams-bytype.inc:280
 #: lib/layouts/theorems-ams-chap-bytype.inc:332
@@ -8022,21 +8003,18 @@ msgstr "Резюме ##"
 
 #: lib/layouts/AEA.layout:383 lib/layouts/elsart.layout:528
 #: lib/layouts/theorems-counters-extended-bytype.inc:32
-#, fuzzy
 msgid "summary ##"
+msgstr "резюме ##"
+
+#: lib/layouts/AEA.layout:383 lib/layouts/elsart.layout:528
+#: lib/layouts/theorems-counters-extended-bytype.inc:32
+msgid "Summaries ##"
 msgstr "Резюме ##"
 
 #: lib/layouts/AEA.layout:383 lib/layouts/elsart.layout:528
 #: lib/layouts/theorems-counters-extended-bytype.inc:32
-#, fuzzy
-msgid "Summaries ##"
-msgstr "Резюме"
-
-#: lib/layouts/AEA.layout:383 lib/layouts/elsart.layout:528
-#: lib/layouts/theorems-counters-extended-bytype.inc:32
-#, fuzzy
 msgid "summaries ##"
-msgstr "резюме"
+msgstr "резюме ##"
 
 #: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1897
 #: src/frontends/qt/Menus.cpp:1912
@@ -8133,23 +8111,20 @@ msgstr "Теорема \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:51 lib/layouts/acmart.layout:576
 #: lib/layouts/elsart.layout:298 lib/layouts/theorems-ams.module:24
 #: lib/layouts/theorems-std.module:17
-#, fuzzy
 msgid "theorem \\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "теорема \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:51 lib/layouts/acmart.layout:576
 #: lib/layouts/elsart.layout:298 lib/layouts/theorems-ams.module:24
 #: lib/layouts/theorems-std.module:17
-#, fuzzy
 msgid "Theorems \\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "Теоремиs \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:51 lib/layouts/acmart.layout:576
 #: lib/layouts/elsart.layout:298 lib/layouts/theorems-ams.module:24
 #: lib/layouts/theorems-std.module:17
-#, fuzzy
 msgid "theorems \\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "теореми \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/elsart.layout:396
@@ -8160,23 +8135,20 @@ msgstr "Наслідок \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/theorems-ams.module:25
 #: lib/layouts/theorems-std.module:18
-#, fuzzy
 msgid "corollary \\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "наслідок \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/theorems-ams.module:25
 #: lib/layouts/theorems-std.module:18
-#, fuzzy
 msgid "Corollaries \\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "Наслідки \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:52 lib/layouts/acmart.layout:577
 #: lib/layouts/elsart.layout:299 lib/layouts/theorems-ams.module:25
 #: lib/layouts/theorems-std.module:18
-#, fuzzy
 msgid "corollaries \\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "наслідки \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/elsart.layout:384
@@ -8187,23 +8159,20 @@ msgstr "Лема \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/theorems-ams.module:26
 #: lib/layouts/theorems-std.module:19
-#, fuzzy
 msgid "lemma \\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "лема \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/theorems-ams.module:26
 #: lib/layouts/theorems-std.module:19
-#, fuzzy
 msgid "Lemmas \\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "Леми \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:53 lib/layouts/acmart.layout:578
 #: lib/layouts/elsart.layout:300 lib/layouts/theorems-ams.module:26
 #: lib/layouts/theorems-std.module:19
-#, fuzzy
 msgid "lemmas \\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "леми \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/elsart.layout:408
@@ -8214,23 +8183,20 @@ msgstr "Твердження \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/theorems-ams.module:27
 #: lib/layouts/theorems-std.module:20
-#, fuzzy
 msgid "proposition \\arabic{theorem}"
-msgstr "Твердження \\arabic{theorem}"
+msgstr "твердження \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/theorems-ams.module:27
 #: lib/layouts/theorems-std.module:20
-#, fuzzy
 msgid "Propositions \\arabic{theorem}"
 msgstr "Твердження \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:54 lib/layouts/acmart.layout:579
 #: lib/layouts/elsart.layout:301 lib/layouts/theorems-ams.module:27
 #: lib/layouts/theorems-std.module:20
-#, fuzzy
 msgid "propositions \\arabic{theorem}"
-msgstr "Твердження \\arabic{theorem}"
+msgstr "твердження \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:55 lib/layouts/acmart.layout:580
 #: lib/layouts/elsart.layout:302 lib/layouts/elsart.layout:463
@@ -8241,23 +8207,20 @@ msgstr "Припущення \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:55 lib/layouts/acmart.layout:580
 #: lib/layouts/elsart.layout:302 lib/layouts/theorems-ams.module:28
 #: lib/layouts/theorems-std.module:21
-#, fuzzy
 msgid "conjecture \\arabic{theorem}"
-msgstr "Припущення \\arabic{theorem}"
+msgstr "припущення \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:55 lib/layouts/acmart.layout:580
 #: lib/layouts/elsart.layout:302 lib/layouts/theorems-ams.module:28
 #: lib/layouts/theorems-std.module:21
-#, fuzzy
 msgid "Conjectures \\arabic{theorem}"
 msgstr "Припущення \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:55 lib/layouts/acmart.layout:580
 #: lib/layouts/elsart.layout:302 lib/layouts/theorems-ams.module:28
 #: lib/layouts/theorems-std.module:21
-#, fuzzy
 msgid "conjectures \\arabic{theorem}"
-msgstr "Припущення \\arabic{theorem}"
+msgstr "припущення \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:56 lib/layouts/acmart.layout:581
 #: lib/layouts/elsart.layout:303 lib/layouts/elsart.layout:444
@@ -8268,23 +8231,20 @@ msgstr "Означення \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:56 lib/layouts/acmart.layout:581
 #: lib/layouts/elsart.layout:303 lib/layouts/theorems-ams.module:29
 #: lib/layouts/theorems-std.module:23
-#, fuzzy
 msgid "definition \\arabic{theorem}"
-msgstr "Означення \\arabic{theorem}"
+msgstr "означення \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:56 lib/layouts/acmart.layout:581
 #: lib/layouts/elsart.layout:303 lib/layouts/theorems-ams.module:29
 #: lib/layouts/theorems-std.module:23
-#, fuzzy
 msgid "Definitions \\arabic{theorem}"
 msgstr "Означення \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:56 lib/layouts/acmart.layout:581
 #: lib/layouts/elsart.layout:303 lib/layouts/theorems-ams.module:29
 #: lib/layouts/theorems-std.module:23
-#, fuzzy
 msgid "definitions \\arabic{theorem}"
-msgstr "Означення \\arabic{theorem}"
+msgstr "означення \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:57 lib/layouts/acmart.layout:582
 #: lib/layouts/elsart.layout:304 lib/layouts/elsart.layout:475
@@ -8295,23 +8255,20 @@ msgstr "Приклад \\arabic{theorem}"
 #: lib/layouts/IEEEtran.layout:57 lib/layouts/acmart.layout:582
 #: lib/layouts/elsart.layout:304 lib/layouts/theorems-ams.module:30
 #: lib/layouts/theorems-std.module:24
-#, fuzzy
 msgid "example \\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "приклад \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:57 lib/layouts/acmart.layout:582
 #: lib/layouts/elsart.layout:304 lib/layouts/theorems-ams.module:30
 #: lib/layouts/theorems-std.module:24
-#, fuzzy
 msgid "Examples \\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "Приклади \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:57 lib/layouts/acmart.layout:582
 #: lib/layouts/elsart.layout:304 lib/layouts/theorems-ams.module:30
 #: lib/layouts/theorems-std.module:24
-#, fuzzy
 msgid "examples \\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "приклади \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:58 lib/layouts/elsart.layout:305
 #: lib/layouts/elsart.layout:485 lib/layouts/theorems-ams.module:31
@@ -8321,21 +8278,18 @@ msgstr "Задача \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:58 lib/layouts/elsart.layout:305
 #: lib/layouts/theorems-ams.module:31 lib/layouts/theorems-std.module:25
-#, fuzzy
 msgid "problem \\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "задача \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:58 lib/layouts/elsart.layout:305
 #: lib/layouts/theorems-ams.module:31 lib/layouts/theorems-std.module:25
-#, fuzzy
 msgid "Problems \\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "Задачі \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:58 lib/layouts/elsart.layout:305
 #: lib/layouts/theorems-ams.module:31 lib/layouts/theorems-std.module:25
-#, fuzzy
 msgid "problems \\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "задачі \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:59 lib/layouts/elsart.layout:306
 #: lib/layouts/theorems-ams.module:32 lib/layouts/theorems-std.module:26
@@ -8344,21 +8298,18 @@ msgstr "Вправа \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:59 lib/layouts/elsart.layout:306
 #: lib/layouts/theorems-ams.module:32 lib/layouts/theorems-std.module:26
-#, fuzzy
 msgid "exercise \\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "вправа \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:59 lib/layouts/elsart.layout:306
 #: lib/layouts/theorems-ams.module:32 lib/layouts/theorems-std.module:26
-#, fuzzy
 msgid "Exercises \\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "Вправи \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:59 lib/layouts/elsart.layout:306
 #: lib/layouts/theorems-ams.module:32 lib/layouts/theorems-std.module:26
-#, fuzzy
 msgid "exercises \\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "вправи \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:60 lib/layouts/elsart.layout:307
 #: lib/layouts/theorems-ams.module:33 lib/layouts/theorems-std.module:27
@@ -8367,21 +8318,18 @@ msgstr "Розв'язування \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:60 lib/layouts/elsart.layout:307
 #: lib/layouts/theorems-ams.module:33 lib/layouts/theorems-std.module:27
-#, fuzzy
 msgid "solution \\arabic{theorem}"
-msgstr "Розв'язування \\arabic{theorem}"
+msgstr "розв'язування \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:60 lib/layouts/elsart.layout:307
 #: lib/layouts/theorems-ams.module:33 lib/layouts/theorems-std.module:27
-#, fuzzy
 msgid "Solutions \\arabic{theorem}"
 msgstr "Розв'язування \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:60 lib/layouts/elsart.layout:307
 #: lib/layouts/theorems-ams.module:33 lib/layouts/theorems-std.module:27
-#, fuzzy
 msgid "solutions \\arabic{theorem}"
-msgstr "Розв'язування \\arabic{theorem}"
+msgstr "розв'язування \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:61 lib/layouts/elsart.layout:308
 #: lib/layouts/elsart.layout:496 lib/layouts/theorems-ams.module:34
@@ -8391,21 +8339,18 @@ msgstr "Зауваження \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:61 lib/layouts/elsart.layout:308
 #: lib/layouts/theorems-ams.module:34 lib/layouts/theorems-std.module:28
-#, fuzzy
 msgid "remark \\arabic{theorem}"
-msgstr "Зауваження \\arabic{theorem}"
+msgstr "зауваження \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:61 lib/layouts/elsart.layout:308
 #: lib/layouts/theorems-ams.module:34 lib/layouts/theorems-std.module:28
-#, fuzzy
 msgid "Remarks \\arabic{theorem}"
 msgstr "Зауваження \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:61 lib/layouts/elsart.layout:308
 #: lib/layouts/theorems-ams.module:34 lib/layouts/theorems-std.module:28
-#, fuzzy
 msgid "remarks \\arabic{theorem}"
-msgstr "Зауваження \\arabic{theorem}"
+msgstr "зауваження \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:62 lib/layouts/elsart.layout:309
 #: lib/layouts/elsart.layout:518 lib/layouts/theorems-ams.module:35
@@ -8415,21 +8360,18 @@ msgstr "Вимога \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:62 lib/layouts/elsart.layout:309
 #: lib/layouts/theorems-ams.module:35 lib/layouts/theorems-std.module:29
-#, fuzzy
 msgid "claim \\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "вимога \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:62 lib/layouts/elsart.layout:309
 #: lib/layouts/theorems-ams.module:35 lib/layouts/theorems-std.module:29
-#, fuzzy
 msgid "Claims \\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "Вимоги \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:62 lib/layouts/elsart.layout:309
 #: lib/layouts/theorems-ams.module:35 lib/layouts/theorems-std.module:29
-#, fuzzy
 msgid "claims \\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "вимоги \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:63 lib/layouts/theorems-ams.module:36
 #: lib/layouts/theorems-std.module:22
@@ -8438,21 +8380,18 @@ msgstr "Факт \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:63 lib/layouts/theorems-ams.module:36
 #: lib/layouts/theorems-std.module:22
-#, fuzzy
 msgid "fact \\arabic{theorem}"
-msgstr "Факт \\arabic{theorem}"
+msgstr "факт \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:63 lib/layouts/theorems-ams.module:36
 #: lib/layouts/theorems-std.module:22
-#, fuzzy
 msgid "Facts \\arabic{theorem}"
-msgstr "Факт \\arabic{theorem}"
+msgstr "Факти \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:63 lib/layouts/theorems-ams.module:36
 #: lib/layouts/theorems-std.module:22
-#, fuzzy
 msgid "facts \\arabic{theorem}"
-msgstr "Факт \\arabic{theorem}"
+msgstr "факти \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:64 lib/layouts/elsart.layout:420
 #: lib/layouts/theorems-ams.module:37
@@ -8460,19 +8399,16 @@ msgid "Criterion \\arabic{theorem}"
 msgstr "Критерій \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:64 lib/layouts/theorems-ams.module:37
-#, fuzzy
 msgid "criterion \\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "критерій \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:64 lib/layouts/theorems-ams.module:37
-#, fuzzy
 msgid "Criteria \\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "Критерії \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:64 lib/layouts/theorems-ams.module:37
-#, fuzzy
 msgid "criteria \\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "критерії \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:65 lib/layouts/elsart.layout:432
 #: lib/layouts/theorems-ams.module:38
@@ -8480,19 +8416,16 @@ msgid "Algorithm \\arabic{theorem}"
 msgstr "Алгоритм \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:65 lib/layouts/theorems-ams.module:38
-#, fuzzy
 msgid "algorithm \\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "алгоритм \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:65 lib/layouts/theorems-ams.module:38
-#, fuzzy
 msgid "Algorithms \\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "Алгоритми \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:65 lib/layouts/theorems-ams.module:38
-#, fuzzy
 msgid "algorithms \\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "алгоритми \\arabic{theorem}"
 
 #: lib/layouts/IEEEtran.layout:84 lib/layouts/aa.layout:225
 #: lib/layouts/aapaper.layout:78 lib/layouts/aapaper.layout:172
@@ -9665,9 +9598,8 @@ msgid "Scheme"
 msgstr "Схема"
 
 #: lib/layouts/achemso.layout:210
-#, fuzzy
 msgid "Sub-Scheme"
-msgstr "Схема"
+msgstr "Підсхема"
 
 #: lib/layouts/achemso.layout:216
 msgid "List of Schemes"
@@ -9682,9 +9614,8 @@ msgid "Chart"
 msgstr "Діаграма"
 
 #: lib/layouts/achemso.layout:234
-#, fuzzy
 msgid "Sub-Chart"
-msgstr "Діаграма"
+msgstr "Піддіаграма"
 
 #: lib/layouts/achemso.layout:240
 msgid "List of Charts"
@@ -9699,9 +9630,8 @@ msgid "Graph[[mathematical]]"
 msgstr "Графік"
 
 #: lib/layouts/achemso.layout:260
-#, fuzzy
 msgid "Sub-Graph[[mathematical]]"
-msgstr "Графік"
+msgstr "Підграфік"
 
 #: lib/layouts/achemso.layout:266
 msgid "List of Graphs[[mathematical]]"
@@ -10078,18 +10008,16 @@ msgid "Sidebar (sigchi-a only)"
 msgstr "Бічна панель (лише sigchi-a)"
 
 #: lib/layouts/acmart.layout:537
-#, fuzzy
 msgid "Sub-Sidebar (sigchi-a only)"
-msgstr "Бічна панель (лише sigchi-a)"
+msgstr "Підлегла бічна панель (лише sigchi-a)"
 
 #: lib/layouts/acmart.layout:547
 msgid "Margin figure (sigchi-a only)"
 msgstr "Рисунок на полях (лише sigchi-a)"
 
 #: lib/layouts/acmart.layout:547
-#, fuzzy
 msgid "Sub-Margin figure (sigchi-a only)"
-msgstr "Рисунок на полях (лише sigchi-a)"
+msgstr "Підрисунок на полях (лише sigchi-a)"
 
 #: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
@@ -10102,9 +10030,8 @@ msgid "Margin table (sigchi-a only)"
 msgstr "Таблиця на полях (лише sigchi-a)"
 
 #: lib/layouts/acmart.layout:560
-#, fuzzy
 msgid "Sub-Margin table (sigchi-a only)"
-msgstr "Таблиця на полях (лише sigchi-a)"
+msgstr "Підтаблиця на полях (лише sigchi-a)"
 
 #: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
@@ -10535,18 +10462,16 @@ msgid "Plate"
 msgstr "Plate"
 
 #: lib/layouts/aguplus.inc:189
-#, fuzzy
 msgid "Sub-Plate"
-msgstr "Plate"
+msgstr "Підplate"
 
 #: lib/layouts/aguplus.inc:200
 msgid "Planotable"
 msgstr "Planotable"
 
 #: lib/layouts/aguplus.inc:200
-#, fuzzy
 msgid "Sub-Planotable"
-msgstr "Planotable"
+msgstr "Підplanotable"
 
 #: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
@@ -10607,9 +10532,8 @@ msgstr ""
 #: lib/layouts/algorithm2e.module:19 lib/layouts/powerdot.layout:596
 #: lib/layouts/revtex4-x.inc:311 lib/layouts/sciposter.layout:89
 #: lib/layouts/stdfloats.inc:45
-#, fuzzy
 msgid "Sub-Algorithm"
-msgstr "Алгоритм"
+msgstr "Підалгоритм"
 
 #: lib/layouts/algorithm2e.module:26 lib/layouts/powerdot.layout:603
 #: lib/layouts/revtex4-x.inc:319 lib/layouts/stdfloats.inc:50
@@ -10627,25 +10551,22 @@ msgstr "Алгоритм ##"
 #: lib/layouts/revtex4-x.inc:323 lib/layouts/sciposter.layout:100
 #: lib/layouts/stdfloats.inc:54
 #: lib/layouts/theorems-counters-extended-bytype.inc:11
-#, fuzzy
 msgid "algorithm ##"
-msgstr "Алгоритм ##"
+msgstr "алгоритм ##"
 
 #: lib/layouts/algorithm2e.module:31 lib/layouts/powerdot.layout:607
 #: lib/layouts/revtex4-x.inc:323 lib/layouts/sciposter.layout:100
 #: lib/layouts/stdfloats.inc:54
 #: lib/layouts/theorems-counters-extended-bytype.inc:11
-#, fuzzy
 msgid "Algorithms ##"
-msgstr "Алгоритм ##"
+msgstr "Алгоритми ##"
 
 #: lib/layouts/algorithm2e.module:31 lib/layouts/powerdot.layout:607
 #: lib/layouts/revtex4-x.inc:323 lib/layouts/sciposter.layout:100
 #: lib/layouts/stdfloats.inc:54
 #: lib/layouts/theorems-counters-extended-bytype.inc:11
-#, fuzzy
 msgid "algorithms ##"
-msgstr "Алгоритм ##"
+msgstr "алгоритми ##"
 
 #: lib/layouts/amsart.layout:3 lib/layouts/amsbook.layout:3
 #: lib/examples/Articles:0
@@ -11511,7 +11432,8 @@ msgstr "Заголовки"
 
 #: lib/layouts/beamer.layout:1021
 msgid "Short title which appears in the sidebar/header"
-msgstr "Скорочений запис заголовка, який буде показано на боковині або у шапці"
+msgstr ""
+"Скорочений запис заголовка, який буде показано на боковині або у шапці"
 
 #: lib/layouts/beamer.layout:1035
 msgid "Title (Plain Frame)"
@@ -11738,9 +11660,8 @@ msgstr "Презентація"
 
 #: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
-#, fuzzy
 msgid "Sub-Table"
-msgstr "Таблиця"
+msgstr "Підтаблиця"
 
 #: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
@@ -11749,21 +11670,18 @@ msgstr "Таблиця ##"
 
 #: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
-#, fuzzy
 msgid "table ##"
-msgstr "Таблиця ##"
+msgstr "таблиця ##"
 
 #: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
-#, fuzzy
 msgid "Tables ##"
-msgstr "Таблиця ##"
+msgstr "Таблиці ##"
 
 #: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
-#, fuzzy
 msgid "tables ##"
-msgstr "Таблиця ##"
+msgstr "таблиці ##"
 
 #: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
@@ -11773,9 +11691,8 @@ msgstr "Рисунок"
 
 #: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
-#, fuzzy
 msgid "Sub-Figure"
-msgstr "Рисунок"
+msgstr "Підрисунок"
 
 #: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
@@ -11784,21 +11701,18 @@ msgstr "Рисунок ##"
 
 #: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
-#, fuzzy
 msgid "figure ##"
-msgstr "Рисунок ##"
+msgstr "рисунок ##"
 
 #: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
-#, fuzzy
 msgid "Figures ##"
-msgstr "Рисунок ##"
+msgstr "Рисунки ##"
 
 #: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
-#, fuzzy
 msgid "figures ##"
-msgstr "Рисунок ##"
+msgstr "рисунки ##"
 
 #: lib/layouts/beamerposter.layout:3 lib/examples/Articles:0
 msgid "Beamerposter"
@@ -11946,25 +11860,23 @@ msgstr "Рукопис"
 
 #: lib/layouts/broadway.layout:27
 msgid "Act Number"
-msgstr "Номер акту"
+msgstr "Номер дії"
 
 #: lib/layouts/broadway.layout:28
 msgid "Act ##"
-msgstr "Акт ##"
+msgstr "Дія ##"
 
 #: lib/layouts/broadway.layout:28
-#, fuzzy
 msgid "act ##"
-msgstr "Факт ##"
+msgstr "дія ##"
 
 #: lib/layouts/broadway.layout:28
 msgid "Acts ##"
-msgstr ""
+msgstr "Дії ##"
 
 #: lib/layouts/broadway.layout:28
-#, fuzzy
 msgid "acts ##"
-msgstr "Факти"
+msgstr "дії ##"
 
 #: lib/layouts/broadway.layout:33
 msgid "Scene Number"
@@ -11975,19 +11887,16 @@ msgid "Scene ##"
 msgstr "Сцена ##"
 
 #: lib/layouts/broadway.layout:34
-#, fuzzy
 msgid "scene ##"
-msgstr "Сцена ##"
+msgstr "сцена ##"
 
 #: lib/layouts/broadway.layout:34
-#, fuzzy
 msgid "Scenes ##"
-msgstr "Сцена ##"
+msgstr "Сцени ##"
 
 #: lib/layouts/broadway.layout:34
-#, fuzzy
 msgid "scenes ##"
-msgstr "Сцена ##"
+msgstr "сцени ##"
 
 #: lib/layouts/broadway.layout:38 lib/layouts/hollywood.layout:41
 msgid "Dialogue"
@@ -12064,110 +11973,103 @@ msgid "Japanese Slides (BX Bundle)"
 msgstr "Слайди японською (комплект BX)"
 
 #: lib/layouts/cas-common.inc:54
-#, fuzzy
 msgid "Title options"
-msgstr "Параметри стилю"
+msgstr "Варіанти заголовка"
 
 #: lib/layouts/cas-common.inc:55
 msgid ""
 "Key-value options, e.g. mode=title (default)|alt|sub|trans|transsub|ascii. "
 "Also accepts: size, shape, weight, color, before, after, align."
 msgstr ""
+"Параметри ключ-значення, наприклад, mode=title (типовий варіант)|alt|sub|tran"
+"s|transsub|ascii. Також можна використовувати такі: size, shape, weight, colo"
+"r, before, after, align."
 
 #: lib/layouts/cas-common.inc:68
-#, fuzzy
 msgid "Alt Title"
-msgstr "Заголовок частини"
+msgstr "Альтернативний заголовок"
 
 #: lib/layouts/cas-common.inc:75
-#, fuzzy
 msgid "Alt Title:"
-msgstr "Заголовок:"
+msgstr "Альтернативний заголовок:"
 
 #: lib/layouts/cas-common.inc:91
-#, fuzzy
 msgid "Subtitle:"
-msgstr "Підзаголовок"
+msgstr "Підзаголовок:"
 
 #: lib/layouts/cas-common.inc:103
-#, fuzzy
 msgid "Translated Title"
-msgstr "Скорочений заголовок"
+msgstr "Перекладений заголовок"
 
 #: lib/layouts/cas-common.inc:106
-#, fuzzy
 msgid "Trans. Title:"
-msgstr "Звичайний заголовок:"
+msgstr "Перекл. заголовок:"
 
 #: lib/layouts/cas-common.inc:118
-#, fuzzy
 msgid "Translated Subtitle"
-msgstr "FrameSubtitle"
+msgstr "Перекладений підзаголовок"
 
 #: lib/layouts/cas-common.inc:121
-#, fuzzy
 msgid "Trans. Subtitle:"
-msgstr "FrameSubtitle"
+msgstr "Перекл. підзаголовок:"
 
 #: lib/layouts/cas-common.inc:133
-#, fuzzy
 msgid "ASCII Title"
-msgstr "У заголовку"
+msgstr "Заголовок в ASCII"
 
 #: lib/layouts/cas-common.inc:136
-#, fuzzy
 msgid "ASCII Title:"
-msgstr "Назва «Змісту»:"
+msgstr "Заголовок в ASCII:"
 
 #: lib/layouts/cas-common.inc:150 lib/layouts/cas-common.inc:163
-#, fuzzy
 msgid "Title Note Mark"
-msgstr "Позначка примітки заголовка"
+msgstr "Позначка нотатки заголовка"
 
 #: lib/layouts/cas-common.inc:156
-#, fuzzy
 msgid "List of title note marks"
-msgstr "Позначка примітки заголовка"
+msgstr "Список позначок нотаток заголовка"
 
 #: lib/layouts/cas-common.inc:157
 msgid "Comma-separated integers IDs of Title Notes, e.g. 1,2"
 msgstr ""
+"Список цілочисельних ідентифікаторів нотаток щодо заголовка, відокремлених ко"
+"мами; приклади: 1,2"
 
 #: lib/layouts/cas-common.inc:181
-#, fuzzy
 msgid "Title Note"
-msgstr "ПриміткаЩодоЗаголовка"
+msgstr "Нотатка щодо заголовка"
 
 #: lib/layouts/cas-common.inc:188 lib/layouts/cas-common.inc:311
-#, fuzzy
 msgid "Note Label"
-msgstr "мітка нотатки"
+msgstr "Мітка нотатки"
 
 #: lib/layouts/cas-common.inc:189
 msgid ""
 "Label key for this title footnote (e.g. t1, t2, t3), referenced via the "
 "Title Note Mark inset in the title"
 msgstr ""
+"Ключі мітки для цієї виноски до заголовка (наприклад, t1, t2, t3), на які пос"
+"илається вставка позначки нотатки щодо заголовка у заголовку"
 
 #: lib/layouts/cas-common.inc:197
-#, fuzzy
 msgid "Title Note:"
-msgstr "Примітка щодо заголовка: "
+msgstr "Нотатка щодо заголовка:"
 
 #: lib/layouts/cas-common.inc:221
 msgid "Affil. ref(s)"
-msgstr ""
+msgstr "Посилання на місця роботи"
 
 #: lib/layouts/cas-common.inc:222
 msgid ""
 "Comma-separated label(s) of affiliated address(es) as defined with Address "
 "or Affiliation (e.g. a1,a2)"
 msgstr ""
+"Мітки, відокремлені комами, адрес афілійованих осіб, як визначено в розділі «"
+"Адреса» або «Місце роботи» (приклади: a1, a2)"
 
 #: lib/layouts/cas-common.inc:226
-#, fuzzy
 msgid "Author options"
-msgstr "Параметр author"
+msgstr "Параметри author"
 
 #: lib/layouts/cas-common.inc:227
 msgid ""
@@ -12176,66 +12078,64 @@ msgid ""
 "deceased=true|false\\n  collab=true|false\\n  type=editor|collab|anon\\n  "
 "twitter=handle\\n  facebook=id\\n  linkedin=id\\n  gplus=id"
 msgstr ""
+"Варіанти ключ-значення (відокремлені комами):\\n orcid=<ідентифікатор>\\n deg"
+"ree=<посада>\\n role=<роль>\\n prefix=<префікс>\\n suffix=<суфікс>\\n style=c"
+"hinese\\n deathly=true|false\\n collab=true|false\\n type=editor|collab|anon"
+"\\n twitter=дескриптор\\n facebook=ідентифікатор\\n linkedin=ідентифікатор\\n"
+" gplus=ідентифікатор"
 
 #: lib/layouts/cas-common.inc:247
-#, fuzzy
 msgid "Author Note Mark"
-msgstr "Позначка автора"
+msgstr "Позначка нотатки щодо автора"
 
 #: lib/layouts/cas-common.inc:255
-#, fuzzy
 msgid "Author note marks"
-msgstr "Позначка автора"
+msgstr "Позначки нотатки щодо автора"
 
 #: lib/layouts/cas-common.inc:256
 msgid "Integers IDs of Author Notes, e.g. 1 or 1,2"
 msgstr ""
+"Цілочисельні ідентифікатори для нотаток щодо автора; приклади: 1 або 1,2"
 
 #: lib/layouts/cas-common.inc:266
-#, fuzzy
 msgid "Author Note Mark:"
-msgstr "Примітка щодо автора:"
+msgstr "Позначка нотатки щодо автора:"
 
 #: lib/layouts/cas-common.inc:276
-#, fuzzy
 msgid "Corresponding Author Mark"
-msgstr "Автор для листування"
+msgstr "Позначка автора для листування"
 
 #: lib/layouts/cas-common.inc:284
-#, fuzzy
 msgid "Corresponding author mark"
-msgstr "Автор для листування"
+msgstr "Позначка автора для листування"
 
 #: lib/layouts/cas-common.inc:285
-#, fuzzy
 msgid "Integer IDs of Corresponding Author, e.g. 1"
-msgstr "Автор для листування"
+msgstr "Цілочисельні ідентифікатори автора для листування; приклад: 1"
 
 #: lib/layouts/cas-common.inc:295
-#, fuzzy
 msgid "Cor. Author Mark:"
-msgstr "Позначка автора для кореспонденції"
+msgstr "Позначка автора для лист.:"
 
 #: lib/layouts/cas-common.inc:304
-#, fuzzy
 msgid "Author Note"
-msgstr "Примітка щодо автора:"
+msgstr "Нотатка щодо автора"
 
 #: lib/layouts/cas-common.inc:312
 msgid ""
 "Label key for this author footnote (e.g. fn1, fn2); reference it with the "
 "Author Note Mark inset inside Author"
 msgstr ""
+"Ключ мітки для цієї примітки цього автора (приклади: fn1, fn2); посилайтеся н"
+"а неї за допомогою вставки «Позначка нотатки автора» у розділі «Автор»"
 
 #: lib/layouts/cas-common.inc:332
-#, fuzzy
 msgid "Corresponding Author:"
 msgstr "Автор для листування"
 
 #: lib/layouts/cas-common.inc:341
-#, fuzzy
 msgid "Non-Numbered Note"
-msgstr "Нумерований список"
+msgstr "Нотатка без нумерації"
 
 #: lib/layouts/cas-common.inc:373 lib/layouts/econsocart.layout:386
 #: lib/layouts/elsarticle.layout:229
@@ -12243,34 +12143,38 @@ msgid "Address Label"
 msgstr "Мітка адреси"
 
 #: lib/layouts/cas-common.inc:374
-msgid "Label key for this address (must match the affil. refs given in Author)"
+msgid ""
+"Label key for this address (must match the affil. refs given in Author)"
 msgstr ""
+"Ключ мітки для цієї адреси (має відповідати посиланням affil. у записі «Автор"
+"»)"
 
 #: lib/layouts/cas-common.inc:378
-#, fuzzy
 msgid "Address options"
-msgstr "Параметр адреси"
+msgstr "Варіанти адреси"
 
 #: lib/layouts/cas-common.inc:379
 msgid ""
 "Options:\\n  type=regular (default)|alt|addl|custom\\n  name=Custom Type "
 "Name\\n  foot=true (place in page footnote instead of address block)"
 msgstr ""
+"Варіанти:\\n  type=regular (типовий)|alt|addl|custom\\n  name=Назва нестандар"
+"тного типу\\n  foot=true (розташувати у підвалі сторінки, а не у блоці адрес)"
 
 #: lib/layouts/cas-common.inc:408
-#, fuzzy
 msgid "Affiliation Label"
-msgstr "Місце роботи"
+msgstr "Мітка місця роботи"
 
 #: lib/layouts/cas-common.inc:409
 msgid ""
 "Label key for this affiliation (must match the affil. refs given in Author)"
 msgstr ""
+"Ключ мітки для цього місця роботи (має відповідати посиланням affil. у записі"
+" «Автор»)"
 
 #: lib/layouts/cas-common.inc:416
-#, fuzzy
 msgid "Affiliation options"
-msgstr "Місце роботи (немає)"
+msgstr "Варіанти місця роботи"
 
 #: lib/layouts/cas-common.inc:417
 msgid ""
@@ -12278,6 +12182,9 @@ msgid ""
 "addressline={Street No.}, postcode={Postcode}, postcodesep={}, city={City}, "
 "country={Country}"
 msgstr ""
+"Варіанти пар «ключ-значення» (відокремлені комами):\\n organization={Універси"
+"тет}, addressline={Вулиця, №}, postcode={Поштовий індекс}, postcodesep={}, ci"
+"ty={Місто}, country={Країна}"
 
 #: lib/layouts/cas-common.inc:436 lib/layouts/elsart.layout:178
 #: lib/layouts/lettre.layout:453 lib/layouts/llncs.layout:254
@@ -12288,67 +12195,62 @@ msgstr "Ел. пошта:"
 #: lib/layouts/cas-common.inc:439
 msgid "Leave empty for an email address, or enter 'url' for a URL"
 msgstr ""
+"Не заповнюйте, якщо це адреса електронної пошти, або введіть «url», якщо це а"
+"дреса"
 
 #: lib/layouts/cas-common.inc:454
-#, fuzzy
 msgid "Short Authors"
-msgstr "Скорочений запис автора"
+msgstr "Скорочений запис авторів"
 
 #: lib/layouts/cas-common.inc:464
-#, fuzzy
 msgid "Short Authors:"
-msgstr "Скорочений запис автора"
+msgstr "Скорочений запис авторів:"
 
 #: lib/layouts/cas-common.inc:478 lib/layouts/jss.layout:129
 msgid "Short Title:"
 msgstr "Скорочений заголовок:"
 
 #: lib/layouts/cas-common.inc:535
-#, fuzzy
 msgid "Keywords header"
-msgstr "Ключові слова: "
+msgstr "Заголовок «Ключові слова»"
 
 #: lib/layouts/cas-common.inc:536
 msgid "Override the default 'Keywords' header text (default: Keywords)"
 msgstr ""
+"Перевизначити типовий текст заголовка «Ключові слова» (типове значення: «Keyw"
+"ords»)"
 
 #: lib/layouts/cas-common.inc:550
-#, fuzzy
 msgid "MSC Codes"
-msgstr "Код"
+msgstr "Коди MSC"
 
 #: lib/layouts/cas-common.inc:560
 msgid "MSC:"
-msgstr ""
+msgstr "MSC:"
 
 #: lib/layouts/cas-common.inc:562
-#, fuzzy
 msgid "Year"
-msgstr "Роки"
+msgstr "Рік"
 
 #: lib/layouts/cas-common.inc:563
 msgid "MSC year edition, e.g. 2010 or 2020"
-msgstr ""
+msgstr "Рік редакції MSC, наприклад 2010 або 2020"
 
 #: lib/layouts/cas-common.inc:573
-#, fuzzy
 msgid "JEL Codes"
-msgstr "Код"
+msgstr "Коди JEL"
 
 #: lib/layouts/cas-common.inc:581
-#, fuzzy
 msgid "PACS Codes"
-msgstr "Поштовий код"
+msgstr "Коди PACS"
 
 #: lib/layouts/cas-common.inc:584
-#, fuzzy
 msgid "PACS:"
-msgstr "PACS"
+msgstr "PACS:"
 
 #: lib/layouts/cas-common.inc:632 lib/layouts/cas-common.inc:643
-#, fuzzy
 msgid "Highlights"
-msgstr "Виблиски:"
+msgstr "Акценти"
 
 #: lib/layouts/cas-common.inc:646 lib/layouts/cas-common.inc:664
 #: lib/layouts/sectionbox.module:28 lib/layouts/todonotes.module:47
@@ -12357,78 +12259,69 @@ msgstr "Заголовок"
 
 #: lib/layouts/cas-common.inc:647
 msgid "Override the default 'Highlights' heading"
-msgstr ""
+msgstr "Перевизначити типовий заголовок розділу «Акценти»"
 
 #: lib/layouts/cas-common.inc:657 lib/layouts/cas-common.inc:661
-#, fuzzy
 msgid "Graphical Abstract"
-msgstr "Графічний пункт змісту"
+msgstr "Графічне резюме"
 
 #: lib/layouts/cas-common.inc:665
 msgid "Override the default 'Graphical Abstract' heading"
-msgstr ""
+msgstr "Перевизначити типовий заголовок розділу «Графічне резюме»"
 
 #: lib/layouts/cas-common.inc:677
 msgid "CRediT Role"
-msgstr ""
+msgstr "Роль CRediT"
 
 #: lib/layouts/cas-common.inc:687
 msgid "CRediT Role:"
-msgstr ""
+msgstr "Роль CRediT:"
 
 #: lib/layouts/cas-common.inc:697
-#, fuzzy
 msgid "Print Credits"
-msgstr "Подяки"
+msgstr "Вивести подяки"
 
 #: lib/layouts/cas-common.inc:706
-#, fuzzy
 msgid "Print CRediT Contributions"
-msgstr "Список співавторів"
+msgstr "Вивести внески CRediT"
 
 #: lib/layouts/cas-common.inc:726
-#, fuzzy
 msgid "Photo file"
-msgstr "Фото"
+msgstr "Файл фотографії"
 
 #: lib/layouts/cas-common.inc:727
 msgid "Path to author photo image file (leave empty for text-only biography)"
 msgstr ""
+"Шлях до файла фотознімка автора (не заповнюйте для біографій без зображень)"
 
 #: lib/layouts/cas-common.inc:732
-#, fuzzy
 msgid "Author name printed in bold before the biography text"
-msgstr "Код LaTeX, який слід вставити до першого запису бібліографії"
+msgstr "Ім'я автора буде надруковано напівжирним перед текстом біографії"
 
 #: lib/layouts/cas-common.inc:790
-#, fuzzy
 msgid "Table Options"
-msgstr "Назва таблиці"
+msgstr "Параметри таблиці"
 
 #: lib/layouts/cas-common.inc:791
-#, fuzzy
 msgid "Table Options|O"
-msgstr "Назва таблиці"
+msgstr "Параметри таблиці|П"
 
 #: lib/layouts/cas-common.inc:793
-#, fuzzy
 msgid "Additional table options"
-msgstr "Додаткові параметри LaTeX"
+msgstr "Додаткові параметри таблиці"
 
 #: lib/layouts/cas-common.inc:804
-#, fuzzy
 msgid "Mini template for this list (see CAS manual for details)"
 msgstr ""
-"Мінішаблон для цього списку (див. підручник з beamer, щоб дізнатися більше)"
+"Мінішаблон для цього списку (див. підручник з CAS, щоб дізнатися більше)"
 
 #: lib/layouts/cas-dc.layout:3 lib/examples/Articles:0
-#, fuzzy
 msgid "Elsevier CAS (Double Column)"
-msgstr "Elsevier (застаріла версія)"
+msgstr "Elsevier CAS (два стовпчики)"
 
 #: lib/layouts/cas-sc.layout:3 lib/examples/Articles:0
 msgid "Elsevier CAS (Single Column)"
-msgstr ""
+msgstr "Elsevier CAS (один стовпчик)"
 
 #: lib/layouts/chess.layout:3 lib/examples/Articles:0
 msgid "Chess"
@@ -13360,9 +13253,8 @@ msgid "Die TeXnische Komoedie"
 msgstr "Die TeXnische Komoedie"
 
 #: lib/layouts/econsocart.layout:3 lib/examples/Articles:0
-#, fuzzy
 msgid "Econometric Society Journals"
-msgstr "Econometrica"
+msgstr "Журнали Економетричного Товариства"
 
 #: lib/layouts/econsocart.layout:34 lib/layouts/ectaart.layout:25
 msgid "RunTitle"
@@ -13397,24 +13289,20 @@ msgid "Keyword"
 msgstr "Ключове слово"
 
 #: lib/layouts/econsocart.layout:120
-#, fuzzy
 msgid "Funding"
-msgstr "Кодування"
+msgstr "Фінансування"
 
 #: lib/layouts/econsocart.layout:125
-#, fuzzy
 msgid "Funding:"
-msgstr "Спосіб поводження:"
+msgstr "Фінансування:"
 
 #: lib/layouts/econsocart.layout:128
-#, fuzzy
 msgid "Coeditor"
-msgstr "Для редакторів"
+msgstr "Співредактор"
 
 #: lib/layouts/econsocart.layout:133
-#, fuzzy
 msgid "Coeditor:"
-msgstr "&Редактор:"
+msgstr "Співредактор:"
 
 #: lib/layouts/econsocart.layout:213
 #: lib/layouts/theorems-ams-extended-bytype.module:326
@@ -13435,7 +13323,7 @@ msgstr "Припущення"
 
 #: lib/layouts/econsocart.layout:278
 msgid "    Q.E.D."
-msgstr ""
+msgstr "    Q.E.D."
 
 #: lib/layouts/econsocart.layout:359 lib/layouts/ijmpc.layout:458
 #: lib/layouts/ijmpd.layout:489 lib/layouts/ijmpd.layout:493
@@ -13468,6 +13356,7 @@ msgstr "Легенда"
 #: lib/layouts/econsocart.layout:387
 msgid "Label to be used to relate an author and his/her address"
 msgstr ""
+"Мітка, яку слід використовувати для пов'язування автора та його/її адреси"
 
 #: lib/layouts/econsocart.layout:394 lib/layouts/ectaart.layout:224
 msgid "Name (First Name)"
@@ -13484,42 +13373,36 @@ msgid "Name (Surname)"
 msgstr "Ім’я (Прізвище)"
 
 #: lib/layouts/econsocart.layout:418
-#, fuzzy
 msgid "Email Address"
-msgstr "Адреса ел. пошти: "
+msgstr "Адреса електронної пошти"
 
 #: lib/layouts/econsocart.layout:423
-#, fuzzy
 msgid "Label of this e-mail address"
-msgstr "Посилання на адресу електронної пошти"
+msgstr "Мітка цієї адреси електронної пошти"
 
 #: lib/layouts/econsocart.layout:442
 msgid "Label of this address to relate it to authors"
-msgstr ""
+msgstr "Мітка цієї адреси для встановлення зв'язку з авторами"
 
 #: lib/layouts/econsocart.layout:453
-#, fuzzy
 msgid "Address Division"
-msgstr "Параметр адреси"
+msgstr "Підрозділ адреси"
 
 #: lib/layouts/econsocart.layout:456
-#, fuzzy
 msgid "Organization Division"
-msgstr "Організація"
+msgstr "Розділ організації"
 
 #: lib/layouts/econsocart.layout:462
-#, fuzzy
 msgid "Address Organization"
-msgstr "Параметр адреси"
+msgstr "Організація адреси"
 
 #: lib/layouts/econsocart.layout:465
-#, fuzzy
 msgid "Organization Name"
-msgstr "Організація"
+msgstr "Назва організації"
 
 #: lib/layouts/ectaart.layout:3
 msgid "Econometrica (ectaart, obsolete)"
-msgstr ""
+msgstr "Econometrica (ectaart, застарілий)"
 
 #: lib/layouts/ectaart.layout:81 lib/layouts/elsart.layout:154
 msgid "Address Option"
@@ -13810,21 +13693,18 @@ msgstr "Кінцева примітка ##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
 #: lib/layouts/memoir.layout:310
-#, fuzzy
 msgid "endnote ##"
-msgstr "Кінцева примітка ##"
+msgstr "кінцева примітка ##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
 #: lib/layouts/memoir.layout:310
-#, fuzzy
 msgid "Endnotes ##"
-msgstr "Кінцева примітка ##"
+msgstr "Кінцеві примітки ##"
 
 #: lib/layouts/endnotes.module:16 lib/layouts/enotez.module:16
 #: lib/layouts/memoir.layout:310
-#, fuzzy
 msgid "endnotes ##"
-msgstr "Кінцева примітка ##"
+msgstr "кінцеві примітки ##"
 
 #: lib/layouts/endnotes.module:19 lib/layouts/enotez.module:19
 #: lib/layouts/foottoend.module:16 lib/layouts/foottoenotez.module:17
@@ -15220,124 +15100,100 @@ msgid "Hebrew Article"
 msgstr "Стаття на івриті"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
-#, fuzzy
 msgid "Theorem \\thesection.\\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "Теорема \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
-#, fuzzy
 msgid "theorem \\thesection.\\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "теорема \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
-#, fuzzy
 msgid "Theorems \\thesection.\\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "Теореми \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:14 lib/layouts/theorems-sec.module:18
-#, fuzzy
 msgid "theorems \\thesection.\\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "теореми \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
-#, fuzzy
 msgid "Corollary \\thesection.\\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "Наслідок \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
-#, fuzzy
 msgid "corollary \\thesection.\\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "наслідок \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
-#, fuzzy
 msgid "Corollaries \\thesection.\\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "Наслідки \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:15 lib/layouts/theorems-sec.module:19
-#, fuzzy
 msgid "corollaries \\thesection.\\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "наслідки \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
-#, fuzzy
 msgid "Lemma \\thesection.\\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "Лема \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
-#, fuzzy
 msgid "lemma \\thesection.\\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "лема \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
-#, fuzzy
 msgid "Lemmas \\thesection.\\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "Леми \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:16 lib/layouts/theorems-sec.module:20
-#, fuzzy
 msgid "lemmas \\thesection.\\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "леми \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
-#, fuzzy
 msgid "Claim \\thesection.\\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "Вимога \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
-#, fuzzy
 msgid "claim \\thesection.\\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "вимога \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
-#, fuzzy
 msgid "Claims \\thesection.\\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "Вимоги \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:17 lib/layouts/theorems-sec.module:29
-#, fuzzy
 msgid "claims \\thesection.\\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "вимоги \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
-#, fuzzy
 msgid "Definition \\thesection.\\arabic{theorem}"
-msgstr "Означення \\arabic{theorem}"
+msgstr "Означення \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
-#, fuzzy
 msgid "definition \\thesection.\\arabic{theorem}"
-msgstr "Означення \\arabic{theorem}"
+msgstr "означення \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
-#, fuzzy
 msgid "Definitions \\thesection.\\arabic{theorem}"
-msgstr "Означення \\arabic{theorem}"
+msgstr "Означення \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:18 lib/layouts/theorems-sec.module:23
-#, fuzzy
 msgid "definitions \\thesection.\\arabic{theorem}"
-msgstr "Означення \\arabic{theorem}"
+msgstr "означення \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
-#, fuzzy
 msgid "Remark \\thesection.\\arabic{theorem}"
-msgstr "Зауваження \\arabic{theorem}"
+msgstr "Зауваження \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
-#, fuzzy
 msgid "remark \\thesection.\\arabic{theorem}"
-msgstr "Зауваження \\arabic{theorem}"
+msgstr "зауваження \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
-#, fuzzy
 msgid "Remarks \\thesection.\\arabic{theorem}"
-msgstr "Зауваження \\arabic{theorem}"
+msgstr "Зауваження \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:19 lib/layouts/theorems-sec.module:28
-#, fuzzy
 msgid "remarks \\thesection.\\arabic{theorem}"
-msgstr "Зауваження \\arabic{theorem}"
+msgstr "зауваження \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/heb-article.layout:85 lib/layouts/theorems-ams.inc:336
 #: lib/layouts/theorems.inc:338
@@ -15556,21 +15412,18 @@ msgstr "Вимога ##"
 
 #: lib/layouts/ijmpc.layout:469 lib/layouts/ijmpd.layout:503
 #: lib/layouts/theorems-counters-bytype.inc:62
-#, fuzzy
 msgid "claim ##"
-msgstr "Вимога ##"
+msgstr "вимога ##"
 
 #: lib/layouts/ijmpc.layout:469 lib/layouts/ijmpd.layout:503
 #: lib/layouts/theorems-counters-bytype.inc:62
-#, fuzzy
 msgid "Claims ##"
-msgstr "Вимога ##"
+msgstr "Вимоги ##"
 
 #: lib/layouts/ijmpc.layout:469 lib/layouts/ijmpd.layout:503
 #: lib/layouts/theorems-counters-bytype.inc:62
-#, fuzzy
 msgid "claims ##"
-msgstr "Вимога ##"
+msgstr "вимоги ##"
 
 #: lib/layouts/ijmpc.layout:473 lib/layouts/ijmpd.layout:507
 #: lib/layouts/theorems-ams-bytype.inc:332
@@ -15608,19 +15461,16 @@ msgid "Theorem ##"
 msgstr "Теорема ##"
 
 #: lib/layouts/ijmpd.layout:434 lib/layouts/theorems-counters-bytype.inc:7
-#, fuzzy
 msgid "theorem ##"
-msgstr "Теорема ##"
+msgstr "теорема ##"
 
 #: lib/layouts/ijmpd.layout:434 lib/layouts/theorems-counters-bytype.inc:7
-#, fuzzy
 msgid "Theorems ##"
-msgstr "Теорема ##"
+msgstr "Теореми ##"
 
 #: lib/layouts/ijmpd.layout:434 lib/layouts/theorems-counters-bytype.inc:7
-#, fuzzy
 msgid "theorems ##"
-msgstr "Теорема ##"
+msgstr "теореми ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
@@ -15629,21 +15479,18 @@ msgstr "Наслідок ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
-#, fuzzy
 msgid "corollary ##"
 msgstr "Наслідок ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
-#, fuzzy
 msgid "Corollaries ##"
-msgstr "Наслідки"
+msgstr "Наслідки ##"
 
 #: lib/layouts/ijmpd.layout:465 lib/layouts/theorems-counters-bytype.inc:12
 #: lib/layouts/theorems-without-preamble.inc:87
-#, fuzzy
 msgid "corollaries ##"
-msgstr "наслідки"
+msgstr "наслідки ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
@@ -15652,21 +15499,18 @@ msgstr "Лема ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
-#, fuzzy
 msgid "lemma ##"
-msgstr "Лема ##"
+msgstr "лема ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
-#, fuzzy
 msgid "Lemmas ##"
-msgstr "Лема ##"
+msgstr "Леми ##"
 
 #: lib/layouts/ijmpd.layout:474 lib/layouts/theorems-counters-bytype.inc:17
 #: lib/layouts/theorems-without-preamble.inc:110
-#, fuzzy
 msgid "lemmas ##"
-msgstr "Лема ##"
+msgstr "леми ##"
 
 #: lib/layouts/ijmpd.layout:491
 #: lib/layouts/theorems-counters-extended-bytype.inc:44
@@ -15677,23 +15521,20 @@ msgstr "Питання ##"
 #: lib/layouts/ijmpd.layout:491
 #: lib/layouts/theorems-counters-extended-bytype.inc:44
 #: lib/layouts/theorems-without-preamble.inc:506
-#, fuzzy
 msgid "question ##"
-msgstr "Питання ##"
+msgstr "питання ##"
 
 #: lib/layouts/ijmpd.layout:491
 #: lib/layouts/theorems-counters-extended-bytype.inc:44
 #: lib/layouts/theorems-without-preamble.inc:506
-#, fuzzy
 msgid "Questions ##"
 msgstr "Питання ##"
 
 #: lib/layouts/ijmpd.layout:491
 #: lib/layouts/theorems-counters-extended-bytype.inc:44
 #: lib/layouts/theorems-without-preamble.inc:506
-#, fuzzy
 msgid "questions ##"
-msgstr "Питання ##"
+msgstr "питання ##"
 
 #: lib/layouts/ijmpd.layout:516 lib/layouts/theorems-counters-bytype.inc:26
 #: lib/layouts/theorems-without-preamble.inc:179
@@ -15702,21 +15543,18 @@ msgstr "Припущення ##"
 
 #: lib/layouts/ijmpd.layout:516 lib/layouts/theorems-counters-bytype.inc:26
 #: lib/layouts/theorems-without-preamble.inc:179
-#, fuzzy
 msgid "conjecture ##"
-msgstr "Припущення ##"
+msgstr "припущення ##"
 
 #: lib/layouts/ijmpd.layout:516 lib/layouts/theorems-counters-bytype.inc:26
 #: lib/layouts/theorems-without-preamble.inc:179
-#, fuzzy
 msgid "Conjectures ##"
 msgstr "Припущення ##"
 
 #: lib/layouts/ijmpd.layout:516 lib/layouts/theorems-counters-bytype.inc:26
 #: lib/layouts/theorems-without-preamble.inc:179
-#, fuzzy
 msgid "conjectures ##"
-msgstr "Припущення ##"
+msgstr "припущення ##"
 
 #: lib/layouts/ijmpd.layout:526 lib/layouts/theorems-without-preamble.inc:155
 msgid "Prop(osition)"
@@ -15731,23 +15569,20 @@ msgstr "Твердження ##"
 #: lib/layouts/ijmpd.layout:528 lib/layouts/theorems-counters-bytype.inc:22
 #: lib/layouts/theorems-without-preamble.inc:133
 #: lib/layouts/theorems-without-preamble.inc:156
-#, fuzzy
 msgid "proposition ##"
-msgstr "Твердження ##"
+msgstr "твердження ##"
 
 #: lib/layouts/ijmpd.layout:528 lib/layouts/theorems-counters-bytype.inc:22
 #: lib/layouts/theorems-without-preamble.inc:133
 #: lib/layouts/theorems-without-preamble.inc:156
-#, fuzzy
 msgid "Propositions ##"
 msgstr "Твердження ##"
 
 #: lib/layouts/ijmpd.layout:528 lib/layouts/theorems-counters-bytype.inc:22
 #: lib/layouts/theorems-without-preamble.inc:133
 #: lib/layouts/theorems-without-preamble.inc:156
-#, fuzzy
 msgid "propositions ##"
-msgstr "Твердження ##"
+msgstr "твердження ##"
 
 #: lib/layouts/initials.module:2
 msgid "Initials (Drop Caps)"
@@ -16489,22 +16324,20 @@ msgid "Numbered Example (Multiline)"
 msgstr "Нумерований приклад (багаторядковий)"
 
 #: lib/layouts/linguistics.module:20
-#, fuzzy
 msgid "(\\theequation)"
-msgstr "\\thesection"
+msgstr "(\\theequation)"
 
 #: lib/layouts/linguistics.module:21 lib/layouts/linguistics.module:30
 msgid "##"
-msgstr ""
+msgstr "##"
 
 #: lib/layouts/linguistics.module:27 lib/layouts/linguistics.module:111
 msgid "Subexample"
 msgstr "Підприклад"
 
 #: lib/layouts/linguistics.module:29
-#, fuzzy
 msgid "(\\theequation) (\\alph{subexamplei})"
-msgstr "\\theexamplei (\\alph{subexamplei})"
+msgstr "(\\theequation) (\\alph{subexamplei})"
 
 #: lib/layouts/linguistics.module:39
 msgid "Numbered Example (multiline)"
@@ -16900,16 +16733,15 @@ msgstr "значення"
 
 #: lib/layouts/linguistics.module:565
 msgid "Tableaux"
-msgstr "Таблиця"
+msgstr "Табло"
 
 #: lib/layouts/linguistics.module:569
 msgid "Tableau"
 msgstr "Табло"
 
 #: lib/layouts/linguistics.module:569
-#, fuzzy
 msgid "Sub-Tableau"
-msgstr "Табло"
+msgstr "Підтабло"
 
 #: lib/layouts/linguistics.module:575
 msgid "List of Tableaux"
@@ -16920,38 +16752,32 @@ msgid "Tableau ##"
 msgstr "Табло ##"
 
 #: lib/layouts/linguistics.module:578
-#, fuzzy
 msgid "tableau ##"
-msgstr "Табло ##"
+msgstr "табло ##"
 
 #: lib/layouts/linguistics.module:578
-#, fuzzy
 msgid "Tableaux ##"
 msgstr "Табло ##"
 
 #: lib/layouts/linguistics.module:578
-#, fuzzy
 msgid "tableaux ##"
-msgstr "Табло ##"
+msgstr "табло ##"
 
 #: lib/layouts/litinsets.inc:13 lib/layouts/litinsets.inc:19
 msgid "Chunk ##"
 msgstr "Фрагмент ##"
 
 #: lib/layouts/litinsets.inc:13
-#, fuzzy
 msgid "chunk ##"
-msgstr "Фрагмент ##"
+msgstr "фрагмент ##"
 
 #: lib/layouts/litinsets.inc:13
-#, fuzzy
 msgid "Chunks ##"
-msgstr "Фрагмент ##"
+msgstr "Фрагменти ##"
 
 #: lib/layouts/litinsets.inc:13
-#, fuzzy
 msgid "chunks ##"
-msgstr "Фрагмент ##"
+msgstr "фрагменти ##"
 
 #: lib/layouts/litinsets.inc:16
 msgid "Literate programming"
@@ -17681,19 +17507,16 @@ msgid "Chapter ##"
 msgstr "Глава ##"
 
 #: lib/layouts/numreport.inc:11 lib/layouts/stdcounters.inc:16
-#, fuzzy
 msgid "chapter ##"
-msgstr "Глава ##"
+msgstr "глава ##"
 
 #: lib/layouts/numreport.inc:11 lib/layouts/stdcounters.inc:16
-#, fuzzy
 msgid "Chapters ##"
-msgstr "Глава ##"
+msgstr "Глави ##"
 
 #: lib/layouts/numreport.inc:11 lib/layouts/stdcounters.inc:16
-#, fuzzy
 msgid "chapters ##"
-msgstr "Глава ##"
+msgstr "глави ##"
 
 #: lib/layouts/numreport.inc:18 lib/layouts/stdcounters.inc:22
 #: lib/layouts/stdcounters.inc:28 lib/layouts/stdcounters.inc:34
@@ -17702,21 +17525,18 @@ msgstr "Розділ ##"
 
 #: lib/layouts/numreport.inc:18 lib/layouts/stdcounters.inc:22
 #: lib/layouts/stdcounters.inc:28 lib/layouts/stdcounters.inc:34
-#, fuzzy
 msgid "section ##"
-msgstr "Розділ ##"
+msgstr "розділ ##"
 
 #: lib/layouts/numreport.inc:18 lib/layouts/stdcounters.inc:22
 #: lib/layouts/stdcounters.inc:28 lib/layouts/stdcounters.inc:34
-#, fuzzy
 msgid "Sections ##"
-msgstr "Розділ ##"
+msgstr "Розділи ##"
 
 #: lib/layouts/numreport.inc:18 lib/layouts/stdcounters.inc:22
 #: lib/layouts/stdcounters.inc:28 lib/layouts/stdcounters.inc:34
-#, fuzzy
 msgid "sections ##"
-msgstr "Розділ ##"
+msgstr "розділи ##"
 
 #: lib/layouts/numreport.inc:46 lib/layouts/stdcounters.inc:92
 #: lib/layouts/stdcounters.inc:97
@@ -17730,15 +17550,13 @@ msgstr "підрядкова примітка \\arabic{footnote}"
 
 #: lib/layouts/numreport.inc:46 lib/layouts/stdcounters.inc:92
 #: lib/layouts/stdcounters.inc:97
-#, fuzzy
 msgid "Footnotes \\arabic{footnote}"
-msgstr "Підрядкова примітка \\arabic{footnote}"
+msgstr "Підрядкові примітки \\arabic{footnote}"
 
 #: lib/layouts/numreport.inc:46 lib/layouts/stdcounters.inc:92
 #: lib/layouts/stdcounters.inc:97
-#, fuzzy
 msgid "footnotes \\arabic{footnote}"
-msgstr "підрядкова примітка \\arabic{footnote}"
+msgstr "підрядкові примітки \\arabic{footnote}"
 
 #: lib/layouts/numrevtex.inc:9
 msgid "\\Roman{section}."
@@ -18333,7 +18151,8 @@ msgid "Left Column"
 msgstr "Лівий стовпчик"
 
 #: lib/layouts/powerdot.layout:516
-msgid "Enter the text of the left column here (right column in main paragraph)"
+msgid ""
+"Enter the text of the left column here (right column in main paragraph)"
 msgstr "Тут вкажіть текст у лівому стовпці (правим стовпцем є основний абзац)"
 
 #: lib/layouts/powerdot.layout:614 lib/layouts/stdcounters.inc:50
@@ -18522,9 +18341,8 @@ msgid "Video"
 msgstr "Відео"
 
 #: lib/layouts/revtex4-x.inc:329
-#, fuzzy
 msgid "Sub-Video"
-msgstr "Відео"
+msgstr "Підвідео"
 
 #: lib/layouts/revtex4-x.inc:332
 msgid "List of Videos"
@@ -18535,19 +18353,16 @@ msgid "Video ##"
 msgstr "Відео ##"
 
 #: lib/layouts/revtex4-x.inc:339
-#, fuzzy
 msgid "video ##"
-msgstr "Відео ##"
+msgstr "відео ##"
 
 #: lib/layouts/revtex4-x.inc:339
-#, fuzzy
 msgid "Videos ##"
 msgstr "Відео ##"
 
 #: lib/layouts/revtex4-x.inc:339
-#, fuzzy
 msgid "videos ##"
-msgstr "Відео ##"
+msgstr "відео ##"
 
 #: lib/layouts/revtex4-x.inc:343
 msgid "Videos"
@@ -18624,8 +18439,10 @@ msgid "Phrase Text"
 msgstr "Текст фрази"
 
 #: lib/layouts/rsphrase.module:48
-msgid "Argument for statements that requires to specify additional information"
-msgstr "Аргумент до інструкцій, який потребує визначення додаткової інформації"
+msgid ""
+"Argument for statements that requires to specify additional information"
+msgstr ""
+"Аргумент до інструкцій, який потребує визначення додаткової інформації"
 
 #: lib/layouts/rsphrase.module:61
 msgid "S phrase:"
@@ -18718,24 +18535,20 @@ msgid "\\thechapter.\\arabic{equation}"
 msgstr "\\thechapter.\\arabic{equation}"
 
 #: lib/layouts/scrbook.layout:32
-#, fuzzy
 msgid "Equation (\\thechapter.\\arabic{equation})"
-msgstr "рівняння \\thechapter.\\arabic{equation}"
+msgstr "Рівняння (\\thechapter.\\arabic{equation})"
 
 #: lib/layouts/scrbook.layout:32
-#, fuzzy
 msgid "equation (\\thechapter.\\arabic{equation})"
-msgstr "рівняння \\thechapter.\\arabic{equation}"
+msgstr "рівняння (\\thechapter.\\arabic{equation})"
 
 #: lib/layouts/scrbook.layout:32
-#, fuzzy
 msgid "Equations (\\thechapter.\\arabic{equation})"
-msgstr "рівняння \\thechapter.\\arabic{equation}"
+msgstr "Рівняння (\\thechapter.\\arabic{equation})"
 
 #: lib/layouts/scrbook.layout:32
-#, fuzzy
 msgid "equations (\\thechapter.\\arabic{equation})"
-msgstr "рівняння \\thechapter.\\arabic{equation}"
+msgstr "рівняння (\\thechapter.\\arabic{equation})"
 
 #: lib/layouts/scrclass.inc:52
 msgid "\\alph{enumii})"
@@ -19516,81 +19329,68 @@ msgid "Part ##"
 msgstr "Частина ##"
 
 #: lib/layouts/stdcounters.inc:11
-#, fuzzy
 msgid "part ##"
-msgstr "Частина ##"
+msgstr "частина ##"
 
 #: lib/layouts/stdcounters.inc:11
-#, fuzzy
 msgid "Parts ##"
-msgstr "Частина ##"
+msgstr "Частини ##"
 
 #: lib/layouts/stdcounters.inc:11
 msgid "parts ##"
-msgstr ""
+msgstr "частини ##"
 
 #: lib/layouts/stdcounters.inc:40 lib/layouts/stdcounters.inc:46
 msgid "Paragraph ##"
 msgstr "Параграф ##"
 
 #: lib/layouts/stdcounters.inc:40 lib/layouts/stdcounters.inc:46
-#, fuzzy
 msgid "paragraph ##"
-msgstr "Параграф ##"
+msgstr "абзац ##"
 
 #: lib/layouts/stdcounters.inc:40 lib/layouts/stdcounters.inc:46
-#, fuzzy
 msgid "Paragraphs ##"
-msgstr "Параграф ##"
+msgstr "Абзаци ##"
 
 #: lib/layouts/stdcounters.inc:40 lib/layouts/stdcounters.inc:46
-#, fuzzy
 msgid "paragraphs ##"
-msgstr "Параграф ##"
+msgstr "абзаци ##"
 
 #: lib/layouts/stdcounters.inc:51
 msgid "\\arabic{enumi}."
 msgstr "\\arabic{enumi}."
 
 #: lib/layouts/stdcounters.inc:52
-#, fuzzy
 msgid "Item \\arabic{enumi}"
-msgstr "\\arabic{enumi}."
+msgstr "Пункт \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:52
-#, fuzzy
 msgid "item \\arabic{enumi}"
-msgstr "\\arabic{enumi}."
+msgstr "пункт \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:52
-#, fuzzy
 msgid "Items \\arabic{enumi}"
-msgstr "\\arabic{enumi}."
+msgstr "Пункти \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:52
-#, fuzzy
 msgid "items \\arabic{enumi}"
-msgstr "\\arabic{enumi}."
+msgstr "пункти \\arabic{enumi}"
 
 #: lib/layouts/stdcounters.inc:59
-#, fuzzy
 msgid "Item \\arabic{enumi}\\alph{enumii}"
-msgstr "(\\arabic{enumiii})"
+msgstr "Пункт \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:59
-#, fuzzy
 msgid "item \\arabic{enumi}\\alph{enumii}"
-msgstr "(\\arabic{enumiii})"
+msgstr "пункт \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:59
-#, fuzzy
 msgid "Items \\arabic{enumi}\\alph{enumii}"
-msgstr "(\\arabic{enumiii})"
+msgstr "Пункти \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:59
-#, fuzzy
 msgid "items \\arabic{enumi}\\alph{enumii}"
-msgstr "(\\arabic{enumiii})"
+msgstr "пункти \\arabic{enumi}\\alph{enumii}"
 
 #: lib/layouts/stdcounters.inc:65
 msgid "\\roman{enumiii}."
@@ -19598,19 +19398,19 @@ msgstr "\\roman{enumiii}."
 
 #: lib/layouts/stdcounters.inc:66
 msgid "Item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr ""
+msgstr "Пункт \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:66
 msgid "item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr ""
+msgstr "пункт \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:66
 msgid "Items \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr ""
+msgstr "Пункти \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:66
 msgid "items \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
-msgstr ""
+msgstr "пункти \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}"
 
 #: lib/layouts/stdcounters.inc:72
 msgid "\\Alph{enumiv}."
@@ -19618,58 +19418,51 @@ msgstr "\\Alph{enumiv}."
 
 #: lib/layouts/stdcounters.inc:73
 msgid "Item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
-msgstr ""
+msgstr "Пункт \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
 
 #: lib/layouts/stdcounters.inc:73
 msgid "item \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
-msgstr ""
+msgstr "пункт \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
 
 #: lib/layouts/stdcounters.inc:73
 msgid "Items \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
-msgstr ""
+msgstr "Пункти \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
 
 #: lib/layouts/stdcounters.inc:73
 msgid "items \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
-msgstr ""
+msgstr "пункти \\arabic{enumi}(\\alph{enumii})\\roman{enumiii}\\Alph{enumiv}"
 
 #: lib/layouts/stdcounters.inc:82
 msgid "Listing ##"
 msgstr "Текст програми ##"
 
 #: lib/layouts/stdcounters.inc:82
-#, fuzzy
 msgid "listing ##"
-msgstr "Текст програми ##"
+msgstr "текст програми ##"
 
 #: lib/layouts/stdcounters.inc:82
-#, fuzzy
 msgid "Listings ##"
-msgstr "Текст програми ##"
+msgstr "Тексти програм ##"
 
 #: lib/layouts/stdcounters.inc:82
-#, fuzzy
 msgid "listings ##"
-msgstr "Текст програми ##"
+msgstr "тексти програм ##"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "Equation (##)"
-msgstr "Рівняння ##"
+msgstr "Рівняння (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "equation (##)"
-msgstr "Рівняння ##"
+msgstr "рівняння (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "Equations (##)"
-msgstr "Рівняння ##"
+msgstr "Рівняння (##)"
 
 #: lib/layouts/stdcounters.inc:87 lib/layouts/subequations.module:18
-#, fuzzy
 msgid "equations (##)"
-msgstr "Рівняння ##"
+msgstr "рівняння (##)"
 
 #: lib/layouts/stdcounters.inc:98
 msgid "\\fnsymbol{thanks}"
@@ -19727,9 +19520,8 @@ msgid "Margin"
 msgstr "Поле"
 
 #: lib/layouts/stdinsets.inc:52
-#, fuzzy
 msgid "Foot ##"
-msgstr "У підвалі"
+msgstr "Підвал ##"
 
 #: lib/layouts/stdinsets.inc:181
 msgid "Greyedout"
@@ -19832,22 +19624,20 @@ msgid "Verbatim*"
 msgstr "Verbatim*"
 
 #: lib/layouts/stdlists.inc:76
-#, fuzzy
 msgid "Item[[enumerate]]"
-msgstr "Нумерація"
+msgstr "Пункт"
 
 #: lib/layouts/stdlists.inc:76
-#, fuzzy
 msgid "item[[enumerate]]"
-msgstr "Нумерація"
+msgstr "пункт"
 
 #: lib/layouts/stdlists.inc:77
 msgid "Items[[enumerate]]"
-msgstr ""
+msgstr "Пункти"
 
 #: lib/layouts/stdlists.inc:77
 msgid "items[[enumerate]]"
-msgstr ""
+msgstr "пункти"
 
 #: lib/layouts/stdsections.inc:15 lib/layouts/svcommon.inc:128
 msgid "Part \\thepart"
@@ -19878,19 +19668,16 @@ msgstr ""
 "підручником щодо математичних формул."
 
 #: lib/layouts/subequations.module:15
-#, fuzzy
 msgid "Sub-Equation"
 msgstr "Підрівняння"
 
 #: lib/layouts/subequations.module:17
-#, fuzzy
 msgid "\\theequation\\alph{subequation}"
-msgstr "\\thesection.\\arabic{equation}"
+msgstr "\\theequation\\alph{subequation}"
 
 #: lib/layouts/subequations.module:25
-#, fuzzy
 msgid "Subequations (##)"
-msgstr "Підрівняння"
+msgstr "Підрівняння (##)"
 
 #: lib/layouts/svcommon.inc:125 lib/layouts/svmult.layout:117
 msgid "PartBacktext"
@@ -21125,19 +20912,16 @@ msgid "Case \\arabic{casei}"
 msgstr "Варіант \\arabic{casei}"
 
 #: lib/layouts/theorems-case.inc:13
-#, fuzzy
 msgid "case \\arabic{casei}"
-msgstr "Варіант \\arabic{casei}"
+msgstr "варіант \\arabic{casei}"
 
 #: lib/layouts/theorems-case.inc:13
-#, fuzzy
 msgid "Cases \\arabic{casei}"
-msgstr "Варіант \\arabic{casei}"
+msgstr "Варіанти \\arabic{casei}"
 
 #: lib/layouts/theorems-case.inc:13
-#, fuzzy
 msgid "cases \\arabic{casei}"
-msgstr "Варіант \\arabic{casei}"
+msgstr "варіанти \\arabic{casei}"
 
 #: lib/layouts/theorems-case.inc:14
 msgid "Case \\arabic{casei}."
@@ -21156,19 +20940,16 @@ msgid "Case \\roman{caseii}"
 msgstr "Варіант \\roman{caseii}"
 
 #: lib/layouts/theorems-case.inc:20
-#, fuzzy
 msgid "case \\roman{caseii}"
-msgstr "Варіант \\roman{caseii}"
+msgstr "варіант \\roman{caseii}"
 
 #: lib/layouts/theorems-case.inc:20
-#, fuzzy
 msgid "Cases \\roman{caseii}"
-msgstr "Варіант \\roman{caseii}"
+msgstr "Варіанти \\roman{caseii}"
 
 #: lib/layouts/theorems-case.inc:20
-#, fuzzy
 msgid "cases \\roman{caseii}"
-msgstr "Варіант \\roman{caseii}"
+msgstr "варіанти \\roman{caseii}"
 
 #: lib/layouts/theorems-case.inc:23
 msgid "Case (Level 3)"
@@ -21183,19 +20964,16 @@ msgid "Case \\alph{caseiii}"
 msgstr "Варіант \\alph{caseiii}"
 
 #: lib/layouts/theorems-case.inc:26
-#, fuzzy
 msgid "case \\alph{caseiii}"
-msgstr "Варіант \\alph{caseiii}"
+msgstr "варіант \\alph{caseiii}"
 
 #: lib/layouts/theorems-case.inc:26
-#, fuzzy
 msgid "Cases \\alph{caseiii}"
-msgstr "Варіант \\alph{caseiii}"
+msgstr "Варіанти \\alph{caseiii}"
 
 #: lib/layouts/theorems-case.inc:26
-#, fuzzy
 msgid "cases \\alph{caseiii}"
-msgstr "Варіант \\alph{caseiii}"
+msgstr "варіанти \\alph{caseiii}"
 
 #: lib/layouts/theorems-case.inc:29
 msgid "Case (Level 4)"
@@ -21206,19 +20984,16 @@ msgid "Case \\arabic{caseiv}"
 msgstr "Варіант \\arabic{caseiv}"
 
 #: lib/layouts/theorems-case.inc:31
-#, fuzzy
 msgid "case \\arabic{caseiv}"
-msgstr "Варіант \\arabic{caseiv}"
+msgstr "варіант \\arabic{caseiv}"
 
 #: lib/layouts/theorems-case.inc:31
-#, fuzzy
 msgid "Cases \\arabic{caseiv}"
-msgstr "Варіант \\arabic{caseiv}"
+msgstr "Варіанти \\arabic{caseiv}"
 
 #: lib/layouts/theorems-case.inc:31
-#, fuzzy
 msgid "cases \\arabic{caseiv}"
-msgstr "Варіант \\arabic{caseiv}"
+msgstr "варіанти \\arabic{caseiv}"
 
 #: lib/layouts/theorems-case.inc:32
 msgid "Case \\arabic{caseiv}."
@@ -21258,304 +21033,244 @@ msgstr ""
 "документів з середовищем «chapter»."
 
 #: lib/layouts/theorems-chap.module:19
-#, fuzzy
 msgid "Theorem \\thechapter.\\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "Теорема \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:19
-#, fuzzy
 msgid "theorem \\thechapter.\\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "теорема \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:19
-#, fuzzy
 msgid "Theorems \\thechapter.\\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "Теореми \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:19
-#, fuzzy
 msgid "theorems \\thechapter.\\arabic{theorem}"
-msgstr "Теорема \\arabic{theorem}"
+msgstr "теореми \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
-#, fuzzy
 msgid "Corollary \\thechapter.\\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "Наслідок \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
-#, fuzzy
 msgid "corollary \\thechapter.\\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "наслідок \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
-#, fuzzy
 msgid "Corollaries \\thechapter.\\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "Наслідки \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:20
-#, fuzzy
 msgid "corollaries \\thechapter.\\arabic{theorem}"
-msgstr "Наслідок \\arabic{theorem}"
+msgstr "наслідки \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
-#, fuzzy
 msgid "Lemma \\thechapter.\\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "Лема \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
-#, fuzzy
 msgid "lemma \\thechapter.\\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "лема \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
-#, fuzzy
 msgid "Lemmas \\thechapter.\\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "Леми \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:21
-#, fuzzy
 msgid "lemmas \\thechapter.\\arabic{theorem}"
-msgstr "Лема \\arabic{theorem}"
+msgstr "леми \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
-#, fuzzy
 msgid "Proposition \\thechapter.\\arabic{theorem}"
-msgstr "Твердження \\arabic{theorem}"
+msgstr "Твердження \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
-#, fuzzy
 msgid "proposition \\thechapter.\\arabic{theorem}"
-msgstr "Твердження \\arabic{theorem}"
+msgstr "твердження \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
-#, fuzzy
 msgid "Propositions \\thechapter.\\arabic{theorem}"
-msgstr "Твердження \\arabic{theorem}"
+msgstr "Твердження \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:22
-#, fuzzy
 msgid "propositions \\thechapter.\\arabic{theorem}"
-msgstr "Твердження \\arabic{theorem}"
+msgstr "твердження \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:23
-#, fuzzy
 msgid "Conjecture \\thechapter.\\arabic{theorem}"
-msgstr "Припущення \\arabic{theorem}"
+msgstr "Припущення \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:23
-#, fuzzy
 msgid "conjecture \\thechapter.\\arabic{theorem}"
-msgstr "Припущення \\arabic{theorem}"
+msgstr "припущення \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:23
-#, fuzzy
 msgid "Conjectures \\thechapter.\\arabic{theorem}"
-msgstr "Припущення \\arabic{theorem}"
+msgstr "Припущення \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:23
-#, fuzzy
 msgid "conjectures \\thechapter.\\arabic{theorem}"
-msgstr "Припущення \\arabic{theorem}"
+msgstr "припущення \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:24
-#, fuzzy
 msgid "Definition \\thechapter.\\arabic{theorem}"
-msgstr "Означення \\arabic{theorem}"
+msgstr "Означення \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:24
-#, fuzzy
 msgid "definition \\thechapter.\\arabic{theorem}"
-msgstr "Означення \\arabic{theorem}"
+msgstr "означення \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:24
-#, fuzzy
 msgid "Definitions \\thechapter.\\arabic{theorem}"
-msgstr "Означення \\arabic{theorem}"
+msgstr "Означення \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:24
-#, fuzzy
 msgid "definitions \\thechapter.\\arabic{theorem}"
-msgstr "Означення \\arabic{theorem}"
+msgstr "означення \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:25
-#, fuzzy
 msgid "Example \\thechapter.\\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "Приклад \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:25
-#, fuzzy
 msgid "example \\thechapter.\\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "приклад \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:25
-#, fuzzy
 msgid "Examples \\thechapter.\\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "Приклади \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:25
-#, fuzzy
 msgid "examples \\thechapter.\\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "Приклади \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:26
-#, fuzzy
 msgid "Problem \\thechapter.\\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "Задача \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:26
-#, fuzzy
 msgid "problem \\thechapter.\\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "задача \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:26
-#, fuzzy
 msgid "Problems \\thechapter.\\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "Задачі \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:26
-#, fuzzy
 msgid "problems \\thechapter.\\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "задачі \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
-#, fuzzy
 msgid "Exercise \\thechapter.\\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "Вправа \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
-#, fuzzy
 msgid "exercise \\thechapter.\\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "вправа \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
-#, fuzzy
 msgid "Exercises \\thechapter.\\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "Вправи \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:27
-#, fuzzy
 msgid "exercises \\thechapter.\\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "вправи \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:28
-#, fuzzy
 msgid "Solution \\thechapter.\\arabic{theorem}"
-msgstr "Розв'язування \\arabic{theorem}"
+msgstr "Розв'язування \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:28
-#, fuzzy
 msgid "solution \\thechapter.\\arabic{theorem}"
-msgstr "Розв'язування \\arabic{theorem}"
+msgstr "розв'язування \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:28
-#, fuzzy
 msgid "Solutions \\thechapter.\\arabic{theorem}"
-msgstr "Розв'язування \\arabic{theorem}"
+msgstr "Розв'язування \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:28
-#, fuzzy
 msgid "solutions \\thechapter.\\arabic{theorem}"
-msgstr "рівняння \\thechapter.\\arabic{equation}"
+msgstr "розв'язування \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:29
-#, fuzzy
 msgid "Remark \\thechapter.\\arabic{theorem}"
-msgstr "Зауваження \\arabic{theorem}"
+msgstr "Зауваження \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:29
-#, fuzzy
 msgid "remark \\thechapter.\\arabic{theorem}"
-msgstr "Зауваження \\arabic{theorem}"
+msgstr "зауваження \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:29
-#, fuzzy
 msgid "Remarks \\thechapter.\\arabic{theorem}"
-msgstr "Зауваження \\arabic{theorem}"
+msgstr "Зауваження \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:29
-#, fuzzy
 msgid "remarks \\thechapter.\\arabic{theorem}"
-msgstr "Зауваження \\arabic{theorem}"
+msgstr "зауваження \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:30
-#, fuzzy
 msgid "Claim \\thechapter.\\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "Вимога \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:30
-#, fuzzy
 msgid "claim \\thechapter.\\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "вимога \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:30
-#, fuzzy
 msgid "Claims \\thechapter.\\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "Вимоги \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:30
-#, fuzzy
 msgid "claims \\thechapter.\\arabic{theorem}"
-msgstr "Вимога \\arabic{theorem}"
+msgstr "вимоги \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:31
-#, fuzzy
 msgid "Fact \\thechapter.\\arabic{theorem}"
-msgstr "Факт \\arabic{theorem}"
+msgstr "Факт \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:31
-#, fuzzy
 msgid "fact \\thechapter.\\arabic{theorem}"
-msgstr "\\thechapter.\\arabic{equation}"
+msgstr "факт \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:31
-#, fuzzy
 msgid "Facts \\thechapter.\\arabic{theorem}"
-msgstr "Факт \\arabic{theorem}"
+msgstr "Факти \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:31
-#, fuzzy
 msgid "facts \\thechapter.\\arabic{theorem}"
-msgstr "\\thechapter.\\arabic{equation}"
+msgstr "факти \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:32
-#, fuzzy
 msgid "Criterion \\thechapter.\\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "Критерій \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:32
-#, fuzzy
 msgid "criterion \\thechapter.\\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "критерій \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:32
-#, fuzzy
 msgid "Criteria \\thechapter.\\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "Критерії \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:32
-#, fuzzy
 msgid "criteria \\thechapter.\\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "критерії \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:33
-#, fuzzy
 msgid "Algorithm \\thechapter.\\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "Алгоритм \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:33
-#, fuzzy
 msgid "algorithm \\thechapter.\\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "алгоритм \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:33
-#, fuzzy
 msgid "Algorithms \\thechapter.\\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "Алгоритми \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-chap.module:33
-#, fuzzy
 msgid "algorithms \\thechapter.\\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "алгоритми \\thechapter.\\arabic{theorem}"
 
 #: lib/layouts/theorems-counters-bytype.inc:30
 #: lib/layouts/theorems-without-preamble.inc:209
@@ -21564,44 +21279,38 @@ msgstr "Факт ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:30
 #: lib/layouts/theorems-without-preamble.inc:209
-#, fuzzy
 msgid "fact ##"
-msgstr "Факт ##"
+msgstr "факт ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:30
 #: lib/layouts/theorems-without-preamble.inc:209
-#, fuzzy
 msgid "Facts ##"
-msgstr "Факт ##"
+msgstr "Факти ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:30
 #: lib/layouts/theorems-without-preamble.inc:209
-#, fuzzy
 msgid "facts ##"
-msgstr "факти"
+msgstr "факти ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:35
 #: lib/layouts/theorems-without-preamble.inc:232
 msgid "Definition ##"
-msgstr "Визначення ##"
+msgstr "Означення ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:35
 #: lib/layouts/theorems-without-preamble.inc:232
-#, fuzzy
 msgid "definition ##"
-msgstr "Визначення ##"
+msgstr "означення ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:35
 #: lib/layouts/theorems-without-preamble.inc:232
-#, fuzzy
 msgid "Definitions ##"
-msgstr "Визначення ##"
+msgstr "Означення ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:35
 #: lib/layouts/theorems-without-preamble.inc:232
-#, fuzzy
 msgid "definitions ##"
-msgstr "Визначення ##"
+msgstr "означення ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:39
 #: lib/layouts/theorems-without-preamble.inc:263
@@ -21610,21 +21319,18 @@ msgstr "Приклад ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:39
 #: lib/layouts/theorems-without-preamble.inc:263
-#, fuzzy
 msgid "example ##"
-msgstr "Приклад ##"
+msgstr "приклад ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:39
 #: lib/layouts/theorems-without-preamble.inc:263
-#, fuzzy
 msgid "Examples ##"
-msgstr "Приклад ##"
+msgstr "Приклади ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:39
 #: lib/layouts/theorems-without-preamble.inc:263
-#, fuzzy
 msgid "examples ##"
-msgstr "Приклад ##"
+msgstr "приклади ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:43
 #: lib/layouts/theorems-without-preamble.inc:285
@@ -21635,23 +21341,20 @@ msgstr "Задача ##"
 #: lib/layouts/theorems-counters-bytype.inc:43
 #: lib/layouts/theorems-without-preamble.inc:285
 #: lib/layouts/theorems-without-preamble.inc:311
-#, fuzzy
 msgid "problem ##"
-msgstr "Задача ##"
+msgstr "задача ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:43
 #: lib/layouts/theorems-without-preamble.inc:285
 #: lib/layouts/theorems-without-preamble.inc:311
-#, fuzzy
 msgid "Problems ##"
-msgstr "Задача ##"
+msgstr "Задачі ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:43
 #: lib/layouts/theorems-without-preamble.inc:285
 #: lib/layouts/theorems-without-preamble.inc:311
-#, fuzzy
 msgid "problems ##"
-msgstr "Задача ##"
+msgstr "задачі ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:48
 #: lib/layouts/theorems-without-preamble.inc:392
@@ -21660,81 +21363,66 @@ msgstr "Вправа ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:48
 #: lib/layouts/theorems-without-preamble.inc:392
-#, fuzzy
 msgid "exercise ##"
-msgstr "Вправа ##"
+msgstr "вправа ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:48
 #: lib/layouts/theorems-without-preamble.inc:392
-#, fuzzy
 msgid "Exercises ##"
-msgstr "Вправа ##"
+msgstr "Вправи ##"
 
 #: lib/layouts/theorems-counters-bytype.inc:48
 #: lib/layouts/theorems-without-preamble.inc:392
-#, fuzzy
 msgid "exercises ##"
-msgstr "Вправа ##"
+msgstr "вправи ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:6
-#, fuzzy
 msgid "Criterion ##"
-msgstr "Критерій"
+msgstr "Критерій ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:6
-#, fuzzy
 msgid "criterion ##"
-msgstr "критерій"
+msgstr "критерій ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:6
-#, fuzzy
 msgid "Criteria ##"
-msgstr "Критерії"
+msgstr "Критерії ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:6
-#, fuzzy
 msgid "criteria ##"
-msgstr "критерії"
+msgstr "критерії ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:16
-#, fuzzy
 msgid "Axiom ##"
-msgstr "Аксіома"
+msgstr "Аксіома ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:16
-#, fuzzy
 msgid "axiom ##"
-msgstr "аксіома"
+msgstr "аксіома ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:16
-#, fuzzy
 msgid "Axioms ##"
-msgstr "Аксіоми"
+msgstr "Аксіоми ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:16
-#, fuzzy
 msgid "axioms ##"
-msgstr "аксіоми"
+msgstr "аксіоми ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:20
-#, fuzzy
 msgid "Condition ##"
-msgstr "Умова"
+msgstr "Умова ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:20
-#, fuzzy
 msgid "condition ##"
-msgstr "умова"
+msgstr "умова ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:20
-#, fuzzy
 msgid "Conditions ##"
-msgstr "Умови"
+msgstr "Умови ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:20
-#, fuzzy
 msgid "conditions ##"
-msgstr "умови"
+msgstr "умови ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
@@ -21743,81 +21431,66 @@ msgstr "Примітка ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
-#, fuzzy
 msgid "note ##"
-msgstr "Примітка ##"
+msgstr "примітка ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
-#, fuzzy
 msgid "Notes ##"
-msgstr "Примітка ##"
+msgstr "Примітки ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:24
 #: lib/layouts/theorems-without-preamble.inc:530
-#, fuzzy
 msgid "notes ##"
-msgstr "Кінцева примітка ##"
+msgstr "примітки ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
-#, fuzzy
 msgid "Notation ##"
-msgstr "Позначення"
+msgstr "Позначення ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
-#, fuzzy
 msgid "notation ##"
-msgstr "позначення"
+msgstr "позначення ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
-#, fuzzy
 msgid "Notations ##"
-msgstr "Позначення"
+msgstr "Позначення ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:28
-#, fuzzy
 msgid "notations ##"
-msgstr "позначення"
+msgstr "позначення ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:36
-#, fuzzy
 msgid "Conclusion ##"
-msgstr "Висновки"
+msgstr "Висновок ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:36
-#, fuzzy
 msgid "conclusion ##"
-msgstr "висновок"
+msgstr "висновок ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:36
-#, fuzzy
 msgid "Conclusions ##"
-msgstr "Висновки"
+msgstr "Висновки ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:36
-#, fuzzy
 msgid "conclusions ##"
-msgstr "висновок"
+msgstr "висновки ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:40
-#, fuzzy
 msgid "Assumption ##"
-msgstr "Припущення"
+msgstr "Припущення ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:40
-#, fuzzy
 msgid "assumption ##"
-msgstr "припущення"
+msgstr "припущення ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:40
-#, fuzzy
 msgid "Assumptions ##"
-msgstr "Припущення"
+msgstr "Припущення ##"
 
 #: lib/layouts/theorems-counters-extended-bytype.inc:40
-#, fuzzy
 msgid "assumptions ##"
-msgstr "припущення"
+msgstr "припущення ##"
 
 #: lib/layouts/theorems-named.module:3
 msgid "Standard Theorems (Nameable)"
@@ -21895,184 +21568,148 @@ msgstr ""
 "кожного з розділів окремо)."
 
 #: lib/layouts/theorems-sec.module:21
-#, fuzzy
 msgid "Proposition \\thesection.\\arabic{theorem}"
-msgstr "Твердження \\arabic{theorem}"
+msgstr "Твердження \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:21
-#, fuzzy
 msgid "proposition \\thesection.\\arabic{theorem}"
-msgstr "Твердження \\arabic{theorem}"
+msgstr "твердження \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:21
-#, fuzzy
 msgid "Propositions \\thesection.\\arabic{theorem}"
-msgstr "Твердження \\arabic{theorem}"
+msgstr "Твердження \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:21
-#, fuzzy
 msgid "propositions \\thesection.\\arabic{theorem}"
-msgstr "Твердження \\arabic{theorem}"
+msgstr "твердження \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
-#, fuzzy
 msgid "Conjecture \\thesection.\\arabic{theorem}"
-msgstr "Припущення \\arabic{theorem}"
+msgstr "Припущення \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
-#, fuzzy
 msgid "conjecture \\thesection.\\arabic{theorem}"
-msgstr "Припущення \\arabic{theorem}"
+msgstr "припущення \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
-#, fuzzy
 msgid "Conjectures \\thesection.\\arabic{theorem}"
-msgstr "Припущення \\arabic{theorem}"
+msgstr "Припущення \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:22
-#, fuzzy
 msgid "conjectures \\thesection.\\arabic{theorem}"
-msgstr "Припущення \\arabic{theorem}"
+msgstr "припущення \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:24
-#, fuzzy
 msgid "Example \\thesection.\\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "Приклад \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:24
-#, fuzzy
 msgid "example \\thesection.\\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "приклад \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:24
-#, fuzzy
 msgid "Examples \\thesection.\\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "Приклади \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:24
-#, fuzzy
 msgid "examples \\thesection.\\arabic{theorem}"
-msgstr "Приклад \\arabic{theorem}"
+msgstr "приклади \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:25
-#, fuzzy
 msgid "Problem \\thesection.\\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "Задача \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:25
-#, fuzzy
 msgid "problem \\thesection.\\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "задача \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:25
-#, fuzzy
 msgid "Problems \\thesection.\\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "Задачі \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:25
-#, fuzzy
 msgid "problems \\thesection.\\arabic{theorem}"
-msgstr "Задача \\arabic{theorem}"
+msgstr "задачі \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:26
-#, fuzzy
 msgid "Exercise \\thesection.\\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "Вправа \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:26
-#, fuzzy
 msgid "exercise \\thesection.\\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "вправа \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:26
-#, fuzzy
 msgid "Exercises \\thesection.\\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "Вправи \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:26
-#, fuzzy
 msgid "exercises \\thesection.\\arabic{theorem}"
-msgstr "Вправа \\arabic{theorem}"
+msgstr "вправи \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:27
-#, fuzzy
 msgid "Solution \\thesection.\\arabic{theorem}"
-msgstr "Розв'язування \\arabic{theorem}"
+msgstr "Розв'язування \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:27
-#, fuzzy
 msgid "solution \\thesection.\\arabic{theorem}"
-msgstr "Розв'язування \\arabic{theorem}"
+msgstr "розв'язування \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:27
-#, fuzzy
 msgid "Solutions \\thesection.\\arabic{theorem}"
-msgstr "Розв'язування \\arabic{theorem}"
+msgstr "Розв'язування \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:27
-#, fuzzy
 msgid "solutions \\thesection.\\arabic{theorem}"
-msgstr "Розв'язування \\arabic{theorem}"
+msgstr "розв'язування \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:30
-#, fuzzy
 msgid "Fact \\thesection.\\arabic{theorem}"
-msgstr "Факт \\arabic{theorem}"
+msgstr "Факт \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:30
-#, fuzzy
 msgid "fact \\thesection.\\arabic{theorem}"
-msgstr "Питання \\arabic{theorem}"
+msgstr "факт \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:30
-#, fuzzy
 msgid "Facts \\thesection.\\arabic{theorem}"
-msgstr "Факт \\arabic{theorem}"
+msgstr "Факти \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:30
-#, fuzzy
 msgid "facts \\thesection.\\arabic{theorem}"
-msgstr "Питання \\arabic{theorem}"
+msgstr "факти \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:31
-#, fuzzy
 msgid "Criterion \\thesection.\\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "Критерій \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:31
-#, fuzzy
 msgid "criterion \\thesection.\\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "критерій \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:31
-#, fuzzy
 msgid "Criteria \\thesection.\\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "Критерії \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:31
-#, fuzzy
 msgid "criteria \\thesection.\\arabic{theorem}"
-msgstr "Критерій \\arabic{theorem}"
+msgstr "критерії \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:32
-#, fuzzy
 msgid "Algorithm \\thesection.\\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "Алгоритм \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:32
-#, fuzzy
 msgid "algorithm \\thesection.\\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "алгоритм \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:32
-#, fuzzy
 msgid "Algorithms \\thesection.\\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "Алгоритми \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-sec.module:32
-#, fuzzy
 msgid "algorithms \\thesection.\\arabic{theorem}"
-msgstr "Алгоритм \\arabic{theorem}"
+msgstr "алгоритми \\thesection.\\arabic{theorem}"
 
 #: lib/layouts/theorems-starred.inc:138
 msgid "Conjecture."
@@ -22169,19 +21806,16 @@ msgid "Property ##"
 msgstr "Властивість ##"
 
 #: lib/layouts/theorems-without-preamble.inc:482
-#, fuzzy
 msgid "property ##"
-msgstr "Властивість ##"
+msgstr "властивість ##"
 
 #: lib/layouts/theorems-without-preamble.inc:482
-#, fuzzy
 msgid "Properties ##"
-msgstr "Властивість ##"
+msgstr "Властивості ##"
 
 #: lib/layouts/theorems-without-preamble.inc:482
-#, fuzzy
 msgid "properties ##"
-msgstr "Властивість ##"
+msgstr "властивості ##"
 
 #: lib/layouts/theorems-without-preamble.inc:488
 msgid "Property \\theproperty."
@@ -22328,19 +21962,16 @@ msgid "Margin Figure ##"
 msgstr "Рисунок на полях ##"
 
 #: lib/layouts/tufte-book.layout:258
-#, fuzzy
 msgid "margin figure ##"
-msgstr "Рисунок на полях ##"
+msgstr "рисунок на полі ##"
 
 #: lib/layouts/tufte-book.layout:258
-#, fuzzy
 msgid "Margin Figures ##"
-msgstr "Рисунок на полях ##"
+msgstr "Рисунки на полі ##"
 
 #: lib/layouts/tufte-book.layout:258
-#, fuzzy
 msgid "margin figures ##"
-msgstr "Рисунок на полях ##"
+msgstr "рисунки на полі ##"
 
 #: lib/layouts/tufte-book.layout:262
 msgid "Margin Table"
@@ -22351,37 +21982,32 @@ msgid "Margin Table ##"
 msgstr "Таблиця на полях ##"
 
 #: lib/layouts/tufte-book.layout:263
-#, fuzzy
 msgid "margin table ##"
-msgstr "Таблиця на полях ##"
+msgstr "таблиці на полі ##"
 
 #: lib/layouts/tufte-book.layout:263
-#, fuzzy
 msgid "Margin Tables ##"
-msgstr "Таблиця на полях ##"
+msgstr "Таблиці на полі ##"
 
 #: lib/layouts/tufte-book.layout:263
-#, fuzzy
 msgid "margin tables ##"
-msgstr "Таблиця на полях ##"
+msgstr "таблиці на полі ##"
 
 #: lib/layouts/tufte-book.layout:269
 msgid "MarginTable"
 msgstr "MarginTable"
 
 #: lib/layouts/tufte-book.layout:269
-#, fuzzy
 msgid "Sub-MarginTable"
-msgstr "MarginTable"
+msgstr "Підтаблиця на полі"
 
 #: lib/layouts/tufte-book.layout:285
 msgid "MarginFigure"
 msgstr "MarginFigure"
 
 #: lib/layouts/tufte-book.layout:285
-#, fuzzy
 msgid "Sub-MarginFigure"
-msgstr "MarginFigure"
+msgstr "Підрисунок на полі"
 
 #: lib/layouts/tufte-handout.layout:3 lib/examples/Articles:0
 msgid "Tufte Handout"
@@ -27999,9 +27625,8 @@ msgid "Update master document"
 msgstr "Оновити головний документ"
 
 #: lib/ui/stdtoolbars.inc:117
-#, fuzzy
 msgid "Export"
-msgstr "Експортувати до…|Е"
+msgstr "Експортувати"
 
 #: lib/ui/stdtoolbars.inc:119
 msgid "Enable Forward/Reverse Search"
@@ -28923,37 +28548,35 @@ msgstr "Формальний запис\t\\mathscr"
 
 #: lib/ui/stdtoolbars.inc:462
 msgid "Basic Text\t\\mbox"
-msgstr ""
+msgstr "Базовий текст\t\\mbox"
 
 #: lib/ui/stdtoolbars.inc:463
 msgid "Framed Text\t\\fbox"
-msgstr ""
+msgstr "Текст у рамці\t\\fbox"
 
 #: lib/ui/stdtoolbars.inc:464
 msgid "Framed Text (Adjustable)\t\\framebox"
-msgstr ""
+msgstr "Текст у рамці (коригований)\t\\framebox"
 
 #: lib/ui/stdtoolbars.inc:465
 msgid "Adapting Text (AMS)\t\\text"
-msgstr ""
+msgstr "Текст адаптації (AMS)\t\\text"
 
 #: lib/ui/stdtoolbars.inc:466
-#, fuzzy
 msgid "Roman Text\t\\textrm"
-msgstr "Режим звичайного тексту\t\\textrm"
+msgstr "Текст прямим шрифтом\t\\textrm"
 
 #: lib/ui/stdtoolbars.inc:467
-#, fuzzy
 msgid "Normal Font Text\t\\textnormal"
-msgstr "Режим звичайного тексту\t\\textrm"
+msgstr "Текст звичайним шрифтом\t\\textnormal"
 
 #: lib/ui/stdtoolbars.inc:468
 msgid "Intertext\t\\intertext"
-msgstr ""
+msgstr "Проміжний текст\t\\intertext"
 
 #: lib/ui/stdtoolbars.inc:469
 msgid "Short Intertext\t\\shortintertext"
-msgstr ""
+msgstr "Короткий проміжний текст\t\\shortintertext"
 
 #: lib/ui/stdtoolbars.inc:473
 msgid "ldots"
@@ -33882,7 +33505,8 @@ msgstr ""
 #: src/Buffer.cpp:1860
 #, c-format
 msgid "Could not find LaTeX command for character '%1$s' (code point %2$s)"
-msgstr "Не вдалося знайти команди LaTeX для символу «%1$s» (кодова точка %2$s)"
+msgstr ""
+"Не вдалося знайти команди LaTeX для символу «%1$s» (кодова точка %2$s)"
 
 #: src/Buffer.cpp:1863
 msgid ""
@@ -34478,10 +34102,13 @@ msgid ""
 "where it should remain 11 ('letter'):\n"
 "%1$sPlease fix or report!"
 msgstr ""
+"Визначення компонування встановлює код категорії для символу «@» рівним 12 («"
+"інше») у контексті, де він має залишатися рівним 11 («літера»):\n"
+"%1$sБудь ласка, виправте або повідомте про помилку!"
 
 #: src/BufferParams.cpp:2843
 msgid "Catcode mismatch"
-msgstr ""
+msgstr "Невідповідність коду категорії"
 
 #: src/BufferParams.cpp:2887
 msgid "Uncodable character in user preamble"
@@ -34587,13 +34214,12 @@ msgstr ""
 "Радимо вам встановити потрібний для обробки засіб."
 
 #: src/BufferParams.cpp:4527
-#, fuzzy
 msgid "Requested bibliography command rejected"
-msgstr "Не знайдено потрібного обробника бібліографії!"
+msgstr "Відмовлено у виконанні бажаної команди бібліографії"
 
 #: src/BufferParams.cpp:4528
 msgid "The bibliography processor command contains prohibited characters."
-msgstr ""
+msgstr "У команді обробника бібліографії містяться неприйнятні символи."
 
 #: src/BufferView.cpp:197
 msgid "No more insets"
@@ -34967,24 +34593,20 @@ msgid "selected text"
 msgstr "позначений текст"
 
 #: src/Color.cpp:269
-#, fuzzy
 msgid "preedit focus background"
-msgstr "висірене тло вкладки"
+msgstr "тло фокусування попереднього редагування"
 
 #: src/Color.cpp:270
-#, fuzzy
 msgid "preedit focus text"
-msgstr "висірений текст вкладки"
+msgstr "текст фокусування попереднього редагування"
 
 #: src/Color.cpp:271
-#, fuzzy
 msgid "preedit background"
-msgstr "висірене тло вкладки"
+msgstr "тло попереднього редагування"
 
 #: src/Color.cpp:272
-#, fuzzy
 msgid "preedit text"
-msgstr "висірений текст вкладки"
+msgstr "текст попереднього редагування"
 
 #: src/Color.cpp:273
 msgid "LaTeX text"
@@ -35936,32 +35558,29 @@ msgid "Running Nomenclature Processor."
 msgstr "Виконується обробник номенклатури."
 
 #: src/LaTeX.cpp:943
-#, fuzzy
 msgid "A bibliography or index processor requires your authorization"
-msgstr "Зовнішній засіб перетворення потребує розпізнавання користувача"
+msgstr "Обробник бібліографії або покажчика потребує вашого уповноваження"
 
 #: src/LaTeX.cpp:945
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "<p>The following bibliography or index processor has been requested to run "
 "as an external program:</p><center><p>%1$s</p></center><p>Such processors "
 "can execute arbitrary commands on your system, including dangerous ones, if "
 "instructed to do so by a maliciously crafted LyX document.</p>"
 msgstr ""
-"<p>Вказаним нижче модулем LaTeX надіслано запит щодо дозволу на виконання "
-"зовнішньої програми:</p><center><p>%1$s</p></center><p>Зовнішні програми "
-"можуть виконувати у вашій системі довільні команди, зокрема небезпечні, якщо "
-"у спеціально створеному зловмисниками документі LyX містяться відповідні "
-"команди.</p>"
+"<p>Надіслано запит на запуск наступного обробника бібліографії або покажчика "
+"як зовнішньої програми:</p><center><p>%1$s</p></center><p>Такі обробники можу"
+"ть виконувати довільні команди, зокрема небезпечні, у вашій системі, якщо так"
+"і інструкції містяться у навмисно створеному документі LyX.</p>"
 
 #: src/LaTeX.cpp:952
-#, fuzzy
 msgid ""
 "<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
 "trust the origin/sender of the LyX document!</b></p>"
 msgstr ""
-"<p>Чи слід дозволяти модулям LaTeX запускати зовнішні програми?</"
-"p><p><b>Надавайте такий дозвіл, лише якщо ви повністю довіряєте походженню "
+"<p>Чи слід дозволяти запуск цього обробника</p><p><b>Надавайте такий дозвіл, "
+"лише якщо ви повністю довіряєте походженню "
 "та відправнику документа LyX!</b></p>"
 
 #: src/LaTeX.cpp:1355
@@ -36617,7 +36236,8 @@ msgstr ""
 msgid ""
 "Select if a language switching command is needed at the beginning of the "
 "document."
-msgstr "Позначте, якщо на початку документа потрібна команда перемикання мови."
+msgstr ""
+"Позначте, якщо на початку документа потрібна команда перемикання мови."
 
 #: src/LyXRC.cpp:3333
 msgid ""
@@ -36802,7 +36422,8 @@ msgstr ""
 
 #: src/LyXRC.cpp:3474
 msgid "The screen fonts used to display the text while editing."
-msgstr "Екранні шрифти, що використовуються для показу тексту при редагуванні."
+msgstr ""
+"Екранні шрифти, що використовуються для показу тексту при редагуванні."
 
 #: src/LyXRC.cpp:3483
 msgid ""
@@ -36896,7 +36517,8 @@ msgid "Enable the automatic appearance of tool tips in the work area."
 msgstr "Увімкнути автоматичну появу підказок у робочій області."
 
 #: src/LyXRC.cpp:3554
-msgid "Specify the paper command to DVI viewer (leave empty or use \"-paper\")"
+msgid ""
+"Specify the paper command to DVI viewer (leave empty or use \"-paper\")"
 msgstr ""
 "Вкажіть команду налаштування формату паперу для DVI (залиште порожнім або "
 "введіть \"-paper\")"
@@ -37185,10 +36807,12 @@ msgid ""
 "The layout file %1$s has a version unknown to LyX and could thus not be "
 "converted."
 msgstr ""
+"Версія файла компонування %1$s є невідомою для LyX, тому його не може бути пе"
+"ретворено."
 
 #: src/TextClass.cpp:364 src/TextClass.cpp:394
 msgid "Layout Conversion Error"
-msgstr ""
+msgstr "Помилка перетворення компонування"
 
 #: src/TextClass.cpp:395
 msgid ""
@@ -37196,6 +36820,9 @@ msgid ""
 "not be converted.\n"
 "Please check Document > Settings > Local Layouts!"
 msgstr ""
+"Версія локального компонування цього документа є невідомою LyX, тому його не "
+"можливо перетворити.\n"
+"Будь ласка, перевірте Документ > Параметри > Локальні компонування!"
 
 #: src/TextClass.cpp:960
 msgid "Missing File"
@@ -37964,9 +37591,8 @@ msgid "Select Color"
 msgstr "Вибір кольору"
 
 #: src/frontends/qt/GuiApplication.cpp:783
-#, fuzzy
 msgid "Paragraph[[Sectioning]]"
-msgstr "Налаштування абзацу"
+msgstr "Абзац"
 
 #: src/frontends/qt/GuiApplication.cpp:1297
 msgid "Nothing to do"
@@ -38566,7 +38192,8 @@ msgstr "Текст, який слідує за посиланням (напри�
 
 #: src/frontends/qt/GuiCitation.cpp:305
 msgid "Force upper case in names (\"Del Piero\", not \"del Piero\")."
-msgstr "Примусовий верхній регістр у іменах («Дель П’єро», а не «дель П’єро»)."
+msgstr ""
+"Примусовий верхній регістр у іменах («Дель П’єро», а не «дель П’єро»)."
 
 #: src/frontends/qt/GuiCitation.cpp:340
 msgid "Always list all authors (rather than using \"et al.\")"
@@ -40415,14 +40042,12 @@ msgid "Export a color theme"
 msgstr "Експортувати тему кольорів"
 
 #: src/frontends/qt/GuiPrefs.cpp:1460
-#, fuzzy
 msgid "Enter the name of the color theme."
-msgstr "Якою є назва теми кольорів?"
+msgstr "Введіть назву теми кольорів."
 
 #: src/frontends/qt/GuiPrefs.cpp:1461
-#, fuzzy
 msgid "Enter the name of the new color theme to save."
-msgstr "Якою є назва нової теми кольорів для збереження?"
+msgstr "Введіть назву нової теми кольорів для збереження."
 
 #: src/frontends/qt/GuiPrefs.cpp:1465
 msgid "Name the color theme"
@@ -40437,9 +40062,8 @@ msgid "A user color theme with the same name exists."
 msgstr "Тема кольорів користувача з такою назвою вже існує."
 
 #: src/frontends/qt/GuiPrefs.cpp:1490
-#, fuzzy
 msgid "Do you want to overwrite the theme?"
-msgstr "Хочете перезаписати?"
+msgstr "Хочете перезаписати тему?"
 
 #: src/frontends/qt/GuiPrefs.cpp:1533
 msgid "Import a color theme"
@@ -40464,7 +40088,7 @@ msgstr "Вибрана тема є загальносистемною. Такі 
 
 #: src/frontends/qt/GuiPrefs.cpp:1681
 msgid "Confirm the removal"
-msgstr ""
+msgstr "Підтвердження вилучення"
 
 #: src/frontends/qt/GuiPrefs.cpp:1682
 #, c-format
@@ -40488,24 +40112,20 @@ msgid "Click here to change the color in the dark mode"
 msgstr "Натисніть, щоб змінити колір у темному режимі"
 
 #: src/frontends/qt/GuiPrefs.cpp:2025
-#, fuzzy
 msgid "Such a color is not found"
-msgstr "Шуканий рядок не знайдено."
+msgstr "Такого кольору не знайдено"
 
 #: src/frontends/qt/GuiPrefs.cpp:2094
-#, fuzzy
 msgid "No[[bookmarks]]"
-msgstr "закладка"
+msgstr "Немає"
 
 #: src/frontends/qt/GuiPrefs.cpp:2095
-#, fuzzy
 msgid "Inline"
-msgstr "Всередині|с"
+msgstr "Вбудувати"
 
 #: src/frontends/qt/GuiPrefs.cpp:2096
-#, fuzzy
 msgid "In Margin"
-msgstr "Поле"
+msgstr "На полі"
 
 #: src/frontends/qt/GuiPrefs.cpp:2188
 msgid "Paths"
@@ -40606,7 +40226,8 @@ msgid "System Default"
 msgstr "Типовий для системи"
 
 #: src/frontends/qt/GuiPrefs.cpp:3203
-msgid "Cannot remove a Format used by a Converter. Remove the converter first."
+msgid ""
+"Cannot remove a Format used by a Converter. Remove the converter first."
 msgstr ""
 "Неможливо вилучити формат, що використовується перетворювачем. Вилучіть "
 "спочатку перетворювач."
@@ -40779,30 +40400,28 @@ msgid "Identity"
 msgstr "Профіль"
 
 #: src/frontends/qt/GuiPrefs.h:380
-#, fuzzy
 msgid "Default[[sortkey]]"
-msgstr "Delete"
+msgstr "Типове"
 
 #: src/frontends/qt/GuiPrefs.h:380
-#, fuzzy
 msgid "Default[[guiname]]"
-msgstr "Типові поля"
+msgstr "Типове"
 
 #: src/frontends/qt/GuiPrefs.h:381
 msgid "Monochrome[[sortkey]]"
-msgstr ""
+msgstr "Монохромний"
 
 #: src/frontends/qt/GuiPrefs.h:381
 msgid "Monochrome[[guiname]]"
-msgstr ""
+msgstr "Монохромний"
 
 #: src/frontends/qt/GuiPrefs.h:382
 msgid "Solarized[[sortkey]]"
-msgstr ""
+msgstr "Вигорілий"
 
 #: src/frontends/qt/GuiPrefs.h:382
 msgid "Solarized[[guiname]]"
-msgstr ""
+msgstr "Вигорілий"
 
 #: src/frontends/qt/GuiPrefs.h:386
 msgid "Light"
@@ -40898,7 +40517,8 @@ msgid "Unsupported setting!"
 msgstr "Непідтримувані налаштування!"
 
 #: src/frontends/qt/GuiRef.cpp:245
-msgid "The reference type you selected allows for maximally two target labels."
+msgid ""
+"The reference type you selected allows for maximally two target labels."
 msgstr ""
 "Вибраний вами тип посилань надає змогу використовувати не більше двох міток "
 "призначення."
@@ -42195,7 +41815,8 @@ msgstr "С&творити вставку"
 #: src/frontends/qt/LayoutBox.cpp:340
 #, c-format
 msgid "Filtering layouts with \"%1$s\". Press ESC to remove filter."
-msgstr "Фільтрування форматів за \"%1$s\". Натисніть ESC, щоб вилучити фільтр."
+msgstr ""
+"Фільтрування форматів за \"%1$s\". Натисніть ESC, щоб вилучити фільтр."
 
 #: src/frontends/qt/LayoutBox.cpp:344 src/frontends/qt/LayoutBox.cpp:400
 msgid "Enter characters to filter the layout list."
@@ -42219,22 +41840,18 @@ msgid "More Spelling Suggestions"
 msgstr "Інші пропозиції правопису"
 
 #: src/frontends/qt/Menus.cpp:960
-#, fuzzy
 msgid "Add to Personal Dictionary|r"
 msgstr "Додати до особистого словника|о"
 
 #: src/frontends/qt/Menus.cpp:962
-#, fuzzy
 msgid "Ignore this Occurrence|o"
 msgstr "Ігнорувати цей відповідник|г"
 
 #: src/frontends/qt/Menus.cpp:964
-#, fuzzy
 msgid "Ignore All for this Session|t"
 msgstr "Ігнорувати усе для цього сеансу|е"
 
 #: src/frontends/qt/Menus.cpp:966
-#, fuzzy
 msgid "Ignore All in this Document|u"
 msgstr "Ігнорувати усе у цьому документі|д"
 

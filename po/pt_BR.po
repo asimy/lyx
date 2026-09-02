@@ -9,10 +9,10 @@
 # Georger Araujo <georger_br@yahoo.com.br> 2015 - 2017 "
 msgid ""
 msgstr ""
-"Project-Id-Version: pt_BR 2.5.1\n"
+"Project-Id-Version: pt_BR 2.5.3\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
 "POT-Creation-Date: 2026-08-28 14:07-0400\n"
-"PO-Revision-Date: 2026-04-02 14:15-0300\n"
+"PO-Revision-Date: 2026-08-31 13:20-0300\n"
 "Last-Translator: Georger Araújo <georger underscore br at yahoo dot com dot "
 "br>\n"
 "Language-Team: Brazilian Portuguese <georger underscore br at yahoo dot com "
@@ -2388,11 +2388,11 @@ msgstr "Tipo de link"
 
 #: src/frontends/qt/ui/HyperlinkUi.ui:136
 msgid ""
-"Link to the web or any other target with an \"authority\" component "
-"(i.e., :// in the URI)"
+"Link to the web or any other target with an \"authority\" component (i."
+"e., :// in the URI)"
 msgstr ""
-"Vincular à web ou a qualquer outro alvo com um componente \"autoridade\" "
-"(isto é, :// no URI)"
+"Vincular à web ou a qualquer outro alvo com um componente "
+"\"autoridade\" (isto é, :// no URI)"
 
 #: src/frontends/qt/ui/HyperlinkUi.ui:139
 msgid "&Web"
@@ -2726,7 +2726,7 @@ msgid ""
 "output, e.g., as \"Theorem 1\" rather than just as the label."
 msgstr ""
 "Tentar mostrar referências-cruzadas no formato com que apareceriam na saída, "
-"p. ex., como \"Teorema 1\" em vez de apenas o rótulo."
+"p. ex., como \"Teorema 1\" em vez de apenas a etiqueta."
 
 #: src/frontends/qt/ui/LaTeXUi.ui:227
 msgid "Format cross-references in the &work area"
@@ -3514,7 +3514,7 @@ msgid ""
 "out of moving arguments such as sections and captions. This prevents LaTeX "
 "errors that can happen in such cases. It is recommended to keep this on."
 msgstr ""
-"Se isto estiver marcado, itens frágeis tais como rótulos e entradas de "
+"Se isto estiver marcado, itens frágeis tais como etiquetas e entradas de "
 "índice serão movidos para fora de argumentos móveis tais como seções e "
 "legendas. Isso evita erros LaTeX que podem acontecer nesse tipo de caso. É "
 "recomendado manter isto habilitado."
@@ -3641,8 +3641,8 @@ msgstr "mml"
 
 #: src/frontends/qt/ui/OutputUi.ui:604 src/frontends/qt/ui/OutputUi.ui:622
 msgid ""
-"Scaling factor for images that are generated for some LaTeX constructs "
-"(e.g., math formulae) in non-LaTeX output."
+"Scaling factor for images that are generated for some LaTeX constructs (e."
+"g., math formulae) in non-LaTeX output."
 msgstr ""
 "Fator de escala para imagens que são geradas para algumas construções LaTeX "
 "(p. ex., fórmulas matemáticas) em saída não-LaTeX."
@@ -5149,8 +5149,8 @@ msgstr ""
 "expandidos com base na pasta de trabalho (PT). Para todos os caminho exceto "
 "o \"prefixo TEXINPUTS\" a PT é a pasta a partir da qual você inicia o LyX, e "
 "por isso pode mudar de uma sessão do LyX para outra. Para o caminho "
-"\"prefixo TEXINPUTS\" a PT é a pasta que contém o documento. O caminho \".\" "
-"(sem aspas) é um exemplo comum de caminho relativo e se refere à PT."
+"\"prefixo TEXINPUTS\" a PT é a pasta que contém o documento. O caminho \"."
+"\" (sem aspas) é um exemplo comum de caminho relativo e se refere à PT."
 
 #: src/frontends/qt/ui/PrefPathsUi.ui:30
 msgid "&PATH prefix:"
@@ -5953,19 +5953,16 @@ msgid "&Display all"
 msgstr "&Mostrar todos"
 
 #: src/frontends/qt/ui/TabularCreateUi.ui:121
-#, fuzzy
 msgid "Insert a table that can spread across multiple pages"
-msgstr "Marque para tabelas que se estendem por mais de uma página"
+msgstr "Inserir uma tabela que pode se estender por múltiplas páginas"
 
 #: src/frontends/qt/ui/TabularCreateUi.ui:124
-#, fuzzy
 msgid "&Multi-page table"
 msgstr "Tabela &Multipágina"
 
 #: src/frontends/qt/ui/TabularCreateUi.ui:131
-#, fuzzy
 msgid "With ca&ption"
-msgstr "Legenda dupla"
+msgstr "Com legenda"
 
 #: src/frontends/qt/ui/TabularCreateUi.ui:142
 msgid "&Style:"
@@ -9420,7 +9417,7 @@ msgstr "Autor Correspondente"
 
 #: lib/layouts/aastex62.layout:143 lib/layouts/aastex63.layout:151
 msgid "Corresponding author:"
-msgstr "Autor para correspondência:"
+msgstr "Autor correspondente:"
 
 #: lib/layouts/aastex62.layout:162 lib/layouts/aastex63.layout:170
 #: lib/layouts/copernicus.layout:65 lib/layouts/egs.layout:388
@@ -11959,110 +11956,100 @@ msgid "Japanese Slides (BX Bundle)"
 msgstr "Slides Japoneses (Bundle BX)"
 
 #: lib/layouts/cas-common.inc:54
-#, fuzzy
 msgid "Title options"
-msgstr "Opções de Estilo"
+msgstr "Opções de título"
 
 #: lib/layouts/cas-common.inc:55
 msgid ""
 "Key-value options, e.g. mode=title (default)|alt|sub|trans|transsub|ascii. "
 "Also accepts: size, shape, weight, color, before, after, align."
 msgstr ""
+"Opções chave-valor, p. ex. mode=title (default)|alt|sub|trans|transsub|"
+"ascii. Também aceita: size, shape, weight, color, before, after, align."
 
 #: lib/layouts/cas-common.inc:68
-#, fuzzy
 msgid "Alt Title"
-msgstr "Título da Parte"
+msgstr "Título Alt"
 
 #: lib/layouts/cas-common.inc:75
-#, fuzzy
 msgid "Alt Title:"
-msgstr "Título:"
+msgstr "Título Alt:"
 
 #: lib/layouts/cas-common.inc:91
-#, fuzzy
 msgid "Subtitle:"
-msgstr "Subtítulo"
+msgstr "Subtítulo:"
 
 #: lib/layouts/cas-common.inc:103
-#, fuzzy
 msgid "Translated Title"
-msgstr "Título Abreviado"
+msgstr "Título Traduzido"
 
 #: lib/layouts/cas-common.inc:106
-#, fuzzy
 msgid "Trans. Title:"
-msgstr "Título Simples:"
+msgstr "Título Trad.:"
 
 #: lib/layouts/cas-common.inc:118
-#, fuzzy
 msgid "Translated Subtitle"
-msgstr "SubtítuloMoldura"
+msgstr "Subtítulo Traduzido"
 
 #: lib/layouts/cas-common.inc:121
-#, fuzzy
 msgid "Trans. Subtitle:"
-msgstr "SubtítuloMoldura"
+msgstr "Subtítulo Trad.:"
 
 #: lib/layouts/cas-common.inc:133
-#, fuzzy
 msgid "ASCII Title"
-msgstr "No Título"
+msgstr "Título ASCII"
 
 #: lib/layouts/cas-common.inc:136
-#, fuzzy
 msgid "ASCII Title:"
-msgstr "Título do Sumário:"
+msgstr "Título ASCII:"
 
 #: lib/layouts/cas-common.inc:150 lib/layouts/cas-common.inc:163
-#, fuzzy
 msgid "Title Note Mark"
-msgstr "Marca de nota de título"
+msgstr "Marca de Nota de Título"
 
 #: lib/layouts/cas-common.inc:156
-#, fuzzy
 msgid "List of title note marks"
-msgstr "Lista de notas Marginais"
+msgstr "Lista de marcas de nota de título"
 
 #: lib/layouts/cas-common.inc:157
 msgid "Comma-separated integers IDs of Title Notes, e.g. 1,2"
-msgstr ""
+msgstr "IDs inteiros de Notas de Título separados por vírgulas, p. ex. 1,2"
 
 #: lib/layouts/cas-common.inc:181
-#, fuzzy
 msgid "Title Note"
-msgstr "NotaDeTitulo"
+msgstr "Nota de Título"
 
 #: lib/layouts/cas-common.inc:188 lib/layouts/cas-common.inc:311
-#, fuzzy
 msgid "Note Label"
-msgstr "etiqueta de nota"
+msgstr "Etiqueta de Nota"
 
 #: lib/layouts/cas-common.inc:189
 msgid ""
 "Label key for this title footnote (e.g. t1, t2, t3), referenced via the "
 "Title Note Mark inset in the title"
 msgstr ""
+"Chave de etiqueta para esta nota de rodapé de título (p. ex. t1, t2, t3), "
+"referenciada por meio do inset Marca de Nota de Título no título"
 
 #: lib/layouts/cas-common.inc:197
-#, fuzzy
 msgid "Title Note:"
-msgstr "Nota de Título: "
+msgstr "Nota de Título:"
 
 #: lib/layouts/cas-common.inc:221
 msgid "Affil. ref(s)"
-msgstr ""
+msgstr "Ref(s). afil."
 
 #: lib/layouts/cas-common.inc:222
 msgid ""
 "Comma-separated label(s) of affiliated address(es) as defined with Address "
 "or Affiliation (e.g. a1,a2)"
 msgstr ""
+"Etiqueta(s) de endereço(s) afiliado(s) separadas por vírgulas como definido "
+"com Endereço ou Afiliação (p. ex. a1,a2)"
 
 #: lib/layouts/cas-common.inc:226
-#, fuzzy
 msgid "Author options"
-msgstr "Opção de Autor"
+msgstr "Opções de autor"
 
 #: lib/layouts/cas-common.inc:227
 msgid ""
@@ -12071,66 +12058,62 @@ msgid ""
 "deceased=true|false\\n  collab=true|false\\n  type=editor|collab|anon\\n  "
 "twitter=handle\\n  facebook=id\\n  linkedin=id\\n  gplus=id"
 msgstr ""
+"Opções chave-valor (separadas por vírgulas):\\n  orcid=<id>\\n  "
+"degree=<title>\\n  role=<role>\\n  prefix=<prefix>\\n  suffix=<suffix>\\n  "
+"style=chinese\\n  deceased=true|false\\n  collab=true|false\\n  type=editor|"
+"collab|anon\\n  twitter=handle\\n  facebook=id\\n  linkedin=id\\n  gplus=id"
 
 #: lib/layouts/cas-common.inc:247
-#, fuzzy
 msgid "Author Note Mark"
-msgstr "Nota do Autor:"
+msgstr "Marca de Nota de Autor"
 
 #: lib/layouts/cas-common.inc:255
-#, fuzzy
 msgid "Author note marks"
-msgstr "Marca de autor"
+msgstr "Marcas de nota de autor"
 
 #: lib/layouts/cas-common.inc:256
 msgid "Integers IDs of Author Notes, e.g. 1 or 1,2"
-msgstr ""
+msgstr "IDs inteiros de Notas de Autor, p. ex. 1 ou 1,2"
 
 #: lib/layouts/cas-common.inc:266
-#, fuzzy
 msgid "Author Note Mark:"
-msgstr "Nota do Autor:"
+msgstr "Marca de Nota de Autor:"
 
 #: lib/layouts/cas-common.inc:276
-#, fuzzy
 msgid "Corresponding Author Mark"
-msgstr "Autor Correspondente"
+msgstr "Marca de Autor Correspondente"
 
 #: lib/layouts/cas-common.inc:284
-#, fuzzy
 msgid "Corresponding author mark"
-msgstr "Autor correspondente"
+msgstr "Marca de autor correspondente"
 
 #: lib/layouts/cas-common.inc:285
-#, fuzzy
 msgid "Integer IDs of Corresponding Author, e.g. 1"
-msgstr "Autor Correspondente"
+msgstr "IDs inteiros de Autor Correspondente, p. ex. 1"
 
 #: lib/layouts/cas-common.inc:295
-#, fuzzy
 msgid "Cor. Author Mark:"
-msgstr "Marca de AutorCorrespondente"
+msgstr "Marca de Autor Cor.:"
 
 #: lib/layouts/cas-common.inc:304
-#, fuzzy
 msgid "Author Note"
-msgstr "Nota do Autor:"
+msgstr "Nota de Autor"
 
 #: lib/layouts/cas-common.inc:312
 msgid ""
 "Label key for this author footnote (e.g. fn1, fn2); reference it with the "
 "Author Note Mark inset inside Author"
 msgstr ""
+"Chave de etiqueta para esta nota de rodapé de autor (p. ex. fn1, fn2); "
+"referencie-a com o inset Marca de Nota de Autor dentro de Autor"
 
 #: lib/layouts/cas-common.inc:332
-#, fuzzy
 msgid "Corresponding Author:"
-msgstr "Autor Correspondente"
+msgstr "Autor Correspondente:"
 
 #: lib/layouts/cas-common.inc:341
-#, fuzzy
 msgid "Non-Numbered Note"
-msgstr "Lista numerada"
+msgstr "Nota Não-Numerada"
 
 #: lib/layouts/cas-common.inc:373 lib/layouts/econsocart.layout:386
 #: lib/layouts/elsarticle.layout:229
@@ -12138,35 +12121,38 @@ msgid "Address Label"
 msgstr "Etiqueta de Endereço"
 
 #: lib/layouts/cas-common.inc:374
-#, fuzzy
 msgid "Label key for this address (must match the affil. refs given in Author)"
-msgstr "Etiqueta deste endereço para relacioná-lo com autores(as)"
+msgstr ""
+"Chave de etiqueta para este endereço (deve corresponder às refs. afil. dadas "
+"em Autor)"
 
 #: lib/layouts/cas-common.inc:378
-#, fuzzy
 msgid "Address options"
-msgstr "Opção de Endereço"
+msgstr "Opções de endereço"
 
 #: lib/layouts/cas-common.inc:379
 msgid ""
 "Options:\\n  type=regular (default)|alt|addl|custom\\n  name=Custom Type "
 "Name\\n  foot=true (place in page footnote instead of address block)"
 msgstr ""
+"Opções:\\n  type=regular (default)|alt|addl|custom\\n  name=Nome de Tipo "
+"Personalizado\\n  foot=true (pôr em nota de rodapé de página em vez de no "
+"bloco de endereço)"
 
 #: lib/layouts/cas-common.inc:408
-#, fuzzy
 msgid "Affiliation Label"
-msgstr "Chave de Afiliação"
+msgstr "Etiqueta de Afiliação"
 
 #: lib/layouts/cas-common.inc:409
 msgid ""
 "Label key for this affiliation (must match the affil. refs given in Author)"
 msgstr ""
+"Chave de etiqueta para esta afiliação (deve corresponder às refs. afil. "
+"dadas em Autor)"
 
 #: lib/layouts/cas-common.inc:416
-#, fuzzy
 msgid "Affiliation options"
-msgstr "Afiliação (nenhuma)"
+msgstr "Opções de afiliação"
 
 #: lib/layouts/cas-common.inc:417
 msgid ""
@@ -12174,6 +12160,9 @@ msgid ""
 "addressline={Street No.}, postcode={Postcode}, postcodesep={}, city={City}, "
 "country={Country}"
 msgstr ""
+"Opções chave-valor (separadas por vírgulas):\\n  "
+"organization={Universidade}, addressline={N.º do Logradouro}, "
+"postcode={Código Postal}, postcodesep={}, city={Cidade}, country={País}"
 
 #: lib/layouts/cas-common.inc:436 lib/layouts/elsart.layout:178
 #: lib/layouts/lettre.layout:453 lib/layouts/llncs.layout:254
@@ -12183,68 +12172,61 @@ msgstr "Email:"
 
 #: lib/layouts/cas-common.inc:439
 msgid "Leave empty for an email address, or enter 'url' for a URL"
-msgstr ""
+msgstr "Deixe vazio para um endereço de email, ou digite 'url' para um URL"
 
 #: lib/layouts/cas-common.inc:454
-#, fuzzy
 msgid "Short Authors"
-msgstr "Autor (abrev.)"
+msgstr "Autores Curtos"
 
 #: lib/layouts/cas-common.inc:464
-#, fuzzy
 msgid "Short Authors:"
-msgstr "Autor (abrev.)"
+msgstr "Autores Curtos:"
 
 #: lib/layouts/cas-common.inc:478 lib/layouts/jss.layout:129
 msgid "Short Title:"
 msgstr "Título Curto:"
 
 #: lib/layouts/cas-common.inc:535
-#, fuzzy
 msgid "Keywords header"
-msgstr "Palavras-chave: "
+msgstr "Cabeçalho Palavras-chave"
 
 #: lib/layouts/cas-common.inc:536
 msgid "Override the default 'Keywords' header text (default: Keywords)"
 msgstr ""
+"Substituir o texto de cabeçalho 'Palavras-Chave' padrão (padrão: Palavras-"
+"Chave)"
 
 #: lib/layouts/cas-common.inc:550
-#, fuzzy
 msgid "MSC Codes"
-msgstr "Código-SS"
+msgstr "Códigos MSC"
 
 #: lib/layouts/cas-common.inc:560
 msgid "MSC:"
-msgstr ""
+msgstr "MSC:"
 
 #: lib/layouts/cas-common.inc:562
-#, fuzzy
 msgid "Year"
-msgstr "Anos"
+msgstr "Ano"
 
 #: lib/layouts/cas-common.inc:563
 msgid "MSC year edition, e.g. 2010 or 2020"
-msgstr ""
+msgstr "Ano da edição da MSC, p. ex. 2010 ou 2020"
 
 #: lib/layouts/cas-common.inc:573
-#, fuzzy
 msgid "JEL Codes"
-msgstr "Código"
+msgstr "Códigos JEL"
 
 #: lib/layouts/cas-common.inc:581
-#, fuzzy
 msgid "PACS Codes"
-msgstr "Código Postal"
+msgstr "Códigos PACS"
 
 #: lib/layouts/cas-common.inc:584
-#, fuzzy
 msgid "PACS:"
-msgstr "PACS"
+msgstr "PACS:"
 
 #: lib/layouts/cas-common.inc:632 lib/layouts/cas-common.inc:643
-#, fuzzy
 msgid "Highlights"
-msgstr "Realces:"
+msgstr "Destaques"
 
 #: lib/layouts/cas-common.inc:646 lib/layouts/cas-common.inc:664
 #: lib/layouts/sectionbox.module:28 lib/layouts/todonotes.module:47
@@ -12253,77 +12235,69 @@ msgstr "Cabeçalho"
 
 #: lib/layouts/cas-common.inc:647
 msgid "Override the default 'Highlights' heading"
-msgstr ""
+msgstr "Substituir o cabeçalho 'Destaques' padrão"
 
 #: lib/layouts/cas-common.inc:657 lib/layouts/cas-common.inc:661
-#, fuzzy
 msgid "Graphical Abstract"
-msgstr "Entrada de Sumário Gráfica"
+msgstr "Resumo Gráfico"
 
 #: lib/layouts/cas-common.inc:665
 msgid "Override the default 'Graphical Abstract' heading"
-msgstr ""
+msgstr "Substituir o cabeçalho 'Resumo Gráfico' padrão"
 
 #: lib/layouts/cas-common.inc:677
 msgid "CRediT Role"
-msgstr ""
+msgstr "Papel CRediT"
 
 #: lib/layouts/cas-common.inc:687
 msgid "CRediT Role:"
-msgstr ""
+msgstr "Papel CRediT:"
 
 #: lib/layouts/cas-common.inc:697
-#, fuzzy
 msgid "Print Credits"
-msgstr "Créditos"
+msgstr "Imprimir Créditos"
 
 #: lib/layouts/cas-common.inc:706
-#, fuzzy
 msgid "Print CRediT Contributions"
-msgstr "Lista de Colaboradores"
+msgstr "Imprimir Contribuições CRediT"
 
 #: lib/layouts/cas-common.inc:726
-#, fuzzy
 msgid "Photo file"
-msgstr "Imprimir em arquivo"
+msgstr "Arquivo de foto"
 
 #: lib/layouts/cas-common.inc:727
 msgid "Path to author photo image file (leave empty for text-only biography)"
 msgstr ""
+"Caminho para arquivo de imagem de foto do autor (deixe vazio para biografia "
+"somente textual)"
 
 #: lib/layouts/cas-common.inc:732
-#, fuzzy
 msgid "Author name printed in bold before the biography text"
-msgstr "Código LaTeX a inserir antes do primeiro item de bibliografia"
+msgstr "Nome de autor impresso em negrito antes do texto de biografia"
 
 #: lib/layouts/cas-common.inc:790
-#, fuzzy
 msgid "Table Options"
-msgstr "Legenda de tabela"
+msgstr "Opções de Tabela"
 
 #: lib/layouts/cas-common.inc:791
-#, fuzzy
 msgid "Table Options|O"
-msgstr "Legenda de tabela"
+msgstr "Opções de Tabela"
 
 #: lib/layouts/cas-common.inc:793
-#, fuzzy
 msgid "Additional table options"
-msgstr "Opções LaTeX adicionais"
+msgstr "Opções de tabela adicionais"
 
 #: lib/layouts/cas-common.inc:804
-#, fuzzy
 msgid "Mini template for this list (see CAS manual for details)"
-msgstr "Modelo mini para esta lista (consulte o manual do Beamer)"
+msgstr "Modelo mini para esta lista (consulte o manual do CAS)"
 
 #: lib/layouts/cas-dc.layout:3 lib/examples/Articles:0
-#, fuzzy
 msgid "Elsevier CAS (Double Column)"
-msgstr "Elsevier (Versão Obsoleta)"
+msgstr "Elsevier CAS (Coluna Dupla)"
 
 #: lib/layouts/cas-sc.layout:3 lib/examples/Articles:0
 msgid "Elsevier CAS (Single Column)"
-msgstr ""
+msgstr "Elsevier CAS (Coluna Simples)"
 
 #: lib/layouts/chess.layout:3 lib/examples/Articles:0
 msgid "Chess"
@@ -13641,7 +13615,7 @@ msgstr "Autor correspondente"
 
 #: lib/layouts/elsarticle.layout:218
 msgid "Corresponding author text:"
-msgstr "Texto do autor a quem a correspondência deve ser dirigida:"
+msgstr "Texto do autor correspondente:"
 
 #: lib/layouts/elsarticle.layout:230
 msgid "Label of the author you refer to"
@@ -16148,9 +16122,9 @@ msgid ""
 "it depends on R >= 2.14.1. For more info see http://yihui.name/knitr"
 msgstr ""
 "Usa o pacote knitr do R para gerar relatórios dinamicamente. Este pacote do "
-"R deve ser instalado para que o módulo possa funcionar: "
-"install.packages('knitr'). Nota: exige R >= 2.14.1. Para mais informações, "
-"consulte http://yihui.name/knitr"
+"R deve ser instalado para que o módulo possa funcionar: install."
+"packages('knitr'). Nota: exige R >= 2.14.1. Para mais informações, consulte "
+"http://yihui.name/knitr"
 
 #: lib/layouts/knitr.module:14 lib/layouts/litinsets.inc:12
 #: lib/layouts/sweave.module:14
@@ -19520,7 +19494,7 @@ msgstr "Margem"
 
 #: lib/layouts/stdinsets.inc:52
 msgid "Foot ##"
-msgstr "Pé ##"
+msgstr "Rodapé ##"
 
 #: lib/layouts/stdinsets.inc:181
 msgid "Greyedout"
@@ -19824,7 +19798,7 @@ msgstr "# da Instituição"
 #: lib/layouts/svglobal.layout:140 lib/layouts/svjog.layout:144
 #: lib/layouts/svprobth.layout:173
 msgid "Corr Author:"
-msgstr "Autor Corresp:"
+msgstr "Autor Corr:"
 
 #: lib/layouts/svglobal.layout:144 lib/layouts/svjog.layout:148
 #: lib/layouts/svprobth.layout:177
@@ -34107,10 +34081,13 @@ msgid ""
 "where it should remain 11 ('letter'):\n"
 "%1$sPlease fix or report!"
 msgstr ""
+"Uma definição de layout atribui 12 ('other') ao catcode de '@' em um "
+"contexto onde deveria permanecer 11 ('letter'):\n"
+"%1$sPor favor conserte ou relate!"
 
 #: src/BufferParams.cpp:2843
 msgid "Catcode mismatch"
-msgstr ""
+msgstr "Discordância de catcode"
 
 #: src/BufferParams.cpp:2887
 msgid "Uncodable character in user preamble"
@@ -34217,13 +34194,12 @@ msgstr ""
 "Sugere-se instalar o processador requisitado."
 
 #: src/BufferParams.cpp:4527
-#, fuzzy
 msgid "Requested bibliography command rejected"
-msgstr "Processador bibliográfico requisitado não encontrado!"
+msgstr "Comando de bibliografia requisitado rejeitado"
 
 #: src/BufferParams.cpp:4528
 msgid "The bibliography processor command contains prohibited characters."
-msgstr ""
+msgstr "O comando de processador de bibliografia contém caracteres proibidos."
 
 #: src/BufferView.cpp:197
 msgid "No more insets"
@@ -34617,15 +34593,15 @@ msgstr "texto LaTeX"
 
 #: src/Color.cpp:274
 msgid "Text label 1"
-msgstr "Rótulo de texto 1"
+msgstr "Etiqueta de texto 1"
 
 #: src/Color.cpp:275
 msgid "Text label 2"
-msgstr "Rótulo de texto 2"
+msgstr "Etiqueta de texto 2"
 
 #: src/Color.cpp:276
 msgid "Text label 3"
-msgstr "Rótulo de texto 3"
+msgstr "Etiqueta de texto 3"
 
 #: src/Color.cpp:277
 msgid "inline completion"
@@ -35557,32 +35533,30 @@ msgid "Running Nomenclature Processor."
 msgstr "Rodando Processador de Nomenclatura."
 
 #: src/LaTeX.cpp:943
-#, fuzzy
 msgid "A bibliography or index processor requires your authorization"
-msgstr "Um conversor externo solicita sua autorização"
+msgstr "Um processador de bibliografia ou índice solicita sua autorização"
 
 #: src/LaTeX.cpp:945
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "<p>The following bibliography or index processor has been requested to run "
 "as an external program:</p><center><p>%1$s</p></center><p>Such processors "
 "can execute arbitrary commands on your system, including dangerous ones, if "
 "instructed to do so by a maliciously crafted LyX document.</p>"
 msgstr ""
-"<p>Foi requisitado que a implementação LaTeX a seguir permita a execução de "
-"programas externos:</p><center><p>%1$s</p></center><p>Os programas externos "
-"podem executar comandos arbitrários no seu sistema, incluindo os perigosos, "
-"se forem instruídos a fazê-lo por um documento do LyX com conteúdo malicioso."
-"</p>"
+"<p>Foi requisitado que o processador de bibliografia ou índice a seguir seja "
+"executado como programa externo:</p><center><p>%1$s</p></center><p>Tais "
+"processadores podem executar comandos arbitrários no seu sistema, incluindo "
+"os perigosos, se forem instruídos a fazê-lo por um documento do LyX com "
+"conteúdo malicioso.</p>"
 
 #: src/LaTeX.cpp:952
-#, fuzzy
 msgid ""
 "<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
 "trust the origin/sender of the LyX document!</b></p>"
 msgstr ""
-"<p>Permitir que as implementações LaTeX rodem programas externos?</"
-"p><p><b>Só permita se confiar na procedência do documento LyX!</b></p>"
+"<p>Permitir que este processador seja executado?</p><p><b>Só permita se "
+"confiar na procedência do documento LyX!</b></p>"
 
 #: src/LaTeX.cpp:1355
 msgid "(NOTE: The erroneous command is in the preamble)"
@@ -35773,8 +35747,9 @@ msgstr ""
 "Sinal SIGSEGV recebido!\n"
 "Desculpe, você achou um erro no LyX, esperamos que você não tenha perdido "
 "nenhum dado.\n"
-"Por favor, leia as instruções para relato de bugs em 'Ajuda->Introdução' "
-"(Help->Introduction) e nos relate o bug, se necessário. Obrigado!\n"
+"Por favor, leia as instruções para relato de bugs em 'Ajuda-"
+">Introdução' (Help->Introduction) e nos relate o bug, se necessário. "
+"Obrigado!\n"
 "Tchau."
 
 #: src/LyX.cpp:720
@@ -35832,8 +35807,8 @@ msgid ""
 "Failed to create directory. Perhaps wrong -userdir command-line option?\n"
 "Exiting."
 msgstr ""
-"Não foi possível criar pasta. Talvez erro na opção de linha de comando "
-"-userdir?\n"
+"Não foi possível criar pasta. Talvez erro na opção de linha de comando -"
+"userdir?\n"
 "Encerrando."
 
 #: src/LyX.cpp:1182
@@ -36067,11 +36042,11 @@ msgstr "Marque para verificar se os arquivos recentes ainda existem."
 
 #: src/LyXRC.cpp:3219
 msgid ""
-"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 "
-"-n38\" Refer to the ChkTeX documentation."
+"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 -"
+"n38\" Refer to the ChkTeX documentation."
 msgstr ""
-"Defina como rodar o chktex. Exemplo: \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 "
-"-n30 -n38\" Consulte a documentação ChkTeX."
+"Defina como rodar o chktex. Exemplo: \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -"
+"n30 -n38\" Consulte a documentação ChkTeX."
 
 #: src/LyXRC.cpp:3226
 msgid ""
@@ -36462,8 +36437,8 @@ msgid ""
 "This starts the lyxserver. The pipes get an additional extension \".in\" and "
 "\".out\". Only for advanced users."
 msgstr ""
-"Inicia o lyxserver. Os pipes recebem uma extensão adicional \".in\" e "
-"\".out\". Somente para usuários avançados."
+"Inicia o lyxserver. Os pipes recebem uma extensão adicional \".in\" e \"."
+"out\". Somente para usuários avançados."
 
 #: src/LyXRC.cpp:3507
 msgid "De-select if you don't want the startup banner."
@@ -41850,24 +41825,20 @@ msgid "More Spelling Suggestions"
 msgstr "Mais Sugestões de Ortografia"
 
 #: src/frontends/qt/Menus.cpp:960
-#, fuzzy
 msgid "Add to Personal Dictionary|r"
-msgstr "Adicionar ao dicionário particular"
+msgstr "Adicionar ao Dicionário Particular"
 
 #: src/frontends/qt/Menus.cpp:962
-#, fuzzy
 msgid "Ignore this Occurrence|o"
-msgstr "Ignorar esta ocorrência|o"
+msgstr "Ignorar esta Ocorrência"
 
 #: src/frontends/qt/Menus.cpp:964
-#, fuzzy
 msgid "Ignore All for this Session|t"
-msgstr "Ignorar todas por toda esta sessão|s"
+msgstr "Ignorar Todas por Toda esta Sessão"
 
 #: src/frontends/qt/Menus.cpp:966
-#, fuzzy
 msgid "Ignore All in this Document|u"
-msgstr "Ignorar todas neste documento|d"
+msgstr "Ignorar Todas neste Documento"
 
 #: src/frontends/qt/Menus.cpp:974
 msgid "Remove from personal dictionary|r"
@@ -46458,8 +46429,8 @@ msgstr "Usuário desconhecido"
 
 #~ msgid "Extension of printer program output file. Usually \".ps\"."
 #~ msgstr ""
-#~ "Extensão do arquivo de saída do programa de impressão. Normalmente "
-#~ "\".ps\"."
+#~ "Extensão do arquivo de saída do programa de impressão. Normalmente \"."
+#~ "ps\"."
 
 #~ msgid "The option to print only odd pages."
 #~ msgstr "A opção para imprimir apenas páginas ímpares."
@@ -47555,8 +47526,8 @@ msgstr "Usuário desconhecido"
 #~ msgid ""
 #~ "Specify an alternate personal dictionary file. E.g. \".ispell_english\"."
 #~ msgstr ""
-#~ "Especificar um ficheiro de dicionário pessoal alternativo. Ex "
-#~ "\".ispell_english\"."
+#~ "Especificar um ficheiro de dicionário pessoal alternativo. Ex \"."
+#~ "ispell_english\"."
 
 #~ msgid "What command runs the spellchecker?"
 #~ msgstr "Que comando corre o verificador ortográfico?"
