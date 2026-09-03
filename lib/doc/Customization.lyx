@@ -147,6 +147,7 @@ logicalmkup
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author -2024109662 "Guillaume Munch-Maccagnoni"
 \author -712698321 "Jürgen Spitzmüller"
 \end_header
 
@@ -11739,7 +11740,14 @@ makeidx
 
 \end_inset
 
-) or a macro (e.
+)
+\change_deleted -2024109662 1788393890
+ or
+\change_inserted -2024109662 1788393890
+,
+
+\change_unchanged
+ a macro (e.
 \begin_inset space \thinspace{}
 \end_inset
 
@@ -11767,7 +11775,32 @@ boldsymbol
 
 \end_inset
 
-).
+)
+\change_inserted -2024109662 1788393934
+,
+ or a specific syntax (e.
+\begin_inset space \thinspace{}
+\end_inset
+
+g.
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -2024109662 1788393939
+newtheorem:thm
+\end_layout
+
+\end_inset
+
+)
+\change_unchanged
+.
  See 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -17563,7 +17596,11 @@ amsthm
 \end_inset
 
 ) package.
- The name given here is used in the definition (first mandatory argument of 
+ The name given here is 
+\change_inserted -2024109662 1788393455
+the one 
+\change_unchanged
+used in the definition (first mandatory argument of 
 \begin_inset Flex Code
 status collapsed
 
@@ -17576,6 +17613,73 @@ newtheorem
 \end_inset
 
 ).
+
+\change_inserted -2024109662 1788393715
+ If the style is used in the document,
+ then a matching theorem definition using 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -2024109662 1788393495
+
+\backslash
+newtheorem
+\end_layout
+
+\end_inset
+
+ will be inserted in the preamble.
+ To omit this 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -2024109662 1788393707
+
+\backslash
+newtheorem
+\end_layout
+
+\end_inset
+
+ command (for instance if the document class already provides it),
+ you can declare 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -2024109662 1788393764
+Provides newtheorem:
+\emph on
+theoremname
+\emph default
+ 1
+\end_layout
+
+\end_inset
+
+ in the layout,
+ where 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -2024109662 1788393768
+
+\emph on
+theoremname
+\end_layout
+
+\end_inset
+
+ is this name.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Description

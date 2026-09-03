@@ -10,6 +10,7 @@
 # - Lemma
 # - Proposition
 # - Conjecture
+# - Fact
 # - Definition
 # - Example
 # - Problem
@@ -17,7 +18,6 @@
 # - Solution
 # - Remark
 # - Claim
-# - Proof
 
 # TODO: for DocBook, there is no difference with standard (not starred) environments.
 # How to encode the subtlety?
