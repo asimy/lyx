@@ -10124,7 +10124,8 @@ makeidx
 
 \end_inset
 
-) oder ein Makro (z.
+),
+ ein Makro (z.
 \begin_inset space \thinspace{}
 \end_inset
 
@@ -10148,6 +10149,21 @@ status collapsed
 
 \begin_layout Plain Layout
 boldsymbol
+\end_layout
+
+\end_inset
+
+) oder eine spezifische Syntax (z.
+\begin_inset space \thinspace{}
+\end_inset
+
+B.
+ 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+newtheorem:thm
 \end_layout
 
 \end_inset
@@ -16078,6 +16094,63 @@ newtheorem
 \end_inset
 
 ).
+ Sobald der Stil im Dokument verwendet wird,
+ then a wird eine passende Definition,
+ die 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+newtheorem
+\end_layout
+
+\end_inset
+
+ verwendet,
+ in den Vorspann eingefügt.
+ Falls Sie 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+newtheorem
+\end_layout
+
+\end_inset
+
+ unterdrücken wollen (etwa weil die Dokumentklasse dies bereitstellt),
+ können Sie 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Provides newtheorem:
+\emph on
+theoremname
+\emph default
+ 1
+\end_layout
+
+\end_inset
+
+ im Absatzformat deklarieren,
+ wobei 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+theoremname
+\end_layout
+
+\end_inset
+
+ der entsprechende Theoremname ist.
 \end_layout
 
 \begin_layout Description
