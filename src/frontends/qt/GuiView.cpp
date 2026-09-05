@@ -89,6 +89,10 @@
 #include "support/Timeout.h"
 #include "support/ProgressInterface.h"
 
+// Queued signals need full definition (compiles, but fails at runtime). showDialog
+// called from export thread is executed on the GUI thread via triggerShowDialog.
+#include "insets/Inset.h"
+
 #include <QAction>
 #include <QApplication>
 #include <QCloseEvent>
