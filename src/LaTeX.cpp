@@ -409,7 +409,7 @@ int LaTeX::run(TeXErrors & terr)
 		if (scanres & ERROR_RERUN) {
 			// If we have a ERROR_RERUN clear the errors
 			// and reset exit_code in case it resolves on rerun.
-			// This might happen after a faulty blg file that
+			// This might happen after a faulty bbl file that
 			// has been corrected after the biber run (#13360).
 			terr.clearErrors();
 			exit_code = ex_code;
