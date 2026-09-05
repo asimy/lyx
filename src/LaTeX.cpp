@@ -406,6 +406,13 @@ int LaTeX::run(TeXErrors & terr)
 		int exit_code = startscript();
 		if (exit_code == Systemcall::KILLED || exit_code == Systemcall::TIMEOUT)
 			return exit_code;
+		if (scanres & ERROR_RERUN) {
+			// If we have a ERROR_RERUN clear the errors
+			// and reset exit_code in case it resolves on rerun.
+			// This might happen after a faulty blg file that
+			// has been corrected after the biber run (#13360).
+			terr.clearErrors();
+		}
 		scanres = scanLogFile(terr);
 
 		// update the depedencies
@@ -1036,6 +1043,7 @@ int LaTeX::scanLogFile(TeXErrors & terr)
 	static regex const undef_ref(".*Reference `(.+)\\' on page.*");
 	static regex const minted_data("\\\\openout[0-9]+.*=.*`(.+)(..).*data\\.minted'\\.");
 	static regex const minted_highlight("\\(\\./.*highlight\\.minted");
+	static regex const biblatex_bbl_error("Package biblatex Error: File '.*\\.bbl' not created by biblatex\\.");
 	// Flag for 'File ended while scanning' message.
 	// We need to wait for subsequent processing.
 	string wait_for_error;
@@ -1324,6 +1332,11 @@ int LaTeX::scanLogFile(TeXErrors & terr)
 					"Package babel Error: You haven't loaded the option")
 				    || contains(desc,
 					"Package babel Error: Unknown language"))
+					retval |= ERROR_RERUN;
+				if (regex_match(desc, sub, biblatex_bbl_error))
+					// A bbl file npt produced with biblatex
+					// has been found by biblatex (see #13360)
+					// Simple rerun will generate the correct one.
 					retval |= ERROR_RERUN;
 				// get the line number:
 				int line = 0;
