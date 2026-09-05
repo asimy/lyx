@@ -1335,9 +1335,11 @@ int LaTeX::scanLogFile(TeXErrors & terr)
 					"Package babel Error: Unknown language"))
 					retval |= ERROR_RERUN;
 				if (regex_match(desc, sub, biblatex_bbl_error))
-					// A bbl file npt produced with biblatex
+					// A bbl file not produced with biblatex
 					// has been found by biblatex (see #13360)
-					// Simple rerun will generate the correct one.
+					// biber will generate the correct one,
+					// but we need ERROR_RERUN to get rid
+					// of the error in our results.
 					retval |= ERROR_RERUN;
 				// get the line number:
 				int line = 0;
