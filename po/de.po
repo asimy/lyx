@@ -97,7 +97,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.4git\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-08-28 14:07-0400\n"
+"POT-Creation-Date: 2026-09-05 13:12-0400\n"
 "PO-Revision-Date: 2026-08-23 16:56+0200\n"
 "Last-Translator: Jürgen Spitzmüller <spitz@lyx.org>\n"
 "Language-Team: German <lyx-docs@lists.lyx.org>\n"
@@ -796,7 +796,7 @@ msgid "Remove the selected branch"
 msgstr "Den ausgewählten Zweig entfernen"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4954 src/Buffer.cpp:4967
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4957 src/Buffer.cpp:4970
 msgid "&Remove"
 msgstr "&Entfernen"
 
@@ -873,7 +873,7 @@ msgid "Add A&ll"
 msgstr "A&lle hinzufügen"
 
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
-#: src/Buffer.cpp:4928 src/Buffer.cpp:5038 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/Buffer.cpp:4931 src/Buffer.cpp:5041 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -6425,7 +6425,7 @@ msgstr ""
 
 #: src/frontends/qt/ui/TabularUi.ui:1670 src/frontends/qt/ui/TabularUi.ui:1707
 #: src/frontends/qt/ui/TabularUi.ui:1748 src/frontends/qt/ui/TabularUi.ui:1779
-#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:682
+#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:683
 #: src/insets/InsetBranch.cpp:81 src/insets/InsetBranch.cpp:84
 msgid "on"
 msgstr "an"
@@ -8913,7 +8913,7 @@ msgstr "Optionales Foto für die Biografie"
 #: lib/layouts/scrlettr.layout:129 lib/layouts/scrlttr2.layout:173
 #: lib/layouts/sigplanconf.layout:85 lib/layouts/sigplanconf.layout:164
 #: lib/layouts/tcolorbox.module:144 src/frontends/qt/GuiDocument.cpp:1423
-#: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:492
+#: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:494
 msgid "Name"
 msgstr "Name"
 
@@ -19098,7 +19098,7 @@ msgstr "Tropfen abwärts"
 msgid "Drop up"
 msgstr "Tropfen aufwärts"
 
-#: lib/layouts/shapepar.module:105 src/mathed/InsetMathMacroTemplate.cpp:543
+#: lib/layouts/shapepar.module:105 src/mathed/InsetMathMacroTemplate.cpp:545
 msgid "TeX"
 msgstr "TeX"
 
@@ -25557,7 +25557,7 @@ msgid "Copy as Reference|R"
 msgstr "Als Querverweis kopieren|k"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:874
 msgid "Cut"
 msgstr "Ausschneiden"
 
@@ -25568,8 +25568,8 @@ msgstr "Kopieren"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
 #: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
-#: src/frontends/qt/GuiToolbar.cpp:467 src/mathed/InsetMathGrid.cpp:1571
-#: src/mathed/InsetMathNest.cpp:839
+#: src/frontends/qt/GuiToolbar.cpp:468 src/mathed/InsetMathGrid.cpp:1571
+#: src/mathed/InsetMathNest.cpp:844
 msgid "Paste"
 msgstr "Einfügen"
 
@@ -32960,7 +32960,7 @@ msgid "Table (CSV)"
 msgstr "Tabelle (CSV)"
 
 #: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
-#: src/mathed/InsetMathMacroTemplate.cpp:548
+#: src/mathed/InsetMathMacroTemplate.cpp:550
 msgid "LyX"
 msgstr "LyX"
 
@@ -33517,7 +33517,7 @@ msgstr ""
 "%1$s stammt von einer neueren LyX-Version, aber das lyx2lyx-Skript konnte "
 "das Dokument nicht konvertieren."
 
-#: src/Buffer.cpp:1516 src/Buffer.cpp:4938 src/Buffer.cpp:5047
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4941 src/Buffer.cpp:5050
 msgid "File is read-only"
 msgstr "Datei ist schreibgeschützt"
 
@@ -33831,57 +33831,57 @@ msgstr ""
 "Die Pfade zu Ihren BibTeX-Datenbanken enthalten Leerzeichen.\n"
 "BiBTeX wird die Datenbanken nicht finden."
 
-#: src/Buffer.cpp:4293
+#: src/Buffer.cpp:4296
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Quellcode für Absatz %1$d vorschauen"
 
-#: src/Buffer.cpp:4298
+#: src/Buffer.cpp:4301
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Quellcode von Absatz %1$s bis %2$s vorschauen"
 
-#: src/Buffer.cpp:4356
+#: src/Buffer.cpp:4359
 msgid "Preview source code"
 msgstr "Quellcode vorschauen"
 
-#: src/Buffer.cpp:4358
+#: src/Buffer.cpp:4361
 msgid "Preview preamble"
 msgstr "Vorschau des Vorspanns"
 
-#: src/Buffer.cpp:4360
+#: src/Buffer.cpp:4363
 msgid "Preview body"
 msgstr "Vorschau des Haupttextes"
 
-#: src/Buffer.cpp:4376
+#: src/Buffer.cpp:4379
 msgid "Plain text does not have a preamble."
 msgstr "Einfacher Text hat keinen Vorspann."
 
-#: src/Buffer.cpp:4520
+#: src/Buffer.cpp:4523
 msgid "Autosaving current document..."
 msgstr "Automatisches Speichern des aktuellen Dokuments..."
 
-#: src/Buffer.cpp:4650
+#: src/Buffer.cpp:4653
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Keine Informationen vorhanden, um das Format %1$s zu exportieren."
 
-#: src/Buffer.cpp:4654
+#: src/Buffer.cpp:4657
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 "Tipp: Verwenden Sie keine TeX-Schriften oder stellen Sie als Kodierung "
 "'%1$s' ein."
 
-#: src/Buffer.cpp:4656
+#: src/Buffer.cpp:4659
 msgid "Couldn't export file"
 msgstr "Die Datei konnte nicht exportiert werden"
 
-#: src/Buffer.cpp:4724 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4727 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "Fehler im Dateinamen"
 
-#: src/Buffer.cpp:4725
+#: src/Buffer.cpp:4728
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -33894,21 +33894,21 @@ msgstr ""
 "enthält Leerzeichen, aber Ihre TeX-Installation erlaubt dies nicht. Bitte "
 "speichern Sie Ihr Dokument in einem Verzeichnis ohne Leerzeichen."
 
-#: src/Buffer.cpp:4815 src/Buffer.cpp:4845 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4818 src/Buffer.cpp:4848 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "Der Export des Dokuments wurde abgebrochen."
 
-#: src/Buffer.cpp:4848
+#: src/Buffer.cpp:4851
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Dokument wurde als %1$s in die Datei ,%2$s` exportiert."
 
-#: src/Buffer.cpp:4855
+#: src/Buffer.cpp:4858
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Dokument als %1$s exportiert"
 
-#: src/Buffer.cpp:4924
+#: src/Buffer.cpp:4927
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -33919,23 +33919,23 @@ msgstr ""
 "\n"
 "Soll die Notspeicherung wiederhergestellt werden?"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4930
 msgid "Load emergency save?"
 msgstr "Notspeicherung laden?"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Recover"
 msgstr "&Wiederherstellen"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Load Original"
 msgstr "&Original laden"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Only show difference"
 msgstr "Nur &Unterschiede zeigen"
 
-#: src/Buffer.cpp:4939
+#: src/Buffer.cpp:4942
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -33945,15 +33945,15 @@ msgstr ""
 "%1$s ist schreibgeschützt.\n"
 "Bitte speichern Sie die Datei unter einem neuen Namen."
 
-#: src/Buffer.cpp:4946
+#: src/Buffer.cpp:4949
 msgid "Document was successfully recovered."
 msgstr "Dokument wurde erfolgreich wiederhergestellt."
 
-#: src/Buffer.cpp:4948
+#: src/Buffer.cpp:4951
 msgid "Document was NOT successfully recovered."
 msgstr "Dokument wurde NICHT erfolgreich wiederhergestellt."
 
-#: src/Buffer.cpp:4949
+#: src/Buffer.cpp:4952
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -33963,31 +33963,31 @@ msgstr ""
 "%1$s\n"
 "jetzt löschen?"
 
-#: src/Buffer.cpp:4953 src/Buffer.cpp:4965
+#: src/Buffer.cpp:4956 src/Buffer.cpp:4968
 msgid "Delete emergency file?"
 msgstr "Notspeicherung löschen?"
 
-#: src/Buffer.cpp:4954 src/Buffer.cpp:4967
+#: src/Buffer.cpp:4957 src/Buffer.cpp:4970
 msgid "&Keep"
 msgstr "&Behalten"
 
-#: src/Buffer.cpp:4958
+#: src/Buffer.cpp:4961
 msgid "Emergency file deleted"
 msgstr "Notspeicherung gelöscht"
 
-#: src/Buffer.cpp:4959
+#: src/Buffer.cpp:4962
 msgid "Do not forget to save your file now!"
 msgstr "Vergessen Sie nicht, ihre Datei jetzt zu speichern!"
 
-#: src/Buffer.cpp:4966
+#: src/Buffer.cpp:4969
 msgid "Remove emergency file now?"
 msgstr "Notspeicherungsdatei jetzt löschen?"
 
-#: src/Buffer.cpp:4989
+#: src/Buffer.cpp:4992
 msgid "Can't rename emergency file!"
 msgstr "Notspeicherungsdatei kann nicht umbenannt werden!"
 
-#: src/Buffer.cpp:4990
+#: src/Buffer.cpp:4993
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -33998,11 +33998,11 @@ msgstr ""
 "wieder danach gefragt, und Ihre Datei könnte mit einer dann nicht mehr "
 "aktuellen Notspeicherung überschrieben werden."
 
-#: src/Buffer.cpp:4995
+#: src/Buffer.cpp:4998
 msgid "Emergency File Renamed"
 msgstr "Umbenennung der Notspeicherung"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:4999
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -34011,7 +34011,7 @@ msgstr ""
 "Notspeicherung umbenannt als:\n"
 " %1$s"
 
-#: src/Buffer.cpp:5035
+#: src/Buffer.cpp:5038
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -34022,19 +34022,19 @@ msgstr ""
 "\n"
 "Stattdessen die Sicherung laden?"
 
-#: src/Buffer.cpp:5037
+#: src/Buffer.cpp:5040
 msgid "Load backup?"
 msgstr "Sicherung laden?"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5041
 msgid "&Load backup"
 msgstr "&Sicherung laden"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5041
 msgid "Load &original"
 msgstr "&Original laden"
 
-#: src/Buffer.cpp:5048
+#: src/Buffer.cpp:5051
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -34044,25 +34044,25 @@ msgstr ""
 "%1$s ist schreibgeschützt.\n"
 "Bitte speichern Sie die Datei unter einem neuen Namen."
 
-#: src/Buffer.cpp:5440
+#: src/Buffer.cpp:5443
 msgid "Senseless!!! "
 msgstr "Sinnlos!!! "
 
-#: src/Buffer.cpp:5664
+#: src/Buffer.cpp:5667
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Dokument %1$s neu geladen."
 
-#: src/Buffer.cpp:5667
+#: src/Buffer.cpp:5670
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Kann Dokument %1$s nicht neu laden."
 
-#: src/Buffer.cpp:5840
+#: src/Buffer.cpp:5843
 msgid "File deleted from disk"
 msgstr "Datei von der Festplatte gelöscht"
 
-#: src/Buffer.cpp:5841
+#: src/Buffer.cpp:5844
 #, c-format
 msgid ""
 "The file\n"
@@ -36930,7 +36930,7 @@ msgstr "Mathe-Editor-Modus"
 msgid "No valid math formula"
 msgstr "Keine gültige Matheformel"
 
-#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1350
+#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1355
 msgid "Already in regular expression mode"
 msgstr "Bereits im Regexp-Modus"
 
@@ -41247,50 +41247,50 @@ msgstr "Kein Thesaurus für diese Sprache vorhanden!"
 msgid "Outline"
 msgstr "Gliederung"
 
-#: src/frontends/qt/GuiToolbar.cpp:448
+#: src/frontends/qt/GuiToolbar.cpp:449
 msgid "&Reset to default (keep language)"
 msgstr "Auf &Voreinstellungen zurücksetzen (Sprache behalten)"
 
-#: src/frontends/qt/GuiToolbar.cpp:449
+#: src/frontends/qt/GuiToolbar.cpp:450
 msgid "Reset all font settings to their defaults but keep language settings"
 msgstr ""
 "Alle Schrifteigenschaften auf die Voreinstellungen zurücksetzen, die Sprache "
 "bleibt unangetastet"
 
-#: src/frontends/qt/GuiToolbar.cpp:454
+#: src/frontends/qt/GuiToolbar.cpp:455
 msgid "Reset to default (including &language)"
 msgstr "Auf Voreinstellungen zurücksetzen (inkl. &Sprache)"
 
-#: src/frontends/qt/GuiToolbar.cpp:455
+#: src/frontends/qt/GuiToolbar.cpp:456
 msgid "Reset all font settings and the language to their defaults"
 msgstr ""
 "Alle Schrifteigenschaften und die Sprache auf die Voreinstellungen "
 "zurücksetzen"
 
-#: src/frontends/qt/GuiToolbar.cpp:670
+#: src/frontends/qt/GuiToolbar.cpp:671
 msgid "auto"
 msgstr "automatisch"
 
-#: src/frontends/qt/GuiToolbar.cpp:672
+#: src/frontends/qt/GuiToolbar.cpp:673
 #, c-format
 msgid "Toolbar \"%1$s\" does not support state \"auto\""
 msgstr "Die Werkzeugleiste \"%1$s\" unterstützt den Status \"auto\" nicht."
 
-#: src/frontends/qt/GuiToolbar.cpp:679 src/insets/InsetBranch.cpp:81
+#: src/frontends/qt/GuiToolbar.cpp:680 src/insets/InsetBranch.cpp:81
 #: src/insets/InsetBranch.cpp:84
 msgid "off"
 msgstr "aus"
 
-#: src/frontends/qt/GuiToolbar.cpp:686 src/frontends/qt/GuiToolbar.cpp:726
+#: src/frontends/qt/GuiToolbar.cpp:687 src/frontends/qt/GuiToolbar.cpp:727
 #, c-format
 msgid "Toolbar \"%1$s\" state set to %2$s"
 msgstr "Status der Werkzeugleiste \"%1$s\" auf %2$s gesetzt"
 
-#: src/frontends/qt/GuiToolbar.cpp:723
+#: src/frontends/qt/GuiToolbar.cpp:724
 msgid "movable"
 msgstr "beweglich"
 
-#: src/frontends/qt/GuiToolbar.cpp:725
+#: src/frontends/qt/GuiToolbar.cpp:726
 msgid "immovable"
 msgstr "verankert"
 
@@ -42020,47 +42020,47 @@ msgstr "%1-Vorschau"
 msgid "Close File"
 msgstr "Datei schließen"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2162
+#: src/frontends/qt/GuiWorkArea.cpp:2163
 msgid "%1 (read only)"
 msgstr "%1 (schreibgeschützt)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2170
+#: src/frontends/qt/GuiWorkArea.cpp:2171
 msgid "%1 (modified externally)"
 msgstr "%1 (extern bearbeitet)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2192
+#: src/frontends/qt/GuiWorkArea.cpp:2193
 msgid "&Hide Tab"
 msgstr "Unterfenster &verstecken"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2197
+#: src/frontends/qt/GuiWorkArea.cpp:2198
 msgid "&Close Tab"
 msgstr "Unterfenster &schließen"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2201
+#: src/frontends/qt/GuiWorkArea.cpp:2202
 msgid "Close &Other Tabs"
 msgstr "&Andere Unterfenster schließen"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2203
+#: src/frontends/qt/GuiWorkArea.cpp:2204
 msgid "Close Tabs to the &Right"
 msgstr "&Rechte Unterfenster schließen"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2205
+#: src/frontends/qt/GuiWorkArea.cpp:2206
 msgid "Close Tabs to the &Left"
 msgstr "&Linke Unterfenster schließen"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2210
+#: src/frontends/qt/GuiWorkArea.cpp:2211
 msgid "Move Tab to &Start"
 msgstr "Unterfenster an den An&fang verschieben"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2212
+#: src/frontends/qt/GuiWorkArea.cpp:2213
 msgid "Move Tab to &End"
 msgstr "Unterfenster ans &Ende verschieben"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2217
+#: src/frontends/qt/GuiWorkArea.cpp:2218
 msgid "Open Enclosing &Directory"
 msgstr "Beinhaltendes Ver&zeichnis öffnen"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2262
+#: src/frontends/qt/GuiWorkArea.cpp:2263
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>Die Datei %1 wurde auf der Festplatte verändert.</b>"
 
@@ -44417,37 +44417,37 @@ msgstr ""
 msgid "Macro: %1$s"
 msgstr "Makro: %1$s"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:500
+#: src/mathed/InsetMathMacroTemplate.cpp:502
 msgid "optional"
 msgstr "optional"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1296
+#: src/mathed/InsetMathMacroTemplate.cpp:1297
 msgid "math macro"
 msgstr "Mathe-Makro"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1402
+#: src/mathed/InsetMathMacroTemplate.cpp:1403
 #, c-format
 msgid "Math Macro: \\%1$s"
 msgstr "Mathe-Makro: \\%1$s"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1417
+#: src/mathed/InsetMathMacroTemplate.cpp:1418
 #, c-format
 msgid "Invalid macro! \\%1$s"
 msgstr "Ungültiges Makro! \\%1$s"
 
-#: src/mathed/InsetMathNest.cpp:1335
+#: src/mathed/InsetMathNest.cpp:1340
 msgid "create new math text environment ($...$)"
 msgstr "Neue Mathe-Textumgebung erzeugen ($...$)"
 
-#: src/mathed/InsetMathNest.cpp:1338
+#: src/mathed/InsetMathNest.cpp:1343
 msgid "entered math text mode (textrm)"
 msgstr "Mathe-Textmodus betreten (textrm)"
 
-#: src/mathed/InsetMathNest.cpp:1361
+#: src/mathed/InsetMathNest.cpp:1366
 msgid "Regular expression editor mode"
 msgstr "Bearbeitungsmodus für reguläre Ausdrücke"
 
-#: src/mathed/InsetMathNest.cpp:2294
+#: src/mathed/InsetMathNest.cpp:2304
 #, c-format
 msgid "Cannot apply %1$s here."
 msgstr "%1$s kann hier nicht angewendet werden."

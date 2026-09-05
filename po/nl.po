@@ -146,7 +146,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.5git\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-08-28 14:07-0400\n"
+"POT-Creation-Date: 2026-09-05 13:12-0400\n"
 "PO-Revision-Date: 2026-09-05 11:33+0200\n"
 "Last-Translator: Kees Zeelenberg <kzstatis@gmail.com>\n"
 "Language-Team: Dutch <kde-i18n-nl@kde.org>\n"
@@ -845,7 +845,7 @@ msgid "Remove the selected branch"
 msgstr "Verwijder de geselecteerde vertakking"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4954 src/Buffer.cpp:4967
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4957 src/Buffer.cpp:4970
 msgid "&Remove"
 msgstr "&Verwijderen"
 
@@ -922,7 +922,7 @@ msgid "Add A&ll"
 msgstr "A&llemaal toevoegen"
 
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
-#: src/Buffer.cpp:4928 src/Buffer.cpp:5038 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/Buffer.cpp:4931 src/Buffer.cpp:5041 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -5515,8 +5515,8 @@ msgid ""
 "You can override the system's color scheme here if the selected style "
 "supports multiple schemes and the platform theme supports mode switching."
 msgstr ""
-"Hier kan een ander kleurenschema gekozen worden als de geselecteerde "
-"stijl en het systeem-thema meerdere schema's ondersteunen."
+"Hier kan een ander kleurenschema gekozen worden als de geselecteerde stijl "
+"en het systeem-thema meerdere schema's ondersteunen."
 
 #: src/frontends/qt/ui/PrefUi.ui:128
 msgid "C&olor scheme:"
@@ -6393,7 +6393,7 @@ msgstr "Herhaal deze rij als kopregel op elke pagina (behalve de eerste)"
 
 #: src/frontends/qt/ui/TabularUi.ui:1670 src/frontends/qt/ui/TabularUi.ui:1707
 #: src/frontends/qt/ui/TabularUi.ui:1748 src/frontends/qt/ui/TabularUi.ui:1779
-#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:682
+#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:683
 #: src/insets/InsetBranch.cpp:81 src/insets/InsetBranch.cpp:84
 msgid "on"
 msgstr "aan"
@@ -8875,7 +8875,7 @@ msgstr "Optionele foto voor biografie"
 #: lib/layouts/scrlettr.layout:129 lib/layouts/scrlttr2.layout:173
 #: lib/layouts/sigplanconf.layout:85 lib/layouts/sigplanconf.layout:164
 #: lib/layouts/tcolorbox.module:144 src/frontends/qt/GuiDocument.cpp:1423
-#: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:492
+#: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:494
 msgid "Name"
 msgstr "Naam"
 
@@ -19028,7 +19028,7 @@ msgstr "Druppel omlaag"
 msgid "Drop up"
 msgstr "Druppel omhoog"
 
-#: lib/layouts/shapepar.module:105 src/mathed/InsetMathMacroTemplate.cpp:543
+#: lib/layouts/shapepar.module:105 src/mathed/InsetMathMacroTemplate.cpp:545
 msgid "TeX"
 msgstr "TeX"
 
@@ -25491,7 +25491,7 @@ msgid "Copy as Reference|R"
 msgstr "Kopiëren als verwijzing|r"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:874
 msgid "Cut"
 msgstr "Knippen"
 
@@ -25502,8 +25502,8 @@ msgstr "Kopiëren"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
 #: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
-#: src/frontends/qt/GuiToolbar.cpp:467 src/mathed/InsetMathGrid.cpp:1571
-#: src/mathed/InsetMathNest.cpp:839
+#: src/frontends/qt/GuiToolbar.cpp:468 src/mathed/InsetMathGrid.cpp:1571
+#: src/mathed/InsetMathNest.cpp:844
 msgid "Paste"
 msgstr "Plakken"
 
@@ -32890,7 +32890,7 @@ msgid "Table (CSV)"
 msgstr "Tabel (CSV)"
 
 #: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
-#: src/mathed/InsetMathMacroTemplate.cpp:548
+#: src/mathed/InsetMathMacroTemplate.cpp:550
 msgid "LyX"
 msgstr "LyX"
 
@@ -33444,7 +33444,7 @@ msgstr ""
 "%1$s is van een nieuwere versie van LyX en het script lyx2lyx kon het niet "
 "omzetten."
 
-#: src/Buffer.cpp:1516 src/Buffer.cpp:4938 src/Buffer.cpp:5047
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4941 src/Buffer.cpp:5050
 msgid "File is read-only"
 msgstr "Bestand is alleen-lezen"
 
@@ -33756,55 +33756,55 @@ msgstr ""
 "Er zijn spaties in de paden naar uw BibTeX-databanken.\n"
 "BibTeX zal ze niet kunnen vinden."
 
-#: src/Buffer.cpp:4293
+#: src/Buffer.cpp:4296
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Voorbeeld van broncode voor alinea %1$d"
 
-#: src/Buffer.cpp:4298
+#: src/Buffer.cpp:4301
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Voorbeeld van broncode voor alinea %1$s tot %2$s"
 
-#: src/Buffer.cpp:4356
+#: src/Buffer.cpp:4359
 msgid "Preview source code"
 msgstr "Voorbeeld van broncode"
 
-#: src/Buffer.cpp:4358
+#: src/Buffer.cpp:4361
 msgid "Preview preamble"
 msgstr "Voorbeeld van preambule"
 
-#: src/Buffer.cpp:4360
+#: src/Buffer.cpp:4363
 msgid "Preview body"
 msgstr "Voorbeeld van broodtekst"
 
-#: src/Buffer.cpp:4376
+#: src/Buffer.cpp:4379
 msgid "Plain text does not have a preamble."
 msgstr "Tekst zonder opmaak heeft geen preambule."
 
-#: src/Buffer.cpp:4520
+#: src/Buffer.cpp:4523
 msgid "Autosaving current document..."
 msgstr "Huidige document automatisch opslaan..."
 
-#: src/Buffer.cpp:4650
+#: src/Buffer.cpp:4653
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Geen informatie voor het exporteren van formaat %1$s."
 
-#: src/Buffer.cpp:4654
+#: src/Buffer.cpp:4657
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr "Hint: gebruik niet-TeX lettertypes of zet de invoercodering op '%1$s'"
 
-#: src/Buffer.cpp:4656
+#: src/Buffer.cpp:4659
 msgid "Couldn't export file"
 msgstr "Kon bestand niet exporteren"
 
-#: src/Buffer.cpp:4724 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4727 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "Bestandsnaamfout"
 
-#: src/Buffer.cpp:4725
+#: src/Buffer.cpp:4728
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -33817,21 +33817,21 @@ msgstr ""
 "bevat spaties, maar uw TeX-installatie laat dit niet toe. Sla het bestand op "
 "in een map wier naam geen spaties bevat."
 
-#: src/Buffer.cpp:4815 src/Buffer.cpp:4845 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4818 src/Buffer.cpp:4848 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "Exporten van document geannuleerd."
 
-#: src/Buffer.cpp:4848
+#: src/Buffer.cpp:4851
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Document geëxporteerd als %1$s naar bestand `%2$s'"
 
-#: src/Buffer.cpp:4855
+#: src/Buffer.cpp:4858
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Document geëxporteerd als %1$s"
 
-#: src/Buffer.cpp:4924
+#: src/Buffer.cpp:4927
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -33842,23 +33842,23 @@ msgstr ""
 "\n"
 "Noodversie herstellen?"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4930
 msgid "Load emergency save?"
 msgstr "Noodversie openen?"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Recover"
 msgstr "He&rstellen"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Load Original"
 msgstr "Origineel &laden"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Only show difference"
 msgstr "&Alleen verschil tonen"
 
-#: src/Buffer.cpp:4939
+#: src/Buffer.cpp:4942
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -33867,15 +33867,15 @@ msgstr ""
 "Een noodversie is geopend, maar het originele bestand %1$s is gemarkeerd als "
 "alleen-lezen. Sla het document op als een ander bestand."
 
-#: src/Buffer.cpp:4946
+#: src/Buffer.cpp:4949
 msgid "Document was successfully recovered."
 msgstr "Document succesvol hersteld."
 
-#: src/Buffer.cpp:4948
+#: src/Buffer.cpp:4951
 msgid "Document was NOT successfully recovered."
 msgstr "Document was NIET succesvol hersteld."
 
-#: src/Buffer.cpp:4949
+#: src/Buffer.cpp:4952
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -33884,31 +33884,31 @@ msgstr ""
 "Noodversie nu verwijderen?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4953 src/Buffer.cpp:4965
+#: src/Buffer.cpp:4956 src/Buffer.cpp:4968
 msgid "Delete emergency file?"
 msgstr "Noodversie verwijderen?"
 
-#: src/Buffer.cpp:4954 src/Buffer.cpp:4967
+#: src/Buffer.cpp:4957 src/Buffer.cpp:4970
 msgid "&Keep"
 msgstr "&Behouden"
 
-#: src/Buffer.cpp:4958
+#: src/Buffer.cpp:4961
 msgid "Emergency file deleted"
 msgstr "Noodversie verwijderd"
 
-#: src/Buffer.cpp:4959
+#: src/Buffer.cpp:4962
 msgid "Do not forget to save your file now!"
 msgstr "Vergeet uw bestand nu niet op te slaan!"
 
-#: src/Buffer.cpp:4966
+#: src/Buffer.cpp:4969
 msgid "Remove emergency file now?"
 msgstr "Noodversie nu verwijderen?"
 
-#: src/Buffer.cpp:4989
+#: src/Buffer.cpp:4992
 msgid "Can't rename emergency file!"
 msgstr "Kan noodversie niet hernoemen!"
 
-#: src/Buffer.cpp:4990
+#: src/Buffer.cpp:4993
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -33918,11 +33918,11 @@ msgstr ""
 "zal dit opnieuw gevraagd worden de volgende keer dat u dit bestand probeert "
 "te laden, en overschrijft u mogelijk uw werk."
 
-#: src/Buffer.cpp:4995
+#: src/Buffer.cpp:4998
 msgid "Emergency File Renamed"
 msgstr "Noodversie hernoemd"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:4999
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -33931,7 +33931,7 @@ msgstr ""
 "Noodversie hernoemd naar:\n"
 " %1$s"
 
-#: src/Buffer.cpp:5035
+#: src/Buffer.cpp:5038
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -33942,19 +33942,19 @@ msgstr ""
 "\n"
 "Back-up gebruiken?"
 
-#: src/Buffer.cpp:5037
+#: src/Buffer.cpp:5040
 msgid "Load backup?"
 msgstr "Back-up gebruiken?"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5041
 msgid "&Load backup"
 msgstr "Back-up &laden"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5041
 msgid "Load &original"
 msgstr "&Origineel laden"
 
-#: src/Buffer.cpp:5048
+#: src/Buffer.cpp:5051
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -33963,25 +33963,25 @@ msgstr ""
 "Een back-up is geladen, maar het originele bestand %1$s is gemarkeerd als "
 "alleen-lezen. Sla het document op als een ander bestand."
 
-#: src/Buffer.cpp:5440
+#: src/Buffer.cpp:5443
 msgid "Senseless!!! "
 msgstr "Zinloos!!! "
 
-#: src/Buffer.cpp:5664
+#: src/Buffer.cpp:5667
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Document %1$s opnieuw geladen."
 
-#: src/Buffer.cpp:5667
+#: src/Buffer.cpp:5670
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Kon document %1$s niet opnieuw laden."
 
-#: src/Buffer.cpp:5840
+#: src/Buffer.cpp:5843
 msgid "File deleted from disk"
 msgstr "Bestand verwijderd van schijf"
 
-#: src/Buffer.cpp:5841
+#: src/Buffer.cpp:5844
 #, c-format
 msgid ""
 "The file\n"
@@ -34176,10 +34176,9 @@ msgid ""
 "where it should remain 11 ('letter'):\n"
 "%1$sPlease fix or report!"
 msgstr ""
-"Een layout-definitie stelt de catocde van '@\" in op 12 ('overig') in een cont"
-"ext "
-"waarin het ingesteld zou moeten blijven op 11 ('letter'): "
-"%1$sPas dit aan of rapporteer het probleem!"
+"Een layout-definitie stelt de catocde van '@\" in op 12 ('overig') in een "
+"context waarin het ingesteld zou moeten blijven op 11 ('letter'): %1$sPas "
+"dit aan of rapporteer het probleem!"
 
 #: src/BufferParams.cpp:2843
 msgid "Catcode mismatch"
@@ -35651,20 +35650,19 @@ msgid ""
 "can execute arbitrary commands on your system, including dangerous ones, if "
 "instructed to do so by a maliciously crafted LyX document.</p>"
 msgstr ""
-"<p>Er is gevraagd om de volgende bibliografie- of index-verwerker als extern p"
-"rogramma uit te voeren:</p><center><p><tt>%1$s</tt></p></"
+"<p>Er is gevraagd om de volgende bibliografie- of index-verwerker als extern "
+"programma uit te voeren:</p><center><p><tt>%1$s</tt></p></"
 "center><p>Dergelijke programma's kunnen willekeurige opdrachten uitvoeren op "
-"uw systeem, inclusief gevaarlijke opdrachten als ze daartoe opdracht "
-"krijgen van een kwaadaardig gemanipuleerd LyX-document.</p>"
+"uw systeem, inclusief gevaarlijke opdrachten als ze daartoe opdracht krijgen "
+"van een kwaadaardig gemanipuleerd LyX-document.</p>"
 
 #: src/LaTeX.cpp:952
 msgid ""
 "<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
 "trust the origin/sender of the LyX document!</b></p>"
 msgstr ""
-"<p>Mag dit externe programma uitgevoerd worden?</p><p><b>Sta dit enkel toe als"
-" u "
-"de oorsprong/verzender van het LyX-document vertrouwt!</b></p>"
+"<p>Mag dit externe programma uitgevoerd worden?</p><p><b>Sta dit enkel toe "
+"als u de oorsprong/verzender van het LyX-document vertrouwt!</b></p>"
 
 #: src/LaTeX.cpp:1355
 msgid "(NOTE: The erroneous command is in the preamble)"
@@ -36801,7 +36799,7 @@ msgstr "Wiskundige bewerkingsmodus"
 msgid "No valid math formula"
 msgstr "Geen geldige wiskundige formule"
 
-#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1350
+#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1355
 msgid "Already in regular expression mode"
 msgstr "Reeds in reguliereexpressiemodus"
 
@@ -41082,48 +41080,48 @@ msgstr "Geen thesaurus beschikbaar voor deze taal!"
 msgid "Outline"
 msgstr "Overzicht"
 
-#: src/frontends/qt/GuiToolbar.cpp:448
+#: src/frontends/qt/GuiToolbar.cpp:449
 msgid "&Reset to default (keep language)"
 msgstr "&Instellen op standaard (behoud taal)"
 
-#: src/frontends/qt/GuiToolbar.cpp:449
+#: src/frontends/qt/GuiToolbar.cpp:450
 msgid "Reset all font settings to their defaults but keep language settings"
 msgstr ""
 "Alle lettertype-opties opnieuw instellen op hun standaarden maar "
 "taalinstellingen behouden"
 
-#: src/frontends/qt/GuiToolbar.cpp:454
+#: src/frontends/qt/GuiToolbar.cpp:455
 msgid "Reset to default (including &language)"
 msgstr "Op standaardwaarden instellen (inclusief taa&l)"
 
-#: src/frontends/qt/GuiToolbar.cpp:455
+#: src/frontends/qt/GuiToolbar.cpp:456
 msgid "Reset all font settings and the language to their defaults"
 msgstr "Alle lettertype-opties en de taal opnieuw instellen op hun standaarden"
 
-#: src/frontends/qt/GuiToolbar.cpp:670
+#: src/frontends/qt/GuiToolbar.cpp:671
 msgid "auto"
 msgstr "auto"
 
-#: src/frontends/qt/GuiToolbar.cpp:672
+#: src/frontends/qt/GuiToolbar.cpp:673
 #, c-format
 msgid "Toolbar \"%1$s\" does not support state \"auto\""
 msgstr "Status van werkbalk \"%1$s\" ondersteunt geen \"auto\""
 
-#: src/frontends/qt/GuiToolbar.cpp:679 src/insets/InsetBranch.cpp:81
+#: src/frontends/qt/GuiToolbar.cpp:680 src/insets/InsetBranch.cpp:81
 #: src/insets/InsetBranch.cpp:84
 msgid "off"
 msgstr "uit"
 
-#: src/frontends/qt/GuiToolbar.cpp:686 src/frontends/qt/GuiToolbar.cpp:726
+#: src/frontends/qt/GuiToolbar.cpp:687 src/frontends/qt/GuiToolbar.cpp:727
 #, c-format
 msgid "Toolbar \"%1$s\" state set to %2$s"
 msgstr "Status van werkbalk \"%1$s\" ingesteld op %2$s"
 
-#: src/frontends/qt/GuiToolbar.cpp:723
+#: src/frontends/qt/GuiToolbar.cpp:724
 msgid "movable"
 msgstr "verplaatsbaar"
 
-#: src/frontends/qt/GuiToolbar.cpp:725
+#: src/frontends/qt/GuiToolbar.cpp:726
 msgid "immovable"
 msgstr "niet-verplaatsbaar"
 
@@ -41848,47 +41846,47 @@ msgstr "Voorbeeld van %1"
 msgid "Close File"
 msgstr "Bestand sluiten"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2162
+#: src/frontends/qt/GuiWorkArea.cpp:2163
 msgid "%1 (read only)"
 msgstr "%1 (alleen lezen)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2170
+#: src/frontends/qt/GuiWorkArea.cpp:2171
 msgid "%1 (modified externally)"
 msgstr "%1 (extern gewijzigd)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2192
+#: src/frontends/qt/GuiWorkArea.cpp:2193
 msgid "&Hide Tab"
 msgstr "Tabblad ver&bergen"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2197
+#: src/frontends/qt/GuiWorkArea.cpp:2198
 msgid "&Close Tab"
 msgstr "Tabblad &sluiten"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2201
+#: src/frontends/qt/GuiWorkArea.cpp:2202
 msgid "Close &Other Tabs"
 msgstr "&Overige tabbladen sluiten"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2203
+#: src/frontends/qt/GuiWorkArea.cpp:2204
 msgid "Close Tabs to the &Right"
 msgstr "Tabs aan de &rechterkant sluiten"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2205
+#: src/frontends/qt/GuiWorkArea.cpp:2206
 msgid "Close Tabs to the &Left"
 msgstr "Tabs aan de &linkerkant sluiten"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2210
+#: src/frontends/qt/GuiWorkArea.cpp:2211
 msgid "Move Tab to &Start"
 msgstr "Tab naar het begin verplaat&sen"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2212
+#: src/frontends/qt/GuiWorkArea.cpp:2213
 msgid "Move Tab to &End"
 msgstr "Tab naar het &einde verplaatsen"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2217
+#: src/frontends/qt/GuiWorkArea.cpp:2218
 msgid "Open Enclosing &Directory"
 msgstr "Omvattende map openen"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2262
+#: src/frontends/qt/GuiWorkArea.cpp:2263
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>Het bestand %1 werd gewijzigd op schijf.</b>"
 
@@ -44230,37 +44228,37 @@ msgstr ""
 msgid "Macro: %1$s"
 msgstr "Macro: %1$s"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:500
+#: src/mathed/InsetMathMacroTemplate.cpp:502
 msgid "optional"
 msgstr "optioneel"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1296
+#: src/mathed/InsetMathMacroTemplate.cpp:1297
 msgid "math macro"
 msgstr "wiskundemacro"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1402
+#: src/mathed/InsetMathMacroTemplate.cpp:1403
 #, c-format
 msgid "Math Macro: \\%1$s"
 msgstr "Wiskundemacro: \\%1$s"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1417
+#: src/mathed/InsetMathMacroTemplate.cpp:1418
 #, c-format
 msgid "Invalid macro! \\%1$s"
 msgstr "Ongeldige macro! \\%1$s"
 
-#: src/mathed/InsetMathNest.cpp:1335
+#: src/mathed/InsetMathNest.cpp:1340
 msgid "create new math text environment ($...$)"
 msgstr "nieuw wiskundige omgeving maken ($...$)"
 
-#: src/mathed/InsetMathNest.cpp:1338
+#: src/mathed/InsetMathNest.cpp:1343
 msgid "entered math text mode (textrm)"
 msgstr "wiskundige tekstmodus actief (textrm)"
 
-#: src/mathed/InsetMathNest.cpp:1361
+#: src/mathed/InsetMathNest.cpp:1366
 msgid "Regular expression editor mode"
 msgstr "Bewerkingsmodus voor reguliere expressies"
 
-#: src/mathed/InsetMathNest.cpp:2294
+#: src/mathed/InsetMathNest.cpp:2304
 #, c-format
 msgid "Cannot apply %1$s here."
 msgstr "Kan %1$s hier niet toepassen."

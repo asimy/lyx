@@ -432,7 +432,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.4.3\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-08-28 14:07-0400\n"
+"POT-Creation-Date: 2026-09-05 13:12-0400\n"
 "PO-Revision-Date: 2025-12-21 17:02+0100\n"
 "Last-Translator: Påvel Nicklasson <pavelnicklasson@bahnhof.se>\n"
 "Language-Team: Swedish <lyx-docs@lists.lyx.org>\n"
@@ -1128,7 +1128,7 @@ msgid "Remove the selected branch"
 msgstr "Ta bort vald gren"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4954 src/Buffer.cpp:4967
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4957 src/Buffer.cpp:4970
 msgid "&Remove"
 msgstr "Ta bo&rt"
 
@@ -1204,7 +1204,7 @@ msgid "Add A&ll"
 msgstr "Lägg till a&lla"
 
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
-#: src/Buffer.cpp:4928 src/Buffer.cpp:5038 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/Buffer.cpp:4931 src/Buffer.cpp:5041 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -6658,7 +6658,7 @@ msgstr "Upprepa denna rad som sidhuvud på varje (förutom den första) sida"
 
 #: src/frontends/qt/ui/TabularUi.ui:1670 src/frontends/qt/ui/TabularUi.ui:1707
 #: src/frontends/qt/ui/TabularUi.ui:1748 src/frontends/qt/ui/TabularUi.ui:1779
-#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:682
+#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:683
 #: src/insets/InsetBranch.cpp:81 src/insets/InsetBranch.cpp:84
 msgid "on"
 msgstr "på"
@@ -9135,7 +9135,7 @@ msgstr "Valfritt foto för biografi"
 #: lib/layouts/scrlettr.layout:129 lib/layouts/scrlttr2.layout:173
 #: lib/layouts/sigplanconf.layout:85 lib/layouts/sigplanconf.layout:164
 #: lib/layouts/tcolorbox.module:144 src/frontends/qt/GuiDocument.cpp:1423
-#: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:492
+#: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:494
 msgid "Name"
 msgstr "Namn"
 
@@ -19301,7 +19301,7 @@ msgstr "Droppe ned"
 msgid "Drop up"
 msgstr "Droppe upp"
 
-#: lib/layouts/shapepar.module:105 src/mathed/InsetMathMacroTemplate.cpp:543
+#: lib/layouts/shapepar.module:105 src/mathed/InsetMathMacroTemplate.cpp:545
 msgid "TeX"
 msgstr "TeX"
 
@@ -25754,7 +25754,7 @@ msgid "Copy as Reference|R"
 msgstr "Kopiera som referens|r"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:874
 msgid "Cut"
 msgstr "Klipp"
 
@@ -25765,8 +25765,8 @@ msgstr "Kopiera"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
 #: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
-#: src/frontends/qt/GuiToolbar.cpp:467 src/mathed/InsetMathGrid.cpp:1571
-#: src/mathed/InsetMathNest.cpp:839
+#: src/frontends/qt/GuiToolbar.cpp:468 src/mathed/InsetMathGrid.cpp:1571
+#: src/mathed/InsetMathNest.cpp:844
 msgid "Paste"
 msgstr "Klistra"
 
@@ -33152,7 +33152,7 @@ msgid "Table (CSV)"
 msgstr "Tabell (CSV)"
 
 #: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
-#: src/mathed/InsetMathMacroTemplate.cpp:548
+#: src/mathed/InsetMathMacroTemplate.cpp:550
 msgid "LyX"
 msgstr "LyX"
 
@@ -33703,7 +33703,7 @@ msgstr ""
 "%1$s är från en nyare version av LyX och lyx2lyx-skriptet misslyckades med "
 "att omvandla den."
 
-#: src/Buffer.cpp:1516 src/Buffer.cpp:4938 src/Buffer.cpp:5047
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4941 src/Buffer.cpp:5050
 msgid "File is read-only"
 msgstr "Filen är skrivskyddad"
 
@@ -34012,57 +34012,57 @@ msgstr ""
 "Det finns mellanslag i sökvägarna till dina BibTeX-databaser.\n"
 "BibTeX kommer inte att kunna hitta dem."
 
-#: src/Buffer.cpp:4293
+#: src/Buffer.cpp:4296
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Förhandsgranska källkod för stycke %1$d"
 
-#: src/Buffer.cpp:4298
+#: src/Buffer.cpp:4301
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Förhandsgranska källkod från stycke %1$s till %2$s"
 
-#: src/Buffer.cpp:4356
+#: src/Buffer.cpp:4359
 msgid "Preview source code"
 msgstr "Förhandsgranska källkod"
 
-#: src/Buffer.cpp:4358
+#: src/Buffer.cpp:4361
 msgid "Preview preamble"
 msgstr "Förhandsgranska ingress"
 
-#: src/Buffer.cpp:4360
+#: src/Buffer.cpp:4363
 msgid "Preview body"
 msgstr "Förhandsgranska kropp"
 
-#: src/Buffer.cpp:4376
+#: src/Buffer.cpp:4379
 msgid "Plain text does not have a preamble."
 msgstr "Vanlig text har inte en ingress."
 
-#: src/Buffer.cpp:4520
+#: src/Buffer.cpp:4523
 msgid "Autosaving current document..."
 msgstr "Autosparar aktuellt dokument..."
 
-#: src/Buffer.cpp:4650
+#: src/Buffer.cpp:4653
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Ingen information för att exportera formatet %1$s."
 
-#: src/Buffer.cpp:4654
+#: src/Buffer.cpp:4657
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 "Tips: använd icke-TeX-teckensnitt eller ställ in inmatningskodning till "
 "'%1$s'"
 
-#: src/Buffer.cpp:4656
+#: src/Buffer.cpp:4659
 msgid "Couldn't export file"
 msgstr "Kunde inte exportera fil"
 
-#: src/Buffer.cpp:4724 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4727 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "Filnamnsfel"
 
-#: src/Buffer.cpp:4725
+#: src/Buffer.cpp:4728
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -34075,21 +34075,21 @@ msgstr ""
 "innehåller mellanrum, men din TeX-installation tillåter inte dem. Du bör "
 "spara filen till en katalog vars namn inte innehåller mellanrum."
 
-#: src/Buffer.cpp:4815 src/Buffer.cpp:4845 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4818 src/Buffer.cpp:4848 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "Dokumentexport avbruten."
 
-#: src/Buffer.cpp:4848
+#: src/Buffer.cpp:4851
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Dokument exporterat som %1$s till fil `%2$s'"
 
-#: src/Buffer.cpp:4855
+#: src/Buffer.cpp:4858
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Dokument exporterat som %1$s"
 
-#: src/Buffer.cpp:4924
+#: src/Buffer.cpp:4927
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -34100,23 +34100,23 @@ msgstr ""
 "\n"
 "Återhämta nödsparning?"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4930
 msgid "Load emergency save?"
 msgstr "Ladda nödsparning?"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Recover"
 msgstr "Åte&rhämta"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Load Original"
 msgstr "&Ladda original"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Only show difference"
 msgstr "&Visa endast skillnader"
 
-#: src/Buffer.cpp:4939
+#: src/Buffer.cpp:4942
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -34125,15 +34125,15 @@ msgstr ""
 "En nödfil laddades framgångsrikt, men originalfilen %1$s är märkt "
 "skrivskyddad. Vänligen se till att spara dokumentet som en annan fil."
 
-#: src/Buffer.cpp:4946
+#: src/Buffer.cpp:4949
 msgid "Document was successfully recovered."
 msgstr "Dokument återhämtades framgångsrikt."
 
-#: src/Buffer.cpp:4948
+#: src/Buffer.cpp:4951
 msgid "Document was NOT successfully recovered."
 msgstr "Dokument återhämtades INTE framgångsrikt."
 
-#: src/Buffer.cpp:4949
+#: src/Buffer.cpp:4952
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -34142,31 +34142,31 @@ msgstr ""
 "Ta bort nödfil nu?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4953 src/Buffer.cpp:4965
+#: src/Buffer.cpp:4956 src/Buffer.cpp:4968
 msgid "Delete emergency file?"
 msgstr "Radera nödfil?"
 
-#: src/Buffer.cpp:4954 src/Buffer.cpp:4967
+#: src/Buffer.cpp:4957 src/Buffer.cpp:4970
 msgid "&Keep"
 msgstr "Behåll"
 
-#: src/Buffer.cpp:4958
+#: src/Buffer.cpp:4961
 msgid "Emergency file deleted"
 msgstr "Nödfil raderad"
 
-#: src/Buffer.cpp:4959
+#: src/Buffer.cpp:4962
 msgid "Do not forget to save your file now!"
 msgstr "Glöm inte att spara din fil nu!"
 
-#: src/Buffer.cpp:4966
+#: src/Buffer.cpp:4969
 msgid "Remove emergency file now?"
 msgstr "Ta bort nödfil nu?"
 
-#: src/Buffer.cpp:4989
+#: src/Buffer.cpp:4992
 msgid "Can't rename emergency file!"
 msgstr "Kan inte byta namn på nödfil!"
 
-#: src/Buffer.cpp:4990
+#: src/Buffer.cpp:4993
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -34176,11 +34176,11 @@ msgstr ""
 "kommer du att bli tillfrågad om det igen nästa gång du försöker ladda den "
 "här filen, och kan skriva över ditt eget arbete."
 
-#: src/Buffer.cpp:4995
+#: src/Buffer.cpp:4998
 msgid "Emergency File Renamed"
 msgstr "Nödfilen har bytt namn"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:4999
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -34189,7 +34189,7 @@ msgstr ""
 "Nödfilen har bytt namn till:\n"
 " %1$s"
 
-#: src/Buffer.cpp:5035
+#: src/Buffer.cpp:5038
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -34200,19 +34200,19 @@ msgstr ""
 "\n"
 "Ladda säkerhetskopian i stället?"
 
-#: src/Buffer.cpp:5037
+#: src/Buffer.cpp:5040
 msgid "Load backup?"
 msgstr "Ladda säkerhetskopia?"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5041
 msgid "&Load backup"
 msgstr "&Ladda säkerhetskopia"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5041
 msgid "Load &original"
 msgstr "Ladda &original"
 
-#: src/Buffer.cpp:5048
+#: src/Buffer.cpp:5051
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -34221,25 +34221,25 @@ msgstr ""
 "En säkerhetskopierad fil laddades framgångsrikt, men originalfilen %1$s är "
 "märkt skrivskyddad. Vänligen se till att spara dokumentet som en annan fil."
 
-#: src/Buffer.cpp:5440
+#: src/Buffer.cpp:5443
 msgid "Senseless!!! "
 msgstr "Meningslöst!!! "
 
-#: src/Buffer.cpp:5664
+#: src/Buffer.cpp:5667
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Dokument %1$s laddades om."
 
-#: src/Buffer.cpp:5667
+#: src/Buffer.cpp:5670
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Kunde inte ladda om dokument %1$s."
 
-#: src/Buffer.cpp:5840
+#: src/Buffer.cpp:5843
 msgid "File deleted from disk"
 msgstr "Fil raderad från hårddisk"
 
-#: src/Buffer.cpp:5841
+#: src/Buffer.cpp:5844
 #, c-format
 msgid ""
 "The file\n"
@@ -37026,7 +37026,7 @@ msgstr "Redigeringsläge för matematik"
 msgid "No valid math formula"
 msgstr "Ingen giltig matematikformel"
 
-#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1350
+#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1355
 msgid "Already in regular expression mode"
 msgstr "Redan i läge för reguljära uttryck"
 
@@ -41270,48 +41270,48 @@ msgstr "Ingen synonymordbok tillgänglig för detta språk!"
 msgid "Outline"
 msgstr "Disposition"
 
-#: src/frontends/qt/GuiToolbar.cpp:448
+#: src/frontends/qt/GuiToolbar.cpp:449
 msgid "&Reset to default (keep language)"
 msgstr "Åte&rställ till standard (behåll språk)"
 
-#: src/frontends/qt/GuiToolbar.cpp:449
+#: src/frontends/qt/GuiToolbar.cpp:450
 msgid "Reset all font settings to their defaults but keep language settings"
 msgstr ""
 "Återställ alla typsnittsinställningar till deras standard men behåll "
 "språkinställningar"
 
-#: src/frontends/qt/GuiToolbar.cpp:454
+#: src/frontends/qt/GuiToolbar.cpp:455
 msgid "Reset to default (including &language)"
 msgstr "Återställ till standard (ink&lusive språk)"
 
-#: src/frontends/qt/GuiToolbar.cpp:455
+#: src/frontends/qt/GuiToolbar.cpp:456
 msgid "Reset all font settings and the language to their defaults"
 msgstr "Återställ alla typsnittsinställningar och språk till deras standard"
 
-#: src/frontends/qt/GuiToolbar.cpp:670
+#: src/frontends/qt/GuiToolbar.cpp:671
 msgid "auto"
 msgstr "auto"
 
-#: src/frontends/qt/GuiToolbar.cpp:672
+#: src/frontends/qt/GuiToolbar.cpp:673
 #, c-format
 msgid "Toolbar \"%1$s\" does not support state \"auto\""
 msgstr "Verktygsrad \"%1$s\" stöder inte tillståndet \"auto\""
 
-#: src/frontends/qt/GuiToolbar.cpp:679 src/insets/InsetBranch.cpp:81
+#: src/frontends/qt/GuiToolbar.cpp:680 src/insets/InsetBranch.cpp:81
 #: src/insets/InsetBranch.cpp:84
 msgid "off"
 msgstr "av"
 
-#: src/frontends/qt/GuiToolbar.cpp:686 src/frontends/qt/GuiToolbar.cpp:726
+#: src/frontends/qt/GuiToolbar.cpp:687 src/frontends/qt/GuiToolbar.cpp:727
 #, c-format
 msgid "Toolbar \"%1$s\" state set to %2$s"
 msgstr "Tillstånd för verktygsrad \"%1$s\" är satt till %2$s"
 
-#: src/frontends/qt/GuiToolbar.cpp:723
+#: src/frontends/qt/GuiToolbar.cpp:724
 msgid "movable"
 msgstr "rörlig"
 
-#: src/frontends/qt/GuiToolbar.cpp:725
+#: src/frontends/qt/GuiToolbar.cpp:726
 msgid "immovable"
 msgstr "orörlig"
 
@@ -42037,47 +42037,47 @@ msgstr "%1 förhandsgranskning"
 msgid "Close File"
 msgstr "Stäng fil"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2162
+#: src/frontends/qt/GuiWorkArea.cpp:2163
 msgid "%1 (read only)"
 msgstr "%1 (skrivskyddad)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2170
+#: src/frontends/qt/GuiWorkArea.cpp:2171
 msgid "%1 (modified externally)"
 msgstr "%1 (modifierad externt)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2192
+#: src/frontends/qt/GuiWorkArea.cpp:2193
 msgid "&Hide Tab"
 msgstr "&Dölj flik"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2197
+#: src/frontends/qt/GuiWorkArea.cpp:2198
 msgid "&Close Tab"
 msgstr "&Stäng flik"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2201
+#: src/frontends/qt/GuiWorkArea.cpp:2202
 msgid "Close &Other Tabs"
 msgstr "Stäng &andra flikar"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2203
+#: src/frontends/qt/GuiWorkArea.cpp:2204
 msgid "Close Tabs to the &Right"
 msgstr "Stäng flikar till &höger"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2205
+#: src/frontends/qt/GuiWorkArea.cpp:2206
 msgid "Close Tabs to the &Left"
 msgstr "Stäng flikar till &vänster"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2210
+#: src/frontends/qt/GuiWorkArea.cpp:2211
 msgid "Move Tab to &Start"
 msgstr "Flytta flik till &början"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2212
+#: src/frontends/qt/GuiWorkArea.cpp:2213
 msgid "Move Tab to &End"
 msgstr "Flytta flik till &slutet"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2217
+#: src/frontends/qt/GuiWorkArea.cpp:2218
 msgid "Open Enclosing &Directory"
 msgstr "Öppna överor&dnad katalog"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2262
+#: src/frontends/qt/GuiWorkArea.cpp:2263
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>Filen %1 har blivit ändrad.</b>"
 
@@ -44416,37 +44416,37 @@ msgstr ""
 msgid "Macro: %1$s"
 msgstr "Makro: %1$s"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:500
+#: src/mathed/InsetMathMacroTemplate.cpp:502
 msgid "optional"
 msgstr "valfri"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1296
+#: src/mathed/InsetMathMacroTemplate.cpp:1297
 msgid "math macro"
 msgstr "matematikmakro"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1402
+#: src/mathed/InsetMathMacroTemplate.cpp:1403
 #, c-format
 msgid "Math Macro: \\%1$s"
 msgstr "Matematikmakro: \\%1$s"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1417
+#: src/mathed/InsetMathMacroTemplate.cpp:1418
 #, c-format
 msgid "Invalid macro! \\%1$s"
 msgstr "Ogiltigt makro! \\%1$s"
 
-#: src/mathed/InsetMathNest.cpp:1335
+#: src/mathed/InsetMathNest.cpp:1340
 msgid "create new math text environment ($...$)"
 msgstr "skapa ny matematiktextmiljö ($...$)"
 
-#: src/mathed/InsetMathNest.cpp:1338
+#: src/mathed/InsetMathNest.cpp:1343
 msgid "entered math text mode (textrm)"
 msgstr "gick in i matematiktextläge (textrm)"
 
-#: src/mathed/InsetMathNest.cpp:1361
+#: src/mathed/InsetMathNest.cpp:1366
 msgid "Regular expression editor mode"
 msgstr "Redigeringsläge för reguljära uttryck"
 
-#: src/mathed/InsetMathNest.cpp:2294
+#: src/mathed/InsetMathNest.cpp:2304
 #, c-format
 msgid "Cannot apply %1$s here."
 msgstr "Det går inte att använda %1$s här."

@@ -25,7 +25,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zh_CN\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-08-28 14:07-0400\n"
+"POT-Creation-Date: 2026-09-05 13:12-0400\n"
 "PO-Revision-Date: 2025-12-24 22:04+0800\n"
 "Last-Translator: Jiaxu Zi <3119932298@qq.com>\n"
 "Language-Team: 简体中文 <lyx-docs@lists.lyx.org>\n"
@@ -710,7 +710,7 @@ msgid "Remove the selected branch"
 msgstr "删除选中分支"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4954 src/Buffer.cpp:4967
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4957 src/Buffer.cpp:4970
 msgid "&Remove"
 msgstr "删除(&R)"
 
@@ -786,7 +786,7 @@ msgid "Add A&ll"
 msgstr "添加所有(&L)"
 
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
-#: src/Buffer.cpp:4928 src/Buffer.cpp:5038 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/Buffer.cpp:4931 src/Buffer.cpp:5041 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -6045,7 +6045,7 @@ msgstr "在每页重复此行为表头 (第一页除外)"
 
 #: src/frontends/qt/ui/TabularUi.ui:1670 src/frontends/qt/ui/TabularUi.ui:1707
 #: src/frontends/qt/ui/TabularUi.ui:1748 src/frontends/qt/ui/TabularUi.ui:1779
-#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:682
+#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:683
 #: src/insets/InsetBranch.cpp:81 src/insets/InsetBranch.cpp:84
 msgid "on"
 msgstr "打开"
@@ -8510,7 +8510,7 @@ msgstr "生物学照片"
 #: lib/layouts/scrlettr.layout:129 lib/layouts/scrlttr2.layout:173
 #: lib/layouts/sigplanconf.layout:85 lib/layouts/sigplanconf.layout:164
 #: lib/layouts/tcolorbox.module:144 src/frontends/qt/GuiDocument.cpp:1423
-#: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:492
+#: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:494
 msgid "Name"
 msgstr "名字"
 
@@ -18624,7 +18624,7 @@ msgstr "倒水滴形"
 msgid "Drop up"
 msgstr "正水滴形"
 
-#: lib/layouts/shapepar.module:105 src/mathed/InsetMathMacroTemplate.cpp:543
+#: lib/layouts/shapepar.module:105 src/mathed/InsetMathMacroTemplate.cpp:545
 msgid "TeX"
 msgstr "TeX"
 
@@ -25140,7 +25140,7 @@ msgid "Copy as Reference|R"
 msgstr "复制为引用(R)...|R"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:874
 msgid "Cut"
 msgstr "剪切"
 
@@ -25151,8 +25151,8 @@ msgstr "复制"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
 #: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
-#: src/frontends/qt/GuiToolbar.cpp:467 src/mathed/InsetMathGrid.cpp:1571
-#: src/mathed/InsetMathNest.cpp:839
+#: src/frontends/qt/GuiToolbar.cpp:468 src/mathed/InsetMathGrid.cpp:1571
+#: src/mathed/InsetMathNest.cpp:844
 msgid "Paste"
 msgstr "粘贴"
 
@@ -32530,7 +32530,7 @@ msgid "Table (CSV)"
 msgstr "表格 (CSV)"
 
 #: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
-#: src/mathed/InsetMathMacroTemplate.cpp:548
+#: src/mathed/InsetMathMacroTemplate.cpp:550
 msgid "LyX"
 msgstr "LyX"
 
@@ -33071,7 +33071,7 @@ msgid ""
 "it."
 msgstr "%1$s 来自较新版本的 LyX,，但 lyx2lyx 脚本无法转换。"
 
-#: src/Buffer.cpp:1516 src/Buffer.cpp:4938 src/Buffer.cpp:5047
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4941 src/Buffer.cpp:5050
 msgid "File is read-only"
 msgstr "文件只读"
 
@@ -33365,55 +33365,55 @@ msgstr ""
 "您的 BibTeX 数据库文件名中有空格.\n"
 "BibTeX 将不能找到此文件."
 
-#: src/Buffer.cpp:4293
+#: src/Buffer.cpp:4296
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "预览段落 %1$d 的源代码"
 
-#: src/Buffer.cpp:4298
+#: src/Buffer.cpp:4301
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "预览段落  %1$s 至  %2$s 段落之源代码"
 
-#: src/Buffer.cpp:4356
+#: src/Buffer.cpp:4359
 msgid "Preview source code"
 msgstr "预览源文件"
 
-#: src/Buffer.cpp:4358
+#: src/Buffer.cpp:4361
 msgid "Preview preamble"
 msgstr "预览导言区"
 
-#: src/Buffer.cpp:4360
+#: src/Buffer.cpp:4363
 msgid "Preview body"
 msgstr "预览正文"
 
-#: src/Buffer.cpp:4376
+#: src/Buffer.cpp:4379
 msgid "Plain text does not have a preamble."
 msgstr "纯文本没有导言区。"
 
-#: src/Buffer.cpp:4520
+#: src/Buffer.cpp:4523
 msgid "Autosaving current document..."
 msgstr "自动保存当前文档..."
 
-#: src/Buffer.cpp:4650
+#: src/Buffer.cpp:4653
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "无导出格式 %1$s 的信息."
 
-#: src/Buffer.cpp:4654
+#: src/Buffer.cpp:4657
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr "提示：使用非TeX字体或将输入编码设置为“%1$s”"
 
-#: src/Buffer.cpp:4656
+#: src/Buffer.cpp:4659
 msgid "Couldn't export file"
 msgstr "无法导出文件"
 
-#: src/Buffer.cpp:4724 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4727 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "文件名出错"
 
-#: src/Buffer.cpp:4725
+#: src/Buffer.cpp:4728
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -33422,21 +33422,21 @@ msgid ""
 "save the file to a directory whose name does not contain spaces."
 msgstr ""
 
-#: src/Buffer.cpp:4815 src/Buffer.cpp:4845 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4818 src/Buffer.cpp:4848 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "文档导出已取消。"
 
-#: src/Buffer.cpp:4848
+#: src/Buffer.cpp:4851
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "文档 %1$s 导出为 `%2$s'"
 
-#: src/Buffer.cpp:4855
+#: src/Buffer.cpp:4858
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "文档导出为 %1$s"
 
-#: src/Buffer.cpp:4924
+#: src/Buffer.cpp:4927
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -33447,23 +33447,23 @@ msgstr ""
 "\n"
 "使用此紧急版本吧?"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4930
 msgid "Load emergency save?"
 msgstr "读入紧急保存的版本吗？"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Recover"
 msgstr "恢复(&R)"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Load Original"
 msgstr "读取原版本(&L)"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Only show difference"
 msgstr "仅显示差异(&O)"
 
-#: src/Buffer.cpp:4939
+#: src/Buffer.cpp:4942
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -33472,15 +33472,15 @@ msgstr ""
 "已加载紧急备份文件。但原始文件“%1$s”是只读的。请保证将该文件另存为不同的文"
 "件。"
 
-#: src/Buffer.cpp:4946
+#: src/Buffer.cpp:4949
 msgid "Document was successfully recovered."
 msgstr "文档已被成功修复。"
 
-#: src/Buffer.cpp:4948
+#: src/Buffer.cpp:4951
 msgid "Document was NOT successfully recovered."
 msgstr "文档 未 被成功修复。"
 
-#: src/Buffer.cpp:4949
+#: src/Buffer.cpp:4952
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -33489,31 +33489,31 @@ msgstr ""
 "现在删除紧急保存的文件吗？\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4953 src/Buffer.cpp:4965
+#: src/Buffer.cpp:4956 src/Buffer.cpp:4968
 msgid "Delete emergency file?"
 msgstr "删除紧急保存的文件吗？"
 
-#: src/Buffer.cpp:4954 src/Buffer.cpp:4967
+#: src/Buffer.cpp:4957 src/Buffer.cpp:4970
 msgid "&Keep"
 msgstr "保留(&K)"
 
-#: src/Buffer.cpp:4958
+#: src/Buffer.cpp:4961
 msgid "Emergency file deleted"
 msgstr "紧急保存的文件已删除"
 
-#: src/Buffer.cpp:4959
+#: src/Buffer.cpp:4962
 msgid "Do not forget to save your file now!"
 msgstr "别忘了现在保存你的文件！"
 
-#: src/Buffer.cpp:4966
+#: src/Buffer.cpp:4969
 msgid "Remove emergency file now?"
 msgstr "现在删除紧急保存的文件吗？"
 
-#: src/Buffer.cpp:4989
+#: src/Buffer.cpp:4992
 msgid "Can't rename emergency file!"
 msgstr "无法重命名紧急文件！"
 
-#: src/Buffer.cpp:4990
+#: src/Buffer.cpp:4993
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -33522,11 +33522,11 @@ msgstr ""
 "LyX未能重命名应急文件。您应手动进行重命名。否则，您下次尝试加载此文件时将再次"
 "被询问，并可能会覆盖您自己的工作。"
 
-#: src/Buffer.cpp:4995
+#: src/Buffer.cpp:4998
 msgid "Emergency File Renamed"
 msgstr "紧急文件已重命名"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:4999
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -33535,7 +33535,7 @@ msgstr ""
 "紧急文件重命名为：\n"
 "%1$s"
 
-#: src/Buffer.cpp:5035
+#: src/Buffer.cpp:5038
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -33546,19 +33546,19 @@ msgstr ""
 "\n"
 "读取备份版本?"
 
-#: src/Buffer.cpp:5037
+#: src/Buffer.cpp:5040
 msgid "Load backup?"
 msgstr "读取备份版本?"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5041
 msgid "&Load backup"
 msgstr "读取备份(&L)"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5041
 msgid "Load &original"
 msgstr "读取原版本(&O)"
 
-#: src/Buffer.cpp:5048
+#: src/Buffer.cpp:5051
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -33566,25 +33566,25 @@ msgid ""
 msgstr ""
 "已加载备份文件。但原始文件“%1$s”是只读的。请保证将该文件另存为不同的文件。"
 
-#: src/Buffer.cpp:5440
+#: src/Buffer.cpp:5443
 msgid "Senseless!!! "
 msgstr "无意义!!! "
 
-#: src/Buffer.cpp:5664
+#: src/Buffer.cpp:5667
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "文档 %1$s 已重新加载。"
 
-#: src/Buffer.cpp:5667
+#: src/Buffer.cpp:5670
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "无法重新加载文档 %1$s。"
 
-#: src/Buffer.cpp:5840
+#: src/Buffer.cpp:5843
 msgid "File deleted from disk"
 msgstr "从磁盘删除的文件"
 
-#: src/Buffer.cpp:5841
+#: src/Buffer.cpp:5844
 #, c-format
 msgid ""
 "The file\n"
@@ -36229,7 +36229,7 @@ msgstr "数学编辑模式"
 msgid "No valid math formula"
 msgstr "非法数学公式"
 
-#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1350
+#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1355
 msgid "Already in regular expression mode"
 msgstr "已经在正则表达式模式下"
 
@@ -40356,46 +40356,46 @@ msgstr "没有可用于此语言的词库！"
 msgid "Outline"
 msgstr "目录"
 
-#: src/frontends/qt/GuiToolbar.cpp:448
+#: src/frontends/qt/GuiToolbar.cpp:449
 msgid "&Reset to default (keep language)"
 msgstr "重置为默认值（保留语言） (&R)"
 
-#: src/frontends/qt/GuiToolbar.cpp:449
+#: src/frontends/qt/GuiToolbar.cpp:450
 msgid "Reset all font settings to their defaults but keep language settings"
 msgstr "将所有字体设置重置为默认值，但保留语言设置"
 
-#: src/frontends/qt/GuiToolbar.cpp:454
+#: src/frontends/qt/GuiToolbar.cpp:455
 msgid "Reset to default (including &language)"
 msgstr "重置为默认值（包括语言(&L)）"
 
-#: src/frontends/qt/GuiToolbar.cpp:455
+#: src/frontends/qt/GuiToolbar.cpp:456
 msgid "Reset all font settings and the language to their defaults"
 msgstr "将所有字体设置和语言重置为默认值"
 
-#: src/frontends/qt/GuiToolbar.cpp:670
+#: src/frontends/qt/GuiToolbar.cpp:671
 msgid "auto"
 msgstr "自动"
 
-#: src/frontends/qt/GuiToolbar.cpp:672
+#: src/frontends/qt/GuiToolbar.cpp:673
 #, c-format
 msgid "Toolbar \"%1$s\" does not support state \"auto\""
 msgstr "工具栏 \"%1$s\" 不支持“自动”状态"
 
-#: src/frontends/qt/GuiToolbar.cpp:679 src/insets/InsetBranch.cpp:81
+#: src/frontends/qt/GuiToolbar.cpp:680 src/insets/InsetBranch.cpp:81
 #: src/insets/InsetBranch.cpp:84
 msgid "off"
 msgstr "关闭"
 
-#: src/frontends/qt/GuiToolbar.cpp:686 src/frontends/qt/GuiToolbar.cpp:726
+#: src/frontends/qt/GuiToolbar.cpp:687 src/frontends/qt/GuiToolbar.cpp:727
 #, c-format
 msgid "Toolbar \"%1$s\" state set to %2$s"
 msgstr "工具栏 \"%1$s\" 状态设置为 %2$s"
 
-#: src/frontends/qt/GuiToolbar.cpp:723
+#: src/frontends/qt/GuiToolbar.cpp:724
 msgid "movable"
 msgstr "可移动"
 
-#: src/frontends/qt/GuiToolbar.cpp:725
+#: src/frontends/qt/GuiToolbar.cpp:726
 msgid "immovable"
 msgstr "不可移动"
 
@@ -41106,47 +41106,47 @@ msgstr "%1 预览"
 msgid "Close File"
 msgstr "关闭文件"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2162
+#: src/frontends/qt/GuiWorkArea.cpp:2163
 msgid "%1 (read only)"
 msgstr "%1 (只读)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2170
+#: src/frontends/qt/GuiWorkArea.cpp:2171
 msgid "%1 (modified externally)"
 msgstr "%1 (已在外部修改)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2192
+#: src/frontends/qt/GuiWorkArea.cpp:2193
 msgid "&Hide Tab"
 msgstr "隐藏选项卡(&H)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2197
+#: src/frontends/qt/GuiWorkArea.cpp:2198
 msgid "&Close Tab"
 msgstr "关闭选项卡(&C)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2201
+#: src/frontends/qt/GuiWorkArea.cpp:2202
 msgid "Close &Other Tabs"
 msgstr "关闭其他标签页(&O)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2203
+#: src/frontends/qt/GuiWorkArea.cpp:2204
 msgid "Close Tabs to the &Right"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2205
+#: src/frontends/qt/GuiWorkArea.cpp:2206
 msgid "Close Tabs to the &Left"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2210
+#: src/frontends/qt/GuiWorkArea.cpp:2211
 msgid "Move Tab to &Start"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2212
+#: src/frontends/qt/GuiWorkArea.cpp:2213
 msgid "Move Tab to &End"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2217
+#: src/frontends/qt/GuiWorkArea.cpp:2218
 msgid "Open Enclosing &Directory"
 msgstr "打开所在目录(&D)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2262
+#: src/frontends/qt/GuiWorkArea.cpp:2263
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>文件 %1 在磁盘上被改变。</b>"
 
@@ -43445,37 +43445,37 @@ msgstr ""
 msgid "Macro: %1$s"
 msgstr "宏: %1$s"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:500
+#: src/mathed/InsetMathMacroTemplate.cpp:502
 msgid "optional"
 msgstr "可选"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1296
+#: src/mathed/InsetMathMacroTemplate.cpp:1297
 msgid "math macro"
 msgstr "数学宏"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1402
+#: src/mathed/InsetMathMacroTemplate.cpp:1403
 #, c-format
 msgid "Math Macro: \\%1$s"
 msgstr "数学宏: \\%1$s"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1417
+#: src/mathed/InsetMathMacroTemplate.cpp:1418
 #, c-format
 msgid "Invalid macro! \\%1$s"
 msgstr "无效的宏: \\%1$s"
 
-#: src/mathed/InsetMathNest.cpp:1335
+#: src/mathed/InsetMathNest.cpp:1340
 msgid "create new math text environment ($...$)"
 msgstr "创建新数学文本环境 ($...$)"
 
-#: src/mathed/InsetMathNest.cpp:1338
+#: src/mathed/InsetMathNest.cpp:1343
 msgid "entered math text mode (textrm)"
 msgstr "进入数学文本模式 (textrm)"
 
-#: src/mathed/InsetMathNest.cpp:1361
+#: src/mathed/InsetMathNest.cpp:1366
 msgid "Regular expression editor mode"
 msgstr "正则表达式编辑模式"
 
-#: src/mathed/InsetMathNest.cpp:2294
+#: src/mathed/InsetMathNest.cpp:2304
 #, c-format
 msgid "Cannot apply %1$s here."
 msgstr "此处无法应用 %1$s。"

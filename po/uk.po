@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: uk\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-08-28 14:07-0400\n"
+"POT-Creation-Date: 2026-09-05 13:12-0400\n"
 "PO-Revision-Date: 2026-09-02 18:47+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -16,8 +16,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Lokalize 25.12.1\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<"
-"=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/frontends/qt/ui/AboutUi.ui:27
 msgid "Version"
@@ -702,7 +702,7 @@ msgid "Remove the selected branch"
 msgstr "Вилучити вибрану базу даних"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4954 src/Buffer.cpp:4967
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4957 src/Buffer.cpp:4970
 msgid "&Remove"
 msgstr "Ви&лучити"
 
@@ -778,7 +778,7 @@ msgid "Add A&ll"
 msgstr "Дод&ати всі"
 
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
-#: src/Buffer.cpp:4928 src/Buffer.cpp:5038 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/Buffer.cpp:4931 src/Buffer.cpp:5041 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
@@ -2826,8 +2826,7 @@ msgstr "Вікно зворотної реакції"
 
 #: src/frontends/qt/ui/ListingsSettingsUi.ui:95
 msgid "Choose the LaTeX package for code syntax highlighting"
-msgstr ""
-"Виберіть пакунок LaTeX для підсвічування синтаксичних конструкцій коду"
+msgstr "Виберіть пакунок LaTeX для підсвічування синтаксичних конструкцій коду"
 
 #: src/frontends/qt/ui/ListingsSettingsUi.ui:98
 msgid "&Syntax Highlighting Package:"
@@ -3517,8 +3516,7 @@ msgid "Put fra&gile content out of moving arguments"
 msgstr "Розташувати нест&абільні дані поза рухомими аргументами"
 
 #: src/frontends/qt/ui/OutputUi.ui:179
-msgid ""
-"Enable forward/reverse search between editor and output (e.g., SyncTeX)"
+msgid "Enable forward/reverse search between editor and output (e.g., SyncTeX)"
 msgstr ""
 "Увімкнути прямий/зворотний пошук між редактором і програмою перегляду "
 "(наприклад, SyncTeX)"
@@ -4353,8 +4351,8 @@ msgstr "Показ з&акладок:"
 #: src/frontends/qt/ui/PrefDisplayUi.ui:155
 msgid "Select whether and how bookmarks should be visualized in the workarea"
 msgstr ""
-"Виберіть, чи слід візуалізувати закладки у робочій області, і як це слід роби"
-"ти"
+"Виберіть, чи слід візуалізувати закладки у робочій області, і як це слід "
+"робити"
 
 #: src/frontends/qt/ui/PrefDocHandlingUi.ui:26
 msgid "Session Handling"
@@ -4462,8 +4460,7 @@ msgid "Use s&ingle instance"
 msgstr "&Єдиний екземпляр"
 
 #: src/frontends/qt/ui/PrefDocHandlingUi.ui:197
-msgid ""
-"Whether to place close button on each tab or only one in the top right."
+msgid "Whether to place close button on each tab or only one in the top right."
 msgstr ""
 "Визначає, слід додавати кнопку закриття на кожній вкладці чи лише одну "
 "кнопку закриття вгорі праворуч."
@@ -5402,8 +5399,8 @@ msgid ""
 "supports multiple schemes and the platform theme supports mode switching."
 msgstr ""
 "Тут ви можете перевизначити схему кольорів системи, якщо у вибраному стилі "
-"передбачено підтримку декількох схем і тема платформи підтримує перемикання р"
-"ежиму."
+"передбачено підтримку декількох схем і тема платформи підтримує перемикання "
+"режиму."
 
 #: src/frontends/qt/ui/PrefUi.ui:128
 msgid "C&olor scheme:"
@@ -5501,8 +5498,7 @@ msgid "Select the index that shall be printed at this place of the document."
 msgstr "Оберіть покажчик, який має бути надруковано у цьому місці документа."
 
 #: src/frontends/qt/ui/PrintindexUi.ui:64
-msgid ""
-"Check if this index should be part (e.g., a section) of the former one."
+msgid "Check if this index should be part (e.g., a section) of the former one."
 msgstr ""
 "Позначте, якщо цей покажчик має бути частиною (наприклад, розділом) "
 "попереднього."
@@ -5903,8 +5899,7 @@ msgid "S&uggestions:"
 msgstr "П&ропозиції:"
 
 #: src/frontends/qt/ui/SpellcheckerUi.ui:152
-msgid ""
-"Replace all occurrences of the word in the document with current choice"
+msgid "Replace all occurrences of the word in the document with current choice"
 msgstr "Замінити усі відповідники слова у документі поточним вибором"
 
 #: src/frontends/qt/ui/SpellcheckerUi.ui:155
@@ -6287,7 +6282,7 @@ msgstr "Повторити цей рядок як шапку на кожній (
 
 #: src/frontends/qt/ui/TabularUi.ui:1670 src/frontends/qt/ui/TabularUi.ui:1707
 #: src/frontends/qt/ui/TabularUi.ui:1748 src/frontends/qt/ui/TabularUi.ui:1779
-#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:682
+#: src/frontends/qt/ui/TabularUi.ui:1817 src/frontends/qt/GuiToolbar.cpp:683
 #: src/insets/InsetBranch.cpp:81 src/insets/InsetBranch.cpp:84
 msgid "on"
 msgstr "увімкнено"
@@ -8770,7 +8765,7 @@ msgstr "Необов’язкова фотографія до біографії
 #: lib/layouts/scrlettr.layout:129 lib/layouts/scrlttr2.layout:173
 #: lib/layouts/sigplanconf.layout:85 lib/layouts/sigplanconf.layout:164
 #: lib/layouts/tcolorbox.module:144 src/frontends/qt/GuiDocument.cpp:1423
-#: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:492
+#: src/frontends/qt/GuiIndices.cpp:51 src/mathed/InsetMathMacroTemplate.cpp:494
 msgid "Name"
 msgstr "Назва"
 
@@ -11432,8 +11427,7 @@ msgstr "Заголовки"
 
 #: lib/layouts/beamer.layout:1021
 msgid "Short title which appears in the sidebar/header"
-msgstr ""
-"Скорочений запис заголовка, який буде показано на боковині або у шапці"
+msgstr "Скорочений запис заголовка, який буде показано на боковині або у шапці"
 
 #: lib/layouts/beamer.layout:1035
 msgid "Title (Plain Frame)"
@@ -11981,9 +11975,9 @@ msgid ""
 "Key-value options, e.g. mode=title (default)|alt|sub|trans|transsub|ascii. "
 "Also accepts: size, shape, weight, color, before, after, align."
 msgstr ""
-"Параметри ключ-значення, наприклад, mode=title (типовий варіант)|alt|sub|tran"
-"s|transsub|ascii. Також можна використовувати такі: size, shape, weight, colo"
-"r, before, after, align."
+"Параметри ключ-значення, наприклад, mode=title (типовий варіант)|alt|sub|"
+"trans|transsub|ascii. Також можна використовувати такі: size, shape, weight, "
+"color, before, after, align."
 
 #: lib/layouts/cas-common.inc:68
 msgid "Alt Title"
@@ -12032,8 +12026,8 @@ msgstr "Список позначок нотаток заголовка"
 #: lib/layouts/cas-common.inc:157
 msgid "Comma-separated integers IDs of Title Notes, e.g. 1,2"
 msgstr ""
-"Список цілочисельних ідентифікаторів нотаток щодо заголовка, відокремлених ко"
-"мами; приклади: 1,2"
+"Список цілочисельних ідентифікаторів нотаток щодо заголовка, відокремлених "
+"комами; приклади: 1,2"
 
 #: lib/layouts/cas-common.inc:181
 msgid "Title Note"
@@ -12048,8 +12042,8 @@ msgid ""
 "Label key for this title footnote (e.g. t1, t2, t3), referenced via the "
 "Title Note Mark inset in the title"
 msgstr ""
-"Ключі мітки для цієї виноски до заголовка (наприклад, t1, t2, t3), на які пос"
-"илається вставка позначки нотатки щодо заголовка у заголовку"
+"Ключі мітки для цієї виноски до заголовка (наприклад, t1, t2, t3), на які "
+"посилається вставка позначки нотатки щодо заголовка у заголовку"
 
 #: lib/layouts/cas-common.inc:197
 msgid "Title Note:"
@@ -12064,8 +12058,8 @@ msgid ""
 "Comma-separated label(s) of affiliated address(es) as defined with Address "
 "or Affiliation (e.g. a1,a2)"
 msgstr ""
-"Мітки, відокремлені комами, адрес афілійованих осіб, як визначено в розділі «"
-"Адреса» або «Місце роботи» (приклади: a1, a2)"
+"Мітки, відокремлені комами, адрес афілійованих осіб, як визначено в розділі "
+"«Адреса» або «Місце роботи» (приклади: a1, a2)"
 
 #: lib/layouts/cas-common.inc:226
 msgid "Author options"
@@ -12078,11 +12072,11 @@ msgid ""
 "deceased=true|false\\n  collab=true|false\\n  type=editor|collab|anon\\n  "
 "twitter=handle\\n  facebook=id\\n  linkedin=id\\n  gplus=id"
 msgstr ""
-"Варіанти ключ-значення (відокремлені комами):\\n orcid=<ідентифікатор>\\n deg"
-"ree=<посада>\\n role=<роль>\\n prefix=<префікс>\\n suffix=<суфікс>\\n style=c"
-"hinese\\n deathly=true|false\\n collab=true|false\\n type=editor|collab|anon"
-"\\n twitter=дескриптор\\n facebook=ідентифікатор\\n linkedin=ідентифікатор\\n"
-" gplus=ідентифікатор"
+"Варіанти ключ-значення (відокремлені комами):\\n orcid=<ідентифікатор>\\n "
+"degree=<посада>\\n role=<роль>\\n prefix=<префікс>\\n suffix=<суфікс>\\n "
+"style=chinese\\n deathly=true|false\\n collab=true|false\\n type=editor|"
+"collab|anon\\n twitter=дескриптор\\n facebook=ідентифікатор\\n "
+"linkedin=ідентифікатор\\n gplus=ідентифікатор"
 
 #: lib/layouts/cas-common.inc:247
 msgid "Author Note Mark"
@@ -12126,8 +12120,8 @@ msgid ""
 "Label key for this author footnote (e.g. fn1, fn2); reference it with the "
 "Author Note Mark inset inside Author"
 msgstr ""
-"Ключ мітки для цієї примітки цього автора (приклади: fn1, fn2); посилайтеся н"
-"а неї за допомогою вставки «Позначка нотатки автора» у розділі «Автор»"
+"Ключ мітки для цієї примітки цього автора (приклади: fn1, fn2); посилайтеся "
+"на неї за допомогою вставки «Позначка нотатки автора» у розділі «Автор»"
 
 #: lib/layouts/cas-common.inc:332
 msgid "Corresponding Author:"
@@ -12143,11 +12137,10 @@ msgid "Address Label"
 msgstr "Мітка адреси"
 
 #: lib/layouts/cas-common.inc:374
-msgid ""
-"Label key for this address (must match the affil. refs given in Author)"
+msgid "Label key for this address (must match the affil. refs given in Author)"
 msgstr ""
-"Ключ мітки для цієї адреси (має відповідати посиланням affil. у записі «Автор"
-"»)"
+"Ключ мітки для цієї адреси (має відповідати посиланням affil. у записі "
+"«Автор»)"
 
 #: lib/layouts/cas-common.inc:378
 msgid "Address options"
@@ -12158,8 +12151,9 @@ msgid ""
 "Options:\\n  type=regular (default)|alt|addl|custom\\n  name=Custom Type "
 "Name\\n  foot=true (place in page footnote instead of address block)"
 msgstr ""
-"Варіанти:\\n  type=regular (типовий)|alt|addl|custom\\n  name=Назва нестандар"
-"тного типу\\n  foot=true (розташувати у підвалі сторінки, а не у блоці адрес)"
+"Варіанти:\\n  type=regular (типовий)|alt|addl|custom\\n  name=Назва "
+"нестандартного типу\\n  foot=true (розташувати у підвалі сторінки, а не у "
+"блоці адрес)"
 
 #: lib/layouts/cas-common.inc:408
 msgid "Affiliation Label"
@@ -12169,8 +12163,8 @@ msgstr "Мітка місця роботи"
 msgid ""
 "Label key for this affiliation (must match the affil. refs given in Author)"
 msgstr ""
-"Ключ мітки для цього місця роботи (має відповідати посиланням affil. у записі"
-" «Автор»)"
+"Ключ мітки для цього місця роботи (має відповідати посиланням affil. у "
+"записі «Автор»)"
 
 #: lib/layouts/cas-common.inc:416
 msgid "Affiliation options"
@@ -12182,9 +12176,9 @@ msgid ""
 "addressline={Street No.}, postcode={Postcode}, postcodesep={}, city={City}, "
 "country={Country}"
 msgstr ""
-"Варіанти пар «ключ-значення» (відокремлені комами):\\n organization={Універси"
-"тет}, addressline={Вулиця, №}, postcode={Поштовий індекс}, postcodesep={}, ci"
-"ty={Місто}, country={Країна}"
+"Варіанти пар «ключ-значення» (відокремлені комами):\\n "
+"organization={Університет}, addressline={Вулиця, №}, postcode={Поштовий "
+"індекс}, postcodesep={}, city={Місто}, country={Країна}"
 
 #: lib/layouts/cas-common.inc:436 lib/layouts/elsart.layout:178
 #: lib/layouts/lettre.layout:453 lib/layouts/llncs.layout:254
@@ -12195,8 +12189,8 @@ msgstr "Ел. пошта:"
 #: lib/layouts/cas-common.inc:439
 msgid "Leave empty for an email address, or enter 'url' for a URL"
 msgstr ""
-"Не заповнюйте, якщо це адреса електронної пошти, або введіть «url», якщо це а"
-"дреса"
+"Не заповнюйте, якщо це адреса електронної пошти, або введіть «url», якщо це "
+"адреса"
 
 #: lib/layouts/cas-common.inc:454
 msgid "Short Authors"
@@ -12217,8 +12211,8 @@ msgstr "Заголовок «Ключові слова»"
 #: lib/layouts/cas-common.inc:536
 msgid "Override the default 'Keywords' header text (default: Keywords)"
 msgstr ""
-"Перевизначити типовий текст заголовка «Ключові слова» (типове значення: «Keyw"
-"ords»)"
+"Перевизначити типовий текст заголовка «Ключові слова» (типове значення: "
+"«Keywords»)"
 
 #: lib/layouts/cas-common.inc:550
 msgid "MSC Codes"
@@ -18151,8 +18145,7 @@ msgid "Left Column"
 msgstr "Лівий стовпчик"
 
 #: lib/layouts/powerdot.layout:516
-msgid ""
-"Enter the text of the left column here (right column in main paragraph)"
+msgid "Enter the text of the left column here (right column in main paragraph)"
 msgstr "Тут вкажіть текст у лівому стовпці (правим стовпцем є основний абзац)"
 
 #: lib/layouts/powerdot.layout:614 lib/layouts/stdcounters.inc:50
@@ -18439,10 +18432,8 @@ msgid "Phrase Text"
 msgstr "Текст фрази"
 
 #: lib/layouts/rsphrase.module:48
-msgid ""
-"Argument for statements that requires to specify additional information"
-msgstr ""
-"Аргумент до інструкцій, який потребує визначення додаткової інформації"
+msgid "Argument for statements that requires to specify additional information"
+msgstr "Аргумент до інструкцій, який потребує визначення додаткової інформації"
 
 #: lib/layouts/rsphrase.module:61
 msgid "S phrase:"
@@ -18951,7 +18942,7 @@ msgstr "Крапля вниз"
 msgid "Drop up"
 msgstr "Крапля вгору"
 
-#: lib/layouts/shapepar.module:105 src/mathed/InsetMathMacroTemplate.cpp:543
+#: lib/layouts/shapepar.module:105 src/mathed/InsetMathMacroTemplate.cpp:545
 msgid "TeX"
 msgstr "TeX"
 
@@ -25410,7 +25401,7 @@ msgid "Copy as Reference|R"
 msgstr "Копіювати як посилання|с"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:869
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:874
 msgid "Cut"
 msgstr "Вирізати"
 
@@ -25421,8 +25412,8 @@ msgstr "Копіювати"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
 #: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
-#: src/frontends/qt/GuiToolbar.cpp:467 src/mathed/InsetMathGrid.cpp:1571
-#: src/mathed/InsetMathNest.cpp:839
+#: src/frontends/qt/GuiToolbar.cpp:468 src/mathed/InsetMathGrid.cpp:1571
+#: src/mathed/InsetMathNest.cpp:844
 msgid "Paste"
 msgstr "Вставити"
 
@@ -32812,7 +32803,7 @@ msgid "Table (CSV)"
 msgstr "Таблиця (CSV)"
 
 #: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
-#: src/mathed/InsetMathMacroTemplate.cpp:548
+#: src/mathed/InsetMathMacroTemplate.cpp:550
 msgid "LyX"
 msgstr "LyX"
 
@@ -33364,7 +33355,7 @@ msgstr ""
 "%1$s походить з новішої версії LyX, отже скрипт lyx2lyx не зміг його "
 "перетворити."
 
-#: src/Buffer.cpp:1516 src/Buffer.cpp:4938 src/Buffer.cpp:5047
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4941 src/Buffer.cpp:5050
 msgid "File is read-only"
 msgstr "Документ доступний лише для читання"
 
@@ -33505,8 +33496,7 @@ msgstr ""
 #: src/Buffer.cpp:1860
 #, c-format
 msgid "Could not find LaTeX command for character '%1$s' (code point %2$s)"
-msgstr ""
-"Не вдалося знайти команди LaTeX для символу «%1$s» (кодова точка %2$s)"
+msgstr "Не вдалося знайти команди LaTeX для символу «%1$s» (кодова точка %2$s)"
 
 #: src/Buffer.cpp:1863
 msgid ""
@@ -33679,57 +33669,57 @@ msgstr ""
 "У шляхах до баз даних BibTeX присутні пробіли.\n"
 "BibTeX їх не знайде."
 
-#: src/Buffer.cpp:4293
+#: src/Buffer.cpp:4296
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Перегляд коду джерела для абзацу %1$d"
 
-#: src/Buffer.cpp:4298
+#: src/Buffer.cpp:4301
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Попередній перегляд коду джерела з параграфа %1$s до %2$s"
 
-#: src/Buffer.cpp:4356
+#: src/Buffer.cpp:4359
 msgid "Preview source code"
 msgstr "Попередній перегляд джерела"
 
-#: src/Buffer.cpp:4358
+#: src/Buffer.cpp:4361
 msgid "Preview preamble"
 msgstr "Преамбула попереднього перегляду"
 
-#: src/Buffer.cpp:4360
+#: src/Buffer.cpp:4363
 msgid "Preview body"
 msgstr "Текст попереднього перегляду"
 
-#: src/Buffer.cpp:4376
+#: src/Buffer.cpp:4379
 msgid "Plain text does not have a preamble."
 msgstr "У простого тексту не буває преамбули."
 
-#: src/Buffer.cpp:4520
+#: src/Buffer.cpp:4523
 msgid "Autosaving current document..."
 msgstr "Автозбереження поточного документа…"
 
-#: src/Buffer.cpp:4650
+#: src/Buffer.cpp:4653
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Немає інформації для імпортування з %1$s"
 
-#: src/Buffer.cpp:4654
+#: src/Buffer.cpp:4657
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 "підказка: скористайтеся шрифтами поза TeX або встановіть кодування вхідних "
 "даних «%1$s»"
 
-#: src/Buffer.cpp:4656
+#: src/Buffer.cpp:4659
 msgid "Couldn't export file"
 msgstr "Неможливо експортувати файл"
 
-#: src/Buffer.cpp:4724 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4727 src/frontends/qt/GuiView.cpp:3270
 msgid "File name error"
 msgstr "Помилкова назва файла"
 
-#: src/Buffer.cpp:4725
+#: src/Buffer.cpp:4728
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -33742,21 +33732,21 @@ msgstr ""
 "містить пробіли, але встановлена версія TeX не може використовувати такі "
 "шляхи. Вам слід зберегти файл до каталогу, назва якого не містить пробілів."
 
-#: src/Buffer.cpp:4815 src/Buffer.cpp:4845 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4818 src/Buffer.cpp:4848 src/frontends/qt/GuiView.cpp:923
 msgid "Document export cancelled."
 msgstr "Експорт документа скасовано."
 
-#: src/Buffer.cpp:4848
+#: src/Buffer.cpp:4851
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Документ експортовано як %1$s у файл `%2$s'"
 
-#: src/Buffer.cpp:4855
+#: src/Buffer.cpp:4858
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Документ експортовано як %1$s"
 
-#: src/Buffer.cpp:4924
+#: src/Buffer.cpp:4927
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -33767,23 +33757,23 @@ msgstr ""
 "\n"
 "Відновити?"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4930
 msgid "Load emergency save?"
 msgstr "Завантажити аварійну копію?"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Recover"
 msgstr "&Відновити"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Load Original"
 msgstr "&Завантажити оригінал"
 
-#: src/Buffer.cpp:4928
+#: src/Buffer.cpp:4931
 msgid "&Only show difference"
 msgstr "По&казати лише відмінності"
 
-#: src/Buffer.cpp:4939
+#: src/Buffer.cpp:4942
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -33793,15 +33783,15 @@ msgstr ""
 "як придатний лише для читання. Будь ласка, збережіть документ до файла з "
 "іншою назвою."
 
-#: src/Buffer.cpp:4946
+#: src/Buffer.cpp:4949
 msgid "Document was successfully recovered."
 msgstr "Документ було успішно відновлено."
 
-#: src/Buffer.cpp:4948
+#: src/Buffer.cpp:4951
 msgid "Document was NOT successfully recovered."
 msgstr "Не вдалося відновити документ."
 
-#: src/Buffer.cpp:4949
+#: src/Buffer.cpp:4952
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -33810,31 +33800,31 @@ msgstr ""
 "Вилучити аварійну копію?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4953 src/Buffer.cpp:4965
+#: src/Buffer.cpp:4956 src/Buffer.cpp:4968
 msgid "Delete emergency file?"
 msgstr "Вилучити файл аварійної копії?"
 
-#: src/Buffer.cpp:4954 src/Buffer.cpp:4967
+#: src/Buffer.cpp:4957 src/Buffer.cpp:4970
 msgid "&Keep"
 msgstr "&Зберегти"
 
-#: src/Buffer.cpp:4958
+#: src/Buffer.cpp:4961
 msgid "Emergency file deleted"
 msgstr "Аварійну копію вилучено"
 
-#: src/Buffer.cpp:4959
+#: src/Buffer.cpp:4962
 msgid "Do not forget to save your file now!"
 msgstr "Не забудьте зберегти ваш файл!"
 
-#: src/Buffer.cpp:4966
+#: src/Buffer.cpp:4969
 msgid "Remove emergency file now?"
 msgstr "Вилучити аварійну копію?"
 
-#: src/Buffer.cpp:4989
+#: src/Buffer.cpp:4992
 msgid "Can't rename emergency file!"
 msgstr "Не вдалося перейменувати файл аварійної копії!"
 
-#: src/Buffer.cpp:4990
+#: src/Buffer.cpp:4993
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -33844,11 +33834,11 @@ msgstr ""
 "вручну. Якщо ви цього не зробите, програма попросить про це знову під час "
 "наступної вашої спроби завантажити цей файл і може перезаписати вашу роботу."
 
-#: src/Buffer.cpp:4995
+#: src/Buffer.cpp:4998
 msgid "Emergency File Renamed"
 msgstr "Файл аварійної копії перейменовано"
 
-#: src/Buffer.cpp:4996
+#: src/Buffer.cpp:4999
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -33857,7 +33847,7 @@ msgstr ""
 "Файл аварійної копії перейменовано так:\n"
 " %1$s"
 
-#: src/Buffer.cpp:5035
+#: src/Buffer.cpp:5038
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -33868,19 +33858,19 @@ msgstr ""
 "\n"
 "Завантажити її?"
 
-#: src/Buffer.cpp:5037
+#: src/Buffer.cpp:5040
 msgid "Load backup?"
 msgstr "Повернутися до резервної?"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5041
 msgid "&Load backup"
 msgstr "&Завантажити резервну"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5041
 msgid "Load &original"
 msgstr "Завантажити &оригінал"
 
-#: src/Buffer.cpp:5048
+#: src/Buffer.cpp:5051
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -33890,25 +33880,25 @@ msgstr ""
 "як придатний лише для читання. Будь ласка, збережіть документ до файла з "
 "іншою назвою."
 
-#: src/Buffer.cpp:5440
+#: src/Buffer.cpp:5443
 msgid "Senseless!!! "
 msgstr "Немає сенсу!!! "
 
-#: src/Buffer.cpp:5664
+#: src/Buffer.cpp:5667
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Документ %1$s перевантажено."
 
-#: src/Buffer.cpp:5667
+#: src/Buffer.cpp:5670
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Не вдалося перезавантажити документ %1$s."
 
-#: src/Buffer.cpp:5840
+#: src/Buffer.cpp:5843
 msgid "File deleted from disk"
 msgstr "Файл вилучено з диска"
 
-#: src/Buffer.cpp:5841
+#: src/Buffer.cpp:5844
 #, c-format
 msgid ""
 "The file\n"
@@ -34102,8 +34092,8 @@ msgid ""
 "where it should remain 11 ('letter'):\n"
 "%1$sPlease fix or report!"
 msgstr ""
-"Визначення компонування встановлює код категорії для символу «@» рівним 12 («"
-"інше») у контексті, де він має залишатися рівним 11 («літера»):\n"
+"Визначення компонування встановлює код категорії для символу «@» рівним 12 "
+"(«інше») у контексті, де він має залишатися рівним 11 («літера»):\n"
 "%1$sБудь ласка, виправте або повідомте про помилку!"
 
 #: src/BufferParams.cpp:2843
@@ -35570,9 +35560,9 @@ msgid ""
 "instructed to do so by a maliciously crafted LyX document.</p>"
 msgstr ""
 "<p>Надіслано запит на запуск наступного обробника бібліографії або покажчика "
-"як зовнішньої програми:</p><center><p>%1$s</p></center><p>Такі обробники можу"
-"ть виконувати довільні команди, зокрема небезпечні, у вашій системі, якщо так"
-"і інструкції містяться у навмисно створеному документі LyX.</p>"
+"як зовнішньої програми:</p><center><p>%1$s</p></center><p>Такі обробники "
+"можуть виконувати довільні команди, зокрема небезпечні, у вашій системі, "
+"якщо такі інструкції містяться у навмисно створеному документі LyX.</p>"
 
 #: src/LaTeX.cpp:952
 msgid ""
@@ -35580,8 +35570,8 @@ msgid ""
 "trust the origin/sender of the LyX document!</b></p>"
 msgstr ""
 "<p>Чи слід дозволяти запуск цього обробника</p><p><b>Надавайте такий дозвіл, "
-"лише якщо ви повністю довіряєте походженню "
-"та відправнику документа LyX!</b></p>"
+"лише якщо ви повністю довіряєте походженню та відправнику документа LyX!</"
+"b></p>"
 
 #: src/LaTeX.cpp:1355
 msgid "(NOTE: The erroneous command is in the preamble)"
@@ -36236,8 +36226,7 @@ msgstr ""
 msgid ""
 "Select if a language switching command is needed at the beginning of the "
 "document."
-msgstr ""
-"Позначте, якщо на початку документа потрібна команда перемикання мови."
+msgstr "Позначте, якщо на початку документа потрібна команда перемикання мови."
 
 #: src/LyXRC.cpp:3333
 msgid ""
@@ -36422,8 +36411,7 @@ msgstr ""
 
 #: src/LyXRC.cpp:3474
 msgid "The screen fonts used to display the text while editing."
-msgstr ""
-"Екранні шрифти, що використовуються для показу тексту при редагуванні."
+msgstr "Екранні шрифти, що використовуються для показу тексту при редагуванні."
 
 #: src/LyXRC.cpp:3483
 msgid ""
@@ -36517,8 +36505,7 @@ msgid "Enable the automatic appearance of tool tips in the work area."
 msgstr "Увімкнути автоматичну появу підказок у робочій області."
 
 #: src/LyXRC.cpp:3554
-msgid ""
-"Specify the paper command to DVI viewer (leave empty or use \"-paper\")"
+msgid "Specify the paper command to DVI viewer (leave empty or use \"-paper\")"
 msgstr ""
 "Вкажіть команду налаштування формату паперу для DVI (залиште порожнім або "
 "введіть \"-paper\")"
@@ -36714,7 +36701,7 @@ msgstr "Математичний режим"
 msgid "No valid math formula"
 msgstr "Некоректна математична формула"
 
-#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1350
+#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1355
 msgid "Already in regular expression mode"
 msgstr "Вже працюємо у режимі формальних виразів"
 
@@ -36807,8 +36794,8 @@ msgid ""
 "The layout file %1$s has a version unknown to LyX and could thus not be "
 "converted."
 msgstr ""
-"Версія файла компонування %1$s є невідомою для LyX, тому його не може бути пе"
-"ретворено."
+"Версія файла компонування %1$s є невідомою для LyX, тому його не може бути "
+"перетворено."
 
 #: src/TextClass.cpp:364 src/TextClass.cpp:394
 msgid "Layout Conversion Error"
@@ -38192,8 +38179,7 @@ msgstr "Текст, який слідує за посиланням (напри�
 
 #: src/frontends/qt/GuiCitation.cpp:305
 msgid "Force upper case in names (\"Del Piero\", not \"del Piero\")."
-msgstr ""
-"Примусовий верхній регістр у іменах («Дель П’єро», а не «дель П’єро»)."
+msgstr "Примусовий верхній регістр у іменах («Дель П’єро», а не «дель П’єро»)."
 
 #: src/frontends/qt/GuiCitation.cpp:340
 msgid "Always list all authors (rather than using \"et al.\")"
@@ -40226,8 +40212,7 @@ msgid "System Default"
 msgstr "Типовий для системи"
 
 #: src/frontends/qt/GuiPrefs.cpp:3203
-msgid ""
-"Cannot remove a Format used by a Converter. Remove the converter first."
+msgid "Cannot remove a Format used by a Converter. Remove the converter first."
 msgstr ""
 "Неможливо вилучити формат, що використовується перетворювачем. Вилучіть "
 "спочатку перетворювач."
@@ -40517,8 +40502,7 @@ msgid "Unsupported setting!"
 msgstr "Непідтримувані налаштування!"
 
 #: src/frontends/qt/GuiRef.cpp:245
-msgid ""
-"The reference type you selected allows for maximally two target labels."
+msgid "The reference type you selected allows for maximally two target labels."
 msgstr ""
 "Вибраний вами тип посилань надає змогу використовувати не більше двох міток "
 "призначення."
@@ -40991,46 +40975,46 @@ msgstr "Для цієї мови тезауруса немає!"
 msgid "Outline"
 msgstr "Структура"
 
-#: src/frontends/qt/GuiToolbar.cpp:448
+#: src/frontends/qt/GuiToolbar.cpp:449
 msgid "&Reset to default (keep language)"
 msgstr "П&овернутися до типового (зберегти мову)"
 
-#: src/frontends/qt/GuiToolbar.cpp:449
+#: src/frontends/qt/GuiToolbar.cpp:450
 msgid "Reset all font settings to their defaults but keep language settings"
 msgstr "Відновити усі типові параметри шрифтів, але зберегти параметри мови"
 
-#: src/frontends/qt/GuiToolbar.cpp:454
+#: src/frontends/qt/GuiToolbar.cpp:455
 msgid "Reset to default (including &language)"
 msgstr "Відновити типове (включно з &мовою)"
 
-#: src/frontends/qt/GuiToolbar.cpp:455
+#: src/frontends/qt/GuiToolbar.cpp:456
 msgid "Reset all font settings and the language to their defaults"
 msgstr "Відновити усі типові параметри шрифтів та мови"
 
-#: src/frontends/qt/GuiToolbar.cpp:670
+#: src/frontends/qt/GuiToolbar.cpp:671
 msgid "auto"
 msgstr "авто"
 
-#: src/frontends/qt/GuiToolbar.cpp:672
+#: src/frontends/qt/GuiToolbar.cpp:673
 #, c-format
 msgid "Toolbar \"%1$s\" does not support state \"auto\""
 msgstr "Для панелі інструментів «%1$s» не передбачено підтримки стану «auto»"
 
-#: src/frontends/qt/GuiToolbar.cpp:679 src/insets/InsetBranch.cpp:81
+#: src/frontends/qt/GuiToolbar.cpp:680 src/insets/InsetBranch.cpp:81
 #: src/insets/InsetBranch.cpp:84
 msgid "off"
 msgstr "вимкнено"
 
-#: src/frontends/qt/GuiToolbar.cpp:686 src/frontends/qt/GuiToolbar.cpp:726
+#: src/frontends/qt/GuiToolbar.cpp:687 src/frontends/qt/GuiToolbar.cpp:727
 #, c-format
 msgid "Toolbar \"%1$s\" state set to %2$s"
 msgstr "Стан панелі інструментів \"%1$s\" встановлено у значення %2$s"
 
-#: src/frontends/qt/GuiToolbar.cpp:723
+#: src/frontends/qt/GuiToolbar.cpp:724
 msgid "movable"
 msgstr "рухома"
 
-#: src/frontends/qt/GuiToolbar.cpp:725
+#: src/frontends/qt/GuiToolbar.cpp:726
 msgid "immovable"
 msgstr "нерухома"
 
@@ -41756,47 +41740,47 @@ msgstr "Попередній перегляд %1"
 msgid "Close File"
 msgstr "Закрити файл"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2162
+#: src/frontends/qt/GuiWorkArea.cpp:2163
 msgid "%1 (read only)"
 msgstr "%1 (лише читання)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2170
+#: src/frontends/qt/GuiWorkArea.cpp:2171
 msgid "%1 (modified externally)"
 msgstr "%1 (змінено ззовні)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2192
+#: src/frontends/qt/GuiWorkArea.cpp:2193
 msgid "&Hide Tab"
 msgstr "С&ховати вкладку"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2197
+#: src/frontends/qt/GuiWorkArea.cpp:2198
 msgid "&Close Tab"
 msgstr "З&акрити вкладку"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2201
+#: src/frontends/qt/GuiWorkArea.cpp:2202
 msgid "Close &Other Tabs"
 msgstr "Закрити ін&ші вкладки"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2203
+#: src/frontends/qt/GuiWorkArea.cpp:2204
 msgid "Close Tabs to the &Right"
 msgstr "Закрити вкладки п&раворуч"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2205
+#: src/frontends/qt/GuiWorkArea.cpp:2206
 msgid "Close Tabs to the &Left"
 msgstr "Закрити вкладки &ліворуч"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2210
+#: src/frontends/qt/GuiWorkArea.cpp:2211
 msgid "Move Tab to &Start"
 msgstr "Пересунути вкладку на &початок"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2212
+#: src/frontends/qt/GuiWorkArea.cpp:2213
 msgid "Move Tab to &End"
 msgstr "Пересунути вкладку у &кінець"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2217
+#: src/frontends/qt/GuiWorkArea.cpp:2218
 msgid "Open Enclosing &Directory"
 msgstr "Відкрити &каталог об'єкта"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2262
+#: src/frontends/qt/GuiWorkArea.cpp:2263
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>Вміст файла %1 змінено на диску.</b>"
 
@@ -41815,8 +41799,7 @@ msgstr "С&творити вставку"
 #: src/frontends/qt/LayoutBox.cpp:340
 #, c-format
 msgid "Filtering layouts with \"%1$s\". Press ESC to remove filter."
-msgstr ""
-"Фільтрування форматів за \"%1$s\". Натисніть ESC, щоб вилучити фільтр."
+msgstr "Фільтрування форматів за \"%1$s\". Натисніть ESC, щоб вилучити фільтр."
 
 #: src/frontends/qt/LayoutBox.cpp:344 src/frontends/qt/LayoutBox.cpp:400
 msgid "Enter characters to filter the layout list."
@@ -44145,37 +44128,37 @@ msgstr ""
 msgid "Macro: %1$s"
 msgstr "Макрос: %1$s"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:500
+#: src/mathed/InsetMathMacroTemplate.cpp:502
 msgid "optional"
 msgstr "необов'язковий"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1296
+#: src/mathed/InsetMathMacroTemplate.cpp:1297
 msgid "math macro"
 msgstr "математичний макрос"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1402
+#: src/mathed/InsetMathMacroTemplate.cpp:1403
 #, c-format
 msgid "Math Macro: \\%1$s"
 msgstr "Математичний макрос: \\%1$s"
 
-#: src/mathed/InsetMathMacroTemplate.cpp:1417
+#: src/mathed/InsetMathMacroTemplate.cpp:1418
 #, c-format
 msgid "Invalid macro! \\%1$s"
 msgstr "Некоректний макрос! \\%1$s"
 
-#: src/mathed/InsetMathNest.cpp:1335
+#: src/mathed/InsetMathNest.cpp:1340
 msgid "create new math text environment ($...$)"
 msgstr "створити нове математичне середовище ($…$)"
 
-#: src/mathed/InsetMathNest.cpp:1338
+#: src/mathed/InsetMathNest.cpp:1343
 msgid "entered math text mode (textrm)"
 msgstr "математичний текстовий режим (textrm)"
 
-#: src/mathed/InsetMathNest.cpp:1361
+#: src/mathed/InsetMathNest.cpp:1366
 msgid "Regular expression editor mode"
 msgstr "Режим редактора формальних виразів"
 
-#: src/mathed/InsetMathNest.cpp:2294
+#: src/mathed/InsetMathNest.cpp:2304
 #, c-format
 msgid "Cannot apply %1$s here."
 msgstr "Тут не можна застосовувати %1$s."
