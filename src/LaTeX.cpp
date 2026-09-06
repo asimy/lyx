@@ -1340,6 +1340,13 @@ int LaTeX::scanLogFile(TeXErrors & terr)
 					// but we need ERROR_RERUN to get rid
 					// of the error in our results.
 					retval |= ERROR_RERUN;
+				if (contains(desc, "LaTeX Error: Missing 'biblatex' package"))
+					// The opposite case: a bbl file produced with biblatex
+					// has been found by bibtex (see #13360)
+					// bibtex will generate the correct one,
+					// but we need ERROR_RERUN to get rid
+					// of the error in our results.
+					retval |= ERROR_RERUN;
 				// get the line number:
 				int line = 0;
 				sscanf(tmp.c_str(), "l.%d", &line);
