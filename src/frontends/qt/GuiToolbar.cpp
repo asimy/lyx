@@ -421,6 +421,11 @@ void DynamicMenuButton::updateTriggered()
 			   && !d->func_requests_.empty()
 			   && lyx::getStatus(d->func_requests_.front()).enabled());
 	} else if (menutype == "textstyle-apply") {
+		// LEAK-TEST: QMenu::clear() does NOT delete these actions, because
+		// they are parented to this button, not to the menu. Without this
+		// they accumulate on every toolbar update (i.e. every keystroke).
+		for (QAction * a : m->actions())
+			delete a;
 		m->clear();
 		setPopupMode(QToolButton::MenuButtonPopup);
 		if (!bv) {
@@ -461,6 +466,11 @@ void DynamicMenuButton::updateTriggered()
 		setEnabled(lyx::getStatus(FuncRequest(LFUN_TEXTSTYLE_APPLY)).enabled()
 			   || lyx::getStatus(FuncRequest(LFUN_FONT_DEFAULT)).enabled());
 	} else if (menutype == "paste") {
+		// LEAK-TEST: QMenu::clear() does NOT delete these actions, because
+		// they are parented to this button, not to the menu. Without this
+		// they accumulate on every toolbar update (i.e. every keystroke).
+		for (QAction * a : m->actions())
+			delete a;
 		m->clear();
 		setPopupMode(QToolButton::MenuButtonPopup);
 		Action * default_action = new Action(FuncRequest(LFUN_PASTE),
@@ -494,6 +504,11 @@ void DynamicMenuButton::updateTriggered()
 void DynamicMenuButton::loadFlexInsets()
 {
 	QMenu * m = menu();
+	// LEAK-TEST: QMenu::clear() does NOT delete these actions, because
+	// they are parented to this button, not to the menu. Without this
+	// they accumulate on every toolbar update (i.e. every keystroke).
+	for (QAction * a : m->actions())
+		delete a;
 	m->clear();
 	d->func_requests_.clear();
 	string const & menutype = tbitem_.name;
