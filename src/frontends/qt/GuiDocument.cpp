@@ -3269,7 +3269,7 @@ void GuiDocument::updateSpecialFontsFromSelection(QTreeWidgetItem * sel, bool co
 		fontSpecialModule->fontSpecialTypewriterOsfCB->setChecked(osf);
 		fontSpecialModule->fontspecTypewriterSpecialLE->setText(opts);
 		if (scale.isEmpty())
-			fontSpecialModule->scaleSpecialSansSB->setValue(100);
+			fontSpecialModule->scaleSpecialTypewriterSB->setValue(100);
 		else
 			fontSpecialModule->scaleSpecialTypewriterSB->setValue(scale.toInt());
 		QList<QTreeWidgetItem *> others = script ? fontSpecialModule->scriptFontsTW->findItems(lname_gui, Qt::MatchExactly)
