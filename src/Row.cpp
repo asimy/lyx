@@ -40,6 +40,7 @@ using namespace std;
 namespace lyx {
 
 using frontend::FontMetrics;
+using support::iround;
 
 
 // Maximum length that a space can be stretched when justifying text
@@ -131,40 +132,37 @@ double Row::Element::pos2x(pos_type const i, bool const boundary) const
 
 pos_type Row::Element::x2pos(int &x) const
 {
-	//lyxerr << "x2pos: x=" << x << " w=" << dim.wid << " " << *this;
-	size_t i = 0;
+	//lyxerr << "x2pos: x=" << x << " w=" << width() << " " << *this;
 
-	switch (type) {
-	case STRING: {
-		FontMetrics const & fm = theFontMetrics(font);
-		i = fm.x2pos(str, x, isRTL(), extra);
-		break;
-	}
-	case INSETROW:
-	case INSETBEGIN:
-	case INSETEND:
-	case VIRTUAL:
-	case PREEDIT:
-		// those elements are actually empty (but they have a width)
-		i = 0;
-		x = isRTL() ? int(full_width()) : 0;
-		break;
-	case INSET:
-	case SPACE:
-	case MARGINSPACE:
-		// those elements contain only one position. Round to
-		// the closest side.
-		if (x > (full_width() + 1) / 2) {
-			x = int(full_width());
-			i = !isRTL();
-		} else {
-			x = 0;
-			i = isRTL();
+	if (type == STRING) {
+		int xx = x;
+		pos_type const i = theFontMetrics(font).x2pos(str, xx, isRTL(), extra);
+		if (i > 0 && i < endpos - pos) {
+			x = xx;
+			return pos + i;
 		}
 	}
-	//lyxerr << "=> p=" << pos + i << " x=" << x << endl;
-	return pos + i;
+
+	pos_type p = -1;
+	// An arbitrary large number (but not too large)
+	int bestx = 1 << 30;
+	if (!(row_flags & NoCursorBefore)) {
+		p = pos;
+		bestx = isRTL() ? full_width() : 0;
+	}
+	int const afterx = isRTL() ? 0 : full_width();
+	if (!(row_flags & (NoCursorAfter | NoEndBoundary))
+	      && abs(x - afterx) < abs(x - bestx)) {
+		p = endpos;
+		bestx = afterx;
+	}
+
+	if (pos != -1)
+		x = bestx;
+
+	return p;
 }
+
 
 
 bool Row::Element::splitAt(int const width, int next_width, SplitType split_type,
@@ -467,7 +465,7 @@ int Row::left_x(bool skip_virtual) const
 			++cit;
 		}
 	}
-	return support::iround(x);
+	return iround(x);
 }
 
 
@@ -486,7 +484,7 @@ int Row::right_x(bool skip_virtual) const
 				break;
 		}
 	}
-	return support::iround(x);
+	return iround(x);
 }
 
 
@@ -519,48 +517,42 @@ bool Row::setExtraWidth(int w)
 
 pair<pos_type, bool> Row::x2pos(int & x) const
 {
-	// empty row case is easy.
 	if (empty()) {
 		x = left_x();
 		return { pos(), end_boundary() };
 	}
 
-	pos_type retpos = pos();
+	pos_type p = -1;
 	bool boundary = false;
-	if (x <= left_x()) {
-		retpos = front().left_pos();
-		x = left_x();
-	} else if (x >= right_x()) {
-		retpos = back().right_pos();
-		x = right_x();
-	} else {
-		double w = left_x();
-		const_iterator cit = begin();
-		const_iterator cend = end();
-		for ( ; cit != cend; ++cit) {
-			if (w <= x &&  w + cit->full_width() > x) {
-				int x_offset = int(x - w);
-				retpos = cit->x2pos(x_offset);
-				x = int(x_offset + w);
-				break;
-			}
+
+	// An arbitrary large number (but not too large)
+	int bestx = 1 << 30;
+	double w = left_x();
+	for (const_iterator cit = begin() ; cit != end(); ++cit) {
+		int xx = x - iround(w);
+		pos_type const pp = cit->x2pos(xx);
+		if (pp == -1) {
 			w += cit->full_width();
+			continue;
 		}
-		if (cit == end()) {
-			retpos = back().right_pos();
-			x = width();
+		xx += iround(w);
+		if (abs(xx - x) >= abs(bestx - x)) {
+			w += cit->full_width();
+			continue;
 		}
-		/** This tests for the case where the cursor is placed
-		 * just before a font direction change. See comment on
-		 * the boundary_ member in DocIterator.h to understand
-		 * how boundary helps here.
+		p = pp;
+		bestx = xx;
+
+		/** This tests for the case where the cursor is placed just
+		 * before a font direction change. See comment on the
+		 * boundary_ member in DocIterator.h to understand how
+		 * boundary helps here.
 		 */
-		else if (retpos == cit->endpos
-		         && ((!cit->isRTL() && cit + 1 != end()
-		              && (cit + 1)->isRTL())
-		             || (cit->isRTL() && cit != begin()
-		                 && !(cit - 1)->isRTL())))
-			boundary = true;
+		boundary = p == cit->endpos
+			&& ((!cit->isRTL() && next(cit) != end() && next(cit)->isRTL())
+		        || (cit->isRTL() && cit != begin() && !prev(cit)->isRTL()));
+
+		w += cit->full_width();
 	}
 
 	/** This tests for the case where the cursor is set at the end
@@ -569,17 +561,10 @@ pair<pos_type, bool> Row::x2pos(int & x) const
 	 * row). We know that there is a separator when the end of the
 	 * row is larger than the end of its last element.
 	 */
-	if (retpos == back().endpos && back().endpos == endpos()) {
-		// FIXME: need a row flag here to say that cursor cannot be at the end
-		Inset const * inset = back().inset;
-		if (inset && (inset->lyxCode() == NEWLINE_CODE
-		              || inset->lyxCode() == SEPARATOR_CODE))
-			retpos = back().pos;
-		else
+	if (p == back().endpos && back().endpos == endpos())
 			boundary = end_boundary();
-	}
 
-	return make_pair(retpos, boundary);
+	return make_pair(p, boundary);
 }
 
 

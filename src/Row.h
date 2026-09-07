@@ -133,9 +133,10 @@ public:
 		 * \param i in the row element with \param boundary.
 		 */
 		double pos2x(pos_type const i, bool boundary) const;
-		/** Return character position that is the closest to pixel
-		 *  position \param x. The value \param x is adjusted to the
-		 *  actual pixel position.
+		/** Return allowed cursor position that is the closest to
+		 *  pixel position \param x, or value -1 if such position
+		 *  exists. The value \param x is adjusted to the actual pixel
+		 *  position.
 		*/
 		pos_type x2pos(int &x) const;
 		/** Break the element in two if possible, so that its width is less
@@ -164,6 +165,12 @@ public:
 		pos_type left_pos() const { return isRTL() ? endpos : pos; }
 		// Returns the position on right side of the element.
 		pos_type right_pos() const { return isRTL() ? pos : endpos; }
+		// Can the cursor stand at the left of this element ?
+		bool noCursorLeft() const
+			{ return row_flags & (isRTL() ? NoCursorAfter : NoCursorBefore); }
+		// Can the cursor stand at the left of this element ?
+		bool noCursorRight() const
+			{ return row_flags & (isRTL() ? NoCursorBefore : NoCursorAfter); }
 
 		// The kind of row element
 		Type type;
@@ -322,14 +329,18 @@ public:
 	/// The offset of the right-most cursor position on the row
 	int right_x(bool skip_virtual = false) const;
 
-	// Set the extra spacing for every expanding character in STRING-type
-	// elements.  \param w is the total amount of extra width for the row to be
-	// distributed among expanders.  \return false if the justification fails.
+	/** Set the extra spacing for every expanding character in
+	 *  STRING-type elements.
+	 *  \param w is the total amount of extra width for the row to be
+	 *  distributed among expanders.
+	 *  \return false if the justification fails.
+	 */
 	bool setExtraWidth(int w);
 
-	/** Return character position and boundary value that are the
-	 *  closest to screen pixel position \param x. The value \param x
-	 *  is adjusted to the actual pixel position.
+	/** Return allowed cursor position and boundary value that is the
+	 *  closest to pixel position \param x, or value -1 if such
+	 *  position exists. The value \param x is adjusted to the actual
+	 *  pixel position.
 	 */
 	std::pair<pos_type, bool> x2pos(int & x) const;
 	/** Return the pixel position that corresponds to the position and

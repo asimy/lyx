@@ -12,20 +12,20 @@ What works:
     * visual cursor navigation
     * selection support
     * bidi rows cursor positioning
+    * up/down navigation (fails in corner cases)
 
 What sort of works:
     * decoration includes label on each row (may spill on neighbors)
-    * up/down navigation fails in corner cases (which require big changes)
 
-What does not work:
-    * input methods (probably)
+What probably does not work:
+    * input methods (needs checking)
 
 
 What will be done only later (after this is stabilized):
     * layout tag to inhibit flowing (not difficult, but let's wait for
       a use case) and/or pref to inhibit it.
     * flowing insets with classic decoration (the drawing of the frame
-      depends on the previous and next row).
+      will depend on the previous and next row).
     * flowing command inset
     * examine what can be done if the inset has margins or a
       LabelString. Do we even want to handle that?

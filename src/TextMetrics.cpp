@@ -1795,15 +1795,20 @@ int TextMetrics::parBottomSpacing(pit_type const pit) const
 pair<pos_type, bool> TextMetrics::getPosNearX(Row const & row, int & x) const
 {
 	//LYXERR0("getPosNearX(" << x << ") row=" << row);
-	/// For the main Text, it is possible that this pit is not
-	/// yet in the CoordCache when moving cursor up.
-	/// x Paragraph coordinate is always 0 for main text anyway.
 
 	// Adapt to cursor row scroll offset if applicable.
 	int const offset = bv_->horizScrollOffset(text_, row.pit(), row.pos());
 	x += offset;
 	auto [pos, boundary] = row.x2pos(x);
 	x -= offset;
+
+	// FIXME: it might be that callers encounter this situation in
+	// legitimate situations. This line will then need to be changed to
+	// a finer-grained test.
+	if (pos == -1) {
+		LYXERR0("RETURN == - 1" << _v_(x) << _v_(row));
+		LBUFERR(false);
+	}
 
 	//LYXERR0("getPosNearX ==> pos=" << pos << ", boundary=" << boundary);
 	return make_pair(pos, boundary);
@@ -1944,6 +1949,15 @@ void TextMetrics::setCursorFromCoordinates(Cursor & cur, int x, int y)
 // takes a row and x screen coordinate
 Row::Element const * TextMetrics::checkInsetHit(Row const & row, int x) const
 {
+	if (row.empty())
+		return nullptr;
+
+	// Clamp x value to row margins if cursor cannot be set at extremity
+	if (x < row.left_x() && row.front().noCursorLeft())
+		x = row.left_x();
+	if (x >= row.right_x() && row.back().noCursorRight())
+		x = row.right_x() - 1;
+
 	// Adapt to cursor row scroll offset if applicable.
 	x += bv_->horizScrollOffset(text_, row.pit(), row.pos());
 

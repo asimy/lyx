@@ -227,9 +227,11 @@ private:
 	pit_type getPitNearY(int y, bool strict = false);
 
 public:
-	/// returns the position near the specified x-coordinate of the row.
-	/// x is an absolute screen coord, it is set to the real beginning
-	/// of this column. This takes in account horizontal cursor row scrolling.
+	/** Return allowed cursor position and boundary value that is the
+	 *  closest to pixel position \param x. The value \param x is
+	 *  adjusted to the actual pixel position. This takes into account
+	 *  horizontal cursor row scrolling.
+	 */
 	std::pair<pos_type, bool> getPosNearX(Row const & row, int & x) const;
 
 	/// returns the row near the specified y-coordinate in a given paragraph
