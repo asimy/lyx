@@ -220,7 +220,7 @@ public:
 		///
 		docstring submenu;
 		///
-		bool use_counters;
+		bool use_counters = false;
 	};
 	/// Does this class provide \forntmatter, \mainmatter, and \backmatter?
 	bool hasMatter(std::string const & m) const;
