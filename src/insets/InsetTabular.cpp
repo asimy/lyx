@@ -6891,6 +6891,9 @@ bool InsetTabular::getStatus(Cursor & cur, FuncRequest const & cmd,
 	case LFUN_FONT_NO_SPELLCHECK:
 	case LFUN_TEXTSTYLE_UPDATE: {
 		if (cur.selIsMultiCell()) {
+			// We need to check all cells in the selection
+			// and enable the function only if it is actually
+			// enabled in all cells.
 			row_type rs, re;
 			col_type cs, ce;
 			getSelection(cur, rs, re, cs, ce);
@@ -6902,6 +6905,7 @@ bool InsetTabular::getStatus(Cursor & cur, FuncRequest const & cmd,
 					}
 				}
 			}
+			// no cells disables the function, so enable it.
 			status.setEnabled(true);
 			return true;
 		} else
