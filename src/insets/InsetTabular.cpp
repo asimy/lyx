@@ -3362,8 +3362,8 @@ void Tabular::TeXCellPostamble(otexstream & os, idx_type cell,
 	else if (getUsebox(cell) == BOX_MINIPAGE)
 		os << breakln << "\\end{minipage}";
 	else if (getUsebox(cell) == BOX_VARWIDTH
-		 && (getRotateCell(cell) != 0 || getAlignment(cell) != LYX_ALIGN_LEFT
-		     || getVAlignment(cell) != LYX_VALIGN_TOP || hasNewlines(cell)))
+		 && (getRotateCell(cell) != 0 || getAlignment(cell, !isMultiColumn(cell)) != LYX_ALIGN_LEFT
+		     || getVAlignment(cell, !isMultiColumn(cell)) != LYX_VALIGN_TOP || hasNewlines(cell)))
 		os << breakln << "\\end{cellvarwidth}";
 	if (getRotateCell(cell) != 0)
 		os << breakln << "\\end{turn}";
