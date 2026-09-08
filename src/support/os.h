@@ -16,6 +16,7 @@
 
 #include "support/docstring.h"
 #include <cstddef>
+#include <vector>
 
 
 namespace lyx {
@@ -61,6 +62,10 @@ int timeout_ms();
 /// Name of the python interpreter
 /// @param reset True if the python path should be recomputed
 std::string const python(bool reset = false);
+
+/// Take python() output and split it into program + leading arguments, for invocation
+/// via Systemcall::startscriptArgv (no shell, no command-line re-parsing).
+std::vector<std::string> pythonArgvForm();
 
 /// Check for availability of the python interpreter
 bool hasPython();
