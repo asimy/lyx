@@ -2610,6 +2610,7 @@ void Text::setLayout(pit_type start, pit_type end,
 
 	for (pit_type pit = start; pit != end; ++pit) {
 		Paragraph & par = pars_[pit];
+		bool const was_pass_thru = par.isPassThru();
 		// Is this a separating paragraph? If so,
 		// this needs to be standard layout
 		bool const is_separator = par.size() == 1
@@ -2617,6 +2618,10 @@ void Text::setLayout(pit_type start, pit_type end,
 		par.applyLayout(is_separator ? bp.documentClass().defaultLayout() : lyxlayout);
 		if (lyxlayout.margintype == MARGIN_MANUAL)
 			par.setLabelWidthString(par.expandLabel(lyxlayout, bp));
+		// If we switch from a pass-thru to a non-pass-thru paragraph,
+		// reset the language from latex to doc language (#13233)
+		if (was_pass_thru && !par.isPassThru())
+			par.changeLanguage(bp, latex_language, bp.language);
 	}
 
 	deleteEmptyParagraphMechanism(start, end - 1, bp.track_changes);
