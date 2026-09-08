@@ -6901,9 +6901,9 @@ bool InsetTabular::getStatus(Cursor & cur, FuncRequest const & cmd,
 						return true;
 					}
 				}
-				status.setEnabled(true);
-				return true;
 			}
+			status.setEnabled(true);
+			return true;
 		} else
 			return cell(cur.idx())->getStatus(cur, cmd, status);
 		break;
