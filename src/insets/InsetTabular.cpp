@@ -3314,7 +3314,8 @@ void Tabular::TeXCellPreamble(otexstream & os, idx_type cell,
 		   << "}\n";
 	} else if (getUsebox(cell) == BOX_VARWIDTH
 		   && (getRotateCell(cell) != 0 || align != LYX_ALIGN_LEFT
-		       || valign != LYX_VALIGN_TOP || hasNewlines(cell))) {
+		       || valign != LYX_VALIGN_TOP || hasNewlines(cell)
+		       || isMultiRow(cell))) {
 		os << "\\begin{cellvarwidth}[";
 		switch (valign) {
 		case LYX_VALIGN_TOP:
@@ -3363,7 +3364,8 @@ void Tabular::TeXCellPostamble(otexstream & os, idx_type cell,
 		os << breakln << "\\end{minipage}";
 	else if (getUsebox(cell) == BOX_VARWIDTH
 		 && (getRotateCell(cell) != 0 || getAlignment(cell, !isMultiColumn(cell)) != LYX_ALIGN_LEFT
-		     || getVAlignment(cell, !isMultiColumn(cell)) != LYX_VALIGN_TOP || hasNewlines(cell)))
+		     || getVAlignment(cell, !isMultiColumn(cell)) != LYX_VALIGN_TOP || hasNewlines(cell)
+		     || isMultiRow(cell)))
 		os << breakln << "\\end{cellvarwidth}";
 	if (getRotateCell(cell) != 0)
 		os << breakln << "\\end{turn}";
