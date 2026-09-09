@@ -49,8 +49,8 @@ class Compare : public QThread
 	Q_OBJECT
 
 public:
-	///
-	Compare(Buffer const * const old_buf, Buffer const * const new_buf,
+	/// Build the tracked-change diff from old_buf to new_buf into dest_buf.
+	Compare(Buffer const * const new_buf, Buffer const * const old_buf,
 		Buffer * const dest_buf, CompareOptions const & options);
 
 	///
