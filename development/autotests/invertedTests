@@ -552,23 +552,6 @@ export/export/latex/lyxbugs-resolved/6373-hebrew-enumerate-in-algorithm_docbook5
 #
 export/templates/Articles/Econometric_Society_Journals_docbook5
 export/export/latex/lyxbugs-resolved/5f6719b7-51522935_cellvarwidth_docbook5
-
-
-
-# Missing glyphs!
-export/templates/Articles/Econometric_Society_Journals_dvi3_texF
-export/templates/Articles/Econometric_Society_Journals_pdf5_texF
-#
-# These give the following error:
-#   ! LaTeX Error: Control sequence \c__fontspec_shape_it_sc_tl already defined.
-# Explanation from Jürgen:
-#   The class loads fontenc and the times font package. This class is
-#   certainly not intended for the use with fontspec (or, understandably
-#   enough with journal templates, any font modification), I would simply
-#   disable this case in the tests.
-export/templates/Articles/Econometric_Society_Journals_dvi3_systemF
-export/templates/Articles/Econometric_Society_Journals_pdf4_systemF
-export/templates/Articles/Econometric_Society_Journals_pdf5_systemF
 #
 export/examples/Articles/Elsevier_CAS_%28Single_Column%29_docbook5
 export/examples/Articles/Elsevier_CAS_%28Double_Column%29_docbook5
@@ -615,10 +598,25 @@ Sublabel: expected
 # the ctests, but I think it might be useful in other cases.
 #
 export/templates/ja/(Articles|Books|Reports)/.*_lyx(16|20|21|22)
-
+#
 # won't fix
 # (https://www.mail-archive.com/search?l=mid&q=0FEACBE4-A5DF-4A53-93B4-7ED0EF495874%40lyx.org)
 export/examples/ja/Modules/LilyPond_Book_lyx2[234]
+#
+# Missing glyphs!
+export/templates/Articles/Econometric_Society_Journals_dvi3_texF
+export/templates/Articles/Econometric_Society_Journals_pdf5_texF
+#
+# These give the following error:
+#   ! LaTeX Error: Control sequence \c__fontspec_shape_it_sc_tl already defined.
+# Explanation from Jürgen:
+#   The class loads fontenc and the times font package. This class is
+#   certainly not intended for the use with fontspec (or, understandably
+#   enough with journal templates, any font modification), I would simply
+#   disable this case in the tests.
+export/templates/Articles/Econometric_Society_Journals_dvi3_systemF
+export/templates/Articles/Econometric_Society_Journals_pdf4_systemF
+export/templates/Articles/Econometric_Society_Journals_pdf5_systemF
 
 
 # ======================================================================
