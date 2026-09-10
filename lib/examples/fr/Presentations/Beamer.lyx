@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 660
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -39,6 +39,7 @@
 \use_hyperref false
 \papersize default
 \use_geometry true
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -71,12 +72,13 @@
 \table_alt_row_colors_start 1
 \index Index
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \secnumdepth 3
 \tocdepth 3
 \paragraph_separation indent
 \paragraph_indentation default
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style swiss
@@ -231,56 +233,7 @@ Beamer
 \end_inset
 
 ,
- vous pouvez c
-\begin_inset Flex Alert
-status collapsed
-
-\begin_layout Plain Layout
-Insertion\SpecialChar menuseparator
-Cadre séparé au-dessous
-\end_layout
-
-\end_inset
-
- (
-\begin_inset Info
-type  "shortcut"
-arg   "environment-split"
-\end_inset
-
- si vous vous trouvez dans un paragraphe 
-\begin_inset Flex Structure
-status collapsed
-
-\begin_layout Plain Layout
-Cadre
-\end_layout
-
-\end_inset
-
- non emboîté,
- ou 
-\begin_inset Info
-type  "shortcut"
-arg   "environment-split outer"
-\end_inset
-
-,
- respectivement,
- si vous vous trouvez dans un paragraphe emboîté à l'intérieur du cadre)!
- Si vous êtes dans un titre de cadre,
- 
-\begin_inset Flex Alert
-status collapsed
-
-\begin_layout Plain Layout
-Insertion\SpecialChar menuseparator
-Cadre séparé au-dessus
-\end_layout
-
-\end_inset
-
- insère un nouveau cadre séparé correctement au-dessus du cadre courantréer,
+ vous pouvez créer,
  en vue d'une présentation,
  des diapositives qui
 \end_layout
