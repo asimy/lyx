@@ -1411,28 +1411,26 @@ Buffer::ReadStatus Buffer::convertLyXFormat(FileName const & fn,
 
 	// Run lyx2lyx:
 	//   $python$ "$lyx2lyx$" -t $LYX_FORMAT$ -o "$tempfile$" "$filetoread$"
+	//
+	// fn is user-controlled string, we need argv form of invocation
+	vector<string> argv = os::pythonArgvForm();
+	if (argv.empty()) {
+		LYXERR0("No python interpreter found, cannot run lyx2lyx.");
+		return LyX2LyXNotFound;
+	}
+	string const program = argv.front();
+	argv.erase(argv.begin());
+	argv.push_back(lyx2lyx.toFilesystemEncoding());
+	argv.push_back("-t");
+	argv.push_back(convert<string>(LYX_FORMAT));
+	argv.push_back("-o");
+	argv.push_back(tmpfile.toSafeFilesystemEncoding());
+	argv.push_back(fn.toSafeFilesystemEncoding());
 
-	// guard against command expansion in filename strings on linux,
-	// keep " on windows
-	auto sh_quote = [](string const & s) -> string {
-#ifdef _WIN32
-		return quoteName(s);
-#else
-		return '\'' + subst(s, "'", "'\\''") + '\'';
-#endif
-	};
-	ostringstream command;
-	command << os::python()
-		<< ' ' << sh_quote(lyx2lyx.toFilesystemEncoding())
-		<< " -t " << convert<string>(LYX_FORMAT)
-		<< " -o " << sh_quote(tmpfile.toSafeFilesystemEncoding())
-		<< ' ' << sh_quote(fn.toSafeFilesystemEncoding());
-	string const command_str = command.str();
+	LYXERR(Debug::INFO, "Running lyx2lyx on '" << fn.absFileName() << '\'');
 
-	LYXERR(Debug::INFO, "Running '" << command_str << '\'');
-
-	cmd_ret const ret = runCommand(command_str);
-	if (!ret.valid) {
+	Systemcall one;
+	if (one.startscriptArgv(program, argv) != Systemcall::OK) {
 		if (from_format < LYX_FORMAT) {
 			Alert::error(_("Conversion script failed"),
 				bformat(_("%1$s is from an older version"
