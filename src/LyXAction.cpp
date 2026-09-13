@@ -2641,7 +2641,8 @@ void LyXAction::init()
 /*!
  * \var lyx::FuncCode lyx::LFUN_LISTING_INSERT
  * \li Action: Inserts a new listings inset.
- * \li Syntax: listing-insert
+ * \li Syntax: listing-insert [inline]
+ * \li Notion: With inline, an inline listing is inserted (default is displayed).
  * \li Origin: Herbert, 10 Nov 2001; bpeng, 2 May 2007
  * \endvar
  */

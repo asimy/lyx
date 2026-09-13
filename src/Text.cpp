@@ -80,6 +80,7 @@
 #include "insets/InsetGraphics.h"
 #include "insets/InsetGraphicsParams.h"
 #include "insets/InsetInfo.h"
+#include "insets/InsetListings.h"
 #include "insets/InsetIPAMacro.h"
 #include "insets/InsetNewline.h"
 #include "insets/InsetQuotes.h"
@@ -3642,6 +3643,11 @@ bool doInsertInset(Cursor & cur, Text * text,
 	if (cmd.action() == LFUN_ARGUMENT_INSERT) {
 		InsetArgument * const ia = static_cast<InsetArgument *>(inset);
 		ia->init(cur.paragraph());
+	}
+
+	if (cmd.action() == LFUN_LISTING_INSERT && cmd.argument() == "inline") {
+		InsetListings * const ia = static_cast<InsetListings *>(inset);
+		ia->setInline(true);
 	}
 
 	if (edit)

@@ -42440,7 +42440,11 @@ Listings
 \end_layout
 
 \begin_layout Standard
-To include and typeset program code you can use the 
+To 
+\change_deleted -712698321 1789283952
+include and 
+\change_unchanged
+typeset program code you can use the 
 \family sans
 Listings
 \family default
@@ -42505,7 +42509,21 @@ minted
 
 \end_inset
 
- provide a powerful and flexible way to insert program source code into your document.
+ provide a powerful and flexible way to 
+\change_deleted -712698321 1789284058
+insert
+\change_inserted -712698321 1789284059
+display
+\change_unchanged
+ 
+\change_inserted -712698321 1789284035
+syntax-highlighted 
+\change_unchanged
+program source code in
+\change_deleted -712698321 1789284062
+to
+\change_unchanged
+ your document.
  One can only use one of these packages in a document.
 
 \change_inserted -712698321 1784652862
@@ -42517,7 +42535,7 @@ listings
 \series default
  is used by default.
 
-\change_inserted -712698321 1784653642
+\change_inserted -712698321 1789284439
  In order to use the more powerful package 
 \series bold
 minted
@@ -42528,11 +42546,17 @@ minted
 Listings
 \family default
 .
- Note that 
+ As opposed to 
+\series bold
+listings
+\series default
+,
+ 
 \series bold
 minted
 \series default
- additionally requires the 
+ employs an external program for syntax highlighting,
+ the 
 \noun on
 Python
 \noun default
@@ -42540,135 +42564,55 @@ Python
 \family sans
 pygments
 \family default
- which is used for highlighting.
+.
  As of 2024,
- 
+ a tailored variant of 
 \family sans
 pygments
 \family default
  is included in \SpecialChar TeX
+Live,
+ so 
+\series bold
+minted
+\series default
+ is ready to use out of the box if you are using a reasonably recent version of \SpecialChar TeX
 Live.
 \change_unchanged
 
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted -712698321 1789284461
 \begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-
-\series bold
-Note:
-
-\series default
- \SpecialChar LyX
- does NOT want to encourage users to add the 
-\family typewriter
--shell-escape
-\family default
- option to converter definitions.
- It works,
- but it is a huge security risk.
- There is an active discussion about how to handle this.
- Once that's been resolved,
- this can be updated appropriately.
-\end_layout
-
-\begin_layout Plain Layout
-=====
-\end_layout
-
-\begin_layout Plain Layout
-
-\change_deleted -712698321 1784652827
-In order to use 
-\series bold
-minted
-\series default
-,
- you need to select it as the syntax highlighting package in the document settings under 
-\family sans
-Listings
-\family default
-.
- 
-\series bold
-minted
-\series default
- requires also additionally the module 
-\family sans
-pygments
-\family default
- of the software 
-\noun on
-Python
-\noun default
-
-\begin_inset Foot
 status collapsed
 
 \begin_layout Plain Layout
-Under \SpecialChar LyX
- for Windows 
-\family sans
-pygments
-\family default
- is already installed.
+
 \end_layout
 
-\end_inset
-
- 
-\change_inserted -712698321 1784653377
-Note that with \SpecialChar TeX
+\begin_layout Plain Layout
+With \SpecialChar TeX
 Live older than 2024 and with Mik\SpecialChar TeX
 ,
  
 \series bold
 minted
 \series default
- only runs if you enable the insecure 
-\change_deleted -712698321 1784653169
-and the option
-\change_unchanged
- 
+ only runs if you enable the insecure  
 \family typewriter
 -shell-escape
 \family default
- 
-\change_inserted -712698321 1784653178
-option 
-\change_unchanged
-for the \SpecialChar LaTeX
+ option for the \SpecialChar LaTeX
  processor.
- 
-\change_inserted -712698321 1784653225
-Since this makes your system vulnerable,
+ Since this makes your system vulnerable,
  we do not recommend using it.
- 
-\change_unchanged
-If you 
-\change_inserted -712698321 1784653289
-still want,
+ If you still want,
  and are sure about what you are doing,
  you need to change the converter settings.
- 
-\change_deleted -712698321 1784653293
-want f
-\change_inserted -712698321 1784653293
-F
-\change_unchanged
-or example
-\change_inserted -712698321 1784653304
-,
- for
-\change_unchanged
- 
-\change_deleted -712698321 1784653307
-view or export your document as 
-\change_unchanged
-the format 
+ For example,
+ for the format 
 \family sans
 PDF
 \begin_inset space ~
@@ -42678,19 +42622,10 @@ PDF
 \family default
 ,
  go to 
-\change_deleted -712698321 1784653322
-the \SpecialChar LyX
- preferences and there to the section
-\change_inserted -712698321 1784653338
-
 \family sans
 Tools\SpecialChar menuseparator
 Preferences\SpecialChar ldots
 \SpecialChar menuseparator
-
-\change_deleted -712698321 1784653339
- 
-\change_unchanged
 File
 \begin_inset space ~
 \end_inset
@@ -42770,15 +42705,151 @@ PDF
 (XeTeX)
 \family default
 .
-
-\change_inserted -712698321 1784653434
  But note again that this is a security risk!
+\end_layout
+
+\end_inset
+
+
+\change_inserted -712698321 1789284461
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1789284488
+\begin_inset Note Greyedout
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1789284597
+With \SpecialChar TeX
+Live older than 2024 and with Mik\SpecialChar TeX
+,
+ 
+\series bold
+minted
+\series default
+ only runs if you install 
+\family sans
+pygments
+\family default
+ yourself and if you enable the insecure  
+\family typewriter
+-shell-escape
+\family default
+ option for the \SpecialChar LaTeX
+ processor.
+ Since this makes your system vulnerable,
+ we 
+\series bold
+do not recommend
+\series default
+ using it!
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1789284805
+If you still want,
+ and are sure about what you are doing,
+ you need to change the converter settings.
+ For example,
+ for the format 
+\family sans
+PDF
+\begin_inset space ~
+\end_inset
+
+(pdflatex)
+\family default
+,
+ go to 
+\family sans
+Tools\SpecialChar menuseparator
+Preferences\SpecialChar ldots
+\SpecialChar menuseparator
+File
+\begin_inset space ~
+\end_inset
+
+Handling\SpecialChar menuseparator
+Converters
+\family default
+.
+ Navigate to the entry 
+\family sans
+LaTeX
+\begin_inset space ~
+\end_inset
+
+(pdflatex) -> PDF
+\begin_inset space ~
+\end_inset
+
+(pdflatex)
+\family default
+ and observe the field 
+\family sans
+Converter
+\family default
+,
+ which holds by default 
+\family typewriter
+pdflatex $$i
+\family default
+.
+ Change this to 
+\family typewriter
+pdflatex $$i -shell-escape
+\family default
+,
+
+\series bold
+ 
+\series default
+hit the 
+\family sans
+Modify
+\family default
+ button and subsequently 
+\family sans
+Apply
+\family default
+ or 
+\family sans
+Save
+\family default
+.
+ The same can be done for the output formats 
+\family sans
+PDF
+\begin_inset space ~
+\end_inset
+
+(LuaTeX)
+\family default
+ and 
+\family sans
+PDF
+\begin_inset space ~
+\end_inset
+
+(XeTeX)
+\family default
+.
+ But note again that this is a 
+\series bold
+security risk!
 \change_unchanged
 
 \end_layout
 
 \end_inset
 
+
+\change_unchanged
 
 \end_layout
 
@@ -42787,17 +42858,60 @@ Right-clicking on a listings inset opens the context menu containing where you c
 \end_layout
 
 \begin_layout Standard
-By default,
+
+\change_deleted -712698321 1789280002
+By default
+\change_inserted -712698321 1789280019
+With 
+\family sans
+Insert\SpecialChar menuseparator
+Program Listing\SpecialChar menuseparator
+Displayed
+\change_unchanged
+
+\family default
+,
  a listing starts a new paragraph in the output.
- The placement option 
+
+\change_inserted -712698321 1789280057
+ With 
+\family sans
+Insert\SpecialChar menuseparator
+Program Listing\SpecialChar menuseparator
+Inline
+\change_unchanged
+
+\family default
+ 
+\change_inserted -712698321 1789280051
+or 
+\change_deleted -712698321 1789280049
+T
+\change_inserted -712698321 1789280051
+t
+\change_unchanged
+he placement option 
 \family sans
 Inline
 \begin_inset space ~
 \end_inset
 
 listing
+\change_inserted -712698321 1789280068
+,
+
+\change_unchanged
+
 \family default
- prints the listing inline like this:
+ 
+\change_deleted -712698321 1789280072
+prints 
+\change_unchanged
+the listing
+\change_inserted -712698321 1789280079
+ is printed
+\change_unchanged
+ inline like this:
  
 \begin_inset listings
 lstparams "language={C++}"
@@ -42811,9 +42925,99 @@ int a=5;
 \end_inset
 
 
+\change_deleted -712698321 1789285134
+
 \begin_inset Newline newline
 \end_inset
 
+
+\change_inserted -712698321 1789285136
+.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1789286380
+With 
+\series bold
+listings
+\series default
+,
+ the program listings by default inherit the font which is used in the listing's surrounding (usually a serif font,
+ as you can see when checking the PDF output of the current manual).
+ Displayed listings by default try to emulate some kind of mono-space typesetting,
+ which looks rather awkward but ensures consecutive code lines are aligned properly (you can disable this with the setting 
+\family typewriter
+columns=fullflexible
+\family default
+).
+ If you want to use a monospaced (a.
+\begin_inset space \thinspace{}
+\end_inset
+
+k.
+\begin_inset space \thinspace{}
+\end_inset
+
+a.
+ typewriter) font instead,
+ following the widespread convention of code typesetting (which 
+\series bold
+minted
+\series default
+ employs by default),
+ you can either set the font for individual listings in their 
+\family sans
+Settings
+\family default
+ dialog,
+ or globally via 
+\family sans
+Document\SpecialChar menuseparator
+Settings\SpecialChar menuseparator
+Listings
+\family default
+ (where all 
+\change_deleted -712698321 1789285795
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1789286108
+global listings settings can be done).
+ The document settings does not provide a nifty GUI for the most important settings as the Listings Settings do.
+ Rather than that,
+ you need to insert listings options directly.
+ In the case of changing font to monospaced,
+ this would be 
+\family typewriter
+basicstyle=
+\backslash
+ttfamily
+\family default
+.
+ The options are documented in the listings manual 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "listings"
+literal "false"
+
+\end_inset
+
+;
+ if you type a question mark 
+\family typewriter
+?
+
+\family default
+ in the options widget,
+ you will also be provided with a list of available options.
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
 The option 
 \family sans
 Float
@@ -43347,7 +43551,23 @@ listings
 \begin_layout Standard
 It is also possible to print lines from a file as listing.
  To do this,
- use the menu 
+ use 
+\change_inserted -712698321 1789281821
+
+\family sans
+Insert\SpecialChar menuseparator
+Program Listing\SpecialChar menuseparator
+External
+\begin_inset space ~
+\end_inset
+
+File
+\family default
+ (or,
+ alternatively,
+ 
+\change_unchanged
+the menu 
 \family sans
 Insert\SpecialChar menuseparator
 File\SpecialChar menuseparator
@@ -43356,8 +43576,12 @@ Child Document
  and choose the type 
 \family sans
 Listings
+\change_deleted -712698321 1789280361
+
 \family default
 .
+\change_unchanged
+
 \begin_inset Foot
 status collapsed
 
@@ -43379,7 +43603,21 @@ nolink "false"
 
 \end_inset
 
- In the child document dialog you can specify the listing parameters in a text box.
+
+\change_inserted -712698321 1789280363
+),
+
+\change_unchanged
+ In the 
+\change_deleted -712698321 1789280386
+child document
+\change_unchanged
+ dialog
+\change_inserted -712698321 1789280392
+ that opens,
+
+\change_unchanged
+ you can specify the listing parameters in a text box.
  To show a list of all available parameters,
  type in a question mark 
 \begin_inset Quotes eld
@@ -43393,8 +43631,18 @@ nolink "false"
 \end_layout
 
 \begin_layout Standard
-To reference child document listings,
- write a label text into the corresponding field of the child document dialog.
+To reference 
+\change_deleted -712698321 1789280402
+child document
+\change_inserted -712698321 1789281836
+external file
+\change_unchanged
+ listings,
+ write a label text into the corresponding field of the 
+\change_deleted -712698321 1789280413
+child document 
+\change_unchanged
+dialog.
  The label can then be referenced using the menu 
 \family sans
 Insert\SpecialChar menuseparator
@@ -43416,8 +43664,16 @@ nolink "false"
 
 \end_inset
 
- is an example for a listing of a file;
- there the lines 10
+ is an example for a
+\change_inserted -712698321 1789281712
+n external
+\change_unchanged
+ listing of a file;
+ 
+\change_deleted -712698321 1789281721
+there 
+\change_unchanged
+the lines 10
 \begin_inset space \thinspace{}
 \end_inset
 
@@ -43559,6 +43815,8 @@ frac{1}{x^{2}}$
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted -712698321 1789285752
 Global listings settings can be set in the 
 \family sans
 Document\SpecialChar menuseparator
@@ -43576,6 +43834,8 @@ Listings
 \end_inset
 
 .
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard

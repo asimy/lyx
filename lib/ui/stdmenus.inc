@@ -410,7 +410,7 @@ Menuset
 		Item "Hyperlink...|k" "href-insert"
 		Item "Footnote|F" "footnote-insert"
 		Item "Marginal Note|M" "marginalnote-insert"
-		Item "Program Listing[[Menu]]" "listing-insert"
+		Submenu "Program Listing[[Menu]]" "insert_listings"
 		Separator
 		EnvironmentSeparators
 		Separator
@@ -563,6 +563,12 @@ Menuset
 
 	Menu "insert_custom"
 		Custom
+	End
+
+	Menu "insert_listings"
+		Item "Displayed[[Listing]]|D" "listing-insert"
+		Item "Inline[[Listing]]|I" "listing-insert inline"
+		Item "External File[[Listing]]...|E" "dialog-show-new-inset include lstinputlisting"
 	End
 
 #

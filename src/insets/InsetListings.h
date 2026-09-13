@@ -46,6 +46,8 @@ public:
 	bool isEnvironment() const override { return !params().isInline(); }
 	///
 	bool needsCProtection(bool const, bool const) const override { return !params().isInline(); }
+	///
+	void setInline(bool const b) { params().setInline(b); }
 private:
 	///
 	bool isLabeled() const override { return true; }

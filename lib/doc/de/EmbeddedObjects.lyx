@@ -42937,7 +42937,7 @@ Programm-Code
 \end_layout
 
 \begin_layout Standard
-Um Programm-Code-Listen einzufügen und zu drucken,
+Um Programm-Code-Listen darzustellen,
  können Sie 
 \family sans
 Einfügen\SpecialChar menuseparator
@@ -42945,7 +42945,7 @@ Pro\SpecialChar softhyphen
 grammlisting
 \family default
  verwenden.
- Die \SpecialChar LaTeX
+ Mithilfe der \SpecialChar LaTeX
 -Pakete 
 \series bold
 listings
@@ -43000,7 +43000,7 @@ minted
 
 \end_inset
 
- können Programm-Code auf vielfältige und flexible Weise in Ihr Dokument einfügen.
+ können Sie Programm-Code mit Syntax-Hervorhebung auf vielfältige und flexible Weise in Ihrem Dokument darstellen.
  Man kann nur eines der Pakete in einem Dokument verwenden.
  Das Paket 
 \series bold
@@ -43017,51 +43017,36 @@ minted
 Programmlistings
 \family default
  festlegen.
- Beachten Sie aber,
- dass 
+ Im Gegensatz zu 
+\series bold
+listings
+\series default
+ verwendet 
 \series bold
 minted
 \series default
- für die Code-Hervorhebung zusätzlich die Python-Bibliothek 
+ für die Code-Hervorhebung ein externes Programm,
+ die Python-Bibliothek 
 \family sans
 pygments
 \family default
- benötigt,
- die aber ab der Version 2024 in \SpecialChar TeX
-Live enthalten ist.
+.
+ Dieses ist aber in einer angepassten Variante ab der Version 2024 in \SpecialChar TeX
+Live enthalten so dass 
+\series bold
+minted
+\series default
+ direkt verwendet werden kann,
+ wenn Sie eine hinreichend neue Version von \SpecialChar TeX
+Live verwenden.
 \end_layout
 
 \begin_layout Standard
-\begin_inset Note Note
-status open
+\begin_inset Note Greyedout
+status collapsed
 
 \begin_layout Plain Layout
-
-\series bold
-Achtung:
-
-\series default
- Es wird nicht empfohlen die Option 
-\family typewriter
--shell-escape
-\family default
- zu verwenden.
- Sie funktioniert,
- ist aber ein großes Sicherheitsproblem.
- Die \SpecialChar LyX
--Entwickler diskutieren,
- wie damit umzugehen ist.
- Diese Notiz kann erst geändert werden,
- bis eine Entscheidung getroffen wurde.
-\end_layout
-
-\begin_layout Plain Layout
-=====
-\end_layout
-
-\begin_layout Plain Layout
-Beachten Sie:
- In \SpecialChar TeX
+In \SpecialChar TeX
 Live-Distributionen vor 2024 und bei Mik\SpecialChar TeX
  läuft 
 \series bold
@@ -43075,8 +43060,13 @@ minted
  für den \SpecialChar LaTeX
 -Prozessor aktiviert ist.
  Da dies ihr System angreifbarer macht,
- raten wir nachdrücklich davon ab.
- Wenn Sie es trotzdem verwenden wollen (und wirklich wissen,
+ 
+\series bold
+raten wir nachdrücklich davon ab!
+\end_layout
+
+\begin_layout Plain Layout
+Wenn Sie es trotzdem verwenden wollen (und wirklich wissen,
  was Sie tun!),
  müssen Sie die Konvertereinstellungen ändern.
  Für das Format 
@@ -43094,7 +43084,7 @@ Datei-Handhanbung\SpecialChar menuseparator
 Konverter
 \family default
 .
- gehen Sie dort auf den Eintrag 
+ Gehen Sie dort auf den Eintrag 
 \family sans
 LaTeX
 \begin_inset space ~
@@ -43111,35 +43101,24 @@ LaTeX
 Konverter
 \family default
 .
- Dort sehen sie den Inhalt
-\begin_inset Newline newline
-\end_inset
-
-
-\series bold
+ Standardmäßig ist dort eingestellt:
+ 
+\family typewriter
 pdflatex $$i
-\series default
-
-\begin_inset Newline newline
-\end_inset
-
-Ändern Sie ihn nun ab zu
-\begin_inset Newline newline
-\end_inset
-
-
-\series bold
+\family default
+.
+ Ändern Sie dies zu 
+\family typewriter
 pdflatex $$i -shell-escape
-\begin_inset Newline newline
-\end_inset
-
-
+\family default
+\series bold
+ 
 \series default
-und drücken Sie den 
+und drücken Sie 
 \family sans
 Ändern
 \family default
--Knopf und anschließend 
+ und anschließend 
 \family sans
 Übernehmen
 \family default
@@ -43166,7 +43145,9 @@ PDF
 \family default
  gemacht werden.
  Nochmals aber:
- Das ist ein Sicherheitsrisiko!
+ Das ist ein 
+\series bold
+Sicherheitsrisiko!
 \end_layout
 
 \end_inset
@@ -43180,8 +43161,21 @@ Ein Rechtsklick auf ein Listing öffnet das Kontextmenü,
 \end_layout
 
 \begin_layout Standard
-Standardmäßig fängt ein Listing mit einem neuen Absatz an.
- Die Platzierungsoption 
+Wenn Sie 
+\family sans
+Einfügen\SpecialChar menuseparator
+Programmlisting\SpecialChar menuseparator
+Abgesetzt
+\family default
+ verwenden,
+ fängt ein Listing mit einem neuen Absatz an.
+ Mit 
+\family sans
+Einfügen\SpecialChar menuseparator
+Programmlisting\SpecialChar menuseparator
+Eingebettet
+\family default
+ oder der Platzierungsoption 
 \family sans
 Eingebettetes
 \begin_inset space ~
@@ -43203,9 +43197,72 @@ int a=5;
 \end_inset
 
 
-\begin_inset Newline newline
+\end_layout
+
+\begin_layout Standard
+Mit 
+\series bold
+listings
+\series default
+ übernehmen die Listings per Voreinstellung die Schriftart,
+ die in der Umgebung des Listings verwendet wird (üblicherweise eine Serifenschrift,
+ wie Sie auch am vorliegenden Handbuch sehen können,
+ wenn Sie die PDF-Ausgabe betrachten).
+ Abgesetzte Listings versuchen per Voreinstellung zusätzlich,
+ eine Art von dicktengleichem Satz zu emulieren,
+ was nicht gut aussieht aber versichert,
+ dass aufeinander folgende Code-Zeilen sinnvoll ausgerichtet sind (Sie können dieses Verhalten über die Einstellung 
+\family typewriter
+columns=fullflexible
+\family default
+ abstellen).
+ Falls Sie statt dessen eine dicktengleiche Schrift (also Schreibmaschine) verwenden wollen,
+ wie es in der Darstellung von Code üblich ist,
+ können Sie entweder die Schrift für einzelne Listings in deren 
+\family sans
+Einstellungen
+\family default
+ anpassen oder dies global für alle über 
+\family sans
+Dokument\SpecialChar menuseparator
+Einstellungen\SpecialChar menuseparator
+Programmlistings
+\family default
+ (wo alle globalen Listings-Einstellungen gemacht werden) tun.
+ Die Dokument-Einstellungen für Listings bieten im Gegensatz zu den Listings-Einstellungen keine elegante GUI für die wichtigsten Einstellungen.
+ Vielmehr müssen Sie direkt Listings-Optionen eingeben.
+ Im Fall,
+ dass Sie dicktengleiche Schrift wünschen,
+ wäre dies 
+\family typewriter
+basicstyle=
+\backslash
+ttfamily
+\family default
+.
+ Die Optionen sind im Handbuch des Pakets 
+\series bold
+listings
+\series default
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "listings"
+literal "false"
+
 \end_inset
 
+ dokumentiert;
+ wenn Sie im Optionen-Feld ein Fragezeichen 
+\family typewriter
+?
+
+\family default
+ eingeben,
+ wird Ihnen aber auch eine Liste mit möglichen Optionen angezeigt.
+\end_layout
+
+\begin_layout Standard
 Die Option 
 \family sans
 Gleitobjekt
@@ -43713,7 +43770,17 @@ listings
 \noindent
 Es ist auch möglich,
  Zeilen einer Datei als Listing zu drucken.
- Das machen Sie mit
+ Das machen Sie mit 
+\family sans
+Einfügen\SpecialChar menuseparator
+Programmlisting\SpecialChar menuseparator
+Externe
+\begin_inset space ~
+\end_inset
+
+Datei
+\family default
+ (oder alternativ
 \family sans
  Einfügen\SpecialChar menuseparator
 Datei\SpecialChar menuseparator
@@ -43735,7 +43802,7 @@ Einbindung
 \family sans
 Listing
 \family default
-.
+
 \begin_inset Foot
 status collapsed
 
@@ -43757,11 +43824,12 @@ nolink "false"
 
 \end_inset
 
- Im Dialogfenster
+).
+ Im erscheinenden Dialogfenster
 \family sans
- Unterdokument
+ 
 \family default
- können Sie die Listing-Parameter unter 
+können Sie die Listing-Parameter unter 
 \family sans
 Weitere
 \begin_inset space ~
@@ -43783,7 +43851,7 @@ Parameter
 \end_layout
 
 \begin_layout Standard
-Um auf ein Unterdokument-Listing verweisen zu können,
+Um auf ein externes Datei-Listing verweisen zu können,
  schreiben Sie einen Text ins Feld 
 \family sans
 Marke
@@ -43805,7 +43873,7 @@ nolink "false"
 
 \end_inset
 
- ist ein Beispiel für ein Unterdokument-Listing,
+ ist ein Beispiel für ein externes Listing einer Datei,
  bei dem die Zeilen 10
 \begin_inset space \thinspace{}
 \end_inset
@@ -43940,26 +44008,6 @@ frac{1}{x^{2}}$
 \end_inset
 
 
-\end_layout
-
-\begin_layout Standard
-\noindent
-Dokumentweite Listing-Eigenschaften können im Dialog 
-\family sans
-Dokument\SpecialChar menuseparator
-Einstellungen\SpecialChar menuseparator
-Listing
-\family default
- festgelegt werden.
- Dort bekommt man durch Eingabe eines Fragezeichens 
-\begin_inset Quotes gld
-\end_inset
-
-?
-\begin_inset Quotes grd
-\end_inset
-
- eine Liste aller möglichen Parameter.
 \end_layout
 
 \begin_layout Standard
