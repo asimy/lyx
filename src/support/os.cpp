@@ -80,6 +80,10 @@ static string const python_call(string const & binary, bool verbose = false)
 
 	int major = convert<int>(sm.str(1));
 	int minor = convert<int>(sm.str(2));
+	// Version stated in configure.ac (AM_PATH_PYTHON), 
+	// CMakeLists.txt (find_package for PythonInterp and Python3),
+	// INSTALL and lib/pyproject.toml (ruff target-version).
+	// Bump all at once.
 	if((major < 3) || (major == 3 && minor < 8))
 		return string();
 
