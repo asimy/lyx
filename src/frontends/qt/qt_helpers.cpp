@@ -317,16 +317,29 @@ void showTarget(string const & target_in, Buffer const & buf)
 		string tmp, tar;
 		tar = split(target, tmp, ' ');
 		string const scriptcmd = subst(lyxrc.citation_search_view, "$${python}", os::python());
-		string const command = scriptcmd + " " + tar;
-		cmd_ret const ret = runCommand(commandPrep(command));
-		if (!ret.valid) {
+		// tar string is controlled by user's biblio & script comes from user prefs.
+		vector<string> argv = splitCommandTokens(commandPrep(scriptcmd));
+		if (argv.empty()) {
+			frontend::Alert::error(_("Could not open file"),
+				_("The lyxpaperview script failed."));
+			return;
+		}
+		string const program = argv.front();
+		argv.erase(argv.begin());
+		argv.push_back(tar);
+
+		Systemcall one;
+		string out;
+		if (one.startscriptArgv(program, argv, &out) != Systemcall::OK) {
 			// Script failed
 			frontend::Alert::error(_("Could not open file"),
 				_("The lyxpaperview script failed."));
 			return;
 		}
-		// lyxpaperview returns a \n-separated list of paths
-		targets = getVectorFromString(rtrim(ret.result, "\n"), "\n");
+		// lyxpaperview returns a \n-separated list of paths. QProcess
+		// returns untranslated bytes, handle CRLF on Windows as well.
+		out = subst(out, "\r\n", "\n");
+		targets = getVectorFromString(rtrim(out, "\n"), "\n");
 		if (targets.empty()) {
 			frontend::Alert::error(_("Could not open file"),
 				bformat(_("No file was found using the pattern `%1$s'."),
