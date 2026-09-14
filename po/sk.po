@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX-2.6\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-08-16 21:06+0200\n"
-"PO-Revision-Date: 2026-08-16 19:27+0000\n"
+"POT-Creation-Date: 2026-09-14 07:56+0200\n"
+"PO-Revision-Date: 2026-09-14 06:04+0000\n"
 "Last-Translator: Kornel Benko <kornel@lyx.org>\n"
 "Language-Team: Slovak <kornel@lyx.org>\n"
 "Language: sk\n"
@@ -1046,6 +1046,14 @@ msgstr ""
 "náhrada sa bude používať '%2$s' bez volieb. To môže viesť k chybám alebo "
 "nežiadúcim zmenám v bibliografie. Pozorne skontrolujte!\n"
 "Navrhuje sa inštalovať neprítomný procesor."
+
+#: src/BufferParams.cpp:4868
+msgid "Requested bibliography command rejected"
+msgstr "Žiadaný procesor pre bibliografiu odmietnutý"
+
+#: src/BufferParams.cpp:4869
+msgid "The bibliography processor command contains prohibited characters."
+msgstr "Procesor pre bibliografiu obsahuje zakázané znaky."
 
 #: src/BufferView.cpp:198
 msgid "No more insets"
@@ -2518,6 +2526,34 @@ msgstr ""
 #: src/LaTeX.cpp:664
 msgid "Running Nomenclature Processor."
 msgstr "Spúšťam generáciu nomenklatúry."
+
+#: src/LaTeX.cpp:951
+msgid "A bibliography or index processor requires your authorization"
+msgstr ""
+"Procesor pre bibliografiu alebo generátor registra požaduje vaše oprávnenie"
+
+#: src/LaTeX.cpp:953
+#, c-format
+msgid ""
+"<p>The following bibliography or index processor has been requested to run "
+"as an external program:</p><center><p>%1$s</p></center><p>Such processors "
+"can execute arbitrary commands on your system, including dangerous ones, if "
+"instructed to do so by a maliciously crafted LyX document.</p>"
+msgstr ""
+"<p>Nasledovný bibliografický procesor alebo generátor registra bol požiadaný "
+"o spustenie ako externý program:</p><center><p>%1$s</p></center><p>Externý "
+"príkaz je schopný spracovať ľubovoľné rozkazy na vašom systéme, vrátane aj "
+"nebezpečné, keď je napr. inštruovaný robiť to zlovoľne vyrobeným lyx "
+"dokumentom.</p>"
+
+#: src/LaTeX.cpp:960
+msgid ""
+"<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
+"trust the origin/sender of the LyX document!</b></p>"
+msgstr ""
+"<p>Chcete aby tento procesor umožňoval spúšťať externé príkazy?</"
+"p><p><b>Povoľte len keď dôverujete pôvodu/odosielateľovi tohto LyX dokumentu!"
+"</b></p>"
 
 #: src/LaTeX.cpp:1178
 msgid "(NOTE: The erroneous command is in the preamble)"
@@ -36994,6 +37030,18 @@ msgstr "Zosivelé|s"
 msgid "Insert New Branch...|I"
 msgstr "Vložiť novú vetvu…|e"
 
+#: lib/ui/stdmenus.inc:569
+msgid "Displayed[[Listing]]|D"
+msgstr "Zobrazený|Z"
+
+#: lib/ui/stdmenus.inc:570
+msgid "Inline[[Listing]]|I"
+msgstr "Vložený|V"
+
+#: lib/ui/stdmenus.inc:571
+msgid "External File[[Listing]]...|E"
+msgstr "Externý…|E"
+
 #: lib/ui/stdmenus.inc:573
 msgid "Cancel Export|P"
 msgstr "Zrušiť export|Z"
@@ -48817,39 +48865,6 @@ msgstr "Japonská kniha (Štandardná trieda pre LuaTeX%2C, vertikálne písanie
 #: lib/examples/Articles:0
 msgid "Japanese Report (Standard Class for LuaTeX%2C vertical Writing)"
 msgstr "Japonský referát (Štandardná trieda pre LuaTeX%2C, vertikálne písanie)"
-
-#~ msgid "Requested bibliography command rejected"
-#~ msgstr "Žiadaný procesor pre bibliografiu odmietnutý"
-
-#~ msgid "The bibliography processor command contains prohibited characters."
-#~ msgstr "Procesor pre bibliografiu obsahuje zakázané znaky."
-
-#~ msgid "A bibliography or index processor requires your authorization"
-#~ msgstr ""
-#~ "Procesor pre bibliografiu alebo generátor registra požaduje vaše "
-#~ "oprávnenie"
-
-#, c-format
-#~ msgid ""
-#~ "<p>The following bibliography or index processor has been requested to "
-#~ "run as an external program:</p><center><p>%1$s</p></center><p>Such "
-#~ "processors can execute arbitrary commands on your system, including "
-#~ "dangerous ones, if instructed to do so by a maliciously crafted LyX "
-#~ "document.</p>"
-#~ msgstr ""
-#~ "<p>Nasledovný bibliografický procesor alebo generátor registra bol "
-#~ "požiadaný o spustenie ako externý program:</p><center><p>%1$s</p></"
-#~ "center><p>Externý príkaz je schopný spracovať ľubovoľné rozkazy na vašom "
-#~ "systéme, vrátane aj nebezpečné, keď je napr. inštruovaný robiť to "
-#~ "zlovoľne vyrobeným lyx dokumentom.</p>"
-
-#~ msgid ""
-#~ "<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
-#~ "trust the origin/sender of the LyX document!</b></p>"
-#~ msgstr ""
-#~ "<p>Chcete aby tento procesor umožňoval spúšťať externé príkazy?</"
-#~ "p><p><b>Povoľte len keď dôverujete pôvodu/odosielateľovi tohto LyX "
-#~ "dokumentu!</b></p>"
 
 #~ msgid "S&econdary:"
 #~ msgstr "S&ekundárna:"
