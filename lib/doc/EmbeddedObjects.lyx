@@ -42448,14 +42448,26 @@ typeset program code you can use the
 \family sans
 Listings
 \family default
- inset that can be inserted via the menu 
+ inset that can be inserted via 
+\change_deleted -712698321 1789378374
+the menu 
+\change_unchanged
+
 \family sans
 Insert\SpecialChar menuseparator
 Program Listing
 \family default
 .
- The \SpecialChar LaTeX
- packages 
+ The
+\change_inserted -712698321 1789372951
+ inset employs either the
+\change_unchanged
+ \SpecialChar LaTeX
+ package
+\change_deleted -712698321 1789372957
+s
+\change_unchanged
+ 
 \series bold
 listings
 \series default
@@ -42482,7 +42494,11 @@ listings
 
 \end_inset
 
- or 
+ 
+\change_inserted -712698321 1789373808
+(this one is default) 
+\change_unchanged
+or 
 \series bold
 minted
 \series default
@@ -42509,7 +42525,22 @@ minted
 
 \end_inset
 
- provide a powerful and flexible way to 
+
+\change_inserted -712698321 1789373043
+.
+ They
+\change_unchanged
+ provide 
+\change_deleted -712698321 1789372993
+a
+\change_inserted -712698321 1789372998
+differently
+\change_unchanged
+ powerful and flexible way
+\change_inserted -712698321 1789373006
+s
+\change_unchanged
+ to 
 \change_deleted -712698321 1789284058
 insert
 \change_inserted -712698321 1789284059
@@ -42523,24 +42554,42 @@ program source code in
 \change_deleted -712698321 1789284062
 to
 \change_unchanged
- your document.
- One can only use one of these packages in a document.
+ your document
+\change_inserted -712698321 1789373086
+,
+ and support a different set of programming languages,
+ respectively
+\change_unchanged
+.
+ 
+\change_inserted -712698321 1789373283
+Since you
+\change_deleted -712698321 1789373284
+One
+\change_unchanged
+ can only use one of these packages in a document
+\change_inserted -712698321 1789373307
+,
+ you need to check which fits your own needs best
+\change_unchanged
+.
 
 \change_inserted -712698321 1784652862
- The package
-\change_unchanged
+ 
+\change_deleted -712698321 1789373782
  
 \series bold
 listings
 \series default
  is used by default.
-
-\change_inserted -712698321 1789284439
- In order to use the more powerful package 
+\change_inserted -712698321 1789378440
+Overall,
+ 
 \series bold
 minted
 \series default
-,
+ is more powerful.
+ In order to use it,
  you need to select it as the syntax highlighting package in the document settings under 
 \family sans
 Listings
@@ -42854,7 +42903,33 @@ security risk!
 \end_layout
 
 \begin_layout Standard
-Right-clicking on a listings inset opens the context menu containing where you can set the listings format.
+Right-clicking on a listings inset opens the context menu
+\change_inserted -712698321 1789373958
+.
+ Clicking on 
+\family sans
+Settings\SpecialChar ldots
+
+\family default
+ (or alternatively on 
+\family sans
+Edit\SpecialChar menuseparator
+Listings Settings\SpecialChar ldots
+
+\family default
+ in the main menu) will open the dialog
+\change_unchanged
+ 
+\change_deleted -712698321 1789373892
+containing 
+\change_unchanged
+where you can 
+\change_deleted -712698321 1789373895
+set
+\change_inserted -712698321 1789373952
+adjust
+\change_unchanged
+ the listings format.
 \end_layout
 
 \begin_layout Standard
@@ -42871,7 +42946,11 @@ Displayed
 
 \family default
 ,
- a listing starts a new paragraph in the output.
+ a listing starts a new paragraph in the output
+\change_inserted -712698321 1789374164
+ and might consist of multiple lines
+\change_unchanged
+.
 
 \change_inserted -712698321 1789280057
  With 
@@ -42925,6 +43004,9 @@ int a=5;
 \end_inset
 
 
+\change_inserted -712698321 1789374249
+ – this is suitable for short,
+ single-line fragments
 \change_deleted -712698321 1789285134
 
 \begin_inset Newline newline
@@ -42937,21 +43019,14 @@ int a=5;
 
 \begin_layout Standard
 
-\change_inserted -712698321 1789286380
-With 
+\change_inserted -712698321 1789376752
+In the PDF output,
+ the two packages behave differently as well.
+ Program listings with 
 \series bold
-listings
+minted
 \series default
-,
- the program listings by default inherit the font which is used in the listing's surrounding (usually a serif font,
- as you can see when checking the PDF output of the current manual).
- Displayed listings by default try to emulate some kind of mono-space typesetting,
- which looks rather awkward but ensures consecutive code lines are aligned properly (you can disable this with the setting 
-\family typewriter
-columns=fullflexible
-\family default
-).
- If you want to use a monospaced (a.
+ by default use a monospaced (a.
 \begin_inset space \thinspace{}
 \end_inset
 
@@ -42960,12 +43035,31 @@ k.
 \end_inset
 
 a.
- typewriter) font instead,
- following the widespread convention of code typesetting (which 
+ typewriter) font,
+ as common in code listings,
+ and colored highlighting.
+ With 
 \series bold
-minted
+listings
 \series default
- employs by default),
+,
+ by contrast,
+ the program listings by default inherit the font which is used in the listing's surrounding (usually a serif font,
+ as you can see when checking the PDF output of the current manual);
+ colored highlighting is not supported.
+ Also,
+ displayed listings with the 
+\series bold
+listings
+\series default
+ package by default try to emulate some kind of mono-space typesetting,
+ which looks rather awkward but ensures consecutive code lines are aligned properly with a non-monospaced font (you can disable this with the setting 
+\family typewriter
+columns=fullflexible
+\family default
+).
+ If you want to use a proper monospaced font instead,
+ which provides proper alignment by design,
  you can either set the font for individual listings in their 
 \family sans
 Settings
@@ -42984,7 +43078,7 @@ Listings
 
 \begin_layout Standard
 
-\change_inserted -712698321 1789286108
+\change_inserted -712698321 1789376805
 global listings settings can be done).
  The document settings does not provide a nifty GUI for the most important settings as the Listings Settings do.
  Rather than that,
@@ -42996,7 +43090,11 @@ basicstyle=
 \backslash
 ttfamily
 \family default
-.
+ (and optionally 
+\family typewriter
+columns=fullflexible
+\family default
+ to maintain proper kerning).
  The options are documented in the listings manual 
 \begin_inset CommandInset citation
 LatexCommand cite
@@ -43023,56 +43121,88 @@ The option
 Float
 \family default
  creates a listings float where you can specify the placement options 
+\change_deleted -712698321 1789377127
+
 \begin_inset Quotes eld
 \end_inset
 
+
+\change_unchanged
 
 \family sans
 h
+\change_deleted -712698321 1789377128
+
 \family default
 
 \begin_inset Quotes erd
 \end_inset
 
+
+\change_unchanged
 ,
  
+\change_deleted -712698321 1789377129
+
 \begin_inset Quotes eld
 \end_inset
 
+
+\change_unchanged
 
 \family sans
 t
+\change_deleted -712698321 1789377131
+
 \family default
 
 \begin_inset Quotes erd
 \end_inset
 
+
+\change_unchanged
 ,
  
+\change_deleted -712698321 1789377132
+
 \begin_inset Quotes eld
 \end_inset
 
+
+\change_unchanged
 
 \family sans
 b
+\change_deleted -712698321 1789377133
+
 \family default
 
 \begin_inset Quotes erd
 \end_inset
 
+
+\change_unchanged
 ,
  and 
+\change_deleted -712698321 1789377133
+
 \begin_inset Quotes eld
 \end_inset
 
 
+\change_unchanged
+
 \family sans
 p
+\change_deleted -712698321 1789377134
+
 \family default
 
 \begin_inset Quotes erd
 \end_inset
 
+
+\change_unchanged
  corresponding to the float placement options described in section
 \begin_inset space ~
 \end_inset
@@ -43096,26 +43226,46 @@ g.
 \end_inset
 
 
+\change_deleted -712698321 1789377169
+
 \begin_inset Quotes eld
 \end_inset
 
 
+\change_unchanged
+
 \family sans
 htbp
+\change_deleted -712698321 1789377172
+
 \family default
 
 \begin_inset Quotes erd
 \end_inset
 
+
+\change_unchanged
 .
  The option 
+\change_deleted -712698321 1789377155
+
 \begin_inset Quotes eld
 \end_inset
 
+
+\change_unchanged
+
+\family sans
 h
+\change_deleted -712698321 1789377156
+
+\family default
+
 \begin_inset Quotes erd
 \end_inset
 
+
+\change_unchanged
  has sometimes no effect,
  but you don't need to use the 
 \family sans
@@ -43125,13 +43275,33 @@ Float
 \end_layout
 
 \begin_layout Standard
-You can add captions to listings that are not inline with the menu 
+You can add captions to
+\change_inserted -712698321 1789377257
+ displayed
+\change_unchanged
+ listings 
+\change_deleted -712698321 1789377429
+that are not inline with the menu
+\change_inserted -712698321 1789377430
+via
+\change_unchanged
+ 
 \family sans
 Insert\SpecialChar menuseparator
 Caption
 \family default
 .
- Listings can be referenced like floats:
+ Listings 
+\change_deleted -712698321 1789377295
+can
+\change_inserted -712698321 1789377295
+may
+\change_unchanged
+ be referenced
+\change_deleted -712698321 1789377453
+ like floats
+\change_unchanged
+:
  Listing
 \begin_inset space ~
 \end_inset
@@ -43145,22 +43315,58 @@ nolink "false"
 \end_inset
 
 .
- A list of listings which contains all listings with captions can be created via the menu 
+ A list of listings which contains all listings with captions 
+\change_deleted -712698321 1789377308
+can
+\change_inserted -712698321 1789377309
+might
+\change_unchanged
+ be created via 
+\change_deleted -712698321 1789377571
+the menu 
+\change_unchanged
+
 \family sans
 Insert\SpecialChar menuseparator
 List
+\change_deleted -712698321 1789377631
+
 \begin_inset space ~
 \end_inset
 
+
+\change_inserted -712698321 1789377632
+\SpecialChar breakableslash
+
+\change_deleted -712698321 1789377631
 /
 \begin_inset space ~
 \end_inset
 
-TOC\SpecialChar menuseparator
+TOC
+\change_inserted -712698321 1789377628
+Contents\SpecialChar breakableslash
+References
+\change_unchanged
+\SpecialChar menuseparator
 List of Listings
 \family default
 .
- The list entries are the listing caption and the listing number.
+ The list entries 
+\change_deleted -712698321 1789377647
+are
+\change_inserted -712698321 1789377648
+hold
+\change_unchanged
+ the listing 
+\change_inserted -712698321 1789377656
+number and 
+\change_unchanged
+caption
+\change_deleted -712698321 1789377659
+ and the listing number
+\change_unchanged
+.
 \end_layout
 
 \begin_layout Standard
@@ -43218,7 +43424,25 @@ The
 \series bold
 listings
 \series default
- package places captions before the listing by default.
+ package 
+\change_inserted -712698321 1789377825
+by default 
+\change_deleted -712698321 1789377838
+places
+\change_inserted -712698321 1789377839
+prints
+\change_unchanged
+ captions 
+\change_deleted -712698321 1789377845
+before
+\change_inserted -712698321 1789377851
+on top of
+\change_unchanged
+ the listing
+\change_deleted -712698321 1789377830
+ by default
+\change_unchanged
+.
 \begin_inset Newline newline
 \end_inset
 
@@ -43226,16 +43450,71 @@ The
 \series bold
 minted
 \series default
- package places them after the listing by default if it is floating.
+ package
+\change_inserted -712698321 1789377862
+,
+ by contrast,
+
+\change_unchanged
+ places them 
+\change_deleted -712698321 1789377869
+after the listing
+\change_inserted -712698321 1789377871
+at the bottom
+\change_unchanged
+ by default if 
+\change_inserted -712698321 1789377878
+the listing
+\change_deleted -712698321 1789377879
+it
+\change_unchanged
+ is floating.
  If it is not floating,
- caption will be typeset before the listing if it is inserted to its first line,
- otherwise it will be typeset after the listing.
- If you want to force the placement in every case before the listing,
- you have to add the following lines as last thing to the preamble:
+ caption will be typeset 
+\change_deleted -712698321 1789377888
+before
+\change_inserted -712698321 1789377889
+on top
+\change_unchanged
+ 
+\change_deleted -712698321 1789377897
+the listing 
+\change_unchanged
+if it is inserted to its first line,
+ otherwise it will be typeset 
+\change_deleted -712698321 1789377908
+after the listing
+\change_inserted -712698321 1789377910
+at the bottom
+\change_unchanged
+.
+ If you want to force t
+\change_deleted -712698321 1789377924
+he
+\change_inserted -712698321 1789377925
+op-
+\change_deleted -712698321 1789377927
+ 
+\change_unchanged
+placement in every case
+\change_deleted -712698321 1789377932
+ before the listing
+\change_unchanged
+,
+ 
+\change_deleted -712698321 1789377935
+you have to 
+\change_unchanged
+add the following 
+\change_deleted -712698321 1789377942
+lines as last thing 
+\change_unchanged
+to the preamble:
 \begin_inset Newline newline
 \end_inset
 
 
+\family typewriter
 \series bold
 
 \backslash
@@ -43267,6 +43546,7 @@ usepackage{float}}{}
 
 \backslash
 floatstyle{plaintop}
+\family default
 \series default
 
 \begin_inset Note Note
@@ -43278,7 +43558,13 @@ The package
 float
 \series default
  will be loaded automatically by \SpecialChar LyX
- when you use special document-wide float placement settings.
+ 
+\change_deleted -712698321 1789377955
+when
+\change_inserted -712698321 1789377955
+if
+\change_unchanged
+ you use special document-wide float placement settings.
  To avoid that it is loaded twice the command 
 \series bold
 
@@ -43299,8 +43585,24 @@ float
 \end_layout
 
 \begin_layout Standard
-When you have set a programming language in the listings dialog,
- the keywords of this language will be recognized and specially typeset in the output.
+
+\change_deleted -712698321 1789377742
+When
+\change_inserted -712698321 1789377742
+If
+\change_unchanged
+ you have se
+\change_inserted -712698321 1789377748
+lecte
+\change_unchanged
+t a programming language in the listings dialog,
+ the keywords of this language will be recognized and 
+\change_deleted -712698321 1789377724
+specially typeset
+\change_inserted -712698321 1789377727
+highlighted
+\change_unchanged
+ in the output.
  In the example listings the Python keyword 
 \begin_inset Quotes eld
 \end_inset
@@ -43361,13 +43663,43 @@ Line
 
 numbering
 \family default
- of the listings dialog you can specify the line numbering style.
- You can insert a number to specify which lines are numbered in the field 
+ of the listings dialog
+\change_inserted -712698321 1789377989
+,
+
+\change_unchanged
+ you can specify the line numbering style.
+ 
+\change_inserted -712698321 1789378013
+iIn the field 
 \family sans
 Step
 \family default
+ 
+\change_deleted -712698321 1789378013
+Y
+\change_inserted -712698321 1789378014
+y
+\change_unchanged
+ou can insert a number to specify which lines are numbered
+\change_deleted -712698321 1789378017
+ in the field 
+\family sans
+Step
+\change_unchanged
+
+\family default
 .
- When you insert e.
+ 
+\change_deleted -712698321 1789378021
+When
+\change_inserted -712698321 1789378031
+For instance,
+ if
+\change_unchanged
+ you insert 
+\change_deleted -712698321 1789378034
+e.
 \begin_inset space \thinspace{}
 \end_inset
 
@@ -43375,6 +43707,8 @@ g.
 \begin_inset space \space{}
 \end_inset
 
+
+\change_unchanged
 
 \begin_inset Quotes eld
 \end_inset
@@ -43384,12 +43718,28 @@ g.
 \end_inset
 
 ,
- only every 3rd line will be numbered.
+ 
+\change_deleted -712698321 1789378038
+only 
+\change_unchanged
+every 3rd line will be numbered.
 \end_layout
 
 \begin_layout Standard
-You can furthermore specify a range of lines;
- only these will then appear in the output.
+You 
+\change_deleted -712698321 1789378050
+can
+\change_inserted -712698321 1789378050
+might
+\change_unchanged
+ furthermore specify a range of lines
+\change_inserted -712698321 1789378067
+ to which the output is to be restricted
+\change_deleted -712698321 1789378071
+;
+ only these will then appear in the output
+\change_unchanged
+.
  The option 
 \family sans
 Extended character table
@@ -43398,7 +43748,19 @@ Extended character table
 \series bold
 listings
 \series default
- package and should be used when you use national characters like the German umlauts in the listing.
+ package and should be used 
+\change_deleted -712698321 1789378085
+when
+\change_inserted -712698321 1789378085
+if
+\change_unchanged
+ you use 
+\change_deleted -712698321 1789378091
+national
+\change_inserted -712698321 1789378093
+non-ASCII
+\change_unchanged
+ characters like the German umlauts in the listing.
 \begin_inset Newline newline
 \end_inset
 
@@ -43506,7 +43868,13 @@ pass
 \end_layout
 
 \begin_layout Standard
-When you have tabulators in your listing,
+
+\change_deleted -712698321 1789378115
+When
+\change_inserted -712698321 1789378115
+If
+\change_unchanged
+ you have tabulators in your listing,
  you can specify the number of characters that are spanned by a tabulator in the field 
 \family sans
 Tabulator
@@ -43620,13 +43988,25 @@ child document
  you can specify the listing parameters in a text box.
  To show a list of all available parameters,
  type in a question mark 
+\change_deleted -712698321 1789378145
+
 \begin_inset Quotes eld
 \end_inset
 
+
+\change_unchanged
+
+\family typewriter
 ?
+\change_deleted -712698321 1789378146
+
+\family default
+
 \begin_inset Quotes erd
 \end_inset
 
+
+\change_unchanged
  in the text box.
 \end_layout
 
@@ -43643,7 +44023,35 @@ external file
 child document 
 \change_unchanged
 dialog.
- The label can then be referenced using the menu 
+ Th
+\change_inserted -712698321 1789378182
+is
+\change_deleted -712698321 1789378182
+e
+\change_unchanged
+ label 
+\change_deleted -712698321 1789378187
+can
+\change_inserted -712698321 1789378188
+might
+\change_unchanged
+ 
+\change_deleted -712698321 1789378189
+then
+\change_unchanged
+ be 
+\change_deleted -712698321 1789378192
+referenced
+\change_inserted -712698321 1789378197
+referreed to
+\change_unchanged
+ 
+\change_inserted -712698321 1789378199
+via
+\change_deleted -712698321 1789378202
+using the menu
+\change_unchanged
+ 
 \family sans
 Insert\SpecialChar menuseparator
 Cross-Reference
@@ -43664,7 +44072,13 @@ nolink "false"
 
 \end_inset
 
- is an example for a
+ is an example 
+\change_deleted -712698321 1789378209
+for
+\change_inserted -712698321 1789378209
+of
+\change_unchanged
+ a
 \change_inserted -712698321 1789281712
 n external
 \change_unchanged
@@ -43674,6 +44088,8 @@ n external
 there 
 \change_unchanged
 the lines 10
+\change_deleted -712698321 1789378214
+
 \begin_inset space \thinspace{}
 \end_inset
 
@@ -43681,6 +44097,10 @@ the lines 10
 \begin_inset space \thinspace{}
 \end_inset
 
+
+\change_inserted -712698321 1789378214
+–
+\change_unchanged
 15 of this \SpecialChar LyX
  file are listed.
 \end_layout
@@ -43705,7 +44125,25 @@ literal "true"
 \end_layout
 
 \begin_layout Standard
-Inserting a formula into a listing can be done the following way:
+Inserting a formula into a listing 
+\change_deleted -712698321 1789378224
+can
+\change_inserted -712698321 1789378225
+might
+\change_unchanged
+ be done 
+\change_deleted -712698321 1789378230
+the
+\change_inserted -712698321 1789378231
+as
+\change_unchanged
+ follow
+\change_inserted -712698321 1789378235
+s
+\change_deleted -712698321 1789378233
+ing way
+\change_unchanged
+:
 \end_layout
 
 \begin_layout Enumerate
@@ -43744,18 +44182,40 @@ arg   "copy"
 
 \begin_layout Enumerate
 In the listing write 
+\change_deleted -712698321 1789378245
+
 \begin_inset Quotes eld
 \end_inset
 
 
+\change_unchanged
+
 \family sans
 $$
+\change_deleted -712698321 1789378246
+
 \family default
 
 \begin_inset Quotes erd
 \end_inset
 
- and copy from the clipboard between the dollar-signs (shortcut 
+
+\change_unchanged
+ and 
+\change_deleted -712698321 1789378275
+copy
+\change_inserted -712698321 1789378276
+paste
+\change_unchanged
+ 
+\change_deleted -712698321 1789378282
+from 
+\change_unchanged
+the clipboard
+\change_inserted -712698321 1789378286
+ content
+\change_unchanged
+ between the dollar-signs (shortcut 
 \begin_inset Info
 type  "shortcut"
 arg   "paste"
@@ -43848,7 +44308,13 @@ listings
 minted
 \series default
  packages,
- we refer to their documentation 
+ 
+\change_deleted -712698321 1789378340
+we
+\change_inserted -712698321 1789378341
+please
+\change_unchanged
+ refer to their documentation 
 \begin_inset CommandInset citation
 LatexCommand cite
 key "listings,minted"

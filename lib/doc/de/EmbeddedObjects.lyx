@@ -42945,8 +42945,8 @@ Pro\SpecialChar softhyphen
 grammlisting
 \family default
  verwenden.
- Mithilfe der \SpecialChar LaTeX
--Pakete 
+ Die Programmlisting-Einfügung verwendet entweder das \SpecialChar LaTeX
+-Paket 
 \series bold
 listings
 \series default
@@ -42973,7 +42973,7 @@ listings
 
 \end_inset
 
- und 
+ (das ist die Voreinstellung) oder 
 \series bold
 minted
 \series default
@@ -43000,13 +43000,13 @@ minted
 
 \end_inset
 
- können Sie Programm-Code mit Syntax-Hervorhebung auf vielfältige und flexible Weise in Ihrem Dokument darstellen.
- Man kann nur eines der Pakete in einem Dokument verwenden.
- Das Paket 
-\series bold
-listings
-\series default
- ist voreingestellt.
+.
+ Die beiden Pakete bieten unterschiedlich vielfältige und flexible Möglichkeiten,
+ Programm-Code mit Syntax-Hervorhebung in einem Dokument darzustellen,
+ und sie unterstützen eine unterschiedliche Auswahl von Programmiersprachen.
+ Da man nur eines der Pakete in einem Dokument verwenden kann,
+ müssen Sie klären,
+ welches Ihre Bedürfnisse am Besten bedient.
  Um das mächtigere 
 \series bold
 minted
@@ -43156,8 +43156,21 @@ Sicherheitsrisiko!
 \end_layout
 
 \begin_layout Standard
-Ein Rechtsklick auf ein Listing öffnet das Kontextmenü,
- in dem Sie das Ausgabeformat der Programm-Code-Liste festlegen.
+Ein Rechtsklick auf ein Listing öffnet das Kontextmenü.
+ Wenn Sie auf 
+\family sans
+Einstellungen\SpecialChar ldots
+
+\family default
+ (oder alternativ auf 
+\family sans
+Bearbeiten\SpecialChar menuseparator
+Listing-Einstellungen\SpecialChar ldots
+
+\family default
+ im Hauptmenü) klicken,
+ öffnet sich ein Dislogfenster,
+ in dem Sie das Format des Programmlistings anpassen können.
 \end_layout
 
 \begin_layout Standard
@@ -43168,7 +43181,7 @@ Programmlisting\SpecialChar menuseparator
 Abgesetzt
 \family default
  verwenden,
- fängt ein Listing mit einem neuen Absatz an.
+ fängt ein Listing mit einem neuen Absatz an und kann mehrere Zeilen enthalten.
  Mit 
 \family sans
 Einfügen\SpecialChar menuseparator
@@ -43196,28 +43209,54 @@ int a=5;
 
 \end_inset
 
-
+ – das eignet sich für kurze,
+ einzeilige Fragmente.
 \end_layout
 
 \begin_layout Standard
-Mit 
+Auch in der PDF-Ausgabe unterscheiden sich die beiden Pakete.
+ Programmlistings mit 
+\series bold
+minted
+\series default
+ verwenden per Voreinstellung eine dicktengleiche Schrift (d.
+\begin_inset space \thinspace{}
+\end_inset
+
+h.,
+ 
+\begin_inset Quotes gls
+\end_inset
+
+Schreibmaschinenschrift
+\begin_inset Quotes grs
+\end_inset
+
+) und bieten farbige Hervorhebung.
+ Mit 
 \series bold
 listings
 \series default
- übernehmen die Listings per Voreinstellung die Schriftart,
+ dagegen übernehmen die Listings per Voreinstellung die Schriftart,
  die in der Umgebung des Listings verwendet wird (üblicherweise eine Serifenschrift,
  wie Sie auch am vorliegenden Handbuch sehen können,
- wenn Sie die PDF-Ausgabe betrachten).
- Abgesetzte Listings versuchen per Voreinstellung zusätzlich,
+ wenn Sie die PDF-Ausgabe betrachten);
+ farbige Hervorhebung wird nicht unterstützt.
+ Abgesetzte Listings versuchen im Fall des Pakets 
+\series bold
+listings
+\series default
+ weiterhin per Voreinstellung,
  eine Art von dicktengleichem Satz zu emulieren,
  was nicht gut aussieht aber versichert,
- dass aufeinander folgende Code-Zeilen sinnvoll ausgerichtet sind (Sie können dieses Verhalten über die Einstellung 
+ dass aufeinander folgende Code-Zeilen auch mit nicht-dicktengleicher Schrift sinnvoll ausgerichtet sind (Sie können dieses Verhalten über die Einstellung 
 \family typewriter
 columns=fullflexible
 \family default
  abstellen).
- Falls Sie statt dessen eine dicktengleiche Schrift (also Schreibmaschine) verwenden wollen,
- wie es in der Darstellung von Code üblich ist,
+ Falls Sie statt dessen eine echte dicktengleiche Schrift verwenden wollen,
+ die so gestaltet ist,
+ dass die Zeilen gut ausgerichtet sind,
  können Sie entweder die Schrift für einzelne Listings in deren 
 \family sans
 Einstellungen
@@ -43239,7 +43278,13 @@ basicstyle=
 \backslash
 ttfamily
 \family default
-.
+ (und optional,
+ um das Kerning der Schrift nicht zu zerstören,
+ 
+\family typewriter
+columns=fullflexible
+\family default
+).
  Die Optionen sind im Handbuch des Pakets 
 \series bold
 listings
@@ -43311,40 +43356,28 @@ nolink "false"
 
 B.
  
-\begin_inset Quotes gld
-\end_inset
-
-
 \family sans
 htbp
 \family default
-
-\begin_inset Quotes grd
-\end_inset
-
 .
  Die Option 
-\begin_inset Quotes gld
-\end_inset
-
+\family sans
 h
-\begin_inset Quotes grd
-\end_inset
-
+\family default
  hat manchmal keinen Effekt,
  aber sie muss nicht verwendet werden,
  da auch nicht gleitende Listen Beschriftungen haben und referenziert werden können.
 \end_layout
 
 \begin_layout Standard
-Mit dem Menü 
+Über 
 \family sans
 Einfügen\SpecialChar menuseparator
 Legende
 \family default
- kann man für das Listing eine Beschriftung hinzufügen.
+ kann man für abgesetzte Listings eine Beschriftung hinzufügen.
  Man kann Listings mit Marken versehen,
- um auf sie wie auf andere Gleitobjekte zu verweisen:
+ um auf sie zu verweisen:
  Listing
 \begin_inset space ~
 \end_inset
@@ -43361,19 +43394,13 @@ nolink "false"
  Mit dem Menü 
 \family sans
 Einfügen\SpecialChar menuseparator
-Liste
-\begin_inset space ~
-\end_inset
-
-/
-\begin_inset space ~
-\end_inset
-
-Inhaltsverzeichnis\SpecialChar menuseparator
-Listings Verzeichnis
+Verzeichnis\SpecialChar menuseparator
+Listings-Verzeichnis
 \family default
- kann ein Verzeichnis aller Listings eingefügt werden.
- Die Verzeichniseinträge sind die Nummer des Listings und dessen Beschriftung.
+ kann ein Verzeichnis aller Listings,
+ die Legenden haben,
+ eingefügt werden.
+ Die Verzeichniseinträge enthalten die Nummer des Listings und dessen Beschriftung.
 \end_layout
 
 \begin_layout Standard
@@ -43515,7 +43542,7 @@ float
 
 \begin_layout Standard
 Wenn Sie eine Programmiersprache gewählt haben,
- werden die Schlüsselworte der Sprache erkannt und besonders gedruckt,
+ werden die Schlüsselworte der Sprache erkannt und hervorgehoben,
  wie 
 \emph on
 #
