@@ -42903,6 +42903,55 @@ security risk!
 \end_layout
 
 \begin_layout Standard
+
+\change_inserted -712698321 1789380847
+With 
+\family sans
+Insert\SpecialChar menuseparator
+Program Listing\SpecialChar menuseparator
+Displayed
+\family default
+,
+ a listing starts a new paragraph in the output and might consist of multiple lines.
+ With 
+\family sans
+Insert\SpecialChar menuseparator
+Program Listing\SpecialChar menuseparator
+Inline
+\family default
+ (or the Listings setting 
+\family sans
+Inline
+\begin_inset space ~
+\end_inset
+
+listing
+\family default
+)
+\family sans
+,
+
+\family default
+ the listing is printed inline like this:
+ 
+\begin_inset listings
+lstparams "language={C++}"
+inline true
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1789380767
+int a=5;
+\end_layout
+
+\end_inset
+
+ – this is suitable for short,
+ single-line fragments.
+\end_layout
+
+\begin_layout Standard
 Right-clicking on a listings inset opens the context menu
 \change_inserted -712698321 1789373958
 .
@@ -42934,63 +42983,18 @@ adjust
 
 \begin_layout Standard
 
-\change_deleted -712698321 1789280002
-By default
-\change_inserted -712698321 1789280019
-With 
-\family sans
-Insert\SpecialChar menuseparator
-Program Listing\SpecialChar menuseparator
-Displayed
-\change_unchanged
-
-\family default
-,
- a listing starts a new paragraph in the output
-\change_inserted -712698321 1789374164
- and might consist of multiple lines
-\change_unchanged
-.
-
-\change_inserted -712698321 1789280057
- With 
-\family sans
-Insert\SpecialChar menuseparator
-Program Listing\SpecialChar menuseparator
-Inline
-\change_unchanged
-
-\family default
- 
-\change_inserted -712698321 1789280051
-or 
-\change_deleted -712698321 1789280049
-T
-\change_inserted -712698321 1789280051
-t
-\change_unchanged
-he placement option 
+\change_deleted -712698321 1789380762
+By default,
+ a listing starts a new paragraph in the output.
+ The placement option 
 \family sans
 Inline
 \begin_inset space ~
 \end_inset
 
 listing
-\change_inserted -712698321 1789280068
-,
-
-\change_unchanged
-
 \family default
- 
-\change_deleted -712698321 1789280072
-prints 
-\change_unchanged
-the listing
-\change_inserted -712698321 1789280079
- is printed
-\change_unchanged
- inline like this:
+ prints the listing inline like this:
  
 \begin_inset listings
 lstparams "language={C++}"
@@ -43004,17 +43008,12 @@ int a=5;
 \end_inset
 
 
-\change_inserted -712698321 1789374249
- – this is suitable for short,
- single-line fragments
-\change_deleted -712698321 1789285134
-
 \begin_inset Newline newline
 \end_inset
 
 
 \change_inserted -712698321 1789285136
-.
+
 \end_layout
 
 \begin_layout Standard
@@ -43419,14 +43418,21 @@ status open
 \series bold
 Note:
  
+\change_inserted -712698321 1789380734
+
 \series default
-The 
+By default,
+ 
+\change_deleted -712698321 1789380730
+T
+\change_inserted -712698321 1789380732
+t
+\change_unchanged
+he 
 \series bold
 listings
 \series default
  package 
-\change_inserted -712698321 1789377825
-by default 
 \change_deleted -712698321 1789377838
 places
 \change_inserted -712698321 1789377839
@@ -43671,7 +43677,7 @@ numbering
  you can specify the line numbering style.
  
 \change_inserted -712698321 1789378013
-iIn the field 
+In the field 
 \family sans
 Step
 \family default
@@ -43723,6 +43729,37 @@ g.
 only 
 \change_unchanged
 every 3rd line will be numbered.
+\change_inserted -712698321 1789380558
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1789380558
+\begin_inset Note Greyedout
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1789380572
+
+\series bold
+Note:
+
+\series default
+ Due to a bug in the 
+\series bold
+listings
+\series default
+ package the line numbering is shifted by a line by every previous listing.
+ That's the reason why the lines 2 and 5 are numbered in the listing below rather than the lines 3 and 6.
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -43887,6 +43924,8 @@ size
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted -712698321 1789380538
 \begin_inset Note Greyedout
 status open
 
@@ -43906,6 +43945,8 @@ listings
 
 \end_inset
 
+
+\change_unchanged
 
 \end_layout
 

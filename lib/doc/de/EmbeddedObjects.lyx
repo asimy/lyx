@@ -43156,6 +43156,47 @@ Sicherheitsrisiko!
 \end_layout
 
 \begin_layout Standard
+Wenn Sie 
+\family sans
+Einfügen\SpecialChar menuseparator
+Programmlisting\SpecialChar menuseparator
+Abgesetzt
+\family default
+ verwenden,
+ fängt ein Listing mit einem neuen Absatz an und kann mehrere Zeilen enthalten.
+ Mit 
+\family sans
+Einfügen\SpecialChar menuseparator
+Programmlisting\SpecialChar menuseparator
+Eingebettet
+\family default
+ (oder der Listings-Einstellung 
+\family sans
+Eingebettetes
+\begin_inset space ~
+\end_inset
+
+Listing
+\family default
+) wird das Listing direkt in der Zeile gedruckt,
+ wie hier:
+ 
+\begin_inset listings
+lstparams "language={C++}"
+inline true
+status open
+
+\begin_layout Plain Layout
+int a=5;
+\end_layout
+
+\end_inset
+
+ – das eignet sich für kurze,
+ einzeilige Fragmente.
+\end_layout
+
+\begin_layout Standard
 Ein Rechtsklick auf ein Listing öffnet das Kontextmenü.
  Wenn Sie auf 
 \family sans
@@ -43171,46 +43212,6 @@ Listing-Einstellungen\SpecialChar ldots
  im Hauptmenü) klicken,
  öffnet sich ein Dislogfenster,
  in dem Sie das Format des Programmlistings anpassen können.
-\end_layout
-
-\begin_layout Standard
-Wenn Sie 
-\family sans
-Einfügen\SpecialChar menuseparator
-Programmlisting\SpecialChar menuseparator
-Abgesetzt
-\family default
- verwenden,
- fängt ein Listing mit einem neuen Absatz an und kann mehrere Zeilen enthalten.
- Mit 
-\family sans
-Einfügen\SpecialChar menuseparator
-Programmlisting\SpecialChar menuseparator
-Eingebettet
-\family default
- oder der Platzierungsoption 
-\family sans
-Eingebettetes
-\begin_inset space ~
-\end_inset
-
-Listing
-\family default
- druckt das Listing in der Zeile wie hier:
- 
-\begin_inset listings
-lstparams "language={C++}"
-inline true
-status open
-
-\begin_layout Plain Layout
-int a=5;
-\end_layout
-
-\end_inset
-
- – das eignet sich für kurze,
- einzeilige Fragmente.
 \end_layout
 
 \begin_layout Standard
@@ -43628,6 +43629,33 @@ Schriftgröße
 \end_layout
 
 \begin_layout Standard
+\noindent
+\begin_inset Note Greyedout
+status open
+
+\begin_layout Plain Layout
+
+\series bold
+Bemerkung:
+
+\series default
+ Wegen eines Fehlers im 
+\series bold
+listings
+\series default
+-Paket wird die Zeilennummerierung um eine Zeile durch vorhergehende Listen verschoben.
+ Das ist der Grund,
+ warum die Zeilen 2 und 5,
+ und nicht 3 und 6,
+ im folgenden Listing nummeriert werden.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 Im Abschnitt 
 \family sans
 Bereich
@@ -43692,15 +43720,7 @@ Leerzeichen als Symbol
 \begin_inset Quotes grd
 \end_inset
 
- und Bereich Zeilen 3
-\begin_inset space \thinspace{}
-\end_inset
-
--
-\begin_inset space \thinspace{}
-\end_inset
-
-8:
+ und Bereich Zeilen 3–8:
 \end_layout
 
 \begin_layout Standard
@@ -43759,31 +43779,6 @@ Tabulatorgröße
 \family default
  die Anzahl der Zeichen festlegen,
  die ein Tabulator überspannen soll.
-\end_layout
-
-\begin_layout Standard
-\noindent
-\begin_inset Note Greyedout
-status open
-
-\begin_layout Plain Layout
-
-\series bold
-Bemerkung:
-
-\series default
- Wegen eines Fehlers im 
-\series bold
-listings
-\series default
--Paket wird die Zeilennummerierung um eine Zeile durch vorhergehende Listen verschoben.
- Das ist der Grund,
- warum die Zeilen 2 und 5 und nicht 3 und 6 in obigem Listing nummeriert werden.
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \begin_layout Standard
