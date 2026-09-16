@@ -879,10 +879,12 @@ bool isProcessorGated(string const & command)
 {
 	string prog;
 	split(command, prog, ' ');         // first whitespace token only
-	prog = onlyFileName(prog);         // strip any directory part
-	if (prog.empty())
+	string const name = onlyFileName(prog);   // table key
+	if (name.empty())
 		return true;
 
+	// Cache per configured command, not per program name: 
+	// two binaries of the same name can live at different paths.
 	static map<string, bool> cache;
 	map<string, bool>::const_iterator const it = cache.find(prog);
 	if (it != cache.end())
@@ -890,7 +892,7 @@ bool isProcessorGated(string const & command)
 
 	bool gated = true;                 // fail-safe default
 	for (RequiredProcessor const & p : required_processors) {
-		if (prog != p.prog)
+		if (name != p.prog)
 			continue;
 		if (p.safe) {              // non-interpreter: never gate, no probe
 			gated = false;
@@ -908,9 +910,14 @@ bool isProcessorGated(string const & command)
 		FileName const probe_dir = createLyXTmpDir(FileName());
 		if (!probe_dir.empty()) {
 			FileName const saved = FileName::getcwd();
+			// Keep bare name if used (runs via PATH),
+			// make absolute if directory was used - chdir is below
+			string const probe_prog = (prog == name) ? prog
+				: makeAbsPath(prog, saved.absFileName()).absFileName();
 			probe_dir.chdir();
 			Systemcall one;
-			probe_ret = one.startscriptArgv(prog, { p.version_arg },
+			probe_ret = one.startscriptArgv(probe_prog,
+							{ p.version_arg },
 							&probe_out);
 			saved.chdir();
 			probe_dir.destroyDirectory();
