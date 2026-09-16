@@ -281,16 +281,6 @@ def legacy_latex_file(latex_file, fg_color, bg_color):
         if bg_color != "transparent":
             tmp.write(b"""
 \\ifdefined\\AddToHook
-  \\AddToHook{env/preview/before}{\\leavevmode\\begingroup\\special{ps::clippath fill}}
-  \\AddToHook{env/preview/after}{\\endgroup}
-\\else
-  \\g@addto@macro\\preview{\\leavevmode\\begingroup\\special{ps::clippath fill}}
-  \\g@addto@macro\\endpreview{\\endgroup}
-\\fi
-""")
-        else:
-            tmp.write(b"""
-\\ifdefined\\AddToHook
   \\AddToHook{env/preview/before}{\\leavevmode\\begingroup\\color{lyxbg}\\special{background \\current@color}\\special{ps::clippath fill}}
   \\AddToHook{env/preview/after}{\\endgroup}
 \\else
