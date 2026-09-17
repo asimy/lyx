@@ -1,6 +1,6 @@
 -*- text -*-
 
-This file describes what has been done in the preparation of LyX 2.5.3.
+This file describes what has been done in the preparation of LyX 2.5.4.
 All comments are welcome.
 
 We try to group things by topic and in decreasing order of importance.
@@ -15,42 +15,23 @@ What's new
 
 * DOCUMENT INPUT/OUTPUT
 
-- Improve support for newer minted versions.
 
 
 * TEX2LYX IMPROVEMENTS
 
 
+
 * USER INTERFACE
 
-- Improve keyboard navigation in Cross-References dialog.
-
-- Improve the display of index entries in the outliner (bug 13289):
-  1. Abbreviate long entries
-  2. Display hierarchical entries as tree
-
-- Use cached citation labels for statistics and plaintext to
-  improve performance (bug 13322).
-
-- improve performance of code panel with a document with many math
-  macros (bug 13321).
-
-- Avoid big delays when selecting a macro definition (bug 13338).
-
-- When a macro is modified, make previews update faster (bug 13342).
-
-- Improve performance of toolbar update after each action (bug 13324).
 
 
 * DOCUMENTATION AND LOCALIZATION
 
-- Updates to Brazilian Portuguese, Czech, French, German, Italian, Japanese,
-  Slovak, and Ukranian translations.
 
 
 * BUILD/INSTALLATION
 
-- Fix a make check issue that was introduced in 2.5.2.
+
 
 
 ** Bug fixes:
@@ -58,28 +39,10 @@ What's new
 
 * DOCUMENT INPUT/OUTPUT
 
-- Fix crash when closing complex multipart-documents (bug 13358).
-
-- Fix captions of starred theorems (bug 13356).
-
-- Font changes should not be allowed for passthru environment
-  (e.g. verbatim). Fixes bug 13350.
 
 
 * USER INTERFACE
 
-- Fix autoselect filter on Citation dialog (bug 13333).
-
-- Fix status setting of DynamicMenuButton (bug 13332).
-
-- Do not open inset settings when click happened elsewhere (bug 13340).
-
-- Fix cursor position when going to previous cell in a macro template
-  (bug 13237).
-
-- Do not display obsoleted insets in the toolbar menus.
-
-- fix crash on document reload (bug 13091).
 
 
 * INTERNALS
@@ -110,7 +73,4 @@ What's new
 
 
 * MISCELLANEOUS
-
-- Fix longstanding bug in comparison feature, which missed changes in
-  nested insets (bug 9395).
 
