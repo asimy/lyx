@@ -39,10 +39,12 @@
 
 #include "support/debug.h"
 #include "support/docstream.h"
+#include "support/environment.h"
 #include "support/FileName.h"
 #include "support/filetools.h"
 #include "support/gettext.h"
 #include "support/lstrings.h"
+#include "support/Systemcall.h"
 #include "support/TempFile.h"
 #include "support/textutils.h"
 
@@ -1136,13 +1138,51 @@ namespace {
 		ofstream os(cas_tmpfile.toFilesystemEncoding().c_str());
 		os << data << endl;
 		os.close();
-		string command =  cmd + " < "
-			+ quoteName(cas_tmpfile.toFilesystemEncoding());
+
+		// startscript() reports an exit code, so collect the output of
+		// the CAS in a file as well.
+		unique_ptr<TempFile> outfile(new TempFile("casoutput"));
+		outfile->setAutoRemove(false);
+		FileName const cas_outfile = outfile->name();
+		outfile.reset();
+
+		if (cas_outfile.empty()) {
+			lyxerr << "Warning: cannot create temporary file."
+			       << endl;
+			cas_tmpfile.removeFile();
+			return string();
+		}
+
+		string redirect =
+			" < " + quoteName(cas_tmpfile.toFilesystemEncoding())
+			+ " > " + quoteName(cas_outfile.toFilesystemEncoding());
 		lyxerr << "calling: " << cmd
 		       << "\ninput: '" << data << "'" << endl;
-		cmd_ret const ret = runCommand(command);
+		Systemcall one;
+#if defined(_WIN32)
+		// CreateProcess() can't run .bat, so for windows we need to
+		// stay in realm of shell. Only the command goes to the interpreter.
+		string command = cmd;
+		// Keep redirection out of interpreter.
+		if (suffixIs(command, "2>&1")) {
+			command = rtrim(command.substr(0, command.size() - 4));
+			redirect += " 2>&1";
+		}
+		one.startscript(Systemcall::Wait,
+				quoteName(getEnv("COMSPEC")) + " /d /c "
+				+ quoteName(command) + redirect);
+#else
+		one.startscript(Systemcall::Wait, cmd + redirect);
+#endif
+
+		// Read what the CAS produced whatever its exit code was: a
+		// failing run still prints the diagnostics the callers parse
+		// (octave is invoked with 2>&1 for exactly that reason).
+		string const result = to_utf8(cas_outfile.fileContents("UTF-8"));
+
 		cas_tmpfile.removeFile();
-		return ret.result;
+		cas_outfile.removeFile();
+		return result;
 	}
 
 	size_t get_matching_brace(string const & str, size_t i)
