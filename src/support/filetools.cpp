@@ -63,10 +63,6 @@
 
 #include <QCryptographicHash>
 
-#if defined (_WIN32)
-#include <io.h>
-#include <windows.h>
-#endif
 
 using namespace std;
 
@@ -1100,119 +1096,6 @@ bool readLink(FileName const &, FileName &)
 }
 #endif
 
-
-cmd_ret const runCommand(string const & cmd)
-{
-	// FIXME: replace all calls to RunCommand with ForkedCall
-	// (if the output is not needed) or the code in ISpell.cpp
-	// (if the output is needed).
-
-	// One question is if we should use popen or
-	// create our own popen based on fork, exec, pipe
-	// of course the best would be to have a
-	// pstream (process stream), with the
-	// variants ipstream, opstream
-
-	if (verbose)
-		lyxerr << "\nRunning: " << cmd << endl;
-	else
-		LYXERR(Debug::INFO,"Running: " << cmd);
-
-#if defined (_WIN32)
-	STARTUPINFO startup;
-	PROCESS_INFORMATION process;
-	SECURITY_ATTRIBUTES security;
-	HANDLE in, out;
-	FILE * inf = 0;
-	bool err2out = false;
-	string command;
-	string const infile = trim(split(cmd, command, '<'), " \"");
-	command = rtrim(command);
-	if (suffixIs(command, "2>&1")) {
-		command = rtrim(command, "2>&1");
-		err2out = true;
-	}
-	string const cmdarg = "/d /c \"" + command + "\"";
-	string const comspec = getEnv("COMSPEC");
-
-	security.nLength = sizeof(SECURITY_ATTRIBUTES);
-	security.bInheritHandle = TRUE;
-	security.lpSecurityDescriptor = NULL;
-
-	if (CreatePipe(&in, &out, &security, 0)) {
-		memset(&startup, 0, sizeof(STARTUPINFO));
-		memset(&process, 0, sizeof(PROCESS_INFORMATION));
-
-		startup.cb = sizeof(STARTUPINFO);
-		startup.dwFlags = STARTF_USESTDHANDLES;
-
-		startup.hStdError = err2out ? out : GetStdHandle(STD_ERROR_HANDLE);
-		startup.hStdInput = infile.empty()
-			? GetStdHandle(STD_INPUT_HANDLE)
-			: CreateFile(infile.c_str(), GENERIC_READ,
-				FILE_SHARE_READ, &security, OPEN_EXISTING,
-				FILE_ATTRIBUTE_NORMAL, NULL);
-		startup.hStdOutput = out;
-
-		if (startup.hStdInput != INVALID_HANDLE_VALUE &&
-			CreateProcess(comspec.c_str(), (LPTSTR)cmdarg.c_str(),
-				&security, &security, TRUE, CREATE_NO_WINDOW,
-				0, 0, &startup, &process)) {
-
-			CloseHandle(process.hThread);
-			int fno = _open_osfhandle((intptr_t)in, _O_RDONLY);
-			CloseHandle(out);
-			inf = _fdopen(fno, "r");
-		}
-	}
-#elif defined (HAVE_POPEN)
-	FILE * inf = ::popen(cmd.c_str(), os::popen_read_mode());
-#elif defined (HAVE__POPEN)
-	FILE * inf = ::_popen(cmd.c_str(), os::popen_read_mode());
-#else
-#error No popen() function.
-#endif
-
-	// (Claus Hentschel) Check if popen was successful ;-)
-	if (!inf) {
-		lyxerr << "RunCommand: could not start child process" << endl;
-		return { false, string() };
-	}
-
-	string result;
-	int c = fgetc(inf);
-	while (c != EOF) {
-		result += static_cast<char>(c);
-		c = fgetc(inf);
-	}
-
-#if defined (_WIN32)
-	WaitForSingleObject(process.hProcess, INFINITE);
-	DWORD pret;
-	BOOL success = GetExitCodeProcess(process.hProcess, &pret);
-	bool valid = (pret == 0) && success;
-	if (!success)
-		pret = -1;
-	if (!infile.empty())
-		CloseHandle(startup.hStdInput);
-	CloseHandle(process.hProcess);
-	if (fclose(inf) != 0)
-		pret = -1;
-#elif defined (HAVE_PCLOSE)
-	int const pret = pclose(inf);
-	bool const valid = (WEXITSTATUS(pret) == 0);
-#elif defined (HAVE__PCLOSE)
-	int const pret = _pclose(inf);
-	bool const valid = (WEXITSTATUS(pret) == 0);
-#else
-#error No pclose() function.
-#endif
-
-	if (pret == -1)
-		perror("RunCommand: could not terminate child process");
-
-	return { valid, result };
-}
 
 
 FileName const findtexfile(string const & fil, string const & /*format*/,

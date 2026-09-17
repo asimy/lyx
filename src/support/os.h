@@ -122,11 +122,6 @@ std::string latex_path(std::string const & p);
  */
 std::string latex_path_list(std::string const & p);
 
-/** Returns a string suitable to be passed to popen when
- *  reading a file.
- */
-char const * popen_read_mode();
-
 enum path_type {
 	PLATFORM,
 	TEXENGINE

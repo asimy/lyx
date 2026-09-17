@@ -364,14 +364,6 @@ string latex_path_list(string const & p)
 }
 
 
-// returns a string suitable to be passed to popen when
-// reading a pipe
-char const * popen_read_mode()
-{
-	return "r";
-}
-
-
 string const & nulldev()
 {
 	static string const nulldev_ = "/dev/null";

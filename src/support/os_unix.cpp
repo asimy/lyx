@@ -193,12 +193,6 @@ string latex_path_list(string const & p)
 }
 
 
-char const * popen_read_mode()
-{
-	return "r";
-}
-
-
 string const & nulldev()
 {
 	static string const nulldev_ = "/dev/null";

@@ -336,13 +336,6 @@ bool prefs2prefs(FileName const & filename, FileName const & tempfile,
 /// Does file \p file need to be updated by configure.py?
 bool configFileNeedsUpdate(std::string const & file);
 
-struct cmd_ret {
-	bool valid;
-	std::string result;
-};
-
-cmd_ret const runCommand(std::string const & cmd);
-
 int fileLock(const char * lock_file);
 void fileUnlock(int fd, const char * lock_file);
 
