@@ -628,6 +628,8 @@ namespace {
 void moveElements(Row::Elements & from, Row::Elements::iterator const & it,
                   Row::Elements & to)
 {
+	if (it == from.end())
+		return;
 	to.insert(to.end(), it, from.end());
 	from.erase(it, from.end());
 	if (!from.empty())
