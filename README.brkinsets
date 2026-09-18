@@ -12,10 +12,12 @@ What works:
     * visual cursor navigation
     * selection support
     * bidi rows cursor positioning
-    * up/down navigation (fails in corner cases)
 
 What sort of works:
     * decoration includes label on each row (may spill on neighbors)
+    * up/down navigation
+      - the cursor drifts to the right on a large document
+      - cursor can be trapped in a classical collapsible inset.
 
 What probably does not work:
     * input methods (needs checking)
