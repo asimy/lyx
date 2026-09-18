@@ -17,11 +17,12 @@ What sort of works:
     * decoration includes label on each row (may spill on neighbors)
     * up/down navigation
       - the cursor drifts to the right on a large document
-      - cursor can be trapped in a classical collapsible inset.
 
 What probably does not work:
     * input methods (needs checking)
 
+What does not work:
+    * horizontal scrolling
 
 What will be done only later (after this is stabilized):
     * layout tag to inhibit flowing (not difficult, but let's wait for

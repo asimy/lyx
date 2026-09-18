@@ -2281,20 +2281,17 @@ bool Cursor::upDownInText(bool up)
 
 	// with and without selection are handled differently
 	if (!selection()) {
-		int yo1 = beforeDispatchPosY_;
+		int const yo1_1 = bv().getPos(*this).y;
+		int const yo1_2 = beforeDispatchPosY_;
+		int const yo1 = up ? min(yo1_1, yo1_2) - textRow().ascent() - 1
+		                   : max(yo1_1, yo1_2) + textRow().descent() + 1;
 		Cursor old = *this;
 		// To next/previous row
 		// FIXME: the y position is often guessed wrongly across styles and
 		// insets, which leads to weird behaviour.
-		Cursor tmpcur(bv());
-		tmpcur.push(buffer()->inset());
-
-		if (up)
-			bv().textMetrics(&buffer()->text()).editXY(tmpcur, xo, yo1 - textRow().ascent() - 1);
-		else
-			bv().textMetrics(&buffer()->text()).editXY(tmpcur, xo, yo1 + textRow().descent() + 1);
-		setCursor(tmpcur);
-		setCurrentFont();
+		// Go to top-level and call editXY from there.
+		resize(1);
+		bv().textMetrics(&buffer()->text()).editXY(*this, xo, yo1);
 		x_target_ = old.x_target_;
 		clearSelection();
 
