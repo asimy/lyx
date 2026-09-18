@@ -363,9 +363,10 @@ bool Row::selection() const
 ostream & operator<<(ostream & os, Row::Element const & e)
 {
 	if (e.isRTL())
-		os << e.endpos << "<<" << e.pos << " ";
+		os << e.endpos << "<<" << e.pos;
 	else
-		os << e.pos << ">>" << e.endpos << " ";
+		os << e.pos << ">>" << e.endpos;
+	os  << (e.trimmed ? "* " : " ");
 
 	switch (e.type) {
 	case Row::STRING:

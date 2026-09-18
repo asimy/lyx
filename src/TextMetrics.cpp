@@ -1807,6 +1807,12 @@ pair<pos_type, bool> TextMetrics::getPosNearX(Row const & row, int & x) const
 	// a finer-grained test.
 	if (pos == -1) {
 		LYXERR0("RETURN == - 1" << _v_(x) << _v_(row));
+		ParagraphMetrics const & pm = parMetrics(row.pit());
+		for (auto const & r : pm.rows())
+			if (!r.empty() && r.front().type == Row::INSETROW)
+				LYXERR0(_v_(*r.front().irow.get()));
+			else
+				LYXERR0(_v_(r));
 		LBUFERR(false);
 	}
 
@@ -1955,8 +1961,8 @@ Row::Element const * TextMetrics::checkInsetHit(Row const & row, int x) const
 	// Clamp x value to row margins if cursor cannot be set at extremity
 	if (x < row.left_x() && row.front().noCursorLeft())
 		x = row.left_x();
-	if (x >= row.right_x() && row.back().noCursorRight())
-		x = row.right_x() - 1;
+	else if (x >= row.right_x() && row.back().noCursorRight())
+		x = max(row.right_x() - 1, row.left_x());
 
 	// Adapt to cursor row scroll offset if applicable.
 	x += bv_->horizScrollOffset(text_, row.pit(), row.pos());
@@ -1965,7 +1971,7 @@ Row::Element const * TextMetrics::checkInsetHit(Row const & row, int x) const
 	for (auto const & e : row) {
 		if (xx > x)
 			break;
-		if (xx + e.full_width() > x)
+		if (xx + e.full_width() > x || (xx == x && e.dim.wid == 0))
 			return (e.inset != nullptr) ? &e : nullptr;
 		xx += static_cast<int>(e.full_width());
 	}
