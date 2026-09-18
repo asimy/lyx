@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 2.4svn\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-09-07 14:54-0400\n"
+"POT-Creation-Date: 2026-09-18 12:28-0400\n"
 "PO-Revision-Date: 2018-08-19 15:32+0200\n"
 "Last-Translator:  Szőke Sándor <mail@szokesandor.hu>\n"
 "Language-Team: LyX-hu <mail@szokesandor.hu>\n"
@@ -4044,7 +4044,7 @@ msgid "Reset &All Colors"
 msgstr "A&lapértékre állít"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:182
-#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiPrefs.h:387
+#: src/frontends/qt/GuiApplication.cpp:786 src/frontends/qt/GuiPrefs.h:387
 msgid "Reset"
 msgstr "Alapértékre állít"
 
@@ -38627,7 +38627,7 @@ msgstr " ismeretlen"
 msgid "Table Style "
 msgstr "Táblázat jegyzet"
 
-#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1896
+#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1941
 msgid "Missing argument"
 msgstr "Hiányzó paraméter"
 
@@ -39172,7 +39172,7 @@ msgid "This tab contains invalid input. Please fix!"
 msgstr ""
 
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2015 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2060 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "Mégse"
@@ -39406,99 +39406,99 @@ msgstr ""
 msgid "About LyX"
 msgstr "LyX névjegy"
 
-#: src/frontends/qt/GuiApplication.cpp:772
+#: src/frontends/qt/GuiApplication.cpp:778
 msgid "About %1"
 msgstr "%1 névjegy"
 
-#: src/frontends/qt/GuiApplication.cpp:773 src/frontends/qt/GuiPrefs.cpp:4426
+#: src/frontends/qt/GuiApplication.cpp:779 src/frontends/qt/GuiPrefs.cpp:4426
 msgid "Preferences"
 msgstr "Beállítások"
 
-#: src/frontends/qt/GuiApplication.cpp:774
+#: src/frontends/qt/GuiApplication.cpp:780
 msgid "Reconfigure"
 msgstr "Újrakonfigurálás"
 
-#: src/frontends/qt/GuiApplication.cpp:775
+#: src/frontends/qt/GuiApplication.cpp:781
 #, fuzzy
 msgid "Restore Defaults"
 msgstr "A&lapérték"
 
-#: src/frontends/qt/GuiApplication.cpp:776
+#: src/frontends/qt/GuiApplication.cpp:782
 msgid "Quit %1"
 msgstr "Kilépés %1"
 
-#: src/frontends/qt/GuiApplication.cpp:777 src/frontends/qt/GuiInclude.cpp:315
+#: src/frontends/qt/GuiApplication.cpp:783 src/frontends/qt/GuiInclude.cpp:315
 #: src/frontends/qt/GuiInclude.cpp:325 src/frontends/qt/GuiInclude.cpp:330
 msgid "&OK"
 msgstr "&OK"
 
-#: src/frontends/qt/GuiApplication.cpp:779
+#: src/frontends/qt/GuiApplication.cpp:785
 msgid "Apply"
 msgstr "Alkalmaz"
 
-#: src/frontends/qt/GuiApplication.cpp:781
+#: src/frontends/qt/GuiApplication.cpp:787
 #, fuzzy
 msgid "Open"
 msgstr "Megnyitás"
 
-#: src/frontends/qt/GuiApplication.cpp:782
+#: src/frontends/qt/GuiApplication.cpp:788
 #, fuzzy
 msgid "Select Color"
 msgstr "A&lapértékre állít"
 
-#: src/frontends/qt/GuiApplication.cpp:783
+#: src/frontends/qt/GuiApplication.cpp:789
 #, fuzzy
 msgid "Paragraph[[Sectioning]]"
 msgstr "Bekezdés beállításai"
 
-#: src/frontends/qt/GuiApplication.cpp:1297
+#: src/frontends/qt/GuiApplication.cpp:1342
 msgid "Nothing to do"
 msgstr "Nincs mit tenni"
 
-#: src/frontends/qt/GuiApplication.cpp:1303
+#: src/frontends/qt/GuiApplication.cpp:1348
 msgid "Unknown action"
 msgstr "Ismeretlen művelet"
 
-#: src/frontends/qt/GuiApplication.cpp:1347
+#: src/frontends/qt/GuiApplication.cpp:1392
 #, fuzzy
 msgid "Command not handled"
 msgstr "Letiltott parancs"
 
-#: src/frontends/qt/GuiApplication.cpp:1353
+#: src/frontends/qt/GuiApplication.cpp:1398
 msgid "Command disabled"
 msgstr "Letiltott parancs"
 
-#: src/frontends/qt/GuiApplication.cpp:1461
+#: src/frontends/qt/GuiApplication.cpp:1506
 #, c-format
 msgid "Bad debug value `%1$s'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1490 src/frontends/qt/GuiView.cpp:2575
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2575
 #, fuzzy
 msgid "Command not allowed without a buffer open"
 msgstr "A parancsot csak nyitott dokumentum mellett használhatja"
 
-#: src/frontends/qt/GuiApplication.cpp:1497
+#: src/frontends/qt/GuiApplication.cpp:1542
 msgid "the <LFUN-COMMAND> argument of buffer-forall is not valid"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1574
+#: src/frontends/qt/GuiApplication.cpp:1619
 msgid "Wrong focus!"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1708
+#: src/frontends/qt/GuiApplication.cpp:1753
 msgid "Running configure..."
 msgstr "Beállítás folyamatban..."
 
-#: src/frontends/qt/GuiApplication.cpp:1718
+#: src/frontends/qt/GuiApplication.cpp:1763
 msgid "Reloading configuration..."
 msgstr "Beállítások újratöltése..."
 
-#: src/frontends/qt/GuiApplication.cpp:1728
+#: src/frontends/qt/GuiApplication.cpp:1773
 msgid "System reconfiguration failed"
 msgstr "A rendszer beállítása sikertelen"
 
-#: src/frontends/qt/GuiApplication.cpp:1729
+#: src/frontends/qt/GuiApplication.cpp:1774
 #, fuzzy
 msgid ""
 "The system reconfiguration has failed.\n"
@@ -39511,11 +39511,11 @@ msgstr ""
 "mégsem fog megfelelően működni.\n"
 "Kérem állítsa be újra, amennyiben szükséges."
 
-#: src/frontends/qt/GuiApplication.cpp:1734
+#: src/frontends/qt/GuiApplication.cpp:1779
 msgid "System reconfigured"
 msgstr "A rendszer beállítása megtörtént"
 
-#: src/frontends/qt/GuiApplication.cpp:1735
+#: src/frontends/qt/GuiApplication.cpp:1780
 msgid ""
 "The system has been reconfigured.\n"
 "You need to restart LyX to make use of any\n"
@@ -39525,73 +39525,73 @@ msgstr ""
 "Újra kell indítania a LyX-et az új beállítások\n"
 "használatba vételéhez."
 
-#: src/frontends/qt/GuiApplication.cpp:1811
+#: src/frontends/qt/GuiApplication.cpp:1856
 msgid "Exiting."
 msgstr "Kilépés."
 
-#: src/frontends/qt/GuiApplication.cpp:1908
+#: src/frontends/qt/GuiApplication.cpp:1953
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "Súgófájl megnyitása %1$s..."
 
-#: src/frontends/qt/GuiApplication.cpp:1923
+#: src/frontends/qt/GuiApplication.cpp:1968
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1937
+#: src/frontends/qt/GuiApplication.cpp:1982
 #, fuzzy
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "Szintaxis: set-color <lyx_name> <x11_name>"
 
-#: src/frontends/qt/GuiApplication.cpp:1957
+#: src/frontends/qt/GuiApplication.cpp:2002
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr ""
 "Set-color \"%1$s\" sikertelen - a szín nincs meghatározva vagy nem lehet "
 "újradefiniálni"
 
-#: src/frontends/qt/GuiApplication.cpp:2063
+#: src/frontends/qt/GuiApplication.cpp:2108
 #, fuzzy, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "Ideiglenes könyvtár nem törölhető"
 
-#: src/frontends/qt/GuiApplication.cpp:2163
+#: src/frontends/qt/GuiApplication.cpp:2208
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2250
+#: src/frontends/qt/GuiApplication.cpp:2295
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "Dokumentum alapértékek mentése %1$s-ban."
 
-#: src/frontends/qt/GuiApplication.cpp:2254
+#: src/frontends/qt/GuiApplication.cpp:2299
 msgid "Unable to save document defaults"
 msgstr "Sikertelen mentése a dokumentum alapértékeknek"
 
-#: src/frontends/qt/GuiApplication.cpp:2529
-#: src/frontends/qt/GuiApplication.cpp:2544
+#: src/frontends/qt/GuiApplication.cpp:2574
+#: src/frontends/qt/GuiApplication.cpp:2589
 msgid "Unknown function."
 msgstr "Ismeretlen funkció."
 
-#: src/frontends/qt/GuiApplication.cpp:2778
+#: src/frontends/qt/GuiApplication.cpp:2823
 #, fuzzy
 msgid "partial draw"
 msgstr "partial"
 
-#: src/frontends/qt/GuiApplication.cpp:2781
+#: src/frontends/qt/GuiApplication.cpp:2826
 msgid "partial draw on backing store"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2784
+#: src/frontends/qt/GuiApplication.cpp:2829
 msgid "full draw"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3070
+#: src/frontends/qt/GuiApplication.cpp:3115
 msgid "The current document was closed."
 msgstr "Az aktuális dokumentum bezárva."
 
-#: src/frontends/qt/GuiApplication.cpp:3080
+#: src/frontends/qt/GuiApplication.cpp:3125
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -39603,12 +39603,12 @@ msgstr ""
 "\n"
 "Kivétel: "
 
-#: src/frontends/qt/GuiApplication.cpp:3084
-#: src/frontends/qt/GuiApplication.cpp:3090
+#: src/frontends/qt/GuiApplication.cpp:3129
+#: src/frontends/qt/GuiApplication.cpp:3135
 msgid "Software exception Detected"
 msgstr "Szoftveres kivétel történt"
 
-#: src/frontends/qt/GuiApplication.cpp:3088
+#: src/frontends/qt/GuiApplication.cpp:3133
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
@@ -39616,12 +39616,12 @@ msgstr ""
 "A LyX elkapott egy nagyon durva kivételt, meg fogja próbálni menteni a még "
 "mentetlen dokumentumokat és ki fog lépni."
 
-#: src/frontends/qt/GuiApplication.cpp:3394
-#: src/frontends/qt/GuiApplication.cpp:3406
+#: src/frontends/qt/GuiApplication.cpp:3439
+#: src/frontends/qt/GuiApplication.cpp:3451
 msgid "Could not find UI definition file"
 msgstr "Nem találom az UI definíciós fájlt"
 
-#: src/frontends/qt/GuiApplication.cpp:3395
+#: src/frontends/qt/GuiApplication.cpp:3440
 #, fuzzy, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -39632,11 +39632,11 @@ msgstr ""
 "include fájl olvasása közben.\n"
 "Ellenőrizze a program beállításait."
 
-#: src/frontends/qt/GuiApplication.cpp:3401
+#: src/frontends/qt/GuiApplication.cpp:3446
 msgid "Could not find default UI file"
 msgstr "Nem találom az alapértelmezett UI fájlt"
 
-#: src/frontends/qt/GuiApplication.cpp:3402
+#: src/frontends/qt/GuiApplication.cpp:3447
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -39644,7 +39644,7 @@ msgstr ""
 "A LyX nem találja az alapértelmezett UI fájlt!\n"
 "Ellenőrizze a program telepítettségét."
 
-#: src/frontends/qt/GuiApplication.cpp:3407
+#: src/frontends/qt/GuiApplication.cpp:3452
 #, fuzzy, c-format
 msgid ""
 "Error while reading the configuration file\n"
@@ -45882,7 +45882,7 @@ msgstr ""
 msgid "Selection size should match clipboard content."
 msgstr "A kijelölés méretének egyeznie kell a vágólap tartalmával."
 
-#: src/insets/InsetText.cpp:1431
+#: src/insets/InsetText.cpp:1433
 #, fuzzy
 msgid "[contains tracked changes]"
 msgstr "Változások követése"

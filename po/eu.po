@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lyx_2.0.0_eu\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-09-07 14:54-0400\n"
+"POT-Creation-Date: 2026-09-18 12:28-0400\n"
 "PO-Revision-Date: 2024-09-25 19:55+0200\n"
 "Last-Translator: dooteo <dooteo@zundan.com>\n"
 "Language-Team: Basque <>\n"
@@ -4025,7 +4025,7 @@ msgid "Reset &All Colors"
 msgstr "&Berrezarri kolorea"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:182
-#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiPrefs.h:387
+#: src/frontends/qt/GuiApplication.cpp:786 src/frontends/qt/GuiPrefs.h:387
 msgid "Reset"
 msgstr "Berrezarri"
 
@@ -37493,7 +37493,7 @@ msgstr " ezezaguna"
 msgid "Table Style "
 msgstr "Taularen estiloa "
 
-#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1896
+#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1941
 msgid "Missing argument"
 msgstr "Argumentua falta da"
 
@@ -38050,7 +38050,7 @@ msgid "This tab contains invalid input. Please fix!"
 msgstr "Fitxa honek baliogabeko sarrera du. Mesedez, konpondu!"
 
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2015 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2060 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "Utzi"
@@ -38290,95 +38290,95 @@ msgstr ""
 msgid "About LyX"
 msgstr "LyX-i buruz"
 
-#: src/frontends/qt/GuiApplication.cpp:772
+#: src/frontends/qt/GuiApplication.cpp:778
 msgid "About %1"
 msgstr "%1(r)i buruz"
 
-#: src/frontends/qt/GuiApplication.cpp:773 src/frontends/qt/GuiPrefs.cpp:4426
+#: src/frontends/qt/GuiApplication.cpp:779 src/frontends/qt/GuiPrefs.cpp:4426
 msgid "Preferences"
 msgstr "Hobespenak"
 
-#: src/frontends/qt/GuiApplication.cpp:774
+#: src/frontends/qt/GuiApplication.cpp:780
 msgid "Reconfigure"
 msgstr "Birkonfiguratu"
 
-#: src/frontends/qt/GuiApplication.cpp:775
+#: src/frontends/qt/GuiApplication.cpp:781
 msgid "Restore Defaults"
 msgstr "Berrezarri lehenetsiak"
 
-#: src/frontends/qt/GuiApplication.cpp:776
+#: src/frontends/qt/GuiApplication.cpp:782
 msgid "Quit %1"
 msgstr "Irten %1(e)tik"
 
-#: src/frontends/qt/GuiApplication.cpp:777 src/frontends/qt/GuiInclude.cpp:315
+#: src/frontends/qt/GuiApplication.cpp:783 src/frontends/qt/GuiInclude.cpp:315
 #: src/frontends/qt/GuiInclude.cpp:325 src/frontends/qt/GuiInclude.cpp:330
 msgid "&OK"
 msgstr "&Ados"
 
-#: src/frontends/qt/GuiApplication.cpp:779
+#: src/frontends/qt/GuiApplication.cpp:785
 msgid "Apply"
 msgstr "Aplikatu"
 
-#: src/frontends/qt/GuiApplication.cpp:781
+#: src/frontends/qt/GuiApplication.cpp:787
 msgid "Open"
 msgstr "Ireki"
 
-#: src/frontends/qt/GuiApplication.cpp:782
+#: src/frontends/qt/GuiApplication.cpp:788
 #, fuzzy
 msgid "Select Color"
 msgstr "&Berrezarri kolorea"
 
-#: src/frontends/qt/GuiApplication.cpp:783
+#: src/frontends/qt/GuiApplication.cpp:789
 #, fuzzy
 msgid "Paragraph[[Sectioning]]"
 msgstr "Paragrafo-ezarpenak"
 
-#: src/frontends/qt/GuiApplication.cpp:1297
+#: src/frontends/qt/GuiApplication.cpp:1342
 msgid "Nothing to do"
 msgstr "Ezin ezer egin"
 
-#: src/frontends/qt/GuiApplication.cpp:1303
+#: src/frontends/qt/GuiApplication.cpp:1348
 msgid "Unknown action"
 msgstr "Ekintza ezezaguna"
 
-#: src/frontends/qt/GuiApplication.cpp:1347
+#: src/frontends/qt/GuiApplication.cpp:1392
 msgid "Command not handled"
 msgstr "Kudeatu gabeko komandoa"
 
-#: src/frontends/qt/GuiApplication.cpp:1353
+#: src/frontends/qt/GuiApplication.cpp:1398
 msgid "Command disabled"
 msgstr "Komandoa desgaitua"
 
-#: src/frontends/qt/GuiApplication.cpp:1461
+#: src/frontends/qt/GuiApplication.cpp:1506
 #, c-format
 msgid "Bad debug value `%1$s'."
 msgstr "'%1$s' balio txarra arazketan."
 
-#: src/frontends/qt/GuiApplication.cpp:1490 src/frontends/qt/GuiView.cpp:2575
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2575
 msgid "Command not allowed without a buffer open"
 msgstr "Komandoa ez dago baimenduta irekitako bufferrik gabe"
 
-#: src/frontends/qt/GuiApplication.cpp:1497
+#: src/frontends/qt/GuiApplication.cpp:1542
 msgid "the <LFUN-COMMAND> argument of buffer-forall is not valid"
 msgstr "buffer-forall-en <LFUN-COMMAND> argumentua ez da baliozkoa"
 
-#: src/frontends/qt/GuiApplication.cpp:1574
+#: src/frontends/qt/GuiApplication.cpp:1619
 msgid "Wrong focus!"
 msgstr "Okerreko fokua!"
 
-#: src/frontends/qt/GuiApplication.cpp:1708
+#: src/frontends/qt/GuiApplication.cpp:1753
 msgid "Running configure..."
 msgstr "Konfigurazioa exekutatzen..."
 
-#: src/frontends/qt/GuiApplication.cpp:1718
+#: src/frontends/qt/GuiApplication.cpp:1763
 msgid "Reloading configuration..."
 msgstr "Konfigurazioa birkargatzen..."
 
-#: src/frontends/qt/GuiApplication.cpp:1728
+#: src/frontends/qt/GuiApplication.cpp:1773
 msgid "System reconfiguration failed"
 msgstr "Huts egin du sistema birkonfiguratzean"
 
-#: src/frontends/qt/GuiApplication.cpp:1729
+#: src/frontends/qt/GuiApplication.cpp:1774
 msgid ""
 "The system reconfiguration has failed.\n"
 "Default textclass is used but LyX may\n"
@@ -38390,11 +38390,11 @@ msgstr ""
 "baliteke LyX-ek ongi ez funtzionatzea.\n"
 "Birkonfiguratu berriro beharrezkoa izanez gero."
 
-#: src/frontends/qt/GuiApplication.cpp:1734
+#: src/frontends/qt/GuiApplication.cpp:1779
 msgid "System reconfigured"
 msgstr "Sistema birkonfiguratuta"
 
-#: src/frontends/qt/GuiApplication.cpp:1735
+#: src/frontends/qt/GuiApplication.cpp:1780
 msgid ""
 "The system has been reconfigured.\n"
 "You need to restart LyX to make use of any\n"
@@ -38404,72 +38404,72 @@ msgstr ""
 "LyX berrabiarazi behar duzu eguneratutako \n"
 "dokumentu-klasearen zehaztasunak erabiltzeko."
 
-#: src/frontends/qt/GuiApplication.cpp:1811
+#: src/frontends/qt/GuiApplication.cpp:1856
 msgid "Exiting."
 msgstr "Irtetzen."
 
-#: src/frontends/qt/GuiApplication.cpp:1908
+#: src/frontends/qt/GuiApplication.cpp:1953
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "%1$s laguntza-fitxategia irekitzen..."
 
-#: src/frontends/qt/GuiApplication.cpp:1923
+#: src/frontends/qt/GuiApplication.cpp:1968
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr "Okerreko argumentua. 'examples' edo 'templates' izan behar du."
 
-#: src/frontends/qt/GuiApplication.cpp:1937
+#: src/frontends/qt/GuiApplication.cpp:1982
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "Sintaxia: set-color <lyx_izena> <x11_izena <x11_ilun_izena>"
 
-#: src/frontends/qt/GuiApplication.cpp:1957
+#: src/frontends/qt/GuiApplication.cpp:2002
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr ""
 "Huts egin du set-color \"%1$s\" - kolorea zehaztugabe dago edo ezin da "
 "berriz definitu"
 
-#: src/frontends/qt/GuiApplication.cpp:2063
+#: src/frontends/qt/GuiApplication.cpp:2108
 #, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "Ezin da %1$d aldi baino gehiagotan begiztatu"
 
-#: src/frontends/qt/GuiApplication.cpp:2163
+#: src/frontends/qt/GuiApplication.cpp:2208
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr "\"%1$s\" aplikatuta %2$d bufferretan"
 
-#: src/frontends/qt/GuiApplication.cpp:2250
+#: src/frontends/qt/GuiApplication.cpp:2295
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "Dokumentuaren lehenetsiak hemen gordeta: %1$s"
 
-#: src/frontends/qt/GuiApplication.cpp:2254
+#: src/frontends/qt/GuiApplication.cpp:2299
 msgid "Unable to save document defaults"
 msgstr "Ezin dira dokumentuaren lehenetsiak gorde"
 
-#: src/frontends/qt/GuiApplication.cpp:2529
-#: src/frontends/qt/GuiApplication.cpp:2544
+#: src/frontends/qt/GuiApplication.cpp:2574
+#: src/frontends/qt/GuiApplication.cpp:2589
 msgid "Unknown function."
 msgstr "Funtzio ezezaguna."
 
-#: src/frontends/qt/GuiApplication.cpp:2778
+#: src/frontends/qt/GuiApplication.cpp:2823
 #, fuzzy
 msgid "partial draw"
 msgstr "partial"
 
-#: src/frontends/qt/GuiApplication.cpp:2781
+#: src/frontends/qt/GuiApplication.cpp:2826
 msgid "partial draw on backing store"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2784
+#: src/frontends/qt/GuiApplication.cpp:2829
 msgid "full draw"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3070
+#: src/frontends/qt/GuiApplication.cpp:3115
 msgid "The current document was closed."
 msgstr "Uneko dokumentua itxita dago."
 
-#: src/frontends/qt/GuiApplication.cpp:3080
+#: src/frontends/qt/GuiApplication.cpp:3125
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -38481,12 +38481,12 @@ msgstr ""
 "\n"
 "Salbuespena: "
 
-#: src/frontends/qt/GuiApplication.cpp:3084
-#: src/frontends/qt/GuiApplication.cpp:3090
+#: src/frontends/qt/GuiApplication.cpp:3129
+#: src/frontends/qt/GuiApplication.cpp:3135
 msgid "Software exception Detected"
 msgstr "Softwarearen salbuespena antzeman da"
 
-#: src/frontends/qt/GuiApplication.cpp:3088
+#: src/frontends/qt/GuiApplication.cpp:3133
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
@@ -38494,12 +38494,12 @@ msgstr ""
 "LyX-ek nolabaiteko salbuespen bitxia antzeman du. gorde gabeko dokumentu "
 "guztiak gordetzen saiatuko da eta irten egingo da."
 
-#: src/frontends/qt/GuiApplication.cpp:3394
-#: src/frontends/qt/GuiApplication.cpp:3406
+#: src/frontends/qt/GuiApplication.cpp:3439
+#: src/frontends/qt/GuiApplication.cpp:3451
 msgid "Could not find UI definition file"
 msgstr "Ezin izan da interfazeko definizioen fitxategia aurkitu"
 
-#: src/frontends/qt/GuiApplication.cpp:3395
+#: src/frontends/qt/GuiApplication.cpp:3440
 #, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -38510,11 +38510,11 @@ msgstr ""
 "%1$s.\n"
 "Egiaztatu instalazioa."
 
-#: src/frontends/qt/GuiApplication.cpp:3401
+#: src/frontends/qt/GuiApplication.cpp:3446
 msgid "Could not find default UI file"
 msgstr "Ezin izan da interfazeko fitxategi lehenetsia irakurri"
 
-#: src/frontends/qt/GuiApplication.cpp:3402
+#: src/frontends/qt/GuiApplication.cpp:3447
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -38522,7 +38522,7 @@ msgstr ""
 "LyX-ek ezin izan du interfazeko fitxategi lehenetsia aurkitu.\n"
 "Egiaztatu instalazioa."
 
-#: src/frontends/qt/GuiApplication.cpp:3407
+#: src/frontends/qt/GuiApplication.cpp:3452
 #, c-format
 msgid ""
 "Error while reading the configuration file\n"
@@ -44654,7 +44654,7 @@ msgstr "Ez dago onartuta errenkadak lekuz aldatzea errenkada anitzekin."
 msgid "Selection size should match clipboard content."
 msgstr "Hautapenaren tamainak bat etorri behar du arbeleko edukiarekin."
 
-#: src/insets/InsetText.cpp:1431
+#: src/insets/InsetText.cpp:1433
 msgid "[contains tracked changes]"
 msgstr "[jarraipeneko aldaketak ditu]"
 

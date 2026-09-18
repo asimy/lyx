@@ -118,7 +118,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lyx 2.1.0\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-09-07 14:54-0400\n"
+"POT-Creation-Date: 2026-09-18 12:28-0400\n"
 "PO-Revision-Date: 2014-04-11 19:41+0800\n"
 "Last-Translator: Mingyi Wu <mingi.wu@gmail.com>\n"
 "Language-Team: Chinese (traditional) <zh-l10n@linux.org.tw>\n"
@@ -4186,7 +4186,7 @@ msgid "Reset &All Colors"
 msgstr "重置(&e)"
 
 #: src/frontends/qt/ui/PrefColorsUi.ui:182
-#: src/frontends/qt/GuiApplication.cpp:780 src/frontends/qt/GuiPrefs.h:387
+#: src/frontends/qt/GuiApplication.cpp:786 src/frontends/qt/GuiPrefs.h:387
 msgid "Reset"
 msgstr "重置"
 
@@ -38097,7 +38097,7 @@ msgstr " 未知"
 msgid "Table Style "
 msgstr "Table Note"
 
-#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1896
+#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1941
 msgid "Missing argument"
 msgstr "缺少引數"
 
@@ -38646,7 +38646,7 @@ msgid "This tab contains invalid input. Please fix!"
 msgstr ""
 
 #: src/frontends/qt/ButtonController.cpp:267
-#: src/frontends/qt/GuiApplication.cpp:2015 src/frontends/qt/GuiCompare.cpp:195
+#: src/frontends/qt/GuiApplication.cpp:2060 src/frontends/qt/GuiCompare.cpp:195
 #: src/frontends/qt/GuiSymbols.cpp:345
 msgid "Cancel"
 msgstr "取消"
@@ -38886,98 +38886,98 @@ msgstr ""
 msgid "About LyX"
 msgstr "關於 LyX"
 
-#: src/frontends/qt/GuiApplication.cpp:772
+#: src/frontends/qt/GuiApplication.cpp:778
 msgid "About %1"
 msgstr "關於 %1"
 
-#: src/frontends/qt/GuiApplication.cpp:773 src/frontends/qt/GuiPrefs.cpp:4426
+#: src/frontends/qt/GuiApplication.cpp:779 src/frontends/qt/GuiPrefs.cpp:4426
 msgid "Preferences"
 msgstr "偏好設定"
 
-#: src/frontends/qt/GuiApplication.cpp:774
+#: src/frontends/qt/GuiApplication.cpp:780
 msgid "Reconfigure"
 msgstr "重新配置"
 
-#: src/frontends/qt/GuiApplication.cpp:775
+#: src/frontends/qt/GuiApplication.cpp:781
 #, fuzzy
 msgid "Restore Defaults"
 msgstr "恢復成預設的顏色"
 
-#: src/frontends/qt/GuiApplication.cpp:776
+#: src/frontends/qt/GuiApplication.cpp:782
 msgid "Quit %1"
 msgstr "離開 %1"
 
-#: src/frontends/qt/GuiApplication.cpp:777 src/frontends/qt/GuiInclude.cpp:315
+#: src/frontends/qt/GuiApplication.cpp:783 src/frontends/qt/GuiInclude.cpp:315
 #: src/frontends/qt/GuiInclude.cpp:325 src/frontends/qt/GuiInclude.cpp:330
 msgid "&OK"
 msgstr "確定(&O)"
 
-#: src/frontends/qt/GuiApplication.cpp:779
+#: src/frontends/qt/GuiApplication.cpp:785
 #, fuzzy
 msgid "Apply"
 msgstr "套用(&A)"
 
-#: src/frontends/qt/GuiApplication.cpp:781
+#: src/frontends/qt/GuiApplication.cpp:787
 #, fuzzy
 msgid "Open"
 msgstr "Opening 開頭"
 
-#: src/frontends/qt/GuiApplication.cpp:782
+#: src/frontends/qt/GuiApplication.cpp:788
 #, fuzzy
 msgid "Select Color"
 msgstr "重置(&e)"
 
-#: src/frontends/qt/GuiApplication.cpp:783
+#: src/frontends/qt/GuiApplication.cpp:789
 #, fuzzy
 msgid "Paragraph[[Sectioning]]"
 msgstr "段落設定值"
 
-#: src/frontends/qt/GuiApplication.cpp:1297
+#: src/frontends/qt/GuiApplication.cpp:1342
 msgid "Nothing to do"
 msgstr "無事可做"
 
-#: src/frontends/qt/GuiApplication.cpp:1303
+#: src/frontends/qt/GuiApplication.cpp:1348
 msgid "Unknown action"
 msgstr "不明的動作"
 
-#: src/frontends/qt/GuiApplication.cpp:1347
+#: src/frontends/qt/GuiApplication.cpp:1392
 msgid "Command not handled"
 msgstr "命令無法處理"
 
-#: src/frontends/qt/GuiApplication.cpp:1353
+#: src/frontends/qt/GuiApplication.cpp:1398
 msgid "Command disabled"
 msgstr "命令停用"
 
-#: src/frontends/qt/GuiApplication.cpp:1461
+#: src/frontends/qt/GuiApplication.cpp:1506
 #, c-format
 msgid "Bad debug value `%1$s'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1490 src/frontends/qt/GuiView.cpp:2575
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2575
 msgid "Command not allowed without a buffer open"
 msgstr "無已開啟的緩衝區, 命令不允許"
 
-#: src/frontends/qt/GuiApplication.cpp:1497
+#: src/frontends/qt/GuiApplication.cpp:1542
 msgid "the <LFUN-COMMAND> argument of buffer-forall is not valid"
 msgstr "buffer-forall 的 <LFUN-COMMAND> 參數是無效的"
 
-#: src/frontends/qt/GuiApplication.cpp:1574
+#: src/frontends/qt/GuiApplication.cpp:1619
 msgid "Wrong focus!"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1708
+#: src/frontends/qt/GuiApplication.cpp:1753
 msgid "Running configure..."
 msgstr "配置執行中..."
 
-#: src/frontends/qt/GuiApplication.cpp:1718
+#: src/frontends/qt/GuiApplication.cpp:1763
 msgid "Reloading configuration..."
 msgstr "重新載入配置..."
 
-#: src/frontends/qt/GuiApplication.cpp:1728
+#: src/frontends/qt/GuiApplication.cpp:1773
 msgid "System reconfiguration failed"
 msgstr "系統重新配置失敗"
 
-#: src/frontends/qt/GuiApplication.cpp:1729
+#: src/frontends/qt/GuiApplication.cpp:1774
 msgid ""
 "The system reconfiguration has failed.\n"
 "Default textclass is used but LyX may\n"
@@ -38988,11 +38988,11 @@ msgstr ""
 "已使用預設的文字類別, 但 LyX 可能無法正常工作\n"
 "如果需要, 請重新配置系統."
 
-#: src/frontends/qt/GuiApplication.cpp:1734
+#: src/frontends/qt/GuiApplication.cpp:1779
 msgid "System reconfigured"
 msgstr "系統重新配置"
 
-#: src/frontends/qt/GuiApplication.cpp:1735
+#: src/frontends/qt/GuiApplication.cpp:1780
 msgid ""
 "The system has been reconfigured.\n"
 "You need to restart LyX to make use of any\n"
@@ -39002,71 +39002,71 @@ msgstr ""
 "您需要重新啟動 LyX 以利用任何\n"
 "更新的文件類別."
 
-#: src/frontends/qt/GuiApplication.cpp:1811
+#: src/frontends/qt/GuiApplication.cpp:1856
 msgid "Exiting."
 msgstr "離開中."
 
-#: src/frontends/qt/GuiApplication.cpp:1908
+#: src/frontends/qt/GuiApplication.cpp:1953
 #, c-format
 msgid "Opening help file %1$s..."
 msgstr "開啟說明檔案 %1$s..."
 
-#: src/frontends/qt/GuiApplication.cpp:1923
+#: src/frontends/qt/GuiApplication.cpp:1968
 msgid "Wrong argument. Must be 'examples' or 'templates'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1937
+#: src/frontends/qt/GuiApplication.cpp:1982
 #, fuzzy
 msgid "Syntax: set-color <lyx_name> <x11_name> <x11_darkname>"
 msgstr "語法: set-color <lyx_name> <x11_name>"
 
-#: src/frontends/qt/GuiApplication.cpp:1957
+#: src/frontends/qt/GuiApplication.cpp:2002
 #, c-format
 msgid "Set-color \"%1$s\" failed - color is undefined or may not be redefined"
 msgstr "Set-color「%1$s」失敗 - 顏色未定義或是不可重新定義"
 
-#: src/frontends/qt/GuiApplication.cpp:2063
+#: src/frontends/qt/GuiApplication.cpp:2108
 #, fuzzy, c-format
 msgid "Cannot iterate more than %1$d times"
 msgstr "無法移除標準索引"
 
-#: src/frontends/qt/GuiApplication.cpp:2163
+#: src/frontends/qt/GuiApplication.cpp:2208
 #, c-format
 msgid "Applied \"%1$s\" to %2$d buffer(s)"
 msgstr "已套用「%1$s」到 %2$d 緩衝區"
 
-#: src/frontends/qt/GuiApplication.cpp:2250
+#: src/frontends/qt/GuiApplication.cpp:2295
 #, c-format
 msgid "Document defaults saved in %1$s"
 msgstr "文件預設儲存在 %1$s 中"
 
-#: src/frontends/qt/GuiApplication.cpp:2254
+#: src/frontends/qt/GuiApplication.cpp:2299
 msgid "Unable to save document defaults"
 msgstr "無法儲存文件預設值"
 
-#: src/frontends/qt/GuiApplication.cpp:2529
-#: src/frontends/qt/GuiApplication.cpp:2544
+#: src/frontends/qt/GuiApplication.cpp:2574
+#: src/frontends/qt/GuiApplication.cpp:2589
 msgid "Unknown function."
 msgstr "不明的函數."
 
-#: src/frontends/qt/GuiApplication.cpp:2778
+#: src/frontends/qt/GuiApplication.cpp:2823
 #, fuzzy
 msgid "partial draw"
 msgstr "partial"
 
-#: src/frontends/qt/GuiApplication.cpp:2781
+#: src/frontends/qt/GuiApplication.cpp:2826
 msgid "partial draw on backing store"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:2784
+#: src/frontends/qt/GuiApplication.cpp:2829
 msgid "full draw"
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:3070
+#: src/frontends/qt/GuiApplication.cpp:3115
 msgid "The current document was closed."
 msgstr "目前文件已關閉."
 
-#: src/frontends/qt/GuiApplication.cpp:3080
+#: src/frontends/qt/GuiApplication.cpp:3125
 msgid ""
 "LyX has caught an exception, it will now attempt to save all unsaved "
 "documents and exit.\n"
@@ -39077,23 +39077,23 @@ msgstr ""
 "\n"
 "異常: "
 
-#: src/frontends/qt/GuiApplication.cpp:3084
-#: src/frontends/qt/GuiApplication.cpp:3090
+#: src/frontends/qt/GuiApplication.cpp:3129
+#: src/frontends/qt/GuiApplication.cpp:3135
 msgid "Software exception Detected"
 msgstr "偵測到軟體產生異常"
 
-#: src/frontends/qt/GuiApplication.cpp:3088
+#: src/frontends/qt/GuiApplication.cpp:3133
 msgid ""
 "LyX has caught some really weird exception, it will now attempt to save all "
 "unsaved documents and exit."
 msgstr "LyX 捕獲到一些奇怪的異常狀況, 即將儲存所有文件並且關閉程式."
 
-#: src/frontends/qt/GuiApplication.cpp:3394
-#: src/frontends/qt/GuiApplication.cpp:3406
+#: src/frontends/qt/GuiApplication.cpp:3439
+#: src/frontends/qt/GuiApplication.cpp:3451
 msgid "Could not find UI definition file"
 msgstr "無法讀取 UI 組態檔案"
 
-#: src/frontends/qt/GuiApplication.cpp:3395
+#: src/frontends/qt/GuiApplication.cpp:3440
 #, c-format
 msgid ""
 "Error while reading the included file\n"
@@ -39104,11 +39104,11 @@ msgstr ""
 "%1$s. \n"
 "請檢查您的安裝."
 
-#: src/frontends/qt/GuiApplication.cpp:3401
+#: src/frontends/qt/GuiApplication.cpp:3446
 msgid "Could not find default UI file"
 msgstr "無法讀取預設的 UI 組態檔案"
 
-#: src/frontends/qt/GuiApplication.cpp:3402
+#: src/frontends/qt/GuiApplication.cpp:3447
 msgid ""
 "LyX could not find the default UI file!\n"
 "Please check your installation."
@@ -39117,7 +39117,7 @@ msgstr ""
 "%1$s. \n"
 "請檢查您的安裝."
 
-#: src/frontends/qt/GuiApplication.cpp:3407
+#: src/frontends/qt/GuiApplication.cpp:3452
 #, c-format
 msgid ""
 "Error while reading the configuration file\n"
@@ -45304,7 +45304,7 @@ msgstr ""
 msgid "Selection size should match clipboard content."
 msgstr "選擇的尺寸必須符合剪貼簿內容."
 
-#: src/insets/InsetText.cpp:1431
+#: src/insets/InsetText.cpp:1433
 #, fuzzy
 msgid "[contains tracked changes]"
 msgstr "追蹤變更"
