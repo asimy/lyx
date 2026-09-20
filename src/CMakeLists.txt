@@ -174,7 +174,7 @@ qt_use_modules(${_lyx} Core Gui ${QtCore5CompatModule})
 if(QT_USES_X11)
   find_package(X11 REQUIRED)
   target_link_libraries(${_lyx} ${X11_X11_LIB}) # we need it because we use XSendEvent
-  if(HAVE_QT5_X11_EXTRAS)
+  if(HAVE_QT5_X11_EXTRAS OR (QT_HAS_X11_EXTRAS AND LYX_USE_QT MATCHES "QT5"))
     if (XCB_LIBRARY MATCHES "NOTFOUND")
       message(FATAL_ERROR "Need xcb library to use with QT5_X11_EXTRAS")
     endif()
