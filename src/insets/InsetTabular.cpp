@@ -6877,6 +6877,35 @@ bool InsetTabular::getStatus(Cursor & cur, FuncRequest const & cmd,
 		return cell(cur.idx())->getStatus(cur, cmd, status);
 	}
 
+	case LFUN_FONT_FRAK:
+	case LFUN_FONT_SIZE:
+	case LFUN_FONT_STATE:
+	case LFUN_FONT_UNDERLINE:
+	case LFUN_FONT_STRIKEOUT:
+	case LFUN_FONT_CROSSOUT:
+	case LFUN_FONT_UNDERUNDERLINE:
+	case LFUN_FONT_UNDERWAVE:
+	case LFUN_FONT_NO_SPELLCHECK:
+	case LFUN_TEXTSTYLE_UPDATE: {
+		if (cur.selIsMultiCell()) {
+			row_type rs, re;
+			col_type cs, ce;
+			getSelection(cur, rs, re, cs, ce);
+			for (row_type r = rs; r <= re; ++r) {
+				for (col_type c = cs; c <= ce; ++c) {
+					if (!tabular.cellInset(r, c)->getStatus(cur, cmd, status)) {
+						status.setEnabled(false);
+						return true;
+					}
+				}
+			}
+			status.setEnabled(true);
+			return true;
+		} else
+			return cell(cur.idx())->getStatus(cur, cmd, status);
+		break;
+	}
+
 	case LFUN_PARAGRAPH_BREAK:
 	case LFUN_NEWLINE_INSERT:
 		return cell(cur.idx())->getStatus(cur, cmd, status);
