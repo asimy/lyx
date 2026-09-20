@@ -231,8 +231,11 @@ public:
 	 *  closest to pixel position \param x. The value \param x is
 	 *  adjusted to the actual pixel position. This takes into account
 	 *  horizontal cursor row scrolling.
+	 * If no allowed position is found, trigger an assertion if \c
+	 * assert_found is true, return -1 as position otherwise.
 	 */
-	std::pair<pos_type, bool> getPosNearX(Row const & row, int & x) const;
+	std::pair<pos_type, bool> getPosNearX(Row const & row, int & x,
+		bool assert_found = true) const;
 
 	/// returns the row near the specified y-coordinate in a given paragraph
 	/// (relative to the screen).

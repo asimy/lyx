@@ -2341,8 +2341,8 @@ bool Cursor::upDownInText(bool up)
 
 			Row const & real_next_row = tm.parMetrics(pit()).rows()[next_row];
 			int x = xo;
-			tie(pos(), boundary()) = tm.getPosNearX(real_next_row, x);
-		} while(tm.parMetrics(pit()).getRowIndex(pos(), boundary()) != next_row);
+			tie(pos(), boundary()) = tm.getPosNearX(real_next_row, x, false);
+		} while(pos() == -1 || tm.parMetrics(pit()).getRowIndex(pos(), boundary()) != next_row);
 
 		// When selection==false, this is done by TextMetrics::editXY
 		setCurrentFont();

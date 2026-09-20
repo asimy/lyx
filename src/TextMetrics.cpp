@@ -1792,7 +1792,7 @@ int TextMetrics::parBottomSpacing(pit_type const pit) const
 // x is an absolute screen coord
 // returns the column near the specified x-coordinate of the row
 // x is set to the real beginning of this column
-pair<pos_type, bool> TextMetrics::getPosNearX(Row const & row, int & x) const
+pair<pos_type, bool> TextMetrics::getPosNearX(Row const & row, int & x, bool assert_found) const
 {
 	//LYXERR0("getPosNearX(" << x << ") row=" << row);
 
@@ -1805,7 +1805,7 @@ pair<pos_type, bool> TextMetrics::getPosNearX(Row const & row, int & x) const
 	// FIXME: it might be that callers encounter this situation in
 	// legitimate situations. This line will then need to be changed to
 	// a finer-grained test.
-	if (pos == -1) {
+	if (pos == -1 && assert_found) {
 		LYXERR0("RETURN == - 1" << _v_(x) << _v_(row));
 		ParagraphMetrics const & pm = parMetrics(row.pit());
 		for (auto const & r : pm.rows())
