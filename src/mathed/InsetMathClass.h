@@ -49,8 +49,6 @@ public:
 	///
 	InsetCode lyxCode() const override { return MATH_CLASS_CODE; }
 	///
-	InsetMathClass * asClassInset() { return this; }
-	///
 	InsetMathClass const * asClassInset() const override { return this; }
 
 private:
