@@ -136,7 +136,7 @@ public:
 	/// Returns the geometry based on CollapseStatus
 	/// (status_), auto_open_[BufferView] and openinlined_,
 	/// and of course decoration().
-	Geometry geometry(BufferView const & bv) const;
+	virtual Geometry geometry(BufferView const & bv) const;
 	/// This closes insets that are auto_open_
 	bool notifyCursorLeaves(Cursor const & old, Cursor & cur) override;
 

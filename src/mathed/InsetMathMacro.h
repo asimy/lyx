@@ -41,7 +41,7 @@ public:
 	bool addToMathRow(MathRow &, MetricsInfo & mi) const override;
 
 	/// Whether the inset allows \(no)limits
-	bool allowsLimitsChange() const;
+	bool allowsLimitsChange() const override;
 	/// The default limits value
 	Limits defaultLimits(bool display) const override;
 	/// whether the inset has limit-like sub/superscript

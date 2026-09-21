@@ -214,7 +214,7 @@ public:
 	virtual char_type getChar() const { return 0; }
 
 	/// Whether the inset allows \(no)limits
-	bool allowsLimitsChange() const { return mathClass() == MC_OP; }
+	virtual bool allowsLimitsChange() const { return mathClass() == MC_OP; }
 	/// The default limits value depending on whether display mode is on
 	virtual Limits defaultLimits(bool /* display */) const { return NO_LIMITS; }
 	/// whether the inset has limit-like sub/superscript

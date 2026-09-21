@@ -31,7 +31,7 @@ public:
 	///
 	void metrics(MetricsInfo &, Dimension &) const override;
 	///
-	Geometry geometry(BufferView const & bv) const;
+	Geometry geometry(BufferView const & bv) const override;
 	///
 	bool canPaintChange(BufferView const & bv) const override;
 	///
