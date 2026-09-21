@@ -108,25 +108,20 @@ CitationStyle InsetCitation::getCitationStyle(BufferParams const & bp, string co
 	cs.hasStarredVersion = false;
 
 	string normalized_input = input;
-	string::size_type const n = input.size() - 1;
 	if (isUpperCase(input[0]))
 		normalized_input[0] = lowercase(input[0]);
-	if (input[n] == '*')
-		normalized_input = normalized_input.substr(0, n);
+	if (input.back() == '*')
+		normalized_input.pop_back();
 
 	string const alias = bp.getCiteAlias(normalized_input);
 	if (!alias.empty())
 		normalized_input = alias;
 
-	vector<CitationStyle>::const_iterator it  = valid_styles.begin();
-	vector<CitationStyle>::const_iterator end = valid_styles.end();
-	for (; it != end; ++it) {
-		CitationStyle this_cs = *it;
+	for (auto const & this_cs : valid_styles)
 		if (this_cs.name == normalized_input) {
-			cs = *it;
+			cs = this_cs;
 			break;
 		}
-	}
 
 	return cs;
 }
@@ -362,11 +357,10 @@ CitationStyle asValidLatexCommand(BufferParams const & bp, string const & input,
 	cs.hasStarredVersion = false;
 
 	string normalized_input = input;
-	string::size_type const n = input.size() - 1;
 	if (isUpperCase(input[0]))
 		normalized_input[0] = lowercase(input[0]);
-	if (input[n] == '*')
-		normalized_input = normalized_input.substr(0, n);
+	if (input.back() == '*')
+		normalized_input.pop_back();
 
 	string const alias = bp.getCiteAlias(normalized_input);
 	if (!alias.empty())
@@ -391,7 +385,7 @@ CitationStyle asValidLatexCommand(BufferParams const & bp, string const & input,
 	}
 
 	cs.forceUpperCase &= input[0] == uppercase(input[0]);
-	cs.hasStarredVersion &= input[n] == '*';
+	cs.hasStarredVersion &= input.back() == '*';
 
 	return cs;
 }
@@ -477,9 +471,9 @@ docstring InsetCitation::complexLabel(bool for_xhtml) const
 	bool const uppercase = isUpperCase(cite_type[0]);
 	if (uppercase)
 		cite_type[0] = lowercase(cite_type[0]);
-	bool const starred = (cite_type[cite_type.size() - 1] == '*');
+	bool const starred = cite_type.back() == '*';
 	if (starred)
-		cite_type = cite_type.substr(0, cite_type.size() - 1);
+		cite_type.pop_back();
 
 	// handle alias
 	string const alias = buf.masterParams().getCiteAlias(cite_type);

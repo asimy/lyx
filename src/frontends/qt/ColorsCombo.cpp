@@ -104,7 +104,7 @@ struct ColorsCombo::Private
 	///
 	void countCategories();
 	///
-	void toggleRows(QString const data, bool const toggle);
+	void toggleRows(QString const & data, bool const toggle);
 	///
 	ColorsCombo * p;
 
@@ -203,7 +203,7 @@ void ColItemDelegate::drawDisplay(QPainter * painter, QStyleOptionViewItem const
 	fmt.setMargin(0);
 	if (cc_->left_margin_ != -1)
 		fmt.setLeftMargin(cc_->left_margin_);
-		
+
 	doc.rootFrame()->setFrameFormat(fmt);
 
 	painter->translate(opt.rect.x() + 5,
@@ -331,7 +331,7 @@ void ColorsCombo::Private::setFilter(QString const & s)
 }
 
 
-void ColorsCombo::Private::toggleRows(QString const data, bool const toggle)
+void ColorsCombo::Private::toggleRows(QString const & data, bool const toggle)
 {
 	QList<QStandardItem *> cis = model_->findItems(data, Qt::MatchExactly, 1);
 	if (cis.empty())

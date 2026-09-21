@@ -112,7 +112,7 @@ public:
 	/** Add a widget to the list of all widgets whose validity should
 	 *  be checked explicitly when the buttons are refreshed.
 	 */
-	void addCheckedLineEditPanel(QLineEdit * input, QWidget * target, QString const panel);
+	void addCheckedLineEditPanel(QLineEdit * input, QWidget * target, QString const & panel);
 
 private:
 	/// noncopyable

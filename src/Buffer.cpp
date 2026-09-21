@@ -2879,7 +2879,7 @@ bool Buffer::getStatus(FuncRequest const & cmd, FuncStatus & flag) const
 			params().getDefaultOutputFormat() : to_utf8(arg);
 		size_t pos = format.find(' ');
 		if (pos != string::npos)
-			format = format.substr(0, pos);
+			format.resize(pos);
 		enable = params().isExportable(format, false);
 		if (!enable)
 			flag.message(bformat(

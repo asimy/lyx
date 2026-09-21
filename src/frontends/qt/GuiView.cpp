@@ -1219,7 +1219,7 @@ TocModels & GuiView::tocModels()
 
 
 void GuiView::addColorItem(QString const & item, QString const & guiname,
-			   QString const & category, QString const color,
+			   QString const & category, QString const & color,
 			   bool const custom, int const r) const
 {
 	QList<QStandardItem *> row;

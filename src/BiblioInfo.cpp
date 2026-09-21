@@ -1639,11 +1639,10 @@ CitationStyle citationStyleFromString(string const & command,
 		cmd[0] = lowercase(cmd[0]);
 	}
 
-	size_t const n = command.size() - 1;
-	if (command[n] == '*') {
+	if (command.back() == '*') {
 		cs.hasStarredVersion = true;
-		if (suffixIs(cmd, '*'))
-			cmd = cmd.substr(0, cmd.size() - 1);
+		if (cmd.back() == '*')
+			cmd.pop_back();
 	}
 
 	cs.name = cmd;

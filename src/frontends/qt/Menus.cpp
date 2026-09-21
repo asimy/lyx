@@ -372,7 +372,7 @@ public:
 	/// Check whether the shortcut of \p mi are unique and valid, and report if not
 	void checkShortcutUnique(MenuItem const & mi) const;
 	/// Return true if a \p sc is a unique shortcut
-	bool checkShortcut(QString const sc) const;
+	bool checkShortcut(QString const & sc) const;
 	/// Try to find a unique shortcut from a string of alternatives
 	QString getBestShortcut(MenuItem const & mi) const;
 	///
@@ -892,7 +892,7 @@ void MenuDefinition::checkShortcutUnique(MenuItem const & mi) const
 }
 
 
-bool MenuDefinition::checkShortcut(QString const shortcut) const
+bool MenuDefinition::checkShortcut(QString const & shortcut) const
 {
 	if (shortcut.isEmpty())
 		return true;

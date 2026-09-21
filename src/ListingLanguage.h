@@ -47,7 +47,7 @@ public:
 	///
 	bool isSupported(std::string const & package) const;
 	///
-	bool read(support::Lexer & lex, std::string const lang);
+	bool read(support::Lexer & lex, std::string const & lang);
 	///
 	bool readListingLanguage(support::Lexer & lex);
 	///

@@ -343,7 +343,7 @@ bool Language::readLanguage(Lexer & lex)
 }
 
 
-bool Language::read(Lexer & lex, std::string const lang)
+bool Language::read(Lexer & lex, std::string const & lang)
 {
 	lang_ = lang;
 	encoding_ = nullptr;

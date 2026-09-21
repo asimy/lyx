@@ -441,7 +441,7 @@ string InsetGraphics::createLatexOptions(bool const ps) const
 	string opts = options.str();
 	// delete last ','
 	if (suffixIs(opts, ','))
-		opts = opts.substr(0, opts.size() - 1);
+		opts.pop_back();
 
 	return opts;
 }

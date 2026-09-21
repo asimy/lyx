@@ -284,7 +284,7 @@ void ButtonController::addCheckedLineEdit(QLineEdit * input, QWidget * target, i
 }
 
 
-void ButtonController::addCheckedLineEditPanel(QLineEdit * input, QWidget * target, QString const panel)
+void ButtonController::addCheckedLineEditPanel(QLineEdit * input, QWidget * target, QString const & panel)
 {
 	d->checked_widgets_.append(CheckedLineEdit(input, target, -1, panel));
 }

@@ -928,7 +928,7 @@ std::vector<docstring> InsetIndex::getSeeAlsoesAsText(OutputParams const & runpa
 namespace {
 
 bool hasInsetWithCode(const InsetIndex * const inset_index, const InsetCode code,
-					  const std::set<InsetIndexMacroParams::Type> types = {})
+					  std::set<InsetIndexMacroParams::Type> const & types = {})
 {
 	Paragraph const & par = inset_index->paragraphs().front();
 	InsetList::const_iterator it = par.insetList().begin();

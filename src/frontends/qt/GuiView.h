@@ -197,7 +197,7 @@ public:
 	///
 	void addColorItem(QString const & item, QString const & guiname,
 			  QString const & category = QString(),
-			  QString const color = QString(),
+			  QString const & color = QString(),
 			  bool custom = false, int row = -1) const;
 	///
 	QStandardItemModel * viewColorsModel();

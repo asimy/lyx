@@ -2285,7 +2285,7 @@ namespace{
 /// This function checks whether the catcode of @
 /// is `other' (12) rather than `letter' (11)
 /// It also returns the context of the change
-bool isAtOther(docstring const passage, docstring & context)
+bool isAtOther(docstring const & passage, docstring & context)
 {
 	// we assume `letter' catcode initially
 	bool cc = false;

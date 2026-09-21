@@ -126,7 +126,7 @@ public:
 	/// Is this language supported by a specific package?
 	bool supportedBy(std::string const & package) const;
 	///
-	bool read(support::Lexer & lex, std::string const lang);
+	bool read(support::Lexer & lex, std::string const & lang);
 	///
 	bool readLanguage(support::Lexer & lex);
 	///

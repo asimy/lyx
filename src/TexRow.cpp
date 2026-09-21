@@ -388,7 +388,7 @@ TexRow::RowEntry TexRow::rowEntryFromCursorSlice(CursorSlice const & slice)
 
 
 //static
-bool TexRow::sameParOrInsetMath(RowEntry entry1, RowEntry entry2)
+bool TexRow::sameParOrInsetMath(RowEntry const & entry1, RowEntry const & entry2)
 {
 	if (entry1.type != entry2.type)
 		return false;

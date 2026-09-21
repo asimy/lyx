@@ -609,7 +609,7 @@ void Parser::tokenize(istream & is)
 	while (is.get(c)) {
 		s += c;
 		if (s.size() >= 10 && s.substr(s.size() - 10) == "\\end_inset") {
-			s = s.substr(0, s.size() - 10);
+			s.resize(s.size() - 10);
 			break;
 		}
 	}

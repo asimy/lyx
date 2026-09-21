@@ -212,7 +212,7 @@ public:
 
 private:
 	/// true iff same paragraph or math inset or begin_document
-	static bool sameParOrInsetMath(RowEntry entry1, RowEntry entry2);
+	static bool sameParOrInsetMath(RowEntry const & entry1, RowEntry const & entry2);
 	/// computes the distance in pos or cell index
 	/// assumes it is the sameParOrInsetMath
 	static pos_type comparePos(RowEntry const & entry1, RowEntry const & entry2);

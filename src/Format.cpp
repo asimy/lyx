@@ -75,10 +75,9 @@ bool operator<(Format const & a, Format const & b)
 Format::Format(string const & n, string const & e, docstring const & p,
 	       string const & s, string const & v, string const & ed,
 	       string const & m, int flags)
-	: name_(n), prettyname_(p), shortcut_(s), viewer_(v),
-	  editor_(ed), mime_(m), flags_(flags)
+	: name_(n), extension_list_(getVectorFromString(e, ",")), prettyname_(p),
+	  shortcut_(s), viewer_(v), editor_(ed), mime_(m), flags_(flags)
 {
-	extension_list_ = getVectorFromString(e, ",");
 	LYXERR(Debug::GRAPHICS, "New Format: n=" << n << ", flags=" << flags);
 }
 

@@ -1644,7 +1644,7 @@ void Intervall::addIntervall(int low, int upper)
 	}
 }
 
-static void buildaccent(string n, string param, string const & values)
+static void buildaccent(string const & n, string const & param, string const & values)
 {
 	stringstream s(n);
 	string name;
@@ -4041,7 +4041,7 @@ MatchResult MatchStringAdv::findAux(DocIterator const & cur, int len, MatchStrin
 		while ((lng > 1) && ((str[lng -1] == '}') || (str[lng -1] == '\n')))
 			lng--;
 		if (lng != str.size()) {
-			str = str.substr(0, lng);
+			str.resize(lng);
 		}
 		// Replace occurences of '~' to ' '
 		static std::regex specialChars { R"(~)" };

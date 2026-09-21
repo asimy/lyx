@@ -178,7 +178,7 @@ docstring stripOuterBraces(docstring & str)
 	if (prefixIs(str, from_ascii("{")))
 		str = str.substr(1, docstring::npos);
 	if (suffixIs(str, from_ascii("}")))
-		str = str.substr(0, str.size() - 1);
+		str.pop_back();
 	return str;
 }
 

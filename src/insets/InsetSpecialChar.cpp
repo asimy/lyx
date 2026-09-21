@@ -85,7 +85,7 @@ void drawChar(PainterInfo & pi, int & x, int const y, char_type ch)
 }
 
 
-void drawLogo(PainterInfo & pi, int & x, int const y, string const kind)
+void drawLogo(PainterInfo & pi, int & x, int const y, string const & kind)
 {
 	FontInfo const & font = pi.base.font;
 	int const em = theFontMetrics(font).em();

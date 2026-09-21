@@ -41,13 +41,9 @@ namespace frontend {
 const int Painter::thin_line = 1;
 
 GuiPainter::GuiPainter(QPaintDevice * device, double pixel_ratio, bool devel_mode)
-	: QPainter(device), Painter(pixel_ratio, devel_mode)
-{
-	// set cache correctly
-	current_color_ = pen().color();
-	current_ls_ = pen().style() == Qt::DotLine ? line_onoffdash : line_solid;
-	current_lw_ = pen().width();
-}
+	: QPainter(device), Painter(pixel_ratio, devel_mode), current_color_(pen().color()),
+	  current_ls_(pen().style() == Qt::DotLine ? line_onoffdash : line_solid),
+	  current_lw_(pen().width()) {}
 
 
 GuiPainter::~GuiPainter()

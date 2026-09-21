@@ -383,7 +383,7 @@ void InsetMathHull::addToToc(DocIterator const & pit, bool output_active,
 				wi << cell(index(row, c));
 				d = ods.str();
 				if (d.size() > max_length) {
-					d = d.substr(0, max_length - 1);
+					d.resize(max_length - 1);
 					break;
 				}
 			}

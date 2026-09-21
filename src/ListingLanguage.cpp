@@ -149,7 +149,7 @@ void ListingLanguage::readDialect(Lexer & lex)
 }
 
 
-bool ListingLanguage::read(Lexer & lex, std::string const lang)
+bool ListingLanguage::read(Lexer & lex, std::string const & lang)
 {
 	lang_ = lang;
 

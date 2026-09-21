@@ -2488,7 +2488,7 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 				size_t const i = insname.rfind(':');
 				if (i == string::npos)
 					break;
-				insname = insname.substr(0, i);
+				insname.resize(i);
 			}
 			// if we did not delete the inset, skip it
 			if (!bvcur.nextInset() || bvcur.nextInset() == ins)
