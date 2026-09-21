@@ -127,7 +127,7 @@ class FileMonitor : public QObject
 	Q_OBJECT
 
 public:
-	FileMonitor(std::shared_ptr<FileMonitorGuard> const & monitor);
+	explicit FileMonitor(std::shared_ptr<FileMonitorGuard> const & monitor);
 
 	typedef signal<void(bool)> sig;
 	typedef sig::slot_type slot;

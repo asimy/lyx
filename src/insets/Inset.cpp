@@ -51,7 +51,7 @@ namespace lyx {
 
 class InsetName {
 public:
-	InsetName(string const & n = string(), docstring const & dn = docstring())
+	explicit InsetName(string const & n = string(), docstring const & dn = docstring())
 		: name(n), display_name(dn) {}
 	string name;
 	docstring display_name;

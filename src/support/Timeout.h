@@ -28,7 +28,7 @@ public:
 		CONTINUOUS //< repeating
 	};
 	/// Note that the c-tor is implemented in the GUI-specific frontends
-	Timeout(unsigned int msec, Type = ONETIME);
+	explicit Timeout(unsigned int msec, Type = ONETIME);
 	///
 	~Timeout();
 	/// Is the timer running?

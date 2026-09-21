@@ -26,7 +26,7 @@ namespace support { class FileName; }
 
 class EncodingException : public std::exception {
 public:
-	EncodingException(char_type c);
+	explicit EncodingException(char_type c);
 	virtual ~EncodingException() noexcept {}
 	virtual const char * what() const noexcept override;
 

@@ -49,7 +49,7 @@ class Undo
 	void operator=(Undo const &);
 public:
 
-	Undo(Buffer &);
+	explicit Undo(Buffer &);
 
 	~Undo();
 
@@ -139,10 +139,10 @@ private:
 class UndoGroupHelper {
 public:
 	// Begin a new undo group for buffer \c buf.
-	UndoGroupHelper(Buffer * buf);
+	explicit UndoGroupHelper(Buffer * buf);
 	// Begin an undo group for the buffer of \c cur with the the
 	// `before' cursor set to \c cur.
-	UndoGroupHelper(CursorData & cur);
+	explicit UndoGroupHelper(CursorData & cur);
 	// End all active undo groups.
 	~UndoGroupHelper();
 

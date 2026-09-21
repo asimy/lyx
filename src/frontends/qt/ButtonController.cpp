@@ -39,7 +39,7 @@ namespace frontend {
 class CheckedLineEdit
 {
 public:
-	CheckedLineEdit(QLineEdit * input, QWidget * label = nullptr,
+	explicit CheckedLineEdit(QLineEdit * input, QWidget * label = nullptr,
 			int tabindex = -1, QString const & panel = QString());
 	/// check the widget and do visual marking
 	bool check() const;

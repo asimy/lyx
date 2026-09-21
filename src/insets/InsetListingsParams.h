@@ -22,7 +22,7 @@ public:
 	InsetListingsParams();
 
 	///
-	InsetListingsParams(std::string const &, bool in=false,
+	explicit InsetListingsParams(std::string const &, bool in=false,
 		InsetCollapsible::CollapseStatus s = InsetCollapsible::Open);
 
 	/// write parameters to an ostream

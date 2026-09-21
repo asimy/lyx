@@ -97,7 +97,11 @@ public:
 	///
 	MathRow() {}
 	///
-	MathRow(Dimension const & dim) : caret_dim(dim) {}
+	explicit MathRow(Dimension const & dim) : caret_dim(dim) {}
+	// create the math row by unwinding all macros in the MathData and
+	// compute the spacings.
+	MathRow(MetricsInfo & mi, MathData const * md);
+
 	///
 	typedef std::vector<Element> Elements;
 	///
@@ -118,10 +122,6 @@ public:
 	Element & back() { return elements_.back(); }
 	//
 	void insert(size_t pos, Element const & e) { elements_.insert(elements_.begin() + pos, e); }
-
-	// create the math row by unwinding all macros in the MathData and
-	// compute the spacings.
-	MathRow(MetricsInfo & mi, MathData const * md);
 
 	//
 	void metrics(MetricsInfo & mi, Dimension & dim);

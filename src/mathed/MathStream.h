@@ -420,7 +420,7 @@ private:
 class MTag {
 public:
 	///
-	MTag(const std::string & tag, const std::string & attr = std::string())
+	explicit MTag(const std::string & tag, const std::string & attr = std::string())
 		: tag_(tag), attr_(attr) {}
 	///
 	std::string tag_;
@@ -432,7 +432,7 @@ public:
 class MTagInline {
 public:
 	///
-	MTagInline(const std::string & tag, const std::string & attr = std::string())
+	explicit MTagInline(const std::string & tag, const std::string & attr = std::string())
 	        : tag_(tag), attr_(attr) {}
 	///
 	std::string tag_;
@@ -465,7 +465,7 @@ public:
 class CTag {
 public:
 	///
-	CTag(const std::string & tag, std::string const & attr = "")
+	explicit CTag(const std::string & tag, std::string const & attr = "")
             : tag_(tag), attr_(attr) {}
 	///
 	std::string tag_;

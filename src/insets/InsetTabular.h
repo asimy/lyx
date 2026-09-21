@@ -1115,7 +1115,7 @@ class InsetTabular : public Inset
 {
 public:
 	///
-	InsetTabular(Buffer *, row_type rows = 1,
+	explicit InsetTabular(Buffer *, row_type rows = 1,
 		     col_type columns = 1);
 	///
 	~InsetTabular();

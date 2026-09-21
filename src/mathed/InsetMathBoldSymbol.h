@@ -26,7 +26,7 @@ public:
 		BM_HEAVY
 	};
 	///
-	InsetMathBoldSymbol(Buffer * buf, Kind kind = AMS_BOLD);
+	explicit InsetMathBoldSymbol(Buffer * buf, Kind kind = AMS_BOLD);
 	///
 	docstring name() const override;
 	///

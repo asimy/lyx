@@ -38,7 +38,7 @@ class LyXDataSocket;
 class ServerSocket {
 public:
 	///
-	ServerSocket(support::FileName const &);
+	explicit ServerSocket(support::FileName const &);
 	///
 	~ServerSocket();
 	/// Address of the local socket
@@ -69,7 +69,7 @@ private:
 class LyXDataSocket {
 public:
 	///
-	LyXDataSocket(int fd);
+	explicit LyXDataSocket(int fd);
 	///
 	~LyXDataSocket();
 	/// Connection status

@@ -167,7 +167,7 @@ class Loader::Impl {
 	friend class Loader;
 public:
 	///
-	Impl(FileName const & doc_file);
+	explicit Impl(FileName const & doc_file);
 	///
 	~Impl();
 	///

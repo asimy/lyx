@@ -109,6 +109,7 @@ private:
 class RotationDataType {
 	RotationData::OriginType val_;
 public:
+	// intentionally non explicit
 	RotationDataType(RotationData::OriginType val) : val_(val) {}
 	operator RotationData::OriginType() const { return val_; }
 };

@@ -49,7 +49,7 @@ class InsetScript : public InsetText
 {
 public:
 	///
-	InsetScript(Buffer *, InsetScriptParams const & = InsetScriptParams());
+	explicit InsetScript(Buffer *, InsetScriptParams const & = InsetScriptParams());
 	///
 	InsetScript(Buffer *, std::string const &);
 	///

@@ -65,8 +65,8 @@ public:
 	/// initialize Lexer with no special keywords.
 	Lexer();
 	/// initialize Lexer with a bunch of keywords
-	template<int N> Lexer(LexerKeyword (&table)[N])
-	: pimpl_(0), lastReadOk_(false) { init(table, N); }
+	template<int N> explicit Lexer(LexerKeyword (&table)[N])
+		: pimpl_(0), lastReadOk_(false) { init(table, N); }
 
 	///
 	~Lexer();

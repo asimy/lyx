@@ -654,7 +654,7 @@ typedef int (*cmd_helper)(string const &, string const &);
 class StopException : public exception
 {
 	public:
-		StopException(int status) : status_(status) {}
+		explicit StopException(int status) : status_(status) {}
 		int status() const { return status_; }
 	private:
 		int status_;

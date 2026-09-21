@@ -27,7 +27,7 @@ public:
 	Author(docstring const & name, docstring const & email,
 	       docstring const & initials);
 	/// For when the \author line is missing (#9854)
-	Author(int buffer_id);
+	explicit Author(int buffer_id);
 	///
 	docstring const & name() const { return name_; }
 	///

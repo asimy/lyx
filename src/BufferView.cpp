@@ -226,7 +226,7 @@ enum ScreenUpdateStrategy {
 
 struct BufferView::Private
 {
-	Private(BufferView & bv) :
+	explicit Private(BufferView & bv) :
 		update_strategy_(FullScreenUpdate),
 		update_flags_(Update::Force),
 		cursor_(bv), anchor_pit_(0), anchor_ypos_(10000),

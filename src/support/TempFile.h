@@ -49,7 +49,7 @@ public:
 	 * specify the "XXXXXX" portion if the extension of the generated
 	 * name is important (e.g. for the converter machinery).
 	 */
-	TempFile(std::string const & mask);
+	explicit TempFile(std::string const & mask);
 	TempFile(FileName const & temp_dir, std::string const & mask);
 	~TempFile();
 	/**

@@ -161,7 +161,7 @@ extern InsetInfoParams infoparams;
 class InsetInfo : public InsetCollapsible {
 public:
 	///
-	InsetInfo(Buffer * buf, std::string const & info = std::string());
+	explicit InsetInfo(Buffer * buf, std::string const & info = std::string());
 	///
 	InsetCode lyxCode() const override { return INFO_CODE; }
 	///

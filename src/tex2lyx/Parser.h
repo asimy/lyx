@@ -124,7 +124,7 @@ class iparserdocstream
 public:
 	typedef idocstream::int_type int_type;
 
-	iparserdocstream(idocstream & is) : is_(is) {}
+	explicit iparserdocstream(idocstream & is) : is_(is) {}
 
 	/// Like std::istream::operator bool()
 	/// Do not convert is_ implicitly to bool, since that is forbidden in C++11.
@@ -176,7 +176,7 @@ public:
 	///
 	Parser(idocstream & is, std::string const & fixedenc);
 	///
-	Parser(std::string const & s);
+	explicit Parser(std::string const & s);
 	///
 	~Parser();
 

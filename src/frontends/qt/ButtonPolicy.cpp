@@ -140,7 +140,7 @@ public:
 	typedef ButtonPolicy::Policy Policy;
 	typedef ButtonPolicy::State State;
 
-	Private(Policy policy);
+	explicit Private(Policy policy);
 
 	void nextState(SMInput input);
 

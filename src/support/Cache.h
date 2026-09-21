@@ -41,7 +41,7 @@ class Cache : private QCache<Key, Val> {
 
 public:
 	///
-	Cache(int max_cost = 100) : Q(max_cost) {}
+	explicit Cache(int max_cost = 100) : Q(max_cost) {}
 	///
 	bool insert(Key const & key, Val object, int cost = 1)
 	{

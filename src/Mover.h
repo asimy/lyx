@@ -131,7 +131,7 @@ public:
 	 *  location to the temporary directory, they are the same, so $$l may be
 	 *  ignored in this case, as it is in the Mover baseclass.
 	 */
-	SpecialisedMover(std::string const & command)
+	explicit SpecialisedMover(std::string const & command)
 		: command_(command) {}
 
 	/// The template used to launch the external command.

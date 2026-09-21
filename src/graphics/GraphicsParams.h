@@ -32,7 +32,7 @@ public:
 	///
 	BoundingBox();
 	///
-	BoundingBox(std::string const &);
+	explicit BoundingBox(std::string const &);
 
 	/// 0 0 0 0 is empty!
 	bool empty() const;

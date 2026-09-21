@@ -122,7 +122,7 @@ public:
 	/// \retval end() if no item was found.
 	static Toc::iterator findItem(Toc & toc, int depth, docstring const & str);
 	///
-	TocBackend(Buffer const * buffer) : buffer_(buffer) {}
+	explicit TocBackend(Buffer const * buffer) : buffer_(buffer) {}
 	///
 	void setBuffer(Buffer const * buffer) { buffer_ = buffer; }
 	///

@@ -26,7 +26,7 @@ class InsetLabel;
 class InsetCaptionable : public InsetCollapsible
 {
 public:
-	InsetCaptionable(Buffer * buffer, std::string const & type = "senseless")
+	explicit InsetCaptionable(Buffer * buffer, std::string const & type = "senseless")
 		: InsetCollapsible(buffer), caption_type_(type) {}
 	///
 	std::string const & captionType() const { return caption_type_; }

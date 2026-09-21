@@ -23,7 +23,7 @@ namespace lyx {
 class InsetMathXYMatrix : public InsetMathGrid {
 public:
 	///
-	InsetMathXYMatrix(Buffer * buf, Length const & = Length(), char c = '\0',
+	explicit InsetMathXYMatrix(Buffer * buf, Length const & = Length(), char c = '\0',
 		bool equal_spacing = false);
 	///
 	void metrics(MetricsInfo &, Dimension &) const override;

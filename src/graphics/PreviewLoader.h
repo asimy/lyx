@@ -40,7 +40,7 @@ public:
 	/** We need buffer because we require the preamble to the
 	 *  LaTeX file.
 	 */
-	PreviewLoader(Buffer const & buffer);
+	explicit PreviewLoader(Buffer const & buffer);
 
 	/** Is there an image already associated with this snippet of LaTeX?
 	 *  If so, returns a pointer to it, else returns 0.

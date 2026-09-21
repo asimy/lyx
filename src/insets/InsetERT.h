@@ -29,7 +29,7 @@ namespace lyx {
 class InsetERT : public InsetCollapsible {
 public:
 	///
-	InsetERT(Buffer *, CollapseStatus status = Open);
+	explicit InsetERT(Buffer *, CollapseStatus status = Open);
 	///
 	InsetERT(InsetERT const & old);
 	///

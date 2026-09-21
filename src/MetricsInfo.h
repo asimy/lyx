@@ -40,8 +40,8 @@ class MacroContext;
 class MetricsBase {
 public:
 	///
-	MetricsBase(BufferView * bv = 0, FontInfo const & font = FontInfo(),
-	            int textwidth = 0);
+	explicit MetricsBase(BufferView * bv = 0, FontInfo const & font = FontInfo(),
+	                     int textwidth = 0);
 
 	/// the current view
 	BufferView * bv;

@@ -32,7 +32,7 @@ class PanelStack : public QWidget
 	Q_OBJECT
 public:
 	///
-	PanelStack(QWidget * parent = 0);
+	explicit PanelStack(QWidget * parent = 0);
 
 	/// add a category with no associated panel
 	void addCategory(QString const & name, QString const & parent = QString());

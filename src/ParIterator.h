@@ -29,7 +29,7 @@ class ParIterator : public DocIterator
 {
 public:
 	///
-	ParIterator(Buffer * buf) : DocIterator(buf) {}
+	explicit ParIterator(Buffer * buf) : DocIterator(buf) {}
 	///
 	explicit ParIterator(DocIterator const & dit) :
 		DocIterator(dit) {}
@@ -71,10 +71,10 @@ class ParConstIterator : public DocIterator
 {
 public:
 	///
-	ParConstIterator(Buffer const * buf)
+	explicit ParConstIterator(Buffer const * buf)
 		: DocIterator(const_cast<Buffer *>(buf)) {}
 	///
-	ParConstIterator(ParConstIterator const & pi)
+	explicit ParConstIterator(ParConstIterator const & pi)
 		: DocIterator(DocIterator(pi)) {}
 	///
 	explicit ParConstIterator(DocIterator const & dit)

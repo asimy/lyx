@@ -613,7 +613,7 @@ public:
 	std::vector<std::pair<std::string, LaTeXColor>> latexColors() const { return texcolors_; }
 protected:
 	/// Constructs a DocumentClass based upon a LayoutFile.
-	DocumentClass(LayoutFile const & tc);
+	explicit DocumentClass(LayoutFile const & tc);
 	/// Needed in tex2lyx
 	DocumentClass() {}
 private:

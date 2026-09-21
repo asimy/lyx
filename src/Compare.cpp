@@ -253,7 +253,7 @@ public:
 		: from(from_), to(to_)
 	{}
 
-	DocRange(Buffer const * buf) :
+	explicit DocRange(Buffer const * buf) :
 		from(doc_iterator_begin(buf)),
 		to(doc_iterator_end(buf))
 	{
@@ -419,7 +419,7 @@ private:
 class Compare::Impl {
 public:
 	///
-	Impl(Compare const & compare)
+	explicit Impl(Compare const & compare)
 		: abort_(false), n_(0), m_(0), offset_reverse_diagonal_(0),
 		  odd_offset_(false), compare_(compare),
 		  old_buf_(nullptr), new_buf_(nullptr), dest_buf_(nullptr),

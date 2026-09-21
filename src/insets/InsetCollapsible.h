@@ -36,7 +36,7 @@ namespace support { class TempFile; }
 class InsetCollapsible : public InsetText {
 public:
 	///
-	InsetCollapsible(Buffer *, InsetText::UsePlain = InsetText::PlainLayout);
+	explicit InsetCollapsible(Buffer *, InsetText::UsePlain = InsetText::PlainLayout);
 	///
 	InsetCollapsible(InsetCollapsible const & rhs);
 	///

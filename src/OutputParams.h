@@ -74,7 +74,7 @@ public:
 		SUBFLOAT
 	};
 
-	OutputParams(Encoding const *);
+	explicit OutputParams(Encoding const *);
 
 	/** The file that we export depends occasionally on what is to
 	    compile the file.

@@ -295,7 +295,7 @@ public:
 
 public:
 	///
-	LastCommandsSection(unsigned int num);
+	explicit LastCommandsSection(unsigned int num);
 	///
 	void read(std::istream & is) override;
 

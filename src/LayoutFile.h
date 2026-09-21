@@ -28,7 +28,7 @@ class LayoutFileIndex {
 public:
 	///
 	typedef std::string base_type;
-	///
+	/// missing explicit intended
 	LayoutFileIndex(base_type const & t) : data_(t) { }
 	///
 	operator base_type() const { return data_; }

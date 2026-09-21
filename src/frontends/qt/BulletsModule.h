@@ -29,7 +29,7 @@ class BulletsModule : public QWidget, public Ui::BulletsUi
 
 public:
 	///
-	BulletsModule(QWidget * parent = nullptr);
+	explicit BulletsModule(QWidget * parent = nullptr);
 
 	/// set a bullet
 	void setBullet(int level, Bullet const & bullet);

@@ -26,7 +26,7 @@ namespace lyx {
 class InsetMathKern : public InsetMath {
 public:
 	///
-	InsetMathKern(Buffer * buf);
+	explicit InsetMathKern(Buffer * buf);
 	///
 	explicit InsetMathKern(Buffer * buf, Length const & wid);
 	///

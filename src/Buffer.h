@@ -879,7 +879,7 @@ private:
 /// and leave the rest to us.
 class MarkAsExporting {
 public:
-	MarkAsExporting(Buffer const * buf) : buf_(buf)
+	explicit MarkAsExporting(Buffer const * buf) : buf_(buf)
 	{
 		buf_->setExportStatus(true);
 	}

@@ -26,7 +26,7 @@ class LaTeXFeatures;
 class InsetNomencl : public InsetCollapsible {
 public:
 	///
-	InsetNomencl(Buffer * buf);
+	explicit InsetNomencl(Buffer * buf);
 
 	/// \name Public functions inherited from Inset class
 	//@{

@@ -31,7 +31,7 @@ class InsetListings : public InsetCaptionable
 {
 public:
 	///
-	InsetListings(Buffer *, InsetListingsParams const & par = InsetListingsParams());
+	explicit InsetListings(Buffer *, InsetListingsParams const & par = InsetListingsParams());
 	///
 	InsetListings(InsetListings const &) = default;
 	///

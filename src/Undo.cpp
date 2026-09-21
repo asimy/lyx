@@ -132,7 +132,7 @@ class UndoElementStack
 {
 public:
 	/// limit is the maximum size of the stack
-	UndoElementStack(size_t limit = 100) { limit_ = limit; }
+	explicit UndoElementStack(size_t limit = 100) { limit_ = limit; }
 	/// limit is the maximum size of the stack
 	~UndoElementStack() { clear(); }
 
@@ -186,7 +186,7 @@ private:
 
 struct Undo::Private
 {
-	Private(Buffer & buffer) : buffer_(buffer),
+	explicit Private(Buffer & buffer) : buffer_(buffer),
 		group_id_(0), group_level_(0), undo_finished_(true) {}
 
 	// Do one undo/redo step

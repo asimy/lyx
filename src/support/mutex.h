@@ -22,8 +22,8 @@ namespace lyx {
 class Mutex
 {
 	/// noncopyable
-	Mutex(const Mutex&);
-	Mutex& operator=(const Mutex&);
+	Mutex(const Mutex &);
+	Mutex & operator=(const Mutex &);
 public:
 	Mutex();
 	~Mutex();
@@ -39,14 +39,14 @@ public:
 	class Locker
 	{
 	public:
-		Locker(Mutex*);
+		explicit Locker(Mutex *);
 		~Locker();
 
 	private:
 		Locker();
-		Locker(const Locker& rhs);
-		Locker& operator=(const Locker& rhs);
-		Mutex* mutex_;
+		Locker(const Locker & rhs);
+		Locker & operator=(const Locker & rhs);
+		Mutex * mutex_;
 	};
 
 private:

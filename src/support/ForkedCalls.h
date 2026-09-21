@@ -152,7 +152,7 @@ private:
 class ForkedCall final : public ForkedProcess {
 public:
 	///
-	ForkedCall(std::string const & path = empty_string(),
+	explicit ForkedCall(std::string const & path = empty_string(),
 	           std::string const & lpath = empty_string());
 	///
 	std::shared_ptr<ForkedProcess> clone() const override {

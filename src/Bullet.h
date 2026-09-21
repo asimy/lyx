@@ -26,7 +26,7 @@ public:
 	///
 	Bullet(Bullet const & b);
 	///
-	Bullet(int f = -1, int c = -1, int s = -1);
+	explicit Bullet(int f = -1, int c = -1, int s = -1);
 
 	///
 	explicit Bullet(docstring const &);

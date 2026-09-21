@@ -585,7 +585,7 @@ namespace {
  */
 struct ChangesMonitor {
 	///
-	ChangesMonitor(Paragraph & par)
+	explicit ChangesMonitor(Paragraph & par)
 		: par_(par), was_changed_(par.isChanged()) {}
 	///
 	~ChangesMonitor()
@@ -3539,9 +3539,12 @@ public:
 	xml::FontTypes ft;
 	bool has_value;
 
-	OptionalFontType(): ft(xml::FT_EMPH), has_value(false) {} // A possible value at random for ft.
+	// A possible value at random for ft.
+	OptionalFontType(): ft(xml::FT_EMPH), has_value(false) {}
+	// intentionally non explicit
 	OptionalFontType(xml::FontTypes ftt): ft(ftt), has_value(true) {}
 };
+
 
 OptionalFontType fontShapeToXml(FontShape fs)
 {

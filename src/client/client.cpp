@@ -250,7 +250,7 @@ bool IOWatch::isset(int fd)
 // Modified LyXDataSocket class for use with the client
 class LyXDataSocket {
 public:
-	LyXDataSocket(FileName const &);
+	explicit LyXDataSocket(FileName const &);
 	~LyXDataSocket();
 	// File descriptor of the connection
 	int fd() const;
@@ -422,7 +422,7 @@ docstring mainTmp(from_ascii("/tmp"));
 class StopException : public exception
 {
 public:
-	StopException(int status) : status_(status) {}
+	explicit StopException(int status) : status_(status) {}
 	int status() const { return status_; }
 private:
 	int status_;

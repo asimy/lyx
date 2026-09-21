@@ -23,7 +23,7 @@ namespace lyx {
 class InsetMathFracBase : public InsetMathNest {
 public:
 	///
-	InsetMathFracBase(Buffer * buf, idx_type ncells = 2);
+	explicit InsetMathFracBase(Buffer * buf, idx_type ncells = 2);
 	///
 	marker_type marker(BufferView const *) const override { return marker_type::MARKER2; }
 	///
