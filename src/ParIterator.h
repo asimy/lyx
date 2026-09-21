@@ -45,11 +45,6 @@ public:
 	Paragraph * operator->() const;
 	/// This gives us the top-most parent paragraph
 	pit_type outerPar() const;
-	///
-	pit_type pit() const;
-	///
-	/// return the paragraph this cursor is in
-	pit_type & pit() { return DocIterator::pit(); }
 
 	ParagraphList & plist() const;
 };

@@ -73,12 +73,6 @@ Paragraph & ParIterator::operator*() const
 }
 
 
-pit_type ParIterator::pit() const
-{
-	return DocIterator::pit();
-}
-
-
 Paragraph * ParIterator::operator->() const
 {
 	return &text()->getPar(pit());
