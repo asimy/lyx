@@ -858,6 +858,7 @@ DocBookInfoTag getParagraphsWithInfo(ParagraphList const &paragraphs,
 			if (par.getDepth() == abstractDepth) {
 				// This is not an abstract paragraph and it should not either be considered as part
 				// of it. It breaks the rule that abstract paragraphs must follow each other.
+				abstractDepth = INVALID_DEPTH;
 				break;
 			}
 		}
