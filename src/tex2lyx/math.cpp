@@ -252,10 +252,8 @@ void parse_math(Parser & p, ostream & os, unsigned flags, const mode_type mode)
 		else
 			os << t.asInput();
 
-		if (flags & FLAG_LEAVE) {
-			flags &= ~FLAG_LEAVE;
+		if (flags & FLAG_LEAVE)
 			break;
-		}
 	}
 }
 

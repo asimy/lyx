@@ -987,8 +987,6 @@ PrefScreenFonts::PrefScreenFonts(GuiPreferences * form)
 
 void PrefScreenFonts::applyRC(LyXRC & rc) const
 {
-	LyXRC const oldrc = rc;
-
 	parseFontName(screenRomanCO->currentText(),
 		rc.roman_font_name, rc.roman_font_foundry);
 	parseFontName(screenSansCO->currentText(),

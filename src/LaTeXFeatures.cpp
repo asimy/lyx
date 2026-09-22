@@ -2437,7 +2437,6 @@ docstring const LaTeXFeatures::getThmI18nDefs(Layout const & lay, bool const for
     } else if (params_.xref_package == "prettyref-l7n" && lay.thmCounter() != "none"
                && !lay.thmXRefName().empty() && isRequired("prettyref")) {
 		odocstringstream ods;
-		docstring const thmname = from_utf8(lay.thmName());
 		ods << "\\newrefformat{" << lay.refprefix << "}{_(" << from_utf8(lay.thmXRefName()) << ") \\ref{#1}}\n";
 		return ods.str();
 	}

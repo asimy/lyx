@@ -3992,7 +3992,6 @@ MatchStringAdv::MatchStringAdv(lyx::Buffer & buf, FindAndReplaceOptions & opts)
 		LYXERR(Debug::FINDVERBOSE, "par_as_string after correctRegex is '" << par_as_string << "'");
 		if ((lng > 0) && (par_as_string[0] == '^')) {
 			par_as_string = par_as_string.substr(1);
-			--lng;
 			opts.matchAtStart = true;
 		}
 		// LYXERR(Debug::FINDVERBOSE, "par_as_string now is '" << par_as_string << "'");
@@ -4789,7 +4788,6 @@ int findBackwardsAdv(DocIterator & cur, MatchStringAdv & match)
 			else
 				cur.pos() = cur_orig.pos();
 			LYXERR(Debug::FINDVERBOSE, "findBackAdv2: cur: " << showPos(cur));
-			DocIterator cur_prev_iter;
 			do {
 				found_match = match(cur, -1, MatchStringAdv::MatchFromStart);
 				LYXERR(Debug::FINDVERBOSE, "findBackAdv3: found_match="
@@ -4805,7 +4803,6 @@ int findBackwardsAdv(DocIterator & cur, MatchStringAdv & match)
 				// Stop if begin of document reached
 				if (cur == cur_begin)
 					break;
-				cur_prev_iter = cur;
 				cur.backwardPos();
 			} while (true);
 		}

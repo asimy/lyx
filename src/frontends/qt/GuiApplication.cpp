@@ -569,7 +569,7 @@ IconInfo iconInfo(FuncRequest const & f, bool unknown, bool rtl)
 		case LFUN_COMMAND_ALTERNATIVES: {
 			// use the first of the alternative commands
 			docstring firstcom;
-			docstring dummy = split(f.argument(), firstcom, ';');
+			split(f.argument(), firstcom, ';');
 			QString name1 = toqstr(firstcom);
 			name1.replace(' ', '_');
 			name1.replace(';', '_');

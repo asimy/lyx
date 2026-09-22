@@ -855,7 +855,6 @@ bool createInsetMath_fromDialogStr(docstring const & str, MathData & md)
 	// An example str:
 	// "ref LatexCommand ref\nreference \"sec:Title\"\n\\end_inset\n\n";
 	docstring name;
-	docstring body = split(str, name, ' ');
 
 	if (name == "ref") {
 		InsetCommandParams icp(REF_CODE);

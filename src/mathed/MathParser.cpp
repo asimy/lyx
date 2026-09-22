@@ -1085,11 +1085,8 @@ bool Parser::parse1(InsetMathGrid & grid, unsigned flags,
 
 			// read parameters
 			int nargs = 0;
-			docstring pars;
-			while (good() && nextToken().cat() != catBegin) {
-				pars += getToken().cs();
+			while (good() && nextToken().cat() != catBegin)
 				++nargs;
-			}
 			nargs /= 2;
 
 			// read definition
@@ -1225,9 +1222,8 @@ bool Parser::parse1(InsetMathGrid & grid, unsigned flags,
 						// parameter
 
 						// get option name
-						docstring opt;
 						while (nextToken().cat() == catLetter)
-							opt += getChar();
+							getChar();
 
 						// value?
 						skipSpaces();

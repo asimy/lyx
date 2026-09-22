@@ -551,7 +551,6 @@ pasteSelectionHelper(DocIterator const & cur, ParagraphList const & parlist,
 			mergeParagraph(buffer.params(), pars, last_paste);
 		} else {
 			pars[last_paste + 1].stripLeadingSpaces(buffer.params().track_changes);
-			++last_paste;
 		}
 	}
 

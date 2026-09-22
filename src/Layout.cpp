@@ -1718,7 +1718,6 @@ void Layout::write(ostream & os) const
 			if (!first)
 				os << ',';
 			os << " Right";
-			first = false;
 		}
 		os << '\n';
 	}

@@ -3357,10 +3357,8 @@ void parse_text(Parser & p, ostream & os, unsigned flags, bool outer,
 	bool have_cycled = false;
 	while (p.good()) {
 		// Leave here only after at least one cycle
-		if (have_cycled && flags & FLAG_LEAVE) {
-			flags &= ~FLAG_LEAVE;
+		if (have_cycled && flags & FLAG_LEAVE)
 			break;
-		}
 
 		Token const & t = p.get_token();
 #ifdef FILEDEBUG

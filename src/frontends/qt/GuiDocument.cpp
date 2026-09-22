@@ -3453,8 +3453,6 @@ void GuiDocument::updateMathFonts(QString const & rm)
 {
 	if (fontModule->osFontsCB->isChecked())
 		return;
-	QString const math =
-		fontModule->fontsMathCO->itemData(fontModule->fontsMathCO->currentIndex()).toString();
 	int const i = fontModule->fontsMathCO->findData("default");
 	if (providesNoMath(rm) && i == -1)
 		fontModule->fontsMathCO->insertItem(1, qt_("Class Default"), QString("default"));
@@ -3596,7 +3594,6 @@ void GuiDocument::browseLayout()
 void GuiDocument::browseMaster()
 {
 	QString const title = qt_("Select master document");
-	QString const dir1 = toqstr(lyxrc.document_path);
 	QString const old = latexModule->childDocLE->text();
 	QString const docpath = toqstr(support::onlyPath(buffer().absFileName()));
 	QStringList const filter(qt_("LyX Files (*.lyx)"));
@@ -6315,8 +6312,6 @@ void GuiDocument::updateCustomColors()
 
 	colorModule->customColorsTW->clear();
 
-	std::map<std::string, std::string> ccs;
-
 	map<QString, QString>::const_iterator it = custom_colors_.begin();
 	map<QString, QString>::const_iterator const end = custom_colors_.end();
 	for (; it != end; ++it) {
@@ -6337,7 +6332,6 @@ void GuiDocument::updateCustomColors()
 			colorModule->customColorsTW->setCurrentItem(newItem);
 			newItem->setSelected(true);
 		}
-		ccs[fromqstr(cname)] = fromqstr(it->second);
 	}
 	colorModule->customColorsTW->resizeColumnToContents(0);
 

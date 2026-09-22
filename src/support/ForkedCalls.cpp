@@ -308,8 +308,6 @@ int ForkedCall::generateChild()
 	if (command_.empty())
 		return 1;
 
-	string const prefixed_command = cmd_prefix_ + command_;
-
 #if !defined (_WIN32)
 	// POSIX
 
@@ -317,6 +315,7 @@ int ForkedCall::generateChild()
 	// in a contiguous block of memory. The array contains pointers
 	// to each word.
 	// Don't forget the terminating `\0' character.
+	string const prefixed_command = cmd_prefix_ + command_;
 	char const * const c_str = prefixed_command.c_str();
 	vector<char> vec(c_str, c_str + prefixed_command.size() + 1);
 

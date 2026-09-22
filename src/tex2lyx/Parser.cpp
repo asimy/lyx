@@ -869,7 +869,7 @@ void Parser::tokenize_one()
 			s += c;
 		// handle possible DOS line ending
 		if (catcode(c) == catNewline)
-			c = getNewline(is_, c);
+			getNewline(is_, c);
 		// Note: The '%' at the beginning and the '\n' at the end
 		// of the comment are not stored.
 		++lineno_;

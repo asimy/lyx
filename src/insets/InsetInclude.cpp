@@ -1168,7 +1168,6 @@ void InsetInclude::validate(LaTeXFeatures & features) const
 {
 	LATTEST(&buffer() == &features.buffer());
 
-	string incfile = ltrim(to_utf8(params()["filename"]));
 	string const included_file =
 		includedFileName(buffer(), params()).absFileName();
 
@@ -1179,7 +1178,7 @@ void InsetInclude::validate(LaTeXFeatures & features) const
 		writefile = included_file;
 
 	if (!features.runparams().nice && !isVerbatim(params()) && !isListings(params())) {
-		incfile = DocFileName(writefile).mangledFileName();
+		string incfile = DocFileName(writefile).mangledFileName();
 		writefile = makeAbsPath(incfile,
 					buffer().masterBuffer()->temppath()).absFileName();
 	}
@@ -1204,7 +1203,7 @@ void InsetInclude::validate(LaTeXFeatures & features) const
 	// Load the file in the include if it needs
 	// to be loaded:
 	Buffer * const tmp = loadIfNeeded();
-	if (!tmp) 
+	if (!tmp)
 		return;
 
 	// the file is loaded

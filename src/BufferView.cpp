@@ -1982,7 +1982,6 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 			} else {
 				if (check_wrap) {
 					check_wrap = false;
-					DocIterator cur_orig(cursor());
 					if (opt.forward) {
 						docstring q = _("End of file reached while searching forward.\n"
 							"Continue searching from the beginning?");

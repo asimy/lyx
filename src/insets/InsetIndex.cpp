@@ -1243,9 +1243,9 @@ void InsetIndexParams::read(Lexer & lex)
 	else
 		index = from_ascii("idx");
 	if (lex.checkFor("range")) {
-		string st = lex.getString();
+		lex.getString();
 		if (lex.eatLine()) {
-			st = lex.getString();
+			lex.getString();
 			range = insetindexpagerangetranslator().find(lex.getString());
 		}
 	}

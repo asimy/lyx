@@ -328,7 +328,6 @@ docstring InsetRef::getFormattedCmd(docstring const & ref,
 	if (use_caps) {
 		prefix = support::capitalize(prefix);
 	}
-	defcmd = from_ascii("\\") + prefix + from_ascii("ref");
 	return (use_range) ? from_ascii("\\") + prefix + from_ascii("rangeref")
 			   : from_ascii("\\") + prefix + from_ascii("ref");
 }

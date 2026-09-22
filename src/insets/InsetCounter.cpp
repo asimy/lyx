@@ -199,7 +199,6 @@ void InsetCounter::updateBuffer(ParIterator const &, UpdateType, bool const)
 			label = i.second;
 	}
 	LASSERT(!label.empty(), return);
-	docstring const tlabel = translateIfPossible(from_ascii(label));
 
 	docstring guiname = translateIfPossible(cnts.guiName(cntr));
 	if (cmd == "set") {

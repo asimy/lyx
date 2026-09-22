@@ -554,16 +554,14 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 				nlyxname = to_utf8(name_) + convert<string>(i);
 			}
 			ColorCode lcc = lcolor.getFromLyXName(lmcolor, false);
-			string lyxname = lmcolor;
 			string lchexname;
 			if (lcc == Color_none && theLaTeXColors().isLaTeXColor(lmcolor)) {
 				LaTeXColor const lc = theLaTeXColors().getLaTeXColor(lmcolor);
-				lyxname = lc.name();
+				string lyxname = lc.name();
 				lchexname = lc.hexname();
 				lcolor.setColor(lyxname, lchexname);
 				lcolor.setLaTeXName(lyxname, lc.latex());
 				lcolor.setGUIName(lyxname, to_ascii(lc.guiname()));
-				lcc = lcolor.getFromLyXName(lyxname);
 			} else if (lcc != Color_none)
 				lchexname = lcolor.getX11HexName(lcc);
 			ColorCode dcc = lcolor.getFromLyXName(dmcolor, false);
