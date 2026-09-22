@@ -93,7 +93,7 @@ public:
 
 
 	/// Build GUI description of font state
-	docstring const stateText(BufferParams * params = nullptr, bool const terse = false) const;
+	docstring const stateText(BufferParams const * params = nullptr, bool const terse = false) const;
 
 	///
 	void validate(LaTeXFeatures & features) const;

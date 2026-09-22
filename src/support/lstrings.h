@@ -385,7 +385,7 @@ docstring bformat(docstring const & fmt, long long arg1);
 #endif
 docstring bformat(docstring const & fmt, unsigned int arg1);
 docstring bformat(docstring const & fmt, docstring const & arg1);
-docstring bformat(docstring const & fmt, char * arg1);
+docstring bformat(docstring const & fmt, char const * arg1);
 docstring bformat(docstring const & fmt, docstring const & arg1, docstring const & arg2);
 docstring bformat(docstring const & fmt, docstring const & arg1, int arg2);
 docstring bformat(docstring const & fmt, char const * arg1, docstring const & arg2);

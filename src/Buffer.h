@@ -460,7 +460,7 @@ public:
 	Buffer const * masterBuffer() const;
 
 	/// \return true if \p child is a child of this \c Buffer.
-	bool isChild(Buffer * child) const;
+	bool isChild(Buffer const * child) const;
 
 	/// \return true if this \c Buffer has children
 	bool hasChildren() const;

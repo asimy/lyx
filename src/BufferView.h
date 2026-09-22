@@ -397,7 +397,7 @@ public:
 	/// Associate an inset associated with given dialog name.
 	void editInset(std::string const & name, Inset * inset);
 	///
-	void clearLastInset(Inset * inset) const;
+	void clearLastInset(Inset const * inset) const;
 	/// Is the mouse hovering a clickable inset or element?
 	bool clickableInset() const;
 	///

@@ -120,7 +120,7 @@ static void setWidgetsFromVSpace(VSpace const & space,
 
 
 static VSpace setVSpaceFromWidgets(int spacing,
-	QLineEdit * value, LengthCombo * unit, bool keep)
+	QLineEdit const * value, LengthCombo const * unit, bool keep)
 {
 	VSpace space;
 

@@ -1562,7 +1562,7 @@ docstring bformat(docstring const & fmt, docstring const & arg1)
 }
 
 
-docstring bformat(docstring const & fmt, char * arg1)
+docstring bformat(docstring const & fmt, char const * arg1)
 {
 	LATTEST(contains(fmt, from_ascii("%1$s")));
 	docstring const str = subst(fmt, from_ascii("%1$s"), from_ascii(arg1));

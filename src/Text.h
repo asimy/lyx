@@ -300,8 +300,7 @@ public:
 	void write(std::ostream & os) const;
 	/// returns true if \end_document has not been read
 	/// insetPtr is the containing Inset
-	bool read(support::Lexer & lex, ErrorList & errorList,
-	          InsetText * insetPtr);
+	bool read(support::Lexer & lex, ErrorList & errorList, InsetText const * insetPtr);
 
 	/// delete double spaces, leading spaces, and empty paragraphs around old cursor.
 	/// \retval true if a change has happened and we need a redraw.

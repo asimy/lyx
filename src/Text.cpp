@@ -2049,8 +2049,7 @@ void Text::write(ostream & os) const
 }
 
 
-bool Text::read(Lexer & lex,
-		ErrorList & errorList, InsetText * insetPtr)
+bool Text::read(Lexer & lex, ErrorList & errorList, InsetText const * insetPtr)
 {
 	Buffer const & buf = owner_->buffer();
 	depth_type depth = 0;

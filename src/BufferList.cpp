@@ -272,7 +272,7 @@ bool BufferList::isInternal(Buffer const * b) const
 }
 
 
-bool BufferList::isOthersChild(Buffer * parent, Buffer * child) const
+bool BufferList::isOthersChild(Buffer const * parent, Buffer const * child) const
 {
 	LASSERT(parent, return false);
 	LASSERT(child, return false);

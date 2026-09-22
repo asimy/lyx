@@ -3734,7 +3734,7 @@ Buffer const * Buffer::masterBuffer() const
 }
 
 
-bool Buffer::isChild(Buffer * child) const
+bool Buffer::isChild(Buffer const * child) const
 {
 	return d->children_positions.find(child) != d->children_positions.end();
 }

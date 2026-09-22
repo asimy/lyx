@@ -2901,7 +2901,7 @@ void BufferView::updateHoveredInset() const
 }
 
 
-void BufferView::clearLastInset(Inset * inset) const
+void BufferView::clearLastInset(Inset const * inset) const
 {
 	if (d->last_inset_ != inset) {
 		LYXERR0("Wrong last_inset!");

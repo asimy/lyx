@@ -138,7 +138,7 @@ void Font::update(Font const & newfont,
 }
 
 
-docstring const Font::stateText(BufferParams * params, bool const terse) const
+docstring const Font::stateText(BufferParams const * params, bool const terse) const
 {
 	odocstringstream os;
 	os << bits_.stateText(terse);

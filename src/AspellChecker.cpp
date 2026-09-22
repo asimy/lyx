@@ -77,7 +77,7 @@ struct AspellChecker::Private
 	SpellChecker::Result check(AspellSpeller * m,
 		WordLangTuple const & word) const;
 
-	void initSessionDictionary(Speller const & speller, PersonalWordList * pd);
+	void initSessionDictionary(Speller const & speller, PersonalWordList const * pd);
 	void addToSession(AspellCanHaveError * speller, docstring const & word);
 	void insert(WordLangTuple const & word);
 	void remove(WordLangTuple const & word);
@@ -232,22 +232,17 @@ void AspellChecker::Private::addToSession(AspellCanHaveError * speller, docstrin
 }
 
 
-void AspellChecker::Private::initSessionDictionary(
-	Speller const & speller,
-	PersonalWordList * pd)
+void AspellChecker::Private::initSessionDictionary(Speller const & speller,
+	PersonalWordList const * pd)
 {
 	AspellSpeller * aspell = to_aspell_speller(speller.e_speller);
 	aspell_speller_clear_session(aspell);
-	docstring_list::const_iterator it = pd->begin();
-	docstring_list::const_iterator et = pd->end();
-	for (; it != et; ++it) {
-		addToSession(speller.e_speller, *it);
-	}
-	it = speller.ignored_words_.begin();
-	et = speller.ignored_words_.end();
-	for (; it != et; ++it) {
-		addToSession(speller.e_speller, *it);
-	}
+
+	for (auto const & word : *pd)
+		addToSession(speller.e_speller, word);
+
+	for (auto const & word : speller.ignored_words_)
+		addToSession(speller.e_speller, word);
 }
 
 

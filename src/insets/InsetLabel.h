@@ -47,7 +47,7 @@ public:
 	void updateLabel(docstring const & new_label, bool active = true);
 	/// Updates the label and the references to it.
 	/// Will also handle undo/redo if \p cursor is passed.
-	void updateLabelAndRefs(docstring const & new_label, Cursor * cursor = nullptr);
+	void updateLabelAndRefs(docstring const & new_label, Cursor const * cursor = nullptr);
 
 	/// \name Public functions inherited from Inset class
 	//@{

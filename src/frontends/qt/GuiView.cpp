@@ -488,7 +488,7 @@ public:
 
 	template<class T>
 	static Buffer::ExportStatus runAndDestroy(const T& func,
-			Buffer const * orig, Buffer * buffer, string const & format);
+			Buffer const * orig, Buffer const * buffer, string const & format);
 
 	// TODO syncFunc/previewFunc: use bind
 	bool asyncBufferProcessing(string const & argument,
@@ -4155,7 +4155,7 @@ void GuiView::gotoNextTabWorkArea(NextOrPrevious np)
 
 
 /// make sure the document is saved
-static bool ensureBufferClean(Buffer * buffer)
+static bool ensureBufferClean(Buffer const * buffer)
 {
 	LASSERT(buffer, return false);
 	if (buffer->isClean() && !buffer->isUnnamed())
@@ -4492,7 +4492,7 @@ bool GuiView::goToFileRow(string const & argument)
 
 template<class T>
 Buffer::ExportStatus GuiView::GuiViewPrivate::runAndDestroy(const T& func,
-		Buffer const * orig, Buffer * clone, string const & format)
+		Buffer const * orig, Buffer const * clone, string const & format)
 {
 	Buffer::ExportStatus const status = func(format);
 

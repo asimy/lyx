@@ -90,8 +90,7 @@ void InsetLabel::updateLabel(docstring const & new_label, bool const active)
 }
 
 
-void InsetLabel::updateLabelAndRefs(docstring const & new_label,
-		Cursor * cursor)
+void InsetLabel::updateLabelAndRefs(docstring const & new_label, Cursor const * cursor)
 {
 	docstring const old_label = getParam("name");
 	docstring label = new_label;
