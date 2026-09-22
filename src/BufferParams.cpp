@@ -2295,6 +2295,7 @@ bool isAtOther(docstring const & passage, docstring & context)
 	lex.setCommentChar('%');
 	int lineno = lex.lineNumber();
 	int prev_lineno = lineno;
+	int group_level = 0;
 
 	while (lex.isOK()) {
 		lineno = lex.lineNumber();
@@ -2308,12 +2309,19 @@ bool isAtOther(docstring const & passage, docstring & context)
 			context += from_ascii("\n");
 		prev_lineno = lineno;
 
-		if (token == "\\makeatletter") {
+		// catcode changes are local, so skip those inside
+		// local contexts (groups)
+		if (contains(token, '{'))
+			++group_level;
+		if (contains(token, '}'))
+			--group_level;
+
+		if (token == "\\makeatletter" && group_level == 0) {
 			context = from_ascii(token);
 			cc = false;
 			continue;
 		}
-		if (token == "\\makeatother") {
+		if (token == "\\makeatother" && group_level == 0) {
 			context += from_ascii(token);
 			cc = true;
 			continue;
