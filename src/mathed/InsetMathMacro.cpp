@@ -1122,7 +1122,7 @@ bool InsetMathMacro::notifyCursorLeaves(Cursor const & old, Cursor & cur)
 }
 
 
-void InsetMathMacro::fold(Cursor & cur)
+void InsetMathMacro::fold(Cursor const & cur)
 {
 	if (!d->nextFoldMode_) {
 		d->nextFoldMode_ = true;
@@ -1131,7 +1131,7 @@ void InsetMathMacro::fold(Cursor & cur)
 }
 
 
-void InsetMathMacro::unfold(Cursor & cur)
+void InsetMathMacro::unfold(Cursor const & cur)
 {
 	if (d->nextFoldMode_) {
 		d->nextFoldMode_ = false;
@@ -1187,7 +1187,7 @@ void InsetMathMacro::writeMath(TeXMathStream & os) const
 			}
 		}
 	}
-	
+
 	if (!uncodable.empty()) {
 		frontend::Alert::warning(
 			_("Uncodable characters in math macro"),

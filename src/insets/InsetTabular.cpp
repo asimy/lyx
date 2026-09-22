@@ -1354,7 +1354,7 @@ int Tabular::cellHeight(idx_type cell) const
 }
 
 
-bool Tabular::updateColumnWidths(MetricsInfo & mi)
+bool Tabular::updateColumnWidths(MetricsInfo const & mi)
 {
 	vector<int> max_dwidth(ncols(), 0);
 	// collect max. fixed width of column
@@ -5150,7 +5150,7 @@ void InsetTabular::read(Lexer & lex)
 }
 
 
-int InsetTabular::rowFromY(Cursor & cur, int const y) const
+int InsetTabular::rowFromY(Cursor const & cur, int const y) const
 {
 	// top y coordinate of tabular
 	int h = yo(cur.bv()) - tabular.rowAscent(0) + tabular.offsetVAlignment();
@@ -5165,7 +5165,7 @@ int InsetTabular::rowFromY(Cursor & cur, int const y) const
 }
 
 
-int InsetTabular::columnFromX(Cursor & cur, int x) const
+int InsetTabular::columnFromX(Cursor const & cur, int x) const
 {
 	// left x coordinate of tabular
 	int w = xo(cur.bv()) + ADD_TO_TABULAR_WIDTH;
@@ -5324,7 +5324,7 @@ void InsetTabular::draw(PainterInfo & pi, int x, int y) const
 	bool const original_selection_state = pi.selected;
 
 	idx_type idx = 0;
-	
+
 	// Save tabular change status
 	Change tab_change = pi.change;
 
@@ -5454,7 +5454,7 @@ void tabline(PainterInfo const & pi, int x1, int y1, int x2, int y2, int lt, int
 }
 
 
-void InsetTabular::drawCellLines(PainterInfo & pi, int x, int y,
+void InsetTabular::drawCellLines(PainterInfo const & pi, int x, int y,
 				 row_type row, idx_type cell) const
 {
 	y -= tabular.rowAscent(row);
@@ -7278,7 +7278,7 @@ void InsetTabular::tabularFeatures(Cursor & cur, string const & argument)
 
 
 static void checkLongtableSpecial(Tabular::ltType & ltt,
-			  string const & special, bool & flag)
+			  string const & special, bool const flag)
 {
 	if (special == "dl_above") {
 		ltt.topDL = flag;
@@ -8353,7 +8353,7 @@ ParagraphList InsetTabular::asParList(idx_type stidx, idx_type enidx)
 }
 
 
-void InsetTabular::getSelection(Cursor & cur,
+void InsetTabular::getSelection(Cursor const & cur,
 	row_type & rs, row_type & re, col_type & cs, col_type & ce) const
 {
 	CursorSlice const & beg = cur.selBegin();

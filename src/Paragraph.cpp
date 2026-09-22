@@ -340,7 +340,7 @@ public:
 				   bool & open_font,
 				   Change & running_change,
 				   Layout const & style,
-				   pos_type & i,
+				   pos_type i,
 				   unsigned int & column,
 				   bool const fontswitch_inset,
 				   bool const closeLanguage,
@@ -1038,7 +1038,7 @@ void Paragraph::Private::latexInset(BufferParams const & bparams,
 				    bool & open_font,
 				    Change & running_change,
 				    Layout const & style,
-				    pos_type & i,
+				    pos_type const i,
 				    unsigned int & column,
 				    bool const fontswitch_inset,
 				    bool const closeLanguage,
@@ -4822,7 +4822,7 @@ bool Paragraph::brokenBiblio() const
 }
 
 
-void Paragraph::fixBiblio(DocIterator & dit)
+void Paragraph::fixBiblio(DocIterator const & dit)
 {
 	bool const track_changes = dit.buffer()->params().track_changes;
 	pos_type bibitem_pos = getInsetPos(BIBITEM_CODE, 0, true);

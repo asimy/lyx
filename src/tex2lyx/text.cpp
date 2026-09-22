@@ -133,7 +133,7 @@ void parse_text_snippet(Parser & p, ostream & os, unsigned flags, bool outer,
  * This is intended to parse text that does not create any layout changes.
  */
 string parse_text_snippet(Parser & p, unsigned flags, const bool outer,
-		  Context & context)
+		  Context const & context)
 {
 	Context newcontext(context);
 	newcontext.need_layout = false;

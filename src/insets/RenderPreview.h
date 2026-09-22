@@ -66,7 +66,7 @@ public:
 	 *  \param ignore_lyxrc: generate the preview no matter what LyXRC says
 	 */
 	void addPreview(docstring const & latex_snippet,
-			graphics::PreviewLoader & ploader,
+			graphics::PreviewLoader const & ploader,
 			bool ignore_lyxrc = false);
 
 	/// Begin the loading process.

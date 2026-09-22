@@ -230,7 +230,7 @@ private:
 	///
 	docstring nicelabel(row_type row) const;
 	///
-	void doExtern(Cursor & cur, FuncRequest & func);
+	void doExtern(Cursor & cur, FuncRequest const & func);
 	///
 	void glueall(HullType type);
 	/*!

@@ -1225,7 +1225,7 @@ void clearCutStack()
 }
 
 
-docstring selection(size_t sel_index, BufferParams & bp, bool for_math)
+docstring selection(size_t sel_index, BufferParams const & bp, bool for_math)
 {
 	if (sel_index >= theCuts.size())
 		return docstring();

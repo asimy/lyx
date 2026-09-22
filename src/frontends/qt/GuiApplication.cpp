@@ -1629,7 +1629,7 @@ DispatchResult const & GuiApplication::dispatch(FuncRequest const & cmd)
 }
 
 
-void GuiApplication::updateCurrentView(FuncRequest const & cmd, DispatchResult & dr)
+void GuiApplication::updateCurrentView(FuncRequest const & cmd, DispatchResult const & dr)
 {
 	if (!current_view_)
 		return;

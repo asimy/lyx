@@ -761,7 +761,7 @@ void mathed_draw_deco(PainterInfo & pi, int x, int y, int w, int h,
 }
 
 
-docstring const &  mathedSymbol(MetricsBase & mb, latexkeys const * sym)
+docstring const &  mathedSymbol(MetricsBase const & mb, latexkeys const * sym)
 {
 	return (mb.font.style() == DISPLAY_STYLE && !sym->dsp_draw.empty()) ?
 		sym->dsp_draw : sym->draw;
@@ -820,7 +820,7 @@ void mathedSymbolDraw(PainterInfo & pi, int x, int y, latexkeys const * sym)
 }
 
 
-void metricsStrRedBlack(MetricsInfo & mi, Dimension & dim, docstring const & str)
+void metricsStrRedBlack(MetricsInfo const & mi, Dimension & dim, docstring const & str)
 {
 	FontInfo font = mi.base.font;
 	augmentFont(font, "mathnormal");

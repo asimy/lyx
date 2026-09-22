@@ -1071,7 +1071,7 @@ public:
 	MatchResult(int len = 0): match_len(len),match_prefix(0),match2end(0), pos(0),leadsize(0),pos_len(-1),searched_size(0) {}
 };
 
-static MatchResult::range interpretMatch(MatchResult &oldres, MatchResult &newres)
+static MatchResult::range interpretMatch(MatchResult const & oldres, MatchResult const & newres)
 {
 	if (newres.match2end < oldres.match2end)
 		return MatchResult::newIsTooFar;
@@ -1167,13 +1167,13 @@ public:
 	bool use_regexp = false;
 	static int valid_matches;
 	static vector <string> matches;
-	void FillResults(MatchResult &found_mr);
+	void FillResults(MatchResult const &found_mr);
 };
 
 int MatchStringAdv::valid_matches = 0;
 vector <string> MatchStringAdv::matches = vector <string>(10);
 
-void MatchStringAdv::FillResults(MatchResult &found_mr)
+void MatchStringAdv::FillResults(MatchResult const &found_mr)
 {
 	if (found_mr.match_len > 0) {
 		valid_matches = found_mr.result.size();
@@ -4436,7 +4436,7 @@ docstring latexifyFromCursor(DocIterator const & cur, int len)
 
 #if defined(ResultsDebug)
 // Debugging output
-static void displayMResult(MatchResult &mres, string const & from, DocIterator & cur)
+static void displayMResult(MatchResult const &mres, string const & from, DocIterator const & cur)
 {
 	LYXERR0( "from:\t\t\t" << from);
 	string status;
@@ -4742,7 +4742,7 @@ int findForwardAdv(DocIterator & cur, MatchStringAdv & match)
 
 
 /// Find the most backward consecutive match within same paragraph while searching backwards.
-MatchResult findMostBackwards(DocIterator & cur, MatchStringAdv const & match, MatchResult &expected)
+MatchResult findMostBackwards(DocIterator & cur, MatchStringAdv const & match, MatchResult const &expected)
 {
 	DocIterator cur_begin = cur;
 	cur_begin.pos() = 0;

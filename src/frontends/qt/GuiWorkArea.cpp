@@ -1746,7 +1746,7 @@ GuiWorkArea * TabWorkArea::currentWorkArea() const
 }
 
 
-GuiWorkArea * TabWorkArea::workArea(Buffer & buffer) const
+GuiWorkArea * TabWorkArea::workArea(Buffer const & buffer) const
 {
 	// FIXME: this method doesn't work if we have more than one work area
 	// showing the same buffer.

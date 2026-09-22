@@ -1874,7 +1874,7 @@ void InsetMathHull::check() const
 }
 
 
-void InsetMathHull::doExtern(Cursor & cur, FuncRequest & func)
+void InsetMathHull::doExtern(Cursor & cur, FuncRequest const & func)
 {
 	//FIXME: sort out whether we want std::string or docstring for those
 	string const lang = func.getArg(0);

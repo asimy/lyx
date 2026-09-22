@@ -45,7 +45,7 @@ size_type numberOfSelections();
  * Get the sel_index-th element of the cut buffer in plain text format
  * or, if \param for_math is true, in a format suitable for mathed.
  */
-docstring selection(size_t sel_index, BufferParams & bp, bool for_math = false);
+docstring selection(size_t sel_index, BufferParams const & bp, bool for_math = false);
 
 /**
  * Replace using the font of the first selected character and select

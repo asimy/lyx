@@ -57,13 +57,13 @@ void mathed_string_dim(FontInfo const & font,
 
 int mathed_string_width(FontInfo const &, docstring const & s);
 
-docstring const & mathedSymbol(MetricsBase & mb, latexkeys const * sym);
+docstring const & mathedSymbol(MetricsBase const & mb, latexkeys const * sym);
 
 int mathedSymbolDim(MetricsBase & mb, Dimension & dim, latexkeys const * sym);
 
 void mathedSymbolDraw(PainterInfo & pi, int x, int y, latexkeys const * sym);
 
-void metricsStrRedBlack(MetricsInfo & mi, Dimension & dim, docstring const & s);
+void metricsStrRedBlack(MetricsInfo const & mi, Dimension & dim, docstring const & s);
 
 void drawStrRed(PainterInfo & pi, int x, int y, docstring const & s);
 void drawStrBlack(PainterInfo & pi, int x, int y, docstring const & s);

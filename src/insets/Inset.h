@@ -635,7 +635,7 @@ public:
 	///
 	virtual ColorCode labelColor() const;
 	///
-	Color getModeDependentColor(PainterInfo & pi) const;
+	Color getModeDependentColor(PainterInfo const & pi) const;
 	///
 	Color getModeDependentColor(ColorCode const fgc, ColorCode const bgc) const;
 

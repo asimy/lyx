@@ -213,7 +213,7 @@ void RenderPreview::addPreview(docstring const & latex_snippet,
 
 
 void RenderPreview::addPreview(docstring const & latex_snippet,
-                               graphics::PreviewLoader & ploader,
+                               graphics::PreviewLoader const & ploader,
                                bool ignore_lyxrc)
 {
 	if (lyxrc.preview == LyXRC::PREVIEW_OFF && !ignore_lyxrc)

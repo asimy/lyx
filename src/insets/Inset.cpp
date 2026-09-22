@@ -303,7 +303,7 @@ FontInfo Inset::getLabelfont() const
 }
 
 
-Color Inset::getModeDependentColor(PainterInfo & pi) const
+Color Inset::getModeDependentColor(PainterInfo const & pi) const
 {
 	FontInfo font = pi.base.font;
 	bool invert = false;

@@ -243,7 +243,7 @@ public:
 	GuiWorkArea * addWorkArea(Buffer & buffer, GuiView & view);
 	bool removeWorkArea(GuiWorkArea *);
 	GuiWorkArea * currentWorkArea() const;
-	GuiWorkArea * workArea(Buffer & buffer) const;
+	GuiWorkArea * workArea(Buffer const & buffer) const;
 	GuiWorkArea * workArea(int index) const;
 	void paintEvent(QPaintEvent *) override;
 

@@ -264,7 +264,7 @@ private:
 	///
 	void validateCurrentView();
 	///
-	void updateCurrentView(FuncRequest const & cmd, DispatchResult & dr);
+	void updateCurrentView(FuncRequest const & cmd, DispatchResult const & dr);
 	///
 	bool closeAllViews();
 	/// Things that need to be done when the OSes session manager

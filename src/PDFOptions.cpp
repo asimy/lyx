@@ -94,7 +94,7 @@ void PDFOptions::writeFile(ostream & os) const
 }
 
 
-void PDFOptions::writeLaTeX(OutputParams & runparams, otexstream & os,
+void PDFOptions::writeLaTeX(OutputParams const & runparams, otexstream & os,
 			    bool hyperref_already_provided) const
 {
 	// FIXME Unicode

@@ -114,9 +114,9 @@ public:
 	void infoize2(odocstream &) const override;
 
 	/// fold the macro in the next metrics call
-	void fold(Cursor & cur);
+	void fold(Cursor const & cur);
 	/// unfold the macro in the next metrics call
-	void unfold(Cursor & cur);
+	void unfold(Cursor const & cur);
 	/// will it be folded or unfolded in the next metric call?
 	bool folded() const;
 

@@ -36,7 +36,7 @@ public:
 	/// output to lyx header
 	void writeFile(std::ostream &) const;
 	/// output to tex header
-	void writeLaTeX(OutputParams &, otexstream &,
+	void writeLaTeX(OutputParams const &, otexstream &,
 			bool hyperref_already_provided) const;
 	/// validate colors
 	void validate(LaTeXFeatures &) const;

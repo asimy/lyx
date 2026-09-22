@@ -1011,7 +1011,7 @@ public:
 	///
 	bool setFixedWidth(row_type r, col_type c);
 	/// return true of update is needed
-	bool updateColumnWidths(MetricsInfo & mi);
+	bool updateColumnWidths(MetricsInfo const & mi);
 	///
 	idx_type columnSpan(idx_type cell) const;
 	///
@@ -1212,9 +1212,9 @@ public:
 	/// lock cell with given index
 	void edit(Cursor & cur, bool front, EntryDirection entry_from) override;
 	/// get table row from x coordinate
-	int rowFromY(Cursor & cur, int y) const;
+	int rowFromY(Cursor const & cur, int y) const;
 	/// get table column from y coordinate
-	int columnFromX(Cursor & cur, int x) const;
+	int columnFromX(Cursor const & cur, int x) const;
 	///
 	Inset * editXY(Cursor & cur, int x, int y) override;
 	/// can we go further down on mouse click?
@@ -1295,7 +1295,7 @@ private:
 	bool clickable(BufferView const &, int x, int y) const override;
 
 	///
-	void drawCellLines(PainterInfo &, int x, int y, row_type row,
+	void drawCellLines(PainterInfo const &, int x, int y, row_type row,
 			   idx_type cell) const;
 	///
 	void setCursorFromCoordinates(Cursor & cur, int x, int y) const;
@@ -1317,7 +1317,7 @@ private:
 	///
 	void cutSelection(Cursor & cur);
 	///
-	void getSelection(Cursor & cur, row_type & rs, row_type & re,
+	void getSelection(Cursor const & cur, row_type & rs, row_type & re,
 			  col_type & cs, col_type & ce) const;
 	///
 	bool insertPlaintextString(BufferView &, docstring const & buf, bool usePaste);

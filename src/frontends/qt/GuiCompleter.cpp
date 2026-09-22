@@ -293,7 +293,7 @@ bool GuiCompleter::inlineVisible() const
 }
 
 
-void GuiCompleter::updateVisibility(Cursor & cur, bool start, bool keep)
+void GuiCompleter::updateVisibility(Cursor const & cur, bool start, bool keep)
 {
 	// parameters which affect the completion
 	bool moved = cur != old_cursor_;
