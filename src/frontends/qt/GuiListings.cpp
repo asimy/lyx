@@ -46,18 +46,6 @@ namespace frontend {
 /////////////////////////////////////////////////////////////////////
 
 
-struct dialect_info {
-	/// the dialect
-	char const * dialect;
-	/// the associated language
-	char const * language;
-	/// representation of the dialect in the gui
-	char const * gui;
-	/// is this the default dialect?
-	bool is_default;
-};
-
-
 char const * font_sizes[] =
 { "default", "tiny", "scriptsize", "footnotesize", "small", "normalsize", "large",
   "Large", "" };

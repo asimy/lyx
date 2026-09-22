@@ -140,8 +140,6 @@ struct LabelInfo {
 	docstring label;
 	/// label inset
 	InsetLabel const * inset;
-	/// associated references cache
-	Buffer::References references;
 	/// whether this label is active (i.e., not deleted)
 	bool active;
 };

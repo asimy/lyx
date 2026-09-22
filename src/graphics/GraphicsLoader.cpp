@@ -22,7 +22,6 @@
 #include "support/Timeout.h"
 
 #include <list>
-#include <queue>
 #include <memory>
 #include <set>
 
@@ -55,8 +54,6 @@ private:
 	list<Cache::ItemPtr> cache_queue_;
 	/// Used to make the insertion of new elements faster.
 	set<Cache::ItemPtr> cache_set_;
-	/// Newly touched elements go here. loadNext moves them to cache_queue_
-	queue<Cache::ItemPtr> bucket_;
 	///
 	Timeout timer;
 	///

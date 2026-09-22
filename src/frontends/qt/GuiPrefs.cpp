@@ -2609,7 +2609,6 @@ void PrefConverters::updateRC(LyXRC const & rc)
 	cacheCB->setChecked(rc.use_converter_cache);
 	needauthForbiddenCB->setChecked(rc.use_converter_needauth_forbidden);
 	setCheckboxBlockSignals(needauthCB, rc.use_converter_needauth);
-	QString max_age;
 	doubleToWidget(maxAgeLE, (double(rc.converter_cache_maxage) / 86400.0), 'g', 6);
 	updateGui();
 }

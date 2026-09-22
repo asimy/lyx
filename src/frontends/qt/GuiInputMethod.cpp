@@ -53,8 +53,6 @@ struct GuiInputMethod::Private
 	Cursor * cur_;
 	/// if undergoing preedit input is overriding a selection
 	bool has_selection_ = false;
-	///
-	bool has_multiple_rows_;
 
 	QInputMethod * sys_im_ = guiApp->inputMethod();
 	QLocale locale_;

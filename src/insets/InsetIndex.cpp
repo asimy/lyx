@@ -1647,7 +1647,6 @@ private:
 	// Parsed index entry.
 	std::vector<docstring> terms_; // Up to three entries, in general.
 	docstring sort_as_;
-	docstring command_;
 	bool has_start_range_ = false;
 	bool has_end_range_ = false;
 	docstring see_;
