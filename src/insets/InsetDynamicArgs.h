@@ -23,7 +23,7 @@ namespace lyx {
 class InsetDynamicArgs : public InsetCollapsible {
 public:
 	///
-	InsetDynamicArgs(Buffer *);
+	explicit InsetDynamicArgs(Buffer *);
 	///
 	bool getStatus(Cursor &, FuncRequest const &, FuncStatus &) const override;
 	///
