@@ -2116,10 +2116,8 @@ bool isAtOther(docstring const passage, docstring & context)
 
 		// catcode changes are local, so skip those inside
 		// local contexts (groups)
-		if (contains(token, '{'))
-			++group_level;
-		if (contains(token, '}'))
-			--group_level;
+		group_level += count_char(token, '{');
+		group_level -= count_char(token, '}');
 
 		if (token == "\\makeatletter" && group_level == 0) {
 			context = from_ascii(token);
