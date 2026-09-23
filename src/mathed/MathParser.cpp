@@ -1085,8 +1085,10 @@ bool Parser::parse1(InsetMathGrid & grid, unsigned flags,
 
 			// read parameters
 			int nargs = 0;
-			while (good() && nextToken().cat() != catBegin)
+			while (good() && nextToken().cat() != catBegin) {
+				getToken();
 				++nargs;
+			}
 			nargs /= 2;
 
 			// read definition
