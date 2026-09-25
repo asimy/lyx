@@ -107,6 +107,11 @@
 
 !!Changes with respect to external programs and libraries in 2.6:
 
+- Support for LyXBlogger (the "blog" export format) has been dropped.
+  LyXBlogger has been unmaintained since 2012, is python 2 only, and posts
+  over WordPress XML-RPC, which current WordPress installations disable by
+  default. It could not be used with the python 3 that LyX requires.
+
 
 !!Known issues in version 2.6.0
 
