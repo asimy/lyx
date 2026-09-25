@@ -66,10 +66,9 @@ static string const python_call(string const & binary, bool verbose = false)
 
 	if (verbose)
 		lyxerr << "Examining " << binary << "\n";
-	// Check whether this is a python 2 or 3 binary. The candidate may be
-	// a bare name ("python3"), a name plus argument ("py -3") or a quoted
-	// absolute path found with walking-path fallback; split it into argv
-	// so the probe never goes through a shell.
+	// The candidate may be a bare name ("python3"), a name plus argument
+	// ("py -3") or a quoted absolute path found with walking-path fallback;
+	// split it into argv so the probe never goes through a shell.
 	vector<string> argv = splitCommandTokens(binary);
 	if (argv.empty())
 		return string();
@@ -185,7 +184,7 @@ vector<string> pythonArgvForm()
 // consumers: About dialog
 string const python_info()
 {
-	const string info_script = "import sys; print('{} ({})'.format(sys.version.split()[0],sys.executable), end='')";
+	const string info_script = "import sys; print(f'{sys.version.split()[0]} ({sys.executable})', end='')";
 	if (!hasPython())
 		return("None");
 
