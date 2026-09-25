@@ -1945,10 +1945,12 @@ void TextMetrics::setCursorFromCoordinates(Cursor & cur, int x, int y)
 
 	Row const * row = getRowNearY(y);
 	LASSERT(row != nullptr, return);
-	auto [pos, bound] = getPosNearX(*row, x);
-	cur.text()->setCursor(cur, row->pit(), pos, true, bound);
-	// remember new position.
-	cur.setTargetX();
+	auto [pos, bound] = getPosNearX(*row, x, false);
+	if (pos != -1) {
+		cur.text()->setCursor(cur, row->pit(), pos, true, bound);
+		// remember new position.
+		cur.setTargetX();
+	}
 }
 
 

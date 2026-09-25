@@ -254,7 +254,8 @@ public:
 	Inset * editXY(Cursor & cur, int x, int y);
 
 	/// sets cursor only within this Text.
-	/// x,y are screen coordinates
+	/// x,y are screen coordinates.
+	/// Do nothing if there is no valid position on row.
 	void setCursorFromCoordinates(Cursor & cur, int x, int y);
 
 	///

@@ -1296,7 +1296,8 @@ private:
 	///
 	void drawCellLines(PainterInfo const &, int x, int y, row_type row,
 			   idx_type cell) const;
-	///
+	/// Sets the cursor at (\c x, \c y) if possible (do nothing if
+	/// there is no valid cursor position on row covered by \c y).
 	void setCursorFromCoordinates(Cursor & cur, int x, int y) const;
 
 	///
