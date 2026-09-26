@@ -1757,7 +1757,7 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 				break;
 			} else {
 				// if there is not a label yet, insert one
-				// this categorically differes in texted and mathed
+				// this categorically differs in texted and mathed
 				docstring new_label;
 				if (dit.nextInset() && dit.nextInset()->asInsetMath() && dit.nextInset()->asInsetMath()->asHullInset()) {
 					// in mathed, we set the label via InsetMathHull::label()
