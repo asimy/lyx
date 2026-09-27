@@ -1724,6 +1724,11 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 		vector<string> const pids = getVectorFromString(cmd.getArg(0));
 		string const type = cmd.getArg(1);
 		int id = convert<int>(pids.back());
+		pos_type pos = 0;
+		// Argument 1 might be row,pos,parid for mathed.
+		// For texted, we have only parid.
+		if (pids.size() > 2)
+			pos = convert<size_t>(pids.at(1));
 		row_type row = -1;
 		inserted_label_.clear();
 		if (id < 0)
@@ -1737,10 +1742,13 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 				++i;
 				continue;
 			}
+			Inset * ins = dit.nextInset();
+			if (!dit.inMathed() && pos > 0 && pos <= dit.lastpos())
+				ins = dit.paragraph().getInset(pos);
 			string label;
-			if (dit.nextInset() && dit.nextInset()->asInsetMath() && dit.nextInset()->asInsetMath()->asHullInset()) {
+			if (ins && ins->asInsetMath() && ins->asInsetMath()->asHullInset()) {
 				row = convert<row_type>(pids.front());
-				label = to_utf8(dit.nextInset()->asInsetMath()->asHullInset()->label(row));
+				label = to_utf8(ins->asInsetMath()->asHullInset()->label(row));
 			} else
 				label = dit.innerParagraph().getLabelForXRef();
 			if (!label.empty()) {
@@ -1759,7 +1767,7 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 				// if there is not a label yet, insert one
 				// this categorically differes in texted and mathed
 				docstring new_label;
-				if (dit.nextInset() && dit.nextInset()->asInsetMath() && dit.nextInset()->asInsetMath()->asHullInset()) {
+				if (ins && ins->asInsetMath() && ins->asInsetMath()->asHullInset()) {
 					// in mathed, we set the label via InsetMathHull::label()
 					// but we need to assure it is unique
 					new_label = from_ascii("eq:equation");
@@ -1771,7 +1779,7 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 					// record undo for the math inset next to dit
 					CursorData(dit).recordUndo();
 					// insert the label to the desired row of the hull inset
-					dit.nextInset()->asInsetMath()->asHullInset()->label(row, new_label, true);
+					ins->asInsetMath()->asHullInset()->label(row, new_label, true);
 					// needed to get the new label into the buffer list
 					cur.buffer()->updateBuffer();
 				} else {

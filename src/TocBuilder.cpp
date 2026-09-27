@@ -17,6 +17,7 @@
 
 #include "support/convert.h"
 #include "support/lassert.h"
+#include "support/lstrings.h"
 
 using namespace std;
 
@@ -105,9 +106,17 @@ void TocBuilder::mathMultilineItem(docstring const & arg_str, Toc::size_type row
 		(str.empty() || !stack_.top().is_captioned) ? "" :  ", ";
 	item.str(str + from_ascii(delim) + arg_str);
 	docstring parID = item.parIDs();
-	if (!stack_.empty())
-		parID = (*toc_)[stack_.top().pos].dit().paragraphGotoArgument(true);
-	item.setParIDs(convert<docstring>(row) + ',' + parID);
+	docstring pos;
+	if (!stack_.empty()) {
+		vector<docstring> const pidPos =
+			support::getVectorFromString((*toc_)[stack_.top().pos].dit().paragraphGotoArgument(),
+						     from_ascii(" "));
+		parID = pidPos.front();
+		pos = pidPos.back();
+	}
+	// LFUN_REFERENCE_TO_PARAGRAPH needs row,pos,parID in order to
+	// find the correct place for the label
+	item.setParIDs(convert<docstring>(row)+ ',' + pos + ',' + parID);
 	stack_.top().is_captioned = true;
 }
 
