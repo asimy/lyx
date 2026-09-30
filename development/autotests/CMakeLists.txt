@@ -114,6 +114,7 @@ if(QT_USES_X11)
         -DPACKAGE=${PACKAGE}
 	-DFRONTEND=${LYX_USE_QT}
         -DLOCALE_DIR=${LOCALE_DIR}
+	-DPYTHON=${LYX_PYTHON_EXECUTABLE}
         -P ${TOP_SRC_DIR}/development/autotests/single-test.cmake)
       settestlabel(keytest/${_t} "key")
       set_tests_properties(keytest/${_t} PROPERTIES RUN_SERIAL ON)
