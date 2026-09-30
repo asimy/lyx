@@ -756,11 +756,16 @@ public:
 	/// \return the InsetLabel associated with this \p label string
 	/// If \p active is true we only return active labels
 	/// (see @ref activeLabel)
+	/// With \p escaped = true the \p label string is
+	/// escaped via support::escape()
 	InsetLabel const * insetLabel(docstring const & label,
-				      bool const active = false) const;
+				      bool const active = false,
+				      bool const escaped = false) const;
 	/// \return true if this \param label is an active label.
 	/// Inactive labels are currently deleted labels (in ct mode)
-	bool activeLabel(docstring const & label) const;
+	/// With \p escaped = true the \p label string is
+	/// escaped via support::escape()
+	bool activeLabel(docstring const & label, bool const escaped = false) const;
 
 	/// return a list of all used branches (also in children)
 	void getUsedBranches(std::list<docstring> &, bool const from_master = false) const;
