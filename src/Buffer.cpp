@@ -4253,19 +4253,20 @@ void Buffer::setInsetLabel(docstring const & label, InsetLabel const * il,
 
 
 InsetLabel const * Buffer::insetLabel(docstring const & label,
-				      bool const active) const
+				      bool const active, bool const escaped) const
 {
 	for (auto const & rc : masterBuffer()->d->label_cache_) {
-		if (rc.label == label && (rc.active || !active))
+		docstring const lab = escaped ? escape(rc.label) : rc.label;
+		if (lab == label && (rc.active || !active))
 			return rc.inset;
 	}
 	return nullptr;
 }
 
 
-bool Buffer::activeLabel(docstring const & label) const
+bool Buffer::activeLabel(docstring const & label, bool const escaped) const
 {
-	return insetLabel(label, true) != nullptr;
+	return insetLabel(label, true, escaped) != nullptr;
 }
 
 

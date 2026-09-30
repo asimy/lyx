@@ -1175,7 +1175,7 @@ int LaTeX::scanLogFile(TeXErrors & terr)
 				if (regex_match(ml_token, sub, undef_ref)) {
 					string const ref = sub.str(1);
 					Buffer const * buf = theBufferList().getBufferFromTmp(file.absFileName());
-					if (!buf || !buf->masterBuffer()->activeLabel(from_utf8(ref))) {
+					if (!buf || !buf->masterBuffer()->activeLabel(from_utf8(ref), true)) {
 						terr.insertRef(getLineNumber(ml_token), from_ascii("Reference undefined"),
 							from_utf8(ml_token), child_name);
 						retval |= UNDEF_UNKNOWN_REF;
@@ -1189,7 +1189,7 @@ int LaTeX::scanLogFile(TeXErrors & terr)
 				if (regex_match(token, sub, undef_ref)) {
 					string const ref = sub.str(1);
 					Buffer const * buf = theBufferList().getBufferFromTmp(file.absFileName());
-					if (!buf || !buf->masterBuffer()->activeLabel(from_utf8(ref))) {
+					if (!buf || !buf->masterBuffer()->activeLabel(from_utf8(ref), true)) {
 						terr.insertRef(getLineNumber(token), from_ascii("Reference undefined"),
 							from_utf8(token), child_name);
 						retval |= UNDEF_UNKNOWN_REF;
