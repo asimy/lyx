@@ -391,6 +391,10 @@ public:
 	Element & back() { return elements_.back(); }
 	///
 	Element const & back() const { return elements_.back(); }
+	///
+	size_type size() const { return elements_.size(); }
+	///
+	Element const & operator[](size_type i) const { return elements_[i]; }
 
 	/// add element at the end and update width
 	void push_back(Element const &);

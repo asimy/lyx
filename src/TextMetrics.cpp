@@ -519,31 +519,30 @@ Row newRow(TextMetrics const & tm, pit_type pit, pos_type pos, bool is_rtl,
 class CollectInfo {
 public:
 	//
-	CollectInfo(Row::iterator const & it, BufferView & bv, bool rtl)
-		: bv_(bv), inset_(const_cast<Inset *>(it->inset)), pos_(it->pos), rtl_(rtl),
-		  itbeg_(next(it)), tm_(bv_.textMetrics(inset_->getText(0))),
-		  pm_(tm_.resetParMetrics(0)) {}
+	CollectInfo(Row const & row, size_type i, BufferView & bv)
+		: bv_(bv), inset_(const_cast<Inset *>(row[i].inset)),
+		  tm_(bv_.textMetrics(inset_->getText(0))), pm_(tm_.resetParMetrics(0)),
+		  pos_(row[i].pos), rtl_(row[i].isRTL()), ibeg_(i + 1)  {}
 	//
-	void itbeg(Row::iterator const & it) { itbeg_ = it; }
+	void ibeg(size_type i) { ibeg_ = i; }
 	//
 	pos_type pos() const { return pos_; }
 	//
-	Row::iterator collectInsetRow(Row & row, Row::iterator const & itend)
+	size_type collectInsetRow(Row & row, size_type iend)
 	{
-		pos_type const ipos = (itbeg_ != itend) ? itbeg_->pos : 0;
+		pos_type const ipos = (ibeg_ < iend) ? row[ibeg_].pos : 0;
 		// FIXME: what to do for PREEDIT?
 		pm_.rows().push_back(newRow(tm_, 0, ipos, inset_->getText(0)->isRTL(0)/*, shift=0*/));
 		Row & rb = pm_.rows().back();
 		// move elements in the newly created row
 		// FIXME: use std::make_move_iterator
-		rb.insert(rb.end(), itbeg_, itend);
+		rb.insert(rb.end(), row.begin() + ibeg_, row.begin() + iend);
 		rb.endpos(rb.empty() ? rb.pos() : (rb.back().endpos + rb.back().trimmed));
 		// make sure that the RTL elements are in reverse ordering
 		rb.reverseRTL();
-		setRowMargins(rb, tm_, itbeg_->pos);
+		setRowMargins(rb, tm_, ipos);
 		// replace them with a single INSETROW element
-		auto begidx = itbeg_ - row.begin();
-		row.erase(itbeg_, itend);
+		row.erase(row.begin() + ibeg_, row.begin() + iend);
 		Row::Element irelt(Row::INSETROW, pos_, Font(), rtl_, Change());
 		irelt.endpos = pos_;
 		irelt.inset = inset_;
@@ -557,9 +556,9 @@ public:
 
 		irelt.irow = RowPtr(bv_, inset_, pm_.rows().size() - 1);
 		irelt.dim = irelt.irow->dim();
-		itbeg_ = row.insert(row.begin() + begidx, irelt);
+		row.insert(row.begin() + ibeg_, irelt);
 		// Return updated iterator because elements have been deleted
-		return next(itbeg_);
+		return ibeg_ + 1;
 
 	}
 
@@ -575,17 +574,17 @@ private:
 	BufferView & bv_;
 	//
 	Inset * inset_;
+	//
+	TextMetrics & tm_;
+	//
+	ParagraphMetrics & pm_;
 	// The position of the flowing inset in the host inset
 	pos_type pos_;
 	// The direction of the inset
 	bool rtl_ = false;
 	// The element in the row where the inset contents begins (after
 	// INSETBEGIN or at start of row).
-	Row::iterator itbeg_;
-	//
-	TextMetrics & tm_;
-	//
-	ParagraphMetrics & pm_;
+	size_type ibeg_;
 };
 
 
@@ -599,21 +598,21 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 	for (auto & row : rows) {
 		// all the WIP insets start at the first element.
 		for (CollectInfo & ci : lst)
-			ci.itbeg(row.begin());
+			ci.ibeg(0);
 		// row.pos() may refer to a position in a flowing inline inset.
 		// Fix it to the position of the INSETBEGIN of the outer such
 		// inset.
 		if (!lst.empty())
 			row.pos(lst.back().pos());
 
-		Row::iterator it = row.begin();
 		int partial_width = row.left_margin;
-		while (it != row.end()) {
+		size_type i = 0;
+		while (i < row.size()) {
 			// Handle current element.
-			switch(it->type) {
+			switch(row[i].type) {
 			case Row::INSETBEGIN: {
 				// a new inset collect
-				lst.emplace_front(it, bv, it->isRTL());
+				lst.emplace_front(row, i, bv);
 				break;
 			}
 			case Row::INSETEND: {
@@ -621,9 +620,9 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 				// Move the elements to the flowing inset's own
 				// ParagraphMetrics and insert an INSETROW element
 				// instead.
-				it = lst.front().collectInsetRow(row, it);
+				i = lst.front().collectInsetRow(row, i);
 				// it has been updated an still points to the right place
-				LATTEST(it->type == Row::INSETEND);
+				LATTEST(row[i].type == Row::INSETEND);
 				// this inset is done.
 				lst.front().setFirstLast();
 				lst.pop_front();
@@ -633,15 +632,15 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 				// nothing to do
 				break;
 			}
-			partial_width += it->full_width();
-			++it;
+			partial_width += row[i].full_width();
+			++i;
 		}
 
 		// Handle WIP insets
 		for (auto & ci : lst) {
 			// Move the elements to the flowing inset's own ParagraphMetrics
 			// and insert an INSETROW element instead.
-			ci.collectInsetRow(row, row.end());
+			ci.collectInsetRow(row, row.size());
 		}
 
 		// set the row end position from the last element (only inside flowing inset).
