@@ -24,6 +24,7 @@
 #       -DPO_BUILD_DIR=xxx \
 #       -DPACKAGE=xxx \
 #       -DFRONTEND=Qt? \
+#       -DPYTHON=${LYX_PYTHON_EXECUTABLE} \
 #       -P ${AUTOTEST_ROOT}/single-test.cmake
 
 set(KEYTEST "${AUTOTEST_ROOT}/keytest.py")
@@ -101,7 +102,7 @@ if(EXISTS "${AUTOTEST_ROOT}/${_jj}.lyx")
 endif()
 
 execute_process(
-  COMMAND python ${KEYTEST}
+  COMMAND ${PYTHON} ${KEYTEST}
   RESULT_VARIABLE KEYTEST_RES)
 if(KEYTEST_RES)
   message(FATAL_ERROR "KEYTEST failed: KEYTEST_RES=${KEYTEST_RES}")
