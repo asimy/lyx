@@ -258,8 +258,8 @@ const QColor qcolorOverlay(const QColor &fg, const QColor &bg)
 {
 	int red, green, blue, alpha;
 
-	auto fg_weight = fg.alphaF();
-	auto bg_weight = 1 - fg.alphaF();
+	float const fg_weight = fg.alphaF();
+	float const bg_weight = 1 - fg.alphaF();
 
 	red   = std::round((fg_weight*fg.redF()   + bg_weight*bg.redF()  ) * 255);
 	green = std::round((fg_weight*fg.greenF() + bg_weight*bg.greenF()) * 255);
