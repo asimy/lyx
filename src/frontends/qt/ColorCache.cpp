@@ -231,13 +231,13 @@ ARGBColor ColorCache::colorOverlay(ARGBColor const & fg, ARGBColor const & bg)
 {
 	int red, green, blue, alpha;
 
-	auto fg_weight = fg.a;
-	auto bg_weight = 1 - fg.a;
+	float const fg_weight = fg.a/255.0;
+	float const bg_weight = 1 - fg.a/255.0;
 
-	red   = std::round((fg_weight * fg.r + bg_weight * bg.r) * 255);
-	green = std::round((fg_weight * fg.g + bg_weight * bg.g) * 255);
-	blue  = std::round((fg_weight*fg.b  + bg_weight * bg.b) * 255);
-	alpha = std::round((1 - (1 - fg.a) * (1 - bg.a) * 255));
+	red   = std::round(fg_weight * fg.r + bg_weight * bg.r);
+	green = std::round(fg_weight * fg.g + bg_weight * bg.g);
+	blue  = std::round(fg_weight*fg.b  + bg_weight * bg.b);
+	alpha = std::round(1 - (1 - fg.a) * (1 - bg.a));
 
 	return ARGBColor(red, green, blue, alpha);
 }
