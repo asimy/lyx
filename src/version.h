@@ -32,8 +32,8 @@ extern char const * const lyx_version_info;
 
 // Do not remove the comment below, so we get merge conflict in
 // independent branches. Instead add your own.
-#define LYX_FORMAT_LYX 660 // spitz: ditch LyXCode
-#define LYX_FORMAT_TEX2LYX 660
+#define LYX_FORMAT_LYX 661 // koji: jarticle to ujarticle
+#define LYX_FORMAT_TEX2LYX 661
 
 #if LYX_FORMAT_TEX2LYX != LYX_FORMAT_LYX
 #ifndef _MSC_VER

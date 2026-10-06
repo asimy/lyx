@@ -37,7 +37,9 @@ import unicodedata
 from lyx2lyx_tools import (
     add_to_preamble,
     latex_length,
-    put_cmd_in_ert
+    put_cmd_in_ert,
+    insert_document_option,
+    remove_document_option
 )
 
 # Uncomment only what you need to import, please (parser_tools):
@@ -2060,6 +2062,51 @@ def revert_alltt(document):
         document.body[i] = "\\begin_layout LyX-Code"
 
 
+def convert_uplatex(document):
+    """Convert platex documents to uplatex ones"""
+    # standard japanese text styles
+    standard_classes = [
+        "jarticle", "jreport", "jbook", "tarticle", "treport", "tbook"
+    ]
+    newer_classes = [
+        # jsclasses
+        "jsarticle", "jsreport", "jsbook",
+
+        # BXjscls
+        "bxjsarticle", "bxjsreport", "bxjsbook", "bxjsslide",
+
+        # jlreq
+        "jlreq"
+    ]
+    if document.textclass in standard_classes:
+        document.textclass = "u" + document.textclass
+    elif document.textclass in newer_classes:
+        insert_document_option(document, "uplatex")
+
+def revert_uplatex(document):
+    """Revert uplatex documents to platex ones"""
+    print("test")
+    standard_classes = [
+        "ujarticle", "ujreport", "ujbook", "utarticle", "utreport", "utbook"
+    ]
+    newer_classes = [
+        # jsclasses
+        "jsarticle", "jsreport", "jsbook",
+
+        # BXjscls
+        "bxjsarticle", "bxjsreport", "bxjsbook", "bxjsslide",
+
+        # jlreq
+        "jlreq"
+    ]
+    if document.textclass in standard_classes:
+        tmp = document.textclass
+        print(tmp)
+        document.textclass = tmp.removeprefix("u")
+        # document.textclass = document.textclass.lstrip("u")
+    elif document.textclass in newer_classes:
+        remove_document_option(document, "uplatex")
+
 ##
 # Conversion hub
 #
@@ -2082,11 +2129,13 @@ convert = [
     [657, [convert_svmatters]],
     [658, [convert_use_alignedoverset, convert_alignedoverset_body]],
     [659, []],
-    [660, [convert_lyxcode]]
+    [660, [convert_lyxcode]],
+    [661, [convert_uplatex]]
 ]
 
 
 revert = [
+    [660, [revert_uplatex]],
     [659, [revert_alltt, revert_lyxcode]],
     [658, [revert_mathjax]],
     [657, [revert_use_alignedoverset]],
