@@ -2076,16 +2076,12 @@ def convert_uplatex(document):
 
 def revert_uplatex(document):
     """Revert uplatex documents to platex ones"""
-    print("test")
     standard_classes = [
         "ujarticle", "ujreport", "ujbook", "utarticle", "utreport", "utbook"
     ]
     jsclasses = [ "jsarticle", "jsreport", "jsbook" ]
     if document.textclass in standard_classes:
-        tmp = document.textclass
-        print(tmp)
-        document.textclass = tmp.removeprefix("u")
-        # document.textclass = document.textclass.lstrip("u")
+        document.textclass = document.textclass.removeprefix("u")
     elif document.textclass in jsclasses:
         remove_document_option(document, "uplatex")
 
