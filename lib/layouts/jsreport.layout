@@ -1,0 +1,16 @@
+#% Do not delete the line below; configure depends on this
+#  \DeclareLaTeXClass{Japanese Report (JS Bundle)}
+#  \DeclareCategory{Reports}
+# Japanese new standard article textclass definition file.
+# Author : Koji Yokota (yokota@lyx.org)
+
+# This style provides japanese features
+Format 120
+Provides japanese 1
+
+ClassOptions
+    Other   "uplatex"
+End
+
+# Input general definitions
+Input report.layout
