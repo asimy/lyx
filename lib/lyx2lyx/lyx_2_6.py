@@ -2068,19 +2068,10 @@ def convert_uplatex(document):
     standard_classes = [
         "jarticle", "jreport", "jbook", "tarticle", "treport", "tbook"
     ]
-    newer_classes = [
-        # jsclasses
-        "jsarticle", "jsreport", "jsbook",
-
-        # BXjscls
-        "bxjsarticle", "bxjsreport", "bxjsbook", "bxjsslide",
-
-        # jlreq
-        "jlreq"
-    ]
+    jsclasses = [ "jsarticle", "jsreport", "jsbook" ]
     if document.textclass in standard_classes:
         document.textclass = "u" + document.textclass
-    elif document.textclass in newer_classes:
+    elif document.textclass in jsclasses:
         insert_document_option(document, "uplatex")
 
 def revert_uplatex(document):
@@ -2089,22 +2080,13 @@ def revert_uplatex(document):
     standard_classes = [
         "ujarticle", "ujreport", "ujbook", "utarticle", "utreport", "utbook"
     ]
-    newer_classes = [
-        # jsclasses
-        "jsarticle", "jsreport", "jsbook",
-
-        # BXjscls
-        "bxjsarticle", "bxjsreport", "bxjsbook", "bxjsslide",
-
-        # jlreq
-        "jlreq"
-    ]
+    jsclasses = [ "jsarticle", "jsreport", "jsbook" ]
     if document.textclass in standard_classes:
         tmp = document.textclass
         print(tmp)
         document.textclass = tmp.removeprefix("u")
         # document.textclass = document.textclass.lstrip("u")
-    elif document.textclass in newer_classes:
+    elif document.textclass in jsclasses:
         remove_document_option(document, "uplatex")
 
 ##
