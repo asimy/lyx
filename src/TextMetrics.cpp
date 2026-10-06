@@ -534,6 +534,15 @@ public:
 		// FIXME: what to do for PREEDIT?
 		pm_.rows().push_back(newRow(tm_, 0, ipos, inset_->getText(0)->isRTL(0)/*, shift=0*/));
 		Row & rb = pm_.rows().back();
+		// Transfer boundaries to the flowing row if applicable
+		if (ibeg_ == 0) {
+			rb.start_boundary(row.start_boundary());
+			row.start_boundary(false);
+		}
+		if (iend == row.size()) {
+			rb.end_boundary(row.end_boundary());
+			row.end_boundary(false);
+		}
 		// move elements in the newly created row
 		// FIXME: use std::make_move_iterator
 		rb.insert(rb.end(), row.begin() + ibeg_, row.begin() + iend);
