@@ -1,10 +1,10 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 661
 \begin_document
 \begin_header
 \save_transient_properties true
 \origin /systemlyxdir/examples/ja/Modules/
-\textclass jarticle
+\textclass bxjsarticle
 \use_default_options true
 \begin_modules
 knitr
@@ -14,9 +14,9 @@ knitr
 \language_package none
 \inputencoding utf8
 \fontencoding auto
-\font_roman "default" "IPAexMincho"
-\font_sans "default" "IPAexGothic"
-\font_typewriter "default" "IPAGothic"
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
 \font_math "auto" "auto"
 \font_default_family default
 \use_non_tex_fonts false
@@ -40,6 +40,7 @@ knitr
 \use_hyperref false
 \papersize default
 \use_geometry true
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -72,7 +73,7 @@ knitr
 \table_alt_row_colors_start 1
 \index Index
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \leftmargin 2.5cm
 \topmargin 2.5cm
@@ -82,6 +83,7 @@ knitr
 \tocdepth 3
 \paragraph_separation indent
 \paragraph_indentation default
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style english
