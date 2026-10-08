@@ -3243,6 +3243,7 @@ static bool import(GuiView * lv, FileName const & filename,
 		string filename2 = (loader_format == format) ? filename.absFileName()
 			: support::changeExtension(filename.absFileName(),
 					  theFormats().extension(loader_format));
+		UndoGroupHelper ugh(b);
 		lv->currentBufferView()->insertPlaintextFile(FileName(filename2),
 			as_paragraphs);
 		guiApp->setCurrentView(lv);
