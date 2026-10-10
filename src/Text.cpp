@@ -3578,6 +3578,44 @@ void ipaChar(Cursor & cur, InsetIPAChar::Kind kind)
 }
 
 
+bool doAutoInsert(Cursor & cur)
+{
+	bool autoargs = false, inautoarg = false;
+	Layout::LaTeXArgMap args = cur.inset().getLayout().args();
+	for (auto const & argt : args) {
+		Layout::latexarg arg = argt.second;
+		if (!inautoarg && arg.insertonnewline && cur.pos() > 0) {
+			FuncRequest cmd2(LFUN_PARAGRAPH_BREAK);
+			lyx::dispatch(cmd2);
+		}
+		if (arg.autoinsert) {
+			// The cursor might have been invalidated by the replaceSelection.
+			cur.buffer()->changed(true);
+			// If we had already inserted an arg automatically,
+			// leave this now in order to insert the next one.
+			if (inautoarg) {
+				cur.leaveInset(cur.inset());
+				cur.setCurrentFont();
+				cur.posForward();
+				if (arg.insertonnewline && cur.pos() > 0) {
+					FuncRequest cmd2(LFUN_PARAGRAPH_BREAK);
+					lyx::dispatch(cmd2);
+				}
+			}
+			if (prefixIs(argt.first, "post:"))
+				cur.pos() = cur.paragraph().size();
+			else
+				cur.pos() = 0;
+			FuncRequest cmd2(LFUN_ARGUMENT_INSERT, argt.first);
+			lyx::dispatch(cmd2);
+			inautoarg = true;
+			autoargs = true;
+		}
+	}
+	return autoargs;
+}
+
+
 bool doInsertInset(Cursor & cur, Text * text,
 			  FuncRequest const & cmd, bool edit,
 			  bool pastesel, bool resetfont = false)
@@ -3675,8 +3713,13 @@ bool doInsertInset(Cursor & cur, Text * text,
 	if (edit)
 		inset->edit(cur, true);
 
-	if (!gotsel || !pastesel)
+	if (!gotsel || !pastesel) {
+		if (inset_text) {
+			// Insert auto-insert arguments
+			doAutoInsert(cur);
+		}
 		return true;
+	}
 
 	pasteFromTemp(cur, cur.buffer()->errorList("Paste"));
 	cur.buffer()->errors("Paste");
@@ -3699,38 +3742,7 @@ bool doInsertInset(Cursor & cur, Text * text,
 		if (!move_layout)
 			cur.paragraph().setPlainOrDefaultLayout(bparams.documentClass());
 		// Insert auto-insert arguments
-		bool autoargs = false, inautoarg = false;
-		Layout::LaTeXArgMap args = cur.inset().getLayout().args();
-		for (auto const & argt : args) {
-			Layout::latexarg arg = argt.second;
-			if (!inautoarg && arg.insertonnewline && cur.pos() > 0) {
-				FuncRequest cmd2(LFUN_PARAGRAPH_BREAK);
-				lyx::dispatch(cmd2);
-			}
-			if (arg.autoinsert) {
-				// The cursor might have been invalidated by the replaceSelection.
-				cur.buffer()->changed(true);
-				// If we had already inserted an arg automatically,
-				// leave this now in order to insert the next one.
-				if (inautoarg) {
-					cur.leaveInset(cur.inset());
-					cur.setCurrentFont();
-					cur.posForward();
-					if (arg.insertonnewline && cur.pos() > 0) {
-						FuncRequest cmd2(LFUN_PARAGRAPH_BREAK);
-						lyx::dispatch(cmd2);
-					}
-				}
-				if (prefixIs(argt.first, "post:"))
-					cur.pos() = cur.paragraph().size();
-				else
-					cur.pos() = 0;
-				FuncRequest cmd2(LFUN_ARGUMENT_INSERT, argt.first);
-				lyx::dispatch(cmd2);
-				autoargs = true;
-				inautoarg = true;
-			}
-		}
+		bool autoargs = doAutoInsert(cur);
 		Cursor old = cur;
 		if (!autoargs)
 			cur.leaveInset(*inset);
