@@ -1167,6 +1167,7 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 		LYXERR0("MacroContext not initialised!"
 			<< " Going through the buffer again and hope"
 			<< " the context is better then. Please report");
+		LASSERT(false, /**/ );
 		// FIXME audit updateBuffer calls
 		// This should not be here, but it is not clear yet where else it
 		// should be.
