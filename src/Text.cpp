@@ -3549,6 +3549,7 @@ void ipaChar(Cursor & cur, InsetIPAChar::Kind kind)
 bool doAutoInsert(Cursor & cur)
 {
 	bool autoargs = false, inautoarg = false;
+	cur.buffer()->updateBuffer();
 	Layout::LaTeXArgMap args = cur.inset().getLayout().args();
 	for (auto const & argt : args) {
 		Layout::latexarg arg = argt.second;
