@@ -126,6 +126,8 @@ FileName VCS::checkParentDirs(FileName const & start, std::string const & file)
 //
 /////////////////////////////////////////////////////////////////////
 
+// Don't use absolute paths here, "./" is added to guard against "-files".
+
 RCS::RCS(FileName const & m, Buffer * b) : VCS(b), master_(m)
 {
 	// Here we know that the buffer file is either already in RCS or
@@ -235,7 +237,7 @@ void RCS::registrer(string const & msg)
 	string cmd = "ci -q -u -i -t-\"";
 	cmd += msg;
 	cmd += "\" ";
-	cmd += quoteName(onlyFileName(owner_->absFileName()));
+	cmd += quoteName("./" + onlyFileName(owner_->absFileName()));
 	doVCCommand(cmd, FileName(owner_->filePath()));
 }
 
@@ -278,7 +280,7 @@ string RCS::copy(support::FileName const & newFile, string const & msg)
 LyXVC::CommandResult RCS::checkIn(string const & msg, string & log)
 {
 	int ret = doVCCommand("ci -q -u -m\"" + msg + "\" "
-		    + quoteName(onlyFileName(owner_->absFileName())),
+		    + quoteName("./" + onlyFileName(owner_->absFileName())),
 		    FileName(owner_->filePath()));
 	if (ret)
 		return LyXVC::ErrorCommand;
@@ -323,7 +325,7 @@ bool RCS::isCheckInWithConfirmation()
 string RCS::checkOut()
 {
 	owner_->markClean();
-	int ret = doVCCommand("co -q -l " + quoteName(onlyFileName(owner_->absFileName())),
+	int ret = doVCCommand("co -q -l " + quoteName("./" + onlyFileName(owner_->absFileName())),
 		    FileName(owner_->filePath()));
 	return ret ? string() : "RCS: Proceeded";
 }
@@ -367,7 +369,7 @@ bool RCS::lockingToggleEnabled()
 bool RCS::revert()
 {
 	if (doVCCommand("co -f -u" + version_ + ' '
-		    + quoteName(onlyFileName(owner_->absFileName())),
+		    + quoteName("./" + onlyFileName(owner_->absFileName())),
 		    FileName(owner_->filePath())))
 		return false;
 	// We ignore changes and just reload!
@@ -387,7 +389,7 @@ void RCS::undoLast()
 {
 	LYXERR(Debug::LYXVC, "LyXVC: undoLast");
 	doVCCommand("rcs -o" + version_ + ' '
-		    + quoteName(onlyFileName(owner_->absFileName())),
+		    + quoteName("./" + onlyFileName(owner_->absFileName())),
 		    FileName(owner_->filePath()));
 }
 
@@ -400,7 +402,7 @@ bool RCS::undoLastEnabled()
 
 void RCS::getLog(FileName const & tmpf)
 {
-	doVCCommand("rlog " + quoteName(onlyFileName(owner_->absFileName()))
+	doVCCommand("rlog " + quoteName("./" + onlyFileName(owner_->absFileName()))
 		    + " > " + quoteName(tmpf.toFilesystemEncoding()),
 		    FileName(owner_->filePath()));
 }
@@ -448,7 +450,7 @@ bool RCS::getRevisionInfo()
 		LYXERR(Debug::LYXVC, "Could not generate logfile " << tmpf);
 		return false;
 	}
-	doVCCommand("rlog -r " + quoteName(onlyFileName(owner_->absFileName()))
+	doVCCommand("rlog -r " + quoteName("./" + onlyFileName(owner_->absFileName()))
 		+ " > " + quoteName(tmpf.toFilesystemEncoding()),
 		FileName(owner_->filePath()));
 
@@ -499,7 +501,7 @@ bool RCS::prepareFileRevision(string const &revis, string & f)
 	}
 
 	doVCCommand("co -p" + rev + ' '
-	              + quoteName(onlyFileName(owner_->absFileName()))
+	              + quoteName("./" + onlyFileName(owner_->absFileName()))
 		      + " > " + quoteName(tmpf.toFilesystemEncoding()),
 		FileName(owner_->filePath()));
 	tmpf.refresh();
