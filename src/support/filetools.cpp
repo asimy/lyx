@@ -1279,6 +1279,9 @@ std::string toHexHash(const std::string & str, bool shorten)
 }
 
 
+// This keep-set is what starves the helper scripts of shell metacharacters:
+// convertDefault.py, fig2pstex.py, fig2pdftex.py and docbook2epub.py pass filenames
+// into os.system(). Re-audit DocFileName::mangledFileName if the set ever changes.
 std::string sanitizeFileName(const std::string & str)
 {
 	// The list of characters to keep is probably over-restrictive,
