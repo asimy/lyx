@@ -66,8 +66,6 @@
 
 using namespace std;
 
-#define USE_QPROCESS
-
 namespace lyx {
 namespace support {
 
@@ -251,17 +249,11 @@ string const quoteName(string const & name, quote_style style)
 		// containing " or ', therefore we don't pass user filenames
 		// to child processes if possible. We store them in a python
 		// script instead, where we don't have these limitations.
-#ifndef USE_QPROCESS
-		return (os::shell() == os::UNIX) ?
-			'\'' + subst(name, "'", "\'\\\'\'") + '\'' :
-			'"' + name + '"';
-#else
 		// According to the QProcess parser, a single double
 		// quote is represented by three consecutive ones.
 		// Here we simply escape the double quote and let our
 		// simple parser in Systemcall.cpp do the substitution.
 		return '"' + subst(name, "\"", "\\\"") + '"';
-#endif
 	case quote_shell_filename:
 		return quoteName(os::external_path(name), quote_shell);
 	case quote_python:

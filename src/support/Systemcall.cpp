@@ -33,9 +33,6 @@
 #include <QThread>
 #include <QCoreApplication>
 
-#define USE_QPROCESS
-
-
 struct Sleep : QThread
 {
 	static void millisec(unsigned long ms)
@@ -96,33 +93,6 @@ ProgressInterface * ProgressInterface::instance()
 
 
 
-
-// Reuse of instance
-#ifndef USE_QPROCESS
-int Systemcall::startscript(Starttype how, string const & what,
-			    string const & path, string const & lpath,
-			    bool /*process_events*/)
-{
-	string command =
-		to_filesystem8bit(from_utf8(latexEnvCmdPrefix(path, lpath)))
-		       + commandPrep(what);
-
-	if (how == DontWait) {
-		switch (os::shell()) {
-		case os::UNIX:
-			command += " &";
-			break;
-		case os::CMD_EXE:
-			command = "start /min " + command;
-			break;
-		}
-	} else if (os::shell() == os::CMD_EXE)
-		command = subst(command, "cmd /d /c ", "");
-
-	return ::system(command.c_str());
-}
-
-#else
 
 namespace {
 
@@ -826,4 +796,3 @@ vector<string> splitCommandTokens(string const & cmd)
 } // namespace lyx
 
 #include "moc_SystemcallPrivate.cpp"
-#endif
