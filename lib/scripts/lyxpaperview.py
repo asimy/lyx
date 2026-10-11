@@ -60,13 +60,13 @@ def find(args, path):
     if os.name != 'nt':
         # use locate if possible (faster)
         if find_exe(['locate']):
-            p1 = subprocess.Popen(['locate', '-i', args[0].lower()], stdout=subprocess.PIPE)
-            px = subprocess.Popen(['grep', '-Ei', r'\.pdf$|\.ps$'], stdin=p1.stdout, stdout=subprocess.PIPE)
+            p1 = subprocess.Popen(['locate', '-i', '--', args[0].lower()], stdout=subprocess.PIPE)
+            px = subprocess.Popen(['grep', '-Ei', '--', r'\.pdf$|\.ps$'], stdin=p1.stdout, stdout=subprocess.PIPE)
             for arg in args:
                if arg == args[0]:
                    # have this already
                    continue
-               px = subprocess.Popen(['grep', '-i', arg], stdin=px.stdout, stdout=subprocess.PIPE)
+               px = subprocess.Popen(['grep', '-i', '--', arg], stdin=px.stdout, stdout=subprocess.PIPE)
             p1.stdout.close()
             output = px.communicate()
             return output[0].decode("utf8").strip('\n')
