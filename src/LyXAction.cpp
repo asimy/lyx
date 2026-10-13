@@ -527,16 +527,6 @@ void LyXAction::init()
 
 
 /*!
- * \var lyx::FuncCode lyx::LFUN_BUFFER_AUTO_SAVE
- * \li Action: Saves the current buffer to a temporary file.
- * \li Notion: Saves the current buffer to a file named "#filename#". This LFUN
-               is called automatically by LyX, to "autosave" the current buffer.
- * \li Syntax: buffer-auto-save
- * \endvar
- */
-		{ LFUN_BUFFER_AUTO_SAVE, "buffer-auto-save", Noop, Buffer },
-
-/*!
  * \var lyx::FuncCode lyx::LFUN_BUFFER_BEGIN
  * \li Action: Move the cursor to the beginning of the document.
  * \li Syntax: buffer-begin

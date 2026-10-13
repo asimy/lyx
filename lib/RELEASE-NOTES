@@ -84,6 +84,9 @@
 - keymap-primary, keymap-secondary and keymap-toggle have been removed
   in favor of keymap-select (see above).
 
+- buffer-auto-save has been removed (bug 13374). It was a leftover from former
+  implementation; automatic saving is now configured in the preferences.
+
 !!!The following LyX function has been added and then removed in 2.6 development cycle:
 
 !!!The following layout-related changes has been done in 2.6 development cycle:

@@ -2858,9 +2858,6 @@ bool Buffer::getStatus(FuncRequest const & cmd, FuncStatus & flag) const
 		// FIXME: There is need for a command-line import.
 		//case LFUN_BUFFER_IMPORT:
 
-	case LFUN_BUFFER_AUTO_SAVE:
-		break;
-
 	case LFUN_BUFFER_EXPORT_CUSTOM:
 		// FIXME: Nothing to check here?
 		break;
@@ -3091,11 +3088,6 @@ void Buffer::dispatch(FuncRequest const & func, DispatchResult & dr)
 		doImport(argument);
 		break;
 	*/
-
-	case LFUN_BUFFER_AUTO_SAVE:
-		autoSave();
-		resetAutosaveTimers();
-		break;
 
 	case LFUN_BRANCH_ACTIVATE:
 	case LFUN_BRANCH_DEACTIVATE:
