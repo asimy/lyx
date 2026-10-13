@@ -121,7 +121,7 @@ ParagraphMetrics::getRowIndexAndPoint(pos_type pos, bool boundary) const
 
 	for (auto rit = rows_.begin(); rit != rows_.end() ; ++rit) {
 		p.y += rit->ascent();
-		if (rit->endpos() <= pos - boundary_correction) {
+		if (rit->endpos() < pos - boundary_correction) {
 			p.y += rit->descent();
 			continue;
 		}
