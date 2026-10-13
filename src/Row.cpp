@@ -371,7 +371,7 @@ ostream & operator<<(ostream & os, Row::Element const & e)
 	switch (e.type) {
 	case Row::STRING:
 		os << "STRING: `" << to_utf8(e.str) << "' ("
-		   << e.countExpanders() << " expanders.), ";
+		   << e.countExpanders() << " expanders), ";
 		break;
 	case Row::VIRTUAL:
 		os << "VIRTUAL: `" << to_utf8(e.str) << "', ";
@@ -420,17 +420,15 @@ ostream & operator<<(ostream & os, Row::Elements const & elts)
 
 ostream & operator<<(ostream & os, Row const & row)
 {
-	os << " pit: " << row.pit_ << " pos: " << row.pos_ << " end: " << row.end_
-	   << " xpos: " << row.x_
-	   << " left_margin: " << row.left_margin
-	   << " width: " << row.dim_.wid
-	   << " right_margin: " << row.right_margin
-	   << " ascent: " << row.dim_.asc
-	   << " descent: " << row.dim_.des
-	   << " separator: " << row.separator
-	   << " label_hfill: " << row.label_hfill
-	   << " end_boundary: " << row.end_boundary()
-	   << " flushed: " << row.flushed_
+	os << " pit=" << row.pit_ << " pos=" << row.pos_ << " end=" << row.end_
+	   << " xpos=" << row.x_
+	   << " left_margin=" << row.left_margin
+	   << " right_margin=" << row.right_margin
+	   << " dim: (" << row.dim_.wid << ", "  << row.dim_.asc << ", " << row.dim_.des << ")"
+	   << " separator=" << row.separator
+	   << " label_hfill=" << row.label_hfill
+	   << " boundaries: (" << row.start_boundary() << ", "  << row.end_boundary() << ")"
+	   << " flushed=" << row.flushed_
 	   << " rtl=" << row.rtl_ << "\n";
 	// We cannot use the operator above, unfortunately
 	double x = row.left_x();
