@@ -686,8 +686,9 @@ void PreviewLoader::Impl::startLoading(bool wait)
 	cs << latexparam;
 
 	// --bibtex= allows document-controlled arbitrary code
-	// execution in lyxpreview_tools.py. Tradeoff when disabling
-	// it is unresolved citations inside math/ERT preview.
+	// execution in lyxpreview_tools.py. No tradeoff in practice: the
+	// \bibdata test there is a dead regex, so previews have never run
+	// bibtex anyway.
 	//cs << " --bibtex=" << quoteName(buffer_.params().bibtexCommand());
 
 	if (buffer_.params().bufferFormat() == "lilypond-book")
