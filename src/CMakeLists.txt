@@ -185,7 +185,13 @@ endif()
 lyx_target_link_libraries(${_lyx} HUNSPELL ASPELL ENCHANT Magic)
 
 if(APPLE)
-	target_link_libraries(${_lyx} "-bind_at_load")
+	# -bind_at_load is only meaningful for the classic linker (ld64).
+	# The new linker (Xcode 15+) binds at load time anyway and warns about it.
+	execute_process(COMMAND ${CMAKE_LINKER} -v
+		OUTPUT_VARIABLE _ld_version ERROR_VARIABLE _ld_version)
+	if(_ld_version MATCHES "PROJECT:ld64-")
+		target_link_libraries(${_lyx} "-bind_at_load")
+	endif()
 	if(LYX_COCOA)
 		target_link_libraries(${_lyx} "-framework Cocoa")
 	else()
