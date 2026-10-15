@@ -9,6 +9,11 @@ cmake_minimum_required(VERSION 3.10)
 if (POLICY CMP0177)
   cmake_policy(SET CMP0177 NEW)
 endif()
+# De-duplicate libraries on link lines if the linker does not need repetition
+# (avoids "ignoring duplicate libraries" warnings from Apple's linker)
+if (POLICY CMP0156)
+  cmake_policy(SET CMP0156 NEW)
+endif()
 set(LYX_PROJECT LyX)
 # Instruct cmake to not use gnu extensions,
 # this prevents the mix of '-std=c++*' and '-std=gnu++*' flags
