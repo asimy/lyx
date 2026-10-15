@@ -124,7 +124,7 @@ docstring const InsetBranch::buttonLabel(BufferView const &) const
 	if (has_layout) {
 		InsetLayout const & il = getLayout();
 		docstring const & label_string = il.labelstring();
-		if (!label_string.empty())
+		if (!label_string.empty() && label_string != from_ascii("UNDEFINED"))
 			return symb + inv_symb + label_string;
 	}
 	docstring s;
