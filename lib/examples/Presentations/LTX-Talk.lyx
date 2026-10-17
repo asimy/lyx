@@ -1,5 +1,5 @@
 #LyX 2.6 created this file. For more info see https://www.lyx.org/
-\lyxformat 659
+\lyxformat 661
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -4787,12 +4787,16 @@ xtemplate
  command
 \end_layout
 
-\begin_layout LyX-Code
+\begin_deeper
+\begin_layout Verbatim
+
+\lang english
 
 \backslash
 EditInstance{<object type>}{<template>}{<parameters>}
 \end_layout
 
+\end_deeper
 \end_deeper
 \begin_layout Standard
 \begin_inset Separator plain
@@ -4919,39 +4923,39 @@ std
 ):
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Verbatim
 
 \backslash
 EditInstance{header}{std}{
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Verbatim
   background-color = blue!50,
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Verbatim
   color = white,
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Verbatim
 }
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Verbatim
 
 \backslash
 EditInstance{footer}{std}{
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Verbatim
   background-color = blue!50,
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Verbatim
   color = white,
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Verbatim
   separator = 
 \backslash
 hfill|
@@ -4959,14 +4963,14 @@ hfill|
 hfill,
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Verbatim
   element-order = {author,
  title,
  date,
  framenumber},
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Verbatim
 }
 \end_layout
 
