@@ -423,9 +423,8 @@ void InsetCollapsible::drawContentsDecoration(PainterInfo & pi, int x, int y,
 		int d = 0;
 		Color const col = pi.full_repaint ? Color_none : pi.backgroundColor();
 		theFontMetrics(font).rectText(buttonLabel(bv), w, a, d);
-		int const ww = max(dim.wid, w);
-		pi.pain.rectText(x + (ww - w) / 2, yy - d,
-						 buttonLabel(bv), font, col, Color_none);
+		pi.pain.rectText(x + (dim.wid - w) / 2, yy - d,
+		                 buttonLabel(bv), font, col, Color_none);
 		yy -= a + d;
 	}
 
