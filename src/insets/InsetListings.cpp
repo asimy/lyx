@@ -644,6 +644,34 @@ void InsetListings::validate(LaTeXFeatures & features) const
 }
 
 
+bool InsetListings::needsCProtection(bool const maintext, bool const fragile) const
+{
+	// displayed listings always need it.
+	if (!params().isInline())
+		return true;
+
+	// Inline listings need cprotection if they contain specific chars
+	int const nchars_escape = 9;
+	static char_type const chars_escape[nchars_escape] = {
+		'&', '_', '$', '%', '#', '^', '{', '}', '\\'};
+
+	ParagraphList const & pars = paragraphs();
+	pit_type pend = pit_type(paragraphs().size());
+
+	for (pit_type pit = 0; pit != pend; ++pit) {
+		Paragraph const & par = pars[size_type(pit)];
+		if (par.needsCProtection(fragile))
+			return true;
+		docstring const par_str = par.asString();
+		for (int k = 0; k < nchars_escape; k++) {
+			if (!maintext && contains(par_str, chars_escape[k]))
+				return true;
+		}
+	}
+	return false;
+}
+
+
 bool InsetListings::showInsetDialog(BufferView * bv) const
 {
 	bv->showDialog("listings", params2string(params()),
