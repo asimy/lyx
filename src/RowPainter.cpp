@@ -649,6 +649,9 @@ void RowPainter::paintElement(Row::Element const & e) const
 			 && cur.normalAnchor().text() == &text_)
 			pi_.selected |= isElementSelected(row_, e);
 
+		ColorCode const bgcolor = pi_.backgroundColor(e.inset, pi_.selected);
+		if (bgcolor != pi_.background_color)
+			pi_.pain.fillRectangle(x_, yo_ - e.dim.ascent(), e.dim.wid, e.dim.height(), bgcolor); 
 		paintInsetRow(e);
 		e.inset->drawContentsDecoration(pi_, x_, yo_, e.dim, true);
 
