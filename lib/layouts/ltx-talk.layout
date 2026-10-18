@@ -541,7 +541,7 @@ Style Frame
   AutoNests 
 	Standard,Itemize,Enumerate,Description,FrameTitle,FrameSubtitle,Column,
 	Columns,ColumnsCenterAligned,ColumnsTopAligned,Pause,Overprint,OverlayArea,Only,Block,AlertBlock,ExampleBlock
-	Bibliography,Quotation,Quote,Verse,Code
+	Bibliography,Quotation,Quote,Verbatim,Verbatim*,Verse,Code
   EndAutoNests
   NeedCProtect    -1
 End
@@ -748,7 +748,7 @@ Style Columns
   EndFont
   AutoNests 
 	Standard,Column,Itemize,Enumerate,Description,Pause,Overprint,OverlayArea,Only,Block,AlertBlock,ExampleBlock,
-	Bibliography,Quotation,Quote,Verse,Code
+	Bibliography,Quotation,Quote,Verbatim,Verbatim*,Verse,Code
   EndAutoNests
 End
 
@@ -984,7 +984,7 @@ Style Block
   EndArgument
   AutoNests 
 	Standard,Itemize,Enumerate,Description,Pause,Overprint,OverlayArea,Only,Quotation,
-	Quote,Verse,Code
+	Quote,Verbatim,Verbatim*,Verse,Code
   EndAutoNests
 End
 
