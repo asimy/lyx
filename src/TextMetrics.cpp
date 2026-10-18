@@ -970,8 +970,7 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 	row.endpos(end);
 
 	// End of paragraph marker, either if LyXRc requires it, or there
-	// is an end of paragraph change. The logic here is almost the
-	// same as in redoParagraph, remember keep them in sync.
+	// is an end of paragraph change.
 	ParagraphList const & pars = text_->paragraphs();
 	Change const & endchange = par.lookupChange(end);
 	if ((lyxrc.paragraph_markers || endchange.changed())
@@ -1003,57 +1002,73 @@ template<class T>
 class flexible_const_iterator {
 	typedef typename T::value_type value_type;
 public:
-
+	//
+	flexible_const_iterator(typename T::const_iterator cit) :
+		cit_(cit), cit_peek_(cit), xtra_(), xit_(xtra_.begin()) {}
+	/** In peek mode, the iterator advances without removing any extra
+	 * element. This means that it is not possible to add new ones
+	 * with put(). When peek_mode is finished, the iterator resume to
+	 * where is was.
+	 */
+	void peek_mode(bool peek) {
+		LBUFERR(peek != peek_mode_);
+		cit_peek_ = cit_;
+		xit_ = xtra_.begin();
+		peek_mode_ = peek;
+	}
 	//
 	flexible_const_iterator & operator++() {
-		if (pile_.empty())
-			++cit_;
-		else
-			pile_.pop_back();
+		if (peek_mode_) {
+			if (xit_ == xtra_.end())
+				++cit_peek_;
+			else
+				++xit_;
+		} else {
+			if (xtra_.empty())
+				++cit_;
+			else
+				xtra_.pop_front();
+			cit_peek_ = cit_;
+			xit_ = xtra_.begin();
+		}
 		return *this;
 	}
+	//
+	value_type const & operator*() const { return xit_ == xtra_.end() ? *cit_peek_ : *xit_; }
+	//
+	value_type const * operator->() const { return xit_ == xtra_.end() ? &*cit_peek_ : &*xit_; }
 
-	value_type operator*() const { return pile_.empty() ? *cit_ : pile_.back(); }
-
-	value_type const * operator->() const { return pile_.empty() ? &*cit_ : &pile_.back(); }
-
-	void put(value_type const & e) { pile_.push_back(e); }
-
-	// Put a sequence of elements on the pile (in reverse order!)
-	void put(vector<value_type> const & elts) {
-		pile_.insert(pile_.end(), elts.rbegin(), elts.rend());
+	// Equality is only possible if iterator is after the end of extra elements
+	bool operator==(flexible_const_iterator<T> const & fci) const {
+		return cit_peek_ == fci.cit_peek_ && xit_ == xtra_.end() && fci.xit_ == fci.xtra_.end();
 	}
 
-// This should be private, but declaring the friend functions is too much work
-//private:
+	void put(value_type const & e) {
+		LBUFERR(!peek_mode_);
+		xtra_.push_front(e);
+		xit_ = xtra_.begin();
+	}
+
+	// Put a sequence of elements on the list
+	void put(vector<value_type> const & elts) {
+		LBUFERR(!peek_mode_);
+		xtra_.insert(xtra_.begin(), elts.begin(), elts.end());
+		xit_ = xtra_.begin();
+	}
+
+private:
+	// Iterator to the main object
 	typename T::const_iterator cit_;
-	// A vector that is used as like a pile to store the elements to
-	// consider before incrementing the underlying iterator.
-	vector<value_type> pile_;
+	// Iterator in peek mode
+	typename T::const_iterator cit_peek_;
+	// A list of elements to consider before incrementing the underlying iterator.
+	list<value_type> xtra_;
+	// In peek mode, iterate over xtra_ without removing its elements
+	bool peek_mode_ = false;
+	// Iterator to the current extra element
+	typename list<value_type>::const_iterator xit_;
 };
 
-
-template<class T>
-flexible_const_iterator<T> flexible_begin(T const & t)
-{
-	return { t.begin(), vector<typename T::value_type>() };
-}
-
-
-template<class T>
-flexible_const_iterator<T> flexible_end(T const & t)
-{
-	return { t.end(), vector<typename T::value_type>() };
-}
-
-
-// Equality is only possible if respective piles are empty
-template<class T>
-bool operator==(flexible_const_iterator<T> const & t1,
-                flexible_const_iterator<T> const & t2)
-{
-	return t1.cit_ == t2.cit_ && t1.pile_.empty() && t2.pile_.empty();
-}
 
 Row newRow(TextMetrics const & tm, pit_type pit, pos_type pos, bool is_rtl,
            size_type shift = 0)
@@ -1157,7 +1172,6 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 	            bigrow.endpos();
 	int const next_width = max_width_ - leftMargin(pit, bigrow_endpos)
 		- rightMargin(pit);
-	Paragraph const & par = text_->getPar(pit);
 
 	// iterator pointing to paragraph to resolve macros
 	DocIterator parPos = text_->macrocontextPosition();
@@ -1176,8 +1190,8 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 	parPos.pit() = pit;
 
 	int width = 0;
-	flexible_const_iterator<Row> fcit = flexible_begin(bigrow);
-	flexible_const_iterator<Row> const end = flexible_end(bigrow);
+	auto fcit = flexible_const_iterator<Row>(bigrow.begin());
+	auto const end = flexible_const_iterator<Row>(bigrow.end());
 	while (true) {
 		bool const row_empty = rows.empty() || rows.back().empty();
 		// The row flags of previous element, if there is one.
@@ -1228,19 +1242,23 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 
 		if (elt.type == Row::INSET) {
 			parPos.pos() = elt.pos;
-			// If there is an end of paragraph marker, its size should be
-			// substracted to the available width. The logic here is
-			// almost the same as in tokenizeParagraph, remember keep them in sync.
-			int eop = 0;
-			if (elt.pos + 1 == par.size()
-				&& (lyxrc.paragraph_markers || par.lookupChange(par.size()).changed())
-				&& size_type(pit + 1) < text_->paragraphs().size()) {
-				Font f(text_->layoutFont(pit));
-				// ¶ U+00B6 PILCROW SIGN
-				eop = theFontMetrics(f).width(char_type(0x00B6));
+			// Enter peek mode: go forward without changing the data
+			fcit.peek_mode(true);
+			int xtra = 0;
+			while (!(fcit == end)) {
+				bool nobreak = fcit->row_flags & NoBreakAfter;
+				++fcit;
+				if (fcit == end)
+					break;
+				nobreak |= fcit->row_flags & NoBreakBefore;
+				if (!nobreak)
+					break;
+				xtra += fcit->dim.wid;
 			}
+			// Leave peek mode and restor iterator to where it was
+			fcit.peek_mode(false);
 			int const w = max_width_ - leftMargin(pit, elt.pos)
-				- rightMargin(pit) - eop;
+				- rightMargin(pit) - xtra;
 			int const extrawidth = redoInset(elt, parPos, w);
 			// For now only hull inset sets this, and it is alone on its row
 			if (elt.dim.wid < max_width_ || tight_)
