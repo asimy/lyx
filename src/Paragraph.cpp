@@ -1260,6 +1260,10 @@ void Paragraph::Private::latexSpecialChar(otexstream & os,
 {
 	char_type const c = owner_->getUChar(bparams, runparams, i);
 
+	// Styles that have blank as PassThruChar need bracket command
+	// termination.
+	os.forceBracketTermination(contains(style.pass_thru_chars, ' '));
+
 	// Special case: URLs with hyperref need to escape backslash, # and % (#13012).
 	// Both a layout tag and a dedicated inset seem too much effort for this.
 	string const hr_url_escape_chars = "\\#%";

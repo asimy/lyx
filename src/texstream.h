@@ -83,6 +83,7 @@ public:
 	explicit otexstream(odocstream & os)
 		: otexrowstream(os), canbreakline_(false),
 		  protectspace_(false), terminate_command_(false),
+		  force_bracket_termination_(false),
 		  parbreak_(true), blankline_(true), lastchar_(0) {}
 	///
 	void put(char_type const & c);
@@ -100,6 +101,10 @@ public:
 	void terminateCommand(bool terminate) { terminate_command_ = terminate; }
 	///
 	bool terminateCommand() const { return terminate_command_; }
+	///
+	void forceBracketTermination(bool fbt) { force_bracket_termination_ = fbt; }
+	///
+	bool forceBracketTermination() const { return force_bracket_termination_; }
 	///
 	void lastChar(char_type const & c)
 	{
@@ -121,6 +126,8 @@ private:
 	bool protectspace_;
 	///
 	bool terminate_command_;
+	///
+	bool force_bracket_termination_;
 	///
 	bool parbreak_;
 	///

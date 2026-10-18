@@ -231,7 +231,10 @@ otexstream & operator<<(otexstream & ots, docstring const & s)
 		ots.protectSpace(false);
 	}
 	if (ots.terminateCommand()) {
-		if ((c == ' ' || c == '\0' || c == '\n') && !isprotected)
+		if (ots.forceBracketTermination() && !isprotected)
+			// Terminate with brackets.
+			otrs << "{}";
+		else if ((c == ' ' || c == '\0' || c == '\n') && !isprotected)
 			// A space or line break follows. Terminate with brackets.
 			otrs << "{}";
 		else if (c != '\\' && c != '{' && c != '}')
