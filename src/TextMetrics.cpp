@@ -2358,8 +2358,9 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 				y += row.ascent();
 
 			// It is not needed to draw on screen if we are not inside
-			bool const inside = (y + row.descent() >= 0 && y - row.ascent() < wh);
-			if (inside) {
+			// To avoid crashes, use a lax interpretation of "inside"
+			int const safe_margin = wh / 2;
+			if (y + row.descent() >= -safe_margin && y - row.ascent() < wh + safe_margin) {
 				RowPainter rp(pi, *text_, row, row_x, y);
 				rp.paintOnlyInsets();
 			}
