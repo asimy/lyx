@@ -1382,6 +1382,12 @@ Style Code
 # FIXME: check this!
   DocBookAttr           language='lyx'
 End
+
+
+# beamer compatibility
+Style SemiVerbatim
+  ObsoletedBy      Code
+End
  
 Style NoteItem
   Category         MainText
