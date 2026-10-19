@@ -556,7 +556,7 @@ Style Frame
   AutoNests 
 	Standard,Itemize,Enumerate,Description,FrameTitle,FrameSubtitle,Column,
 	Columns,ColumnsCenterAligned,ColumnsTopAligned,Pause,Overprint,OverlayArea,Only,Block,
-	ExampleBlock,AlertBlock,Bibliography,Quotation,Quote,Verbatim,Verbatim*,Verse,Corollary,Definition,Definitions,
+	ExampleBlock,AlertBlock,Bibliography,Quotation,Quote,Verbatim,Verbatim*,SemiVerbatim,Verse,Corollary,Definition,Definitions,
 	Example,Examples,Fact,Lemma,Proof,Theorem,Code
   EndAutoNests
   NeedCProtect    -1
@@ -745,7 +745,7 @@ Style Columns
   EndFont
   AutoNests 
 	Standard,Column,Itemize,Enumerate,Description,Pause,Overprint,OverlayArea,Only,Block,
-	ExampleBlock,AlertBlock,Bibliography,Quotation,Quote,Verbatim,Verbatim*,Verse,Corollary,Definition,Definitions,
+	ExampleBlock,AlertBlock,Bibliography,Quotation,Quote,Verbatim,Verbatim*,SemiVerbatim,Verse,Corollary,Definition,Definitions,
 	Example,Examples,Fact,Lemma,Proof,Theorem,Code
   EndAutoNests
 End
@@ -982,7 +982,7 @@ Style Block
   EndArgument
   AutoNests 
 	Standard,Itemize,Enumerate,Description,Pause,Overprint,OverlayArea,Only,Quotation,
-	Quote,Verbatim,Verbatim*,Verse,Corollary,Definition,Definitions,Example,Examples,Fact,Lemma,Proof,Theorem,Code
+	Quote,Verbatim,Verbatim*,SemiVerbatim,Verse,Corollary,Definition,Definitions,Example,Examples,Fact,Lemma,Proof,Theorem,Code
   EndAutoNests
 End
 
