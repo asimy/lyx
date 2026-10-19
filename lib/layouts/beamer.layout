@@ -1468,6 +1468,35 @@ Style Code
 # FIXME: check this!
   DocBookAttr           language='lyx'
 End
+
+
+# This is basically the same as alltt
+# but defined by beamer itself
+Style SemiVerbatim
+  Category              MainText
+  Margin                Static
+  LatexType             Environment
+  LatexName             semiverbatim
+  NextNoIndent          1
+  TopSep                0.7
+  BottomSep             0.7
+  Align                 Left
+  AlignPossible         Block, Left, Right, Center
+  LabelType             No_Label
+  FreeSpacing           1
+  KeepEmpty             1
+  Newline               0
+  ParbreakIsNewline     1
+  PassThruChars         " ~$^_"
+  Font
+    Family              Typewriter
+  EndFont
+  DocBookTag            programlisting
+  DocBookTagType        paragraph
+# FIXME: check this!
+  DocBookAttr           language='lyx'
+End
+
  
 Style NoteItem
   Category         MainText

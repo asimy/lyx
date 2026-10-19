@@ -2062,6 +2062,28 @@ def revert_alltt(document):
         document.body[i] = "\\begin_layout LyX-Code"
 
 
+def revert_semiverbatim(document):
+    """Revert SemiVerbatim layout to LyX-Code"""
+
+    beamer = document.textclass in [
+        "beamer",
+        "scrarticle-beamer",
+        "beamerposter",
+        "article-beamer",
+    ]
+    if not beamer:
+        return
+
+    i = 0
+    while True:
+        i = find_token_exact(document.body, "\\begin_layout SemiVerbatim", i)
+        if i == -1:
+            return
+
+        # This is not ideal, but the closest we can get
+        document.body[i] = "\\begin_layout LyX-Code"
+
+
 def convert_uplatex(document):
     """Convert platex documents to uplatex ones"""
     # standard japanese text styles
@@ -2073,6 +2095,7 @@ def convert_uplatex(document):
         document.textclass = "u" + document.textclass
     elif document.textclass in jsclasses:
         insert_document_option(document, "uplatex")
+
 
 def revert_uplatex(document):
     """Revert uplatex documents to platex ones"""
@@ -2114,7 +2137,7 @@ convert = [
 
 revert = [
     [660, [revert_uplatex]],
-    [659, [revert_alltt, revert_lyxcode]],
+    [659, [revert_alltt, revert_semiverbatim, revert_lyxcode]],
     [658, [revert_mathjax]],
     [657, [revert_use_alignedoverset]],
     [656, [revert_matters]],
