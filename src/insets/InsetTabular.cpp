@@ -8230,6 +8230,10 @@ bool InsetTabular::pasteClipboard(Cursor & cur)
 	}
 	// amend cursor position if cols have been appended
 	cur.idx() += actrow * (tabular.ncols() - oldncols);
+	// The pasted cells are new insets whose Text has no macro context
+	// position yet (set in Buffer::updateBuffer), so an update is needed
+	// before the next metrics pass.
+	cur.forceBufferUpdate();
 	return true;
 }
 
