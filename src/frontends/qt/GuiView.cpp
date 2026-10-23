@@ -104,6 +104,7 @@
 #include <QPainter>
 #include <QPixmap>
 #include <QPoint>
+#include <QPointer>
 #include <QSettings>
 #include <QShowEvent>
 #include <QSlider>
@@ -561,6 +562,35 @@ public:
 	/// equivalent time_to_update = 0; but better to see it the code
 	bool stats_update_trigger_ = false;
 
+	/// Menu actions disabled while a multi-key binding is pending
+	QList<QPointer<QAction>> key_equiv_blocked_;
+
+	/// On macOS, Qt turns the binding shown after '\t' in a menu label into
+	/// a native key equivalent, which then steals the second stroke of a
+	/// multi-key binding (e.g. C-s in C-x C-s). Disable those menu items
+	/// while a prefix is pending (bug #13284).
+	void blockMenuKeyEquivalents(bool block)
+	{
+		if (!block) {
+			for (QPointer<QAction> const & a : key_equiv_blocked_)
+				if (a)
+					a->setEnabled(true);
+			key_equiv_blocked_.clear();
+			return;
+		}
+		if (!key_equiv_blocked_.isEmpty())
+			return;
+		QList<QAction *> todo = gv_->menuBar()->actions();
+		while (!todo.isEmpty()) {
+			QAction * a = todo.takeLast();
+			if (QMenu * m = a->menu())
+				todo += m->actions();
+			else if (a->isEnabled() && a->text().contains('\t')) {
+				a->setEnabled(false);
+				key_equiv_blocked_.append(a);
+			}
+		}
+	}
 };
 
 QSet<Buffer const *> GuiView::GuiViewPrivate::busyBuffers;
@@ -587,6 +617,12 @@ GuiView::GuiView(int id)
 
 	// Fill up the menu bar.
 	guiApp->menus().fillMenuBar(menuBar(), this, true);
+
+#if defined(Q_OS_MAC)
+	connect(guiApp, &GuiApplication::keyCommandStateSet, this, [this]() {
+		d.blockMenuKeyEquivalents(guiApp->isInCommandMode());
+	});
+#endif
 
 	setCentralWidget(d.stack_widget_);
 

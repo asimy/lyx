@@ -364,4 +364,9 @@ liblyxqt_a_SOURCES = \
 	$(MOCHEADER) \
 	$(NOMOCHEADER)
 
+if INSTALL_MACOSX
+liblyxqt_a_SOURCES += MenusMacOS.mm
+AM_OBJCXXFLAGS = $(AM_CXXFLAGS)
+endif
+
 EXTRA_DIST = CMakeLists.txt $(UIFILES:%=ui/%)

@@ -89,6 +89,12 @@ using namespace lyx::support;
 namespace lyx {
 namespace frontend {
 
+#if defined(Q_OS_MAC)
+// Defined in MenusMacOS.mm. Shows the key bindings appended to the labels of
+// the native menu items of \p qmenu (and its submenus) in a dimmed color.
+void greyOutBindings(QMenu * qmenu);
+#endif
+
 namespace {
 
 // macOS specific stuff is at the end.
@@ -2190,7 +2196,8 @@ struct Menu::Impl
 
 
 /// Get a MenuDefinition item label from the menu backend
-static QString label(MenuItem const & mi, MenuDefinition const & menu)
+static QString label(MenuItem const & mi, MenuDefinition const & menu,
+                     QString const & binding)
 {
 	QString label = mi.label();
 	label.replace("&", "&&");
@@ -2203,17 +2210,22 @@ static QString label(MenuItem const & mi, MenuDefinition const & menu)
 			label.replace(pos, 0, "&");
 	}
 
-	QString const binding = mi.binding();
+	if (!binding.isEmpty()) {
 #if defined(Q_OS_MAC)
-	// MacOS cannot display complex bindings, so hide those
-	// https://doc.qt.io/qt-6/macos-issues.html#menu-actions
-	// #12693
-	if (!binding.isEmpty() && !binding.contains(" "))
-		label += '\t' + binding;
+		// Strings after '\t' are automatically registered as a shortcut
+		// in macOS which causes a problem in two-stroke shortcuts
+		// https://www.lyx.org/trac/ticket/13284
+		//
+		// Also note:
+		// MacOS cannot display complex bindings, so hide those
+		// https://doc.qt.io/qt-6/macos-issues.html#menu-actions
+		// #12693
+		QString mod = binding;
+		label += '\t' + mod.replace(" ", ",");
 #else
-	if (!binding.isEmpty())
 		label += '\t' + binding;
 #endif
+	}
 
 	return label;
 }
@@ -2232,19 +2244,27 @@ void Menu::Impl::populate(QMenu * qMenu, MenuDefinition const & menu)
 			qMenu->addSeparator();
 			break;
 		case MenuItem::Submenu: {
-			QMenu * subMenu = qMenu->addMenu(label(m, menu));
+			QMenu * subMenu = qMenu->addMenu(label(m, menu, QString()));
 			populate(subMenu, m.submenu());
 			subMenu->setEnabled(!subMenu->isEmpty());
 			break;
 		}
 		case MenuItem::Command:
-		default:
+		default: {
 			// FIXME: A previous comment assured that MenuItem::Command was the
 			// only possible case in practice, but this is wrong.  It would be
 			// good to document which cases are actually treated here.
-			qMenu->addAction(new Action(m.func(), QIcon(), label(m, menu),
-			                            m.tooltip(), qMenu));
+			QString const binding = m.binding();
+			QString const lbl = label(m, menu, binding);
+			Action * act = new Action(m.func(), QIcon(), lbl, m.tooltip(), qMenu);
+#if defined(Q_OS_MAC)
+			// used by greyOutBindings() to locate the binding in the title
+			if (!binding.isEmpty())
+				act->setProperty("lyx_binding", lbl.section('\t', 1));
+#endif
+			qMenu->addAction(act);
 			break;
+		}
 		}
 }
 
@@ -2293,6 +2313,9 @@ Menu::~Menu()
 void Menu::updateView()
 {
 	guiApp->menus().updateMenu(this);
+#if defined(Q_OS_MAC)
+	greyOutBindings(this);
+#endif
 }
 
 
@@ -2768,7 +2791,7 @@ void Menus::fillMenuBar(QMenuBar * qmb, GuiView * view, bool initial)
 		}
 
 		Menu * menuptr = new Menu(view, m.submenuname(), true);
-		menuptr->setTitle(label(m, menu));
+		menuptr->setTitle(label(m, menu, QString()));
 
 #if defined(Q_OS_MAC)
 		// On Mac OS with Qt/Cocoa, the menu is not displayed if there is no action

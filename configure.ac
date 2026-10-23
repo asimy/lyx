@@ -67,6 +67,10 @@ AC_LANG(C++)
 AC_PROG_OBJC
 _AM_DEPENDENCIES([OBJC])
 
+### Objective-C++ compiler
+AC_PROG_OBJCXX
+_AM_DEPENDENCIES([OBJCXX])
+
 ### Add extra directories to check for libraries.
 LYX_WITH_DIR([extra-lib],[extra library directory],extra_lib, NONE)
 LYX_LOOP_DIR($lyx_cv_extra_lib,LYX_ADD_LIB_DIR(lyx_ldflags,$dir))

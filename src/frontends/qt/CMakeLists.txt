@@ -39,6 +39,12 @@ file(GLOB moc_files ${TOP_SRC_DIR}/src/frontends/qt/${LYX_MOC_FILES})
 
 list(REMOVE_ITEM frontends_qt_sources ${moc_files} .)
 
+if(APPLE)
+	set(frontends_qt_objcxx_sources ${TOP_SRC_DIR}/src/frontends/qt/MenusMacOS.mm)
+else()
+	set(frontends_qt_objcxx_sources "")
+endif()
+
 file(GLOB frontends_qt_headers ${TOP_SRC_DIR}/src/frontends/qt/${LYX_HPP_FILES})
 file(GLOB frontend_qt_UI ${TOP_SRC_DIR}/src/frontends/qt/ui/*.ui)
 
@@ -69,9 +75,9 @@ if(LYX_MERGE_FILES)
 	set_source_files_properties(_allinone_const.C PROPERTIES OBJECT_DEPENDS "${depends_moc_uic}")
 	set_source_files_properties(_allinone_touched.C PROPERTIES OBJECT_DEPENDS "${depends_moc_uic}")
 	add_library(frontend_qt ${library_type}
-		${_allinone_files} ${frontends_qt_headers} ${ui_files} ${resource_files})
+		${_allinone_files} ${frontends_qt_objcxx_sources} ${frontends_qt_headers} ${ui_files} ${resource_files})
 else()
-	add_library(frontend_qt ${library_type} ${frontends_qt_sources} ${frontends_qt_headers} ${ui_files} ${resource_files})
+	add_library(frontend_qt ${library_type} ${frontends_qt_sources} ${frontends_qt_objcxx_sources} ${frontends_qt_headers} ${ui_files} ${resource_files})
 endif()
 set_target_properties(frontend_qt PROPERTIES FOLDER "applications/LyX" QT_NO_UNICODE_DEFINES TRUE)
 
@@ -95,6 +101,8 @@ lyx_add_gcc_pch(frontend_qt)
 
 if(WIN32)
 	target_link_libraries(frontend_qt gdi32)
+elseif(APPLE)
+	target_link_libraries(frontend_qt "-framework AppKit")
 endif()
 
 project_source_group("${GROUP_CODE}" frontends_qt_sources frontends_qt_headers)
