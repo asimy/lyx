@@ -700,7 +700,7 @@ public:
 	///
 	bool isPartOfMultiColumn(row_type row, col_type column) const;
 	///
-	bool isPartOfMultiRow(row_type row, col_type column) const;
+	bool isPartOfMultiRow(row_type row, col_type column, bool const realcheck = false) const;
 	///
 	bool isEndOfMultiRow(row_type row, col_type column) const;
 	///
