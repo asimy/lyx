@@ -65,6 +65,9 @@ What's new
 
 - Avoid crash when one manages to set cursor inset info inset (bug 12808).
 
+- Fix handling of multirows on row insertion and handle dangling multirow
+  cells produced by previous handling that could lead to crashes (bug 13377).
+
 - Restore "Paste as PDF" on macOS which used to work in 2.4.
 
 - Fix disabling of LFUN_FONT_* lfuns with multi-cell table selection.
