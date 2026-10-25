@@ -1794,16 +1794,21 @@ bool Tabular::columnLeftLine(col_type c) const
 
 	int nrows_left = 0;
 	int total = 0;
+	bool multirow = false;
 	for (row_type r = 0; r < nrows(); ++r) {
 		idx_type const i = cellIndex(r, c);
 		if (c == cellColumn(i)) {
 			++total;
 			bool right = c > 0 && cellInfo(cellIndex(r, c - 1)).right_line;
-			if (cellInfo(i).left_line || right)
+			if (cellInfo(i).left_line || right) {
+				if (isMultiRow(i))
+					// multirows need the global setting (#12839)
+					multirow = true;
 				++nrows_left;
+			}
 		}
 	}
-	return 2 * nrows_left >= total;
+	return multirow || 2 * nrows_left >= total;
 }
 
 
