@@ -1808,6 +1808,13 @@ bool Tabular::columnLeftLine(col_type c) const
 			}
 		}
 	}
+	if (!column_info[c].align_special.empty())
+		// With custom settings, we require the global setting if
+		// 1. We do have no left rows set in table but in the global settings
+		// 2. all rows do have left lines (independent whether global settings do)
+		return (nrows_left == 0 && prefixIs(column_info[c].align_special, '|'))
+			|| nrows_left == total;
+
 	return multirow || 2 * nrows_left >= total;
 }
 
