@@ -17,6 +17,8 @@ extern "C" {
 #endif
 	void appleCleanupEditMenu();
 	void appleCleanupViewMenu();
+	// stop the Cocoa text system from swallowing Control-Q as "quote next key"
+	void appleDisableQuotedKeystroke();
 
 	// query the system preferences for users tabbing preference
 	bool appleUserTabbingPreferenceAlways();

@@ -1213,6 +1213,7 @@ GuiApplication::GuiApplication(int & argc, char ** argv)
 	setupApplescript();
 	appleCleanupEditMenu();
 	appleCleanupViewMenu();
+	appleDisableQuotedKeystroke();
 	connect(this, SIGNAL(applicationStateChanged(Qt::ApplicationState)),
 			this, SLOT(onApplicationStateChanged(Qt::ApplicationState)));
 #endif

@@ -37,6 +37,17 @@ void appleCleanupViewMenu() {
 }
 
 
+void appleDisableQuotedKeystroke() {
+	// By default, the Cocoa text system binds Control-Q (NSQuotedKeystrokeBinding)
+	// to "insert the next keystroke literally". The input context consumes it
+	// before Qt delivers a key event, so LyX never sees Meta-Q and bindings
+	// like "M-q <key>" cannot work. Register an empty binding to disable it;
+	// being a registration default, an explicit user setting still wins.
+	[[NSUserDefaults standardUserDefaults] registerDefaults:
+		@{@"NSQuotedKeystrokeBinding": @""}];
+}
+
+
 bool appleUserTabbingPreferenceAlways() {
 #if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && (__MAC_OS_X_VERSION_MAX_ALLOWED >= 101200)
 	return [NSWindow respondsToSelector:@selector(userTabbingPreference)] &&
