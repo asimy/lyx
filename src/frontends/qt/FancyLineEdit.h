@@ -56,10 +56,10 @@ class FancyLineEdit : public QLineEdit
 {
 	Q_DISABLE_COPY(FancyLineEdit)
 	Q_OBJECT
-	Q_ENUMS(Side)
 
 public:
 	enum Side {Left = 0, Right = 1};
+	Q_ENUM(Side)
 
 Q_SIGNALS:
 	void buttonClicked(Side side);
