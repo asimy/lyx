@@ -625,7 +625,7 @@ GuiView::GuiView(int id)
 	// Fill up the menu bar.
 	guiApp->menus().fillMenuBar(menuBar(), this, true);
 
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 	connect(guiApp, &GuiApplication::keyCommandStateSet, this, [this]() {
 		d.blockMenuKeyEquivalents(guiApp->isInCommandMode());
 	});
@@ -649,7 +649,7 @@ GuiView::GuiView(int id)
 	// We don't want to keep the window in memory if it is closed.
 	setAttribute(Qt::WA_DeleteOnClose, true);
 
-#if !(defined(Q_OS_WIN) || defined(Q_CYGWIN_WIN)) && !defined(Q_OS_MAC)
+#if !(defined(Q_OS_WIN) || defined(Q_CYGWIN_WIN)) && !defined(Q_OS_MACOS)
 	// assign an icon to main form. We do not do it under Qt/Win or Qt/Mac,
 	// since the icon is provided in the application bundle. We use a themed
 	// version when available and use the bundled one as fallback.
@@ -662,7 +662,7 @@ GuiView::GuiView(int id)
 	// (such as "source" and "messages")
 	setDockOptions(QMainWindow::ForceTabbedDocks);
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	// use document mode tabs on docks
 	setDocumentMode(true);
 #endif
@@ -1818,7 +1818,7 @@ void GuiView::on_lastWorkAreaRemoved()
 		return;
 	}
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	// On Mac we also close the last window because the application stay
 	// resident in memory. On other platforms we don't close the last
 	// window because this would quit the application.
@@ -2000,9 +2000,9 @@ bool GuiView::event(QEvent * e)
 #else
 	// Pre 6.8: OS-dependent
 	// 1. macOS
-	// Limit to Q_OS_MAC as this unnecessarily would also
+	// Limit to Q_OS_MACOS as this unnecessarily would also
 	// trigger on Linux with grave performance issues
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	case QEvent::ApplicationPaletteChange: {
 		// We need to update metrics here to avoid a crash (#12786)
 		theBufferList().changed(true);
@@ -2559,7 +2559,7 @@ bool GuiView::getStatus(FuncRequest const & cmd, FuncStatus & flag)
 	Buffer * doc_buffer = documentBufferView()
 		? &(documentBufferView()->buffer()) : nullptr;
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	/* In LyX/Mac, when a dialog is open, the menus of the
 	   application can still be accessed without giving focus to
 	   the main window. In this case, we want to disable the menu

@@ -51,7 +51,7 @@
 #include <QContextMenuEvent>
 #include <QHelpEvent>
 #include <QInputMethod>
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 #include <QProxyStyle>
 #include "support/AppleSupport.h"
 #endif
@@ -341,7 +341,7 @@ void GuiWorkArea::startBlinkingCaret()
 	if (!lyxerr.debugging(Debug::PAINTING)) {
 		// we are not supposed to cache this value.
 		int time = QApplication::cursorFlashTime() / 2;
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 		int const cursor_time_on = NSTextInsertionPointBlinkPeriodOn();
 		int const cursor_time_off = NSTextInsertionPointBlinkPeriodOff();
 		if (cursor_time_on > 0 && cursor_time_off > 0) {
@@ -1610,7 +1610,7 @@ TabWorkArea::TabWorkArea(QWidget * parent)
 	        this, SLOT(closeTab(int)));
 
 	setUsesScrollButtons(true);
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	// use document mode tabs
 	setDocumentMode(true);
 #endif
@@ -2232,7 +2232,7 @@ void TabWorkArea::updateTabTexts()
 			tab_text += "*";
 		QString tab_tooltip = it->abs();
 		if (buf.hasReadonlyFlag()) {
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 			QLabel * readOnlyButton = new QLabel();
 			QIcon icon = QIcon(getPixmap("images/", "emblem-readonly", "svgz,png"));
 			readOnlyButton->setPixmap(icon.pixmap(QSize(16, 16)));
@@ -2242,7 +2242,7 @@ void TabWorkArea::updateTabTexts()
 #endif
 			tab_tooltip = qt_("%1 (read only)").arg(tab_tooltip);
 		} else
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 			tabBar()->setTabButton(tab_index, QTabBar::RightSide, 0);
 #else
 			setTabIcon(tab_index, QIcon());

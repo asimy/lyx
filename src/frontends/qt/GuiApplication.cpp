@@ -77,7 +77,7 @@
 #include "support/Package.h"
 #include "support/TempFile.h"
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 #include "support/AppleScript.h"
 #include "support/AppleSupport.h"
 #include "support/linkback/LinkBackProxy.h"
@@ -156,7 +156,7 @@ using QWindowsApplication = QNativeInterface::Private::QWindowsApplication;
 #  include <objidl.h>
 #endif
 
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 #  if (QT_VERSION >= QT_VERSION_CHECK(6, 5, 0))
 #    include <QtGui/QUtiMimeConverter>
 #    define QMACMIME QUtiMimeConverter
@@ -164,7 +164,7 @@ using QWindowsApplication = QNativeInterface::Private::QWindowsApplication;
 #    include <QMacPasteboardMime>
 #    define QMACMIME QMacPasteboardMime
 #  endif
-#endif // Q_OS_MAC
+#endif // Q_OS_MACOS
 
 #include <exception>
 #include <sstream>
@@ -185,7 +185,7 @@ frontend::Application * createApplication(int & argc, char * argv[])
 
 // Setup high DPI handling. This is a bit complicated, but will be default in Qt6.
 // macOS does it by itself.
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0) && !defined(Q_OS_MAC)
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0) && !defined(Q_OS_MACOS)
     // Attribute Qt::AA_EnableHighDpiScaling must be set before QCoreApplication is created
     if (getEnv("QT_ENABLE_HIGHDPI_SCALING").empty()
 		&& getEnv("QT_AUTO_SCREEN_SCALE_FACTOR").empty())
@@ -1157,7 +1157,7 @@ GuiApplication * guiApp;
 
 GuiApplication::~GuiApplication()
 {
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	closeAllLinkBackLinks();
 #endif
 	delete d;
@@ -1205,7 +1205,7 @@ GuiApplication::GuiApplication(int & argc, char ** argv)
 	if (lyxrc.quit_on_last_window_closed)
 		setQuitOnLastWindowClosed(false);
 	*/
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	// FIXME: Do we need a lyxrc setting for this on Mac? This behaviour
 	// seems to be the default case for applications like LyX.
 	setQuitOnLastWindowClosed(false);
@@ -2541,7 +2541,7 @@ void GuiApplication::processKeySym(KeySymbol const & keysym, KeyModifier state)
 			// The keysym is either not text or it is different
 			// from the non-modifier keysym. See #9875 for the
 			// broken alt-modifier effect of having this code active.
-#if !defined(Q_OS_MAC)
+#if !defined(Q_OS_MACOS)
 			// If a non-Shift Modifier is used we have a non-bound key sequence
 			// (such as Alt+j = j). This should be omitted (#5575).
 			// On Windows, AltModifier and ControlModifier are both
@@ -2890,7 +2890,7 @@ void GuiApplication::execBatchCommands()
 		// Gives some error box here.
 		return;
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	setAttribute(Qt::AA_MacDontSwapCtrlAndMeta,lyxrc.mac_dontswap_ctrl_meta);
 #  if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 	setAttribute(Qt::AA_UseHighDpiPixmaps,true);
@@ -3028,7 +3028,7 @@ QFont const GuiApplication::typewriterSystemFont()
 			if (!isFixedPitch(font)) font.setFamily("courier");
 		}
 	}
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	// On a Mac the result is too small and it's not practical to
 	// rely on Qtconfig utility to change the system settings of Qt.
 	font.setPointSize(12);

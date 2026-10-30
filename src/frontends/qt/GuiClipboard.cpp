@@ -30,9 +30,9 @@
 #include "support/lstrings.h"
 #include "support/lyxtime.h"
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 #include "support/linkback/LinkBackProxy.h"
-#endif // Q_OS_MAC
+#endif // Q_OS_MACOS
 
 #include "frontends/alert.h"
 
@@ -318,7 +318,7 @@ FileName GuiClipboard::getAsGraphics(Cursor const & cur, GraphicsType type) cons
 	// write the (LinkBack) PDF data
 	f.write(ar);
 	if (type == LinkBackGraphicsType) {
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 		void const * linkBackData;
 		unsigned linkBackLen;
 		getLinkBackData(&linkBackData, &linkBackLen);
@@ -329,7 +329,7 @@ FileName GuiClipboard::getAsGraphics(Cursor const & cur, GraphicsType type) cons
 #else
 		// only non-Mac this should never happen
 		LATTEST(false);
-#endif // Q_OS_MAC
+#endif // Q_OS_MACOS
 	}
 
 	f.close();
@@ -494,11 +494,11 @@ bool GuiClipboard::hasGraphicsContents(Clipboard::GraphicsType type) const
 
 	// handle LinkBack for Mac
 	if (type == LinkBackGraphicsType)
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 		return isLinkBackDataInPasteboard();
 #else
 		return false;
-#endif // Q_OS_MAC
+#endif // Q_OS_MACOS
 
 	// get mime data
 	QStringList const & formats = cache_.formats();
@@ -545,7 +545,7 @@ bool GuiClipboard::hasInternal() const
 	// are notified of changes. However, on Windows ownership is
 	// emulated by Qt through the OleIsCurrentClipboard() API, while
 	// on macOS we deal with this issue by ourself.
-#ifndef Q_OS_MAC
+#ifndef Q_OS_MACOS
 	return true;
 #else
 	return false;

@@ -89,7 +89,7 @@ using namespace lyx::support;
 namespace lyx {
 namespace frontend {
 
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 // Defined in MenusMacOS.mm. Shows the key bindings appended to the labels of
 // the native menu items of \p qmenu (and its submenus) in a dimmed color.
 void greyOutBindings(QMenu * qmenu);
@@ -2353,7 +2353,7 @@ static QString label(MenuItem const & mi, MenuDefinition const & menu,
 	}
 
 	if (!binding.isEmpty()) {
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 		// Strings after '\t' are automatically registered as a shortcut
 		// in macOS which causes a problem in two-stroke shortcuts
 		// https://www.lyx.org/trac/ticket/13284
@@ -2399,7 +2399,7 @@ void Menu::Impl::populate(QMenu * qMenu, MenuDefinition const & menu)
 			QString const binding = m.binding();
 			QString const lbl = label(m, menu, binding);
 			Action * act = new Action(m.func(), QIcon(), lbl, m.tooltip(), qMenu);
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 			// used by greyOutBindings() to locate the binding in the title
 			if (!binding.isEmpty())
 				act->setProperty("lyx_binding", lbl.section('\t', 1));
@@ -2455,7 +2455,7 @@ Menu::~Menu()
 void Menu::updateView()
 {
 	guiApp->menus().updateMenu(this);
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 	greyOutBindings(this);
 #endif
 }
@@ -2909,7 +2909,7 @@ bool Menus::searchMenu(FuncRequest const & func,
 void Menus::fillMenuBar(QMenuBar * qmb, GuiView * view, bool initial)
 {
 	if (initial) {
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 		// setup special mac specific menu items, but only do this
 		// the first time a QMenuBar is created. Otherwise Qt will
 		// create duplicate items in the application menu. It seems
@@ -2919,7 +2919,7 @@ void Menus::fillMenuBar(QMenuBar * qmb, GuiView * view, bool initial)
 	} else {
 		// Clear all menubar contents before filling it.
 		qmb->clear();
-#if (defined(Q_OS_MAC))
+#if (defined(Q_OS_MACOS))
 		d->macMenuBarInit(qmb);
 #endif
 	}
@@ -2959,7 +2959,7 @@ void Menus::fillMenuBar(QMenuBar * qmb, GuiView * view, bool initial)
 		Menu * menuptr = new Menu(view, m.submenuname(), true);
 		menuptr->setTitle(label(m, menu, QString()));
 
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 		// On Mac OS with Qt/Cocoa, the menu is not displayed if there is no action
 		// so we create a temporary one here
 		QAction * action = new QAction(menuptr);

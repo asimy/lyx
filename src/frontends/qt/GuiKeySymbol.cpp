@@ -11,7 +11,7 @@
 #include <config.h>
 
 #include "GuiKeySymbol.h"
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 #include "GuiApplication.h"
 #endif
 #include "qt_helpers.h"
@@ -801,7 +801,7 @@ docstring const KeySymbol::print(KeyModifier mod, bool forgui, bool untranslated
 		str = untranslated ? seq.toString(QKeySequence::PortableText)
 				   : seq.toString(QKeySequence::NativeText);
 	else {
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 		// Qt/Mac does not use Command and friends in the
 		// portable case, but the windows-like Control+x (bug 5421).
 		str = seq.toString(QKeySequence::NativeText);
@@ -841,7 +841,7 @@ bool KeySymbol::operator==(KeySymbol const & ks) const
 KeyModifier q_key_state(Qt::KeyboardModifiers state)
 {
 	KeyModifier k = NoModifier;
-#if defined(Q_OS_MAC) && (QT_VERSION < QT_VERSION_CHECK(5, 12, 0))
+#if defined(Q_OS_MACOS) && (QT_VERSION < QT_VERSION_CHECK(5, 12, 0))
 	/// Additional check for Control and Meta modifier swap state.
 	/// Starting with Qt 5 the modifiers aren't reported correctly.
 	/// Until this is fixed a correction is required.

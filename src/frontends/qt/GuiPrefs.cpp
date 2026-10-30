@@ -345,7 +345,7 @@ PrefInput::PrefInput(GuiPreferences * form)
 	keymapLangCO->setModelColumn(0);
 
 	// reveal checkbox for switching Ctrl and Meta on Mac:
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	dontswapCB->setVisible(true);
 #else
 	dontswapCB->setVisible(false);

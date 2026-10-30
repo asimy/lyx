@@ -667,7 +667,7 @@ FindAndReplace::FindAndReplace(GuiView & parent,
 	setFocusProxy(widget_);
 	// FIXME: Allow all areas once the dialog re-orientation is fixed
 	setAllowedAreas(Qt::DockWidgetAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea));
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	// On Mac show and floating
 	setFloating(true);
 #endif

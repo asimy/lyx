@@ -362,7 +362,7 @@ bool FontLoader::available(FontInfo const & f)
 	static vector<int> cache(NUM_FAMILIES, false);
 
 	FontFamily family = f.family();
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	// Apple ships a font name "Symbol", which has more or less the same
 	// glyphs as the original PostScript Symbol font, but it uses a different
 	// encoding (see https://en.wikipedia.org/wiki/Symbol_(typeface)#cite_note-2).

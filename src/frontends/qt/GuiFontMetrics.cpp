@@ -80,7 +80,7 @@ int const strdim_cache_max_cost = 1024 * 1024;
 // Limit breakstr_cache_ total cost to 10MB of string data.
 // This is useful for documents with very large insets.
 int const breakstr_cache_max_cost = 10 * 1024 * 1024;
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
 // For some reason, the built-in cache of QTextLayout does not work or
 // exist on macOS.
 // Limit qtextlayout_cache_ size to 500 elements (we do not know the

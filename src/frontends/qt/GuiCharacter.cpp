@@ -230,7 +230,7 @@ GuiCharacter::GuiCharacter(GuiView & lv)
 	connect(resetdefault_, SIGNAL(triggered()), this, SLOT(resetToDefault()));
 	connect(resetnochange_, SIGNAL(triggered()), this, SLOT(resetToNoChange()));
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	// On Mac it's common to have tool windows which are always in the
 	// foreground and are hidden when the main window is not focused.
 	setWindowFlags(Qt::Tool);
