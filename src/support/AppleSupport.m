@@ -48,6 +48,33 @@ void appleDisableQuotedKeystroke() {
 }
 
 
+void appleGreyOutMenuSuffixes(void * menu, char const * const * suffixes, int count) {
+	NSMenu * nsmenu = (NSMenu *)menu;
+	NSMutableArray<NSString *> * nssuffixes = [NSMutableArray arrayWithCapacity:count];
+	for (int i = 0; i < count; ++i)
+		[nssuffixes addObject:[NSString stringWithUTF8String:suffixes[i]]];
+	for (NSMenuItem * item in nsmenu.itemArray) {
+		NSString * title = item.title;
+		NSString * suffix = nil;
+		for (NSString * s in nssuffixes)
+			if ([title hasSuffix:s]) {
+				suffix = s;
+				break;
+			}
+		if (!suffix)
+			continue;
+		NSMutableAttributedString * str = [[NSMutableAttributedString alloc]
+			initWithString:title
+			    attributes:@{NSFontAttributeName : [NSFont menuFontOfSize:0]}];
+		[str addAttribute:NSForegroundColorAttributeName
+		            value:[NSColor disabledControlTextColor]
+		            range:NSMakeRange(title.length - suffix.length, suffix.length)];
+		item.attributedTitle = str;
+		[str release];
+	}
+}
+
+
 bool appleUserTabbingPreferenceAlways() {
 #if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && (__MAC_OS_X_VERSION_MAX_ALLOWED >= 101200)
 	return [NSWindow respondsToSelector:@selector(userTabbingPreference)] &&

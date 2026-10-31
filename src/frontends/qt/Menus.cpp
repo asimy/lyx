@@ -72,7 +72,12 @@
 #include "support/Lexer.h"
 #include "support/lstrings.h"
 
+#ifdef Q_OS_MACOS
+#include "support/AppleSupport.h"
+#endif
+
 #include <QHash>
+#include <QKeySequence>
 #include <QList>
 #include <QMenuBar>
 #include <QProxyStyle>
@@ -89,13 +94,42 @@ using namespace lyx::support;
 namespace lyx {
 namespace frontend {
 
-#if defined(Q_OS_MACOS)
-// Defined in MenusMacOS.mm. Shows the key bindings appended to the labels of
-// the native menu items of \p qmenu (and its submenus) in a dimmed color.
-void greyOutBindings(QMenu * qmenu);
-#endif
-
 namespace {
+
+#if defined(Q_OS_MACOS)
+// Mimic the original macOS menu style so that shortcuts are presented as
+// a greyed-out color in the native menu items of \p qmenu (and its submenus)
+void greyOutBindings(QMenu * qmenu)
+{
+	// The native menu may contain items added by macOS itself (e.g. in the
+	// Edit menu), so we cannot rely on the native items and the Qt actions
+	// matching one to one. Look for the binding suffixes in the titles instead.
+	vector<string> suffixes;
+	for (QAction * act : qmenu->actions()) {
+		if (QMenu * sub = act->menu())
+			greyOutBindings(sub);
+		QString const binding = act->property("lyx_binding").toString();
+		if (binding.isEmpty())
+			continue;
+		// Qt parses the text after '\t' of the label. A single key is
+		// registered as a native key equivalent and drawn by AppKit, while
+		// a longer sequence is appended to the title as " (...)"
+		// (see QCocoaMenuItem::sync())
+		QKeySequence const seq(binding, QKeySequence::NativeText);
+		if (seq.count() > 1)
+			suffixes.push_back(fromqstr(" (" + seq.toString(QKeySequence::NativeText) + ')'));
+	}
+	if (suffixes.empty())
+		return;
+	void * nsmenu = qmenu->toNSMenu();
+	if (!nsmenu)
+		return;
+	vector<char const *> csuffixes;
+	for (string const & s : suffixes)
+		csuffixes.push_back(s.c_str());
+	appleGreyOutMenuSuffixes(nsmenu, csuffixes.data(), int(csuffixes.size()));
+}
+#endif
 
 // macOS specific stuff is at the end.
 
