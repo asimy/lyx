@@ -352,7 +352,8 @@ bool Lexer::Pimpl::next(bool esc /* = false */)
 					++lineno;
 			}
 
-			buff.resize(buff.size() - 1);
+			if (!buff.empty())
+				buff.resize(buff.size() - 1);
 			status = LEX_DATA;
 			break;
 		}
@@ -444,7 +445,8 @@ bool Lexer::Pimpl::eatLine()
 
 	if (c == '\n') {
 		++lineno;
-		buff.resize(buff.size() - 1);
+		if (!buff.empty())
+			buff.resize(buff.size() - 1);
 		status = LEX_DATA;
 		return true;
 	} else if (buff.length() > 0) { // last line
