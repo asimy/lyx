@@ -736,8 +736,9 @@ Row::Elements Row::shortenIfNeeded(int const max_width, int const next_width)
 		LATTEST(tail.empty());
 	}
 
-	while (cit != beg && (cit->row_flags & NoBreakBefore
-	                   || (cit -1)->row_flags & NoBreakAfter)) {
+	while (cit != beg
+	       && (cit->row_flags & NoBreakBefore
+	           || (cit - 1)->row_flags & NoBreakAfter)) {
 		// It is not possible to separate this element from the
 		// previous one. (e.g. VIRTUAL)
 		--cit;
@@ -766,7 +767,10 @@ Row::Elements Row::shortenIfNeeded(int const max_width, int const next_width)
 	}
 
 	// cit == beg; remove all elements after the first one.
-	moveElements(elements_, cit + 1, tail);
+	if (cit != end
+	     && !(cit->row_flags & NoBreakAfter)
+	     && !((cit + 1)->row_flags & NoBreakBefore))
+		moveElements(elements_, cit + 1, tail);
 	return tail;
 }
 
