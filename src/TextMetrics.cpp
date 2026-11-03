@@ -1658,7 +1658,7 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 		// Go to next element
 		++fcit;
 
-		// update parPos to cancel effet of INSETBEGIN/END
+		// update parPos to cancel effect of INSETBEGIN/END
 		for (auto rit = tail.rbegin() ; rit != tail.rend() ; ++rit) {
 			if (rit->type == Row::INSETEND) {
 				LATTEST(rit->inset != nullptr);
@@ -1673,6 +1673,7 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 		fcit.put(tail);
 	}
 
+	// Final cleanup
 	if (!rows.empty()) {
 		// Last row in paragraph is flushed
 		rows.back().flushed(true);
@@ -1680,15 +1681,14 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 		// Set first and last row
 		rows.front().first(true);
 		rows.back().last(true);
-	}
-
-	// Set start_boundary to be equal to the previous row's end boundary
-	// Set change bar on rows that need it
-	bool sb = false;
-	for (auto & row : rows) {
-		row.start_boundary(sb);
-		sb = row.end_boundary();
-		row.checkChangeBar();
+		// Set start_boundary to be equal to the previous row's end boundary
+		// Set change bar on rows that need it
+		bool sb = false;
+		for (auto & row : rows) {
+			row.start_boundary(sb);
+			sb = row.end_boundary();
+			row.checkChangeBar();
+		}
 	}
 
 	return rows;
