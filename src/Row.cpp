@@ -508,17 +508,24 @@ bool Row::sameString(Font const & f, bool rtl, Change const & ch) const
 }
 
 
-// FIXME: remove this and move the changebar update to Row::push_back()
+// FIXME: remove this when strings are added by batch
 void Row::finalizeLast()
 {
 	if (elements_.empty())
 		return;
-	Element & elt = elements_.back();
-	if (elt.final)
-		return;
-	elt.final = true;
-	if (elt.change.changed())
-		changebar_ = true;
+	elements_.back().final = true;
+}
+
+
+void Row::checkChangeBar()
+{
+	changebar_ = false;
+	for (auto const & elt : elements_)
+		if (elt.change.changed()
+		     || (elt.type == INSET && elt.inset->isChanged())) {
+			changebar_ = true;
+			break;
+		}
 }
 
 
@@ -530,7 +537,6 @@ void Row::addInset(pos_type const pos, Inset const * ins,
 	e.inset = ins;
 	e.row_flags = ins->rowFlags();
 	elements_.push_back(e);
-	changebar_ |= ins->isChanged();
 }
 
 

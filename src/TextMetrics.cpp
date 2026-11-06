@@ -974,8 +974,6 @@ Row TextMetrics::tokenizeParagraph(pit_type const pit) const
 	// same as in redoParagraph, remember keep them in sync.
 	ParagraphList const & pars = text_->paragraphs();
 	Change const & endchange = par.lookupChange(end);
-	if (endchange.changed())
-		row.needsChangeBar(true);
 	if ((lyxrc.paragraph_markers || endchange.changed())
 	    && size_type(pit + 1) < pars.size()) {
 		// add a virtual element for the end-of-paragraph
@@ -1273,16 +1271,15 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 		// Last row in paragraph is flushed
 		rows.back().flushed(true);
 		cleanupRow(rows.back(), true);
-		// Is there an end-of-paragraph change?
-		if (bigrow.needsChangeBar())
-			rows.back().needsChangeBar(true);
 	}
 
 	// Set start_boundary to be equal to the previous row's end boundary
+	// Set change bar on rows that need it
 	bool sb = false;
 	for (auto & row : rows) {
 		row.start_boundary(sb);
 		sb = row.end_boundary();
+		row.checkChangeBar();
 	}
 
 	return rows;
