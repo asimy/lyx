@@ -258,8 +258,8 @@ public:
 	void setRTL(bool rtl) { rtl_ = rtl; }
 	///
 	bool needsChangeBar() const { return changebar_; }
-	///
-	void needsChangeBar(bool ncb) { changebar_ = ncb; }
+	/// Inspect the contents of the row and set a changebar if needed
+	void checkChangeBar();
 
 	/// The offset of the left-most cursor position on the row
 	int left_x() const;
