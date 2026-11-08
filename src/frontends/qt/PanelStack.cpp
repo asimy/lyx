@@ -231,11 +231,15 @@ static void setTreeItemStatus(QTreeWidgetItem * tree_item, bool enabled)
 	// Enable/disable the item
 	tree_item->setDisabled(!enabled);
 
-	// Change the color from black to gray or viceversa
-	QPalette::ColorGroup new_color =
-		enabled ? QPalette::Active : QPalette::Disabled;
-	tree_item->setForeground(0, QApplication::palette().color(new_color,
-	                                                         QPalette::Text));
+	// Change the color from black to gray or viceversa.
+	// An enabled item must not keep an explicit color: otherwise it stays
+	// with the color of the palette at the time (e.g. after a switch from
+	// light to dark mode)
+	if (enabled)
+		tree_item->setData(0, Qt::ForegroundRole, QVariant());
+	else
+		tree_item->setForeground(0, QApplication::palette().color(
+		                                QPalette::Disabled, QPalette::Text));
 }
 
 void PanelStack::hideEvent(QHideEvent * event)
@@ -337,14 +341,17 @@ void PanelStack::search()
 					// The pane too meets the search criteria
 					pane_matches = true;
 
-					// Highlight the widget
-					QPalette widget_palette = child_widget->palette();
+					// Highlight the widget. Only the foreground role is set
+					// explicitly so that the other roles are inherited
+					QPalette widget_palette;
 					widget_palette.setColor(child_widget->foregroundRole(),
 					                        Qt::red);
 					child_widget->setPalette(widget_palette);
 				} else {
-					// Reset the color of the widget
-					child_widget->setPalette(QApplication::palette(child_widget));
+					// Reset the color of the widget. An empty palette makes
+					// the widget inherit all roles, so that it follows the
+					// change of the application palette (e.g. dark mode)
+					child_widget->setPalette(QPalette());
 				}
 			}
 
