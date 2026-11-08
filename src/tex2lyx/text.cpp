@@ -3089,7 +3089,7 @@ void parse_macro(Parser & p, ostream & os, Context & context)
 	bool simple = true;
 	string paramtext;
 	int arity = 0;
-	while (p.next_token().cat() != catBegin) {
+	while (p.good() && p.next_token().cat() != catBegin) {
 		if (p.next_token().cat() == catParameter) {
 			// # found
 			p.get_token();
@@ -3287,7 +3287,7 @@ bool parseSpecialChar(ostream & os, Token const & t, Parser & p, Context & conte
 			latex = t.cs();
 		// Try to the complete token sequence as long as it is known
 		// as part of a known special char sequence
-		while (isKnownInsetSpecialChar(latex + p.next_token().cs(), lyxname,
+		while (p.good() && isKnownInsetSpecialChar(latex + p.next_token().cs(), lyxname,
 					       context.font.language, false, true)) {
 			latex += p.next_token().cs();
 			p.get_token();
