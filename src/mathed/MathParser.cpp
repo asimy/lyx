@@ -1212,7 +1212,7 @@ bool Parser::parse1(InsetMathGrid & grid, unsigned flags,
 						int optNum = max(size_t(n), optionalValues.size());
 						optionalValues.resize(optNum, MathData(buf));
 						optionalValues[n - 1].clear();
-						while (nextToken().character() != ']'
+						while (good() && nextToken().character() != ']'
 						       && nextToken().character() != ',') {
 							MathData data(buf);
 							parse(data, FLAG_ITEM, InsetMath::UNDECIDED_MODE);
@@ -1232,7 +1232,7 @@ bool Parser::parse1(InsetMathGrid & grid, unsigned flags,
 						MathData value(buf);
 						if (nextToken().character() == '=') {
 							getToken();
-							while (nextToken().character() != ']'
+							while (good() && nextToken().character() != ']'
 								&& nextToken().character() != ',')
 								parse(value, FLAG_ITEM,
 								      InsetMath::UNDECIDED_MODE);
