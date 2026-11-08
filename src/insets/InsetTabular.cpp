@@ -523,14 +523,17 @@ bool getTokenValue(string const & str, char const * token, Length & len, bool & 
 }
 
 
-void l_getline(istream & is, string & str)
+// reads the next non-empty line into str; returns false at end of input
+bool l_getline(istream & is, string & str)
 {
 	str.erase();
 	while (str.empty()) {
-		getline(is, str);
+		if (!getline(is, str))
+			return false;
 		if (!str.empty() && str[str.length() - 1] == '\r')
 			str.erase(str.length() - 1);
 	}
+	return true;
 }
 
 template <class T>
@@ -2318,7 +2321,8 @@ void Tabular::read(Lexer & lex)
 		}
 	}
 	while (!prefixIs(line, "</lyxtabular>")) {
-		l_getline(is, line);
+		if (!l_getline(is, line))
+			break;
 	}
 	updateIndexes();
 }
