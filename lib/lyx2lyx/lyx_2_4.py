@@ -5250,7 +5250,9 @@ def convert_vcolumns2(document):
             lines = []
             for row in range(nrows):
                 for col in range(ncols):
-                    m = find_token(document.body, "<cell", m)
+                    m = find_token(document.body, "<cell", m, j)
+                    if m == -1:
+                        break
                     multirow = get_option_value(document.body[m], "multirow") != ""
                     begcell = m
                     endcell = find_token(document.body, "</cell>", begcell)
@@ -5317,6 +5319,9 @@ def convert_vcolumns2(document):
                                     "\\begin_layout Plain Layout",
                                 ]
                     m += 1
+                if m == -1:
+                    document.warning("Malformed LyX document: Fewer cells than rows * columns.")
+                    break
 
             i += 1
 
