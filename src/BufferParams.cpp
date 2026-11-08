@@ -1378,7 +1378,8 @@ string BufferParams::readToken(Lexer & lex, string const & token,
 			docstring branch = lex.getDocString();
 			branchlist().add(branch);
 			while (true) {
-				lex.next();
+				if (!lex.next())
+					break;
 				string const tok = lex.getString();
 				if (tok == "\\end_branch")
 					break;
@@ -1412,7 +1413,8 @@ string BufferParams::readToken(Lexer & lex, string const & token,
 			docstring shortcut;
 			indiceslist().add(index);
 			while (true) {
-				lex.next();
+				if (!lex.next())
+					break;
 				string const tok = lex.getString();
 				if (tok == "\\end_index")
 					break;
@@ -3964,7 +3966,8 @@ void BufferParams::readModules(Lexer & lex)
 		if (mod == "\\end_modules")
 			break;
 		addLayoutModule(mod);
-		lex.eatLine();
+		if (!lex.eatLine())
+			break;
 	}
 }
 
@@ -3981,7 +3984,8 @@ void BufferParams::readRemovedModules(Lexer & lex)
 		if (mod == "\\end_removed_modules")
 			break;
 		removed_modules_.push_back(mod);
-		lex.eatLine();
+		if (!lex.eatLine())
+			break;
 	}
 	// now we want to remove any removed modules that were previously
 	// added. normally, that will be because default modules were added in
@@ -4010,7 +4014,8 @@ void BufferParams::readIncludeonly(Lexer & lex)
 		if (child == "\\end_includeonly")
 			break;
 		included_children_.push_back(child);
-		lex.eatLine();
+		if (!lex.eatLine())
+			break;
 	}
 }
 
