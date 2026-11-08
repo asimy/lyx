@@ -1062,6 +1062,8 @@ void Layout::readAlignPossible(Lexer & lex)
 	int lineno = lex.lineNumber();
 	do {
 		int le = lex.lex();
+		if (le == Lexer::LEX_FEOF)
+			break;
 		switch (le) {
 		case Lexer::LEX_UNDEF:
 			lex.printError("Unknown alignment `$$Token'");
