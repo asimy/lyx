@@ -1092,7 +1092,9 @@ QVariant GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 			LYXERR(Debug::KEY, msg << "\"" << d->im_state_.text_before_ << "\"");
 		else
 			LYXERR(Debug::KEY, msg << "\"..." <<
-			       d->im_state_.text_before_.substr(0, 20) << "\"");
+			       d->im_state_.text_before_.substr(
+			           d->im_state_.text_before_.length()-20) <<
+			       "\"");
 		QVariant str(toqstr(d->im_state_.text_before_));
 		return str;
 		break;
@@ -1105,8 +1107,8 @@ QVariant GuiInputMethod::inputMethodQuery(Qt::InputMethodQuery query)
 		else if (d->im_state_.text_after_.length() <= 20)
 			LYXERR(Debug::KEY, msg << "\"" << d->im_state_.text_after_ << "\"");
 		else
-			LYXERR(Debug::KEY, msg << "\"..." <<
-			       d->im_state_.text_after_.substr(0, 20) << "\"");
+			LYXERR(Debug::KEY, msg << "\"" <<
+			       d->im_state_.text_after_.substr(0, 20) << "\"...");
 		QVariant str(toqstr(d->im_state_.text_after_));
 		return str;
 		break;
