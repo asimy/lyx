@@ -23,7 +23,6 @@
 #include "GuiCompleter.h"
 #include "GuiFontLoader.h"
 #include "GuiWorkArea.h"
-#include "InsetList.h"
 #include "KeyMap.h"
 #include "Language.h"
 #include "LyX.h"
