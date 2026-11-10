@@ -151,10 +151,12 @@ bool Row::Element::splitAt(int const width, int next_width, SplitType split_type
 
 	/** if breaking did not really work, give up
 	 * case 1: split type is FIT and the first element is longer than the limit;
-	 * case 2: the first break occurs at the front of the string
+	 * case 2: nothing was actually split
+	 * case 3: the first break occurs at the front of the string
 	 */
 	if ((split_type == FIT && breaks.front().nspc_wid > width)
-	    || (breaks.size() > 1 && breaks.front().len == 0)) {
+	     || breaks.size() == 1
+	     || (breaks.size() > 1 && breaks.front().len == 0)) {
 		if (dim.wid == 0)
 			dim = fm.dimension(str);
 		return false;
