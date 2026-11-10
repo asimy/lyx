@@ -13,16 +13,17 @@
 
 #include "GuiInputMethod.h"
 
+#include "GuiApplication.h"
+#include "GuiCompleter.h"
+#include "GuiFontLoader.h"
+#include "GuiWorkArea.h"
+
 #include "Buffer.h"
 #include "BufferView.h"
 #include "CaretGeometry.h"
 #include "ColorCache.h"
 #include "Cursor.h"
 #include "CutAndPaste.h"
-#include "GuiApplication.h"
-#include "GuiCompleter.h"
-#include "GuiFontLoader.h"
-#include "GuiWorkArea.h"
 #include "KeyMap.h"
 #include "Language.h"
 #include "LyX.h"
