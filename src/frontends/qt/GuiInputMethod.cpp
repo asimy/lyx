@@ -13,6 +13,7 @@
 
 #include "GuiInputMethod.h"
 
+#include "ColorCache.h"
 #include "GuiApplication.h"
 #include "GuiCompleter.h"
 #include "GuiFontLoader.h"
@@ -21,7 +22,6 @@
 #include "Buffer.h"
 #include "BufferView.h"
 #include "CaretGeometry.h"
-#include "ColorCache.h"
 #include "Cursor.h"
 #include "CutAndPaste.h"
 #include "KeyMap.h"
