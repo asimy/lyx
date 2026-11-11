@@ -2448,9 +2448,13 @@ Font Cursor::getFont() const
 	// on space? Take the font before (only for RTL boundary stay)
 	if (pos > 0) {
 		TextMetrics const & tm = bv().textMetrics(&text);
+		// Do not use TextMetrics::isRTLBoundary here: See #13382
+		auto const rtlAt = [&](pos_type p) {
+			return isVisibleRightToLeft(par, p, tm.displayFont(sl.pit(), p));
+		};
 		if (pos == sl.lastpos()
 			|| (par.isSeparator(pos)
-			&& !tm.isRTLBoundary(sl.pit(), pos)))
+			&& rtlAt(pos - 1) == rtlAt(pos)))
 			--pos;
 	}
 
@@ -2577,6 +2581,10 @@ void Cursor::setCurrentFont()
 	pos_type cpos = cs.pos();
 	Text const & ctext = *cs.text();
 	TextMetrics const & tm = bv().textMetrics(&ctext);
+	// Do not use TextMetrics::isRTLBoundary here: See #13382
+	auto const rtlAt = [&](pos_type p) {
+		return isVisibleRightToLeft(par, p, tm.displayFont(cpit, p));
+	};
 
 	// are we behind previous char in fact? -> go to that char
 	if (cpos > 0 && boundary())
@@ -2592,7 +2600,7 @@ void Cursor::setCurrentFont()
 			// abc| def -> font of c
 			// abc |[WERBEH], i.e. boundary==true -> font of c
 			// abc [WERBEH]| def, font of the space
-			if (!tm.isRTLBoundary(cpit, cpos))
+			if (rtlAt(cpos - 1) == rtlAt(cpos))
 				--cpos;
 		}
 	}
@@ -2607,8 +2615,8 @@ void Cursor::setCurrentFont()
 
 	// special case for paragraph end
 	// but not if we are continuing a local language switch
-	if (cs.pos() == lastpos()
-	    && tm.isRTLBoundary(cpit, cs.pos())
+	if (cs.pos() == lastpos() && cs.pos() > 0
+	    && rtlAt(cs.pos() - 1) != par.isRTL(bufparams)
 	    && !boundary()
 	    && current_font.fontInfo().langlocal() != FONT_ON) {
 		Language const * lang = par.getParLanguage(bufparams);
