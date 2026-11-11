@@ -1352,28 +1352,14 @@ void GuiInputMethod::setSurroundingText(const Cursor & cur)
 	if (cur.top().inset().asInsetText() == nullptr)
 		return;
 
-	docstring partext = cur.top().paragraph().asString();
+	Paragraph par = cur.top().paragraph();
 
-	// count insets that can affect the cur position in the above string
-	InsetList const & inset_list = cur.paragraph().insetList();
-	pos_type insets_before_cur = 0;
-	for (const auto & inset : inset_list) {
-		if (inset.pos < d->cur_pos_)
-			++insets_before_cur;
-	}
+	pos_type const pos = min(max(d->cur_pos_, pos_type(0)), par.size());
 
-	if (d->cur_pos_ >= insets_before_cur) {
-		d->im_state_.text_before_ =
-				partext.substr(0, d->cur_pos_ - insets_before_cur);
-		d->im_state_.text_after_  =
-				partext.substr(d->cur_pos_ - insets_before_cur);
-		d->im_state_.surrounding_text_ =
-		        d->im_state_.text_before_ + d->im_state_.text_after_;
-	} else {
-		d->im_state_.text_before_.clear();
-		d->im_state_.text_after_  = partext;
-		d->im_state_.surrounding_text_ = partext;
-	}
+	d->im_state_.text_before_ = par.asString(0, pos);
+	d->im_state_.text_after_  = par.asString(pos, par.size());
+	d->im_state_.surrounding_text_ =
+	        d->im_state_.text_before_ + d->im_state_.text_after_;
 
 	LYXERR(Debug::DEBUG, "surrounding text before cursor = " <<
 	       d->im_state_.text_before_);
