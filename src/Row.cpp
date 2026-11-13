@@ -775,7 +775,7 @@ Row::Elements Row::shortenIfNeeded(int const max_width, int const next_width)
 	}
 
 	// cit == beg; remove all elements after the first one.
-	if (cit != end
+	if (cit != end && cit + 1 != end
 	     && !(cit->row_flags & NoBreakAfter)
 	     && !((cit + 1)->row_flags & NoBreakBefore))
 		moveElements(elements_, cit + 1, tail);
