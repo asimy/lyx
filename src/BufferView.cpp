@@ -2272,14 +2272,9 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 		Point p = getPos(cur);
 		// replace x by the cursor target
 		p.x = cur.targetX();
-		// This code has been commented out to enable to scroll down a
-		// document, even if there are large insets in it (see bug #5465).
-		/*if (p.y < 0 || p.y > height_) {
-			// The cursor is off-screen so recenter before proceeding.
-			showCursor();
-			p = getPos(cur);
-		}*/
-		scroll(act == LFUN_SCREEN_UP ? -height_ : height_);
+		Row const & trow = cur.textRow();
+		scroll(act == LFUN_SCREEN_UP ? -max(height_, trow.ascent())
+		                             :  max(height_, trow.descent()));
 		// update metrics
 		int const correction = updateMetrics(false);
 		if (act == LFUN_SCREEN_UP && correction < 0)
