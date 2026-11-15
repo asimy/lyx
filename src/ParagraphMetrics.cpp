@@ -126,9 +126,11 @@ ParagraphMetrics::getRowIndexAndPoint(pos_type pos, bool boundary) const
 			continue;
 		}
 
-		p.x = static_cast<int>(rit->pos2x(pos, boundary));
-		if (p.x >= 0)
+		auto const & [cit, x] = rit->findElementHelper(pos, boundary);
+		if (rit->empty() || cit != rit->end()) {
+			p.x = static_cast<int>(x);
 			return { rit - rows_.begin(), p };
+		}
 
 		p.y += rit->descent();
 	}

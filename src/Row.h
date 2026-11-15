@@ -343,10 +343,6 @@ public:
 	 *  pixel position.
 	 */
 	std::pair<pos_type, bool> x2pos(int & x) const;
-	/** Return the pixel position that corresponds to the position and
-	 * boundary, -1 if no suitable position is found.
-	 */
-	double pos2x(pos_type const pos, bool const boundary) const;
 
 	///
 	void addInset(pos_type pos, Inset const * ins,
@@ -435,6 +431,13 @@ public:
 	 */
 	void reverseRTL();
 
+	/// Find row element that contains \c pos, taking \c boundary into account.
+	/// \return pair of iterator to the relevant position and offset.
+	///   Iterator is end() if no allowed position is found on the row.
+	std::pair<const_iterator const, double>
+	findElementHelper(pos_type pos, bool boundary) const;
+
+	/// FIXME: check how to use only the one above (they are subtly different)
 	/// Find row element that contains \c pos.
 	const_iterator const findElement(pos_type pos, bool boundary) const;
 
@@ -477,12 +480,6 @@ private:
 	 * row.
 	 */
 	bool sameString(Font const & f, bool rtl, Change const & ch) const;
-
-	/// Find row element that contains \c pos, taking \c boundary into account.
-	/// \return pair of iterator to the relevant position and offset.
-	///   Offset is negative if no allowed position is found on the row.
-	std::pair<const_iterator const, double>
-	findElementHelper(pos_type pos, bool boundary) const;
 
 	///
 	Elements elements_;

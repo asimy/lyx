@@ -924,10 +924,4 @@ Row::const_iterator const Row::findElement(pos_type const pos, bool const bounda
 }
 
 
-double Row::pos2x(pos_type const pos, bool const boundary) const
-{
-	return findElementHelper(pos, boundary).second;
-}
-
-
 } // namespace lyx
