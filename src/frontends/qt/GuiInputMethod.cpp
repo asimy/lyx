@@ -9,6 +9,7 @@
  */
 
 #include <config.h>
+#include <algorithm>
 #include <array>
 
 #include "GuiInputMethod.h"
@@ -263,6 +264,9 @@ void GuiInputMethod::inputMethodEvent(QInputMethodEvent* ev)
 	// point of the preedit texts in a centered or right-flushed row.
 	// Check such a shift immediately below.
 	updateMetrics(d->cur_);
+
+	// The preedit string can wrap into rows outside the work area
+	scrollToPreedit();
 
 	// if preedit string is not empty, we are still working on it
 	d->im_state_.preediting_ = d->preedit_str_.empty() ? false : true;
@@ -806,11 +810,32 @@ void GuiInputMethod::setParagraphMetrics(ParagraphMetrics & pm)
 	d->pm_ptr_ = &pm;
 }
 
-void GuiInputMethod::setCaretRectangle()
+bool GuiInputMethod::setCaretRectangle()
 {
 	d->caret_elem_ = setCaretPreeditElement();
 	int x,y;
-	LASSERT(d->caret_elem_.index < (pos_type)d->elems_coords_.size(), return);
+	if (d->caret_elem_.index < 0 ||
+	        d->caret_elem_.index >= (pos_type)d->elems_coords_.size()) {
+		// The preedit element where the caret resides has not been painted.
+		// This happens when the preedit string wraps into a row below the
+		// work area before the view is scrolled. Put the cursor rectangle on
+		// the last painted element so that the candidate window stays near.
+		LYXERR(Debug::KEY, "Preedit caret element " << d->caret_elem_.index
+		       << " is not painted (" << d->elems_coords_.size()
+		       << " elements painted)");
+		if (d->elems_coords_.empty())
+			return false;
+		Point const & last = d->elems_coords_.back();
+		d->im_state_.anchor_rect_.setRect(d->elems_coords_[0].x,
+		                                  d->elems_coords_[0].y,
+		                                  d->cur_dim_.width(),
+		                                  d->cur_dim_.height());
+		d->im_state_.cursor_rect_.setRect(last.x, last.y,
+		                                  d->cur_dim_.width(),
+		                                  d->cur_dim_.height());
+		QGuiApplication::inputMethod()->update(Qt::ImQueryInput);
+		return false;
+	}
 
 	if (d->im_state_.composing_mode_) {
 		x = d->elems_coords_[d->caret_elem_.index].x + preeditCaretOffset();
@@ -826,6 +851,7 @@ void GuiInputMethod::setCaretRectangle()
 	d->im_state_.cursor_rect_.setRect(x, y, d->cur_dim_.width(),
 	                                  d->cur_dim_.height());
 	QGuiApplication::inputMethod()->update(Qt::ImQueryInput);
+	return true;
 }
 
 QRectF GuiInputMethod::caretRectangle()
@@ -1352,6 +1378,55 @@ void GuiInputMethod::updateMetrics(Cursor * cur)
 {
 	d->buffer_view_->updateMetrics();
 	resetParagraphMetrics(cur);
+}
+
+
+void GuiInputMethod::scrollToPreedit()
+{
+	// math text doesn't break
+	if (d->preedit_str_.empty() || d->cur_->inMathed())
+		return;
+
+	ParagraphMetrics const & pm = d->cur_->bv().textMetrics(
+	            d->cur_->innerText()).parMetrics(d->cur_->top().pit());
+	if (!pm.hasPosition())
+		return;
+
+	// vertical range of the rows containing preedit elements
+	int preedit_top = 0;
+	int preedit_bottom = 0;
+	bool found = false;
+	int y = pm.top();
+	for (Row const & row : pm.rows()) {
+		bool const has_preedit =
+		    std::any_of(row.begin(), row.end(), [](Row::Element const & e) {
+		        return e.isPreedit(); });
+		if (has_preedit) {
+			if (!found)
+				preedit_top = y;
+			preedit_bottom = y + row.height();
+			found = true;
+		}
+		y += row.height();
+	}
+	if (!found)
+		return;
+
+	int const work_height = d->cur_->bv().workHeight();
+	int pixels = 0;
+	if (preedit_bottom > work_height)
+		// scroll down, but keep the head of the preedit string visible
+		pixels = std::min(preedit_bottom - work_height,
+		                  std::max(preedit_top, 0));
+	else if (preedit_top < 0)
+		pixels = preedit_top;
+	if (pixels == 0)
+		return;
+
+	LYXERR(Debug::KEY, "Scroll by " << pixels << " pixels to show preedit");
+	d->buffer_view_->scroll(pixels);
+	// recompute the metrics at the new scroll position
+	updateMetrics(d->cur_);
 }
 
 

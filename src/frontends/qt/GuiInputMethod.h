@@ -107,8 +107,9 @@ public:
 	/// the index in char_formats_ vector for given pos in preedit string
 	pos_type charFormatIndex(pos_type pos) const override;
 
-	/// Sets caret rectangle
-	void setCaretRectangle();
+	/// Sets caret rectangle. Returns false if the preedit element where
+	/// the caret resides has not been painted (e.g. it is out of the screen)
+	bool setCaretRectangle();
 	/// Returns coordinates of the preedit caret
 	QRectF caretRectangle();
 	/// Returns horizontal pixel offsets of the caret from real cursor position
@@ -162,6 +163,8 @@ private:
 	Point initializeCaretCoords(pos_type const cur_row_idx, bool const boundary);
 	///
 	void updateMetrics(Cursor * cur);
+	/// Scroll the view so that the preedit rows become visible
+	void scrollToPreedit();
 	///
 	ParagraphMetrics * resetParagraphMetrics(Cursor * cur);
 
