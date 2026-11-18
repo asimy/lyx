@@ -304,7 +304,8 @@ public:
 	///
 	int height() const { return dim_.height(); }
 	/// The width of the row, including the left margin, but not the right one.
-	int width() const { return dim_.wid; }
+	// \c skip_virtual : when true, omit virtual elements on the right
+	int width(bool skip_virtual = false) const;
 	///
 	int ascent() const { return dim_.asc; }
 	///

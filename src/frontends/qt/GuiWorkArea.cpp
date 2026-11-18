@@ -568,10 +568,8 @@ void GuiWorkArea::Private::hideCaret()
 }
 
 
-/* Draw the caret. Parameter \c horiz_offset is not 0 when there
- * has been horizontal scrolling in current row
- */
-void GuiWorkArea::Private::drawCaret(QPainter & painter, int horiz_offset) const
+// Draw the caret.
+void GuiWorkArea::Private::drawCaret(QPainter & painter) const
 {
 	if (buffer_view_->caretGeometry().shapes.empty())
 		return;
@@ -598,10 +596,10 @@ void GuiWorkArea::Private::drawCaret(QPainter & painter, int horiz_offset) const
 		QPainterPath path;
 		for (Point const & pt : shape) {
 			if (first) {
-				path.moveTo(pt.x - horiz_offset, pt.y);
+				path.moveTo(pt.x, pt.y);
 				first = false;
 			} else
-				path.lineTo(pt.x - horiz_offset, pt.y);
+				path.lineTo(pt.x, pt.y);
 		}
 		painter.fillPath(path, color);
 	}
@@ -1407,7 +1405,7 @@ void GuiWorkArea::paintEvent(QPaintEvent * ev)
 	if (d->needs_caret_geometry_update_)
 		d->updateCaretGeometry();
 	if (d->im_->preeditString().empty() && d->caret_visible_) {
-		d->drawCaret(pain, d->buffer_view_->horizScrollOffset());
+		d->drawCaret(pain);
 	} else if (!d->im_->preeditString().empty() &&
 	           !d->im_->elemsCoordinates().empty()) {
 		if (d->im_->setCaretRectangle() && d->im_->isCaretVisible())

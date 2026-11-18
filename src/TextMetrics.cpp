@@ -1804,11 +1804,7 @@ pair<pos_type, bool> TextMetrics::getPosNearX(Row const & row, int & x, bool ass
 {
 	//LYXERR0("getPosNearX(" << x << ") row=" << row);
 
-	// Adapt to cursor row scroll offset if applicable.
-	int const offset = bv_->horizScrollOffset(text_, row.pit(), row.pos());
-	x += offset;
 	auto [pos, boundary] = row.x2pos(x);
-	x -= offset;
 
 	// FIXME: it might be that callers encounter this situation in
 	// legitimate situations. This line will then need to be changed to
@@ -1973,9 +1969,6 @@ Row::Element const * TextMetrics::checkInsetHit(Row const & row, int x) const
 		x = row.left_x();
 	else if (x >= row.right_x() && row.back().noCursorRight())
 		x = max(row.right_x() - 1, row.left_x());
-
-	// Adapt to cursor row scroll offset if applicable.
-	x += bv_->horizScrollOffset(text_, row.pit(), row.pos());
 
 	int xx = row.left_x();
 	for (auto const & e : row) {
@@ -2331,7 +2324,6 @@ void TextMetrics::spellCheckRows(PainterInfo & pi, pit_type const pit) const
 }
 
 
-// FIXME: rows know their horizontal position. Parameter x can be removed (and probably y too)
 void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const x, int y) const
 {
 	ParagraphMetrics const & pm = par_metrics_[pit];
@@ -2351,9 +2343,10 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 	// Use fast lane in nodraw stage.
 	if (pi.pain.isNull()) {
 		for (auto & row : pm.rows()) {
-			row.setXRecursive(x);
 			// Adapt to cursor row scroll offset if applicable.
-			int const row_x = row.x() - bv_->horizScrollOffset(text_, pit, row.pos());
+			int const row_x = x - bv_->horizScrollOffset(text_, pit, row.pos());
+			// Remember position
+			row.setXRecursive(row_x);
 			if (!row.first())
 				y += row.ascent();
 
@@ -2380,27 +2373,22 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 		theSession().bookmarks().bookmarksInPar(bv_->buffer().fileName(), pm.id());
 
 	for (Row const & row : pm.rows()) {
-		// Sanity check
-		if (x != row.x()) {
-			LYXERR0(__func__ << " Fixing incorrect row position" << _v_(row.x()) << " to new value" <<_v_(x));
-			row.setXRecursive(x);
-		}
-
 		// Adapt to cursor row scroll offset if applicable.
-		int const offset = bv_->horizScrollOffset(text_, pit, row.pos());
+		int const row_x = x - bv_->horizScrollOffset(text_, pit, row.pos());
+			// Remember position
+		row.setXRecursive(row_x);
+
 		if (!row.first())
 			y += row.ascent();
 
 		// It is not needed to draw on screen if we are not inside.
-		bool const inside = (y + row.descent() >= 0
-			&& y - row.ascent() < wh);
-		if (!inside) {
+		if (y + row.descent() < 0 || y - row.ascent() >= wh) {
 			// Inset positions have already been set in nodraw stage.
 			y += row.descent();
 			continue;
 		}
 
-		RowPainter rp(pi, *text_, row, x - offset, y);
+		RowPainter rp(pi, *text_, row, row_x, y);
 
 		// Don't paint the row if a full repaint has not been requested
 		// and if it has not changed.
@@ -2409,8 +2397,8 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 			// unchanged.
 			rp.paintOnlyInsets();
 			rp.paintTooLargeMarks(
-				row.left_x(true) - offset < bv_->leftMargin(),
-				row.right_x(true) - offset > bv_->workWidth() - bv_->rightMargin());
+				row.left_x(true) < bv_->leftMargin(),
+				row.right_x(true) > bv_->workWidth() - bv_->rightMargin());
 			row.changed(false);
 			y += row.descent();
 			continue;
@@ -2431,7 +2419,7 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 		    && (row.selection() || pi.full_repaint || row.changed())) {
 			string const foreword = text_->isMainText() ? "main  text redraw "
 				: "inset text redraw ";
-			LYXERR0(foreword << "@(" << x - offset << "," << y << ") " << "pit=" << pit
+			LYXERR0(foreword << "@(" << row_x << "," << y << ") " << "pit=" << pit
 					<< " row=" << &row - &pm.rows().front()
 			        << (row.selection() ? " row_selection": "")
 			        << (pi.full_repaint ? " full_repaint" : "")
@@ -2454,8 +2442,8 @@ void TextMetrics::drawParagraph(PainterInfo & pi, pit_type const pit, int const 
 			rp.paintLast();
 		rp.paintAllElements();
 		rp.paintTooLargeMarks(
-			row.left_x(true) - offset < bv_->leftMargin(),
-			row.right_x(true) - offset > bv_->workWidth() - bv_->rightMargin());
+			row.left_x(true) < bv_->leftMargin(),
+			row.right_x(true) > bv_->workWidth() - bv_->rightMargin());
 		// indicate bookmarks presence in margin
 		if (lyxrc.bookmarks_visibility == LyXRC::BMK_MARGIN)
 			for (auto const & bp_p : bpl)

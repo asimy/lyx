@@ -437,15 +437,25 @@ void RowPainter::paintTooLargeMarks(bool const left, bool const right) const
 {
 	int const lwid = pi_.base.dottedLineThickness();
 	Dimension const & cdim = row_.contents_dim();
+	int const MARGIN = 2 * theFontMetrics(pi_.base.bv->cursor().real_current_font).em()
+	                   + row_.right_margin;
+
 	if (left) {
 		int const x = pi_.base.bv->leftMargin() - lwid;
 		pi_.pain.line(x, yo_ - cdim.ascent(), x, yo_ + cdim.descent(),
 		              Color_scroll, Painter::line_onoffdash, lwid);
+		if (pi_.pain.develMode())
+			pi_.pain.line(MARGIN, yo_ - cdim.ascent(), MARGIN, yo_ + cdim.descent(),
+			              Color_lightgray, Painter::line_onoffdash, lwid);
 	}
 	if (right) {
 		int const x = pi_.base.bv->workWidth() - pi_.base.bv->rightMargin();
 		pi_.pain.line(x, yo_ - cdim.ascent(), x, yo_ + cdim.descent(),
 		              Color_scroll, Painter::line_onoffdash, lwid);
+		if (pi_.pain.develMode())
+			pi_.pain.line(pi_.base.bv->workWidth() - MARGIN, yo_ - cdim.ascent(),
+			              pi_.base.bv->workWidth() - MARGIN, yo_ + cdim.descent(),
+			              Color_lightgray, Painter::line_onoffdash, lwid);
 	}
 }
 

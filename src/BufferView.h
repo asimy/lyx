@@ -164,9 +164,6 @@ public:
 	bool needsFitCursor() const;
 
 	// Returns the amount of horizontal scrolling applied to the
-	// top-level row where the cursor lies
-	int horizScrollOffset() const;
-	// Returns the amount of horizontal scrolling applied to the
 	// row of text starting at (pit, pos)
 	int horizScrollOffset(Text const * text,
 	                      pit_type pit, pos_type pos) const;

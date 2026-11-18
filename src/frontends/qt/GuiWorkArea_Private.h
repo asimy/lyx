@@ -87,10 +87,8 @@ struct GuiWorkArea::Private
 	void showCaret();
 	/// hide the caret if it is visible
 	void hideCaret();
-	/* Draw the caret. Parameter \c horiz_offset is not 0 when there
-	 * has been horizontal scrolling in current row
-	 */
-	void drawCaret(QPainter & painter, int horiz_offset) const;
+	// Draw the caret
+	void drawCaret(QPainter & painter) const;
 	///
 	void drawPreeditCaret(GuiPainter & painter) const;
 	/// Set the range and value of the scrollbar and connect to its valueChanged

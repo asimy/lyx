@@ -13,6 +13,7 @@ What works:
     * visual cursor navigation
     * selection support
     * bidi rows cursor positioning
+    * horizontal scrolling
 
 What sort of works:
     * decoration includes label on each row (may spill on neighbors)
@@ -22,14 +23,11 @@ What sort of works:
 What probably does not work:
     * input methods (needs checking)
 
-What does not work:
-    * horizontal scrolling
-
-What will be done only later (after this is stabilized):
+What will be done only later, by increasing difficulty:
     * layout tag to inhibit flowing (not difficult, but let's wait for
       a use case) and/or pref to inhibit it.
-    * flowing insets with classic decoration (the drawing of the frame
-      will depend on the previous and next row).
-    * flowing command inset
+    * flowing command inset (probably easy)
+    * flowing insets with classic decoration (more difficult: the
+      drawing of the frame will depend on the previous and next row).
     * examine what can be done if the inset has margins or a
       LabelString. Do we even want to handle that?

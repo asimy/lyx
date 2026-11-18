@@ -3748,12 +3748,6 @@ bool BufferView::caretInView() const
 }
 
 
-int BufferView::horizScrollOffset() const
-{
-	return d->horiz_scroll_offset_;
-}
-
-
 int BufferView::horizScrollOffset(Text const * text,
                                   pit_type pit, pos_type pos) const
 {
@@ -3816,26 +3810,22 @@ void BufferView::checkCursorScrollOffset()
 	int offset = d->horiz_scroll_offset_;
 	int const MARGIN = 2 * theFontMetrics(d->cursor_.real_current_font).em()
 	                   + row.right_margin;
-	if (row.right_x(true) <= workWidth() - row.right_margin) {
+	// FIXME: tweaks wil be need for comfort, especially to handle RtL rows
+	if (row.width(true) + row.right_margin <= workWidth()) {
 		// Row is narrower than the work area, no offset needed.
 		offset = 0;
 	} else {
-		if (cur_x - offset < MARGIN) {
-			// cursor would be too far right
-			offset = cur_x - MARGIN;
-		} else if (cur_x - offset > workWidth() - MARGIN) {
-			// cursor would be too far left
-			offset = cur_x - workWidth() + MARGIN;
-		}
-		// Correct the offset to make sure that we do not scroll too much
-		if (offset < 0)
-			offset = 0;
-		if (row.right_x(true) - offset < workWidth() - row.right_margin)
-			offset = row.right_x(true) - workWidth() + row.right_margin;
+		// fix offset if cursor is before left comfort margin
+		offset -= max(MARGIN - cur_x, 0);
+		// fix offset if cursor is after right comfort margin
+		offset += max(cur_x + MARGIN - workWidth(), 0);
+
+		// Make sure that we do not scroll more than allowed
+		offset = max(offset, 0);
+		offset = min(offset, row.width() + row.right_margin - workWidth());
 	}
 
 	//lyxerr << "cur_x=" << cur_x << ", offset=" << offset << ", row.wid=" << row.width() << ", margin=" << MARGIN << endl;
-
 	if (offset != d->horiz_scroll_offset_) {
 		LYXERR(Debug::PAINTING, "Horiz. scroll offset changed from "
 		       << d->horiz_scroll_offset_ << " to " << offset);

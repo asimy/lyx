@@ -470,9 +470,9 @@ int Row::left_x(bool skip_virtual) const
 }
 
 
-int Row::right_x(bool skip_virtual) const
+int Row::width(bool skip_virtual) const
 {
-	double x = x_ + dim_.wid;
+	double d = dim_.wid;
 
 	if (skip_virtual) {
 		const_iterator const begin = elements_.begin();
@@ -480,12 +480,18 @@ int Row::right_x(bool skip_virtual) const
 		while (cit != begin) {
 			--cit;
 			if (cit->isVirtual())
-				x -= cit->full_width();
+				d -= cit->full_width();
 			else
 				break;
 		}
 	}
-	return iround(x);
+	return iround(d);
+}
+
+
+int Row::right_x(bool skip_virtual) const
+{
+	return x_ + width(skip_virtual);
 }
 
 
