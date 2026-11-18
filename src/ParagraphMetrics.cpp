@@ -115,13 +115,15 @@ ParagraphMetrics::getRowIndexAndPoint(pos_type pos, bool boundary) const
 		return { 0, p };
 	}
 
-	// If boundary is set we should return a row on which
-	// the character before is inside.
-	int const boundary_correction = pos > 0 && boundary;
-
 	for (auto rit = rows_.begin(); rit != rows_.end() ; ++rit) {
 		p.y += rit->ascent();
-		if (rit->endpos() < pos - boundary_correction) {
+		/* skip this row in these two cases
+		 * 1/ the row does not cover this position
+		 * 2/ this is an empty row not at end of paragraph and
+		 *    `boundary' is false.
+		 */
+		if (rit->endpos() < pos
+		     || (rit->endpos() == pos && rit->empty() && !rit->last() && !boundary)) {
 			p.y += rit->descent();
 			continue;
 		}
@@ -136,7 +138,8 @@ ParagraphMetrics::getRowIndexAndPoint(pos_type pos, bool boundary) const
 	}
 	// Something is wrong
 	LYXERR0(__func__ << " Nothing found !" << _v_(pos) << _v_(boundary));
-	LYXERR0(_v_(rows_.back()));
+	for (auto const & row : rows_)
+		LYXERR0(_v_(row));
 	return { 0, {-1, -1} };
 }
 
