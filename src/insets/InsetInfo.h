@@ -193,7 +193,7 @@ public:
 	///
 	bool forceLocalFontSwitch() const override;
 	///
-	bool markForeignLanguage() const override { return false; };
+	bool markForeignLanguage() const override { return false; }
 	///
 	void setInfo(std::string const & info);
 	///
