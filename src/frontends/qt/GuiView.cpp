@@ -613,6 +613,10 @@ GuiView::GuiView(int id)
 	connect(this, SIGNAL(bufferViewChanged()),
 	        this, SLOT(onBufferViewChanged()));
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+	palette_dark_ = isPaletteDark(guiApp->palette());
+#endif
+
 	// GuiToolbars *must* be initialised before the menu bar.
 	setIconSize(QSize(d.normalIconSize, d.normalIconSize)); // at least on Mac the default is 32 otherwise, which is huge
 	constructToolbars();
@@ -1984,15 +1988,36 @@ bool GuiView::event(QEvent * e)
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
 	case QEvent::ThemeChange: {
 		if (lyxrc.color_scheme != "dark" && lyxrc.color_scheme != "light") {
-			QPalette currentPalette = guiApp->palette();
-			QPalette newPalette = guiApp->style()->standardPalette();
-			guiApp->setPalette(newPalette);
+#if defined(Q_OS_WIN) || defined(Q_CYGWIN_WIN) || defined(Q_OS_MACOS)
+			// Qt has already updated the application palette from the
+			// system theme before sending this event. Do not set
+			// style()->standardPalette() here: only some styles (e.g. on
+			// macOS) return the system palette, while others (e.g. on
+			// Windows) return a fixed light palette. An empty palette
+			// drops any palette set explicitly before, so that the
+			// application follows the system palette.
+			guiApp->setPalette(QPalette());
+#else
+			// On Linux, the palette of the platform theme might not be
+			// updated on a theme change (e.g. QGnomeTheme), while the
+			// palette of the style (Fusion) is
+			guiApp->setPalette(guiApp->style()->standardPalette());
+#endif
 			// We need to update metrics here to avoid a crash (#12786)
 			theBufferList().changed(true);
-			if (isPaletteDark(currentPalette) != isPaletteDark(newPalette))
-				// we need to refill the toolbar only if we really
-				// switched from dark to light or vice versa
+			// This event is also sent when e.g. the accent color changes
+			// (on Windows, also when the wallpaper changes). We need to
+			// refill the toolbar only if we really switched from dark to
+			// light or vice versa. Do not compare with the palette before
+			// setPalette(): Qt might already have updated it from the
+			// system theme before sending this event (e.g. gtk3, KDE,
+			// macOS). Compare with the palette the toolbars were filled
+			// for instead.
+			bool const dark = isPaletteDark(guiApp->palette());
+			if (dark != palette_dark_) {
+				palette_dark_ = dark;
 				refillToolbars();
+			}
 			return QMainWindow::event(e);
 		}
 		return true;

@@ -3599,9 +3599,16 @@ void PrefUserInterface::applyRC(LyXRC & rc) const
 			guiApp->styleHints()->setColorScheme(Qt::ColorScheme::Light);
 		else
 			guiApp->styleHints()->unsetColorScheme();
+#if defined(Q_OS_WIN) || defined(Q_CYGWIN_WIN) || defined(Q_OS_MACOS)
+		// make the application update the palette. An empty palette
+		// makes it follow the palette of the (new) color scheme instead
+		// of fixing the current colors
+		guiApp->setPalette(QPalette());
+#else
 		// make the application update the palette
 		QPalette currentPalette = guiApp->palette();
 		guiApp->setPalette(currentPalette);
+#endif
 	}
 	rc.color_scheme = fromqstr(color_scheme);
 #endif

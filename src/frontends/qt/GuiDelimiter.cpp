@@ -88,7 +88,15 @@ struct MathSymbol {
 
 QPixmap getSelectedPixmap(QPixmap pixmap, QSize const icon_size)
 {
+#if defined(Q_OS_WIN) || defined(Q_CYGWIN_WIN) || defined(Q_OS_MACOS)
+	// style()->standardPalette() is not the system palette with all
+	// styles (e.g. on Windows)
+	QPalette palette = guiApp->palette();
+#else
+	// On Linux, the palette of the platform theme might not be updated
+	// on a theme change (e.g. QGnomeTheme), but the style's is
 	QPalette palette = guiApp->style()->standardPalette();
+#endif
 	QColor text_color = (guiApp->isInDarkMode())
 			? palette.color(QPalette::Active, QPalette::WindowText)
 			: Qt::black;

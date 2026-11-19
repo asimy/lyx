@@ -540,6 +540,10 @@ private:
 
 	/// flag to avoid two concurrent close events.
 	bool closing_;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+	/// whether the application palette was dark at the last theme change
+	bool palette_dark_;
+#endif
 	/// if the view is busy the cursor shouldn't blink for instance.
 	/// This counts the number of times more often we called
 	/// setBusy(true) compared to setBusy(false), so we can nest

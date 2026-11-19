@@ -636,7 +636,13 @@ QPixmap GuiApplication::prepareForDarkMode(QPixmap pixmap) const
 
 	// create a layer with black text turned to QPalette::WindowText
 	QPixmap black_overlay(pixmap.size());
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+#if defined(Q_OS_WIN) || defined(Q_CYGWIN_WIN) || defined(Q_OS_MACOS)
+	// Use the application palette: style()->standardPalette() is not
+	// the system palette with all styles (e.g. on Windows)
+	QColor text_color = guiApp->palette().color(QPalette::Active, QPalette::WindowText);
+#elif QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+	// On Linux, the palette of the platform theme might not be updated
+	// on a theme change (e.g. QGnomeTheme), but the style's is
 	QColor text_color = theGuiApp()->style()->standardPalette().color(QPalette::Active, QPalette::WindowText);
 #else
 	QPalette palette = QPalette();
