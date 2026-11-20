@@ -1029,6 +1029,7 @@ void GuiView::setCurrentZoom(const int v)
 		zoom_slider_->setValue(v);
 	}
 	lyxrc.currentZoom = v;
+	theBufferList().changed(true);
 	zoom_value_->setText(toqstr(bformat(_("[[ZOOM]]%1$d%"), v)));
 	zoom_in_->setEnabled(currentBufferView() && v < zoom_slider_->maximum());
 	zoom_out_->setEnabled(currentBufferView() && v > zoom_slider_->minimum());
