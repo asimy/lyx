@@ -614,7 +614,6 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 		if (!lst.empty())
 			row.pos(lst.back().pos());
 
-		int partial_width = row.left_margin;
 		size_type i = 0;
 		while (i < row.size()) {
 			// Handle current element.
@@ -641,7 +640,6 @@ void TextMetrics::collectInsetRows(Rows & rows, BufferView & bv) const
 				// nothing to do
 				break;
 			}
-			partial_width += row[i].full_width();
 			++i;
 		}
 
