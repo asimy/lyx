@@ -968,7 +968,11 @@ void InsetMathNest::doDispatch(Cursor & cur, FuncRequest & cmd)
 			else
 				forward = !right;
 
-			if (forward)
+			// With visual cursor movement "forward"
+			// depends on the text direction
+			if (lyxrc.visual_cursor)
+				finish_lfun = right ? LFUN_FINISHED_RIGHT : LFUN_FINISHED_LEFT;
+			else if (forward)
 				finish_lfun = LFUN_FINISHED_FORWARD;
 			else
 				finish_lfun = LFUN_FINISHED_BACKWARD;
