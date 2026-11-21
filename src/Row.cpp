@@ -906,18 +906,30 @@ Row::findElementHelper(pos_type const i, bool boundary) const
 	     && !begin()->noCursorLeft())
 		return { begin(), x };
 
+	// With boundary, position i belongs to the element that ends at i.
+	// An element that starts at i is only used if there is no such
+	// element. This matters at a bidi boundary, where both elements
+	// exist and the one starting at i may come first visually.
+	const_iterator fallback = end();
+	double fallback_x = -1;
 	for (const_iterator cit = begin() ; cit != end() ; ++cit) {
 		if (i == cit->pos && !boundary && (cit->row_flags & NoCursorBefore))
 			continue;
 		if (i == cit->endpos && boundary && (cit->row_flags & NoCursorAfter))
 			continue;
 		double const p2x = cit->pos2x(i, boundary);
-		if (p2x != -1)
-			return { cit, x + p2x };
+		if (p2x != -1) {
+			if (!boundary || i != cit->pos || i == cit->endpos)
+				return { cit, x + p2x };
+			if (fallback == end()) {
+				fallback = cit;
+				fallback_x = x + p2x;
+			}
+		}
 		x += cit->full_width();
 	}
 
-	return { end(), -1 };
+	return { fallback, fallback_x };
 }
 
 
