@@ -157,7 +157,7 @@ pos_type Row::Element::x2pos(int &x) const
 		bestx = afterx;
 	}
 
-	if (pos != -1)
+	if (p != -1)
 		x = bestx;
 
 	return p;
