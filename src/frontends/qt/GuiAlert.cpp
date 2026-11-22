@@ -73,6 +73,10 @@ namespace Alert {
 
 docstring toPlainText(docstring const & msg)
 {
+	// Without a GUI (batch mode) print the text as given: the conversion
+	// uses QTextDocument, which crashes on some markup (e.g. <tt>) there.
+	if (!use_gui)
+		return msg;
 	return qstring_to_ucs4(qtHtmlToPlainText(toqstr(msg)));
 }
 
