@@ -1005,14 +1005,17 @@ Row const & Cursor::textRow() const
 {
 	CursorSlice const & cs = innerTextSlice();
 	TextMetrics & tm = bv_->textMetrics(cs.text());
-	ParagraphMetrics const & pm = tm.parMetrics(cs.pit());
 
 	Row const * row = tm.getRowNearY(beforeDispatchPosY_, true);
-	if (row == nullptr || row->pit() != cs.pit()
-		|| cs.pos() < row->pos() || cs.pos() > row->endpos())
-		row = &pm.getRow(cs.pos(), boundary());
+	if (row != nullptr
+	     && row->pit() == cs.pit()
+	     && (row->pos() < cs.pos()
+	         || (row->pos() == cs.pos() && !boundary()))
+	     && (row->endpos() > cs.pos()
+	         || (row->endpos() == cs.pos() && boundary())))
+		return *row;
 
-	return *row;
+	return tm.parMetrics(cs.pit()).getRow(cs.pos(), boundary());
 }
 
 
