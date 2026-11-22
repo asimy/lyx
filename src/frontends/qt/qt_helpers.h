@@ -184,7 +184,8 @@ QString formatToolTip(QString text, int width = 30);
 
 
 // Check if text is understood as rich text (Qt HTML) and if so, produce a
-// rendering in plain text.
+// rendering in plain text. This needs a GUI application: without one
+// (batch mode) the text is returned as given.
 QString qtHtmlToPlainText(QString const & text);
 
 

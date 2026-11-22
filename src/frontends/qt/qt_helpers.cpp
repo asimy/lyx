@@ -816,7 +816,10 @@ QString formatToolTip(QString text, int width)
 
 QString qtHtmlToPlainText(QString const & text)
 {
-	if (!Qt::mightBeRichText(text))
+	// QTextDocument needs a GUI application and crashes on some markup
+	// without one.
+	if (!Qt::mightBeRichText(text)
+	    || !qobject_cast<QApplication *>(QCoreApplication::instance()))
 		return text;
 	QTextDocument td;
 	td.setHtml(text);
