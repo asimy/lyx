@@ -1826,45 +1826,40 @@ pit_type TextMetrics::getPitNearY(int y, bool strict)
 	LASSERT(!text_->paragraphs().empty(), return -1);
 	LASSERT(!par_metrics_.empty(), return -1);
 
-	// look for highest numbered paragraph with y coordinate less than given y
-	pit_type pit = -1;
-	ParMetricsCache::const_iterator it = par_metrics_.begin();
-	ParMetricsCache::const_iterator et = par_metrics_.end();
-	ParMetricsCache::const_iterator last = et;
-	--last;
-
-	if (y < it->second.top()) {
+	auto const & [bpit, bpm] = *par_metrics_.begin();
+	if (y < bpm.top()) {
 		// We are looking for a position that is before the first paragraph in
 		// the cache (which is in principle off-screen, that is before the
 		// visible part).
-		if (it->first == 0)
+		if (bpit == 0)
 			// We are already at the first paragraph in the inset.
 			return strict ? -1 : 0;
 		// OK, this is the paragraph we are looking for.
-		pit = it->first - 1;
 		newParMetricsUp();
-		return pit;
+		return bpit - 1;
 	}
 
-	if (y >= par_metrics_[last->first].bottom()) {
+	auto const & [rbpit, rbpm] = *par_metrics_.rbegin();
+	if (y >= rbpm.bottom()) {
 		// We are looking for a position that is after the last paragraph in
 		// the cache (which is in principle off-screen, that is after the
 		// visible part).
-		pit = last->first + 1;
-		if (pit == int(text_->paragraphs().size()))
+		if (rbpit + 1 == int(text_->paragraphs().size()))
 			//  We are already at the last paragraph in the inset.
-			return strict ? -1 : last->first;
+			return strict ? -1 : rbpit;
 		// OK, this is the paragraph we are looking for.
 		newParMetricsDown();
-		return pit;
+		return rbpit + 1;
 	}
 
-	for (; it != et; ++it) {
-		if (it->first >= pit && it->second.top() <= y)
-			pit = it->first;
+	// look for highest numbered paragraph with y coordinate less than given y
+	pit_type best_pit = -1;
+	for (auto const & [pit, pm] : par_metrics_) {
+		if (pit >= best_pit && pm.top() <= y)
+			best_pit = pit;
 	}
 
-	return pit;
+	return best_pit;
 }
 
 
