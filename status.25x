@@ -57,7 +57,7 @@ What's new
 
 - Consider escaped characters when checking for existing labels while doing
   LaTeX output.
-  
+
 - Fix missing buffer update with argument auto-insertion (bug 13259).
 
 - Handle nested inline listings with special chars by \cprotect'ing them.
@@ -94,7 +94,8 @@ What's new
 
 * INTERNALS
 
-
+- Properly update buffer structure when creating or removing
+  multi-rows/columns cells in a tabular inset.
 
 * DOCUMENTATION AND LOCALIZATION
 
