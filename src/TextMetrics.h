@@ -189,6 +189,11 @@ public:
 
 private:
 
+	// Compute metrics of inset element
+	// \return extra width that can be necessary for things like InsetMathHull
+	// \param w: available line width (for insets that want to grow)
+	int redoInset(Row::Element & elt, DocIterator & parPos, int w) const;
+
 	//
 	void collectInsetRows(Rows & rows, BufferView & bv) const;
 

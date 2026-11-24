@@ -1471,14 +1471,13 @@ bool needsRowBreak(int f1, int f2)
 	return false;
 }
 
-// Compute metrics of inset element
-// Returns the extra width that can be necessary for things like InsetMathHull
-// \param w: available line width (for insets that want to grow)
-int redoInset(Row::Element & elt, BufferView * bv, DocIterator & parPos, int w)
+}
+
+
+int TextMetrics::redoInset(Row::Element & elt, DocIterator & parPos, int w) const
 {
-	Buffer const & buffer = bv->buffer();
+	Buffer const & buffer = bv_->buffer();
 	Font const bufferfont = buffer.params().getFont();
-	TextMetrics const & tm = bv->textMetrics(parPos.text());
 	// A macro template would normally not be visible by itself.
 	// But the tex macro semantics allow recursion, so we
 	// artifically take the context after the macro template to
@@ -1488,12 +1487,12 @@ int redoInset(Row::Element & elt, BufferView * bv, DocIterator & parPos, int w)
 
 	// do the metric calculation
 	Font const & font = elt.inset->inheritFont() ?
-	                    tm.displayFont(parPos.pit(), elt.pos) : bufferfont;
+	                    displayFont(parPos.pit(), elt.pos) : bufferfont;
 	MacroContext const mc(&buffer, parPos);
-	MetricsInfo mi(bv, font.fontInfo(), w, mc, elt.pos == 0, tm.tight());
-	mi.base.outer_font = tm.displayFont(parPos.pit(), elt.pos).fontInfo();
+	MetricsInfo mi(bv_, font.fontInfo(), w, mc, elt.pos == 0, tight_);
+	mi.base.outer_font = displayFont(parPos.pit(), elt.pos).fontInfo();
 	elt.inset->metrics(mi, elt.dim);
-	bv->coordCache().insets().add(elt.inset, elt.dim);
+	bv_->coordCache().insets().add(elt.inset, elt.dim);
 	/* FIXME: This is a hack. This allows InsetMathHull to state that
 	 * it needs some elbow room beyond its width, in order to fit the
 	 * numbering and/or the left margin (with left alignment), which
@@ -1507,9 +1506,6 @@ int redoInset(Row::Element & elt, BufferView * bv, DocIterator & parPos, int w)
 	 * See ticket #12320 for details.
 	 */
 	return mi.extrawidth;
-}
-
-
 }
 
 
@@ -1627,7 +1623,7 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 			fcit.peek_mode(false);
 			int const w = max_width_ - leftMargin(pit, elt.pos)
 				- rightMargin(pit) - xtra;
-			int const extrawidth = redoInset(elt, bv_, parPos, w);
+			int const extrawidth = redoInset(elt, parPos, w);
 			// For now only hull inset sets this, and it is alone on its row
 			if (elt.dim.wid < max_width_ || tight_)
 				rb.dim().wid += extrawidth;
