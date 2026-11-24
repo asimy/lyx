@@ -113,7 +113,7 @@ support::FileName TempName::operator()() const
 
 InsetExternalParams::InsetExternalParams()
 	: display(true),
-	  preview_mode(PREVIEW_OFF),
+	  preview_mode(external::PREVIEW_OFF),
 	  lyxscale(defaultLyxScale),
 	  draft(false)
 {
@@ -595,8 +595,8 @@ bool InsetExternal::isPreviewed() const
 	return (external::getTemplatePtr(params_) && !params_.filename.empty()
 		&& params_.display
 		&& lyxrc.display_graphics
-		&& params_.preview_mode != PREVIEW_OFF
-		&& (params_.preview_mode != PREVIEW_INSTANT
+		&& params_.preview_mode != external::PREVIEW_OFF
+		&& (params_.preview_mode != external::PREVIEW_INSTANT
 		    || RenderPreview::previewText()));
 }
 
@@ -634,11 +634,11 @@ void InsetExternal::updatePreview() const
 	}
 
 	switch (params_.preview_mode) {
-	case PREVIEW_OFF:
+	case external::PREVIEW_OFF:
 		// Already taken care of above.
 		LASSERT(false, return);
 		break;
-	case PREVIEW_INSTANT: {
+	case external::PREVIEW_INSTANT: {
 		renderer_ = make_unique<RenderMonitoredPreview>(this);
 		RenderMonitoredPreview * preview_ptr = renderer_->asMonitoredPreview();
 		// This connection is closed at the same time as this is destroyed.
@@ -646,7 +646,7 @@ void InsetExternal::updatePreview() const
 		add_preview_and_start_loading(*preview_ptr, *this, buffer());
 		break;
 	}
-	case PREVIEW_GRAPHICS: {
+	case external::PREVIEW_GRAPHICS: {
 		RenderGraphic * graphic_ptr = renderer_->asGraphic();
 		if (!graphic_ptr) {
 			renderer_.reset(new RenderGraphic(this));

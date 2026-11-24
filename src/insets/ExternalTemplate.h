@@ -24,13 +24,14 @@ class FileName;
 class Lexer;
 }
 
+namespace external {
+
 enum PreviewMode {
 	PREVIEW_OFF = 0,
 	PREVIEW_GRAPHICS,
 	PREVIEW_INSTANT
 };
 
-namespace external {
 
 class Template {
 public:

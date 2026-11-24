@@ -64,7 +64,7 @@ public:
 	/// If the inset is to be displayed by LyX.
 	bool display;
 	/// If the inset is to use the preview mechanism.
-	PreviewMode preview_mode;
+	external::PreviewMode preview_mode;
 	/// The scale of the displayed graphic (if shown).
 	unsigned int lyxscale;
 

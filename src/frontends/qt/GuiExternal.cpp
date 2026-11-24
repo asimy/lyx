@@ -41,11 +41,10 @@
 
 using namespace std;
 using namespace lyx::support;
+using namespace lyx::external;
 
 namespace lyx {
 namespace frontend {
-
-using namespace external;
 
 namespace {
 
