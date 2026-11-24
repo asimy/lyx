@@ -3135,13 +3135,14 @@ bool Text::cursorForward(Cursor & cur)
 	// Tell BufferView to test for FitCursor in any case!
 	cur.screenUpdateFlags(Update::FitCursor);
 
+	TextMetrics const & tm = cur.bv().textMetrics(this);
+
 	// not at paragraph end?
 	if (cur.pos() != cur.lastpos()) {
 		// in front of editable inset, i.e. jump into it?
 		if (checkAndActivateInset(cur, true))
 			return false;
 
-		TextMetrics const & tm = cur.bv().textMetrics(this);
 		// if left of boundary -> just jump to right side
 		// but for RTL boundaries don't, because: abc|DDEEFFghi -> abcDDEEF|Fghi
 		if (cur.boundary() && !tm.isRTLBoundary(cur.pit(), cur.pos()))
@@ -3169,8 +3170,16 @@ bool Text::cursorForward(Cursor & cur)
 	}
 
 	// move to next paragraph
-	if (cur.pit() != cur.lastpit())
-		return setCursor(cur, cur.pit() + 1, 0, true, false);
+	if (cur.pit() != cur.lastpit()) {
+		/* If the first row of next paragraph is empty (e.g., display
+		 * math at the beginning of the paragraph), and allows for a
+		 * boundary, we want to set boundary so that the cursor is on
+		 * this empty row.
+		 */
+		Rows const & rows = tm.parMetrics(cur.pit() + 1).rows();
+		return setCursor(cur, cur.pit() + 1, 0, true,
+		                 rows.front().empty() && rows.front().end_boundary());
+	}
 	return false;
 }
 

@@ -1320,7 +1320,13 @@ bool Cursor::posVisToNewRow(bool movingLeft)
 			// move to first row in next par
 			++pit();
 			pos() = 0;
-			boundary(false);
+			/* If the first row is empty (e.g., display math at the
+			 * beginning of the paragraph), texRow() will point to the
+			 * second row, which has a start boundary. In this case,
+			 * we want to set boundary so that the cursor is on the
+			 * empty row.
+			 */
+			boundary(textRow().start_boundary());
 		} else { // move to next row in this par
 			pos() = row.endpos();
 			boundary(false);
