@@ -936,7 +936,7 @@ Row::findElementHelper(pos_type const i, bool boundary) const
 Row::const_iterator const Row::findElement(pos_type const pos, bool const boundary) const
 {
 	auto cit = findElementHelper(pos, boundary).first;
-	if (cit == end())
+	if (cit == end() && cit != begin())
 		--cit;
 	return cit;
 }
