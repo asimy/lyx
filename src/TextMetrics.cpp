@@ -1623,7 +1623,8 @@ Rows TextMetrics::breakParagraph(Row const & bigrow) const
 			fcit.peek_mode(false);
 			int const w = max_width_ - leftMargin(pit, elt.pos)
 				- rightMargin(pit) - xtra;
-			int const extrawidth = redoInset(elt, parPos, w);
+			// If we are in a flowing inset, the current text metrics may not be *this.
+			int const extrawidth = bv_->textMetrics(parPos.text()).redoInset(elt, parPos, w);
 			// For now only hull inset sets this, and it is alone on its row
 			if (elt.dim.wid < max_width_ || tight_)
 				rb.dim().wid += extrawidth;
