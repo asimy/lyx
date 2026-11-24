@@ -7700,9 +7700,11 @@ void InsetTabular::tabularFeatures(Cursor & cur,
 		if (!cur.selection()) {
 			// just multicol for one single cell
 			// check whether we are completely in a multicol
-			if (!tabular.isMultiColumn(cur.idx()))
+			if (!tabular.isMultiColumn(cur.idx())) {
 				tabular.setMultiColumn(cur, cur.idx(), 1,
 					tabular.rightLine(cur.idx()));
+				cur.forceBufferUpdate();
+			}
 			break;
 		}
 		// we have a selection so this means we just add all these
@@ -7715,13 +7717,14 @@ void InsetTabular::tabularFeatures(Cursor & cur,
 		cur.pit() = 0;
 		cur.pos() = 0;
 		cur.selection(false);
+		cur.forceBufferUpdate();
 		break;
 	}
 
 	case Tabular::UNSET_MULTICOLUMN: {
-		if (!cur.selection()) {
-			if (tabular.isMultiColumn(cur.idx()))
-				tabular.unsetMultiColumn(cur.idx());
+		if (!cur.selection() && tabular.isMultiColumn(cur.idx())) {
+			tabular.unsetMultiColumn(cur.idx());
+			cur.forceBufferUpdate();
 		}
 		break;
 	}
@@ -7755,10 +7758,12 @@ void InsetTabular::tabularFeatures(Cursor & cur,
 		if (!cur.selection()) {
 			// just multirow for one single cell
 			// check whether we are completely in a multirow
-			if (!tabular.isMultiRow(cur.idx()))
+			if (!tabular.isMultiRow(cur.idx())) {
 				tabular.setMultiRow(cur, cur.idx(), 1,
 						    tabular.bottomLine(cur.idx()),
 						    tabular.getAlignment(cur.idx()));
+				cur.forceBufferUpdate();
+			}
 			break;
 		}
 		// we have a selection so this means we just add all this
@@ -7772,13 +7777,14 @@ void InsetTabular::tabularFeatures(Cursor & cur,
 		cur.pit() = 0;
 		cur.pos() = 0;
 		cur.selection(false);
+		cur.forceBufferUpdate();
 		break;
 	}
 
 	case Tabular::UNSET_MULTIROW: {
-		if (!cur.selection()) {
-			if (tabular.isMultiRow(cur.idx()))
-				tabular.unsetMultiRow(cur.idx());
+		if (!cur.selection() && tabular.isMultiRow(cur.idx())) {
+			tabular.unsetMultiRow(cur.idx());
+			cur.forceBufferUpdate();
 		}
 		break;
 	}
