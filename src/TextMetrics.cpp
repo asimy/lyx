@@ -178,6 +178,21 @@ Dimension const & TextMetrics::dim(pit_type pit) const
 
 ParagraphMetrics & TextMetrics::parMetrics(pit_type pit)
 {
+	LATTEST(pit >= 0 && pit < int(text_->paragraphs().size()));
+	// paragraph is just before the first known metrics
+	if (pit == par_metrics_.begin()->first - 1
+		&& par_metrics_.begin()->second.hasPosition()) {
+		newParMetricsUp();
+		return par_metrics_.begin()->second;
+	}
+	// paragraph is just beforeafter the last known metrics
+	if (pit == par_metrics_.rbegin()->first + 1
+		&& par_metrics_.rbegin()->second.hasPosition()) {
+		newParMetricsDown();
+		return par_metrics_.rbegin()->second;
+	}
+
+	// general case (position will not be set if metrics is created!)
 	auto pmc_it = par_metrics_.find(pit);
 	if (pmc_it == par_metrics_.end()) {
 		pmc_it = par_metrics_.insert(
