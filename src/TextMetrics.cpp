@@ -548,9 +548,16 @@ public:
 	//
 	size_type collectInsetRow(Row & row, size_type iend)
 	{
-		pos_type const ipos = (ibeg_ < iend) ? row[ibeg_].pos : 0;
+		pos_type ipos = 0;
+		if (ibeg_ < iend)
+			// position of the first element of the row
+			ipos = row[ibeg_].pos;
+		else
+			// empty row, either endpos of previous row, or 0
+			ipos = pm_.rows().empty() ? 0 : pm_.rows().back().endpos();
 		// FIXME: what to do for PREEDIT?
 		pm_.rows().push_back(newRow(tm_, 0, ipos, inset_->getText(0)->isRTL(0)/*, shift=0*/));
+
 		Row & rb = pm_.rows().back();
 		// Transfer boundaries to the flowing row if applicable
 		if (ibeg_ == 0) {
