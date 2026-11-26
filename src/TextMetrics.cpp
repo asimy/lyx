@@ -705,7 +705,7 @@ bool TextMetrics::redoParagraphs(pit_type frompit, pit_type topit, Dimension & d
 		// Transform the paragraph into a single row containing all the elements.
 		Row const bigrow = tokenizeParagraph(pit);
 		// Split the row in several rows fitting in available width
-		pm.rows() = breakParagraph(bigrow);
+		pm.rows() = breakRow(bigrow);
 		pm.setDimension();
 		// compute width of larger paragraph
 		if (dim.wid < pm.width())
@@ -1534,7 +1534,7 @@ int TextMetrics::redoInset(Row::Element & elt, DocIterator & parPos, int w) cons
 }
 
 
-Rows TextMetrics::breakParagraph(Row const & bigrow) const
+Rows TextMetrics::breakRow(Row const & bigrow) const
 {
 	Rows rows;
 	pit_type const pit = bigrow.pit();
