@@ -3616,10 +3616,19 @@ Point BufferView::getPos(DocIterator const & dit) const
 
 bool BufferView::hasPosition(DocIterator const & dit) const
 {
-	CursorSlice const & bot = dit.bottom();
-	TextMetrics const & tm = textMetrics(bot.text());
+	for (size_t i = 0 ; i < dit.depth() ; ++i) {
+		CursorSlice const & sl = dit[i];
+		if (sl.inset().inMathed()) {
+			if (!coordCache().insets().has(&sl.inset()))
+				return false;
+		} else {
+			TextMetrics const & tm = textMetrics(sl.text());
+			if (!tm.contains(sl.pit()) || !tm.parMetrics(sl.pit()).hasPosition())
+				return false;
+		}
+	}
 
-	return tm.contains(bot.pit()) && tm.parMetrics(bot.pit()).hasPosition();
+	return true;
 }
 
 
