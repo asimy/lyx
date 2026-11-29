@@ -1,0 +1,26 @@
+name: Sync master from upstream LyX
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # daily, 06:17 UTC
+  workflow_dispatch: # adds a "Run workflow" button for manual syncs
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0 # full history from GitHub, so the upstream fetch is incremental
+
+      - name: Fetch upstream
+        run: |
+          git remote add upstream https://git.lyx.org/repos/lyx.git
+          git fetch upstream master
+
+      - name: Fast-forward fork master
+        run: git push origin refs/remotes/upstream/master:refs/heads/master
