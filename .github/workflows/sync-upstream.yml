@@ -1,4 +1,4 @@
-name: Sync master from upstream LyX
+name: Sync from upstream LyX
 
 on:
   schedule:
@@ -22,7 +22,7 @@ jobs:
           git remote add upstream https://git.lyx.org/repos/lyx.git
           git fetch upstream master 2.5.x
 
-      - name: Fast-forward fork master
+      - name: Fast-forward mirrored branches
         run: |
           git push origin refs/remotes/upstream/master:refs/heads/master
           git push origin refs/remotes/upstream/2.5.x:refs/heads/2.5.x
