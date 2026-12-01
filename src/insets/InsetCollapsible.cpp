@@ -371,7 +371,7 @@ void InsetCollapsible::drawSideDecoration(PainterInfo & pi, int x, int y,
 	int const hdir = left ? 1 : -1;
 
 	int yb = y + dim.des;
-	if (g == SubLabel /*&& label*/) {
+	if (g == SubLabel) {
 		FontInfo font(getLabelfont());
 		font.realize(sane_font);
 		font.decSize();
@@ -482,20 +482,19 @@ void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 	}
 
 	Dimension const textdim = dimensionHelper(bv);
-	int const baseline = y;
-	int textx, texty;
 	Geometry g = geometry(bv);
 	switch (g) {
 	case LeftButton:
 	case TopButton: {
+		int textx, texty;
 		if (g == LeftButton) {
 			// correct for spacing added before the frame in
 			// InsetText::draw. We want the button to touch the frame.
 			textx = x + dimc.width() - leftOffset(&bv) / 2;
-			texty = baseline;
+			texty = y;
 		} else {
 			textx = x;
-			texty = baseline + dimc.des + textdim.asc;
+			texty = y + dimc.des + textdim.asc;
 		}
 		// Do not draw the cue for INSERTED -- it is already in the button and
 		// that's enough.
@@ -508,30 +507,33 @@ void InsetCollapsible::draw(PainterInfo & pi, int x, int y) const
 	case ButtonOnly:
 		break;
 	case NoButton:
-		textx = x;
-		texty = baseline;
-		InsetText::draw(pi, textx, texty);
+		InsetText::draw(pi, x, y);
 		break;
 	case SubLabel:
 	case Corners:
-		textx = x;
-		texty = baseline;
+		// main decoration
+		Dimension contdim = dimension(bv);
+		int fullwid = contdim.wid;
+		contdim.wid = textdim.wid - leftOffset(&bv) - rightOffset(&bv);
+		// left side
+		Dimension ldim = contdim;
+		ldim.wid = (fullwid - contdim.wid) / 2;
+		// right side
+		Dimension rdim = contdim;
+		rdim.wid = fullwid  - contdim.wid - ldim.wid;
+		drawSideDecoration(pi, x, y, ldim, true);
 		// We will take care of the frame and the change tracking cue
 		// ourselves, below.
 		{
 			Changer cdummy = changeVar(pi.change, Change());
 			const_cast<InsetCollapsible *>(this)->setDrawFrame(false);
-			InsetText::draw(pi, textx, texty);
+			InsetText::draw(pi, x + ldim.wid, y);
 			const_cast<InsetCollapsible *>(this)->setDrawFrame(true);
 		}
 
-		drawSideDecoration(pi, x, y, textdim, true);
-		Dimension contdim = textdim;
-		contdim.wid -= leftOffset(&bv) + rightOffset(&bv);
-		drawContentsDecoration(pi, x + leftOffset(&bv), y, contdim, true);
-		drawSideDecoration(pi, x + leftOffset(&bv) + contdim.wid + 1, y,
-		                   textdim, false);
-
+		drawContentsDecoration(pi, x + ldim.wid, y, contdim, true);
+		drawSideDecoration(pi, x + ldim.wid + contdim.wid + 1, y,
+		                   rdim, false);
 		break;
 	}
 }
