@@ -399,7 +399,7 @@ void InsetMathHull::addToToc(DocIterator const & pit, bool output_active,
 
 Inset * InsetMathHull::editXY(Cursor & cur, int x, int y)
 {
-	if (previewState(&cur.bv())) {
+	if (previewInMetrics(&cur.bv())) {
 		edit(cur, true);
 		return this;
 	}
@@ -522,6 +522,16 @@ bool InsetMathHull::previewState(const BufferView *const bv) const
 }
 
 
+bool InsetMathHull::previewInMetrics(BufferView const * const bv) const
+{
+	// previewState() may change between metrics() and draw(), e.g. when
+	// the previews are invalidated by a zoom or color change. When the
+	// preview was used by metrics(), the cells have no metrics (bug #13389).
+	auto const it = preview_in_metrics_.find(bv);
+	return it != preview_in_metrics_.end() ? it->second : previewState(bv);
+}
+
+
 namespace {
 const int ERROR_FRAME_WIDTH = 2;
 
@@ -544,7 +554,9 @@ void InsetMathHull::metrics(MetricsInfo & mi, Dimension & dim) const
 	int const ind = indent(*mi.base.bv);
 	mi.extrawidth = ind;
 
-	if (previewState(mi.base.bv)) {
+	bool const use_preview = previewState(mi.base.bv);
+	preview_in_metrics_[mi.base.bv] = use_preview;
+	if (use_preview) {
 		preview_->metrics(mi, dim);
 		if (previewTooSmall(dim)) {
 			// preview image is too small
@@ -662,7 +674,7 @@ void InsetMathHull::draw(PainterInfo & pi, int x, int y) const
 		pi.pain.rectangle(x + 2, y - dim.ascent() + 1,
 		                  dim.width() - 3, dim.height() - 2, Color_regexpframe);
 
-	if (previewState(bv)) {
+	if (previewInMetrics(bv)) {
 		// Do not draw change tracking cue if taken care of by RowPainter
 		// already.
 		Changer dummy = !canPaintChange(*bv) ? changeVar(pi.change, Change())

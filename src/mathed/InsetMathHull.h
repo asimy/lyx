@@ -276,6 +276,8 @@ private:
 	std::vector<InsetLabel *> labels_;
 	///
 	std::unique_ptr<RenderPreview> preview_;
+	/// whether the last metrics() call used the preview, for each bufferview
+	mutable std::map<BufferView const *, bool> preview_in_metrics_;
 	///
 	DocIterator docit_;
 //
@@ -305,6 +307,8 @@ protected:
 	void handleFont2(Cursor & cur, docstring const & arg);
 	///
 	bool previewState(BufferView const * const bv) const;
+	/// whether the preview was used by the last metrics() call
+	bool previewInMetrics(BufferView const * const bv) const;
 };
 
 
