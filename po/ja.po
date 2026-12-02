@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lyx-japanese\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-09-18 21:19-0400\n"
+"POT-Creation-Date: 2026-12-02 17:21-0500\n"
 "PO-Revision-Date: 2026-09-01 13:57+0900\n"
 "Last-Translator: Koji Yokota <yokota@lyx.org>\n"
 "Language-Team: Japanese\n"
@@ -708,7 +708,7 @@ msgid "Remove the selected branch"
 msgstr "選択した派生枝を削除"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4957 src/Buffer.cpp:4970
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4958 src/Buffer.cpp:4971
 msgid "&Remove"
 msgstr "削除(&R)"
 
@@ -784,18 +784,18 @@ msgid "Add A&ll"
 msgstr "すべて追加(&L)"
 
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
-#: src/Buffer.cpp:4931 src/Buffer.cpp:5041 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/Buffer.cpp:4932 src/Buffer.cpp:5042 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
-#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3134
-#: src/frontends/qt/GuiView.cpp:3297 src/frontends/qt/GuiView.cpp:3527
-#: src/frontends/qt/GuiView.cpp:3551 src/frontends/qt/GuiView.cpp:3565
-#: src/frontends/qt/GuiView.cpp:3669 src/frontends/qt/GuiView.cpp:3713
-#: src/frontends/qt/GuiView.cpp:3768 src/frontends/qt/GuiView.cpp:4005
-#: src/frontends/qt/GuiView.cpp:4019 src/frontends/qt/GuiView.cpp:4138
-#: src/frontends/qt/GuiView.cpp:4163 src/frontends/qt/GuiView.cpp:4934
-#: src/frontends/qt/GuiView.cpp:4941 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3171
+#: src/frontends/qt/GuiView.cpp:3335 src/frontends/qt/GuiView.cpp:3565
+#: src/frontends/qt/GuiView.cpp:3589 src/frontends/qt/GuiView.cpp:3603
+#: src/frontends/qt/GuiView.cpp:3707 src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3806 src/frontends/qt/GuiView.cpp:4043
+#: src/frontends/qt/GuiView.cpp:4057 src/frontends/qt/GuiView.cpp:4176
+#: src/frontends/qt/GuiView.cpp:4201 src/frontends/qt/GuiView.cpp:4972
+#: src/frontends/qt/GuiView.cpp:4979 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "取り消し(&C)"
 
@@ -851,7 +851,7 @@ msgstr "寸法(&Z)："
 #: src/frontends/qt/GuiPrintNomencl.cpp:43 src/frontends/qt/GuiTabular.cpp:65
 #: src/frontends/qt/GuiTabular.cpp:66 src/frontends/qt/GuiTabular.cpp:67
 #: src/frontends/qt/GuiTabular.cpp:68 src/frontends/qt/GuiTabularCreate.cpp:105
-#: src/frontends/qt/GuiView.cpp:1271 src/frontends/qt/GuiViewSource.cpp:351
+#: src/frontends/qt/GuiView.cpp:1308 src/frontends/qt/GuiViewSource.cpp:351
 msgid "Default"
 msgstr "既定値"
 
@@ -1043,7 +1043,7 @@ msgstr "言語(&L)："
 #: lib/layouts/europasscv.layout:483 lib/layouts/europecv.layout:322
 #: lib/layouts/europecv.layout:328 lib/layouts/moderncv.layout:581
 #: src/frontends/qt/GuiDocument.cpp:1906 src/frontends/qt/GuiPrefs.cpp:3224
-#: src/frontends/qt/Menus.cpp:1026
+#: src/frontends/qt/Menus.cpp:1032
 msgid "Language"
 msgstr "言語"
 
@@ -1223,8 +1223,8 @@ msgstr "影付きボックス(&X)："
 msgid "Pa&ge:"
 msgstr "頁(&G)："
 
-#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1279
-#: src/frontends/qt/GuiView.cpp:1311
+#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1316
+#: src/frontends/qt/GuiView.cpp:1348
 msgid "Custom Colors"
 msgstr "カスタム色"
 
@@ -2402,8 +2402,8 @@ msgstr "内包(include)"
 msgid "Input"
 msgstr "入力(input)"
 
-#: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/stdlayouts.inc:69
-#: src/insets/InsetInclude.cpp:417
+#: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/beamer.layout:1309
+#: lib/layouts/stdlayouts.inc:69 src/insets/InsetInclude.cpp:417
 msgid "Verbatim"
 msgstr "原文儘(verbatim)"
 
@@ -5485,8 +5485,9 @@ msgstr "利用できるラベル(&L)："
 msgid "Selected &Labels:"
 msgstr "選択済みラベル(&L)："
 
-#: src/frontends/qt/ui/RefUi.ui:144 lib/layouts/econsocart.layout:422
-#: lib/layouts/econsocart.layout:441 src/insets/InsetRef.cpp:1060
+#: src/frontends/qt/ui/RefUi.ui:144 src/frontends/qt/ui/RefUi.ui:183
+#: lib/layouts/econsocart.layout:422 lib/layouts/econsocart.layout:441
+#: src/insets/InsetRef.cpp:1060
 msgid "Label"
 msgstr "ラベル"
 
@@ -6533,8 +6534,8 @@ msgstr "本文のみ"
 msgid "Select the output format"
 msgstr "出力形式を指定して下さい"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4163
-#: src/frontends/qt/GuiView.cpp:4934
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4201
+#: src/frontends/qt/GuiView.cpp:4972
 msgid "&Reload"
 msgstr "復帰(&R)"
 
@@ -7255,36 +7256,36 @@ msgstr "図註釈"
 #: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:26
 #: lib/layouts/apax.inc:22 lib/layouts/beamer.layout:67
 #: lib/layouts/beamer.layout:1231 lib/layouts/beamer.layout:1258
-#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1410
-#: lib/layouts/beamer.layout:1447 lib/layouts/broadway.layout:181
-#: lib/layouts/cl2emult.layout:152 lib/layouts/db_stdclass.inc:17
-#: lib/layouts/dtk.layout:33 lib/layouts/egs.layout:20
-#: lib/layouts/elsart.layout:42 lib/layouts/elsarticle.layout:36
-#: lib/layouts/europasscv.layout:60 lib/layouts/europasscv.layout:296
-#: lib/layouts/europecv.layout:19 lib/layouts/europecv.layout:227
-#: lib/layouts/europecv.layout:293 lib/layouts/foils.layout:32
-#: lib/layouts/g-brief2.layout:35 lib/layouts/hollywood.layout:290
-#: lib/layouts/ijmpc.layout:24 lib/layouts/ijmpd.layout:29
-#: lib/layouts/initials.module:30 lib/layouts/iopart.layout:36
-#: lib/layouts/iucr.layout:21 lib/layouts/jasatex.layout:37
-#: lib/layouts/kluwer.layout:35 lib/layouts/llncs.layout:25
-#: lib/layouts/ltugboat.layout:32 lib/layouts/lyxmacros.inc:13
-#: lib/layouts/maa-monthly.layout:51 lib/layouts/memoir.layout:40
-#: lib/layouts/memoir.layout:202 lib/layouts/memoir.layout:295
-#: lib/layouts/moderncv.layout:23 lib/layouts/paper.layout:27
-#: lib/layouts/powerdot.layout:121 lib/layouts/powerdot.layout:434
-#: lib/layouts/powerdot.layout:456 lib/layouts/powerdot.layout:478
-#: lib/layouts/powerdot.layout:498 lib/layouts/revtex.layout:24
-#: lib/layouts/revtex4.layout:49 lib/layouts/rsphrase.module:44
-#: lib/layouts/scrclass.inc:29 lib/layouts/scrclass.inc:375
-#: lib/layouts/scrlettr.layout:10 lib/layouts/scrlttr2.layout:20
-#: lib/layouts/siamltex.layout:38 lib/layouts/sigplanconf.layout:42
-#: lib/layouts/simplecv.layout:19 lib/layouts/slides.layout:62
-#: lib/layouts/stdclass.inc:29 lib/layouts/stdlayouts.inc:13
-#: lib/layouts/stdlayouts.inc:48 lib/layouts/stdlayouts.inc:70
-#: lib/layouts/stdletter.inc:13 lib/layouts/svcommon.inc:27
-#: lib/layouts/svcommon.inc:711 lib/layouts/svcommon.inc:722
-#: lib/layouts/tufte-book.layout:241
+#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1310
+#: lib/layouts/beamer.layout:1441 lib/layouts/beamer.layout:1484
+#: lib/layouts/broadway.layout:181 lib/layouts/cl2emult.layout:152
+#: lib/layouts/db_stdclass.inc:17 lib/layouts/dtk.layout:33
+#: lib/layouts/egs.layout:20 lib/layouts/elsart.layout:42
+#: lib/layouts/elsarticle.layout:36 lib/layouts/europasscv.layout:60
+#: lib/layouts/europasscv.layout:296 lib/layouts/europecv.layout:19
+#: lib/layouts/europecv.layout:227 lib/layouts/europecv.layout:293
+#: lib/layouts/foils.layout:32 lib/layouts/g-brief2.layout:35
+#: lib/layouts/hollywood.layout:290 lib/layouts/ijmpc.layout:24
+#: lib/layouts/ijmpd.layout:29 lib/layouts/initials.module:30
+#: lib/layouts/iopart.layout:36 lib/layouts/iucr.layout:21
+#: lib/layouts/jasatex.layout:37 lib/layouts/kluwer.layout:35
+#: lib/layouts/llncs.layout:25 lib/layouts/ltugboat.layout:32
+#: lib/layouts/lyxmacros.inc:13 lib/layouts/maa-monthly.layout:51
+#: lib/layouts/memoir.layout:40 lib/layouts/memoir.layout:202
+#: lib/layouts/memoir.layout:295 lib/layouts/moderncv.layout:23
+#: lib/layouts/paper.layout:27 lib/layouts/powerdot.layout:121
+#: lib/layouts/powerdot.layout:434 lib/layouts/powerdot.layout:456
+#: lib/layouts/powerdot.layout:478 lib/layouts/powerdot.layout:498
+#: lib/layouts/revtex.layout:24 lib/layouts/revtex4.layout:49
+#: lib/layouts/rsphrase.module:44 lib/layouts/scrclass.inc:29
+#: lib/layouts/scrclass.inc:375 lib/layouts/scrlettr.layout:10
+#: lib/layouts/scrlttr2.layout:20 lib/layouts/siamltex.layout:38
+#: lib/layouts/sigplanconf.layout:42 lib/layouts/simplecv.layout:19
+#: lib/layouts/slides.layout:62 lib/layouts/stdclass.inc:29
+#: lib/layouts/stdlayouts.inc:13 lib/layouts/stdlayouts.inc:48
+#: lib/layouts/stdlayouts.inc:70 lib/layouts/stdletter.inc:13
+#: lib/layouts/svcommon.inc:27 lib/layouts/svcommon.inc:711
+#: lib/layouts/svcommon.inc:722 lib/layouts/tufte-book.layout:241
 msgid "MainText"
 msgstr "本文"
 
@@ -7297,7 +7298,7 @@ msgid "Text of a note in a figure"
 msgstr "図註釈の文章"
 
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1459 lib/layouts/cas-common.inc:352
+#: lib/layouts/beamer.layout:1496 lib/layouts/cas-common.inc:352
 #: lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "註釈："
@@ -7316,7 +7317,7 @@ msgstr "表註釈の文章"
 
 #: lib/layouts/AEA.layout:183 lib/layouts/IEEEtran.layout:50
 #: lib/layouts/acmart.layout:574 lib/layouts/acmart.layout:585
-#: lib/layouts/beamer.layout:1398 lib/layouts/econsocart.layout:169
+#: lib/layouts/beamer.layout:1429 lib/layouts/econsocart.layout:169
 #: lib/layouts/elsart.layout:297 lib/layouts/elsart.layout:313
 #: lib/layouts/foils.layout:249 lib/layouts/heb-article.layout:22
 #: lib/layouts/ijmpc.layout:425 lib/layouts/ijmpd.layout:432
@@ -7513,7 +7514,7 @@ msgid "Conjecture"
 msgstr "予想"
 
 #: lib/layouts/AEA.layout:265 lib/layouts/acmart.layout:620
-#: lib/layouts/beamer.layout:1314 lib/layouts/econsocart.layout:221
+#: lib/layouts/beamer.layout:1345 lib/layouts/econsocart.layout:221
 #: lib/layouts/elsart.layout:393 lib/layouts/foils.layout:282
 #: lib/layouts/heb-article.layout:71 lib/layouts/ijmpc.layout:446
 #: lib/layouts/ijmpd.layout:463 lib/layouts/ijmpd.layout:467
@@ -7559,7 +7560,7 @@ msgid "Criterion"
 msgstr "基準"
 
 #: lib/layouts/AEA.layout:284 lib/layouts/acmart.layout:648
-#: lib/layouts/beamer.layout:1352 lib/layouts/econsocart.layout:238
+#: lib/layouts/beamer.layout:1383 lib/layouts/econsocart.layout:238
 #: lib/layouts/elsart.layout:441 lib/layouts/foils.layout:296
 #: lib/layouts/heb-article.layout:93 lib/layouts/llncs.layout:367
 #: lib/layouts/siamltex.layout:128 lib/layouts/svmono.layout:34
@@ -7586,7 +7587,7 @@ msgid "Definition"
 msgstr "定義"
 
 #: lib/layouts/AEA.layout:293 lib/layouts/acmart.layout:662
-#: lib/layouts/beamer.layout:1364 lib/layouts/econsocart.layout:247
+#: lib/layouts/beamer.layout:1395 lib/layouts/econsocart.layout:247
 #: lib/layouts/elsart.layout:472 lib/layouts/llncs.layout:374
 #: lib/layouts/svmono.layout:74 lib/layouts/theorems-ams-bytype.inc:214
 #: lib/layouts/theorems-ams-bytype.inc:221
@@ -7638,7 +7639,7 @@ msgid "Exercise"
 msgstr "演習"
 
 #: lib/layouts/AEA.layout:311 lib/layouts/acmart.layout:627
-#: lib/layouts/beamer.layout:1386 lib/layouts/econsocart.layout:196
+#: lib/layouts/beamer.layout:1417 lib/layouts/econsocart.layout:196
 #: lib/layouts/elsart.layout:381 lib/layouts/foils.layout:275
 #: lib/layouts/heb-article.layout:60 lib/layouts/ijmpc.layout:450
 #: lib/layouts/ijmpd.layout:472 lib/layouts/ijmpd.layout:476
@@ -7885,13 +7886,13 @@ msgstr "要約 ##"
 msgid "summaries ##"
 msgstr "要約 ##"
 
-#: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1897
-#: src/frontends/qt/Menus.cpp:1912
+#: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1903
+#: src/frontends/qt/Menus.cpp:1918
 msgid "Caption"
 msgstr "キャプション"
 
 #: lib/layouts/AEA.layout:407 lib/layouts/IEEEtran.layout:464
-#: lib/layouts/beamer.layout:1392 lib/layouts/econsocart.layout:271
+#: lib/layouts/beamer.layout:1423 lib/layouts/econsocart.layout:271
 #: lib/layouts/elsart.layout:348 lib/layouts/foils.layout:310
 #: lib/layouts/heb-article.layout:115 lib/layouts/ijmpc.layout:403
 #: lib/layouts/ijmpd.layout:409 lib/layouts/llncs.layout:408
@@ -8657,7 +8658,7 @@ msgid "BiographyNoPhoto"
 msgstr "写真なし経歴"
 
 #: lib/layouts/IEEEtran.layout:465 lib/layouts/acmart.layout:586
-#: lib/layouts/beamer.layout:1315 lib/layouts/elsart.layout:314
+#: lib/layouts/beamer.layout:1346 lib/layouts/elsart.layout:314
 #: lib/layouts/elsart.layout:349 lib/layouts/foils.layout:250
 #: lib/layouts/heb-article.layout:23 lib/layouts/heb-article.layout:116
 #: lib/layouts/ijmpc.layout:406 lib/layouts/ijmpd.layout:412
@@ -8680,7 +8681,7 @@ msgstr "別証明見出し"
 msgid "An alternative proof string"
 msgstr "別証明見出し"
 
-#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1395
+#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1426
 #: lib/layouts/foils.layout:313 lib/layouts/llncs.layout:411
 #: lib/layouts/siamltex.layout:176 lib/layouts/svcommon.inc:749
 #: lib/layouts/svmono.layout:103 lib/layouts/svmono.layout:107
@@ -9885,7 +9886,7 @@ msgstr "傍図(sigchi-aのみ)"
 msgid "Sub-Margin figure (sigchi-a only)"
 msgstr "従属傍図(sigchi-aのみ)"
 
-#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
+#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1793
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
 #: lib/layouts/stdfloats.inc:34 lib/layouts/tufte-book.layout:293
 msgid "List of Figures"
@@ -9899,7 +9900,7 @@ msgstr "傍表(sigchi-aのみ)"
 msgid "Sub-Margin table (sigchi-a only)"
 msgstr "従属傍表(sigchi-aのみ)"
 
-#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
+#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1779
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
 #: lib/layouts/stdfloats.inc:18 lib/layouts/tufte-book.layout:277
 msgid "List of Tables"
@@ -9912,7 +9913,7 @@ msgstr "表一覧"
 msgid "Definitions & Theorems"
 msgstr "定義と定理"
 
-#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1344
+#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1375
 #: lib/layouts/theorems-ams-bytype.inc:40
 #: lib/layouts/theorems-ams-chap-bytype.inc:82 lib/layouts/theorems-ams.inc:37
 #: lib/layouts/theorems-bytype.inc:35 lib/layouts/theorems-named.module:22
@@ -9920,7 +9921,7 @@ msgstr "定義と定理"
 msgid "Additional Theorem Text"
 msgstr "定理見出し文"
 
-#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1345
+#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1376
 #: lib/layouts/theorems-ams-bytype.inc:41
 #: lib/layouts/theorems-ams-chap-bytype.inc:83 lib/layouts/theorems-ams.inc:38
 #: lib/layouts/theorems-bytype.inc:36 lib/layouts/theorems-named.module:23
@@ -10339,7 +10340,7 @@ msgstr "平面表(planotable)"
 msgid "Sub-Planotable"
 msgstr "従属平面表(planotable)"
 
-#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
+#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1774
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #: lib/ui/stdtoolbars.inc:157 src/insets/Inset.cpp:101
@@ -10761,7 +10762,7 @@ msgstr "第五所属"
 msgid "SixAffiliations"
 msgstr "第六所属"
 
-#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1682
+#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1719
 #: lib/layouts/econsocart.layout:338 lib/layouts/elsart.layout:504
 #: lib/layouts/fixme.module:108 lib/layouts/iopart.layout:106
 #: lib/layouts/jlreq-common.inc:188 lib/layouts/llncs.layout:394
@@ -10872,7 +10873,7 @@ msgstr "9. プレゼンテーション"
 #: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:895
 #: lib/layouts/beamer.layout:925 lib/layouts/beamer.layout:1249
 #: lib/layouts/beamer.layout:1274 lib/layouts/beamer.layout:1301
-#: lib/layouts/beamer.layout:1467
+#: lib/layouts/beamer.layout:1504
 msgid "Overlay Specifications|v"
 msgstr "重ね合わせ指定(S)|S"
 
@@ -10892,7 +10893,7 @@ msgstr "項目重ね合わせ指定"
 #: lib/layouts/beamer.layout:676 lib/layouts/beamer.layout:817
 #: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:924
 #: lib/layouts/beamer.layout:1248 lib/layouts/beamer.layout:1273
-#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1466
+#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1503
 #: lib/layouts/powerdot.layout:305 lib/layouts/powerdot.layout:370
 msgid "On Slide"
 msgstr "対象スライド"
@@ -11014,12 +11015,12 @@ msgid "Frames"
 msgstr "フレーム"
 
 #: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:959
-#: lib/layouts/beamer.layout:1336 lib/layouts/beamer.layout:1493
-#: lib/layouts/beamer.layout:1513 lib/layouts/beamer.layout:1533
-#: lib/layouts/beamer.layout:1553 lib/layouts/beamer.layout:1573
-#: lib/layouts/beamer.layout:1595 lib/layouts/beamer.layout:1617
-#: lib/layouts/beamer.layout:1639 lib/layouts/beamer.layout:1661
-#: lib/layouts/beamer.layout:1690 lib/layouts/pdfform.module:124
+#: lib/layouts/beamer.layout:1367 lib/layouts/beamer.layout:1530
+#: lib/layouts/beamer.layout:1550 lib/layouts/beamer.layout:1570
+#: lib/layouts/beamer.layout:1590 lib/layouts/beamer.layout:1610
+#: lib/layouts/beamer.layout:1632 lib/layouts/beamer.layout:1654
+#: lib/layouts/beamer.layout:1676 lib/layouts/beamer.layout:1698
+#: lib/layouts/beamer.layout:1727 lib/layouts/pdfform.module:124
 msgid "Action"
 msgstr "動作対象"
 
@@ -11091,12 +11092,12 @@ msgstr "フレーム見出し"
 #: lib/layouts/beamer.layout:896 lib/layouts/beamer.layout:926
 #: lib/layouts/beamer.layout:961 lib/layouts/beamer.layout:1250
 #: lib/layouts/beamer.layout:1275 lib/layouts/beamer.layout:1302
-#: lib/layouts/beamer.layout:1338 lib/layouts/beamer.layout:1468
-#: lib/layouts/beamer.layout:1495 lib/layouts/beamer.layout:1515
-#: lib/layouts/beamer.layout:1535 lib/layouts/beamer.layout:1555
-#: lib/layouts/beamer.layout:1575 lib/layouts/beamer.layout:1597
-#: lib/layouts/beamer.layout:1619 lib/layouts/beamer.layout:1641
-#: lib/layouts/beamer.layout:1663 lib/layouts/beamer.layout:1692
+#: lib/layouts/beamer.layout:1369 lib/layouts/beamer.layout:1505
+#: lib/layouts/beamer.layout:1532 lib/layouts/beamer.layout:1552
+#: lib/layouts/beamer.layout:1572 lib/layouts/beamer.layout:1592
+#: lib/layouts/beamer.layout:1612 lib/layouts/beamer.layout:1634
+#: lib/layouts/beamer.layout:1656 lib/layouts/beamer.layout:1678
+#: lib/layouts/beamer.layout:1700 lib/layouts/beamer.layout:1729
 msgid "Specify the overlay settings (see beamer manual)"
 msgstr "重ね合わせ設定を指定してください(beamer説明書を参照のこと)"
 
@@ -11228,8 +11229,8 @@ msgstr "高さ"
 msgid "The height of the overlay area"
 msgstr "重ね合わせ領域の高さ"
 
-#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1586
-#: lib/layouts/beamer.layout:1588 lib/layouts/powerdot.layout:674
+#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1623
+#: lib/layouts/beamer.layout:1625 lib/layouts/powerdot.layout:674
 msgid "Uncover"
 msgstr "限定開示(uncover)"
 
@@ -11237,8 +11238,8 @@ msgstr "限定開示(uncover)"
 msgid "Uncovered on slides"
 msgstr "スライド限定開示"
 
-#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1564
-#: lib/layouts/beamer.layout:1566 lib/layouts/powerdot.layout:680
+#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1601
+#: lib/layouts/beamer.layout:1603 lib/layouts/powerdot.layout:680
 msgid "Only"
 msgstr "限定挿入(only)"
 
@@ -11352,52 +11353,57 @@ msgstr "引用(字下げなし)"
 msgid "Verse"
 msgstr "詩句"
 
-#: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
+#: lib/layouts/beamer.layout:1335 lib/layouts/stdlayouts.inc:94
+#: src/insets/InsetInclude.cpp:420
+msgid "Verbatim*"
+msgstr "原文儘(verbatim)*"
+
+#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:341
 #: lib/layouts/theorems-starred.inc:81
 msgid "Corollary."
 msgstr "系."
 
-#: lib/layouts/beamer.layout:1337 lib/layouts/beamer.layout:1494
-#: lib/layouts/beamer.layout:1514 lib/layouts/beamer.layout:1534
-#: lib/layouts/beamer.layout:1554 lib/layouts/beamer.layout:1574
-#: lib/layouts/beamer.layout:1596 lib/layouts/beamer.layout:1618
-#: lib/layouts/beamer.layout:1640 lib/layouts/beamer.layout:1662
-#: lib/layouts/beamer.layout:1691
+#: lib/layouts/beamer.layout:1368 lib/layouts/beamer.layout:1531
+#: lib/layouts/beamer.layout:1551 lib/layouts/beamer.layout:1571
+#: lib/layouts/beamer.layout:1591 lib/layouts/beamer.layout:1611
+#: lib/layouts/beamer.layout:1633 lib/layouts/beamer.layout:1655
+#: lib/layouts/beamer.layout:1677 lib/layouts/beamer.layout:1699
+#: lib/layouts/beamer.layout:1728
 msgid "Action Specifications|S"
 msgstr "動作指定(S)|S"
 
-#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
+#: lib/layouts/beamer.layout:1386 lib/layouts/foils.layout:355
 #: lib/layouts/theorems-starred.inc:177
 msgid "Definition."
 msgstr "定義."
 
-#: lib/layouts/beamer.layout:1358 lib/layouts/theorems-ams-bytype.inc:201
+#: lib/layouts/beamer.layout:1389 lib/layouts/theorems-ams-bytype.inc:201
 #: lib/layouts/theorems-ams-chap-bytype.inc:250
 #: lib/layouts/theorems-ams.inc:205 lib/layouts/theorems-bytype.inc:195
 #: lib/layouts/theorems.inc:206
 msgid "Definitions"
 msgstr "定義"
 
-#: lib/layouts/beamer.layout:1361
+#: lib/layouts/beamer.layout:1392
 msgid "Definitions."
 msgstr "定義."
 
-#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:204
+#: lib/layouts/beamer.layout:1398 lib/layouts/theorems-starred.inc:204
 msgid "Example."
 msgstr "例."
 
-#: lib/layouts/beamer.layout:1374 lib/layouts/theorems-ams-bytype.inc:222
+#: lib/layouts/beamer.layout:1405 lib/layouts/theorems-ams-bytype.inc:222
 #: lib/layouts/theorems-ams-chap-bytype.inc:272
 #: lib/layouts/theorems-ams.inc:226 lib/layouts/theorems-bytype.inc:216
 #: lib/layouts/theorems.inc:227
 msgid "Examples"
 msgstr "例"
 
-#: lib/layouts/beamer.layout:1377
+#: lib/layouts/beamer.layout:1408
 msgid "Examples."
 msgstr "例."
 
-#: lib/layouts/beamer.layout:1380 lib/layouts/econsocart.layout:204
+#: lib/layouts/beamer.layout:1411 lib/layouts/econsocart.layout:204
 #: lib/layouts/theorems-ams-bytype.inc:164
 #: lib/layouts/theorems-ams-bytype.inc:170
 #: lib/layouts/theorems-ams-bytype.inc:174
@@ -11419,49 +11425,54 @@ msgstr "例."
 msgid "Fact"
 msgstr "事実"
 
-#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:157
+#: lib/layouts/beamer.layout:1414 lib/layouts/theorems-starred.inc:157
 msgid "Fact."
 msgstr "事実."
 
-#: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
+#: lib/layouts/beamer.layout:1420 lib/layouts/foils.layout:334
 #: lib/layouts/theorems-starred.inc:100
 msgid "Lemma."
 msgstr "補題."
 
-#: lib/layouts/beamer.layout:1401 lib/layouts/foils.layout:327
+#: lib/layouts/beamer.layout:1432 lib/layouts/foils.layout:327
 #: lib/layouts/theorems-named.module:18 lib/layouts/theorems-starred.inc:35
 msgid "Theorem."
 msgstr "定理."
 
-#: lib/layouts/beamer.layout:1409 lib/layouts/egs.layout:738
+#: lib/layouts/beamer.layout:1440 lib/layouts/egs.layout:738
 #: lib/layouts/lyxmacros.inc:12
 msgid "LyX-Code"
 msgstr "LyXコード"
 
-#: lib/layouts/beamer.layout:1446
+#: lib/layouts/beamer.layout:1479
+#, fuzzy
+msgid "SemiVerbatim"
+msgstr "原文儘(verbatim)"
+
+#: lib/layouts/beamer.layout:1483
 msgid "NoteItem"
 msgstr "註釈アイテム"
 
-#: lib/layouts/beamer.layout:1484 lib/layouts/beamer.layout:1486
+#: lib/layouts/beamer.layout:1521 lib/layouts/beamer.layout:1523
 #: src/FontInfo.cpp:48 src/frontends/qt/GuiCharacter.cpp:106
 #: src/frontends/qt/GuiIndex.cpp:45
 msgid "Bold"
 msgstr "ボールド体"
 
-#: lib/layouts/beamer.layout:1504 lib/layouts/econsocart.layout:136
+#: lib/layouts/beamer.layout:1541 lib/layouts/econsocart.layout:136
 #: lib/layouts/ectaart.layout:178
 msgid "Emphasize"
 msgstr "強調"
 
-#: lib/layouts/beamer.layout:1506
+#: lib/layouts/beamer.layout:1543
 msgid "Emph."
 msgstr "強調."
 
-#: lib/layouts/beamer.layout:1524 lib/layouts/beamer.layout:1526
+#: lib/layouts/beamer.layout:1561 lib/layouts/beamer.layout:1563
 msgid "Alert"
 msgstr "強調ブロック"
 
-#: lib/layouts/beamer.layout:1544 lib/layouts/beamer.layout:1546
+#: lib/layouts/beamer.layout:1581 lib/layouts/beamer.layout:1583
 #: lib/layouts/jlreq-book.layout:25 lib/layouts/jlreq-book.layout:52
 #: lib/layouts/jlreq-book.layout:59 lib/layouts/sn-jnl.layout:243
 #: lib/layouts/svcommon.inc:73 lib/layouts/svcommon.inc:100
@@ -11469,107 +11480,107 @@ msgstr "強調ブロック"
 msgid "Structure"
 msgstr "構造"
 
-#: lib/layouts/beamer.layout:1608 lib/layouts/beamer.layout:1610
+#: lib/layouts/beamer.layout:1645 lib/layouts/beamer.layout:1647
 #: lib/layouts/powerdot.layout:658
 msgid "Visible"
 msgstr "可視"
 
-#: lib/layouts/beamer.layout:1630 lib/layouts/beamer.layout:1632
+#: lib/layouts/beamer.layout:1667 lib/layouts/beamer.layout:1669
 msgid "Invisible"
 msgstr "不可視"
 
-#: lib/layouts/beamer.layout:1652 lib/layouts/beamer.layout:1654
+#: lib/layouts/beamer.layout:1689 lib/layouts/beamer.layout:1691
 msgid "Alternative"
 msgstr "書き換え"
 
-#: lib/layouts/beamer.layout:1670
+#: lib/layouts/beamer.layout:1707
 msgid "Default Text"
 msgstr "既定文"
 
-#: lib/layouts/beamer.layout:1671
+#: lib/layouts/beamer.layout:1708
 msgid "Enter the default text here"
 msgstr "既定文をここに入力してください"
 
-#: lib/layouts/beamer.layout:1680
+#: lib/layouts/beamer.layout:1717
 msgid "Beamer Note"
 msgstr "Beamer註釈"
 
-#: lib/layouts/beamer.layout:1698
+#: lib/layouts/beamer.layout:1735
 msgid "Note Options"
 msgstr "註釈オプション"
 
-#: lib/layouts/beamer.layout:1699
+#: lib/layouts/beamer.layout:1736
 msgid "Specifiy note options (see beamer manual)"
 msgstr "註釈オプションを指定してください(beamer説明書を参照のこと)"
 
-#: lib/layouts/beamer.layout:1704
+#: lib/layouts/beamer.layout:1741
 msgid "ArticleMode"
 msgstr "原稿モード"
 
-#: lib/layouts/beamer.layout:1710
+#: lib/layouts/beamer.layout:1747
 msgid "Article"
 msgstr "原稿"
 
-#: lib/layouts/beamer.layout:1716
+#: lib/layouts/beamer.layout:1753
 msgid "PresentationMode"
 msgstr "発表モード"
 
-#: lib/layouts/beamer.layout:1722
+#: lib/layouts/beamer.layout:1759
 msgid "Presentation"
 msgstr "発表"
 
-#: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
+#: lib/layouts/beamer.layout:1774 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 msgid "Sub-Table"
 msgstr "従属表"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "Table ##"
 msgstr "表 ##"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "table ##"
 msgstr "表 ##"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "Tables ##"
 msgstr "表 ##"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "tables ##"
 msgstr "表 ##"
 
-#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1788 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
 #: lib/layouts/stdfloats.inc:29
 msgid "Figure"
 msgstr "図"
 
-#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1788 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
 msgid "Sub-Figure"
 msgstr "従属図"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "Figure ##"
 msgstr "図 ##"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "figure ##"
 msgstr "図 ##"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "Figures ##"
 msgstr "図 ##"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "figures ##"
 msgstr "図 ##"
@@ -19424,10 +19435,6 @@ msgstr "頁"
 msgid "Nomenclature[[output]]"
 msgstr "用語集"
 
-#: lib/layouts/stdlayouts.inc:94 src/insets/InsetInclude.cpp:420
-msgid "Verbatim*"
-msgstr "原文儘(verbatim)*"
-
 #: lib/layouts/stdlists.inc:76
 msgid "Item[[enumerate]]"
 msgstr "項目"
@@ -25194,17 +25201,17 @@ msgid "Copy as Reference|R"
 msgstr "参照としてコピー(R)|R"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:874
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5028 src/mathed/InsetMathNest.cpp:874
 msgid "Cut"
 msgstr "切り取り"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2692
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2700
 msgid "Copy"
 msgstr "コピー"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4973
 #: src/frontends/qt/GuiToolbar.cpp:468 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:844
 msgid "Paste"
@@ -32588,7 +32595,7 @@ msgstr "MS Word Office Open XML|O"
 msgid "Table (CSV)"
 msgstr "表 (CSV)"
 
-#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
+#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1989
 #: src/mathed/InsetMathMacroTemplate.cpp:550
 msgid "LyX"
 msgstr "LyX"
@@ -33139,7 +33146,7 @@ msgid ""
 msgstr ""
 "%1$s は新版のLyXファイルなので，スクリプトlyx2lyxが変換に失敗しました．"
 
-#: src/Buffer.cpp:1516 src/Buffer.cpp:4941 src/Buffer.cpp:5050
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4942 src/Buffer.cpp:5051
 msgid "File is read-only"
 msgstr "ファイルが読込専用です"
 
@@ -33162,8 +33169,8 @@ msgid "Overwrite modified file?"
 msgstr "修正されているファイルに上書きしますか？"
 
 #: src/Buffer.cpp:1529 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
-#: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3335
+#: src/frontends/qt/GuiView.cpp:3602 src/frontends/qt/GuiView.cpp:3707
 msgid "&Overwrite"
 msgstr "上書き(&O)"
 
@@ -33410,7 +33417,7 @@ msgstr "派生枝「%1$s」は既に存在しています．"
 msgid "Error viewing the output file."
 msgstr "出力ファイルの閲覧時にエラーが発生しました．"
 
-#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3151
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -33451,56 +33458,56 @@ msgstr ""
 "BibTeX データベースへのパスに空白が含まれていますので，\n"
 "BibTeX はデータベースを見付けることができません．"
 
-#: src/Buffer.cpp:4296
+#: src/Buffer.cpp:4297
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "段落%1$dのソースコードをプレビューする"
 
-#: src/Buffer.cpp:4301
+#: src/Buffer.cpp:4302
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "段落%1$sから%2$sまでのソースコードをプレビューする"
 
-#: src/Buffer.cpp:4359
+#: src/Buffer.cpp:4360
 msgid "Preview source code"
 msgstr "ソースコードをプレビューする"
 
-#: src/Buffer.cpp:4361
+#: src/Buffer.cpp:4362
 msgid "Preview preamble"
 msgstr "プリアンブルをプレビューする"
 
-#: src/Buffer.cpp:4363
+#: src/Buffer.cpp:4364
 msgid "Preview body"
 msgstr "本文をプレビューする"
 
-#: src/Buffer.cpp:4379
+#: src/Buffer.cpp:4380
 msgid "Plain text does not have a preamble."
 msgstr "平文にはプリアンブルがありません．"
 
-#: src/Buffer.cpp:4523
+#: src/Buffer.cpp:4524
 msgid "Autosaving current document..."
 msgstr "現在の文書を自動保存しています..."
 
-#: src/Buffer.cpp:4653
+#: src/Buffer.cpp:4654
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "%1$sというフォーマットを書き出すのに必要な情報がありません．"
 
-#: src/Buffer.cpp:4657
+#: src/Buffer.cpp:4658
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 "ヒント：TeXフォント以外を使うか入力文字コードを「%1$s」に設定してください"
 
-#: src/Buffer.cpp:4659
+#: src/Buffer.cpp:4660
 msgid "Couldn't export file"
 msgstr "ファイルを書き出すことができませんでした"
 
-#: src/Buffer.cpp:4727 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3308
 msgid "File name error"
 msgstr "ファイル名エラー"
 
-#: src/Buffer.cpp:4728
+#: src/Buffer.cpp:4729
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -33513,21 +33520,21 @@ msgstr ""
 "へのディレクトリパスには空白が含まれていますが，お使いのTeX頒布はこれを許容し"
 "ません．ファイルを空白が含まれていないディレクトリに保存してください．"
 
-#: src/Buffer.cpp:4818 src/Buffer.cpp:4848 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4819 src/Buffer.cpp:4849 src/frontends/qt/GuiView.cpp:959
 msgid "Document export cancelled."
 msgstr "文書の書き出しは取り消されました．"
 
-#: src/Buffer.cpp:4851
+#: src/Buffer.cpp:4852
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "文書は%1$sとしてファイル「%2$s」に書き出されました．"
 
-#: src/Buffer.cpp:4858
+#: src/Buffer.cpp:4859
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "文書は%1$sとして書き出されました"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4928
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -33538,23 +33545,23 @@ msgstr ""
 "\n"
 "緊急保存ファイルから復旧しますか？"
 
-#: src/Buffer.cpp:4930
+#: src/Buffer.cpp:4931
 msgid "Load emergency save?"
 msgstr "緊急保存ファイルを読みこみますか？"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 msgid "&Recover"
 msgstr "復旧(&R)"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 msgid "&Load Original"
 msgstr "オリジナルを読み込む(&L)"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 msgid "&Only show difference"
 msgstr "差異のみ表示(&O)"
 
-#: src/Buffer.cpp:4942
+#: src/Buffer.cpp:4943
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -33564,15 +33571,15 @@ msgstr ""
 "込み専用に設定されています．この文書を別のファイルにかならず保存してくださ"
 "い．"
 
-#: src/Buffer.cpp:4949
+#: src/Buffer.cpp:4950
 msgid "Document was successfully recovered."
 msgstr "文書を無事に復旧しました．"
 
-#: src/Buffer.cpp:4951
+#: src/Buffer.cpp:4952
 msgid "Document was NOT successfully recovered."
 msgstr "文書を無事に復旧することができませんでした．"
 
-#: src/Buffer.cpp:4952
+#: src/Buffer.cpp:4953
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -33581,31 +33588,31 @@ msgstr ""
 "緊急保存ファイルを直ちに削除しますか？\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4956 src/Buffer.cpp:4968
+#: src/Buffer.cpp:4957 src/Buffer.cpp:4969
 msgid "Delete emergency file?"
 msgstr "緊急保存ファイルを削除しますか？"
 
-#: src/Buffer.cpp:4957 src/Buffer.cpp:4970
+#: src/Buffer.cpp:4958 src/Buffer.cpp:4971
 msgid "&Keep"
 msgstr "保持(&K)"
 
-#: src/Buffer.cpp:4961
+#: src/Buffer.cpp:4962
 msgid "Emergency file deleted"
 msgstr "緊急保存ファイルを削除しました"
 
-#: src/Buffer.cpp:4962
+#: src/Buffer.cpp:4963
 msgid "Do not forget to save your file now!"
 msgstr "すぐにファイルを保存するようにしてください！"
 
-#: src/Buffer.cpp:4969
+#: src/Buffer.cpp:4970
 msgid "Remove emergency file now?"
 msgstr "緊急保存ファイルを読みこみますか？"
 
-#: src/Buffer.cpp:4992
+#: src/Buffer.cpp:4993
 msgid "Can't rename emergency file!"
 msgstr "緊急保存ファイルを改名することができません！"
 
-#: src/Buffer.cpp:4993
+#: src/Buffer.cpp:4994
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -33615,11 +33622,11 @@ msgstr ""
 "行ってください．あるいは，次回このファイルを読み込もうとしたときに，もう一度"
 "同じことを訊かれますので，その時に上書きすることもできます．"
 
-#: src/Buffer.cpp:4998
+#: src/Buffer.cpp:4999
 msgid "Emergency File Renamed"
 msgstr "緊急保存ファイルが改名されました"
 
-#: src/Buffer.cpp:4999
+#: src/Buffer.cpp:5000
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -33628,7 +33635,7 @@ msgstr ""
 "緊急保存ファイルは\n"
 "%1$sに名称変更されました．"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5039
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -33639,19 +33646,19 @@ msgstr ""
 "\n"
 "代わりにバックアップファイルを読み込みますか？"
 
-#: src/Buffer.cpp:5040
+#: src/Buffer.cpp:5041
 msgid "Load backup?"
 msgstr "バックアップを読み込みますか？"
 
-#: src/Buffer.cpp:5041
+#: src/Buffer.cpp:5042
 msgid "&Load backup"
 msgstr "バックアップを読み込む(&L)"
 
-#: src/Buffer.cpp:5041
+#: src/Buffer.cpp:5042
 msgid "Load &original"
 msgstr "オリジナルを読み込む(&O)"
 
-#: src/Buffer.cpp:5051
+#: src/Buffer.cpp:5052
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -33661,25 +33668,25 @@ msgstr ""
 "読み込み専用に設定されています．文書を別のファイルにかならず保存してくださ"
 "い．"
 
-#: src/Buffer.cpp:5443
+#: src/Buffer.cpp:5444
 msgid "Senseless!!! "
 msgstr "意味を成しません！！！ "
 
-#: src/Buffer.cpp:5667
+#: src/Buffer.cpp:5668
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "文書%1$sを再読み込みしました．"
 
-#: src/Buffer.cpp:5670
+#: src/Buffer.cpp:5671
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "文書%1$sの再読み込みができません．"
 
-#: src/Buffer.cpp:5843
+#: src/Buffer.cpp:5844
 msgid "File deleted from disk"
 msgstr "ファイルがディスクから削除されました"
 
-#: src/Buffer.cpp:5844
+#: src/Buffer.cpp:5845
 #, c-format
 msgid ""
 "The file\n"
@@ -33797,8 +33804,8 @@ msgstr ""
 msgid "Document class not available"
 msgstr "文書クラスが利用不能です"
 
-#: src/BufferParams.cpp:2153 src/BufferParams.cpp:2314
-#: src/BufferParams.cpp:2873 src/Encoding.cpp:264 src/Paragraph.cpp:3214
+#: src/BufferParams.cpp:2159 src/BufferParams.cpp:2320
+#: src/BufferParams.cpp:2879 src/Encoding.cpp:264 src/Paragraph.cpp:3214
 #: src/frontends/qt/LaTeXHighlighter.cpp:178
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
@@ -33808,8 +33815,8 @@ msgstr "文書クラスが利用不能です"
 msgid "LyX Warning: "
 msgstr "LyX警告："
 
-#: src/BufferParams.cpp:2154 src/BufferParams.cpp:2315
-#: src/BufferParams.cpp:2874 src/Encoding.cpp:265 src/Paragraph.cpp:3215
+#: src/BufferParams.cpp:2160 src/BufferParams.cpp:2321
+#: src/BufferParams.cpp:2880 src/Encoding.cpp:265 src/Paragraph.cpp:3215
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
@@ -33818,11 +33825,11 @@ msgstr "LyX警告："
 msgid "uncodable character"
 msgstr "コード化できない文字"
 
-#: src/BufferParams.cpp:2167
+#: src/BufferParams.cpp:2173
 msgid "Uncodable character in document metadata"
 msgstr "文書メタデータにコード化できない文字があります"
 
-#: src/BufferParams.cpp:2169
+#: src/BufferParams.cpp:2175
 #, c-format
 msgid ""
 "The metadata of your document contains glyphs that are unknown in the "
@@ -33841,11 +33848,11 @@ msgstr ""
 "(utf8など)適切な文書文字コードを選択するか，\n"
 "メタデータを適切に変更してください．"
 
-#: src/BufferParams.cpp:2328
+#: src/BufferParams.cpp:2334
 msgid "Uncodable character in class options"
 msgstr "クラスオプションにコード化できない文字があります"
 
-#: src/BufferParams.cpp:2330
+#: src/BufferParams.cpp:2336
 #, c-format
 msgid ""
 "The class options of your document contain glyphs that are unknown in the "
@@ -33864,7 +33871,7 @@ msgstr ""
 "適切な文書文字コード(utf8など)を選択するか，\n"
 "クラスオプションを適切に変更してください．"
 
-#: src/BufferParams.cpp:2839
+#: src/BufferParams.cpp:2845
 #, c-format
 msgid ""
 "A layout definition sets the catcode of '@' to 12 ('other') in a context "
@@ -33875,15 +33882,15 @@ msgstr ""
 "であるべきところ，12（「その他」）に設定しています．\n"
 "%1$s修正するか報告してください！"
 
-#: src/BufferParams.cpp:2843
+#: src/BufferParams.cpp:2849
 msgid "Catcode mismatch"
 msgstr "キャットコードの不一致"
 
-#: src/BufferParams.cpp:2887
+#: src/BufferParams.cpp:2893
 msgid "Uncodable character in user preamble"
 msgstr "ユーザープリアンブルにコード化できない文字があります"
 
-#: src/BufferParams.cpp:2889
+#: src/BufferParams.cpp:2895
 #, c-format
 msgid ""
 "The user preamble of your document contains glyphs that are unknown in the "
@@ -33902,7 +33909,7 @@ msgstr ""
 "(utf8など)適切な文書文字コードを選択するか，\n"
 "プリアンブルのコードを適切に変更してください．"
 
-#: src/BufferParams.cpp:3228
+#: src/BufferParams.cpp:3234
 #, c-format
 msgid ""
 "The layout file:\n"
@@ -33917,11 +33924,11 @@ msgstr ""
 "の既定テキストクラスを使用します．LyXは，正し\n"
 "い出力を行うことができないでしょう．"
 
-#: src/BufferParams.cpp:3234
+#: src/BufferParams.cpp:3240
 msgid "Document class not found"
 msgstr "文書クラスが見つかりません"
 
-#: src/BufferParams.cpp:3241
+#: src/BufferParams.cpp:3247
 #, c-format
 msgid ""
 "Due to some error in it, the layout file:\n"
@@ -33936,23 +33943,23 @@ msgstr ""
 "の既定テキストクラスを使用します．LyXは，正しい\n"
 "出力を行わないでしょう．"
 
-#: src/BufferParams.cpp:3247 src/BufferView.cpp:1551 src/BufferView.cpp:1583
+#: src/BufferParams.cpp:3253 src/BufferView.cpp:1551 src/BufferView.cpp:1583
 msgid "Could not load class"
 msgstr "クラスを読み込むことができませんでした"
 
-#: src/BufferParams.cpp:3293
+#: src/BufferParams.cpp:3299
 msgid "Error reading internal layout information"
 msgstr "内部レイアウト情報の読み込みエラーです"
 
-#: src/BufferParams.cpp:3294 src/TextClass.cpp:2033 src/TextClass.cpp:2066
+#: src/BufferParams.cpp:3300 src/TextClass.cpp:2033 src/TextClass.cpp:2066
 msgid "Read Error"
 msgstr "読み込みエラー"
 
-#: src/BufferParams.cpp:4484
+#: src/BufferParams.cpp:4490
 msgid "No bibliography processor found!"
 msgstr "書誌情報処理プログラムが定義されていません！"
 
-#: src/BufferParams.cpp:4486
+#: src/BufferParams.cpp:4492
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -33964,11 +33971,11 @@ msgstr ""
 "グラムも検出されません．書誌情報と文献参照は生成されません．\n"
 "インストールをし直してください！"
 
-#: src/BufferParams.cpp:4494
+#: src/BufferParams.cpp:4500
 msgid "Requested bibliography processor not found!"
 msgstr "要求された書誌情報処理プログラムが見当たりません！"
 
-#: src/BufferParams.cpp:4496
+#: src/BufferParams.cpp:4502
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -33982,11 +33989,11 @@ msgstr ""
 "ましくない変化が生じる可能性があります．注意してチェックしてください！\n"
 "存在しない処理プログラムをインストールし直すことをおすすめします．"
 
-#: src/BufferParams.cpp:4527
+#: src/BufferParams.cpp:4533
 msgid "Requested bibliography command rejected"
 msgstr "要求された書誌情報処理コマンドが拒否されました"
 
-#: src/BufferParams.cpp:4528
+#: src/BufferParams.cpp:4534
 msgid "The bibliography processor command contains prohibited characters."
 msgstr "要求された書誌情報処理コマンドに禁止文字が含まれています．"
 
@@ -34006,12 +34013,12 @@ msgstr "文書が読込専用です"
 msgid "Document has been modified externally"
 msgstr "文書が外部から修正されています"
 
-#: src/BufferView.cpp:1235 src/insets/InsetTabular.cpp:4872
+#: src/BufferView.cpp:1235 src/insets/InsetTabular.cpp:4902
 msgid "This portion of the document is deleted."
 msgstr "文書のこの部分は削除されました．"
 
-#: src/BufferView.cpp:1278 src/BufferView.cpp:2677
-#: src/frontends/qt/GuiView.cpp:4795 src/frontends/qt/GuiView.cpp:4892
+#: src/BufferView.cpp:1278 src/BufferView.cpp:2685
+#: src/frontends/qt/GuiView.cpp:4833 src/frontends/qt/GuiView.cpp:4930
 msgid "Absolute filename expected."
 msgstr "ファイルの絶対パスを入れなくてはなりません．"
 
@@ -34028,11 +34035,11 @@ msgstr "これ以上元に戻すことはできません"
 msgid "No further redo information"
 msgstr "これ以上やり直すことはできません"
 
-#: src/BufferView.cpp:1917 src/BufferView.cpp:1932 src/BufferView.cpp:1965
+#: src/BufferView.cpp:1925 src/BufferView.cpp:1940 src/BufferView.cpp:1973
 msgid "Search string not found!"
 msgstr "検索文字列が見つかりませんでした！"
 
-#: src/BufferView.cpp:1987 src/lyxfind.cpp:372
+#: src/BufferView.cpp:1995 src/lyxfind.cpp:372
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
@@ -34040,26 +34047,26 @@ msgstr ""
 "前向き検索を行っていて文末に到達しました．\n"
 "文頭から検索を続けますか？"
 
-#: src/BufferView.cpp:1989 src/BufferView.cpp:2000
+#: src/BufferView.cpp:1997 src/BufferView.cpp:2008
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:377
 msgid "Wrap search?"
 msgstr "文頭に戻って検索を続けますか？"
 
-#: src/BufferView.cpp:1990 src/BufferView.cpp:2001 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1998 src/BufferView.cpp:2009 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:324 src/lyxfind.cpp:354
 #: src/lyxfind.cpp:378
 msgid "&Yes"
 msgstr "はい(&Y)"
 
-#: src/BufferView.cpp:1990 src/BufferView.cpp:2001 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1998 src/BufferView.cpp:2009 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:324 src/lyxfind.cpp:354
 #: src/lyxfind.cpp:378
 msgid "&No"
 msgstr "いいえ(&N)"
 
-#: src/BufferView.cpp:1998 src/lyxfind.cpp:375
+#: src/BufferView.cpp:2006 src/lyxfind.cpp:375
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
@@ -34067,97 +34074,97 @@ msgstr ""
 "後ろ向き検索を行っていて文頭に到達しました．\n"
 "文末から検索を続けますか？"
 
-#: src/BufferView.cpp:2107
+#: src/BufferView.cpp:2115
 msgid "Mark off"
 msgstr "マーク切"
 
-#: src/BufferView.cpp:2113
+#: src/BufferView.cpp:2121
 msgid "Mark on"
 msgstr "マーク入"
 
-#: src/BufferView.cpp:2120
+#: src/BufferView.cpp:2128
 msgid "Mark removed"
 msgstr "マーク削除"
 
-#: src/BufferView.cpp:2123
+#: src/BufferView.cpp:2131
 msgid "Mark set"
 msgstr "マーク設定"
 
-#: src/BufferView.cpp:2226
+#: src/BufferView.cpp:2234
 msgid "Statistics for the selection:"
 msgstr "選択範囲の統計："
 
-#: src/BufferView.cpp:2228
+#: src/BufferView.cpp:2236
 msgid "Statistics for the document:"
 msgstr "文書の統計："
 
-#: src/BufferView.cpp:2231
+#: src/BufferView.cpp:2239
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d語"
 
-#: src/BufferView.cpp:2233
+#: src/BufferView.cpp:2241
 msgid "One word"
 msgstr "1語"
 
-#: src/BufferView.cpp:2236
+#: src/BufferView.cpp:2244
 #, c-format
 msgid "%1$d characters"
 msgstr "%1$d字"
 
-#: src/BufferView.cpp:2238
+#: src/BufferView.cpp:2246
 msgid "One character"
 msgstr "1字"
 
-#: src/BufferView.cpp:2241
+#: src/BufferView.cpp:2249
 #, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d字(空白なし)"
 
-#: src/BufferView.cpp:2243
+#: src/BufferView.cpp:2251
 msgid "One character (no blanks)"
 msgstr "1字(空白なし)"
 
-#: src/BufferView.cpp:2245
+#: src/BufferView.cpp:2253
 msgid "Statistics"
 msgstr "統計"
 
-#: src/BufferView.cpp:2513
+#: src/BufferView.cpp:2521
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr "動作数が%1$dよりも大きいため，「inset-forall」は中断されました"
 
-#: src/BufferView.cpp:2515
+#: src/BufferView.cpp:2523
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr "%2$d個の差込枠に「%1$s」を適用しました"
 
-#: src/BufferView.cpp:2523
+#: src/BufferView.cpp:2531
 msgid "Branch name"
 msgstr "派生枝名"
 
-#: src/BufferView.cpp:2530 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2538 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr "派生枝がすでに存在します"
 
-#: src/BufferView.cpp:3500
+#: src/BufferView.cpp:3509
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "文書「%1$s」を挿入しています..."
 
-#: src/BufferView.cpp:3517
+#: src/BufferView.cpp:3526
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "文書「%1$s」が挿入されました．"
 
-#: src/BufferView.cpp:3519
+#: src/BufferView.cpp:3528
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "文書「%1$s」を挿入することができませんでした"
 
-#: src/BufferView.cpp:4043
+#: src/BufferView.cpp:4052
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -34168,11 +34175,11 @@ msgstr ""
 "%1$s\n"
 "を読むことができませんでした"
 
-#: src/BufferView.cpp:4045
+#: src/BufferView.cpp:4054
 msgid "Could not read file"
 msgstr "ファイルを読むことができませんでした"
 
-#: src/BufferView.cpp:4052
+#: src/BufferView.cpp:4061
 #, c-format
 msgid ""
 "%1$s\n"
@@ -34181,17 +34188,17 @@ msgstr ""
 "%1$s\n"
 "は読み込み不能です．"
 
-#: src/BufferView.cpp:4053 src/frontends/qt/qt_helpers.cpp:324
+#: src/BufferView.cpp:4062 src/frontends/qt/qt_helpers.cpp:324
 #: src/frontends/qt/qt_helpers.cpp:331 src/frontends/qt/qt_helpers.cpp:397
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "ファイルを開くことができませんでした"
 
-#: src/BufferView.cpp:4060
+#: src/BufferView.cpp:4069
 msgid "Reading not UTF-8 encoded file"
 msgstr "UTF-8でエンコードされていないファイルを読んでいます"
 
-#: src/BufferView.cpp:4061
+#: src/BufferView.cpp:4070
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -34782,7 +34789,7 @@ msgstr ""
 "<p>この変換子を実行しますか？</p><p><b>LyX文書の作成者/送付元を信用できる場合"
 "以外は実行しないでください！</b></p>"
 
-#: src/Converter.cpp:384 src/LaTeX.cpp:960 src/LaTeX.cpp:966
+#: src/Converter.cpp:384 src/LaTeX.cpp:967 src/LaTeX.cpp:973
 msgid "Do &not allow"
 msgstr "許可しない(&N)"
 
@@ -34790,7 +34797,7 @@ msgstr "許可しない(&N)"
 msgid "Do &not run"
 msgstr "実行しない(&N)"
 
-#: src/Converter.cpp:385 src/LaTeX.cpp:960 src/LaTeX.cpp:966
+#: src/Converter.cpp:385 src/LaTeX.cpp:967 src/LaTeX.cpp:973
 msgid "A&llow"
 msgstr "許可する(&L)"
 
@@ -34798,7 +34805,7 @@ msgstr "許可する(&L)"
 msgid "&Run"
 msgstr "実行する(&R)"
 
-#: src/Converter.cpp:387 src/LaTeX.cpp:967
+#: src/Converter.cpp:387 src/LaTeX.cpp:974
 msgid "&Always allow for this document"
 msgstr "この文書では常に許可する(&A)"
 
@@ -35083,7 +35090,7 @@ msgstr "ファイルを維持(&K)"
 msgid "Overwrite &all"
 msgstr "全て上書き(&A)"
 
-#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:831
+#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:867
 msgid "&Cancel export"
 msgstr "書き出しを取り消し(&C)"
 
@@ -35202,7 +35209,7 @@ msgstr "名詞%1$s, "
 msgid "Cannot view file"
 msgstr "ファイルを読むことができません"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4427
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4465
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "ファイル%1$s は存在しません"
@@ -35294,19 +35301,19 @@ msgstr "LaTeX実行回数：%1$d回"
 msgid "Running Bibliography Processor."
 msgstr "書誌情報処理器を実行しています．"
 
-#: src/LaTeX.cpp:433
+#: src/LaTeX.cpp:440
 msgid "Re-Running Bibliography Processor."
 msgstr "書誌情報処理器を再実行しています．"
 
-#: src/LaTeX.cpp:475 src/LaTeX.cpp:507
+#: src/LaTeX.cpp:482 src/LaTeX.cpp:514
 msgid "Running Index Processor."
 msgstr "索引処理器を実行しています．"
 
-#: src/LaTeX.cpp:484 src/LaTeX.cpp:516
+#: src/LaTeX.cpp:491 src/LaTeX.cpp:523
 msgid "Index Processor Error"
 msgstr "索引処理器のエラーです"
 
-#: src/LaTeX.cpp:485 src/LaTeX.cpp:517
+#: src/LaTeX.cpp:492 src/LaTeX.cpp:524
 msgid ""
 "The index processor did not run successfully. Please check the output of "
 "View > Messages Pane!"
@@ -35314,15 +35321,15 @@ msgstr ""
 "索引処理機が無事終了しませんでした．表示→メッセージ面の出力を確認してくださ"
 "い！"
 
-#: src/LaTeX.cpp:692
+#: src/LaTeX.cpp:699
 msgid "Running Nomenclature Processor."
 msgstr "用語集処理器を実行しています．"
 
-#: src/LaTeX.cpp:943
+#: src/LaTeX.cpp:950
 msgid "A bibliography or index processor requires your authorization"
 msgstr "書誌情報処理器か索引処理器があなたの認証を必要としています"
 
-#: src/LaTeX.cpp:945
+#: src/LaTeX.cpp:952
 #, c-format
 msgid ""
 "<p>The following bibliography or index processor has been requested to run "
@@ -35336,7 +35343,7 @@ msgstr ""
 "のシステム上の任意のコマンドを，危険なものも含めて，実行することができます．"
 "</p>"
 
-#: src/LaTeX.cpp:952
+#: src/LaTeX.cpp:959
 msgid ""
 "<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
 "trust the origin/sender of the LyX document!</b></p>"
@@ -35344,23 +35351,23 @@ msgstr ""
 "<p>この処理器の実行を許可しますか？</p><p><b>LyX文書の作成者/送付元を信用でき"
 "る場合以外は許可しないでください！</b></p>"
 
-#: src/LaTeX.cpp:1355
+#: src/LaTeX.cpp:1377
 msgid "(NOTE: The erroneous command is in the preamble)"
 msgstr "(註：プリアンブルに誤ったコマンドがあります)"
 
-#: src/LaTeX.cpp:1851 src/LaTeX.cpp:1857 src/LaTeX.cpp:1866
+#: src/LaTeX.cpp:1873 src/LaTeX.cpp:1879 src/LaTeX.cpp:1888
 msgid "BibTeX error: "
 msgstr "BibTeXエラー："
 
-#: src/LaTeX.cpp:1873
+#: src/LaTeX.cpp:1895
 msgid "Biber error: "
 msgstr "Biberエラー："
 
-#: src/LaTeX.cpp:1902
+#: src/LaTeX.cpp:1924
 msgid "Makeindex error: "
 msgstr "Makeindexエラー："
 
-#: src/LaTeX.cpp:1911
+#: src/LaTeX.cpp:1933
 msgid "Xindy error: "
 msgstr "Xindyエラー："
 
@@ -36306,7 +36313,7 @@ msgstr "LyX VC：ログメッセージ"
 msgid "(no log message)"
 msgstr "(ログメッセージがありません)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4290
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4328
 msgid "LyX VC: Log Message"
 msgstr "LyX VC：ログメッセージ"
 
@@ -36327,7 +36334,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "文書を保管されている版に戻しますか？"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4941
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4979
 msgid "&Revert"
 msgstr "元に戻す(&R)"
 
@@ -36441,31 +36448,31 @@ msgstr "､文字：0x"
 msgid ", Boundary: "
 msgstr "，境界："
 
-#: src/Text.cpp:2854
+#: src/Text.cpp:2859
 msgid "No font change defined."
 msgstr "フォントの変更が定義されていません．"
 
-#: src/Text.cpp:3531
+#: src/Text.cpp:3545
 msgid "Math editor mode"
 msgstr "数式編集モード"
 
-#: src/Text.cpp:3533
+#: src/Text.cpp:3547
 msgid "No valid math formula"
 msgstr "有効な数式ではありません"
 
-#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1355
+#: src/Text.cpp:3555 src/mathed/InsetMathNest.cpp:1355
 msgid "Already in regular expression mode"
 msgstr "既に正規表現モードです"
 
-#: src/Text.cpp:3554
+#: src/Text.cpp:3568
 msgid "Regexp editor mode"
 msgstr "正規表現エディタモード"
 
-#: src/Text.cpp:3968
+#: src/Text.cpp:3995
 msgid "Action flattens document structure"
 msgstr "この操作は文書構造を平坦化します"
 
-#: src/Text.cpp:3969
+#: src/Text.cpp:3996
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
@@ -36474,52 +36481,52 @@ msgstr ""
 "上下の見出し階層がないので，この操作は異なる階層に属していた見出しを同じ階層"
 "にします．それでも続けますか？"
 
-#: src/Text.cpp:3974
+#: src/Text.cpp:4001
 msgid "&Yes, continue nonetheless"
 msgstr "はい(&Y)，それでも続けます"
 
-#: src/Text.cpp:3975
+#: src/Text.cpp:4002
 msgid "&No, quit operation"
 msgstr "いいえ(&N)，操作を中止します"
 
-#: src/Text.cpp:5035
+#: src/Text.cpp:5062
 msgid "Layout "
 msgstr "レイアウト"
 
-#: src/Text.cpp:5036 src/Text.cpp:5597
+#: src/Text.cpp:5063 src/Text.cpp:5622
 msgid " not known"
 msgstr "は解釈不能"
 
-#: src/Text.cpp:5596
+#: src/Text.cpp:5621
 msgid "Table Style "
 msgstr "表様式"
 
-#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1941
+#: src/Text.cpp:5831 src/frontends/qt/GuiApplication.cpp:1941
 msgid "Missing argument"
 msgstr "引数がありません"
 
-#: src/Text.cpp:5973
+#: src/Text.cpp:5998
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr "引数が無効です(数がスタック数を超えています)！"
 
-#: src/Text.cpp:5977
+#: src/Text.cpp:6002
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr "引数が無効です(非負の数でなくてはなりません)！"
 
-#: src/Text.cpp:5982 src/Text.cpp:5996
+#: src/Text.cpp:6007 src/Text.cpp:6021
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr "適用された文辞特性：%1$s"
 
-#: src/Text.cpp:5998
+#: src/Text.cpp:6023
 msgid "Invalid argument of textstyle-update"
 msgstr "textstyle-update引数が無効です"
 
-#: src/Text.cpp:6155
+#: src/Text.cpp:6180
 msgid "Path to thesaurus directory not set!"
 msgstr "類語辞典用辞書へのパスが設定されていません！"
 
-#: src/Text.cpp:6156
+#: src/Text.cpp:6181
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -36531,7 +36538,7 @@ msgstr ""
 "セットアップ方法については，ユーザーの手引きの\n"
 "第6.15.1章をご覧ください．"
 
-#: src/Text.cpp:6282 src/Text.cpp:6293
+#: src/Text.cpp:6307 src/Text.cpp:6318
 msgid "Paragraph layout set"
 msgstr "段落を割り付けました"
 
@@ -36746,7 +36753,7 @@ msgstr ""
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4206 src/frontends/qt/GuiView.cpp:4249
+#: src/frontends/qt/GuiView.cpp:4244 src/frontends/qt/GuiView.cpp:4287
 msgid "Revision control error."
 msgstr "更新管理エラー．"
 
@@ -36967,7 +36974,7 @@ msgstr ""
 "文書 %1$s は既に読み込まれていて，保存されていない変更が加えられています．\n"
 "変更を廃棄してディスクに保存されている版に戻しますか？"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4932
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4970
 msgid "Reload saved document?"
 msgstr "保存されている文書に復帰しますか？"
 
@@ -37347,7 +37354,7 @@ msgstr "コマンドは無効です"
 msgid "Bad debug value `%1$s'."
 msgstr "不正なデバッグ値「%1$s」です．"
 
-#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2575
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2612
 msgid "Command not allowed without a buffer open"
 msgstr "バッファが開かれていないときには，このコマンドは使うことができません"
 
@@ -37636,9 +37643,9 @@ msgstr "文献参照単位全て"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3014 src/frontends/qt/GuiView.cpp:3078
-#: src/frontends/qt/GuiView.cpp:3236 src/frontends/qt/GuiView.cpp:3370
-#: src/frontends/qt/GuiView.cpp:3490 src/frontends/qt/GuiView.cpp:3610
+#: src/frontends/qt/GuiView.cpp:3051 src/frontends/qt/GuiView.cpp:3115
+#: src/frontends/qt/GuiView.cpp:3274 src/frontends/qt/GuiView.cpp:3408
+#: src/frontends/qt/GuiView.cpp:3528 src/frontends/qt/GuiView.cpp:3648
 msgid "D&ocuments"
 msgstr "文書(&O)"
 
@@ -37804,7 +37811,7 @@ msgstr "%1に削除"
 #: src/frontends/qt/GuiCharacter.cpp:44 src/frontends/qt/GuiCharacter.cpp:57
 #: src/frontends/qt/GuiCharacter.cpp:78 src/frontends/qt/GuiCharacter.cpp:91
 #: src/frontends/qt/GuiCharacter.cpp:103 src/frontends/qt/GuiCharacter.cpp:114
-#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1270
+#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1307
 msgid "No change"
 msgstr "変更しない"
 
@@ -37998,10 +38005,10 @@ msgstr "%1$sファイル"
 msgid "Choose a filename to save the pasted graphic as"
 msgstr "貼り付けられた図を保存するファイル名を選んで下さい"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3096
-#: src/frontends/qt/GuiView.cpp:3255 src/frontends/qt/GuiView.cpp:3271
-#: src/frontends/qt/GuiView.cpp:3283 src/frontends/qt/GuiView.cpp:3300
-#: src/frontends/qt/GuiView.cpp:3385 src/frontends/qt/GuiView.cpp:4904
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3309
+#: src/frontends/qt/GuiView.cpp:3321 src/frontends/qt/GuiView.cpp:3338
+#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:4942
 msgid "Canceled."
 msgstr "取り消されました．"
 
@@ -38031,8 +38038,8 @@ msgid "Select document"
 msgstr "文書を選択してください"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3018 src/frontends/qt/GuiView.cpp:3082
-#: src/frontends/qt/GuiView.cpp:3374 src/frontends/qt/GuiView.cpp:3500
+#: src/frontends/qt/GuiView.cpp:3055 src/frontends/qt/GuiView.cpp:3119
+#: src/frontends/qt/GuiView.cpp:3412 src/frontends/qt/GuiView.cpp:3538
 msgid "LyX Documents (*.lyx)"
 msgstr "LyX文書(*.lyx)"
 
@@ -39579,17 +39586,17 @@ msgstr ""
 msgid "Select example file"
 msgstr "用例ファイルを選んでください"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3079
-#: src/frontends/qt/GuiView.cpp:3237 src/frontends/qt/GuiView.cpp:3371
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3116
+#: src/frontends/qt/GuiView.cpp:3275 src/frontends/qt/GuiView.cpp:3409
 msgid "&Examples"
 msgstr "用例(&E)"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3013
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3050
 msgid "Select template file"
 msgstr "ひな型ファイルを選んでください"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3015
-#: src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3052
+#: src/frontends/qt/GuiView.cpp:3529
 msgid "&Templates"
 msgstr "ひな型(&T)"
 
@@ -39711,7 +39718,7 @@ msgstr ""
 "何もしなければ，全てのアイテムの中でもっとも幅の広いラベルの幅が使われるの"
 "で，通常この設定をする必要はないでしょう．"
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3768
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3806
 msgid "&Close"
 msgstr "閉じる(&C)"
 
@@ -40738,7 +40745,7 @@ msgstr "移動不可"
 msgid "Vertical Space Settings"
 msgstr "縦方向の空白の設定"
 
-#: src/frontends/qt/GuiView.cpp:162
+#: src/frontends/qt/GuiView.cpp:163
 msgid ""
 "The Document\n"
 "Processor[[welcome banner]]"
@@ -40746,39 +40753,39 @@ msgstr ""
 "文書\n"
 "プロセッサ"
 
-#: src/frontends/qt/GuiView.cpp:163
+#: src/frontends/qt/GuiView.cpp:164
 msgid ""
 "1.0[[translating this to different value scales the welcome banner text size "
 "for your language]]"
 msgstr "1.0"
 
-#: src/frontends/qt/GuiView.cpp:166
+#: src/frontends/qt/GuiView.cpp:167
 msgid "version "
 msgstr "バージョン "
 
-#: src/frontends/qt/GuiView.cpp:166
+#: src/frontends/qt/GuiView.cpp:167
 msgid "unknown version"
 msgstr "不明なバージョン"
 
-#: src/frontends/qt/GuiView.cpp:646
+#: src/frontends/qt/GuiView.cpp:682
 msgid "Click here to stop export/output process"
 msgstr "書き出し/出力処理を止めるには，ここをクリックしてください"
 
-#: src/frontends/qt/GuiView.cpp:685
+#: src/frontends/qt/GuiView.cpp:721
 msgid "Workarea zoom level. Drag, use Ctrl-+/- or Shift-Mousewheel to adjust."
 msgstr ""
 "作業領域の拡大レベル．ドラッグするか，Ctrl-＋/ーか，Shift-マウスホイールで調"
 "整してください．"
 
-#: src/frontends/qt/GuiView.cpp:737 src/frontends/qt/GuiView.cpp:845
-#: src/frontends/qt/GuiView.cpp:1032 src/frontends/qt/Menus.cpp:1936
-#: src/frontends/qt/Menus.cpp:1940 src/frontends/qt/Menus.cpp:1944
-#: src/frontends/qt/Menus.cpp:1948 src/frontends/qt/Menus.cpp:1952
-#: src/frontends/qt/Menus.cpp:1956
+#: src/frontends/qt/GuiView.cpp:773 src/frontends/qt/GuiView.cpp:881
+#: src/frontends/qt/GuiView.cpp:1069 src/frontends/qt/Menus.cpp:1942
+#: src/frontends/qt/Menus.cpp:1946 src/frontends/qt/Menus.cpp:1950
+#: src/frontends/qt/Menus.cpp:1954 src/frontends/qt/Menus.cpp:1958
+#: src/frontends/qt/Menus.cpp:1962
 msgid "[[ZOOM]]%1$d%"
 msgstr "%1$d%"
 
-#: src/frontends/qt/GuiView.cpp:753
+#: src/frontends/qt/GuiView.cpp:789
 msgid ""
 "WARNING: LaTeX is allowed to execute external commands for this document. "
 "Right click to change."
@@ -40786,159 +40793,159 @@ msgstr ""
 "警告：この文書で外部コマンドを実行することが，LaTeXに許可されています．変更す"
 "るには右クリックしてください．"
 
-#: src/frontends/qt/GuiView.cpp:827
+#: src/frontends/qt/GuiView.cpp:863
 msgid "Cancel Export?"
 msgstr "書き出しを取り消しますか？"
 
-#: src/frontends/qt/GuiView.cpp:828
+#: src/frontends/qt/GuiView.cpp:864
 msgid "Do you want to cancel the background export process?"
 msgstr "バックグラウンドの書き出しプロセスを中止しますか？"
 
-#: src/frontends/qt/GuiView.cpp:831
+#: src/frontends/qt/GuiView.cpp:867
 msgid "Co&ntinue"
 msgstr "続ける(&N)"
 
-#: src/frontends/qt/GuiView.cpp:920
+#: src/frontends/qt/GuiView.cpp:956
 #, c-format
 msgid "Successful export to format: %1$s"
 msgstr "形式 %1$s への書き出しに成功しました"
 
-#: src/frontends/qt/GuiView.cpp:929
+#: src/frontends/qt/GuiView.cpp:965
 #, c-format
 msgid "Error while exporting format: %1$s"
 msgstr "形式 %1$s に書き出す際にエラーが発生しました"
 
-#: src/frontends/qt/GuiView.cpp:932
+#: src/frontends/qt/GuiView.cpp:968
 #, c-format
 msgid "Successful preview of format: %1$s"
 msgstr "形式 %1$s のプレビューに成功"
 
-#: src/frontends/qt/GuiView.cpp:935
+#: src/frontends/qt/GuiView.cpp:971
 #, c-format
 msgid "Error while previewing format: %1$s"
 msgstr "形式 %1$s のプレビューに失敗"
 
-#: src/frontends/qt/GuiView.cpp:938
+#: src/frontends/qt/GuiView.cpp:974
 #, c-format
 msgid "Conversion cancelled while previewing format: %1$s"
 msgstr "形式 %1$s のプレビュー中に変換が中止されました"
 
-#: src/frontends/qt/GuiView.cpp:1272
+#: src/frontends/qt/GuiView.cpp:1309
 msgid "None[[color]]"
 msgstr "なし"
 
-#: src/frontends/qt/GuiView.cpp:1273
+#: src/frontends/qt/GuiView.cpp:1310
 msgid "(Without)[[color]]"
 msgstr "(なし)"
 
-#: src/frontends/qt/GuiView.cpp:1421
+#: src/frontends/qt/GuiView.cpp:1458
 msgid "Exit LyX"
 msgstr "LyX を終了"
 
-#: src/frontends/qt/GuiView.cpp:1422
+#: src/frontends/qt/GuiView.cpp:1459
 msgid "LyX could not be closed because documents are being processed by LyX."
 msgstr "LyXが文書を処理中なので，LyXを閉じることができませんでした．"
 
-#: src/frontends/qt/GuiView.cpp:1603
+#: src/frontends/qt/GuiView.cpp:1640
 #, c-format
 msgid "%1$d Word"
 msgstr "%1$d語"
 
-#: src/frontends/qt/GuiView.cpp:1605
+#: src/frontends/qt/GuiView.cpp:1642
 #, c-format
 msgid "%1$d Words"
 msgstr "%1$d語"
 
-#: src/frontends/qt/GuiView.cpp:1611
+#: src/frontends/qt/GuiView.cpp:1648
 #, c-format
 msgid "%1$d Character"
 msgstr "%1$d字"
 
-#: src/frontends/qt/GuiView.cpp:1613
+#: src/frontends/qt/GuiView.cpp:1650
 #, c-format
 msgid "%1$d Characters"
 msgstr "%1$d字"
 
-#: src/frontends/qt/GuiView.cpp:1618
+#: src/frontends/qt/GuiView.cpp:1655
 #, c-format
 msgid "%1$d Character (no Blanks)"
 msgstr "%1$d字(除空白)"
 
-#: src/frontends/qt/GuiView.cpp:1620
+#: src/frontends/qt/GuiView.cpp:1657
 #, c-format
 msgid "%1$d Characters (no Blanks)"
 msgstr "%1$d字(除空白)"
 
-#: src/frontends/qt/GuiView.cpp:1624
+#: src/frontends/qt/GuiView.cpp:1661
 msgid ", [[stats separator]]"
 msgstr "､"
 
-#: src/frontends/qt/GuiView.cpp:1643
+#: src/frontends/qt/GuiView.cpp:1680
 #, c-format
 msgid "%1$s (modified externally)"
 msgstr "%1$s (外部から変更)"
 
-#: src/frontends/qt/GuiView.cpp:1773
+#: src/frontends/qt/GuiView.cpp:1810
 msgid "Welcome to LyX!"
 msgstr "LyXへようこそ！"
 
-#: src/frontends/qt/GuiView.cpp:2422
+#: src/frontends/qt/GuiView.cpp:2459
 msgid "Automatic save done."
 msgstr "自動保存が終了しました．"
 
-#: src/frontends/qt/GuiView.cpp:2423
+#: src/frontends/qt/GuiView.cpp:2460
 msgid "Automatic save failed!"
 msgstr "自動保存に失敗しました！"
 
-#: src/frontends/qt/GuiView.cpp:2503
+#: src/frontends/qt/GuiView.cpp:2540
 msgid "Command not allowed without any document open"
 msgstr "文書が一つも開かれていないときには，このコマンドは使うことができません"
 
-#: src/frontends/qt/GuiView.cpp:2581
+#: src/frontends/qt/GuiView.cpp:2618
 msgid "Invalid argument of master-buffer-forall"
 msgstr "master-buffer-forallの引数が無効です"
 
-#: src/frontends/qt/GuiView.cpp:2712
+#: src/frontends/qt/GuiView.cpp:2749
 msgid "Function toolbar-set requires two arguments!"
 msgstr "toolbar-set関数には２つの引数が必要です！"
 
-#: src/frontends/qt/GuiView.cpp:2719
+#: src/frontends/qt/GuiView.cpp:2756
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr "引数「%1$s」はtoolbar-set関数には無効です！"
 
-#: src/frontends/qt/GuiView.cpp:2735 src/frontends/qt/GuiView.cpp:2748
-#: src/frontends/qt/GuiView.cpp:2765
+#: src/frontends/qt/GuiView.cpp:2772 src/frontends/qt/GuiView.cpp:2785
+#: src/frontends/qt/GuiView.cpp:2802
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "「%1$s」は未知のツールバーです"
 
-#: src/frontends/qt/GuiView.cpp:2907
+#: src/frontends/qt/GuiView.cpp:2944
 msgid "Zoom level cannot be less than %1$d%."
 msgstr "拡大率は%1$d％よりも小さくすることはできません．"
 
-#: src/frontends/qt/GuiView.cpp:2912
+#: src/frontends/qt/GuiView.cpp:2949
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "拡大率は%1$d％よりも大きくすることはできません．"
 
-#: src/frontends/qt/GuiView.cpp:3042
+#: src/frontends/qt/GuiView.cpp:3079
 msgid "Document not loaded."
 msgstr "文書は読み込まれませんでした．"
 
-#: src/frontends/qt/GuiView.cpp:3077
+#: src/frontends/qt/GuiView.cpp:3114
 msgid "Select documents to open"
 msgstr "開く文書を選んでください"
 
-#: src/frontends/qt/GuiView.cpp:3083
+#: src/frontends/qt/GuiView.cpp:3120
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "LyX文書バックアップ(*.lyx~)"
 
-#: src/frontends/qt/GuiView.cpp:3084 src/frontends/qt/GuiView.cpp:4901
+#: src/frontends/qt/GuiView.cpp:3121 src/frontends/qt/GuiView.cpp:4939
 #: src/frontends/qt/qt_helpers.cpp:691
 msgid "All Files"
 msgstr "全てのファイル"
 
-#: src/frontends/qt/GuiView.cpp:3115
+#: src/frontends/qt/GuiView.cpp:3152
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -40949,7 +40956,7 @@ msgstr ""
 "%1$s\n"
 "は存在しません．"
 
-#: src/frontends/qt/GuiView.cpp:3127
+#: src/frontends/qt/GuiView.cpp:3164
 #, c-format
 msgid ""
 "File\n"
@@ -40960,56 +40967,56 @@ msgstr ""
 "%1$s\n"
 "は存在しません．空のファイルを生成しますか？"
 
-#: src/frontends/qt/GuiView.cpp:3131
+#: src/frontends/qt/GuiView.cpp:3168
 msgid "File does not exist"
 msgstr "ファイルが存在しません"
 
-#: src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3170
 msgid "Create &File"
 msgstr "ファイルを作成(&F)"
 
-#: src/frontends/qt/GuiView.cpp:3145
+#: src/frontends/qt/GuiView.cpp:3182
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "文書%1$sを開いています..."
 
-#: src/frontends/qt/GuiView.cpp:3150
+#: src/frontends/qt/GuiView.cpp:3187
 #, c-format
 msgid "Document %1$s opened."
 msgstr "文書%1$sを開きました．"
 
-#: src/frontends/qt/GuiView.cpp:3153
+#: src/frontends/qt/GuiView.cpp:3190
 msgid "Version control detected."
 msgstr "バージョン管理を検出しました．"
 
-#: src/frontends/qt/GuiView.cpp:3155
+#: src/frontends/qt/GuiView.cpp:3192
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "文書%1$sを開くことができませんでした"
 
-#: src/frontends/qt/GuiView.cpp:3184
+#: src/frontends/qt/GuiView.cpp:3221
 msgid "Couldn't import file"
 msgstr "ファイルを読み込みできません"
 
-#: src/frontends/qt/GuiView.cpp:3185
+#: src/frontends/qt/GuiView.cpp:3222
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "形式%1$sを読み込みするのに必要な情報がありません．"
 
-#: src/frontends/qt/GuiView.cpp:3232
+#: src/frontends/qt/GuiView.cpp:3270
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "読み込むファイルとして%1$sを選択します"
 
-#: src/frontends/qt/GuiView.cpp:3267
+#: src/frontends/qt/GuiView.cpp:3305
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
 "Aborting import."
 msgstr "ファイル名「%1$s」は無効です！ 読み込みを中止します．"
 
-#: src/frontends/qt/GuiView.cpp:3294 src/frontends/qt/GuiView.cpp:3559
-#: src/frontends/qt/GuiView.cpp:3664
+#: src/frontends/qt/GuiView.cpp:3332 src/frontends/qt/GuiView.cpp:3597
+#: src/frontends/qt/GuiView.cpp:3702
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -41020,33 +41027,33 @@ msgstr ""
 "\n"
 "文書を上書きしますか？"
 
-#: src/frontends/qt/GuiView.cpp:3296 src/frontends/qt/GuiView.cpp:3563
-#: src/frontends/qt/GuiView.cpp:3668
+#: src/frontends/qt/GuiView.cpp:3334 src/frontends/qt/GuiView.cpp:3601
+#: src/frontends/qt/GuiView.cpp:3706
 msgid "Overwrite document?"
 msgstr "文書を上書きしますか？"
 
-#: src/frontends/qt/GuiView.cpp:3305
+#: src/frontends/qt/GuiView.cpp:3343
 #, c-format
 msgid "Importing %1$s..."
 msgstr "%1$sを読み込んでいます..."
 
-#: src/frontends/qt/GuiView.cpp:3308
+#: src/frontends/qt/GuiView.cpp:3346
 msgid "imported."
 msgstr "読み込みました．"
 
-#: src/frontends/qt/GuiView.cpp:3310
+#: src/frontends/qt/GuiView.cpp:3348
 msgid "file not imported!"
 msgstr "ファイルは読み込まれませんでした！"
 
-#: src/frontends/qt/GuiView.cpp:3336
+#: src/frontends/qt/GuiView.cpp:3374
 msgid "newfile"
 msgstr "新規ファイル"
 
-#: src/frontends/qt/GuiView.cpp:3369
+#: src/frontends/qt/GuiView.cpp:3407
 msgid "Select LyX document to insert"
 msgstr "挿入するLyX文書を選択して下さい"
 
-#: src/frontends/qt/GuiView.cpp:3416
+#: src/frontends/qt/GuiView.cpp:3454
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -41059,23 +41066,23 @@ msgstr ""
 "このサブディレクトリはまだ存在していません．\n"
 "作りますか？"
 
-#: src/frontends/qt/GuiView.cpp:3421
+#: src/frontends/qt/GuiView.cpp:3459
 msgid "Create Language Directory?"
 msgstr "言語ディレクトリを作成しますか？"
 
-#: src/frontends/qt/GuiView.cpp:3422 src/frontends/qt/GuiView.cpp:3453
+#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
 msgid "&Yes, Create"
 msgstr "はい，生成します(&Y)"
 
-#: src/frontends/qt/GuiView.cpp:3422 src/frontends/qt/GuiView.cpp:3453
+#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
 msgid "&No, Save Template in Parent Directory"
 msgstr "いいえ，ひな型を親ディレクトリに保存します(&N)"
 
-#: src/frontends/qt/GuiView.cpp:3425 src/frontends/qt/GuiView.cpp:3456
+#: src/frontends/qt/GuiView.cpp:3463 src/frontends/qt/GuiView.cpp:3494
 msgid "Subdirectory creation failed!"
 msgstr "サブディレクトリの生成に失敗しました！"
 
-#: src/frontends/qt/GuiView.cpp:3426 src/frontends/qt/GuiView.cpp:3457
+#: src/frontends/qt/GuiView.cpp:3464 src/frontends/qt/GuiView.cpp:3495
 msgid ""
 "Could not create subdirectory.\n"
 "The template will be saved in the parent directory."
@@ -41083,7 +41090,7 @@ msgstr ""
 "サブディレクトリを生成できませんでした．\n"
 "ひな型は親ディレクトリに保存されます．"
 
-#: src/frontends/qt/GuiView.cpp:3447
+#: src/frontends/qt/GuiView.cpp:3485
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -41096,19 +41103,19 @@ msgstr ""
 "このサブディレクトリはまだ存在しません．\n"
 "作成しますか？"
 
-#: src/frontends/qt/GuiView.cpp:3452
+#: src/frontends/qt/GuiView.cpp:3490
 msgid "Create Category Directory?"
 msgstr "カテゴリ別ディレクトリを作成しますか？"
 
-#: src/frontends/qt/GuiView.cpp:3487
+#: src/frontends/qt/GuiView.cpp:3525
 msgid "Choose a filename to save template as"
 msgstr "ひな型を保存するファイル名を選んで下さい"
 
-#: src/frontends/qt/GuiView.cpp:3488
+#: src/frontends/qt/GuiView.cpp:3526
 msgid "Choose a filename to save document as"
 msgstr "文書を保存するファイル名を選んで下さい"
 
-#: src/frontends/qt/GuiView.cpp:3522
+#: src/frontends/qt/GuiView.cpp:3560
 #, c-format
 msgid ""
 "The file\n"
@@ -41123,17 +41130,17 @@ msgstr ""
 "上書きする前にそちらを閉じてください．\n"
 "新しいファイル名を付けますか？"
 
-#: src/frontends/qt/GuiView.cpp:3526
+#: src/frontends/qt/GuiView.cpp:3564
 msgid "Chosen File Already Open"
 msgstr "選択したファイルは開き済みです"
 
-#: src/frontends/qt/GuiView.cpp:3527 src/frontends/qt/GuiView.cpp:3549
-#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3669
-#: src/frontends/qt/GuiView.cpp:3713
+#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3587
+#: src/frontends/qt/GuiView.cpp:3603 src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiView.cpp:3751
 msgid "&Rename"
 msgstr "改名(&R)"
 
-#: src/frontends/qt/GuiView.cpp:3542
+#: src/frontends/qt/GuiView.cpp:3580
 #, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -41144,27 +41151,27 @@ msgstr ""
 "\n"
 "新しい名前を選択ししますか？"
 
-#: src/frontends/qt/GuiView.cpp:3547
+#: src/frontends/qt/GuiView.cpp:3585
 msgid "Rename document?"
 msgstr "文書を改名しますか？"
 
-#: src/frontends/qt/GuiView.cpp:3547
+#: src/frontends/qt/GuiView.cpp:3585
 msgid "Copy document?"
 msgstr "文書をコピーしますか？"
 
-#: src/frontends/qt/GuiView.cpp:3549
+#: src/frontends/qt/GuiView.cpp:3587
 msgid "&Copy"
 msgstr "コピー(&C)"
 
-#: src/frontends/qt/GuiView.cpp:3609
+#: src/frontends/qt/GuiView.cpp:3647
 msgid "Choose a filename to export the document as"
 msgstr "文書を書き出すファイル名を選んで下さい"
 
-#: src/frontends/qt/GuiView.cpp:3613
+#: src/frontends/qt/GuiView.cpp:3651
 msgid "Guess from extension (*.*)"
 msgstr "拡張子(*.*)から推測する"
 
-#: src/frontends/qt/GuiView.cpp:3709
+#: src/frontends/qt/GuiView.cpp:3747
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -41175,15 +41182,15 @@ msgstr ""
 "\n"
 "文書を改名して再試行しますか？"
 
-#: src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3750
 msgid "Rename and save?"
 msgstr "改名して保存しますか？"
 
-#: src/frontends/qt/GuiView.cpp:3713
+#: src/frontends/qt/GuiView.cpp:3751
 msgid "&Retry"
 msgstr "再試行(&R)"
 
-#: src/frontends/qt/GuiView.cpp:3758
+#: src/frontends/qt/GuiView.cpp:3796
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -41203,23 +41210,23 @@ msgstr ""
 "この問い合わせが表示されないようにするには，\n"
 "ツール→設定→操作性→操作画面 でお好みの設定にしてください．\n"
 
-#: src/frontends/qt/GuiView.cpp:3767
+#: src/frontends/qt/GuiView.cpp:3805
 msgid "Close or hide document?"
 msgstr "文書を閉じますか，それとも非表示にしますか？"
 
-#: src/frontends/qt/GuiView.cpp:3768
+#: src/frontends/qt/GuiView.cpp:3806
 msgid "&Hide"
 msgstr "非表示にする(&H)"
 
-#: src/frontends/qt/GuiView.cpp:3866
+#: src/frontends/qt/GuiView.cpp:3904
 msgid "Close document"
 msgstr "文書を閉じる"
 
-#: src/frontends/qt/GuiView.cpp:3867
+#: src/frontends/qt/GuiView.cpp:3905
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr "LyXが文書を処理中なので，文書を閉じることができませんでした．"
 
-#: src/frontends/qt/GuiView.cpp:4001 src/frontends/qt/GuiView.cpp:4133
+#: src/frontends/qt/GuiView.cpp:4039 src/frontends/qt/GuiView.cpp:4171
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -41230,16 +41237,16 @@ msgstr ""
 "\n"
 "この文書を保存しますか？"
 
-#: src/frontends/qt/GuiView.cpp:4004 src/frontends/qt/GuiView.cpp:4136
+#: src/frontends/qt/GuiView.cpp:4042 src/frontends/qt/GuiView.cpp:4174
 msgid "Save new document?"
 msgstr "新規文書を保存しますか？"
 
-#: src/frontends/qt/GuiView.cpp:4005 src/frontends/qt/GuiView.cpp:4019
-#: src/frontends/qt/GuiView.cpp:4138
+#: src/frontends/qt/GuiView.cpp:4043 src/frontends/qt/GuiView.cpp:4057
+#: src/frontends/qt/GuiView.cpp:4176
 msgid "&Save"
 msgstr "保存(&S)"
 
-#: src/frontends/qt/GuiView.cpp:4010
+#: src/frontends/qt/GuiView.cpp:4048
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -41250,7 +41257,7 @@ msgstr ""
 "\n"
 "文書を保存しますか，それとも変更を廃棄しますか？"
 
-#: src/frontends/qt/GuiView.cpp:4013
+#: src/frontends/qt/GuiView.cpp:4051
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -41261,19 +41268,19 @@ msgstr ""
 "\n"
 "この文書を保存しますか，それともすべて廃棄しますか？"
 
-#: src/frontends/qt/GuiView.cpp:4017 src/frontends/qt/GuiView.cpp:4130
+#: src/frontends/qt/GuiView.cpp:4055 src/frontends/qt/GuiView.cpp:4168
 msgid "Save changed document?"
 msgstr "変更した文書を保存しますか？"
 
-#: src/frontends/qt/GuiView.cpp:4017
+#: src/frontends/qt/GuiView.cpp:4055
 msgid "Save document?"
 msgstr "文書を保存しますか？"
 
-#: src/frontends/qt/GuiView.cpp:4019
+#: src/frontends/qt/GuiView.cpp:4057
 msgid "&Discard"
 msgstr "廃棄(&D)"
 
-#: src/frontends/qt/GuiView.cpp:4127
+#: src/frontends/qt/GuiView.cpp:4165
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -41284,7 +41291,7 @@ msgstr ""
 "\n"
 "この文書を保存しますか？"
 
-#: src/frontends/qt/GuiView.cpp:4159
+#: src/frontends/qt/GuiView.cpp:4197
 #, c-format
 msgid ""
 "Document \n"
@@ -41296,37 +41303,37 @@ msgstr ""
 "は，他のプログラムによって修正されています．読み込み直しますか？ただし，ロー"
 "カルに加えた変更は全て失われます．"
 
-#: src/frontends/qt/GuiView.cpp:4162
+#: src/frontends/qt/GuiView.cpp:4200
 msgid "Reload externally changed document?"
 msgstr "外部から変更された文書を再度読み込みますか？"
 
-#: src/frontends/qt/GuiView.cpp:4207
+#: src/frontends/qt/GuiView.cpp:4245
 msgid "Document could not be checked in."
 msgstr "文書をチェックインすることができませんでした．"
 
-#: src/frontends/qt/GuiView.cpp:4250
+#: src/frontends/qt/GuiView.cpp:4288
 msgid "Error when setting the locking property."
 msgstr "ロック特性を設定する際にエラーが発生しました．"
 
-#: src/frontends/qt/GuiView.cpp:4299
+#: src/frontends/qt/GuiView.cpp:4337
 msgid "Directory is not accessible."
 msgstr "ディレクトリにアクセスできません．"
 
-#: src/frontends/qt/GuiView.cpp:4376
+#: src/frontends/qt/GuiView.cpp:4414
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "子文書%1$sを開いています..."
 
-#: src/frontends/qt/GuiView.cpp:4434
+#: src/frontends/qt/GuiView.cpp:4472
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "ファイル%1$sのバッファがありません．"
 
-#: src/frontends/qt/GuiView.cpp:4444
+#: src/frontends/qt/GuiView.cpp:4482
 msgid "Inverse Search Failed"
 msgstr "逆検索に失敗"
 
-#: src/frontends/qt/GuiView.cpp:4445
+#: src/frontends/qt/GuiView.cpp:4483
 msgid ""
 "Invalid position requested by inverse search.\n"
 "You may need to update the viewed document."
@@ -41334,35 +41341,35 @@ msgstr ""
 "逆検索で有効でない位置が要求されました．\n"
 "表示中の文書を更新する必要があるかもしれません．"
 
-#: src/frontends/qt/GuiView.cpp:4518
+#: src/frontends/qt/GuiView.cpp:4556
 msgid "Export Error"
 msgstr "書き出しエラー"
 
-#: src/frontends/qt/GuiView.cpp:4519
+#: src/frontends/qt/GuiView.cpp:4557
 msgid "Error cloning the Buffer."
 msgstr "バッファの複製時にエラーが発生しました．"
 
-#: src/frontends/qt/GuiView.cpp:4670 src/frontends/qt/GuiView.cpp:4696
+#: src/frontends/qt/GuiView.cpp:4708 src/frontends/qt/GuiView.cpp:4734
 msgid "Exporting ..."
 msgstr "書き出しています..."
 
-#: src/frontends/qt/GuiView.cpp:4718
+#: src/frontends/qt/GuiView.cpp:4756
 msgid "Preparing externally referenced file ..."
 msgstr "外部で参照されているファイルを準備しています…"
 
-#: src/frontends/qt/GuiView.cpp:4740
+#: src/frontends/qt/GuiView.cpp:4778
 msgid "Previewing ..."
 msgstr "プレビューを準備しています..."
 
-#: src/frontends/qt/GuiView.cpp:4802
+#: src/frontends/qt/GuiView.cpp:4840
 msgid "Document not loaded"
 msgstr "文書は読み込まれていません"
 
-#: src/frontends/qt/GuiView.cpp:4898
+#: src/frontends/qt/GuiView.cpp:4936
 msgid "Select file to insert"
 msgstr "挿入するファイルを選択して下さい"
 
-#: src/frontends/qt/GuiView.cpp:4929
+#: src/frontends/qt/GuiView.cpp:4967
 #, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
@@ -41371,7 +41378,7 @@ msgstr ""
 "現在のバージョンは失われます．文書 %1$s を，本当にディスク上のバージョンに戻"
 "しますか？"
 
-#: src/frontends/qt/GuiView.cpp:4936
+#: src/frontends/qt/GuiView.cpp:4974
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
@@ -41380,61 +41387,61 @@ msgstr ""
 "全ての変更点は失われます．文書「%1$s」を，本当に保存されている版に戻します"
 "か？"
 
-#: src/frontends/qt/GuiView.cpp:4939
+#: src/frontends/qt/GuiView.cpp:4977
 msgid "Revert to saved document?"
 msgstr "保存されている文書に復帰しますか？"
 
-#: src/frontends/qt/GuiView.cpp:4956
+#: src/frontends/qt/GuiView.cpp:4994
 msgid "Buffer export reset."
 msgstr "バッファの書き出しがリセットされました．"
 
-#: src/frontends/qt/GuiView.cpp:4979
+#: src/frontends/qt/GuiView.cpp:5017
 msgid "Saving all documents..."
 msgstr "全ての文書を保存中です..."
 
-#: src/frontends/qt/GuiView.cpp:4989
+#: src/frontends/qt/GuiView.cpp:5027
 msgid "All documents saved."
 msgstr "全ての文書は保存されました．"
 
-#: src/frontends/qt/GuiView.cpp:5028
+#: src/frontends/qt/GuiView.cpp:5066
 msgid "Developer mode is now enabled."
 msgstr "開発者モードが有効になりました．"
 
-#: src/frontends/qt/GuiView.cpp:5030
+#: src/frontends/qt/GuiView.cpp:5068
 msgid "Developer mode is now disabled."
 msgstr "開発者モードが無効になりました．"
 
-#: src/frontends/qt/GuiView.cpp:5062
+#: src/frontends/qt/GuiView.cpp:5100
 msgid "Toolbars unlocked."
 msgstr "ツールバーのロックが解除されました．"
 
-#: src/frontends/qt/GuiView.cpp:5064
+#: src/frontends/qt/GuiView.cpp:5102
 msgid "Toolbars locked."
 msgstr "ツールバーがロックされました．"
 
-#: src/frontends/qt/GuiView.cpp:5076
+#: src/frontends/qt/GuiView.cpp:5114
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr "アイコンの大きさが%1$d×%2$dに設定されました．"
 
-#: src/frontends/qt/GuiView.cpp:5183
+#: src/frontends/qt/GuiView.cpp:5221
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "%1$sは未知のコマンドです！"
 
-#: src/frontends/qt/GuiView.cpp:5292
+#: src/frontends/qt/GuiView.cpp:5330
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "ズームの大きさを%1$d％にしました(既定値：%2$d%)"
 
-#: src/frontends/qt/GuiView.cpp:5355
+#: src/frontends/qt/GuiView.cpp:5393
 msgid "Please, preview the document first."
 msgstr "文書をまずプレビューしてください．"
 
-#: src/frontends/qt/GuiView.cpp:5373
+#: src/frontends/qt/GuiView.cpp:5411
 msgid "Couldn't proceed."
 msgstr "続けることができませんでした．"
 
-#: src/frontends/qt/GuiView.cpp:5753
+#: src/frontends/qt/GuiView.cpp:5791
 msgid "Disable Shell Escape"
 msgstr "シェルエスケープを無効にする"
 
@@ -41523,268 +41530,268 @@ msgstr "レイアウト一覧をフィルターにかける文字を入力して
 msgid "%1$s (unknown)"
 msgstr "%1$s (未知)"
 
-#: src/frontends/qt/Menus.cpp:767
+#: src/frontends/qt/Menus.cpp:773
 msgid "More...|M"
 msgstr "詳細(M)...|M"
 
-#: src/frontends/qt/Menus.cpp:905
+#: src/frontends/qt/Menus.cpp:911
 msgid "No Group"
 msgstr "グループがありません"
 
-#: src/frontends/qt/Menus.cpp:935 src/frontends/qt/Menus.cpp:936
+#: src/frontends/qt/Menus.cpp:941 src/frontends/qt/Menus.cpp:942
 msgid "More Spelling Suggestions"
 msgstr "追加的綴り候補"
 
-#: src/frontends/qt/Menus.cpp:960
+#: src/frontends/qt/Menus.cpp:966
 msgid "Add to Personal Dictionary|r"
 msgstr "個人用辞書に追加(R)|R"
 
-#: src/frontends/qt/Menus.cpp:962
+#: src/frontends/qt/Menus.cpp:968
 msgid "Ignore this Occurrence|o"
 msgstr "この箇所は無視(O)|O"
 
-#: src/frontends/qt/Menus.cpp:964
+#: src/frontends/qt/Menus.cpp:970
 msgid "Ignore All for this Session|t"
 msgstr "このセッション中はすべて無視(T)|T"
 
-#: src/frontends/qt/Menus.cpp:966
+#: src/frontends/qt/Menus.cpp:972
 msgid "Ignore All in this Document|u"
 msgstr "この文書ではすべて無視(U)|U"
 
-#: src/frontends/qt/Menus.cpp:974
+#: src/frontends/qt/Menus.cpp:980
 msgid "Remove from personal dictionary|r"
 msgstr "個人用辞書から削除(R)|R"
 
-#: src/frontends/qt/Menus.cpp:981
+#: src/frontends/qt/Menus.cpp:987
 msgid "Remove from document dictionary|r"
 msgstr "文書用辞書から削除(R)|R"
 
-#: src/frontends/qt/Menus.cpp:1011
+#: src/frontends/qt/Menus.cpp:1017
 msgid "Switch Language...|w"
 msgstr "言語を切り替え(W)…|W"
 
-#: src/frontends/qt/Menus.cpp:1025
+#: src/frontends/qt/Menus.cpp:1031
 msgid "Language|L"
 msgstr "言語(L)|L"
 
-#: src/frontends/qt/Menus.cpp:1027
+#: src/frontends/qt/Menus.cpp:1033
 msgid "More Languages ...|M"
 msgstr "他の言語(M)...|M"
 
-#: src/frontends/qt/Menus.cpp:1097 src/frontends/qt/Menus.cpp:1098
+#: src/frontends/qt/Menus.cpp:1103 src/frontends/qt/Menus.cpp:1104
 msgid "Hidden|H"
 msgstr "非表示分(H)|H"
 
-#: src/frontends/qt/Menus.cpp:1102
+#: src/frontends/qt/Menus.cpp:1108
 msgid "(No Documents Open)"
 msgstr "(文書が開かれていません)"
 
-#: src/frontends/qt/Menus.cpp:1168
+#: src/frontends/qt/Menus.cpp:1174
 msgid "(No Bookmarks Saved Yet)"
 msgstr "(しおりがまだ保存されていません)"
 
-#: src/frontends/qt/Menus.cpp:1208
+#: src/frontends/qt/Menus.cpp:1214
 msgid "View (Other Formats)|F"
 msgstr "表示(他の形式)(F)|F"
 
-#: src/frontends/qt/Menus.cpp:1209
+#: src/frontends/qt/Menus.cpp:1215
 msgid "Update (Other Formats)|p"
 msgstr "更新(他の形式)(P)|P"
 
-#: src/frontends/qt/Menus.cpp:1239
+#: src/frontends/qt/Menus.cpp:1245
 #, c-format
 msgid "View [%1$s]|V"
 msgstr "[%1$s] を表示(V)|V"
 
-#: src/frontends/qt/Menus.cpp:1240
+#: src/frontends/qt/Menus.cpp:1246
 #, c-format
 msgid "Update [%1$s]|U"
 msgstr "[%1$s] を更新(U)|U"
 
-#: src/frontends/qt/Menus.cpp:1356
+#: src/frontends/qt/Menus.cpp:1362
 msgid "(No Custom Insets Defined)"
 msgstr "(特別差込枠が定義されていません)"
 
-#: src/frontends/qt/Menus.cpp:1443
+#: src/frontends/qt/Menus.cpp:1449
 msgid "(No Document Open)"
 msgstr "(文書が開かれていません)"
 
-#: src/frontends/qt/Menus.cpp:1452
+#: src/frontends/qt/Menus.cpp:1458
 msgid "Master Document"
 msgstr "マスター文書"
 
-#: src/frontends/qt/Menus.cpp:1475
+#: src/frontends/qt/Menus.cpp:1481
 msgid "Other Lists"
 msgstr "その他の一覧"
 
-#: src/frontends/qt/Menus.cpp:1489
+#: src/frontends/qt/Menus.cpp:1495
 msgid "(Empty Table of Contents)"
 msgstr "(目次は空です)"
 
-#: src/frontends/qt/Menus.cpp:1498
+#: src/frontends/qt/Menus.cpp:1504
 msgid "Open Outliner..."
 msgstr "文書構造を開く..."
 
-#: src/frontends/qt/Menus.cpp:1533
+#: src/frontends/qt/Menus.cpp:1539
 msgid "[[Toolbar]]On|O"
 msgstr "入(O)|O"
 
-#: src/frontends/qt/Menus.cpp:1535
+#: src/frontends/qt/Menus.cpp:1541
 msgid "[[Toolbar]]Off|f"
 msgstr "切(F)|F"
 
-#: src/frontends/qt/Menus.cpp:1537
+#: src/frontends/qt/Menus.cpp:1543
 msgid "[[Toolbar]]Automatic|A"
 msgstr "自動(A)|A"
 
-#: src/frontends/qt/Menus.cpp:1549
+#: src/frontends/qt/Menus.cpp:1555
 msgid "Other Toolbars"
 msgstr "他のツールバー"
 
-#: src/frontends/qt/Menus.cpp:1612
+#: src/frontends/qt/Menus.cpp:1618
 msgid "Master Documents"
 msgstr "マスター文書"
 
-#: src/frontends/qt/Menus.cpp:1628
+#: src/frontends/qt/Menus.cpp:1634
 msgid "Index List|I"
 msgstr "索引一覧(I)|I"
 
-#: src/frontends/qt/Menus.cpp:1633
+#: src/frontends/qt/Menus.cpp:1639
 msgid "Index Entry|d"
 msgstr "索引登録(D)|D"
 
-#: src/frontends/qt/Menus.cpp:1648
+#: src/frontends/qt/Menus.cpp:1654
 #, c-format
 msgid "Index: %1$s"
 msgstr "索引：%1$s"
 
-#: src/frontends/qt/Menus.cpp:1653 src/frontends/qt/Menus.cpp:1682
+#: src/frontends/qt/Menus.cpp:1659 src/frontends/qt/Menus.cpp:1688
 #, c-format
 msgid "Index Entry (%1$s)"
 msgstr "索引項目 (%1$s)"
 
-#: src/frontends/qt/Menus.cpp:1699
+#: src/frontends/qt/Menus.cpp:1705
 msgid "No Citation in Scope!"
 msgstr "範囲内に引用がありません！"
 
-#: src/frontends/qt/Menus.cpp:1713 src/insets/InsetCitation.cpp:324
+#: src/frontends/qt/Menus.cpp:1719 src/insets/InsetCitation.cpp:324
 #: src/insets/InsetCitation.cpp:462
 msgid "No citations selected!"
 msgstr "引用が選択されていません！"
 
-#: src/frontends/qt/Menus.cpp:1765
+#: src/frontends/qt/Menus.cpp:1771
 msgid "All authors|h"
 msgstr "全著者(H)|H"
 
-#: src/frontends/qt/Menus.cpp:1796
+#: src/frontends/qt/Menus.cpp:1802
 msgid "Force upper case|u"
 msgstr "大文字を強制(U)|U"
 
-#: src/frontends/qt/Menus.cpp:1810
+#: src/frontends/qt/Menus.cpp:1816
 msgid "No Text Field in Scope!"
 msgstr "範囲内にテキストフィールドがありません！"
 
-#: src/frontends/qt/Menus.cpp:1829
+#: src/frontends/qt/Menus.cpp:1835
 msgid "Custom..."
 msgstr "詳細設定..."
 
-#: src/frontends/qt/Menus.cpp:1905
+#: src/frontends/qt/Menus.cpp:1911
 #, c-format
 msgid "Caption (%1$s)"
 msgstr "キャプション (%1$s)"
 
-#: src/frontends/qt/Menus.cpp:1925
+#: src/frontends/qt/Menus.cpp:1931
 msgid "Reset to Default (%1$d%)|R"
 msgstr "既定値(%1$d%)にリセット(R)|R"
 
-#: src/frontends/qt/Menus.cpp:1928
+#: src/frontends/qt/Menus.cpp:1934
 msgid "Zoom In|I"
 msgstr "拡大(I)|I"
 
-#: src/frontends/qt/Menus.cpp:1930
+#: src/frontends/qt/Menus.cpp:1936
 msgid "Zoom Out|O"
 msgstr "縮小(O)|O"
 
-#: src/frontends/qt/Menus.cpp:1972
+#: src/frontends/qt/Menus.cpp:1978
 msgid "No Quote in Scope!"
 msgstr "範囲内に引用がありません！"
 
-#: src/frontends/qt/Menus.cpp:2004 src/frontends/qt/Menus.cpp:2008
-#: src/frontends/qt/Menus.cpp:2012 src/frontends/qt/Menus.cpp:2016
+#: src/frontends/qt/Menus.cpp:2010 src/frontends/qt/Menus.cpp:2014
+#: src/frontends/qt/Menus.cpp:2018 src/frontends/qt/Menus.cpp:2022
 #, c-format
 msgid "%1$s (dynamic)"
 msgstr "%1$s (動的)"
 
-#: src/frontends/qt/Menus.cpp:2050
+#: src/frontends/qt/Menus.cpp:2056
 #, c-format
 msgid "Use dynamic quotes (%1$s)|d"
 msgstr "動的引用符を使用する(%1$s)(D)|D"
 
-#: src/frontends/qt/Menus.cpp:2056
+#: src/frontends/qt/Menus.cpp:2062
 msgid "dynamic[[Quotes]]"
 msgstr "動的"
 
-#: src/frontends/qt/Menus.cpp:2056 src/frontends/qt/Menus.cpp:2066
+#: src/frontends/qt/Menus.cpp:2062 src/frontends/qt/Menus.cpp:2072
 msgid "static[[Quotes]]"
 msgstr "静的"
 
-#: src/frontends/qt/Menus.cpp:2058
+#: src/frontends/qt/Menus.cpp:2064
 #, c-format
 msgid "Reset to document default (%1$s, %2$s)|o"
 msgstr "文書既定値にリセット(%1$s､%2$s)(O)|O"
 
-#: src/frontends/qt/Menus.cpp:2065
+#: src/frontends/qt/Menus.cpp:2071
 #, c-format
 msgid "Reset to language default (%1$s, %2$s)|l"
 msgstr "言語既定値(%1$s・%2$s)にリセット(L)|L"
 
-#: src/frontends/qt/Menus.cpp:2067
+#: src/frontends/qt/Menus.cpp:2073
 #, c-format
 msgid "Reset to language default (%1$s)|l"
 msgstr "言語既定値(%1$s)にリセット(L)|L"
 
-#: src/frontends/qt/Menus.cpp:2075
+#: src/frontends/qt/Menus.cpp:2081
 msgid "Change Style|y"
 msgstr "様式を変更(Y)|Y"
 
-#: src/frontends/qt/Menus.cpp:2116
+#: src/frontends/qt/Menus.cpp:2122
 #, c-format
 msgid "Insert Separated %1$s Above"
 msgstr "%1$sの別段落を上に挿入"
 
-#: src/frontends/qt/Menus.cpp:2118
+#: src/frontends/qt/Menus.cpp:2124
 #, c-format
 msgid "Separated %1$s Above"
 msgstr "%1$sの別段落を上に"
 
-#: src/frontends/qt/Menus.cpp:2124 src/frontends/qt/Menus.cpp:2137
-#: src/frontends/qt/Menus.cpp:2154
+#: src/frontends/qt/Menus.cpp:2130 src/frontends/qt/Menus.cpp:2143
+#: src/frontends/qt/Menus.cpp:2160
 #, c-format
 msgid "Insert Separated %1$s Below"
 msgstr "%1$sの別段落を下に挿入"
 
-#: src/frontends/qt/Menus.cpp:2126 src/frontends/qt/Menus.cpp:2139
-#: src/frontends/qt/Menus.cpp:2160
+#: src/frontends/qt/Menus.cpp:2132 src/frontends/qt/Menus.cpp:2145
+#: src/frontends/qt/Menus.cpp:2166
 #, c-format
 msgid "Separated %1$s Below"
 msgstr "%1$sの別段落を下に"
 
-#: src/frontends/qt/Menus.cpp:2152
+#: src/frontends/qt/Menus.cpp:2158
 #, c-format
 msgid "Insert Separated Outer %1$s Below"
 msgstr "%1$sの外側別段落を下に挿入"
 
-#: src/frontends/qt/Menus.cpp:2158
+#: src/frontends/qt/Menus.cpp:2164
 #, c-format
 msgid "Separated Outer %1$s Below"
 msgstr "%1$s外側別段落を挿入"
 
-#: src/frontends/qt/Menus.cpp:2476
+#: src/frontends/qt/Menus.cpp:2499
 #, c-format
 msgid "Export [%1$s]|E"
 msgstr "書き出し(E) [%1$s]|E"
 
-#: src/frontends/qt/Menus.cpp:2827
+#: src/frontends/qt/Menus.cpp:2850
 msgid "No Action Defined!"
 msgstr "動作が定義されていません！"
 
@@ -43544,15 +43551,15 @@ msgid ""
 "ignore this."
 msgstr "表の行および列の変更追跡情報が不完全ですので，無視します．"
 
-#: src/insets/InsetTabular.cpp:6356
+#: src/insets/InsetTabular.cpp:6386
 msgid "Column movement not supported with multi-columns."
 msgstr "列の移動は結合列ではサポートされていません．"
 
-#: src/insets/InsetTabular.cpp:6374
+#: src/insets/InsetTabular.cpp:6404
 msgid "Row movement not supported with multi-rows."
 msgstr "行の移動は結合行ではサポートされていません．"
 
-#: src/insets/InsetTabular.cpp:6897
+#: src/insets/InsetTabular.cpp:6956
 msgid "Selection size should match clipboard content."
 msgstr "選択した大きさが，クリップボードの内容と一致していなくてはなりません．"
 

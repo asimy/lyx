@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-09-18 21:19-0400\n"
+"POT-Creation-Date: 2026-12-02 17:21-0500\n"
 "PO-Revision-Date: 2020-12-17 06:04+0700\n"
 "Last-Translator: Waluyo Adi Siswanto <was.uthm@gmail.com>\n"
 "Language-Team: Indonesian <was.uthm@gmail.com>\n"
@@ -706,7 +706,7 @@ msgid "Remove the selected branch"
 msgstr "Hapus cabang yang sudah dipilih"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4957 src/Buffer.cpp:4970
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4958 src/Buffer.cpp:4971
 msgid "&Remove"
 msgstr "&Hapus"
 
@@ -783,18 +783,18 @@ msgid "Add A&ll"
 msgstr "Tambahkan &Semua"
 
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
-#: src/Buffer.cpp:4931 src/Buffer.cpp:5041 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/Buffer.cpp:4932 src/Buffer.cpp:5042 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
-#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3134
-#: src/frontends/qt/GuiView.cpp:3297 src/frontends/qt/GuiView.cpp:3527
-#: src/frontends/qt/GuiView.cpp:3551 src/frontends/qt/GuiView.cpp:3565
-#: src/frontends/qt/GuiView.cpp:3669 src/frontends/qt/GuiView.cpp:3713
-#: src/frontends/qt/GuiView.cpp:3768 src/frontends/qt/GuiView.cpp:4005
-#: src/frontends/qt/GuiView.cpp:4019 src/frontends/qt/GuiView.cpp:4138
-#: src/frontends/qt/GuiView.cpp:4163 src/frontends/qt/GuiView.cpp:4934
-#: src/frontends/qt/GuiView.cpp:4941 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3171
+#: src/frontends/qt/GuiView.cpp:3335 src/frontends/qt/GuiView.cpp:3565
+#: src/frontends/qt/GuiView.cpp:3589 src/frontends/qt/GuiView.cpp:3603
+#: src/frontends/qt/GuiView.cpp:3707 src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3806 src/frontends/qt/GuiView.cpp:4043
+#: src/frontends/qt/GuiView.cpp:4057 src/frontends/qt/GuiView.cpp:4176
+#: src/frontends/qt/GuiView.cpp:4201 src/frontends/qt/GuiView.cpp:4972
+#: src/frontends/qt/GuiView.cpp:4979 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "&Kembali"
 
@@ -850,7 +850,7 @@ msgstr "Uku&ran:"
 #: src/frontends/qt/GuiPrintNomencl.cpp:43 src/frontends/qt/GuiTabular.cpp:65
 #: src/frontends/qt/GuiTabular.cpp:66 src/frontends/qt/GuiTabular.cpp:67
 #: src/frontends/qt/GuiTabular.cpp:68 src/frontends/qt/GuiTabularCreate.cpp:105
-#: src/frontends/qt/GuiView.cpp:1271 src/frontends/qt/GuiViewSource.cpp:351
+#: src/frontends/qt/GuiView.cpp:1308 src/frontends/qt/GuiViewSource.cpp:351
 msgid "Default"
 msgstr "Bawaan"
 
@@ -1042,7 +1042,7 @@ msgstr "&Bahasa:"
 #: lib/layouts/europasscv.layout:483 lib/layouts/europecv.layout:322
 #: lib/layouts/europecv.layout:328 lib/layouts/moderncv.layout:581
 #: src/frontends/qt/GuiDocument.cpp:1906 src/frontends/qt/GuiPrefs.cpp:3224
-#: src/frontends/qt/Menus.cpp:1026
+#: src/frontends/qt/Menus.cpp:1032
 msgid "Language"
 msgstr "Bahasa"
 
@@ -1232,8 +1232,8 @@ msgstr "Kotak berlatar:"
 msgid "Pa&ge:"
 msgstr ""
 
-#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1279
-#: src/frontends/qt/GuiView.cpp:1311
+#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1316
+#: src/frontends/qt/GuiView.cpp:1348
 #, fuzzy
 msgid "Custom Colors"
 msgstr "Kotak Warna Sendiri 1"
@@ -2443,8 +2443,8 @@ msgstr "Ikutan"
 msgid "Input"
 msgstr "Kode Input"
 
-#: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/stdlayouts.inc:69
-#: src/insets/InsetInclude.cpp:417
+#: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/beamer.layout:1309
+#: lib/layouts/stdlayouts.inc:69 src/insets/InsetInclude.cpp:417
 msgid "Verbatim"
 msgstr "Verbatim"
 
@@ -5595,8 +5595,9 @@ msgstr "Label Yang &Tersedia:"
 msgid "Selected &Labels:"
 msgstr "Yang d&ipilih:"
 
-#: src/frontends/qt/ui/RefUi.ui:144 lib/layouts/econsocart.layout:422
-#: lib/layouts/econsocart.layout:441 src/insets/InsetRef.cpp:1060
+#: src/frontends/qt/ui/RefUi.ui:144 src/frontends/qt/ui/RefUi.ui:183
+#: lib/layouts/econsocart.layout:422 lib/layouts/econsocart.layout:441
+#: src/insets/InsetRef.cpp:1060
 msgid "Label"
 msgstr "Label"
 
@@ -6693,8 +6694,8 @@ msgstr "Hanya Bodi"
 msgid "Select the output format"
 msgstr "Pilih format keluaran"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4163
-#: src/frontends/qt/GuiView.cpp:4934
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4201
+#: src/frontends/qt/GuiView.cpp:4972
 msgid "&Reload"
 msgstr "&Muat Ulang"
 
@@ -7431,36 +7432,36 @@ msgstr "Catatan Gambar"
 #: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:26
 #: lib/layouts/apax.inc:22 lib/layouts/beamer.layout:67
 #: lib/layouts/beamer.layout:1231 lib/layouts/beamer.layout:1258
-#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1410
-#: lib/layouts/beamer.layout:1447 lib/layouts/broadway.layout:181
-#: lib/layouts/cl2emult.layout:152 lib/layouts/db_stdclass.inc:17
-#: lib/layouts/dtk.layout:33 lib/layouts/egs.layout:20
-#: lib/layouts/elsart.layout:42 lib/layouts/elsarticle.layout:36
-#: lib/layouts/europasscv.layout:60 lib/layouts/europasscv.layout:296
-#: lib/layouts/europecv.layout:19 lib/layouts/europecv.layout:227
-#: lib/layouts/europecv.layout:293 lib/layouts/foils.layout:32
-#: lib/layouts/g-brief2.layout:35 lib/layouts/hollywood.layout:290
-#: lib/layouts/ijmpc.layout:24 lib/layouts/ijmpd.layout:29
-#: lib/layouts/initials.module:30 lib/layouts/iopart.layout:36
-#: lib/layouts/iucr.layout:21 lib/layouts/jasatex.layout:37
-#: lib/layouts/kluwer.layout:35 lib/layouts/llncs.layout:25
-#: lib/layouts/ltugboat.layout:32 lib/layouts/lyxmacros.inc:13
-#: lib/layouts/maa-monthly.layout:51 lib/layouts/memoir.layout:40
-#: lib/layouts/memoir.layout:202 lib/layouts/memoir.layout:295
-#: lib/layouts/moderncv.layout:23 lib/layouts/paper.layout:27
-#: lib/layouts/powerdot.layout:121 lib/layouts/powerdot.layout:434
-#: lib/layouts/powerdot.layout:456 lib/layouts/powerdot.layout:478
-#: lib/layouts/powerdot.layout:498 lib/layouts/revtex.layout:24
-#: lib/layouts/revtex4.layout:49 lib/layouts/rsphrase.module:44
-#: lib/layouts/scrclass.inc:29 lib/layouts/scrclass.inc:375
-#: lib/layouts/scrlettr.layout:10 lib/layouts/scrlttr2.layout:20
-#: lib/layouts/siamltex.layout:38 lib/layouts/sigplanconf.layout:42
-#: lib/layouts/simplecv.layout:19 lib/layouts/slides.layout:62
-#: lib/layouts/stdclass.inc:29 lib/layouts/stdlayouts.inc:13
-#: lib/layouts/stdlayouts.inc:48 lib/layouts/stdlayouts.inc:70
-#: lib/layouts/stdletter.inc:13 lib/layouts/svcommon.inc:27
-#: lib/layouts/svcommon.inc:711 lib/layouts/svcommon.inc:722
-#: lib/layouts/tufte-book.layout:241
+#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1310
+#: lib/layouts/beamer.layout:1441 lib/layouts/beamer.layout:1484
+#: lib/layouts/broadway.layout:181 lib/layouts/cl2emult.layout:152
+#: lib/layouts/db_stdclass.inc:17 lib/layouts/dtk.layout:33
+#: lib/layouts/egs.layout:20 lib/layouts/elsart.layout:42
+#: lib/layouts/elsarticle.layout:36 lib/layouts/europasscv.layout:60
+#: lib/layouts/europasscv.layout:296 lib/layouts/europecv.layout:19
+#: lib/layouts/europecv.layout:227 lib/layouts/europecv.layout:293
+#: lib/layouts/foils.layout:32 lib/layouts/g-brief2.layout:35
+#: lib/layouts/hollywood.layout:290 lib/layouts/ijmpc.layout:24
+#: lib/layouts/ijmpd.layout:29 lib/layouts/initials.module:30
+#: lib/layouts/iopart.layout:36 lib/layouts/iucr.layout:21
+#: lib/layouts/jasatex.layout:37 lib/layouts/kluwer.layout:35
+#: lib/layouts/llncs.layout:25 lib/layouts/ltugboat.layout:32
+#: lib/layouts/lyxmacros.inc:13 lib/layouts/maa-monthly.layout:51
+#: lib/layouts/memoir.layout:40 lib/layouts/memoir.layout:202
+#: lib/layouts/memoir.layout:295 lib/layouts/moderncv.layout:23
+#: lib/layouts/paper.layout:27 lib/layouts/powerdot.layout:121
+#: lib/layouts/powerdot.layout:434 lib/layouts/powerdot.layout:456
+#: lib/layouts/powerdot.layout:478 lib/layouts/powerdot.layout:498
+#: lib/layouts/revtex.layout:24 lib/layouts/revtex4.layout:49
+#: lib/layouts/rsphrase.module:44 lib/layouts/scrclass.inc:29
+#: lib/layouts/scrclass.inc:375 lib/layouts/scrlettr.layout:10
+#: lib/layouts/scrlttr2.layout:20 lib/layouts/siamltex.layout:38
+#: lib/layouts/sigplanconf.layout:42 lib/layouts/simplecv.layout:19
+#: lib/layouts/slides.layout:62 lib/layouts/stdclass.inc:29
+#: lib/layouts/stdlayouts.inc:13 lib/layouts/stdlayouts.inc:48
+#: lib/layouts/stdlayouts.inc:70 lib/layouts/stdletter.inc:13
+#: lib/layouts/svcommon.inc:27 lib/layouts/svcommon.inc:711
+#: lib/layouts/svcommon.inc:722 lib/layouts/tufte-book.layout:241
 msgid "MainText"
 msgstr "TeksUtama"
 
@@ -7473,7 +7474,7 @@ msgid "Text of a note in a figure"
 msgstr "Teks catatan pada gambar"
 
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1459 lib/layouts/cas-common.inc:352
+#: lib/layouts/beamer.layout:1496 lib/layouts/cas-common.inc:352
 #: lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "Catatan:"
@@ -7492,7 +7493,7 @@ msgstr "Teks dari Catatan pada tabel"
 
 #: lib/layouts/AEA.layout:183 lib/layouts/IEEEtran.layout:50
 #: lib/layouts/acmart.layout:574 lib/layouts/acmart.layout:585
-#: lib/layouts/beamer.layout:1398 lib/layouts/econsocart.layout:169
+#: lib/layouts/beamer.layout:1429 lib/layouts/econsocart.layout:169
 #: lib/layouts/elsart.layout:297 lib/layouts/elsart.layout:313
 #: lib/layouts/foils.layout:249 lib/layouts/heb-article.layout:22
 #: lib/layouts/ijmpc.layout:425 lib/layouts/ijmpd.layout:432
@@ -7692,7 +7693,7 @@ msgid "Conjecture"
 msgstr "Dugaan"
 
 #: lib/layouts/AEA.layout:265 lib/layouts/acmart.layout:620
-#: lib/layouts/beamer.layout:1314 lib/layouts/econsocart.layout:221
+#: lib/layouts/beamer.layout:1345 lib/layouts/econsocart.layout:221
 #: lib/layouts/elsart.layout:393 lib/layouts/foils.layout:282
 #: lib/layouts/heb-article.layout:71 lib/layouts/ijmpc.layout:446
 #: lib/layouts/ijmpd.layout:463 lib/layouts/ijmpd.layout:467
@@ -7738,7 +7739,7 @@ msgid "Criterion"
 msgstr "Kriteria"
 
 #: lib/layouts/AEA.layout:284 lib/layouts/acmart.layout:648
-#: lib/layouts/beamer.layout:1352 lib/layouts/econsocart.layout:238
+#: lib/layouts/beamer.layout:1383 lib/layouts/econsocart.layout:238
 #: lib/layouts/elsart.layout:441 lib/layouts/foils.layout:296
 #: lib/layouts/heb-article.layout:93 lib/layouts/llncs.layout:367
 #: lib/layouts/siamltex.layout:128 lib/layouts/svmono.layout:34
@@ -7765,7 +7766,7 @@ msgid "Definition"
 msgstr "Definisi"
 
 #: lib/layouts/AEA.layout:293 lib/layouts/acmart.layout:662
-#: lib/layouts/beamer.layout:1364 lib/layouts/econsocart.layout:247
+#: lib/layouts/beamer.layout:1395 lib/layouts/econsocart.layout:247
 #: lib/layouts/elsart.layout:472 lib/layouts/llncs.layout:374
 #: lib/layouts/svmono.layout:74 lib/layouts/theorems-ams-bytype.inc:214
 #: lib/layouts/theorems-ams-bytype.inc:221
@@ -7817,7 +7818,7 @@ msgid "Exercise"
 msgstr "Latihan"
 
 #: lib/layouts/AEA.layout:311 lib/layouts/acmart.layout:627
-#: lib/layouts/beamer.layout:1386 lib/layouts/econsocart.layout:196
+#: lib/layouts/beamer.layout:1417 lib/layouts/econsocart.layout:196
 #: lib/layouts/elsart.layout:381 lib/layouts/foils.layout:275
 #: lib/layouts/heb-article.layout:60 lib/layouts/ijmpc.layout:450
 #: lib/layouts/ijmpd.layout:472 lib/layouts/ijmpd.layout:476
@@ -8076,13 +8077,13 @@ msgstr "Ringkasan"
 msgid "summaries ##"
 msgstr "aries"
 
-#: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1897
-#: src/frontends/qt/Menus.cpp:1912
+#: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1903
+#: src/frontends/qt/Menus.cpp:1918
 msgid "Caption"
 msgstr "Nama Gambar/Tabel"
 
 #: lib/layouts/AEA.layout:407 lib/layouts/IEEEtran.layout:464
-#: lib/layouts/beamer.layout:1392 lib/layouts/econsocart.layout:271
+#: lib/layouts/beamer.layout:1423 lib/layouts/econsocart.layout:271
 #: lib/layouts/elsart.layout:348 lib/layouts/foils.layout:310
 #: lib/layouts/heb-article.layout:115 lib/layouts/ijmpc.layout:403
 #: lib/layouts/ijmpd.layout:409 lib/layouts/llncs.layout:408
@@ -8896,7 +8897,7 @@ msgid "BiographyNoPhoto"
 msgstr "BiografiTanpaFoto"
 
 #: lib/layouts/IEEEtran.layout:465 lib/layouts/acmart.layout:586
-#: lib/layouts/beamer.layout:1315 lib/layouts/elsart.layout:314
+#: lib/layouts/beamer.layout:1346 lib/layouts/elsart.layout:314
 #: lib/layouts/elsart.layout:349 lib/layouts/foils.layout:250
 #: lib/layouts/heb-article.layout:23 lib/layouts/heb-article.layout:116
 #: lib/layouts/ijmpc.layout:406 lib/layouts/ijmpd.layout:412
@@ -8919,7 +8920,7 @@ msgstr "Alternatif Kata Disetujui"
 msgid "An alternative proof string"
 msgstr "Alternatif kata disetujui"
 
-#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1395
+#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1426
 #: lib/layouts/foils.layout:313 lib/layouts/llncs.layout:411
 #: lib/layouts/siamltex.layout:176 lib/layouts/svcommon.inc:749
 #: lib/layouts/svmono.layout:103 lib/layouts/svmono.layout:107
@@ -10132,7 +10133,7 @@ msgstr "Batas gambar (hanya sigchi-a)"
 msgid "Sub-Margin figure (sigchi-a only)"
 msgstr "Batas gambar (hanya sigchi-a)"
 
-#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
+#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1793
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
 #: lib/layouts/stdfloats.inc:34 lib/layouts/tufte-book.layout:293
 msgid "List of Figures"
@@ -10147,7 +10148,7 @@ msgstr "Batas tabel (hanya sigchi-a)"
 msgid "Sub-Margin table (sigchi-a only)"
 msgstr "Batas tabel (hanya sigchi-a)"
 
-#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
+#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1779
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
 #: lib/layouts/stdfloats.inc:18 lib/layouts/tufte-book.layout:277
 msgid "List of Tables"
@@ -10160,7 +10161,7 @@ msgstr "Daftar Tabel"
 msgid "Definitions & Theorems"
 msgstr "Definisi & Teorema"
 
-#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1344
+#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1375
 #: lib/layouts/theorems-ams-bytype.inc:40
 #: lib/layouts/theorems-ams-chap-bytype.inc:82 lib/layouts/theorems-ams.inc:37
 #: lib/layouts/theorems-bytype.inc:35 lib/layouts/theorems-named.module:22
@@ -10168,7 +10169,7 @@ msgstr "Definisi & Teorema"
 msgid "Additional Theorem Text"
 msgstr "Tambahan Teks Teorema"
 
-#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1345
+#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1376
 #: lib/layouts/theorems-ams-bytype.inc:41
 #: lib/layouts/theorems-ams-chap-bytype.inc:83 lib/layouts/theorems-ams.inc:38
 #: lib/layouts/theorems-bytype.inc:36 lib/layouts/theorems-named.module:23
@@ -10589,7 +10590,7 @@ msgstr "Tabel Plano"
 msgid "Sub-Planotable"
 msgstr "Tabel Plano"
 
-#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
+#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1774
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #: lib/ui/stdtoolbars.inc:157 src/insets/Inset.cpp:101
@@ -11017,7 +11018,7 @@ msgstr "LimaAfiliasi"
 msgid "SixAffiliations"
 msgstr "EnamAfiliasi"
 
-#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1682
+#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1719
 #: lib/layouts/econsocart.layout:338 lib/layouts/elsart.layout:504
 #: lib/layouts/fixme.module:108 lib/layouts/iopart.layout:106
 #: lib/layouts/jlreq-common.inc:188 lib/layouts/llncs.layout:394
@@ -11128,7 +11129,7 @@ msgstr "Presentasi"
 #: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:895
 #: lib/layouts/beamer.layout:925 lib/layouts/beamer.layout:1249
 #: lib/layouts/beamer.layout:1274 lib/layouts/beamer.layout:1301
-#: lib/layouts/beamer.layout:1467
+#: lib/layouts/beamer.layout:1504
 msgid "Overlay Specifications|v"
 msgstr "Spesifikasi Hamparan|r"
 
@@ -11148,7 +11149,7 @@ msgstr "Spesifikasi Butir Hamparan"
 #: lib/layouts/beamer.layout:676 lib/layouts/beamer.layout:817
 #: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:924
 #: lib/layouts/beamer.layout:1248 lib/layouts/beamer.layout:1273
-#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1466
+#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1503
 #: lib/layouts/powerdot.layout:305 lib/layouts/powerdot.layout:370
 msgid "On Slide"
 msgstr "Pada Slide"
@@ -11272,12 +11273,12 @@ msgid "Frames"
 msgstr "Bingkai"
 
 #: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:959
-#: lib/layouts/beamer.layout:1336 lib/layouts/beamer.layout:1493
-#: lib/layouts/beamer.layout:1513 lib/layouts/beamer.layout:1533
-#: lib/layouts/beamer.layout:1553 lib/layouts/beamer.layout:1573
-#: lib/layouts/beamer.layout:1595 lib/layouts/beamer.layout:1617
-#: lib/layouts/beamer.layout:1639 lib/layouts/beamer.layout:1661
-#: lib/layouts/beamer.layout:1690 lib/layouts/pdfform.module:124
+#: lib/layouts/beamer.layout:1367 lib/layouts/beamer.layout:1530
+#: lib/layouts/beamer.layout:1550 lib/layouts/beamer.layout:1570
+#: lib/layouts/beamer.layout:1590 lib/layouts/beamer.layout:1610
+#: lib/layouts/beamer.layout:1632 lib/layouts/beamer.layout:1654
+#: lib/layouts/beamer.layout:1676 lib/layouts/beamer.layout:1698
+#: lib/layouts/beamer.layout:1727 lib/layouts/pdfform.module:124
 msgid "Action"
 msgstr "Aksi"
 
@@ -11349,12 +11350,12 @@ msgstr "Judul Bingkai"
 #: lib/layouts/beamer.layout:896 lib/layouts/beamer.layout:926
 #: lib/layouts/beamer.layout:961 lib/layouts/beamer.layout:1250
 #: lib/layouts/beamer.layout:1275 lib/layouts/beamer.layout:1302
-#: lib/layouts/beamer.layout:1338 lib/layouts/beamer.layout:1468
-#: lib/layouts/beamer.layout:1495 lib/layouts/beamer.layout:1515
-#: lib/layouts/beamer.layout:1535 lib/layouts/beamer.layout:1555
-#: lib/layouts/beamer.layout:1575 lib/layouts/beamer.layout:1597
-#: lib/layouts/beamer.layout:1619 lib/layouts/beamer.layout:1641
-#: lib/layouts/beamer.layout:1663 lib/layouts/beamer.layout:1692
+#: lib/layouts/beamer.layout:1369 lib/layouts/beamer.layout:1505
+#: lib/layouts/beamer.layout:1532 lib/layouts/beamer.layout:1552
+#: lib/layouts/beamer.layout:1572 lib/layouts/beamer.layout:1592
+#: lib/layouts/beamer.layout:1612 lib/layouts/beamer.layout:1634
+#: lib/layouts/beamer.layout:1656 lib/layouts/beamer.layout:1678
+#: lib/layouts/beamer.layout:1700 lib/layouts/beamer.layout:1729
 msgid "Specify the overlay settings (see beamer manual)"
 msgstr "Tentukan setelan overlay (lihat manual beamer)"
 
@@ -11486,8 +11487,8 @@ msgstr "Tinggi"
 msgid "The height of the overlay area"
 msgstr "Tinggi luasan penutup"
 
-#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1586
-#: lib/layouts/beamer.layout:1588 lib/layouts/powerdot.layout:674
+#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1623
+#: lib/layouts/beamer.layout:1625 lib/layouts/powerdot.layout:674
 msgid "Uncover"
 msgstr "Uncover"
 
@@ -11495,8 +11496,8 @@ msgstr "Uncover"
 msgid "Uncovered on slides"
 msgstr "Uncovered on slides"
 
-#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1564
-#: lib/layouts/beamer.layout:1566 lib/layouts/powerdot.layout:680
+#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1601
+#: lib/layouts/beamer.layout:1603 lib/layouts/powerdot.layout:680
 msgid "Only"
 msgstr "Hanya"
 
@@ -11610,52 +11611,57 @@ msgstr "Quote"
 msgid "Verse"
 msgstr "Verse"
 
-#: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
+#: lib/layouts/beamer.layout:1335 lib/layouts/stdlayouts.inc:94
+#: src/insets/InsetInclude.cpp:420
+msgid "Verbatim*"
+msgstr "Verbatim*"
+
+#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:341
 #: lib/layouts/theorems-starred.inc:81
 msgid "Corollary."
 msgstr "Korolari."
 
-#: lib/layouts/beamer.layout:1337 lib/layouts/beamer.layout:1494
-#: lib/layouts/beamer.layout:1514 lib/layouts/beamer.layout:1534
-#: lib/layouts/beamer.layout:1554 lib/layouts/beamer.layout:1574
-#: lib/layouts/beamer.layout:1596 lib/layouts/beamer.layout:1618
-#: lib/layouts/beamer.layout:1640 lib/layouts/beamer.layout:1662
-#: lib/layouts/beamer.layout:1691
+#: lib/layouts/beamer.layout:1368 lib/layouts/beamer.layout:1531
+#: lib/layouts/beamer.layout:1551 lib/layouts/beamer.layout:1571
+#: lib/layouts/beamer.layout:1591 lib/layouts/beamer.layout:1611
+#: lib/layouts/beamer.layout:1633 lib/layouts/beamer.layout:1655
+#: lib/layouts/beamer.layout:1677 lib/layouts/beamer.layout:1699
+#: lib/layouts/beamer.layout:1728
 msgid "Action Specifications|S"
 msgstr "Spesifikasi Aksi|S"
 
-#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
+#: lib/layouts/beamer.layout:1386 lib/layouts/foils.layout:355
 #: lib/layouts/theorems-starred.inc:177
 msgid "Definition."
 msgstr "Definisi."
 
-#: lib/layouts/beamer.layout:1358 lib/layouts/theorems-ams-bytype.inc:201
+#: lib/layouts/beamer.layout:1389 lib/layouts/theorems-ams-bytype.inc:201
 #: lib/layouts/theorems-ams-chap-bytype.inc:250
 #: lib/layouts/theorems-ams.inc:205 lib/layouts/theorems-bytype.inc:195
 #: lib/layouts/theorems.inc:206
 msgid "Definitions"
 msgstr "Definisi"
 
-#: lib/layouts/beamer.layout:1361
+#: lib/layouts/beamer.layout:1392
 msgid "Definitions."
 msgstr "Definisi."
 
-#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:204
+#: lib/layouts/beamer.layout:1398 lib/layouts/theorems-starred.inc:204
 msgid "Example."
 msgstr "Contoh."
 
-#: lib/layouts/beamer.layout:1374 lib/layouts/theorems-ams-bytype.inc:222
+#: lib/layouts/beamer.layout:1405 lib/layouts/theorems-ams-bytype.inc:222
 #: lib/layouts/theorems-ams-chap-bytype.inc:272
 #: lib/layouts/theorems-ams.inc:226 lib/layouts/theorems-bytype.inc:216
 #: lib/layouts/theorems.inc:227
 msgid "Examples"
 msgstr "Contoh-contoh"
 
-#: lib/layouts/beamer.layout:1377
+#: lib/layouts/beamer.layout:1408
 msgid "Examples."
 msgstr "Contoh-contoh."
 
-#: lib/layouts/beamer.layout:1380 lib/layouts/econsocart.layout:204
+#: lib/layouts/beamer.layout:1411 lib/layouts/econsocart.layout:204
 #: lib/layouts/theorems-ams-bytype.inc:164
 #: lib/layouts/theorems-ams-bytype.inc:170
 #: lib/layouts/theorems-ams-bytype.inc:174
@@ -11677,49 +11683,54 @@ msgstr "Contoh-contoh."
 msgid "Fact"
 msgstr "Fakta"
 
-#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:157
+#: lib/layouts/beamer.layout:1414 lib/layouts/theorems-starred.inc:157
 msgid "Fact."
 msgstr "Fakta."
 
-#: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
+#: lib/layouts/beamer.layout:1420 lib/layouts/foils.layout:334
 #: lib/layouts/theorems-starred.inc:100
 msgid "Lemma."
 msgstr "Lemma."
 
-#: lib/layouts/beamer.layout:1401 lib/layouts/foils.layout:327
+#: lib/layouts/beamer.layout:1432 lib/layouts/foils.layout:327
 #: lib/layouts/theorems-named.module:18 lib/layouts/theorems-starred.inc:35
 msgid "Theorem."
 msgstr "Teorema."
 
-#: lib/layouts/beamer.layout:1409 lib/layouts/egs.layout:738
+#: lib/layouts/beamer.layout:1440 lib/layouts/egs.layout:738
 #: lib/layouts/lyxmacros.inc:12
 msgid "LyX-Code"
 msgstr "Kode-LyX"
 
-#: lib/layouts/beamer.layout:1446
+#: lib/layouts/beamer.layout:1479
+#, fuzzy
+msgid "SemiVerbatim"
+msgstr "Verbatim"
+
+#: lib/layouts/beamer.layout:1483
 msgid "NoteItem"
 msgstr "CatatanButir"
 
-#: lib/layouts/beamer.layout:1484 lib/layouts/beamer.layout:1486
+#: lib/layouts/beamer.layout:1521 lib/layouts/beamer.layout:1523
 #: src/FontInfo.cpp:48 src/frontends/qt/GuiCharacter.cpp:106
 #: src/frontends/qt/GuiIndex.cpp:45
 msgid "Bold"
 msgstr "Tebal"
 
-#: lib/layouts/beamer.layout:1504 lib/layouts/econsocart.layout:136
+#: lib/layouts/beamer.layout:1541 lib/layouts/econsocart.layout:136
 #: lib/layouts/ectaart.layout:178
 msgid "Emphasize"
 msgstr "Penekanan"
 
-#: lib/layouts/beamer.layout:1506
+#: lib/layouts/beamer.layout:1543
 msgid "Emph."
 msgstr "Condong."
 
-#: lib/layouts/beamer.layout:1524 lib/layouts/beamer.layout:1526
+#: lib/layouts/beamer.layout:1561 lib/layouts/beamer.layout:1563
 msgid "Alert"
 msgstr "Perhatian"
 
-#: lib/layouts/beamer.layout:1544 lib/layouts/beamer.layout:1546
+#: lib/layouts/beamer.layout:1581 lib/layouts/beamer.layout:1583
 #: lib/layouts/jlreq-book.layout:25 lib/layouts/jlreq-book.layout:52
 #: lib/layouts/jlreq-book.layout:59 lib/layouts/sn-jnl.layout:243
 #: lib/layouts/svcommon.inc:73 lib/layouts/svcommon.inc:100
@@ -11727,116 +11738,116 @@ msgstr "Perhatian"
 msgid "Structure"
 msgstr "Struktur"
 
-#: lib/layouts/beamer.layout:1608 lib/layouts/beamer.layout:1610
+#: lib/layouts/beamer.layout:1645 lib/layouts/beamer.layout:1647
 #: lib/layouts/powerdot.layout:658
 msgid "Visible"
 msgstr "Tampilkan"
 
-#: lib/layouts/beamer.layout:1630 lib/layouts/beamer.layout:1632
+#: lib/layouts/beamer.layout:1667 lib/layouts/beamer.layout:1669
 msgid "Invisible"
 msgstr "Tidak tampak"
 
-#: lib/layouts/beamer.layout:1652 lib/layouts/beamer.layout:1654
+#: lib/layouts/beamer.layout:1689 lib/layouts/beamer.layout:1691
 msgid "Alternative"
 msgstr "Alternatif Kata"
 
-#: lib/layouts/beamer.layout:1670
+#: lib/layouts/beamer.layout:1707
 msgid "Default Text"
 msgstr "Bawaan Teks"
 
-#: lib/layouts/beamer.layout:1671
+#: lib/layouts/beamer.layout:1708
 msgid "Enter the default text here"
 msgstr "Tuliskan teks bawaan disini"
 
-#: lib/layouts/beamer.layout:1680
+#: lib/layouts/beamer.layout:1717
 msgid "Beamer Note"
 msgstr "Catatan Beamer"
 
-#: lib/layouts/beamer.layout:1698
+#: lib/layouts/beamer.layout:1735
 msgid "Note Options"
 msgstr "Pilihan Catatan"
 
-#: lib/layouts/beamer.layout:1699
+#: lib/layouts/beamer.layout:1736
 msgid "Specifiy note options (see beamer manual)"
 msgstr "Nyatakan pilihan catatan (lihat manual beamer)"
 
-#: lib/layouts/beamer.layout:1704
+#: lib/layouts/beamer.layout:1741
 msgid "ArticleMode"
 msgstr "ModeArtikel"
 
-#: lib/layouts/beamer.layout:1710
+#: lib/layouts/beamer.layout:1747
 msgid "Article"
 msgstr "Article"
 
-#: lib/layouts/beamer.layout:1716
+#: lib/layouts/beamer.layout:1753
 msgid "PresentationMode"
 msgstr "ModePresentasi"
 
-#: lib/layouts/beamer.layout:1722
+#: lib/layouts/beamer.layout:1759
 msgid "Presentation"
 msgstr "Presentasi"
 
-#: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
+#: lib/layouts/beamer.layout:1774 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #, fuzzy
 msgid "Sub-Table"
 msgstr "Tabel"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Table ##"
 msgstr "Tabel"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "table ##"
 msgstr "Tabel"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Tables ##"
 msgstr "Tabel"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "tables ##"
 msgstr "Tabel"
 
-#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1788 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
 #: lib/layouts/stdfloats.inc:29
 msgid "Figure"
 msgstr "Gambar"
 
-#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1788 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
 #, fuzzy
 msgid "Sub-Figure"
 msgstr "Gambar"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figure ##"
 msgstr "Gambar"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figure ##"
 msgstr "Gambar"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figures ##"
 msgstr "Gambar"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figures ##"
@@ -19952,10 +19963,6 @@ msgstr "halaman[[nomencl]]"
 msgid "Nomenclature[[output]]"
 msgstr "Nomenklatur[[keluaran]]"
 
-#: lib/layouts/stdlayouts.inc:94 src/insets/InsetInclude.cpp:420
-msgid "Verbatim*"
-msgstr "Verbatim*"
-
 #: lib/layouts/stdlists.inc:76
 #, fuzzy
 msgid "Item[[enumerate]]"
@@ -26168,17 +26175,17 @@ msgid "Copy as Reference|R"
 msgstr "Salin sebagai Referensi|R"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:874
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5028 src/mathed/InsetMathNest.cpp:874
 msgid "Cut"
 msgstr "Potong"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2692
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2700
 msgid "Copy"
 msgstr "Salin"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4973
 #: src/frontends/qt/GuiToolbar.cpp:468 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:844
 msgid "Paste"
@@ -33638,7 +33645,7 @@ msgstr "MS Word Office Open XML|O"
 msgid "Table (CSV)"
 msgstr "Tabel (CSV)"
 
-#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
+#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1989
 #: src/mathed/InsetMathMacroTemplate.cpp:550
 msgid "LyX"
 msgstr "LyX"
@@ -34197,7 +34204,7 @@ msgid ""
 msgstr ""
 "%1$s dari versi LyX yang lebih baru, skrip lyx2lyx gagal untuk mengkonversi."
 
-#: src/Buffer.cpp:1516 src/Buffer.cpp:4941 src/Buffer.cpp:5050
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4942 src/Buffer.cpp:5051
 msgid "File is read-only"
 msgstr "Dokumen hanya boleh dibaca"
 
@@ -34220,8 +34227,8 @@ msgid "Overwrite modified file?"
 msgstr "Tindih berkas yang diubah?"
 
 #: src/Buffer.cpp:1529 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
-#: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3335
+#: src/frontends/qt/GuiView.cpp:3602 src/frontends/qt/GuiView.cpp:3707
 msgid "&Overwrite"
 msgstr "&Tindih"
 
@@ -34466,7 +34473,7 @@ msgstr "Cabang \"%1$s\" sudah ada."
 msgid "Error viewing the output file."
 msgstr "Kesalahan menampilkan berkas keluaran."
 
-#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3151
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -34506,55 +34513,55 @@ msgstr ""
 "Ada spasi pada penulisan lokasi tempat basis data BibTeX.\n"
 "BibTeX tidak bisa menemukan berkas yang dicari."
 
-#: src/Buffer.cpp:4296
+#: src/Buffer.cpp:4297
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Tampilan program asal dari paragraf %1$d"
 
-#: src/Buffer.cpp:4301
+#: src/Buffer.cpp:4302
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Tampilan program asal dari paragraf %1$s sampai %2$s"
 
-#: src/Buffer.cpp:4359
+#: src/Buffer.cpp:4360
 msgid "Preview source code"
 msgstr "Tampilan program asal"
 
-#: src/Buffer.cpp:4361
+#: src/Buffer.cpp:4362
 msgid "Preview preamble"
 msgstr "Pratampilan preambel"
 
-#: src/Buffer.cpp:4363
+#: src/Buffer.cpp:4364
 msgid "Preview body"
 msgstr "Pratampilan bodi"
 
-#: src/Buffer.cpp:4379
+#: src/Buffer.cpp:4380
 msgid "Plain text does not have a preamble."
 msgstr "Teks biasa tanpa preambel."
 
-#: src/Buffer.cpp:4523
+#: src/Buffer.cpp:4524
 msgid "Autosaving current document..."
 msgstr "Menyimpan otomatis dokumen ini..."
 
-#: src/Buffer.cpp:4653
+#: src/Buffer.cpp:4654
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Tidak ada informasi untuk ekspor format %1$s."
 
-#: src/Buffer.cpp:4657
+#: src/Buffer.cpp:4658
 #, fuzzy, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr "Petunjuk: gunakan huruf non-TeX atau atur pengkodean masukan ke '%1$s'"
 
-#: src/Buffer.cpp:4659
+#: src/Buffer.cpp:4660
 msgid "Couldn't export file"
 msgstr "Tidak bisa ekspor berkas"
 
-#: src/Buffer.cpp:4727 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3308
 msgid "File name error"
 msgstr "Nama berkas salah"
 
-#: src/Buffer.cpp:4728
+#: src/Buffer.cpp:4729
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -34567,21 +34574,21 @@ msgstr ""
 "berisi spasi, tetapi instalasi TeX anda tidak memperbolehkannya. Anda harus "
 "menyimpan berkas ke direktori yang namanya tidak ada spasi."
 
-#: src/Buffer.cpp:4818 src/Buffer.cpp:4848 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4819 src/Buffer.cpp:4849 src/frontends/qt/GuiView.cpp:959
 msgid "Document export cancelled."
 msgstr "Ekspor dokumen dihentikan."
 
-#: src/Buffer.cpp:4851
+#: src/Buffer.cpp:4852
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Dokumen yang diekspor dengan nama %1$s menjadi `%2$s'"
 
-#: src/Buffer.cpp:4858
+#: src/Buffer.cpp:4859
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Dokumen diekspor dengan nama %1$s"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4928
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -34592,24 +34599,24 @@ msgstr ""
 "\n"
 "Apakah akan memanggil kembali penyimpanan darurat?"
 
-#: src/Buffer.cpp:4930
+#: src/Buffer.cpp:4931
 msgid "Load emergency save?"
 msgstr "Apakah akan memuat penyimpanan darurat?"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 msgid "&Recover"
 msgstr "&Panggil Ulang"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 msgid "&Load Original"
 msgstr "&Muat Aslinya"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 #, fuzzy
 msgid "&Only show difference"
 msgstr "perbedaan"
 
-#: src/Buffer.cpp:4942
+#: src/Buffer.cpp:4943
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -34618,15 +34625,15 @@ msgstr ""
 "Berkas darurat berhasil dimuat, tetapi berkas asli %1$s ditandai hanya bisa "
 "dibaca. Pastikan simpan dokumen dengan nama berbeda."
 
-#: src/Buffer.cpp:4949
+#: src/Buffer.cpp:4950
 msgid "Document was successfully recovered."
 msgstr "Dokumen berhasil diselamatkan."
 
-#: src/Buffer.cpp:4951
+#: src/Buffer.cpp:4952
 msgid "Document was NOT successfully recovered."
 msgstr "Dokumen TIDAK berhasil diselamatkan."
 
-#: src/Buffer.cpp:4952
+#: src/Buffer.cpp:4953
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -34635,31 +34642,31 @@ msgstr ""
 "Akan menghapus berkas darurat sekarang?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4956 src/Buffer.cpp:4968
+#: src/Buffer.cpp:4957 src/Buffer.cpp:4969
 msgid "Delete emergency file?"
 msgstr "Hapus berkas darurat?"
 
-#: src/Buffer.cpp:4957 src/Buffer.cpp:4970
+#: src/Buffer.cpp:4958 src/Buffer.cpp:4971
 msgid "&Keep"
 msgstr "Tetap"
 
-#: src/Buffer.cpp:4961
+#: src/Buffer.cpp:4962
 msgid "Emergency file deleted"
 msgstr "Berkas darurat sudah dihapus"
 
-#: src/Buffer.cpp:4962
+#: src/Buffer.cpp:4963
 msgid "Do not forget to save your file now!"
 msgstr "Jangan lupa menyimpan berkas sekarang juga!"
 
-#: src/Buffer.cpp:4969
+#: src/Buffer.cpp:4970
 msgid "Remove emergency file now?"
 msgstr "Akan menghapus berkas darurat?"
 
-#: src/Buffer.cpp:4992
+#: src/Buffer.cpp:4993
 msgid "Can't rename emergency file!"
 msgstr "Tidak bisa merubah nama berkas darurat!"
 
-#: src/Buffer.cpp:4993
+#: src/Buffer.cpp:4994
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -34669,12 +34676,12 @@ msgstr ""
 "manual. Jika tidak, anda akan ditanya tentang hal itu lagi setiap kali anda "
 "mencoba memuat berkas ini, dan dapat menindih pekerjaan anda sendiri."
 
-#: src/Buffer.cpp:4998
+#: src/Buffer.cpp:4999
 #, fuzzy
 msgid "Emergency File Renamed"
 msgstr "Ganti nama berkas darurat"
 
-#: src/Buffer.cpp:4999
+#: src/Buffer.cpp:5000
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -34683,7 +34690,7 @@ msgstr ""
 "Berkas darurat diganti nama menjadi:\n"
 " %1$s"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5039
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -34694,19 +34701,19 @@ msgstr ""
 "\n"
 "Akan memuat backup?"
 
-#: src/Buffer.cpp:5040
+#: src/Buffer.cpp:5041
 msgid "Load backup?"
 msgstr "Memuat backup?"
 
-#: src/Buffer.cpp:5041
+#: src/Buffer.cpp:5042
 msgid "&Load backup"
 msgstr "&Muat backup"
 
-#: src/Buffer.cpp:5041
+#: src/Buffer.cpp:5042
 msgid "Load &original"
 msgstr "Muat &Aslinya"
 
-#: src/Buffer.cpp:5051
+#: src/Buffer.cpp:5052
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -34715,25 +34722,25 @@ msgstr ""
 "Berkas cadangan berhasil dimuat, tetapi berkas asli %1$s hanya bisa dibaca. "
 "Pastikan simpan dokumen dengan nama berbeda."
 
-#: src/Buffer.cpp:5443
+#: src/Buffer.cpp:5444
 msgid "Senseless!!! "
 msgstr "TidakDiijinkan!!! "
 
-#: src/Buffer.cpp:5667
+#: src/Buffer.cpp:5668
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Dokumen %1$s dimuat ulang."
 
-#: src/Buffer.cpp:5670
+#: src/Buffer.cpp:5671
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Tidak bisa memuat ulang dokumen %1$s."
 
-#: src/Buffer.cpp:5843
+#: src/Buffer.cpp:5844
 msgid "File deleted from disk"
 msgstr ""
 
-#: src/Buffer.cpp:5844
+#: src/Buffer.cpp:5845
 #, c-format
 msgid ""
 "The file\n"
@@ -34849,8 +34856,8 @@ msgstr ""
 msgid "Document class not available"
 msgstr "Dokumen class tidak tersedia"
 
-#: src/BufferParams.cpp:2153 src/BufferParams.cpp:2314
-#: src/BufferParams.cpp:2873 src/Encoding.cpp:264 src/Paragraph.cpp:3214
+#: src/BufferParams.cpp:2159 src/BufferParams.cpp:2320
+#: src/BufferParams.cpp:2879 src/Encoding.cpp:264 src/Paragraph.cpp:3214
 #: src/frontends/qt/LaTeXHighlighter.cpp:178
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
@@ -34860,8 +34867,8 @@ msgstr "Dokumen class tidak tersedia"
 msgid "LyX Warning: "
 msgstr "Peringatan LyX: "
 
-#: src/BufferParams.cpp:2154 src/BufferParams.cpp:2315
-#: src/BufferParams.cpp:2874 src/Encoding.cpp:265 src/Paragraph.cpp:3215
+#: src/BufferParams.cpp:2160 src/BufferParams.cpp:2321
+#: src/BufferParams.cpp:2880 src/Encoding.cpp:265 src/Paragraph.cpp:3215
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
@@ -34870,12 +34877,12 @@ msgstr "Peringatan LyX: "
 msgid "uncodable character"
 msgstr "karakter tidak bisa di encode"
 
-#: src/BufferParams.cpp:2167
+#: src/BufferParams.cpp:2173
 #, fuzzy
 msgid "Uncodable character in document metadata"
 msgstr "Karakter huruf nama pengarang tidak dikenal"
 
-#: src/BufferParams.cpp:2169
+#: src/BufferParams.cpp:2175
 #, fuzzy, c-format
 msgid ""
 "The metadata of your document contains glyphs that are unknown in the "
@@ -34894,11 +34901,11 @@ msgstr ""
 "Silakan pilih pengkodean dokumen yang sesuai\n"
 "(seperti utf8) atau ubah kode preamble yang diperlukan."
 
-#: src/BufferParams.cpp:2328
+#: src/BufferParams.cpp:2334
 msgid "Uncodable character in class options"
 msgstr "Karakter tidak bisa dikode ualang pada pilihan kelas"
 
-#: src/BufferParams.cpp:2330
+#: src/BufferParams.cpp:2336
 #, c-format
 msgid ""
 "The class options of your document contain glyphs that are unknown in the "
@@ -34917,7 +34924,7 @@ msgstr ""
 "Silakan pilih pengkodean dokumen yang sesuai\n"
 "(seperti utf8) atau pilih kelas yang diperlukan."
 
-#: src/BufferParams.cpp:2839
+#: src/BufferParams.cpp:2845
 #, c-format
 msgid ""
 "A layout definition sets the catcode of '@' to 12 ('other') in a context "
@@ -34925,15 +34932,15 @@ msgid ""
 "%1$sPlease fix or report!"
 msgstr ""
 
-#: src/BufferParams.cpp:2843
+#: src/BufferParams.cpp:2849
 msgid "Catcode mismatch"
 msgstr ""
 
-#: src/BufferParams.cpp:2887
+#: src/BufferParams.cpp:2893
 msgid "Uncodable character in user preamble"
 msgstr "Karakter tidak bisa dikode ualang pada reambel pengguna"
 
-#: src/BufferParams.cpp:2889
+#: src/BufferParams.cpp:2895
 #, c-format
 msgid ""
 "The user preamble of your document contains glyphs that are unknown in the "
@@ -34952,7 +34959,7 @@ msgstr ""
 "Silakan pilih pengkodean dokumen yang sesuai\n"
 "(seperti utf8) atau ubah kode preamble yang diperlukan."
 
-#: src/BufferParams.cpp:3228
+#: src/BufferParams.cpp:3234
 #, c-format
 msgid ""
 "The layout file:\n"
@@ -34967,11 +34974,11 @@ msgstr ""
 "bawaan akan digunakan. LyX tidak bisa membuat\n"
 "keluaran yang diinginkan."
 
-#: src/BufferParams.cpp:3234
+#: src/BufferParams.cpp:3240
 msgid "Document class not found"
 msgstr "Dokumen class tidak ditemukan"
 
-#: src/BufferParams.cpp:3241
+#: src/BufferParams.cpp:3247
 #, c-format
 msgid ""
 "Due to some error in it, the layout file:\n"
@@ -34986,24 +34993,24 @@ msgstr ""
 "bawaan akan digunakan. LyX tidak bisa membuat\n"
 "keluaran yang diinginkan."
 
-#: src/BufferParams.cpp:3247 src/BufferView.cpp:1551 src/BufferView.cpp:1583
+#: src/BufferParams.cpp:3253 src/BufferView.cpp:1551 src/BufferView.cpp:1583
 msgid "Could not load class"
 msgstr "Tidak bisa memuat dokumen class"
 
-#: src/BufferParams.cpp:3293
+#: src/BufferParams.cpp:3299
 msgid "Error reading internal layout information"
 msgstr "Ada kesalahan membaca informasi tataletak internal"
 
-#: src/BufferParams.cpp:3294 src/TextClass.cpp:2033 src/TextClass.cpp:2066
+#: src/BufferParams.cpp:3300 src/TextClass.cpp:2033 src/TextClass.cpp:2066
 msgid "Read Error"
 msgstr "Kesalahan membaca"
 
-#: src/BufferParams.cpp:4484
+#: src/BufferParams.cpp:4490
 #, fuzzy
 msgid "No bibliography processor found!"
 msgstr "Bibliografi belum didefinisikan!"
 
-#: src/BufferParams.cpp:4486
+#: src/BufferParams.cpp:4492
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -35012,12 +35019,12 @@ msgid ""
 "Please fix your installation!"
 msgstr ""
 
-#: src/BufferParams.cpp:4494
+#: src/BufferParams.cpp:4500
 #, fuzzy
 msgid "Requested bibliography processor not found!"
 msgstr "Entri bibliografi tidak ditemukan!"
 
-#: src/BufferParams.cpp:4496
+#: src/BufferParams.cpp:4502
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -35027,12 +35034,12 @@ msgid ""
 "It is suggested to install the missing processor."
 msgstr ""
 
-#: src/BufferParams.cpp:4527
+#: src/BufferParams.cpp:4533
 #, fuzzy
 msgid "Requested bibliography command rejected"
 msgstr "Entri bibliografi tidak ditemukan!"
 
-#: src/BufferParams.cpp:4528
+#: src/BufferParams.cpp:4534
 msgid "The bibliography processor command contains prohibited characters."
 msgstr ""
 
@@ -35052,12 +35059,12 @@ msgstr "Dokumen hanya boleh dibaca"
 msgid "Document has been modified externally"
 msgstr "Dokumen telah dimodifikasi secara eksternal"
 
-#: src/BufferView.cpp:1235 src/insets/InsetTabular.cpp:4872
+#: src/BufferView.cpp:1235 src/insets/InsetTabular.cpp:4902
 msgid "This portion of the document is deleted."
 msgstr "Bagian ini dari dokumen dihapus."
 
-#: src/BufferView.cpp:1278 src/BufferView.cpp:2677
-#: src/frontends/qt/GuiView.cpp:4795 src/frontends/qt/GuiView.cpp:4892
+#: src/BufferView.cpp:1278 src/BufferView.cpp:2685
+#: src/frontends/qt/GuiView.cpp:4833 src/frontends/qt/GuiView.cpp:4930
 msgid "Absolute filename expected."
 msgstr "Diperlukan nama berkas absolut."
 
@@ -35074,12 +35081,12 @@ msgstr "Sudah tidak ada lagi informasi Batalkan"
 msgid "No further redo information"
 msgstr "Sudah tidak ada lagi informasi Kembalikan"
 
-#: src/BufferView.cpp:1917 src/BufferView.cpp:1932 src/BufferView.cpp:1965
+#: src/BufferView.cpp:1925 src/BufferView.cpp:1940 src/BufferView.cpp:1973
 #, fuzzy
 msgid "Search string not found!"
 msgstr "Kata tidak ditemukan."
 
-#: src/BufferView.cpp:1987 src/lyxfind.cpp:372
+#: src/BufferView.cpp:1995 src/lyxfind.cpp:372
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
@@ -35087,26 +35094,26 @@ msgstr ""
 "Sudah sampai akhir ketika pencarian maju.\n"
 "Meneruskan pencarian dari depan?"
 
-#: src/BufferView.cpp:1989 src/BufferView.cpp:2000
+#: src/BufferView.cpp:1997 src/BufferView.cpp:2008
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:377
 msgid "Wrap search?"
 msgstr "Melipat pencarian?"
 
-#: src/BufferView.cpp:1990 src/BufferView.cpp:2001 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1998 src/BufferView.cpp:2009 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:324 src/lyxfind.cpp:354
 #: src/lyxfind.cpp:378
 msgid "&Yes"
 msgstr "&Ya"
 
-#: src/BufferView.cpp:1990 src/BufferView.cpp:2001 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1998 src/BufferView.cpp:2009 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:324 src/lyxfind.cpp:354
 #: src/lyxfind.cpp:378
 msgid "&No"
 msgstr "Tidak"
 
-#: src/BufferView.cpp:1998 src/lyxfind.cpp:375
+#: src/BufferView.cpp:2006 src/lyxfind.cpp:375
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
@@ -35114,99 +35121,99 @@ msgstr ""
 "Sudah sampai ke awal ketika pencarian mundur.\n"
 "Meneruskan dari bagian akhir?"
 
-#: src/BufferView.cpp:2107
+#: src/BufferView.cpp:2115
 msgid "Mark off"
 msgstr "Tanda hilang"
 
-#: src/BufferView.cpp:2113
+#: src/BufferView.cpp:2121
 msgid "Mark on"
 msgstr "Tanda on"
 
-#: src/BufferView.cpp:2120
+#: src/BufferView.cpp:2128
 msgid "Mark removed"
 msgstr "Tanda dihilangkan"
 
-#: src/BufferView.cpp:2123
+#: src/BufferView.cpp:2131
 msgid "Mark set"
 msgstr "Beri Tanda"
 
-#: src/BufferView.cpp:2226
+#: src/BufferView.cpp:2234
 msgid "Statistics for the selection:"
 msgstr "Data statistik pilihan:"
 
-#: src/BufferView.cpp:2228
+#: src/BufferView.cpp:2236
 msgid "Statistics for the document:"
 msgstr "Data statistik dokumen:"
 
-#: src/BufferView.cpp:2231
+#: src/BufferView.cpp:2239
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d kata"
 
-#: src/BufferView.cpp:2233
+#: src/BufferView.cpp:2241
 msgid "One word"
 msgstr "Satu kata"
 
-#: src/BufferView.cpp:2236
+#: src/BufferView.cpp:2244
 #, fuzzy, c-format
 msgid "%1$d characters"
 msgstr "Karakter tidak bisa di sandikan"
 
-#: src/BufferView.cpp:2238
+#: src/BufferView.cpp:2246
 #, fuzzy
 msgid "One character"
 msgstr "karakter tidak bisa di encode"
 
-#: src/BufferView.cpp:2241
+#: src/BufferView.cpp:2249
 #, fuzzy, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d karakter (termasuk spasi)"
 
-#: src/BufferView.cpp:2243
+#: src/BufferView.cpp:2251
 #, fuzzy
 msgid "One character (no blanks)"
 msgstr "Satu karakter (termasuk spasi)"
 
-#: src/BufferView.cpp:2245
+#: src/BufferView.cpp:2253
 msgid "Statistics"
 msgstr "Statistik"
 
-#: src/BufferView.cpp:2513
+#: src/BufferView.cpp:2521
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr "`inset-forall' dihentikan karena jumlah aksi lebih besar dari %1$d"
 
-#: src/BufferView.cpp:2515
+#: src/BufferView.cpp:2523
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr "Terapkan sisipan \"%1$s\" ke %2$d"
 
-#: src/BufferView.cpp:2523
+#: src/BufferView.cpp:2531
 msgid "Branch name"
 msgstr "Cabang"
 
-#: src/BufferView.cpp:2530 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2538 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr "Nama cabang sudah ada"
 
-#: src/BufferView.cpp:3500
+#: src/BufferView.cpp:3509
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Memasukkan dokumen %1$s..."
 
-#: src/BufferView.cpp:3517
+#: src/BufferView.cpp:3526
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Dokumen %1$s dimasukkan."
 
-#: src/BufferView.cpp:3519
+#: src/BufferView.cpp:3528
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "Tidak dapat memasukkan dokumen %1$s"
 
-#: src/BufferView.cpp:4043
+#: src/BufferView.cpp:4052
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -35217,11 +35224,11 @@ msgstr ""
 "%1$s\n"
 "karena kesalahan: %2$s"
 
-#: src/BufferView.cpp:4045
+#: src/BufferView.cpp:4054
 msgid "Could not read file"
 msgstr "Tidak dapat membaca berkas"
 
-#: src/BufferView.cpp:4052
+#: src/BufferView.cpp:4061
 #, c-format
 msgid ""
 "%1$s\n"
@@ -35230,17 +35237,17 @@ msgstr ""
 "%1$s\n"
 "tidak bisa dibaca."
 
-#: src/BufferView.cpp:4053 src/frontends/qt/qt_helpers.cpp:324
+#: src/BufferView.cpp:4062 src/frontends/qt/qt_helpers.cpp:324
 #: src/frontends/qt/qt_helpers.cpp:331 src/frontends/qt/qt_helpers.cpp:397
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "Tidak bisa membuka berkas"
 
-#: src/BufferView.cpp:4060
+#: src/BufferView.cpp:4069
 msgid "Reading not UTF-8 encoded file"
 msgstr "Membaca berkas not UTF-8 encoded"
 
-#: src/BufferView.cpp:4061
+#: src/BufferView.cpp:4070
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -35857,7 +35864,7 @@ msgstr ""
 "<p>Apakah anda ingin menjalankan konverter ini?</p><p><b>Hanya jalankan jika "
 "anda mempercayai asal/pengirim dokumen LyX!</b></p>"
 
-#: src/Converter.cpp:384 src/LaTeX.cpp:960 src/LaTeX.cpp:966
+#: src/Converter.cpp:384 src/LaTeX.cpp:967 src/LaTeX.cpp:973
 msgid "Do &not allow"
 msgstr "Tid&ak diijinkan"
 
@@ -35865,7 +35872,7 @@ msgstr "Tid&ak diijinkan"
 msgid "Do &not run"
 msgstr "Jangan &jalankan"
 
-#: src/Converter.cpp:385 src/LaTeX.cpp:960 src/LaTeX.cpp:966
+#: src/Converter.cpp:385 src/LaTeX.cpp:967 src/LaTeX.cpp:973
 msgid "A&llow"
 msgstr "I&jinkan"
 
@@ -35873,7 +35880,7 @@ msgstr "I&jinkan"
 msgid "&Run"
 msgstr "&Jalankan"
 
-#: src/Converter.cpp:387 src/LaTeX.cpp:967
+#: src/Converter.cpp:387 src/LaTeX.cpp:974
 msgid "&Always allow for this document"
 msgstr "&Selalu mengijikan untuk dokumen ini"
 
@@ -36158,7 +36165,7 @@ msgstr "Tetap gunakan berkas"
 msgid "Overwrite &all"
 msgstr "Tindih &Semua"
 
-#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:831
+#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:867
 msgid "&Cancel export"
 msgstr "Tunda &Ekspor"
 
@@ -36277,7 +36284,7 @@ msgstr "Huruf Besar %1$s, "
 msgid "Cannot view file"
 msgstr "Tidak bisa menampilkan berkas"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4427
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4465
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "Berkas tidak ada: %1$s"
@@ -36375,37 +36382,37 @@ msgstr "Menunggu menjalankan LaTeX nomor  %1$d"
 msgid "Running Bibliography Processor."
 msgstr "Menjalankan pemroses indeks."
 
-#: src/LaTeX.cpp:433
+#: src/LaTeX.cpp:440
 #, fuzzy
 msgid "Re-Running Bibliography Processor."
 msgstr "Menjalankan pemroses indeks."
 
-#: src/LaTeX.cpp:475 src/LaTeX.cpp:507
+#: src/LaTeX.cpp:482 src/LaTeX.cpp:514
 msgid "Running Index Processor."
 msgstr "Menjalankan pemroses indeks."
 
-#: src/LaTeX.cpp:484 src/LaTeX.cpp:516
+#: src/LaTeX.cpp:491 src/LaTeX.cpp:523
 #, fuzzy
 msgid "Index Processor Error"
 msgstr "Menjalankan pemroses indeks."
 
-#: src/LaTeX.cpp:485 src/LaTeX.cpp:517
+#: src/LaTeX.cpp:492 src/LaTeX.cpp:524
 msgid ""
 "The index processor did not run successfully. Please check the output of "
 "View > Messages Pane!"
 msgstr ""
 
-#: src/LaTeX.cpp:692
+#: src/LaTeX.cpp:699
 #, fuzzy
 msgid "Running Nomenclature Processor."
 msgstr "Menjalankan pemroses indeks."
 
-#: src/LaTeX.cpp:943
+#: src/LaTeX.cpp:950
 #, fuzzy
 msgid "A bibliography or index processor requires your authorization"
 msgstr "Konverter eksternal memerlukan otorisasi anda"
 
-#: src/LaTeX.cpp:945
+#: src/LaTeX.cpp:952
 #, fuzzy, c-format
 msgid ""
 "<p>The following bibliography or index processor has been requested to run "
@@ -36419,7 +36426,7 @@ msgstr ""
 "Anda, termasuk yang membahayakan, jika diinstruksikan untuk melakukannya "
 "dalam dokumen LyX yang dapat merusakkan.</p>"
 
-#: src/LaTeX.cpp:952
+#: src/LaTeX.cpp:959
 #, fuzzy
 msgid ""
 "<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
@@ -36429,23 +36436,23 @@ msgstr ""
 "eksternal?</p><p><b>Ijinkan program itu hanya jika anda mempercayai asal/"
 "pengirim dokumen LyX!</b></p>"
 
-#: src/LaTeX.cpp:1355
+#: src/LaTeX.cpp:1377
 msgid "(NOTE: The erroneous command is in the preamble)"
 msgstr "(CATATAN: Perintah salah dijumpai di preambel)"
 
-#: src/LaTeX.cpp:1851 src/LaTeX.cpp:1857 src/LaTeX.cpp:1866
+#: src/LaTeX.cpp:1873 src/LaTeX.cpp:1879 src/LaTeX.cpp:1888
 msgid "BibTeX error: "
 msgstr "Kesalahan BibTeX: "
 
-#: src/LaTeX.cpp:1873
+#: src/LaTeX.cpp:1895
 msgid "Biber error: "
 msgstr "Kesalahan Biber: "
 
-#: src/LaTeX.cpp:1902
+#: src/LaTeX.cpp:1924
 msgid "Makeindex error: "
 msgstr "Kesalahan Makeindex: "
 
-#: src/LaTeX.cpp:1911
+#: src/LaTeX.cpp:1933
 msgid "Xindy error: "
 msgstr "Kesalahan Xindy: "
 
@@ -37404,7 +37411,7 @@ msgstr "LyX KV: Catatan Pesan"
 msgid "(no log message)"
 msgstr "(tidak ada catatan log)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4290
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4328
 msgid "LyX VC: Log Message"
 msgstr "LyX KV: Catatan Pesan"
 
@@ -37425,7 +37432,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "Memanggil versi yang disimpan dari dokumen?"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4941
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4979
 msgid "&Revert"
 msgstr "&Kembalikan"
 
@@ -37541,84 +37548,84 @@ msgstr ", Kar: 0x"
 msgid ", Boundary: "
 msgstr ", Batas: "
 
-#: src/Text.cpp:2854
+#: src/Text.cpp:2859
 msgid "No font change defined."
 msgstr "Tidak ada huruf yang didefinisikan."
 
-#: src/Text.cpp:3531
+#: src/Text.cpp:3545
 msgid "Math editor mode"
 msgstr "Penyuntingan mode matematika"
 
-#: src/Text.cpp:3533
+#: src/Text.cpp:3547
 msgid "No valid math formula"
 msgstr "Rumus matematika tidak valid"
 
-#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1355
+#: src/Text.cpp:3555 src/mathed/InsetMathNest.cpp:1355
 msgid "Already in regular expression mode"
 msgstr "Sudah berada di mode ekspresi reguler"
 
-#: src/Text.cpp:3554
+#: src/Text.cpp:3568
 msgid "Regexp editor mode"
 msgstr "Mode penyunting Regexp"
 
-#: src/Text.cpp:3968
+#: src/Text.cpp:3995
 msgid "Action flattens document structure"
 msgstr ""
 
-#: src/Text.cpp:3969
+#: src/Text.cpp:3996
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
 "heading level. Continue still?"
 msgstr ""
 
-#: src/Text.cpp:3974
+#: src/Text.cpp:4001
 msgid "&Yes, continue nonetheless"
 msgstr ""
 
-#: src/Text.cpp:3975
+#: src/Text.cpp:4002
 msgid "&No, quit operation"
 msgstr ""
 
-#: src/Text.cpp:5035
+#: src/Text.cpp:5062
 msgid "Layout "
 msgstr "Tataletak "
 
-#: src/Text.cpp:5036 src/Text.cpp:5597
+#: src/Text.cpp:5063 src/Text.cpp:5622
 msgid " not known"
 msgstr " tidak dikenal"
 
-#: src/Text.cpp:5596
+#: src/Text.cpp:5621
 msgid "Table Style "
 msgstr "Corak Tabel "
 
-#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1941
+#: src/Text.cpp:5831 src/frontends/qt/GuiApplication.cpp:1941
 msgid "Missing argument"
 msgstr "Argumen tidak lengkap"
 
-#: src/Text.cpp:5973
+#: src/Text.cpp:5998
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr "Argumen tidak valid (angka melebihi ukuran tumpukan)!"
 
-#: src/Text.cpp:5977
+#: src/Text.cpp:6002
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr "Argumen tidak valid (harus angka non-negatif)!"
 
-#: src/Text.cpp:5982 src/Text.cpp:5996
+#: src/Text.cpp:6007 src/Text.cpp:6021
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr "Properti teks diterapkan: %1$s"
 
-#: src/Text.cpp:5998
+#: src/Text.cpp:6023
 #, fuzzy
 msgid "Invalid argument of textstyle-update"
 msgstr "Argumen tidak valid dari master-buffer-forall"
 
-#: src/Text.cpp:6155
+#: src/Text.cpp:6180
 msgid "Path to thesaurus directory not set!"
 msgstr "Jalur ke lokasi thesaurus belum diatur!"
 
-#: src/Text.cpp:6156
+#: src/Text.cpp:6181
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -37631,7 +37638,7 @@ msgstr ""
 "petunjuk pengaturan\n"
 "."
 
-#: src/Text.cpp:6282 src/Text.cpp:6293
+#: src/Text.cpp:6307 src/Text.cpp:6318
 msgid "Paragraph layout set"
 msgstr "Pengaturan tataletak paragraf"
 
@@ -37843,7 +37850,7 @@ msgstr "Mungkin paket RCS belum dipasang di sistem anda?"
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4206 src/frontends/qt/GuiView.cpp:4249
+#: src/frontends/qt/GuiView.cpp:4244 src/frontends/qt/GuiView.cpp:4287
 msgid "Revision control error."
 msgstr "Kesalahan Kontrol Revisi."
 
@@ -38065,7 +38072,7 @@ msgstr ""
 "Apakah anda melupakan perubahan dan memanggil versi yang tersimpan dalam "
 "disk?"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4932
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4970
 msgid "Reload saved document?"
 msgstr "Muat ulang dokumen yang disimpan?"
 
@@ -38457,7 +38464,7 @@ msgstr "Perintah dibekukan"
 msgid "Bad debug value `%1$s'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2575
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2612
 msgid "Command not allowed without a buffer open"
 msgstr "Perintah tidak diijinkan tanpa salah satu simpanan dibuka"
 
@@ -38750,9 +38757,9 @@ msgstr "semua satuan referensi"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3014 src/frontends/qt/GuiView.cpp:3078
-#: src/frontends/qt/GuiView.cpp:3236 src/frontends/qt/GuiView.cpp:3370
-#: src/frontends/qt/GuiView.cpp:3490 src/frontends/qt/GuiView.cpp:3610
+#: src/frontends/qt/GuiView.cpp:3051 src/frontends/qt/GuiView.cpp:3115
+#: src/frontends/qt/GuiView.cpp:3274 src/frontends/qt/GuiView.cpp:3408
+#: src/frontends/qt/GuiView.cpp:3528 src/frontends/qt/GuiView.cpp:3648
 msgid "D&ocuments"
 msgstr "D&okumen"
 
@@ -38919,7 +38926,7 @@ msgstr "Dihapus pada %1"
 #: src/frontends/qt/GuiCharacter.cpp:44 src/frontends/qt/GuiCharacter.cpp:57
 #: src/frontends/qt/GuiCharacter.cpp:78 src/frontends/qt/GuiCharacter.cpp:91
 #: src/frontends/qt/GuiCharacter.cpp:103 src/frontends/qt/GuiCharacter.cpp:114
-#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1270
+#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1307
 msgid "No change"
 msgstr "Tidak berubah"
 
@@ -39115,10 +39122,10 @@ msgid "Choose a filename to save the pasted graphic as"
 msgstr ""
 "Pilih nama berkas untuk menyimpan gambar yang ditempel dengan nama lain"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3096
-#: src/frontends/qt/GuiView.cpp:3255 src/frontends/qt/GuiView.cpp:3271
-#: src/frontends/qt/GuiView.cpp:3283 src/frontends/qt/GuiView.cpp:3300
-#: src/frontends/qt/GuiView.cpp:3385 src/frontends/qt/GuiView.cpp:4904
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3309
+#: src/frontends/qt/GuiView.cpp:3321 src/frontends/qt/GuiView.cpp:3338
+#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:4942
 msgid "Canceled."
 msgstr "Dibatalkan."
 
@@ -39148,8 +39155,8 @@ msgid "Select document"
 msgstr "Pilih dokumen"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3018 src/frontends/qt/GuiView.cpp:3082
-#: src/frontends/qt/GuiView.cpp:3374 src/frontends/qt/GuiView.cpp:3500
+#: src/frontends/qt/GuiView.cpp:3055 src/frontends/qt/GuiView.cpp:3119
+#: src/frontends/qt/GuiView.cpp:3412 src/frontends/qt/GuiView.cpp:3538
 msgid "LyX Documents (*.lyx)"
 msgstr "Dokumen LyX (*.lyx)"
 
@@ -40725,17 +40732,17 @@ msgstr ""
 msgid "Select example file"
 msgstr "Pilih berkas contoh"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3079
-#: src/frontends/qt/GuiView.cpp:3237 src/frontends/qt/GuiView.cpp:3371
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3116
+#: src/frontends/qt/GuiView.cpp:3275 src/frontends/qt/GuiView.cpp:3409
 msgid "&Examples"
 msgstr "Contoh-contoh"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3013
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3050
 msgid "Select template file"
 msgstr "Pilih berkas templet"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3015
-#: src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3052
+#: src/frontends/qt/GuiView.cpp:3529
 msgid "&Templates"
 msgstr "Te&mplet"
 
@@ -40858,7 +40865,7 @@ msgstr ""
 " Biasanya, anda tidak perlu mengatur, karena label terlebar sudah dipakai "
 "untuk tiap-tiap butir dalam lingkungan Daftar."
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3768
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3806
 msgid "&Close"
 msgstr "T&utup"
 
@@ -41925,7 +41932,7 @@ msgstr "tidak bisa dipindah"
 msgid "Vertical Space Settings"
 msgstr "Spasi Vertikal"
 
-#: src/frontends/qt/GuiView.cpp:162
+#: src/frontends/qt/GuiView.cpp:163
 msgid ""
 "The Document\n"
 "Processor[[welcome banner]]"
@@ -41933,38 +41940,38 @@ msgstr ""
 "Dokumen\n"
 "Prosesor[[baner selamat datang]]"
 
-#: src/frontends/qt/GuiView.cpp:163
+#: src/frontends/qt/GuiView.cpp:164
 #, fuzzy
 msgid ""
 "1.0[[translating this to different value scales the welcome banner text size "
 "for your language]]"
 msgstr "1.0[[mungkin mengatur skala ukuran teks banner selamat datang]]"
 
-#: src/frontends/qt/GuiView.cpp:166
+#: src/frontends/qt/GuiView.cpp:167
 msgid "version "
 msgstr "versi Indonesia "
 
-#: src/frontends/qt/GuiView.cpp:166
+#: src/frontends/qt/GuiView.cpp:167
 msgid "unknown version"
 msgstr "versi tak dikenal"
 
-#: src/frontends/qt/GuiView.cpp:646
+#: src/frontends/qt/GuiView.cpp:682
 msgid "Click here to stop export/output process"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:685
+#: src/frontends/qt/GuiView.cpp:721
 msgid "Workarea zoom level. Drag, use Ctrl-+/- or Shift-Mousewheel to adjust."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:737 src/frontends/qt/GuiView.cpp:845
-#: src/frontends/qt/GuiView.cpp:1032 src/frontends/qt/Menus.cpp:1936
-#: src/frontends/qt/Menus.cpp:1940 src/frontends/qt/Menus.cpp:1944
-#: src/frontends/qt/Menus.cpp:1948 src/frontends/qt/Menus.cpp:1952
-#: src/frontends/qt/Menus.cpp:1956
+#: src/frontends/qt/GuiView.cpp:773 src/frontends/qt/GuiView.cpp:881
+#: src/frontends/qt/GuiView.cpp:1069 src/frontends/qt/Menus.cpp:1942
+#: src/frontends/qt/Menus.cpp:1946 src/frontends/qt/Menus.cpp:1950
+#: src/frontends/qt/Menus.cpp:1954 src/frontends/qt/Menus.cpp:1958
+#: src/frontends/qt/Menus.cpp:1962
 msgid "[[ZOOM]]%1$d%"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:753
+#: src/frontends/qt/GuiView.cpp:789
 msgid ""
 "WARNING: LaTeX is allowed to execute external commands for this document. "
 "Right click to change."
@@ -41972,165 +41979,165 @@ msgstr ""
 "PERINGATAN: LaTeX diperbolehkan menjalankan perintah eksternal untuk dokumen "
 "ini. Klik kanan untuk mengubah."
 
-#: src/frontends/qt/GuiView.cpp:827
+#: src/frontends/qt/GuiView.cpp:863
 msgid "Cancel Export?"
 msgstr "Tunda Ekspor?"
 
-#: src/frontends/qt/GuiView.cpp:828
+#: src/frontends/qt/GuiView.cpp:864
 msgid "Do you want to cancel the background export process?"
 msgstr "Apakah anda ingin membatalkan proses ekspor di latar?"
 
-#: src/frontends/qt/GuiView.cpp:831
+#: src/frontends/qt/GuiView.cpp:867
 msgid "Co&ntinue"
 msgstr "Lan&jutkan"
 
-#: src/frontends/qt/GuiView.cpp:920
+#: src/frontends/qt/GuiView.cpp:956
 #, c-format
 msgid "Successful export to format: %1$s"
 msgstr "Berhasil ekspor ke format: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:929
+#: src/frontends/qt/GuiView.cpp:965
 #, c-format
 msgid "Error while exporting format: %1$s"
 msgstr "Kesalahan ketika ekspor ke format: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:932
+#: src/frontends/qt/GuiView.cpp:968
 #, c-format
 msgid "Successful preview of format: %1$s"
 msgstr "Sukses menampilkan format: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:935
+#: src/frontends/qt/GuiView.cpp:971
 #, c-format
 msgid "Error while previewing format: %1$s"
 msgstr "Ada kesalahan ketika menampilkan format: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:938
+#: src/frontends/qt/GuiView.cpp:974
 #, c-format
 msgid "Conversion cancelled while previewing format: %1$s"
 msgstr "Konversi dibatalkan ketika menampilkan format: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:1272
+#: src/frontends/qt/GuiView.cpp:1309
 #, fuzzy
 msgid "None[[color]]"
 msgstr "Tidak berwarna"
 
-#: src/frontends/qt/GuiView.cpp:1273
+#: src/frontends/qt/GuiView.cpp:1310
 msgid "(Without)[[color]]"
 msgstr "(Tanpa)[[warna]]"
 
-#: src/frontends/qt/GuiView.cpp:1421
+#: src/frontends/qt/GuiView.cpp:1458
 msgid "Exit LyX"
 msgstr "Keluar LyX"
 
-#: src/frontends/qt/GuiView.cpp:1422
+#: src/frontends/qt/GuiView.cpp:1459
 msgid "LyX could not be closed because documents are being processed by LyX."
 msgstr ""
 "LyX tidak bisa ditutup karena ada dokumen yang sedang diproses oleh LyX."
 
-#: src/frontends/qt/GuiView.cpp:1603
+#: src/frontends/qt/GuiView.cpp:1640
 #, fuzzy, c-format
 msgid "%1$d Word"
 msgstr "%1$d kata"
 
-#: src/frontends/qt/GuiView.cpp:1605
+#: src/frontends/qt/GuiView.cpp:1642
 #, fuzzy, c-format
 msgid "%1$d Words"
 msgstr "%1$d kata"
 
-#: src/frontends/qt/GuiView.cpp:1611
+#: src/frontends/qt/GuiView.cpp:1648
 #, fuzzy, c-format
 msgid "%1$d Character"
 msgstr "Karakter: "
 
-#: src/frontends/qt/GuiView.cpp:1613
+#: src/frontends/qt/GuiView.cpp:1650
 #, fuzzy, c-format
 msgid "%1$d Characters"
 msgstr "Atur Karakter"
 
-#: src/frontends/qt/GuiView.cpp:1618
+#: src/frontends/qt/GuiView.cpp:1655
 #, fuzzy, c-format
 msgid "%1$d Character (no Blanks)"
 msgstr "%1$d karakter (termasuk spasi)"
 
-#: src/frontends/qt/GuiView.cpp:1620
+#: src/frontends/qt/GuiView.cpp:1657
 #, fuzzy, c-format
 msgid "%1$d Characters (no Blanks)"
 msgstr "%1$d karakter (termasuk spasi)"
 
-#: src/frontends/qt/GuiView.cpp:1624
+#: src/frontends/qt/GuiView.cpp:1661
 msgid ", [[stats separator]]"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:1643
+#: src/frontends/qt/GuiView.cpp:1680
 #, c-format
 msgid "%1$s (modified externally)"
 msgstr "%1$s (dimodifikasi eksternal)"
 
-#: src/frontends/qt/GuiView.cpp:1773
+#: src/frontends/qt/GuiView.cpp:1810
 msgid "Welcome to LyX!"
 msgstr "Selamat Datang di LyX!"
 
-#: src/frontends/qt/GuiView.cpp:2422
+#: src/frontends/qt/GuiView.cpp:2459
 msgid "Automatic save done."
 msgstr "Simpan Otomatis selesai."
 
-#: src/frontends/qt/GuiView.cpp:2423
+#: src/frontends/qt/GuiView.cpp:2460
 msgid "Automatic save failed!"
 msgstr "Simpan otomatis gagal !"
 
-#: src/frontends/qt/GuiView.cpp:2503
+#: src/frontends/qt/GuiView.cpp:2540
 msgid "Command not allowed without any document open"
 msgstr "Perintah tidak diijinkan tanpa salah satu dokumen dibuka"
 
-#: src/frontends/qt/GuiView.cpp:2581
+#: src/frontends/qt/GuiView.cpp:2618
 msgid "Invalid argument of master-buffer-forall"
 msgstr "Argumen tidak valid dari master-buffer-forall"
 
-#: src/frontends/qt/GuiView.cpp:2712
+#: src/frontends/qt/GuiView.cpp:2749
 msgid "Function toolbar-set requires two arguments!"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2719
+#: src/frontends/qt/GuiView.cpp:2756
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2735 src/frontends/qt/GuiView.cpp:2748
-#: src/frontends/qt/GuiView.cpp:2765
+#: src/frontends/qt/GuiView.cpp:2772 src/frontends/qt/GuiView.cpp:2785
+#: src/frontends/qt/GuiView.cpp:2802
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "Kotak bantuan tidak dikenal \"%1$s\""
 
-#: src/frontends/qt/GuiView.cpp:2907
+#: src/frontends/qt/GuiView.cpp:2944
 msgid "Zoom level cannot be less than %1$d%."
 msgstr "Tingkat pembesaran tidak boleh kurang dari %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:2912
+#: src/frontends/qt/GuiView.cpp:2949
 #, fuzzy
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "Tingkat pembesaran tidak boleh kurang dari %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:3042
+#: src/frontends/qt/GuiView.cpp:3079
 msgid "Document not loaded."
 msgstr "Dokumen belum dimuat."
 
-#: src/frontends/qt/GuiView.cpp:3077
+#: src/frontends/qt/GuiView.cpp:3114
 #, fuzzy
 msgid "Select documents to open"
 msgstr "Pilih dokumen yang akan dibuka"
 
-#: src/frontends/qt/GuiView.cpp:3083
+#: src/frontends/qt/GuiView.cpp:3120
 #, fuzzy
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "Dokumen LyX (*.lyx)"
 
-#: src/frontends/qt/GuiView.cpp:3084 src/frontends/qt/GuiView.cpp:4901
+#: src/frontends/qt/GuiView.cpp:3121 src/frontends/qt/GuiView.cpp:4939
 #: src/frontends/qt/qt_helpers.cpp:691
 #, fuzzy
 msgid "All Files"
 msgstr "Semua Berkas "
 
-#: src/frontends/qt/GuiView.cpp:3115
+#: src/frontends/qt/GuiView.cpp:3152
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -42141,7 +42148,7 @@ msgstr ""
 "%1$s\n"
 "tidak ada."
 
-#: src/frontends/qt/GuiView.cpp:3127
+#: src/frontends/qt/GuiView.cpp:3164
 #, c-format
 msgid ""
 "File\n"
@@ -42149,50 +42156,50 @@ msgid ""
 "does not exist. Create empty file?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3131
+#: src/frontends/qt/GuiView.cpp:3168
 #, fuzzy
 msgid "File does not exist"
 msgstr "Berkas tidak ada: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3170
 #, fuzzy
 msgid "Create &File"
 msgstr "Berkas Rusak"
 
-#: src/frontends/qt/GuiView.cpp:3145
+#: src/frontends/qt/GuiView.cpp:3182
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "Sedang membuka dokumen %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3150
+#: src/frontends/qt/GuiView.cpp:3187
 #, c-format
 msgid "Document %1$s opened."
 msgstr "Dokumen %1$s sudah dibuka."
 
-#: src/frontends/qt/GuiView.cpp:3153
+#: src/frontends/qt/GuiView.cpp:3190
 msgid "Version control detected."
 msgstr "Kontrol versi terdeteksi."
 
-#: src/frontends/qt/GuiView.cpp:3155
+#: src/frontends/qt/GuiView.cpp:3192
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "Tidak bisa membuka dokumen %1$s"
 
-#: src/frontends/qt/GuiView.cpp:3184
+#: src/frontends/qt/GuiView.cpp:3221
 msgid "Couldn't import file"
 msgstr "Berkas tidak bisa di impor"
 
-#: src/frontends/qt/GuiView.cpp:3185
+#: src/frontends/qt/GuiView.cpp:3222
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "Tidak ada informasi untuk mengimpor format %1$s."
 
-#: src/frontends/qt/GuiView.cpp:3232
+#: src/frontends/qt/GuiView.cpp:3270
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "Pilih berkas %1$s yang di impor"
 
-#: src/frontends/qt/GuiView.cpp:3267
+#: src/frontends/qt/GuiView.cpp:3305
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
@@ -42201,8 +42208,8 @@ msgstr ""
 "Nama berkas '%1$s' tidak valid!\n"
 "Impor dibatalkan."
 
-#: src/frontends/qt/GuiView.cpp:3294 src/frontends/qt/GuiView.cpp:3559
-#: src/frontends/qt/GuiView.cpp:3664
+#: src/frontends/qt/GuiView.cpp:3332 src/frontends/qt/GuiView.cpp:3597
+#: src/frontends/qt/GuiView.cpp:3702
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -42213,33 +42220,33 @@ msgstr ""
 "\n"
 "Apakah dokumen yang ada akan ditindih?"
 
-#: src/frontends/qt/GuiView.cpp:3296 src/frontends/qt/GuiView.cpp:3563
-#: src/frontends/qt/GuiView.cpp:3668
+#: src/frontends/qt/GuiView.cpp:3334 src/frontends/qt/GuiView.cpp:3601
+#: src/frontends/qt/GuiView.cpp:3706
 msgid "Overwrite document?"
 msgstr "Dokumen akan ditindih?"
 
-#: src/frontends/qt/GuiView.cpp:3305
+#: src/frontends/qt/GuiView.cpp:3343
 #, c-format
 msgid "Importing %1$s..."
 msgstr "Sedang mengImpor %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3308
+#: src/frontends/qt/GuiView.cpp:3346
 msgid "imported."
 msgstr "selesai mengimpor."
 
-#: src/frontends/qt/GuiView.cpp:3310
+#: src/frontends/qt/GuiView.cpp:3348
 msgid "file not imported!"
 msgstr "berkas tidak diimpor!"
 
-#: src/frontends/qt/GuiView.cpp:3336
+#: src/frontends/qt/GuiView.cpp:3374
 msgid "newfile"
 msgstr "dokumen baru"
 
-#: src/frontends/qt/GuiView.cpp:3369
+#: src/frontends/qt/GuiView.cpp:3407
 msgid "Select LyX document to insert"
 msgstr "Pilih dokumen LyX yang akan disisipkan"
 
-#: src/frontends/qt/GuiView.cpp:3416
+#: src/frontends/qt/GuiView.cpp:3454
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -42252,23 +42259,23 @@ msgstr ""
 "Subdirektori ini belum ada.\n"
 "Apakah anda ingin membuat?"
 
-#: src/frontends/qt/GuiView.cpp:3421
+#: src/frontends/qt/GuiView.cpp:3459
 msgid "Create Language Directory?"
 msgstr "Membuat Direktori Bahasa?"
 
-#: src/frontends/qt/GuiView.cpp:3422 src/frontends/qt/GuiView.cpp:3453
+#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
 msgid "&Yes, Create"
 msgstr "&Ya, Buat"
 
-#: src/frontends/qt/GuiView.cpp:3422 src/frontends/qt/GuiView.cpp:3453
+#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
 msgid "&No, Save Template in Parent Directory"
 msgstr "&Tidak, Simpan Templet di Direktori Induk"
 
-#: src/frontends/qt/GuiView.cpp:3425 src/frontends/qt/GuiView.cpp:3456
+#: src/frontends/qt/GuiView.cpp:3463 src/frontends/qt/GuiView.cpp:3494
 msgid "Subdirectory creation failed!"
 msgstr "Pembuatan subdirektori gagal!"
 
-#: src/frontends/qt/GuiView.cpp:3426 src/frontends/qt/GuiView.cpp:3457
+#: src/frontends/qt/GuiView.cpp:3464 src/frontends/qt/GuiView.cpp:3495
 msgid ""
 "Could not create subdirectory.\n"
 "The template will be saved in the parent directory."
@@ -42276,7 +42283,7 @@ msgstr ""
 "Tidak bisa membuat subdirektori.\n"
 "Templet akan disimpan di direktori induk."
 
-#: src/frontends/qt/GuiView.cpp:3447
+#: src/frontends/qt/GuiView.cpp:3485
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -42289,19 +42296,19 @@ msgstr ""
 "Subdirektori ini belum ada.\n"
 "Apakah anda ingin membuat?"
 
-#: src/frontends/qt/GuiView.cpp:3452
+#: src/frontends/qt/GuiView.cpp:3490
 msgid "Create Category Directory?"
 msgstr "Membuat Direktori Katagoti?"
 
-#: src/frontends/qt/GuiView.cpp:3487
+#: src/frontends/qt/GuiView.cpp:3525
 msgid "Choose a filename to save template as"
 msgstr "Pilih nama berkas templet yang akan disimpan"
 
-#: src/frontends/qt/GuiView.cpp:3488
+#: src/frontends/qt/GuiView.cpp:3526
 msgid "Choose a filename to save document as"
 msgstr "Pilih lokasi penyimpanan dan tuliskan nama berkas"
 
-#: src/frontends/qt/GuiView.cpp:3522
+#: src/frontends/qt/GuiView.cpp:3560
 #, c-format
 msgid ""
 "The file\n"
@@ -42316,17 +42323,17 @@ msgstr ""
 "Anda perlu menutup jika tidak ingin menindihnya.\n"
 "Apakah anda akan memilih berkas baru?"
 
-#: src/frontends/qt/GuiView.cpp:3526
+#: src/frontends/qt/GuiView.cpp:3564
 msgid "Chosen File Already Open"
 msgstr "Berkas Yang Dipilih Sudah Dibuka"
 
-#: src/frontends/qt/GuiView.cpp:3527 src/frontends/qt/GuiView.cpp:3549
-#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3669
-#: src/frontends/qt/GuiView.cpp:3713
+#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3587
+#: src/frontends/qt/GuiView.cpp:3603 src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiView.cpp:3751
 msgid "&Rename"
 msgstr "&Ganti nama"
 
-#: src/frontends/qt/GuiView.cpp:3542
+#: src/frontends/qt/GuiView.cpp:3580
 #, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -42337,27 +42344,27 @@ msgstr ""
 "\n"
 "Apakah ingin memilih dokumen baru?"
 
-#: src/frontends/qt/GuiView.cpp:3547
+#: src/frontends/qt/GuiView.cpp:3585
 msgid "Rename document?"
 msgstr "Mengganti nama dokumen?"
 
-#: src/frontends/qt/GuiView.cpp:3547
+#: src/frontends/qt/GuiView.cpp:3585
 msgid "Copy document?"
 msgstr "Salin dokumen?"
 
-#: src/frontends/qt/GuiView.cpp:3549
+#: src/frontends/qt/GuiView.cpp:3587
 msgid "&Copy"
 msgstr "Sali&n"
 
-#: src/frontends/qt/GuiView.cpp:3609
+#: src/frontends/qt/GuiView.cpp:3647
 msgid "Choose a filename to export the document as"
 msgstr "Pilih nama berkas dokumen yang diekspor"
 
-#: src/frontends/qt/GuiView.cpp:3613
+#: src/frontends/qt/GuiView.cpp:3651
 msgid "Guess from extension (*.*)"
 msgstr "Terka dari ekstensi (*.*)"
 
-#: src/frontends/qt/GuiView.cpp:3709
+#: src/frontends/qt/GuiView.cpp:3747
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -42368,15 +42375,15 @@ msgstr ""
 "\n"
 "Apakah dokumen akan diberi nama lain kemudian dicoba lagi?"
 
-#: src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3750
 msgid "Rename and save?"
 msgstr "Ganti nama dan disimpan?"
 
-#: src/frontends/qt/GuiView.cpp:3713
+#: src/frontends/qt/GuiView.cpp:3751
 msgid "&Retry"
 msgstr "&Coba Lagi"
 
-#: src/frontends/qt/GuiView.cpp:3758
+#: src/frontends/qt/GuiView.cpp:3796
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -42397,23 +42404,23 @@ msgstr ""
 "Untuk menghapus pertanyaan ini, atur preferensi anda dari:\n"
 "  Peralatan->Preferensi->Tampilan dan Seni->Antarmuka\n"
 
-#: src/frontends/qt/GuiView.cpp:3767
+#: src/frontends/qt/GuiView.cpp:3805
 msgid "Close or hide document?"
 msgstr "Menutup atau menyembunyikan dokumen?"
 
-#: src/frontends/qt/GuiView.cpp:3768
+#: src/frontends/qt/GuiView.cpp:3806
 msgid "&Hide"
 msgstr "Sem&bunyikan"
 
-#: src/frontends/qt/GuiView.cpp:3866
+#: src/frontends/qt/GuiView.cpp:3904
 msgid "Close document"
 msgstr "Tutup dokumen"
 
-#: src/frontends/qt/GuiView.cpp:3867
+#: src/frontends/qt/GuiView.cpp:3905
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr "Dokumen tidak bisa ditutup karena sedang diproses oleh LyX."
 
-#: src/frontends/qt/GuiView.cpp:4001 src/frontends/qt/GuiView.cpp:4133
+#: src/frontends/qt/GuiView.cpp:4039 src/frontends/qt/GuiView.cpp:4171
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42424,16 +42431,16 @@ msgstr ""
 "\n"
 "Apakah ingin menyimpan terlebih dahulu?"
 
-#: src/frontends/qt/GuiView.cpp:4004 src/frontends/qt/GuiView.cpp:4136
+#: src/frontends/qt/GuiView.cpp:4042 src/frontends/qt/GuiView.cpp:4174
 msgid "Save new document?"
 msgstr "Perubahan dokumen disimpan?"
 
-#: src/frontends/qt/GuiView.cpp:4005 src/frontends/qt/GuiView.cpp:4019
-#: src/frontends/qt/GuiView.cpp:4138
+#: src/frontends/qt/GuiView.cpp:4043 src/frontends/qt/GuiView.cpp:4057
+#: src/frontends/qt/GuiView.cpp:4176
 msgid "&Save"
 msgstr "&Simpan"
 
-#: src/frontends/qt/GuiView.cpp:4010
+#: src/frontends/qt/GuiView.cpp:4048
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42444,7 +42451,7 @@ msgstr ""
 "\n"
 "Apakah perubahan disimpan dahulu atau tidak perlu?"
 
-#: src/frontends/qt/GuiView.cpp:4013
+#: src/frontends/qt/GuiView.cpp:4051
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42455,19 +42462,19 @@ msgstr ""
 "\n"
 "Apakah ingin menyimpan terlebih dahulu atau mengabaikan?"
 
-#: src/frontends/qt/GuiView.cpp:4017 src/frontends/qt/GuiView.cpp:4130
+#: src/frontends/qt/GuiView.cpp:4055 src/frontends/qt/GuiView.cpp:4168
 msgid "Save changed document?"
 msgstr "Perubahan dokumen disimpan?"
 
-#: src/frontends/qt/GuiView.cpp:4017
+#: src/frontends/qt/GuiView.cpp:4055
 msgid "Save document?"
 msgstr "Simpan dokumen?"
 
-#: src/frontends/qt/GuiView.cpp:4019
+#: src/frontends/qt/GuiView.cpp:4057
 msgid "&Discard"
 msgstr "&Tidak Perlu"
 
-#: src/frontends/qt/GuiView.cpp:4127
+#: src/frontends/qt/GuiView.cpp:4165
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42478,7 +42485,7 @@ msgstr ""
 "\n"
 "Apakah ingin menyimpan terlebih dahulu?"
 
-#: src/frontends/qt/GuiView.cpp:4159
+#: src/frontends/qt/GuiView.cpp:4197
 #, c-format
 msgid ""
 "Document \n"
@@ -42490,37 +42497,37 @@ msgstr ""
 " telah dimodifikasi dengan program luar. Apakah dokumen ini akan ditindih? "
 "Perubahan lokal akan dihapus."
 
-#: src/frontends/qt/GuiView.cpp:4162
+#: src/frontends/qt/GuiView.cpp:4200
 msgid "Reload externally changed document?"
 msgstr "Memuat ulang dokumen yang sudah diubah program luar?"
 
-#: src/frontends/qt/GuiView.cpp:4207
+#: src/frontends/qt/GuiView.cpp:4245
 msgid "Document could not be checked in."
 msgstr "Dokumen tidak bisa check in."
 
-#: src/frontends/qt/GuiView.cpp:4250
+#: src/frontends/qt/GuiView.cpp:4288
 msgid "Error when setting the locking property."
 msgstr "Ada kesalahan ketika mengatur properti pengunci."
 
-#: src/frontends/qt/GuiView.cpp:4299
+#: src/frontends/qt/GuiView.cpp:4337
 msgid "Directory is not accessible."
 msgstr "Direktori tidak bisa diakses."
 
-#: src/frontends/qt/GuiView.cpp:4376
+#: src/frontends/qt/GuiView.cpp:4414
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "Membuka anak dokumen  %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:4434
+#: src/frontends/qt/GuiView.cpp:4472
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "Tidak ada informasi untuk berkas: %1$s."
 
-#: src/frontends/qt/GuiView.cpp:4444
+#: src/frontends/qt/GuiView.cpp:4482
 msgid "Inverse Search Failed"
 msgstr "Pencarian Mundur Gagal"
 
-#: src/frontends/qt/GuiView.cpp:4445
+#: src/frontends/qt/GuiView.cpp:4483
 msgid ""
 "Invalid position requested by inverse search.\n"
 "You may need to update the viewed document."
@@ -42528,35 +42535,35 @@ msgstr ""
 "Posisi yang salah untuk pencarian mundur.\n"
 "Anda perlu menyegarkan kembali dokumen yang dilihat."
 
-#: src/frontends/qt/GuiView.cpp:4518
+#: src/frontends/qt/GuiView.cpp:4556
 msgid "Export Error"
 msgstr "Kesalahan Ekspor"
 
-#: src/frontends/qt/GuiView.cpp:4519
+#: src/frontends/qt/GuiView.cpp:4557
 msgid "Error cloning the Buffer."
 msgstr "Kesalahan kloning bufer."
 
-#: src/frontends/qt/GuiView.cpp:4670 src/frontends/qt/GuiView.cpp:4696
+#: src/frontends/qt/GuiView.cpp:4708 src/frontends/qt/GuiView.cpp:4734
 msgid "Exporting ..."
 msgstr "Sedang mengekspor..."
 
-#: src/frontends/qt/GuiView.cpp:4718
+#: src/frontends/qt/GuiView.cpp:4756
 msgid "Preparing externally referenced file ..."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4740
+#: src/frontends/qt/GuiView.cpp:4778
 msgid "Previewing ..."
 msgstr "Pra tampilan ..."
 
-#: src/frontends/qt/GuiView.cpp:4802
+#: src/frontends/qt/GuiView.cpp:4840
 msgid "Document not loaded"
 msgstr "Dokumen belum dimuat"
 
-#: src/frontends/qt/GuiView.cpp:4898
+#: src/frontends/qt/GuiView.cpp:4936
 msgid "Select file to insert"
 msgstr "Pilih berkas yang akan disisipkan"
 
-#: src/frontends/qt/GuiView.cpp:4929
+#: src/frontends/qt/GuiView.cpp:4967
 #, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
@@ -42565,7 +42572,7 @@ msgstr ""
 "Versi terkini akan hilang. Apakah anda yakin untuk memuat versi dokumen %1$s "
 "di cakra?"
 
-#: src/frontends/qt/GuiView.cpp:4936
+#: src/frontends/qt/GuiView.cpp:4974
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
@@ -42574,61 +42581,61 @@ msgstr ""
 "Semua peruubahan akan hilang. Apakah anda yakin untuk mengembalikan ke versi "
 "dokumen yang disimpan sebelumnya %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4939
+#: src/frontends/qt/GuiView.cpp:4977
 msgid "Revert to saved document?"
 msgstr "Balik ke dokumen tersimpan?"
 
-#: src/frontends/qt/GuiView.cpp:4956
+#: src/frontends/qt/GuiView.cpp:4994
 msgid "Buffer export reset."
 msgstr "Kembalikan ekspor simpanan."
 
-#: src/frontends/qt/GuiView.cpp:4979
+#: src/frontends/qt/GuiView.cpp:5017
 msgid "Saving all documents..."
 msgstr "Sedang menyimpan semua dokumen..."
 
-#: src/frontends/qt/GuiView.cpp:4989
+#: src/frontends/qt/GuiView.cpp:5027
 msgid "All documents saved."
 msgstr "Semua dokumen sudah tersimpan."
 
-#: src/frontends/qt/GuiView.cpp:5028
+#: src/frontends/qt/GuiView.cpp:5066
 msgid "Developer mode is now enabled."
 msgstr "Mode pengembang sekarang diaktifkan."
 
-#: src/frontends/qt/GuiView.cpp:5030
+#: src/frontends/qt/GuiView.cpp:5068
 msgid "Developer mode is now disabled."
 msgstr "Mode pengembang sekarang dinonaktifkan."
 
-#: src/frontends/qt/GuiView.cpp:5062
+#: src/frontends/qt/GuiView.cpp:5100
 msgid "Toolbars unlocked."
 msgstr "Kotak Bantuan terbuka."
 
-#: src/frontends/qt/GuiView.cpp:5064
+#: src/frontends/qt/GuiView.cpp:5102
 msgid "Toolbars locked."
 msgstr "Kotak Bantuan terkunci."
 
-#: src/frontends/qt/GuiView.cpp:5076
+#: src/frontends/qt/GuiView.cpp:5114
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr "Ukuran ikon dijadikan %1$dx%2$d."
 
-#: src/frontends/qt/GuiView.cpp:5183
+#: src/frontends/qt/GuiView.cpp:5221
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "%1$s perintah tidak dikenal!"
 
-#: src/frontends/qt/GuiView.cpp:5292
+#: src/frontends/qt/GuiView.cpp:5330
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "Tingkat pembesaran sekarang %1$d% (nilai bawaan: %2$d%)"
 
-#: src/frontends/qt/GuiView.cpp:5355
+#: src/frontends/qt/GuiView.cpp:5393
 msgid "Please, preview the document first."
 msgstr "Mohon dilihat hasil pra tampilan dahulu."
 
-#: src/frontends/qt/GuiView.cpp:5373
+#: src/frontends/qt/GuiView.cpp:5411
 msgid "Couldn't proceed."
 msgstr "Tidak bisa melanjutkan."
 
-#: src/frontends/qt/GuiView.cpp:5753
+#: src/frontends/qt/GuiView.cpp:5791
 msgid "Disable Shell Escape"
 msgstr "Non Aktifkan Shell Escape"
 
@@ -42720,277 +42727,277 @@ msgstr "Tulis karakter untuk menapis daftar tataletak."
 msgid "%1$s (unknown)"
 msgstr "%1$s (tidak diketahui)"
 
-#: src/frontends/qt/Menus.cpp:767
+#: src/frontends/qt/Menus.cpp:773
 msgid "More...|M"
 msgstr "Lainnya...|L"
 
-#: src/frontends/qt/Menus.cpp:905
+#: src/frontends/qt/Menus.cpp:911
 msgid "No Group"
 msgstr "Tidak Ada Grup"
 
-#: src/frontends/qt/Menus.cpp:935 src/frontends/qt/Menus.cpp:936
+#: src/frontends/qt/Menus.cpp:941 src/frontends/qt/Menus.cpp:942
 msgid "More Spelling Suggestions"
 msgstr "Saran Ejaan Lain"
 
-#: src/frontends/qt/Menus.cpp:960
+#: src/frontends/qt/Menus.cpp:966
 #, fuzzy
 msgid "Add to Personal Dictionary|r"
 msgstr "Tambah ke kamus pribadi"
 
-#: src/frontends/qt/Menus.cpp:962
+#: src/frontends/qt/Menus.cpp:968
 #, fuzzy
 msgid "Ignore this Occurrence|o"
 msgstr "Lupakan kata ini"
 
-#: src/frontends/qt/Menus.cpp:964
+#: src/frontends/qt/Menus.cpp:970
 #, fuzzy
 msgid "Ignore All for this Session|t"
 msgstr "Lupakan kata ini selama sesi penyuntingan"
 
-#: src/frontends/qt/Menus.cpp:966
+#: src/frontends/qt/Menus.cpp:972
 #, fuzzy
 msgid "Ignore All in this Document|u"
 msgstr "&Selalu mengijikan untuk dokumen ini"
 
-#: src/frontends/qt/Menus.cpp:974
+#: src/frontends/qt/Menus.cpp:980
 msgid "Remove from personal dictionary|r"
 msgstr "Hapus kamus pribadi|r"
 
-#: src/frontends/qt/Menus.cpp:981
+#: src/frontends/qt/Menus.cpp:987
 #, fuzzy
 msgid "Remove from document dictionary|r"
 msgstr "Hapus kamus pribadi|r"
 
-#: src/frontends/qt/Menus.cpp:1011
+#: src/frontends/qt/Menus.cpp:1017
 #, fuzzy
 msgid "Switch Language...|w"
 msgstr "Ganti Bahasa...|B"
 
-#: src/frontends/qt/Menus.cpp:1025
+#: src/frontends/qt/Menus.cpp:1031
 msgid "Language|L"
 msgstr "Bahasa"
 
-#: src/frontends/qt/Menus.cpp:1027
+#: src/frontends/qt/Menus.cpp:1033
 msgid "More Languages ...|M"
 msgstr "Bahasa Lainnya ...|y"
 
-#: src/frontends/qt/Menus.cpp:1097 src/frontends/qt/Menus.cpp:1098
+#: src/frontends/qt/Menus.cpp:1103 src/frontends/qt/Menus.cpp:1104
 msgid "Hidden|H"
 msgstr "Sembunyikan|y"
 
-#: src/frontends/qt/Menus.cpp:1102
+#: src/frontends/qt/Menus.cpp:1108
 msgid "(No Documents Open)"
 msgstr "(Tidak Ada Dokumen Dibuka)"
 
-#: src/frontends/qt/Menus.cpp:1168
+#: src/frontends/qt/Menus.cpp:1174
 msgid "(No Bookmarks Saved Yet)"
 msgstr "(Tidak Ada Batas Buku Disimpan)"
 
-#: src/frontends/qt/Menus.cpp:1208
+#: src/frontends/qt/Menus.cpp:1214
 msgid "View (Other Formats)|F"
 msgstr "Tampilkan (Format Lain)|F"
 
-#: src/frontends/qt/Menus.cpp:1209
+#: src/frontends/qt/Menus.cpp:1215
 msgid "Update (Other Formats)|p"
 msgstr "Perbarui (Format Lain)|P"
 
-#: src/frontends/qt/Menus.cpp:1239
+#: src/frontends/qt/Menus.cpp:1245
 #, c-format
 msgid "View [%1$s]|V"
 msgstr "Tampilkan [%1$s]"
 
-#: src/frontends/qt/Menus.cpp:1240
+#: src/frontends/qt/Menus.cpp:1246
 #, c-format
 msgid "Update [%1$s]|U"
 msgstr "Perbarui [%1$s]|u"
 
-#: src/frontends/qt/Menus.cpp:1356
+#: src/frontends/qt/Menus.cpp:1362
 msgid "(No Custom Insets Defined)"
 msgstr "(Tidak Ada Definisi Sisipan Atursendiri)"
 
-#: src/frontends/qt/Menus.cpp:1443
+#: src/frontends/qt/Menus.cpp:1449
 msgid "(No Document Open)"
 msgstr "(Tidak Ada Dokumen Dibuka)"
 
-#: src/frontends/qt/Menus.cpp:1452
+#: src/frontends/qt/Menus.cpp:1458
 msgid "Master Document"
 msgstr "Dokumen Utama"
 
-#: src/frontends/qt/Menus.cpp:1475
+#: src/frontends/qt/Menus.cpp:1481
 msgid "Other Lists"
 msgstr "Daftar Lainnya"
 
-#: src/frontends/qt/Menus.cpp:1489
+#: src/frontends/qt/Menus.cpp:1495
 msgid "(Empty Table of Contents)"
 msgstr "<Daftar Isi Kosong>"
 
-#: src/frontends/qt/Menus.cpp:1498
+#: src/frontends/qt/Menus.cpp:1504
 msgid "Open Outliner..."
 msgstr "Buka Garis Luar..."
 
-#: src/frontends/qt/Menus.cpp:1533
+#: src/frontends/qt/Menus.cpp:1539
 #, fuzzy
 msgid "[[Toolbar]]On|O"
 msgstr "Pelacakan[[Kotakbantuan]]"
 
-#: src/frontends/qt/Menus.cpp:1535
+#: src/frontends/qt/Menus.cpp:1541
 #, fuzzy
 msgid "[[Toolbar]]Off|f"
 msgstr "Pelacakan[[Kotakbantuan]]"
 
-#: src/frontends/qt/Menus.cpp:1537
+#: src/frontends/qt/Menus.cpp:1543
 msgid "[[Toolbar]]Automatic|A"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:1549
+#: src/frontends/qt/Menus.cpp:1555
 msgid "Other Toolbars"
 msgstr "Kotak Bantuan Lain"
 
-#: src/frontends/qt/Menus.cpp:1612
+#: src/frontends/qt/Menus.cpp:1618
 msgid "Master Documents"
 msgstr "Dokumen Induk"
 
-#: src/frontends/qt/Menus.cpp:1628
+#: src/frontends/qt/Menus.cpp:1634
 msgid "Index List|I"
 msgstr "Indeks|I"
 
-#: src/frontends/qt/Menus.cpp:1633
+#: src/frontends/qt/Menus.cpp:1639
 msgid "Index Entry|d"
 msgstr "Catat dalam Index|d"
 
-#: src/frontends/qt/Menus.cpp:1648
+#: src/frontends/qt/Menus.cpp:1654
 #, c-format
 msgid "Index: %1$s"
 msgstr "Indeks: %1$s"
 
-#: src/frontends/qt/Menus.cpp:1653 src/frontends/qt/Menus.cpp:1682
+#: src/frontends/qt/Menus.cpp:1659 src/frontends/qt/Menus.cpp:1688
 #, c-format
 msgid "Index Entry (%1$s)"
 msgstr "Entri Indeks (%1$s)"
 
-#: src/frontends/qt/Menus.cpp:1699
+#: src/frontends/qt/Menus.cpp:1705
 msgid "No Citation in Scope!"
 msgstr "Tidak Ada Acuan di Scope!"
 
-#: src/frontends/qt/Menus.cpp:1713 src/insets/InsetCitation.cpp:324
+#: src/frontends/qt/Menus.cpp:1719 src/insets/InsetCitation.cpp:324
 #: src/insets/InsetCitation.cpp:462
 msgid "No citations selected!"
 msgstr "Tidak ada acuan yang dipilih!"
 
-#: src/frontends/qt/Menus.cpp:1765
+#: src/frontends/qt/Menus.cpp:1771
 msgid "All authors|h"
 msgstr "Semua penulis|s"
 
-#: src/frontends/qt/Menus.cpp:1796
+#: src/frontends/qt/Menus.cpp:1802
 msgid "Force upper case|u"
 msgstr "Paksa huruf besar|b"
 
-#: src/frontends/qt/Menus.cpp:1810
+#: src/frontends/qt/Menus.cpp:1816
 msgid "No Text Field in Scope!"
 msgstr "Tidak Ada Bidang Teks dalam Lingkup!"
 
-#: src/frontends/qt/Menus.cpp:1829
+#: src/frontends/qt/Menus.cpp:1835
 msgid "Custom..."
 msgstr "Atur Sendiri..."
 
-#: src/frontends/qt/Menus.cpp:1905
+#: src/frontends/qt/Menus.cpp:1911
 #, c-format
 msgid "Caption (%1$s)"
 msgstr "Nama gambar/tabel (%1$s)"
 
-#: src/frontends/qt/Menus.cpp:1925
+#: src/frontends/qt/Menus.cpp:1931
 #, fuzzy
 msgid "Reset to Default (%1$d%)|R"
 msgstr "Kembalikan ke bahasa bawaan (%1$s)|l"
 
-#: src/frontends/qt/Menus.cpp:1928
+#: src/frontends/qt/Menus.cpp:1934
 msgid "Zoom In|I"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:1930
+#: src/frontends/qt/Menus.cpp:1936
 msgid "Zoom Out|O"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:1972
+#: src/frontends/qt/Menus.cpp:1978
 msgid "No Quote in Scope!"
 msgstr "Tidak Ada Kutipan dalam Ruang Lingkup!"
 
-#: src/frontends/qt/Menus.cpp:2004 src/frontends/qt/Menus.cpp:2008
-#: src/frontends/qt/Menus.cpp:2012 src/frontends/qt/Menus.cpp:2016
+#: src/frontends/qt/Menus.cpp:2010 src/frontends/qt/Menus.cpp:2014
+#: src/frontends/qt/Menus.cpp:2018 src/frontends/qt/Menus.cpp:2022
 #, c-format
 msgid "%1$s (dynamic)"
 msgstr "%1$s (dinamik)"
 
-#: src/frontends/qt/Menus.cpp:2050
+#: src/frontends/qt/Menus.cpp:2056
 #, c-format
 msgid "Use dynamic quotes (%1$s)|d"
 msgstr "Menggunakan kutipan dinamis (%1$s)|d"
 
-#: src/frontends/qt/Menus.cpp:2056
+#: src/frontends/qt/Menus.cpp:2062
 msgid "dynamic[[Quotes]]"
 msgstr "dinamik[[Quotes]]"
 
-#: src/frontends/qt/Menus.cpp:2056 src/frontends/qt/Menus.cpp:2066
+#: src/frontends/qt/Menus.cpp:2062 src/frontends/qt/Menus.cpp:2072
 msgid "static[[Quotes]]"
 msgstr "statik[[Quotes]]"
 
-#: src/frontends/qt/Menus.cpp:2058
+#: src/frontends/qt/Menus.cpp:2064
 #, c-format
 msgid "Reset to document default (%1$s, %2$s)|o"
 msgstr "Kembalikan ke dokumen bawaan (%1$s, %2$s)|l"
 
-#: src/frontends/qt/Menus.cpp:2065
+#: src/frontends/qt/Menus.cpp:2071
 #, c-format
 msgid "Reset to language default (%1$s, %2$s)|l"
 msgstr "Kembalikan ke bahasa bawaan (%1$s, %2$s)|l"
 
-#: src/frontends/qt/Menus.cpp:2067
+#: src/frontends/qt/Menus.cpp:2073
 #, c-format
 msgid "Reset to language default (%1$s)|l"
 msgstr "Kembalikan ke bahasa bawaan (%1$s)|l"
 
-#: src/frontends/qt/Menus.cpp:2075
+#: src/frontends/qt/Menus.cpp:2081
 msgid "Change Style|y"
 msgstr "Ubah Corak|k"
 
-#: src/frontends/qt/Menus.cpp:2116
+#: src/frontends/qt/Menus.cpp:2122
 #, c-format
 msgid "Insert Separated %1$s Above"
 msgstr "Sisipkan Pemisahan %1$s Diatas"
 
-#: src/frontends/qt/Menus.cpp:2118
+#: src/frontends/qt/Menus.cpp:2124
 #, c-format
 msgid "Separated %1$s Above"
 msgstr "Dipisahkan %1$s Diatas"
 
-#: src/frontends/qt/Menus.cpp:2124 src/frontends/qt/Menus.cpp:2137
-#: src/frontends/qt/Menus.cpp:2154
+#: src/frontends/qt/Menus.cpp:2130 src/frontends/qt/Menus.cpp:2143
+#: src/frontends/qt/Menus.cpp:2160
 #, c-format
 msgid "Insert Separated %1$s Below"
 msgstr "Sisipkan Dipisahkan %1$s Bawah"
 
-#: src/frontends/qt/Menus.cpp:2126 src/frontends/qt/Menus.cpp:2139
-#: src/frontends/qt/Menus.cpp:2160
+#: src/frontends/qt/Menus.cpp:2132 src/frontends/qt/Menus.cpp:2145
+#: src/frontends/qt/Menus.cpp:2166
 #, c-format
 msgid "Separated %1$s Below"
 msgstr "Dipisahkan %1$s Dibawah"
 
-#: src/frontends/qt/Menus.cpp:2152
+#: src/frontends/qt/Menus.cpp:2158
 #, c-format
 msgid "Insert Separated Outer %1$s Below"
 msgstr "Sisipkan Bagian Luar Terpisah %1$s Bawah"
 
-#: src/frontends/qt/Menus.cpp:2158
+#: src/frontends/qt/Menus.cpp:2164
 #, c-format
 msgid "Separated Outer %1$s Below"
 msgstr "Bagian Luar Terpisah %1$s Bawah"
 
-#: src/frontends/qt/Menus.cpp:2476
+#: src/frontends/qt/Menus.cpp:2499
 #, c-format
 msgid "Export [%1$s]|E"
 msgstr "Expor [%1$s]|E"
 
-#: src/frontends/qt/Menus.cpp:2827
+#: src/frontends/qt/Menus.cpp:2850
 msgid "No Action Defined!"
 msgstr "Tidak ada aksi disini!"
 
@@ -44777,15 +44784,15 @@ msgstr ""
 "Informasi pelacakan perubahan untuk baris/kolom tabel tidak selesai. Saya "
 "akan melupakan ini."
 
-#: src/insets/InsetTabular.cpp:6356
+#: src/insets/InsetTabular.cpp:6386
 msgid "Column movement not supported with multi-columns."
 msgstr ""
 
-#: src/insets/InsetTabular.cpp:6374
+#: src/insets/InsetTabular.cpp:6404
 msgid "Row movement not supported with multi-rows."
 msgstr ""
 
-#: src/insets/InsetTabular.cpp:6897
+#: src/insets/InsetTabular.cpp:6956
 msgid "Selection size should match clipboard content."
 msgstr "Ukuran pilihan harus sesuai dengan isi dari klipboard."
 

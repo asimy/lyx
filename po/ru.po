@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.4\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-09-18 21:19-0400\n"
+"POT-Creation-Date: 2026-12-02 17:21-0500\n"
 "PO-Revision-Date: 2024-02-12 18:54+0100\n"
 "Last-Translator: Yuriy Skalko <yuriy.skalko@gmail.com>\n"
 "Language-Team: Russian <lyx-docs@lists.lyx.org>\n"
@@ -703,7 +703,7 @@ msgid "Remove the selected branch"
 msgstr "Удалить выбранную ветку"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4957 src/Buffer.cpp:4970
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4958 src/Buffer.cpp:4971
 msgid "&Remove"
 msgstr "&Удалить"
 
@@ -779,18 +779,18 @@ msgid "Add A&ll"
 msgstr "Добавить всё"
 
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
-#: src/Buffer.cpp:4931 src/Buffer.cpp:5041 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/Buffer.cpp:4932 src/Buffer.cpp:5042 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
-#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3134
-#: src/frontends/qt/GuiView.cpp:3297 src/frontends/qt/GuiView.cpp:3527
-#: src/frontends/qt/GuiView.cpp:3551 src/frontends/qt/GuiView.cpp:3565
-#: src/frontends/qt/GuiView.cpp:3669 src/frontends/qt/GuiView.cpp:3713
-#: src/frontends/qt/GuiView.cpp:3768 src/frontends/qt/GuiView.cpp:4005
-#: src/frontends/qt/GuiView.cpp:4019 src/frontends/qt/GuiView.cpp:4138
-#: src/frontends/qt/GuiView.cpp:4163 src/frontends/qt/GuiView.cpp:4934
-#: src/frontends/qt/GuiView.cpp:4941 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3171
+#: src/frontends/qt/GuiView.cpp:3335 src/frontends/qt/GuiView.cpp:3565
+#: src/frontends/qt/GuiView.cpp:3589 src/frontends/qt/GuiView.cpp:3603
+#: src/frontends/qt/GuiView.cpp:3707 src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3806 src/frontends/qt/GuiView.cpp:4043
+#: src/frontends/qt/GuiView.cpp:4057 src/frontends/qt/GuiView.cpp:4176
+#: src/frontends/qt/GuiView.cpp:4201 src/frontends/qt/GuiView.cpp:4972
+#: src/frontends/qt/GuiView.cpp:4979 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "&Отмена"
 
@@ -846,7 +846,7 @@ msgstr "Ра&змер:"
 #: src/frontends/qt/GuiPrintNomencl.cpp:43 src/frontends/qt/GuiTabular.cpp:65
 #: src/frontends/qt/GuiTabular.cpp:66 src/frontends/qt/GuiTabular.cpp:67
 #: src/frontends/qt/GuiTabular.cpp:68 src/frontends/qt/GuiTabularCreate.cpp:105
-#: src/frontends/qt/GuiView.cpp:1271 src/frontends/qt/GuiViewSource.cpp:351
+#: src/frontends/qt/GuiView.cpp:1308 src/frontends/qt/GuiViewSource.cpp:351
 msgid "Default"
 msgstr "По умолчанию"
 
@@ -1039,7 +1039,7 @@ msgstr "&Язык:"
 #: lib/layouts/europasscv.layout:483 lib/layouts/europecv.layout:322
 #: lib/layouts/europecv.layout:328 lib/layouts/moderncv.layout:581
 #: src/frontends/qt/GuiDocument.cpp:1906 src/frontends/qt/GuiPrefs.cpp:3224
-#: src/frontends/qt/Menus.cpp:1026
+#: src/frontends/qt/Menus.cpp:1032
 msgid "Language"
 msgstr "Язык"
 
@@ -1227,8 +1227,8 @@ msgstr "Закрашенные блоки:"
 msgid "Pa&ge:"
 msgstr ""
 
-#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1279
-#: src/frontends/qt/GuiView.cpp:1311
+#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1316
+#: src/frontends/qt/GuiView.cpp:1348
 #, fuzzy
 msgid "Custom Colors"
 msgstr "Пользовательский цветной блок 1"
@@ -2439,8 +2439,8 @@ msgstr "Включить (include)"
 msgid "Input"
 msgstr "Ввести (input)"
 
-#: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/stdlayouts.inc:69
-#: src/insets/InsetInclude.cpp:417
+#: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/beamer.layout:1309
+#: lib/layouts/stdlayouts.inc:69 src/insets/InsetInclude.cpp:417
 msgid "Verbatim"
 msgstr "Буквально"
 
@@ -5602,8 +5602,9 @@ msgstr "Доступные метки:"
 msgid "Selected &Labels:"
 msgstr "&Выбранная метка:"
 
-#: src/frontends/qt/ui/RefUi.ui:144 lib/layouts/econsocart.layout:422
-#: lib/layouts/econsocart.layout:441 src/insets/InsetRef.cpp:1060
+#: src/frontends/qt/ui/RefUi.ui:144 src/frontends/qt/ui/RefUi.ui:183
+#: lib/layouts/econsocart.layout:422 lib/layouts/econsocart.layout:441
+#: src/insets/InsetRef.cpp:1060
 msgid "Label"
 msgstr "Метка"
 
@@ -6676,8 +6677,8 @@ msgstr "Только текст документа"
 msgid "Select the output format"
 msgstr "Выберите формат вывода"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4163
-#: src/frontends/qt/GuiView.cpp:4934
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4201
+#: src/frontends/qt/GuiView.cpp:4972
 msgid "&Reload"
 msgstr "&Перезагрузить"
 
@@ -7413,36 +7414,36 @@ msgstr "Заметки к изображению"
 #: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:26
 #: lib/layouts/apax.inc:22 lib/layouts/beamer.layout:67
 #: lib/layouts/beamer.layout:1231 lib/layouts/beamer.layout:1258
-#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1410
-#: lib/layouts/beamer.layout:1447 lib/layouts/broadway.layout:181
-#: lib/layouts/cl2emult.layout:152 lib/layouts/db_stdclass.inc:17
-#: lib/layouts/dtk.layout:33 lib/layouts/egs.layout:20
-#: lib/layouts/elsart.layout:42 lib/layouts/elsarticle.layout:36
-#: lib/layouts/europasscv.layout:60 lib/layouts/europasscv.layout:296
-#: lib/layouts/europecv.layout:19 lib/layouts/europecv.layout:227
-#: lib/layouts/europecv.layout:293 lib/layouts/foils.layout:32
-#: lib/layouts/g-brief2.layout:35 lib/layouts/hollywood.layout:290
-#: lib/layouts/ijmpc.layout:24 lib/layouts/ijmpd.layout:29
-#: lib/layouts/initials.module:30 lib/layouts/iopart.layout:36
-#: lib/layouts/iucr.layout:21 lib/layouts/jasatex.layout:37
-#: lib/layouts/kluwer.layout:35 lib/layouts/llncs.layout:25
-#: lib/layouts/ltugboat.layout:32 lib/layouts/lyxmacros.inc:13
-#: lib/layouts/maa-monthly.layout:51 lib/layouts/memoir.layout:40
-#: lib/layouts/memoir.layout:202 lib/layouts/memoir.layout:295
-#: lib/layouts/moderncv.layout:23 lib/layouts/paper.layout:27
-#: lib/layouts/powerdot.layout:121 lib/layouts/powerdot.layout:434
-#: lib/layouts/powerdot.layout:456 lib/layouts/powerdot.layout:478
-#: lib/layouts/powerdot.layout:498 lib/layouts/revtex.layout:24
-#: lib/layouts/revtex4.layout:49 lib/layouts/rsphrase.module:44
-#: lib/layouts/scrclass.inc:29 lib/layouts/scrclass.inc:375
-#: lib/layouts/scrlettr.layout:10 lib/layouts/scrlttr2.layout:20
-#: lib/layouts/siamltex.layout:38 lib/layouts/sigplanconf.layout:42
-#: lib/layouts/simplecv.layout:19 lib/layouts/slides.layout:62
-#: lib/layouts/stdclass.inc:29 lib/layouts/stdlayouts.inc:13
-#: lib/layouts/stdlayouts.inc:48 lib/layouts/stdlayouts.inc:70
-#: lib/layouts/stdletter.inc:13 lib/layouts/svcommon.inc:27
-#: lib/layouts/svcommon.inc:711 lib/layouts/svcommon.inc:722
-#: lib/layouts/tufte-book.layout:241
+#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1310
+#: lib/layouts/beamer.layout:1441 lib/layouts/beamer.layout:1484
+#: lib/layouts/broadway.layout:181 lib/layouts/cl2emult.layout:152
+#: lib/layouts/db_stdclass.inc:17 lib/layouts/dtk.layout:33
+#: lib/layouts/egs.layout:20 lib/layouts/elsart.layout:42
+#: lib/layouts/elsarticle.layout:36 lib/layouts/europasscv.layout:60
+#: lib/layouts/europasscv.layout:296 lib/layouts/europecv.layout:19
+#: lib/layouts/europecv.layout:227 lib/layouts/europecv.layout:293
+#: lib/layouts/foils.layout:32 lib/layouts/g-brief2.layout:35
+#: lib/layouts/hollywood.layout:290 lib/layouts/ijmpc.layout:24
+#: lib/layouts/ijmpd.layout:29 lib/layouts/initials.module:30
+#: lib/layouts/iopart.layout:36 lib/layouts/iucr.layout:21
+#: lib/layouts/jasatex.layout:37 lib/layouts/kluwer.layout:35
+#: lib/layouts/llncs.layout:25 lib/layouts/ltugboat.layout:32
+#: lib/layouts/lyxmacros.inc:13 lib/layouts/maa-monthly.layout:51
+#: lib/layouts/memoir.layout:40 lib/layouts/memoir.layout:202
+#: lib/layouts/memoir.layout:295 lib/layouts/moderncv.layout:23
+#: lib/layouts/paper.layout:27 lib/layouts/powerdot.layout:121
+#: lib/layouts/powerdot.layout:434 lib/layouts/powerdot.layout:456
+#: lib/layouts/powerdot.layout:478 lib/layouts/powerdot.layout:498
+#: lib/layouts/revtex.layout:24 lib/layouts/revtex4.layout:49
+#: lib/layouts/rsphrase.module:44 lib/layouts/scrclass.inc:29
+#: lib/layouts/scrclass.inc:375 lib/layouts/scrlettr.layout:10
+#: lib/layouts/scrlttr2.layout:20 lib/layouts/siamltex.layout:38
+#: lib/layouts/sigplanconf.layout:42 lib/layouts/simplecv.layout:19
+#: lib/layouts/slides.layout:62 lib/layouts/stdclass.inc:29
+#: lib/layouts/stdlayouts.inc:13 lib/layouts/stdlayouts.inc:48
+#: lib/layouts/stdlayouts.inc:70 lib/layouts/stdletter.inc:13
+#: lib/layouts/svcommon.inc:27 lib/layouts/svcommon.inc:711
+#: lib/layouts/svcommon.inc:722 lib/layouts/tufte-book.layout:241
 msgid "MainText"
 msgstr "Основной текст"
 
@@ -7455,7 +7456,7 @@ msgid "Text of a note in a figure"
 msgstr "Текст заметки на рисунке"
 
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1459 lib/layouts/cas-common.inc:352
+#: lib/layouts/beamer.layout:1496 lib/layouts/cas-common.inc:352
 #: lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "Заметка:"
@@ -7474,7 +7475,7 @@ msgstr "Текст заметки в таблице"
 
 #: lib/layouts/AEA.layout:183 lib/layouts/IEEEtran.layout:50
 #: lib/layouts/acmart.layout:574 lib/layouts/acmart.layout:585
-#: lib/layouts/beamer.layout:1398 lib/layouts/econsocart.layout:169
+#: lib/layouts/beamer.layout:1429 lib/layouts/econsocart.layout:169
 #: lib/layouts/elsart.layout:297 lib/layouts/elsart.layout:313
 #: lib/layouts/foils.layout:249 lib/layouts/heb-article.layout:22
 #: lib/layouts/ijmpc.layout:425 lib/layouts/ijmpd.layout:432
@@ -7673,7 +7674,7 @@ msgid "Conjecture"
 msgstr "Гипотеза"
 
 #: lib/layouts/AEA.layout:265 lib/layouts/acmart.layout:620
-#: lib/layouts/beamer.layout:1314 lib/layouts/econsocart.layout:221
+#: lib/layouts/beamer.layout:1345 lib/layouts/econsocart.layout:221
 #: lib/layouts/elsart.layout:393 lib/layouts/foils.layout:282
 #: lib/layouts/heb-article.layout:71 lib/layouts/ijmpc.layout:446
 #: lib/layouts/ijmpd.layout:463 lib/layouts/ijmpd.layout:467
@@ -7719,7 +7720,7 @@ msgid "Criterion"
 msgstr "Критерий"
 
 #: lib/layouts/AEA.layout:284 lib/layouts/acmart.layout:648
-#: lib/layouts/beamer.layout:1352 lib/layouts/econsocart.layout:238
+#: lib/layouts/beamer.layout:1383 lib/layouts/econsocart.layout:238
 #: lib/layouts/elsart.layout:441 lib/layouts/foils.layout:296
 #: lib/layouts/heb-article.layout:93 lib/layouts/llncs.layout:367
 #: lib/layouts/siamltex.layout:128 lib/layouts/svmono.layout:34
@@ -7746,7 +7747,7 @@ msgid "Definition"
 msgstr "Определение"
 
 #: lib/layouts/AEA.layout:293 lib/layouts/acmart.layout:662
-#: lib/layouts/beamer.layout:1364 lib/layouts/econsocart.layout:247
+#: lib/layouts/beamer.layout:1395 lib/layouts/econsocart.layout:247
 #: lib/layouts/elsart.layout:472 lib/layouts/llncs.layout:374
 #: lib/layouts/svmono.layout:74 lib/layouts/theorems-ams-bytype.inc:214
 #: lib/layouts/theorems-ams-bytype.inc:221
@@ -7798,7 +7799,7 @@ msgid "Exercise"
 msgstr "Упражнение"
 
 #: lib/layouts/AEA.layout:311 lib/layouts/acmart.layout:627
-#: lib/layouts/beamer.layout:1386 lib/layouts/econsocart.layout:196
+#: lib/layouts/beamer.layout:1417 lib/layouts/econsocart.layout:196
 #: lib/layouts/elsart.layout:381 lib/layouts/foils.layout:275
 #: lib/layouts/heb-article.layout:60 lib/layouts/ijmpc.layout:450
 #: lib/layouts/ijmpd.layout:472 lib/layouts/ijmpd.layout:476
@@ -8054,13 +8055,13 @@ msgstr "Резюме"
 msgid "summaries ##"
 msgstr "aries"
 
-#: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1897
-#: src/frontends/qt/Menus.cpp:1912
+#: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1903
+#: src/frontends/qt/Menus.cpp:1918
 msgid "Caption"
 msgstr "Подпись"
 
 #: lib/layouts/AEA.layout:407 lib/layouts/IEEEtran.layout:464
-#: lib/layouts/beamer.layout:1392 lib/layouts/econsocart.layout:271
+#: lib/layouts/beamer.layout:1423 lib/layouts/econsocart.layout:271
 #: lib/layouts/elsart.layout:348 lib/layouts/foils.layout:310
 #: lib/layouts/heb-article.layout:115 lib/layouts/ijmpc.layout:403
 #: lib/layouts/ijmpd.layout:409 lib/layouts/llncs.layout:408
@@ -8871,7 +8872,7 @@ msgid "BiographyNoPhoto"
 msgstr "Биография без фото"
 
 #: lib/layouts/IEEEtran.layout:465 lib/layouts/acmart.layout:586
-#: lib/layouts/beamer.layout:1315 lib/layouts/elsart.layout:314
+#: lib/layouts/beamer.layout:1346 lib/layouts/elsart.layout:314
 #: lib/layouts/elsart.layout:349 lib/layouts/foils.layout:250
 #: lib/layouts/heb-article.layout:23 lib/layouts/heb-article.layout:116
 #: lib/layouts/ijmpc.layout:406 lib/layouts/ijmpd.layout:412
@@ -8894,7 +8895,7 @@ msgstr "Альтернативная строка доказательства"
 msgid "An alternative proof string"
 msgstr "Альтернативная строка доказательства"
 
-#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1395
+#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1426
 #: lib/layouts/foils.layout:313 lib/layouts/llncs.layout:411
 #: lib/layouts/siamltex.layout:176 lib/layouts/svcommon.inc:749
 #: lib/layouts/svmono.layout:103 lib/layouts/svmono.layout:107
@@ -10107,7 +10108,7 @@ msgstr "Рисунок на полях (только sigchi-a)"
 msgid "Sub-Margin figure (sigchi-a only)"
 msgstr "Рисунок на полях (только sigchi-a)"
 
-#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
+#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1793
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
 #: lib/layouts/stdfloats.inc:34 lib/layouts/tufte-book.layout:293
 msgid "List of Figures"
@@ -10122,7 +10123,7 @@ msgstr "Таблица на полях (только sigchi-a)"
 msgid "Sub-Margin table (sigchi-a only)"
 msgstr "Таблица на полях (только sigchi-a)"
 
-#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
+#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1779
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
 #: lib/layouts/stdfloats.inc:18 lib/layouts/tufte-book.layout:277
 msgid "List of Tables"
@@ -10135,7 +10136,7 @@ msgstr "Список таблиц"
 msgid "Definitions & Theorems"
 msgstr "Определения и теоремы"
 
-#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1344
+#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1375
 #: lib/layouts/theorems-ams-bytype.inc:40
 #: lib/layouts/theorems-ams-chap-bytype.inc:82 lib/layouts/theorems-ams.inc:37
 #: lib/layouts/theorems-bytype.inc:35 lib/layouts/theorems-named.module:22
@@ -10143,7 +10144,7 @@ msgstr "Определения и теоремы"
 msgid "Additional Theorem Text"
 msgstr "Дополнительный текст теоремы"
 
-#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1345
+#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1376
 #: lib/layouts/theorems-ams-bytype.inc:41
 #: lib/layouts/theorems-ams-chap-bytype.inc:83 lib/layouts/theorems-ams.inc:38
 #: lib/layouts/theorems-bytype.inc:36 lib/layouts/theorems-named.module:23
@@ -10564,7 +10565,7 @@ msgstr "Planotable"
 msgid "Sub-Planotable"
 msgstr "Planotable"
 
-#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
+#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1774
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #: lib/ui/stdtoolbars.inc:157 src/insets/Inset.cpp:101
@@ -10990,7 +10991,7 @@ msgstr "Пять принадлежностей"
 msgid "SixAffiliations"
 msgstr "Шесть принадлежностей"
 
-#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1682
+#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1719
 #: lib/layouts/econsocart.layout:338 lib/layouts/elsart.layout:504
 #: lib/layouts/fixme.module:108 lib/layouts/iopart.layout:106
 #: lib/layouts/jlreq-common.inc:188 lib/layouts/llncs.layout:394
@@ -11101,7 +11102,7 @@ msgstr "Презентации"
 #: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:895
 #: lib/layouts/beamer.layout:925 lib/layouts/beamer.layout:1249
 #: lib/layouts/beamer.layout:1274 lib/layouts/beamer.layout:1301
-#: lib/layouts/beamer.layout:1467
+#: lib/layouts/beamer.layout:1504
 msgid "Overlay Specifications|v"
 msgstr "Определение оверлея"
 
@@ -11121,7 +11122,7 @@ msgstr "Определение оверлея для пункта"
 #: lib/layouts/beamer.layout:676 lib/layouts/beamer.layout:817
 #: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:924
 #: lib/layouts/beamer.layout:1248 lib/layouts/beamer.layout:1273
-#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1466
+#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1503
 #: lib/layouts/powerdot.layout:305 lib/layouts/powerdot.layout:370
 msgid "On Slide"
 msgstr "На слайде"
@@ -11245,12 +11246,12 @@ msgid "Frames"
 msgstr "Фреймы"
 
 #: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:959
-#: lib/layouts/beamer.layout:1336 lib/layouts/beamer.layout:1493
-#: lib/layouts/beamer.layout:1513 lib/layouts/beamer.layout:1533
-#: lib/layouts/beamer.layout:1553 lib/layouts/beamer.layout:1573
-#: lib/layouts/beamer.layout:1595 lib/layouts/beamer.layout:1617
-#: lib/layouts/beamer.layout:1639 lib/layouts/beamer.layout:1661
-#: lib/layouts/beamer.layout:1690 lib/layouts/pdfform.module:124
+#: lib/layouts/beamer.layout:1367 lib/layouts/beamer.layout:1530
+#: lib/layouts/beamer.layout:1550 lib/layouts/beamer.layout:1570
+#: lib/layouts/beamer.layout:1590 lib/layouts/beamer.layout:1610
+#: lib/layouts/beamer.layout:1632 lib/layouts/beamer.layout:1654
+#: lib/layouts/beamer.layout:1676 lib/layouts/beamer.layout:1698
+#: lib/layouts/beamer.layout:1727 lib/layouts/pdfform.module:124
 msgid "Action"
 msgstr "Действие"
 
@@ -11322,12 +11323,12 @@ msgstr "Заголовок фрейма"
 #: lib/layouts/beamer.layout:896 lib/layouts/beamer.layout:926
 #: lib/layouts/beamer.layout:961 lib/layouts/beamer.layout:1250
 #: lib/layouts/beamer.layout:1275 lib/layouts/beamer.layout:1302
-#: lib/layouts/beamer.layout:1338 lib/layouts/beamer.layout:1468
-#: lib/layouts/beamer.layout:1495 lib/layouts/beamer.layout:1515
-#: lib/layouts/beamer.layout:1535 lib/layouts/beamer.layout:1555
-#: lib/layouts/beamer.layout:1575 lib/layouts/beamer.layout:1597
-#: lib/layouts/beamer.layout:1619 lib/layouts/beamer.layout:1641
-#: lib/layouts/beamer.layout:1663 lib/layouts/beamer.layout:1692
+#: lib/layouts/beamer.layout:1369 lib/layouts/beamer.layout:1505
+#: lib/layouts/beamer.layout:1532 lib/layouts/beamer.layout:1552
+#: lib/layouts/beamer.layout:1572 lib/layouts/beamer.layout:1592
+#: lib/layouts/beamer.layout:1612 lib/layouts/beamer.layout:1634
+#: lib/layouts/beamer.layout:1656 lib/layouts/beamer.layout:1678
+#: lib/layouts/beamer.layout:1700 lib/layouts/beamer.layout:1729
 msgid "Specify the overlay settings (see beamer manual)"
 msgstr "Задайте определение оверлея (см. руководство по Beamer)"
 
@@ -11459,8 +11460,8 @@ msgstr "Высота"
 msgid "The height of the overlay area"
 msgstr "Высота области оверлея"
 
-#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1586
-#: lib/layouts/beamer.layout:1588 lib/layouts/powerdot.layout:674
+#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1623
+#: lib/layouts/beamer.layout:1625 lib/layouts/powerdot.layout:674
 msgid "Uncover"
 msgstr "Раскрыть"
 
@@ -11468,8 +11469,8 @@ msgstr "Раскрыть"
 msgid "Uncovered on slides"
 msgstr "Раскрыть на слайдах"
 
-#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1564
-#: lib/layouts/beamer.layout:1566 lib/layouts/powerdot.layout:680
+#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1601
+#: lib/layouts/beamer.layout:1603 lib/layouts/powerdot.layout:680
 msgid "Only"
 msgstr "Только"
 
@@ -11583,52 +11584,57 @@ msgstr "Цитата"
 msgid "Verse"
 msgstr "Стихи"
 
-#: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
+#: lib/layouts/beamer.layout:1335 lib/layouts/stdlayouts.inc:94
+#: src/insets/InsetInclude.cpp:420
+msgid "Verbatim*"
+msgstr "Буквально*"
+
+#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:341
 #: lib/layouts/theorems-starred.inc:81
 msgid "Corollary."
 msgstr "Следствие."
 
-#: lib/layouts/beamer.layout:1337 lib/layouts/beamer.layout:1494
-#: lib/layouts/beamer.layout:1514 lib/layouts/beamer.layout:1534
-#: lib/layouts/beamer.layout:1554 lib/layouts/beamer.layout:1574
-#: lib/layouts/beamer.layout:1596 lib/layouts/beamer.layout:1618
-#: lib/layouts/beamer.layout:1640 lib/layouts/beamer.layout:1662
-#: lib/layouts/beamer.layout:1691
+#: lib/layouts/beamer.layout:1368 lib/layouts/beamer.layout:1531
+#: lib/layouts/beamer.layout:1551 lib/layouts/beamer.layout:1571
+#: lib/layouts/beamer.layout:1591 lib/layouts/beamer.layout:1611
+#: lib/layouts/beamer.layout:1633 lib/layouts/beamer.layout:1655
+#: lib/layouts/beamer.layout:1677 lib/layouts/beamer.layout:1699
+#: lib/layouts/beamer.layout:1728
 msgid "Action Specifications|S"
 msgstr "Определение действия"
 
-#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
+#: lib/layouts/beamer.layout:1386 lib/layouts/foils.layout:355
 #: lib/layouts/theorems-starred.inc:177
 msgid "Definition."
 msgstr "Определение."
 
-#: lib/layouts/beamer.layout:1358 lib/layouts/theorems-ams-bytype.inc:201
+#: lib/layouts/beamer.layout:1389 lib/layouts/theorems-ams-bytype.inc:201
 #: lib/layouts/theorems-ams-chap-bytype.inc:250
 #: lib/layouts/theorems-ams.inc:205 lib/layouts/theorems-bytype.inc:195
 #: lib/layouts/theorems.inc:206
 msgid "Definitions"
 msgstr "Определения"
 
-#: lib/layouts/beamer.layout:1361
+#: lib/layouts/beamer.layout:1392
 msgid "Definitions."
 msgstr "Определения."
 
-#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:204
+#: lib/layouts/beamer.layout:1398 lib/layouts/theorems-starred.inc:204
 msgid "Example."
 msgstr "Пример."
 
-#: lib/layouts/beamer.layout:1374 lib/layouts/theorems-ams-bytype.inc:222
+#: lib/layouts/beamer.layout:1405 lib/layouts/theorems-ams-bytype.inc:222
 #: lib/layouts/theorems-ams-chap-bytype.inc:272
 #: lib/layouts/theorems-ams.inc:226 lib/layouts/theorems-bytype.inc:216
 #: lib/layouts/theorems.inc:227
 msgid "Examples"
 msgstr "Примеры"
 
-#: lib/layouts/beamer.layout:1377
+#: lib/layouts/beamer.layout:1408
 msgid "Examples."
 msgstr "Примеры."
 
-#: lib/layouts/beamer.layout:1380 lib/layouts/econsocart.layout:204
+#: lib/layouts/beamer.layout:1411 lib/layouts/econsocart.layout:204
 #: lib/layouts/theorems-ams-bytype.inc:164
 #: lib/layouts/theorems-ams-bytype.inc:170
 #: lib/layouts/theorems-ams-bytype.inc:174
@@ -11650,49 +11656,54 @@ msgstr "Примеры."
 msgid "Fact"
 msgstr "Факт"
 
-#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:157
+#: lib/layouts/beamer.layout:1414 lib/layouts/theorems-starred.inc:157
 msgid "Fact."
 msgstr "Факт."
 
-#: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
+#: lib/layouts/beamer.layout:1420 lib/layouts/foils.layout:334
 #: lib/layouts/theorems-starred.inc:100
 msgid "Lemma."
 msgstr "Лемма."
 
-#: lib/layouts/beamer.layout:1401 lib/layouts/foils.layout:327
+#: lib/layouts/beamer.layout:1432 lib/layouts/foils.layout:327
 #: lib/layouts/theorems-named.module:18 lib/layouts/theorems-starred.inc:35
 msgid "Theorem."
 msgstr "Теорема."
 
-#: lib/layouts/beamer.layout:1409 lib/layouts/egs.layout:738
+#: lib/layouts/beamer.layout:1440 lib/layouts/egs.layout:738
 #: lib/layouts/lyxmacros.inc:12
 msgid "LyX-Code"
 msgstr "Код LyX"
 
-#: lib/layouts/beamer.layout:1446
+#: lib/layouts/beamer.layout:1479
+#, fuzzy
+msgid "SemiVerbatim"
+msgstr "Буквально"
+
+#: lib/layouts/beamer.layout:1483
 msgid "NoteItem"
 msgstr "Заметка"
 
-#: lib/layouts/beamer.layout:1484 lib/layouts/beamer.layout:1486
+#: lib/layouts/beamer.layout:1521 lib/layouts/beamer.layout:1523
 #: src/FontInfo.cpp:48 src/frontends/qt/GuiCharacter.cpp:106
 #: src/frontends/qt/GuiIndex.cpp:45
 msgid "Bold"
 msgstr "Полужирный"
 
-#: lib/layouts/beamer.layout:1504 lib/layouts/econsocart.layout:136
+#: lib/layouts/beamer.layout:1541 lib/layouts/econsocart.layout:136
 #: lib/layouts/ectaart.layout:178
 msgid "Emphasize"
 msgstr "Выделение"
 
-#: lib/layouts/beamer.layout:1506
+#: lib/layouts/beamer.layout:1543
 msgid "Emph."
 msgstr "Выделение"
 
-#: lib/layouts/beamer.layout:1524 lib/layouts/beamer.layout:1526
+#: lib/layouts/beamer.layout:1561 lib/layouts/beamer.layout:1563
 msgid "Alert"
 msgstr "Предупреждение"
 
-#: lib/layouts/beamer.layout:1544 lib/layouts/beamer.layout:1546
+#: lib/layouts/beamer.layout:1581 lib/layouts/beamer.layout:1583
 #: lib/layouts/jlreq-book.layout:25 lib/layouts/jlreq-book.layout:52
 #: lib/layouts/jlreq-book.layout:59 lib/layouts/sn-jnl.layout:243
 #: lib/layouts/svcommon.inc:73 lib/layouts/svcommon.inc:100
@@ -11700,114 +11711,114 @@ msgstr "Предупреждение"
 msgid "Structure"
 msgstr "Структура"
 
-#: lib/layouts/beamer.layout:1608 lib/layouts/beamer.layout:1610
+#: lib/layouts/beamer.layout:1645 lib/layouts/beamer.layout:1647
 #: lib/layouts/powerdot.layout:658
 msgid "Visible"
 msgstr "Видимый текст"
 
-#: lib/layouts/beamer.layout:1630 lib/layouts/beamer.layout:1632
+#: lib/layouts/beamer.layout:1667 lib/layouts/beamer.layout:1669
 msgid "Invisible"
 msgstr "Невидимый текст"
 
-#: lib/layouts/beamer.layout:1652 lib/layouts/beamer.layout:1654
+#: lib/layouts/beamer.layout:1689 lib/layouts/beamer.layout:1691
 msgid "Alternative"
 msgstr "Альтернатива"
 
-#: lib/layouts/beamer.layout:1670
+#: lib/layouts/beamer.layout:1707
 msgid "Default Text"
 msgstr "Текст по умолчанию"
 
-#: lib/layouts/beamer.layout:1671
+#: lib/layouts/beamer.layout:1708
 msgid "Enter the default text here"
 msgstr "Введите текст по умолчанию"
 
-#: lib/layouts/beamer.layout:1680
+#: lib/layouts/beamer.layout:1717
 msgid "Beamer Note"
 msgstr "Заметка Beamer"
 
-#: lib/layouts/beamer.layout:1698
+#: lib/layouts/beamer.layout:1735
 msgid "Note Options"
 msgstr "Параметры заметки"
 
-#: lib/layouts/beamer.layout:1699
+#: lib/layouts/beamer.layout:1736
 msgid "Specifiy note options (see beamer manual)"
 msgstr "Укажите параметры заметки (см. руководство по Beamer)"
 
-#: lib/layouts/beamer.layout:1704
+#: lib/layouts/beamer.layout:1741
 msgid "ArticleMode"
 msgstr "Режим статьи"
 
-#: lib/layouts/beamer.layout:1710
+#: lib/layouts/beamer.layout:1747
 msgid "Article"
 msgstr "Статья"
 
-#: lib/layouts/beamer.layout:1716
+#: lib/layouts/beamer.layout:1753
 msgid "PresentationMode"
 msgstr "Режим презентации"
 
-#: lib/layouts/beamer.layout:1722
+#: lib/layouts/beamer.layout:1759
 msgid "Presentation"
 msgstr "Презентация"
 
-#: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
+#: lib/layouts/beamer.layout:1774 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #, fuzzy
 msgid "Sub-Table"
 msgstr "Таблица"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "Table ##"
 msgstr "Таблица ##"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "table ##"
 msgstr "Таблица ##"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Tables ##"
 msgstr "Таблица ##"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "tables ##"
 msgstr "Таблица ##"
 
-#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1788 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
 #: lib/layouts/stdfloats.inc:29
 msgid "Figure"
 msgstr "Рисунок"
 
-#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1788 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
 #, fuzzy
 msgid "Sub-Figure"
 msgstr "Рисунок"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "Figure ##"
 msgstr "Рисунок ##"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figure ##"
 msgstr "Рисунок ##"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figures ##"
 msgstr "Рисунок ##"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figures ##"
@@ -19842,10 +19853,6 @@ msgstr "стр."
 msgid "Nomenclature[[output]]"
 msgstr "Список обозначений"
 
-#: lib/layouts/stdlayouts.inc:94 src/insets/InsetInclude.cpp:420
-msgid "Verbatim*"
-msgstr "Буквально*"
-
 #: lib/layouts/stdlists.inc:76
 #, fuzzy
 msgid "Item[[enumerate]]"
@@ -25990,17 +25997,17 @@ msgid "Copy as Reference|R"
 msgstr "Копировать как ссылку|К"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:874
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5028 src/mathed/InsetMathNest.cpp:874
 msgid "Cut"
 msgstr "Вырезать"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2692
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2700
 msgid "Copy"
 msgstr "Копировать"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4973
 #: src/frontends/qt/GuiToolbar.cpp:468 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:844
 msgid "Paste"
@@ -33409,7 +33416,7 @@ msgstr "MS Word Office Open XML|O"
 msgid "Table (CSV)"
 msgstr "Таблица (CSV)"
 
-#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
+#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1989
 #: src/mathed/InsetMathMacroTemplate.cpp:550
 msgid "LyX"
 msgstr "LyX"
@@ -33964,7 +33971,7 @@ msgstr ""
 "Файл %1$s создан в более новой версии LyX. Сценарий lyx2lyx не смог "
 "преобразовать его."
 
-#: src/Buffer.cpp:1516 src/Buffer.cpp:4941 src/Buffer.cpp:5050
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4942 src/Buffer.cpp:5051
 msgid "File is read-only"
 msgstr "Документ доступен только для чтения"
 
@@ -33988,8 +33995,8 @@ msgid "Overwrite modified file?"
 msgstr "Перезаписать изменённый файл?"
 
 #: src/Buffer.cpp:1529 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
-#: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3335
+#: src/frontends/qt/GuiView.cpp:3602 src/frontends/qt/GuiView.cpp:3707
 msgid "&Overwrite"
 msgstr "&Перезаписать"
 
@@ -34233,7 +34240,7 @@ msgstr "Ветка \"%1$s\" уже существует."
 msgid "Error viewing the output file."
 msgstr "Ошибка при просмотре выходного файла."
 
-#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3151
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -34274,57 +34281,57 @@ msgstr ""
 "В пути к базам данных BibTeX есть пробелы.\n"
 "BibTeX не сможет найти их."
 
-#: src/Buffer.cpp:4296
+#: src/Buffer.cpp:4297
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Просмотр исходного кода для абзаца %1$d"
 
-#: src/Buffer.cpp:4301
+#: src/Buffer.cpp:4302
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Просмотр исходного кода абзацев %1$s-%2$s"
 
-#: src/Buffer.cpp:4359
+#: src/Buffer.cpp:4360
 msgid "Preview source code"
 msgstr "Просмотр исходного кода"
 
-#: src/Buffer.cpp:4361
+#: src/Buffer.cpp:4362
 msgid "Preview preamble"
 msgstr "Просмотр преамбулы"
 
-#: src/Buffer.cpp:4363
+#: src/Buffer.cpp:4364
 msgid "Preview body"
 msgstr "Просмотр текста документа"
 
-#: src/Buffer.cpp:4379
+#: src/Buffer.cpp:4380
 msgid "Plain text does not have a preamble."
 msgstr "Простой текст не имеет преамбулы."
 
-#: src/Buffer.cpp:4523
+#: src/Buffer.cpp:4524
 msgid "Autosaving current document..."
 msgstr "Автосохранение текущего документа..."
 
-#: src/Buffer.cpp:4653
+#: src/Buffer.cpp:4654
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Нет информации для экспортирования формата %1$s."
 
-#: src/Buffer.cpp:4657
+#: src/Buffer.cpp:4658
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 "Подсказка: используйте системные шрифты или установите входную кодировку "
 "'%1$s'"
 
-#: src/Buffer.cpp:4659
+#: src/Buffer.cpp:4660
 msgid "Couldn't export file"
 msgstr "Невозможно экспортировать файл"
 
-#: src/Buffer.cpp:4727 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3308
 msgid "File name error"
 msgstr "Ошибка в названии файла"
 
-#: src/Buffer.cpp:4728
+#: src/Buffer.cpp:4729
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -34337,21 +34344,21 @@ msgstr ""
 "содержит пробелы, но ваш установленный TeX не разрешает их. Сохраните файл в "
 "каталог с именем без пробелов."
 
-#: src/Buffer.cpp:4818 src/Buffer.cpp:4848 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4819 src/Buffer.cpp:4849 src/frontends/qt/GuiView.cpp:959
 msgid "Document export cancelled."
 msgstr "Экспорт документа отменён."
 
-#: src/Buffer.cpp:4851
+#: src/Buffer.cpp:4852
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Документ экспортирован из %1$s в файл `%2$s'"
 
-#: src/Buffer.cpp:4858
+#: src/Buffer.cpp:4859
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Документ экспортирован как %1$s"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4928
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -34362,23 +34369,23 @@ msgstr ""
 "\n"
 "Восстановить аварийную копию?"
 
-#: src/Buffer.cpp:4930
+#: src/Buffer.cpp:4931
 msgid "Load emergency save?"
 msgstr "Загрузить аварийную копию?"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 msgid "&Recover"
 msgstr "&Восстановить"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 msgid "&Load Original"
 msgstr "Загрузить &исходный"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 msgid "&Only show difference"
 msgstr "Показывать только различия"
 
-#: src/Buffer.cpp:4942
+#: src/Buffer.cpp:4943
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
@@ -34387,15 +34394,15 @@ msgstr ""
 "Аварийный файл успешно загружен, но исходный файл %1$s помечен только для "
 "чтения. Пожалуйста, не забудьте сохранить документ в другой файл."
 
-#: src/Buffer.cpp:4949
+#: src/Buffer.cpp:4950
 msgid "Document was successfully recovered."
 msgstr "Документ был успешно восстановлен."
 
-#: src/Buffer.cpp:4951
+#: src/Buffer.cpp:4952
 msgid "Document was NOT successfully recovered."
 msgstr "Документ НЕ был успешно восстановлен."
 
-#: src/Buffer.cpp:4952
+#: src/Buffer.cpp:4953
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -34404,31 +34411,31 @@ msgstr ""
 "Удалить аварийный файл?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4956 src/Buffer.cpp:4968
+#: src/Buffer.cpp:4957 src/Buffer.cpp:4969
 msgid "Delete emergency file?"
 msgstr "Удалить аварийный файл?"
 
-#: src/Buffer.cpp:4957 src/Buffer.cpp:4970
+#: src/Buffer.cpp:4958 src/Buffer.cpp:4971
 msgid "&Keep"
 msgstr "Хранить"
 
-#: src/Buffer.cpp:4961
+#: src/Buffer.cpp:4962
 msgid "Emergency file deleted"
 msgstr "Аварийный файл удалён"
 
-#: src/Buffer.cpp:4962
+#: src/Buffer.cpp:4963
 msgid "Do not forget to save your file now!"
 msgstr "Не забудьте сохранить ваш файл прямо сейчас!"
 
-#: src/Buffer.cpp:4969
+#: src/Buffer.cpp:4970
 msgid "Remove emergency file now?"
 msgstr "Удалить аварийный файл?"
 
-#: src/Buffer.cpp:4992
+#: src/Buffer.cpp:4993
 msgid "Can't rename emergency file!"
 msgstr "Невозможно переименовать аварийный файл!"
 
-#: src/Buffer.cpp:4993
+#: src/Buffer.cpp:4994
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
@@ -34438,11 +34445,11 @@ msgstr ""
 "Иначе вас снова спросят об этом при следующей попытке загрузить этот файл и "
 "это может перезаписать вашу собственную работу."
 
-#: src/Buffer.cpp:4998
+#: src/Buffer.cpp:4999
 msgid "Emergency File Renamed"
 msgstr "Аварийный файл переименован"
 
-#: src/Buffer.cpp:4999
+#: src/Buffer.cpp:5000
 #, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -34451,7 +34458,7 @@ msgstr ""
 "Аварийный файл переименован в:\n"
 " %1$s"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5039
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -34462,19 +34469,19 @@ msgstr ""
 "\n"
 "Загрузить резервную копию вместо текущей?"
 
-#: src/Buffer.cpp:5040
+#: src/Buffer.cpp:5041
 msgid "Load backup?"
 msgstr "Загрузить резервную копию?"
 
-#: src/Buffer.cpp:5041
+#: src/Buffer.cpp:5042
 msgid "&Load backup"
 msgstr "Загрузить &резервную копию"
 
-#: src/Buffer.cpp:5041
+#: src/Buffer.cpp:5042
 msgid "Load &original"
 msgstr "Загрузить &первоначальную"
 
-#: src/Buffer.cpp:5051
+#: src/Buffer.cpp:5052
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
@@ -34483,25 +34490,25 @@ msgstr ""
 "Резервная копия успешно загружена, но первоначальный файл %1$s доступен "
 "только для чтения. Пожалуйста сохраните документ в другой файл."
 
-#: src/Buffer.cpp:5443
+#: src/Buffer.cpp:5444
 msgid "Senseless!!! "
 msgstr "Бессмысленно!!! "
 
-#: src/Buffer.cpp:5667
+#: src/Buffer.cpp:5668
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Документ %1$s перезагружен."
 
-#: src/Buffer.cpp:5670
+#: src/Buffer.cpp:5671
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Не удалось перезагрузить документ %1$s."
 
-#: src/Buffer.cpp:5843
+#: src/Buffer.cpp:5844
 msgid "File deleted from disk"
 msgstr "Файл удалён с диска"
 
-#: src/Buffer.cpp:5844
+#: src/Buffer.cpp:5845
 #, fuzzy, c-format
 msgid ""
 "The file\n"
@@ -34619,8 +34626,8 @@ msgstr ""
 msgid "Document class not available"
 msgstr "Класс документа недоступен"
 
-#: src/BufferParams.cpp:2153 src/BufferParams.cpp:2314
-#: src/BufferParams.cpp:2873 src/Encoding.cpp:264 src/Paragraph.cpp:3214
+#: src/BufferParams.cpp:2159 src/BufferParams.cpp:2320
+#: src/BufferParams.cpp:2879 src/Encoding.cpp:264 src/Paragraph.cpp:3214
 #: src/frontends/qt/LaTeXHighlighter.cpp:178
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
@@ -34630,8 +34637,8 @@ msgstr "Класс документа недоступен"
 msgid "LyX Warning: "
 msgstr "Предупреждение LyX: "
 
-#: src/BufferParams.cpp:2154 src/BufferParams.cpp:2315
-#: src/BufferParams.cpp:2874 src/Encoding.cpp:265 src/Paragraph.cpp:3215
+#: src/BufferParams.cpp:2160 src/BufferParams.cpp:2321
+#: src/BufferParams.cpp:2880 src/Encoding.cpp:265 src/Paragraph.cpp:3215
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
@@ -34640,11 +34647,11 @@ msgstr "Предупреждение LyX: "
 msgid "uncodable character"
 msgstr "некодируемый символ"
 
-#: src/BufferParams.cpp:2167
+#: src/BufferParams.cpp:2173
 msgid "Uncodable character in document metadata"
 msgstr "Некодируемый символ в метаданных документа"
 
-#: src/BufferParams.cpp:2169
+#: src/BufferParams.cpp:2175
 #, c-format
 msgid ""
 "The metadata of your document contains glyphs that are unknown in the "
@@ -34662,11 +34669,11 @@ msgstr ""
 "Выберите подходящую кодировку (такую как utf8)\n"
 "или измените метаданные."
 
-#: src/BufferParams.cpp:2328
+#: src/BufferParams.cpp:2334
 msgid "Uncodable character in class options"
 msgstr "Некодируемый символ в параметрах класса"
 
-#: src/BufferParams.cpp:2330
+#: src/BufferParams.cpp:2336
 #, c-format
 msgid ""
 "The class options of your document contain glyphs that are unknown in the "
@@ -34684,7 +34691,7 @@ msgstr ""
 "Выберите подходящую кодировку (такую как utf8)\n"
 "или измените параметры класса."
 
-#: src/BufferParams.cpp:2839
+#: src/BufferParams.cpp:2845
 #, c-format
 msgid ""
 "A layout definition sets the catcode of '@' to 12 ('other') in a context "
@@ -34692,15 +34699,15 @@ msgid ""
 "%1$sPlease fix or report!"
 msgstr ""
 
-#: src/BufferParams.cpp:2843
+#: src/BufferParams.cpp:2849
 msgid "Catcode mismatch"
 msgstr ""
 
-#: src/BufferParams.cpp:2887
+#: src/BufferParams.cpp:2893
 msgid "Uncodable character in user preamble"
 msgstr "Некодируемый символ в преамбуле пользователя"
 
-#: src/BufferParams.cpp:2889
+#: src/BufferParams.cpp:2895
 #, c-format
 msgid ""
 "The user preamble of your document contains glyphs that are unknown in the "
@@ -34718,7 +34725,7 @@ msgstr ""
 "Выберите подходящую кодировку (такую как utf8)\n"
 "или измените код преамбулы."
 
-#: src/BufferParams.cpp:3228
+#: src/BufferParams.cpp:3234
 #, c-format
 msgid ""
 "The layout file:\n"
@@ -34730,11 +34737,11 @@ msgstr ""
 "Файл макета %1$s не найден. Будут использованы класс документа и макет по "
 "умолчанию. LyX не сможет произвести корректный вывод."
 
-#: src/BufferParams.cpp:3234
+#: src/BufferParams.cpp:3240
 msgid "Document class not found"
 msgstr "Класс документа не найден"
 
-#: src/BufferParams.cpp:3241
+#: src/BufferParams.cpp:3247
 #, c-format
 msgid ""
 "Due to some error in it, the layout file:\n"
@@ -34747,23 +34754,23 @@ msgstr ""
 "использованы класс документа и макет по умолчанию. LyX не сможет произвести "
 "корректный вывод."
 
-#: src/BufferParams.cpp:3247 src/BufferView.cpp:1551 src/BufferView.cpp:1583
+#: src/BufferParams.cpp:3253 src/BufferView.cpp:1551 src/BufferView.cpp:1583
 msgid "Could not load class"
 msgstr "Не удалось загрузить класс"
 
-#: src/BufferParams.cpp:3293
+#: src/BufferParams.cpp:3299
 msgid "Error reading internal layout information"
 msgstr "Ошибка чтения внутренней информации макета"
 
-#: src/BufferParams.cpp:3294 src/TextClass.cpp:2033 src/TextClass.cpp:2066
+#: src/BufferParams.cpp:3300 src/TextClass.cpp:2033 src/TextClass.cpp:2066
 msgid "Read Error"
 msgstr "Ошибка чтения"
 
-#: src/BufferParams.cpp:4484
+#: src/BufferParams.cpp:4490
 msgid "No bibliography processor found!"
 msgstr "Библиографические процессоры не найдены!"
 
-#: src/BufferParams.cpp:4486
+#: src/BufferParams.cpp:4492
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -34776,11 +34783,11 @@ msgstr ""
 "библиографию и ссылки.\n"
 "Пожалуйста, исправьте вашу установку!"
 
-#: src/BufferParams.cpp:4494
+#: src/BufferParams.cpp:4500
 msgid "Requested bibliography processor not found!"
 msgstr "Заданный библиографический процессор не найден!"
 
-#: src/BufferParams.cpp:4496
+#: src/BufferParams.cpp:4502
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -34796,12 +34803,12 @@ msgstr ""
 "внимательно результат!\n"
 "Для корректной работы требуется установить недостающий процессор."
 
-#: src/BufferParams.cpp:4527
+#: src/BufferParams.cpp:4533
 #, fuzzy
 msgid "Requested bibliography command rejected"
 msgstr "Заданный библиографический процессор не найден!"
 
-#: src/BufferParams.cpp:4528
+#: src/BufferParams.cpp:4534
 msgid "The bibliography processor command contains prohibited characters."
 msgstr ""
 
@@ -34821,12 +34828,12 @@ msgstr "Документ доступен только для чтения"
 msgid "Document has been modified externally"
 msgstr "Документ был изменён внешней программой"
 
-#: src/BufferView.cpp:1235 src/insets/InsetTabular.cpp:4872
+#: src/BufferView.cpp:1235 src/insets/InsetTabular.cpp:4902
 msgid "This portion of the document is deleted."
 msgstr "Эта часть документа удалена."
 
-#: src/BufferView.cpp:1278 src/BufferView.cpp:2677
-#: src/frontends/qt/GuiView.cpp:4795 src/frontends/qt/GuiView.cpp:4892
+#: src/BufferView.cpp:1278 src/BufferView.cpp:2685
+#: src/frontends/qt/GuiView.cpp:4833 src/frontends/qt/GuiView.cpp:4930
 msgid "Absolute filename expected."
 msgstr "Ожидается абсолютное имя файла."
 
@@ -34843,11 +34850,11 @@ msgstr "Больше нет информации для отмены"
 msgid "No further redo information"
 msgstr "Нет дальнейшей информации для повторения отменённого действия"
 
-#: src/BufferView.cpp:1917 src/BufferView.cpp:1932 src/BufferView.cpp:1965
+#: src/BufferView.cpp:1925 src/BufferView.cpp:1940 src/BufferView.cpp:1973
 msgid "Search string not found!"
 msgstr "Строка не найдена!"
 
-#: src/BufferView.cpp:1987 src/lyxfind.cpp:372
+#: src/BufferView.cpp:1995 src/lyxfind.cpp:372
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
@@ -34855,26 +34862,26 @@ msgstr ""
 "Достигнут конец файла при поиске вперёд.\n"
 "Продолжать поиск с начала?"
 
-#: src/BufferView.cpp:1989 src/BufferView.cpp:2000
+#: src/BufferView.cpp:1997 src/BufferView.cpp:2008
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:377
 msgid "Wrap search?"
 msgstr "Продолжить поиск?"
 
-#: src/BufferView.cpp:1990 src/BufferView.cpp:2001 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1998 src/BufferView.cpp:2009 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:324 src/lyxfind.cpp:354
 #: src/lyxfind.cpp:378
 msgid "&Yes"
 msgstr "Да"
 
-#: src/BufferView.cpp:1990 src/BufferView.cpp:2001 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1998 src/BufferView.cpp:2009 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:324 src/lyxfind.cpp:354
 #: src/lyxfind.cpp:378
 msgid "&No"
 msgstr "Нет"
 
-#: src/BufferView.cpp:1998 src/lyxfind.cpp:375
+#: src/BufferView.cpp:2006 src/lyxfind.cpp:375
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
@@ -34882,98 +34889,98 @@ msgstr ""
 "Достигнуто начало файла при поиске назад.\n"
 "Продолжать поиск с конца?"
 
-#: src/BufferView.cpp:2107
+#: src/BufferView.cpp:2115
 msgid "Mark off"
 msgstr "Пометка выключена"
 
-#: src/BufferView.cpp:2113
+#: src/BufferView.cpp:2121
 msgid "Mark on"
 msgstr "Пометка включена"
 
-#: src/BufferView.cpp:2120
+#: src/BufferView.cpp:2128
 msgid "Mark removed"
 msgstr "Пометка удалена"
 
-#: src/BufferView.cpp:2123
+#: src/BufferView.cpp:2131
 msgid "Mark set"
 msgstr "Пометка установлена"
 
-#: src/BufferView.cpp:2226
+#: src/BufferView.cpp:2234
 msgid "Statistics for the selection:"
 msgstr "Статистика для выделения:"
 
-#: src/BufferView.cpp:2228
+#: src/BufferView.cpp:2236
 msgid "Statistics for the document:"
 msgstr "Статистика для документа:"
 
-#: src/BufferView.cpp:2231
+#: src/BufferView.cpp:2239
 #, c-format
 msgid "%1$d words"
 msgstr "Слов: %1$d"
 
-#: src/BufferView.cpp:2233
+#: src/BufferView.cpp:2241
 msgid "One word"
 msgstr "Слов: 1"
 
-#: src/BufferView.cpp:2236
+#: src/BufferView.cpp:2244
 #, c-format
 msgid "%1$d characters"
 msgstr "Знаков: %1$d"
 
-#: src/BufferView.cpp:2238
+#: src/BufferView.cpp:2246
 msgid "One character"
 msgstr "Знаков: 1"
 
-#: src/BufferView.cpp:2241
+#: src/BufferView.cpp:2249
 #, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "Знаков (без пробелов): %1$d"
 
-#: src/BufferView.cpp:2243
+#: src/BufferView.cpp:2251
 msgid "One character (no blanks)"
 msgstr "Знаков (без пробелов): 1"
 
-#: src/BufferView.cpp:2245
+#: src/BufferView.cpp:2253
 msgid "Statistics"
 msgstr "Статистика"
 
-#: src/BufferView.cpp:2513
+#: src/BufferView.cpp:2521
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr ""
 "`inset-forall' прерывается так как количество действий больше, чем %1$d"
 
-#: src/BufferView.cpp:2515
+#: src/BufferView.cpp:2523
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr "Применено \"%1$s\" к %2$d вставкам"
 
-#: src/BufferView.cpp:2523
+#: src/BufferView.cpp:2531
 msgid "Branch name"
 msgstr "Ветка"
 
-#: src/BufferView.cpp:2530 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2538 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr "Ветка уже существует"
 
-#: src/BufferView.cpp:3500
+#: src/BufferView.cpp:3509
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Вставка документа %1$s..."
 
-#: src/BufferView.cpp:3517
+#: src/BufferView.cpp:3526
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Документ %1$s вставлен."
 
-#: src/BufferView.cpp:3519
+#: src/BufferView.cpp:3528
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "Невозможно вставить документ %1$s"
 
-#: src/BufferView.cpp:4043
+#: src/BufferView.cpp:4052
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -34984,11 +34991,11 @@ msgstr ""
 "%1$s\n"
 "из-за ошибки: %2$s"
 
-#: src/BufferView.cpp:4045
+#: src/BufferView.cpp:4054
 msgid "Could not read file"
 msgstr "Нельзя прочесть файл"
 
-#: src/BufferView.cpp:4052
+#: src/BufferView.cpp:4061
 #, c-format
 msgid ""
 "%1$s\n"
@@ -34997,17 +35004,17 @@ msgstr ""
 "%1$s\n"
 " невозможно прочесть."
 
-#: src/BufferView.cpp:4053 src/frontends/qt/qt_helpers.cpp:324
+#: src/BufferView.cpp:4062 src/frontends/qt/qt_helpers.cpp:324
 #: src/frontends/qt/qt_helpers.cpp:331 src/frontends/qt/qt_helpers.cpp:397
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "Невозможно открыть файл"
 
-#: src/BufferView.cpp:4060
+#: src/BufferView.cpp:4069
 msgid "Reading not UTF-8 encoded file"
 msgstr "Считывается файл не в кодировке UTF-8"
 
-#: src/BufferView.cpp:4061
+#: src/BufferView.cpp:4070
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -35607,7 +35614,7 @@ msgstr ""
 "<p>Хотите запустить этот конвертер?</p><p><b>Запускайте только в том случае, "
 "если вы доверяете источнику/отправителю документа LyX!</b></p>"
 
-#: src/Converter.cpp:384 src/LaTeX.cpp:960 src/LaTeX.cpp:966
+#: src/Converter.cpp:384 src/LaTeX.cpp:967 src/LaTeX.cpp:973
 msgid "Do &not allow"
 msgstr "Не разрешать"
 
@@ -35615,7 +35622,7 @@ msgstr "Не разрешать"
 msgid "Do &not run"
 msgstr "Не запускать"
 
-#: src/Converter.cpp:385 src/LaTeX.cpp:960 src/LaTeX.cpp:966
+#: src/Converter.cpp:385 src/LaTeX.cpp:967 src/LaTeX.cpp:973
 msgid "A&llow"
 msgstr "Разрешить"
 
@@ -35623,7 +35630,7 @@ msgstr "Разрешить"
 msgid "&Run"
 msgstr "Запустить"
 
-#: src/Converter.cpp:387 src/LaTeX.cpp:967
+#: src/Converter.cpp:387 src/LaTeX.cpp:974
 msgid "&Always allow for this document"
 msgstr "Всегда разрешать для этого документа"
 
@@ -35908,7 +35915,7 @@ msgstr "&Оставить файл"
 msgid "Overwrite &all"
 msgstr "Перезаписать все"
 
-#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:831
+#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:867
 msgid "&Cancel export"
 msgstr "Отменить &экспорт"
 
@@ -36027,7 +36034,7 @@ msgstr "Имя %1$s, "
 msgid "Cannot view file"
 msgstr "Просмотр файла невозможен"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4427
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4465
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "Файл не существует: %1$s"
@@ -36120,19 +36127,19 @@ msgstr "Выполняется проход LaTeX номер %1$d"
 msgid "Running Bibliography Processor."
 msgstr "Выполняется библиографический процессор."
 
-#: src/LaTeX.cpp:433
+#: src/LaTeX.cpp:440
 msgid "Re-Running Bibliography Processor."
 msgstr "Повторно выполняется библиографический процессор."
 
-#: src/LaTeX.cpp:475 src/LaTeX.cpp:507
+#: src/LaTeX.cpp:482 src/LaTeX.cpp:514
 msgid "Running Index Processor."
 msgstr "Выполняется процессор указателя."
 
-#: src/LaTeX.cpp:484 src/LaTeX.cpp:516
+#: src/LaTeX.cpp:491 src/LaTeX.cpp:523
 msgid "Index Processor Error"
 msgstr "Ошибка процессора указателя"
 
-#: src/LaTeX.cpp:485 src/LaTeX.cpp:517
+#: src/LaTeX.cpp:492 src/LaTeX.cpp:524
 msgid ""
 "The index processor did not run successfully. Please check the output of "
 "View > Messages Pane!"
@@ -36140,16 +36147,16 @@ msgstr ""
 "Процессор указателя не был успешно запущен. Пожалуйста, проверьте вывод Вид "
 "> Панель сообщений!"
 
-#: src/LaTeX.cpp:692
+#: src/LaTeX.cpp:699
 msgid "Running Nomenclature Processor."
 msgstr "Выполняется процессор номенклатуры."
 
-#: src/LaTeX.cpp:943
+#: src/LaTeX.cpp:950
 #, fuzzy
 msgid "A bibliography or index processor requires your authorization"
 msgstr "Внешний конвертер требует вашей авторизации"
 
-#: src/LaTeX.cpp:945
+#: src/LaTeX.cpp:952
 #, fuzzy, c-format
 msgid ""
 "<p>The following bibliography or index processor has been requested to run "
@@ -36162,7 +36169,7 @@ msgstr ""
 "произвольные команды на вашей системе, в том числе опасные, если они будут "
 "проинструктированы вредоносным документом LyX.</p>"
 
-#: src/LaTeX.cpp:952
+#: src/LaTeX.cpp:959
 #, fuzzy
 msgid ""
 "<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
@@ -36172,23 +36179,23 @@ msgstr ""
 "p><p><b>Разрешайте это только в том случае, если вы доверяете источнику/"
 "отправителю документа LyX!</b></p>"
 
-#: src/LaTeX.cpp:1355
+#: src/LaTeX.cpp:1377
 msgid "(NOTE: The erroneous command is in the preamble)"
 msgstr "(ЗАМЕТКА: Ошибочная команда в преамбуле)"
 
-#: src/LaTeX.cpp:1851 src/LaTeX.cpp:1857 src/LaTeX.cpp:1866
+#: src/LaTeX.cpp:1873 src/LaTeX.cpp:1879 src/LaTeX.cpp:1888
 msgid "BibTeX error: "
 msgstr "Ошибка BibTeX: "
 
-#: src/LaTeX.cpp:1873
+#: src/LaTeX.cpp:1895
 msgid "Biber error: "
 msgstr "Ошибка Biber: "
 
-#: src/LaTeX.cpp:1902
+#: src/LaTeX.cpp:1924
 msgid "Makeindex error: "
 msgstr "Ошибка Makeindex: "
 
-#: src/LaTeX.cpp:1911
+#: src/LaTeX.cpp:1933
 msgid "Xindy error: "
 msgstr "Ошибка Xindy: "
 
@@ -37137,7 +37144,7 @@ msgstr "LyX VC: Сообщение журнала"
 msgid "(no log message)"
 msgstr "(нет сообщения)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4290
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4328
 msgid "LyX VC: Log Message"
 msgstr "LyX VC: Сообщение для журнала сообщений"
 
@@ -37158,7 +37165,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "Откат к версии из репозитория"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4941
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4979
 msgid "&Revert"
 msgstr "Откатить"
 
@@ -37274,31 +37281,31 @@ msgstr ", Символ: 0x"
 msgid ", Boundary: "
 msgstr ", Граница: "
 
-#: src/Text.cpp:2854
+#: src/Text.cpp:2859
 msgid "No font change defined."
 msgstr "Изменения шрифта не определены."
 
-#: src/Text.cpp:3531
+#: src/Text.cpp:3545
 msgid "Math editor mode"
 msgstr "Математический режим"
 
-#: src/Text.cpp:3533
+#: src/Text.cpp:3547
 msgid "No valid math formula"
 msgstr "Некорректная математическая формула"
 
-#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1355
+#: src/Text.cpp:3555 src/mathed/InsetMathNest.cpp:1355
 msgid "Already in regular expression mode"
 msgstr "Уже в режиме &регулярного выражения"
 
-#: src/Text.cpp:3554
+#: src/Text.cpp:3568
 msgid "Regexp editor mode"
 msgstr "Режим редактора regexp"
 
-#: src/Text.cpp:3968
+#: src/Text.cpp:3995
 msgid "Action flattens document structure"
 msgstr "Действие упрощает структуру документа"
 
-#: src/Text.cpp:3969
+#: src/Text.cpp:3996
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
@@ -37308,53 +37315,53 @@ msgstr ""
 "находились на разных уровнях, будут находиться на одном уровне, поскольку "
 "больше нет более низкого или более высокого уровня заголовка. Продолжить?"
 
-#: src/Text.cpp:3974
+#: src/Text.cpp:4001
 msgid "&Yes, continue nonetheless"
 msgstr "&Да, всё равно продолжить"
 
-#: src/Text.cpp:3975
+#: src/Text.cpp:4002
 msgid "&No, quit operation"
 msgstr "&Нет, завершить операцию"
 
-#: src/Text.cpp:5035
+#: src/Text.cpp:5062
 msgid "Layout "
 msgstr "Макет "
 
-#: src/Text.cpp:5036 src/Text.cpp:5597
+#: src/Text.cpp:5063 src/Text.cpp:5622
 msgid " not known"
 msgstr " неизвестен"
 
-#: src/Text.cpp:5596
+#: src/Text.cpp:5621
 msgid "Table Style "
 msgstr "Стиль таблиц "
 
-#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1941
+#: src/Text.cpp:5831 src/frontends/qt/GuiApplication.cpp:1941
 msgid "Missing argument"
 msgstr "Отсутствует аргумент"
 
-#: src/Text.cpp:5973
+#: src/Text.cpp:5998
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr "Недопустимый параметр (число превышает размер стека)!"
 
-#: src/Text.cpp:5977
+#: src/Text.cpp:6002
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr "Недопустимый параметр (введите положительное число)!"
 
-#: src/Text.cpp:5982 src/Text.cpp:5996
+#: src/Text.cpp:6007 src/Text.cpp:6021
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr "Применены свойства текста: %1$s"
 
-#: src/Text.cpp:5998
+#: src/Text.cpp:6023
 #, fuzzy
 msgid "Invalid argument of textstyle-update"
 msgstr "Недопустимый аргумент для master-buffer-forall"
 
-#: src/Text.cpp:6155
+#: src/Text.cpp:6180
 msgid "Path to thesaurus directory not set!"
 msgstr "Каталог для словарей тезауруса не задан!"
 
-#: src/Text.cpp:6156
+#: src/Text.cpp:6181
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -37366,7 +37373,7 @@ msgstr ""
 "Пожалуйста, обратитесь к разделу 6.16.1 Руководства пользователя за\n"
 "инструкциями по настройке."
 
-#: src/Text.cpp:6282 src/Text.cpp:6293
+#: src/Text.cpp:6307 src/Text.cpp:6318
 msgid "Paragraph layout set"
 msgstr "Установлено размещение абзаца"
 
@@ -37575,7 +37582,7 @@ msgstr "Проверьте, установлен ли пакет GNU RCS в ва
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4206 src/frontends/qt/GuiView.cpp:4249
+#: src/frontends/qt/GuiView.cpp:4244 src/frontends/qt/GuiView.cpp:4287
 msgid "Revision control error."
 msgstr "Ошибка системы контроля версий."
 
@@ -37796,7 +37803,7 @@ msgstr ""
 "Документ %1$s уже загружен и содержит несохранённые изменения.\n"
 "Хотите ли вы отбросить эти изменения и загрузить версию документа с диска?"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4932
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4970
 msgid "Reload saved document?"
 msgstr "Вернуться к сохранённому документу?"
 
@@ -38183,7 +38190,7 @@ msgstr "Команда отключена"
 msgid "Bad debug value `%1$s'."
 msgstr "Недопустимое отладочное значение `%1$s'."
 
-#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2575
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2612
 msgid "Command not allowed without a buffer open"
 msgstr "Команда недопустима без открытых документов"
 
@@ -38475,9 +38482,9 @@ msgstr "все ссылки"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3014 src/frontends/qt/GuiView.cpp:3078
-#: src/frontends/qt/GuiView.cpp:3236 src/frontends/qt/GuiView.cpp:3370
-#: src/frontends/qt/GuiView.cpp:3490 src/frontends/qt/GuiView.cpp:3610
+#: src/frontends/qt/GuiView.cpp:3051 src/frontends/qt/GuiView.cpp:3115
+#: src/frontends/qt/GuiView.cpp:3274 src/frontends/qt/GuiView.cpp:3408
+#: src/frontends/qt/GuiView.cpp:3528 src/frontends/qt/GuiView.cpp:3648
 msgid "D&ocuments"
 msgstr "Документы"
 
@@ -38643,7 +38650,7 @@ msgstr "Удаление %1"
 #: src/frontends/qt/GuiCharacter.cpp:44 src/frontends/qt/GuiCharacter.cpp:57
 #: src/frontends/qt/GuiCharacter.cpp:78 src/frontends/qt/GuiCharacter.cpp:91
 #: src/frontends/qt/GuiCharacter.cpp:103 src/frontends/qt/GuiCharacter.cpp:114
-#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1270
+#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1307
 msgid "No change"
 msgstr "Без изменений"
 
@@ -38839,10 +38846,10 @@ msgstr "Файлы %1$s"
 msgid "Choose a filename to save the pasted graphic as"
 msgstr "Выберите имя файла, для сохранения вставленной графики"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3096
-#: src/frontends/qt/GuiView.cpp:3255 src/frontends/qt/GuiView.cpp:3271
-#: src/frontends/qt/GuiView.cpp:3283 src/frontends/qt/GuiView.cpp:3300
-#: src/frontends/qt/GuiView.cpp:3385 src/frontends/qt/GuiView.cpp:4904
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3309
+#: src/frontends/qt/GuiView.cpp:3321 src/frontends/qt/GuiView.cpp:3338
+#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:4942
 msgid "Canceled."
 msgstr "Отменено."
 
@@ -38872,8 +38879,8 @@ msgid "Select document"
 msgstr "Выберите документ"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3018 src/frontends/qt/GuiView.cpp:3082
-#: src/frontends/qt/GuiView.cpp:3374 src/frontends/qt/GuiView.cpp:3500
+#: src/frontends/qt/GuiView.cpp:3055 src/frontends/qt/GuiView.cpp:3119
+#: src/frontends/qt/GuiView.cpp:3412 src/frontends/qt/GuiView.cpp:3538
 msgid "LyX Documents (*.lyx)"
 msgstr "Документы LyX (*.lyx)"
 
@@ -40424,17 +40431,17 @@ msgstr ""
 msgid "Select example file"
 msgstr "Выберите файл примера"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3079
-#: src/frontends/qt/GuiView.cpp:3237 src/frontends/qt/GuiView.cpp:3371
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3116
+#: src/frontends/qt/GuiView.cpp:3275 src/frontends/qt/GuiView.cpp:3409
 msgid "&Examples"
 msgstr "&Примеры"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3013
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3050
 msgid "Select template file"
 msgstr "Выберите файл шаблона"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3015
-#: src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3052
+#: src/frontends/qt/GuiView.cpp:3529
 msgid "&Templates"
 msgstr "&Шаблоны"
 
@@ -40555,7 +40562,7 @@ msgstr ""
 " Обычно, вам не нужно устанавливать это, поскольку ширина наибольшей метки "
 "используется для всех элементов."
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3768
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3806
 msgid "&Close"
 msgstr "&Закрыть"
 
@@ -41621,7 +41628,7 @@ msgstr "неподвижный"
 msgid "Vertical Space Settings"
 msgstr "Вертикальный промежуток"
 
-#: src/frontends/qt/GuiView.cpp:162
+#: src/frontends/qt/GuiView.cpp:163
 msgid ""
 "The Document\n"
 "Processor[[welcome banner]]"
@@ -41629,39 +41636,39 @@ msgstr ""
 "The Document\n"
 "Processor[[welcome banner]]"
 
-#: src/frontends/qt/GuiView.cpp:163
+#: src/frontends/qt/GuiView.cpp:164
 msgid ""
 "1.0[[translating this to different value scales the welcome banner text size "
 "for your language]]"
 msgstr "1.0"
 
-#: src/frontends/qt/GuiView.cpp:166
+#: src/frontends/qt/GuiView.cpp:167
 msgid "version "
 msgstr " "
 
-#: src/frontends/qt/GuiView.cpp:166
+#: src/frontends/qt/GuiView.cpp:167
 msgid "unknown version"
 msgstr "неизвестная версия"
 
-#: src/frontends/qt/GuiView.cpp:646
+#: src/frontends/qt/GuiView.cpp:682
 msgid "Click here to stop export/output process"
 msgstr "Нажмите здесь, чтобы остановить процесс экспорта/вывода"
 
-#: src/frontends/qt/GuiView.cpp:685
+#: src/frontends/qt/GuiView.cpp:721
 msgid "Workarea zoom level. Drag, use Ctrl-+/- or Shift-Mousewheel to adjust."
 msgstr ""
 "Уровень масштабирования рабочей области. Перетащите, используйте Ctrl-+/- "
 "или Shift-колёсико мыши для настройки."
 
-#: src/frontends/qt/GuiView.cpp:737 src/frontends/qt/GuiView.cpp:845
-#: src/frontends/qt/GuiView.cpp:1032 src/frontends/qt/Menus.cpp:1936
-#: src/frontends/qt/Menus.cpp:1940 src/frontends/qt/Menus.cpp:1944
-#: src/frontends/qt/Menus.cpp:1948 src/frontends/qt/Menus.cpp:1952
-#: src/frontends/qt/Menus.cpp:1956
+#: src/frontends/qt/GuiView.cpp:773 src/frontends/qt/GuiView.cpp:881
+#: src/frontends/qt/GuiView.cpp:1069 src/frontends/qt/Menus.cpp:1942
+#: src/frontends/qt/Menus.cpp:1946 src/frontends/qt/Menus.cpp:1950
+#: src/frontends/qt/Menus.cpp:1954 src/frontends/qt/Menus.cpp:1958
+#: src/frontends/qt/Menus.cpp:1962
 msgid "[[ZOOM]]%1$d%"
 msgstr "[[ZOOM]]%1$d%"
 
-#: src/frontends/qt/GuiView.cpp:753
+#: src/frontends/qt/GuiView.cpp:789
 msgid ""
 "WARNING: LaTeX is allowed to execute external commands for this document. "
 "Right click to change."
@@ -41669,160 +41676,160 @@ msgstr ""
 "Предупреждение: LaTeX разрешено выполнять внешние команды для этого "
 "документа. Щёлкните правой кнопкой мыши, чтобы изменить это."
 
-#: src/frontends/qt/GuiView.cpp:827
+#: src/frontends/qt/GuiView.cpp:863
 msgid "Cancel Export?"
 msgstr "Отменить экспорт?"
 
-#: src/frontends/qt/GuiView.cpp:828
+#: src/frontends/qt/GuiView.cpp:864
 msgid "Do you want to cancel the background export process?"
 msgstr "Отменить фоновый процесс экспорта?"
 
-#: src/frontends/qt/GuiView.cpp:831
+#: src/frontends/qt/GuiView.cpp:867
 msgid "Co&ntinue"
 msgstr "Продолжить"
 
-#: src/frontends/qt/GuiView.cpp:920
+#: src/frontends/qt/GuiView.cpp:956
 #, c-format
 msgid "Successful export to format: %1$s"
 msgstr "Успешный экспорт в формат: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:929
+#: src/frontends/qt/GuiView.cpp:965
 #, c-format
 msgid "Error while exporting format: %1$s"
 msgstr "Ошибка при экспорте формата: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:932
+#: src/frontends/qt/GuiView.cpp:968
 #, c-format
 msgid "Successful preview of format: %1$s"
 msgstr "Успешный просмотр формата: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:935
+#: src/frontends/qt/GuiView.cpp:971
 #, c-format
 msgid "Error while previewing format: %1$s"
 msgstr "Ошибка при просмотре формата %1$s"
 
-#: src/frontends/qt/GuiView.cpp:938
+#: src/frontends/qt/GuiView.cpp:974
 #, c-format
 msgid "Conversion cancelled while previewing format: %1$s"
 msgstr "Преобразование отменено при просмотре формата: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:1272
+#: src/frontends/qt/GuiView.cpp:1309
 #, fuzzy
 msgid "None[[color]]"
 msgstr "(нет)"
 
-#: src/frontends/qt/GuiView.cpp:1273
+#: src/frontends/qt/GuiView.cpp:1310
 msgid "(Without)[[color]]"
 msgstr "(нет)"
 
-#: src/frontends/qt/GuiView.cpp:1421
+#: src/frontends/qt/GuiView.cpp:1458
 msgid "Exit LyX"
 msgstr "Выйти из LyX"
 
-#: src/frontends/qt/GuiView.cpp:1422
+#: src/frontends/qt/GuiView.cpp:1459
 msgid "LyX could not be closed because documents are being processed by LyX."
 msgstr "LyX не может быть закрыт, так как идёт обработка документов."
 
-#: src/frontends/qt/GuiView.cpp:1603
+#: src/frontends/qt/GuiView.cpp:1640
 #, c-format
 msgid "%1$d Word"
 msgstr "Слов: %1$d"
 
-#: src/frontends/qt/GuiView.cpp:1605
+#: src/frontends/qt/GuiView.cpp:1642
 #, c-format
 msgid "%1$d Words"
 msgstr "Слов: %1$d"
 
-#: src/frontends/qt/GuiView.cpp:1611
+#: src/frontends/qt/GuiView.cpp:1648
 #, c-format
 msgid "%1$d Character"
 msgstr "Знаков: %1$d"
 
-#: src/frontends/qt/GuiView.cpp:1613
+#: src/frontends/qt/GuiView.cpp:1650
 #, c-format
 msgid "%1$d Characters"
 msgstr "Знаков: %1$d"
 
-#: src/frontends/qt/GuiView.cpp:1618
+#: src/frontends/qt/GuiView.cpp:1655
 #, c-format
 msgid "%1$d Character (no Blanks)"
 msgstr "Знаков (без пробелов): %1$d"
 
-#: src/frontends/qt/GuiView.cpp:1620
+#: src/frontends/qt/GuiView.cpp:1657
 #, c-format
 msgid "%1$d Characters (no Blanks)"
 msgstr "Знаков (без пробелов): %1$d"
 
-#: src/frontends/qt/GuiView.cpp:1624
+#: src/frontends/qt/GuiView.cpp:1661
 msgid ", [[stats separator]]"
 msgstr ", [[stats separator]]"
 
-#: src/frontends/qt/GuiView.cpp:1643
+#: src/frontends/qt/GuiView.cpp:1680
 #, c-format
 msgid "%1$s (modified externally)"
 msgstr "%1$s (изменён внешней программой)"
 
-#: src/frontends/qt/GuiView.cpp:1773
+#: src/frontends/qt/GuiView.cpp:1810
 msgid "Welcome to LyX!"
 msgstr "Добро пожаловать в LyX!"
 
-#: src/frontends/qt/GuiView.cpp:2422
+#: src/frontends/qt/GuiView.cpp:2459
 msgid "Automatic save done."
 msgstr "Автосохранение выполнено."
 
-#: src/frontends/qt/GuiView.cpp:2423
+#: src/frontends/qt/GuiView.cpp:2460
 msgid "Automatic save failed!"
 msgstr "Автосохранение не удалось!"
 
-#: src/frontends/qt/GuiView.cpp:2503
+#: src/frontends/qt/GuiView.cpp:2540
 msgid "Command not allowed without any document open"
 msgstr "Команда недопустима без открытых документов"
 
-#: src/frontends/qt/GuiView.cpp:2581
+#: src/frontends/qt/GuiView.cpp:2618
 msgid "Invalid argument of master-buffer-forall"
 msgstr "Недопустимый аргумент для master-buffer-forall"
 
-#: src/frontends/qt/GuiView.cpp:2712
+#: src/frontends/qt/GuiView.cpp:2749
 msgid "Function toolbar-set requires two arguments!"
 msgstr "Для функции toolbar-set нужно задать 2 аргумента!"
 
-#: src/frontends/qt/GuiView.cpp:2719
+#: src/frontends/qt/GuiView.cpp:2756
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr "Неверный аргумент \"%1$s\" для функции toolbar-set!"
 
-#: src/frontends/qt/GuiView.cpp:2735 src/frontends/qt/GuiView.cpp:2748
-#: src/frontends/qt/GuiView.cpp:2765
+#: src/frontends/qt/GuiView.cpp:2772 src/frontends/qt/GuiView.cpp:2785
+#: src/frontends/qt/GuiView.cpp:2802
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "Неизвестная панель инструментов \"%1$s\""
 
-#: src/frontends/qt/GuiView.cpp:2907
+#: src/frontends/qt/GuiView.cpp:2944
 msgid "Zoom level cannot be less than %1$d%."
 msgstr "Масштаб не может быть меньше %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:2912
+#: src/frontends/qt/GuiView.cpp:2949
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "Масштаб не может быть больше %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:3042
+#: src/frontends/qt/GuiView.cpp:3079
 msgid "Document not loaded."
 msgstr "Документ невозможно загрузить."
 
-#: src/frontends/qt/GuiView.cpp:3077
+#: src/frontends/qt/GuiView.cpp:3114
 msgid "Select documents to open"
 msgstr "Выберите документы для открытия"
 
-#: src/frontends/qt/GuiView.cpp:3083
+#: src/frontends/qt/GuiView.cpp:3120
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "Резервные копии документов LyX (*.lyx~)"
 
-#: src/frontends/qt/GuiView.cpp:3084 src/frontends/qt/GuiView.cpp:4901
+#: src/frontends/qt/GuiView.cpp:3121 src/frontends/qt/GuiView.cpp:4939
 #: src/frontends/qt/qt_helpers.cpp:691
 msgid "All Files"
 msgstr "Все файлы"
 
-#: src/frontends/qt/GuiView.cpp:3115
+#: src/frontends/qt/GuiView.cpp:3152
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -41833,7 +41840,7 @@ msgstr ""
 "%1$s\n"
 "не существует."
 
-#: src/frontends/qt/GuiView.cpp:3127
+#: src/frontends/qt/GuiView.cpp:3164
 #, c-format
 msgid ""
 "File\n"
@@ -41844,48 +41851,48 @@ msgstr ""
 "%1$s\n"
 "не существует. Создать пустой файл?"
 
-#: src/frontends/qt/GuiView.cpp:3131
+#: src/frontends/qt/GuiView.cpp:3168
 msgid "File does not exist"
 msgstr "Файл не существует"
 
-#: src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3170
 msgid "Create &File"
 msgstr "Создать файл"
 
-#: src/frontends/qt/GuiView.cpp:3145
+#: src/frontends/qt/GuiView.cpp:3182
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "Открывается документ %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3150
+#: src/frontends/qt/GuiView.cpp:3187
 #, c-format
 msgid "Document %1$s opened."
 msgstr "Документ %1$s открыт."
 
-#: src/frontends/qt/GuiView.cpp:3153
+#: src/frontends/qt/GuiView.cpp:3190
 msgid "Version control detected."
 msgstr "Обнаружено управление версиями."
 
-#: src/frontends/qt/GuiView.cpp:3155
+#: src/frontends/qt/GuiView.cpp:3192
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "Невозможно открыть документ %1$s"
 
-#: src/frontends/qt/GuiView.cpp:3184
+#: src/frontends/qt/GuiView.cpp:3221
 msgid "Couldn't import file"
 msgstr "Невозможно импортировать файл"
 
-#: src/frontends/qt/GuiView.cpp:3185
+#: src/frontends/qt/GuiView.cpp:3222
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "Нет информации для импортирования из формата %1$s."
 
-#: src/frontends/qt/GuiView.cpp:3232
+#: src/frontends/qt/GuiView.cpp:3270
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "Выберите файл \"%1$s\" для импорта"
 
-#: src/frontends/qt/GuiView.cpp:3267
+#: src/frontends/qt/GuiView.cpp:3305
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
@@ -41894,8 +41901,8 @@ msgstr ""
 "Имя файла '%1$s' неверно!\n"
 "Прерывание импорта."
 
-#: src/frontends/qt/GuiView.cpp:3294 src/frontends/qt/GuiView.cpp:3559
-#: src/frontends/qt/GuiView.cpp:3664
+#: src/frontends/qt/GuiView.cpp:3332 src/frontends/qt/GuiView.cpp:3597
+#: src/frontends/qt/GuiView.cpp:3702
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -41906,33 +41913,33 @@ msgstr ""
 "\n"
 "Хотите перезаписать его?"
 
-#: src/frontends/qt/GuiView.cpp:3296 src/frontends/qt/GuiView.cpp:3563
-#: src/frontends/qt/GuiView.cpp:3668
+#: src/frontends/qt/GuiView.cpp:3334 src/frontends/qt/GuiView.cpp:3601
+#: src/frontends/qt/GuiView.cpp:3706
 msgid "Overwrite document?"
 msgstr "Перезаписать документ?"
 
-#: src/frontends/qt/GuiView.cpp:3305
+#: src/frontends/qt/GuiView.cpp:3343
 #, c-format
 msgid "Importing %1$s..."
 msgstr "Импортирование %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3308
+#: src/frontends/qt/GuiView.cpp:3346
 msgid "imported."
 msgstr "импортирован."
 
-#: src/frontends/qt/GuiView.cpp:3310
+#: src/frontends/qt/GuiView.cpp:3348
 msgid "file not imported!"
 msgstr "файл не импортирован!"
 
-#: src/frontends/qt/GuiView.cpp:3336
+#: src/frontends/qt/GuiView.cpp:3374
 msgid "newfile"
 msgstr "Новый документ "
 
-#: src/frontends/qt/GuiView.cpp:3369
+#: src/frontends/qt/GuiView.cpp:3407
 msgid "Select LyX document to insert"
 msgstr "Выберите документ LyX для вставки"
 
-#: src/frontends/qt/GuiView.cpp:3416
+#: src/frontends/qt/GuiView.cpp:3454
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -41945,23 +41952,23 @@ msgstr ""
 "Этот подкаталог ещё не существует.\n"
 "Вы хотите создать его?"
 
-#: src/frontends/qt/GuiView.cpp:3421
+#: src/frontends/qt/GuiView.cpp:3459
 msgid "Create Language Directory?"
 msgstr "Создать каталог языка?"
 
-#: src/frontends/qt/GuiView.cpp:3422 src/frontends/qt/GuiView.cpp:3453
+#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
 msgid "&Yes, Create"
 msgstr "Да, создать"
 
-#: src/frontends/qt/GuiView.cpp:3422 src/frontends/qt/GuiView.cpp:3453
+#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
 msgid "&No, Save Template in Parent Directory"
 msgstr "&Нет, сохранить шаблон в родительском каталоге"
 
-#: src/frontends/qt/GuiView.cpp:3425 src/frontends/qt/GuiView.cpp:3456
+#: src/frontends/qt/GuiView.cpp:3463 src/frontends/qt/GuiView.cpp:3494
 msgid "Subdirectory creation failed!"
 msgstr "Сбой создания подкаталога!"
 
-#: src/frontends/qt/GuiView.cpp:3426 src/frontends/qt/GuiView.cpp:3457
+#: src/frontends/qt/GuiView.cpp:3464 src/frontends/qt/GuiView.cpp:3495
 msgid ""
 "Could not create subdirectory.\n"
 "The template will be saved in the parent directory."
@@ -41969,7 +41976,7 @@ msgstr ""
 "Не удалось создать подкаталог.\n"
 "Шаблон будет сохранён в родительский каталог."
 
-#: src/frontends/qt/GuiView.cpp:3447
+#: src/frontends/qt/GuiView.cpp:3485
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -41982,19 +41989,19 @@ msgstr ""
 "Этот подкаталог ещё не существует.\n"
 "Вы хотите создать его?"
 
-#: src/frontends/qt/GuiView.cpp:3452
+#: src/frontends/qt/GuiView.cpp:3490
 msgid "Create Category Directory?"
 msgstr "Создать каталог категории?"
 
-#: src/frontends/qt/GuiView.cpp:3487
+#: src/frontends/qt/GuiView.cpp:3525
 msgid "Choose a filename to save template as"
 msgstr "Введите имя файла для сохраняемого шаблона"
 
-#: src/frontends/qt/GuiView.cpp:3488
+#: src/frontends/qt/GuiView.cpp:3526
 msgid "Choose a filename to save document as"
 msgstr "Введите имя файла для сохраняемого документа"
 
-#: src/frontends/qt/GuiView.cpp:3522
+#: src/frontends/qt/GuiView.cpp:3560
 #, c-format
 msgid ""
 "The file\n"
@@ -42009,17 +42016,17 @@ msgstr ""
 "Пожалуйста, закройте его, прежде чем пытаться перезаписать его.\n"
 "Вы хотите выбрать новое имя?"
 
-#: src/frontends/qt/GuiView.cpp:3526
+#: src/frontends/qt/GuiView.cpp:3564
 msgid "Chosen File Already Open"
 msgstr "Выбранный файл уже открыт"
 
-#: src/frontends/qt/GuiView.cpp:3527 src/frontends/qt/GuiView.cpp:3549
-#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3669
-#: src/frontends/qt/GuiView.cpp:3713
+#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3587
+#: src/frontends/qt/GuiView.cpp:3603 src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiView.cpp:3751
 msgid "&Rename"
 msgstr "Пе&реименовать"
 
-#: src/frontends/qt/GuiView.cpp:3542
+#: src/frontends/qt/GuiView.cpp:3580
 #, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -42030,27 +42037,27 @@ msgstr ""
 "\n"
 "Хотите выбрать новое имя?"
 
-#: src/frontends/qt/GuiView.cpp:3547
+#: src/frontends/qt/GuiView.cpp:3585
 msgid "Rename document?"
 msgstr "Переименовать документ?"
 
-#: src/frontends/qt/GuiView.cpp:3547
+#: src/frontends/qt/GuiView.cpp:3585
 msgid "Copy document?"
 msgstr "Скопировать документ?"
 
-#: src/frontends/qt/GuiView.cpp:3549
+#: src/frontends/qt/GuiView.cpp:3587
 msgid "&Copy"
 msgstr "Копировать"
 
-#: src/frontends/qt/GuiView.cpp:3609
+#: src/frontends/qt/GuiView.cpp:3647
 msgid "Choose a filename to export the document as"
 msgstr "Введите имя файла для экспортируемого документа"
 
-#: src/frontends/qt/GuiView.cpp:3613
+#: src/frontends/qt/GuiView.cpp:3651
 msgid "Guess from extension (*.*)"
 msgstr "Угадать по расширению (*.*)"
 
-#: src/frontends/qt/GuiView.cpp:3709
+#: src/frontends/qt/GuiView.cpp:3747
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -42061,15 +42068,15 @@ msgstr ""
 "\n"
 "Хотите ли вы переименовать его и попытаться ещё раз?"
 
-#: src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3750
 msgid "Rename and save?"
 msgstr "Переименовать и сохранить?"
 
-#: src/frontends/qt/GuiView.cpp:3713
+#: src/frontends/qt/GuiView.cpp:3751
 msgid "&Retry"
 msgstr "&Повторить"
 
-#: src/frontends/qt/GuiView.cpp:3758
+#: src/frontends/qt/GuiView.cpp:3796
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -42090,23 +42097,23 @@ msgstr ""
 "Чтобы убрать этот вопрос, задайте ваше предпочтение в:\n"
 "  Инструменты->Настройки->Вид и поведение->Интерфейс пользователя\n"
 
-#: src/frontends/qt/GuiView.cpp:3767
+#: src/frontends/qt/GuiView.cpp:3805
 msgid "Close or hide document?"
 msgstr "Закрыть или спрятать документ?"
 
-#: src/frontends/qt/GuiView.cpp:3768
+#: src/frontends/qt/GuiView.cpp:3806
 msgid "&Hide"
 msgstr "Скрыть"
 
-#: src/frontends/qt/GuiView.cpp:3866
+#: src/frontends/qt/GuiView.cpp:3904
 msgid "Close document"
 msgstr "Закрыть документ"
 
-#: src/frontends/qt/GuiView.cpp:3867
+#: src/frontends/qt/GuiView.cpp:3905
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr "Документ нельзя закрыть, он обрабатывается LyX."
 
-#: src/frontends/qt/GuiView.cpp:4001 src/frontends/qt/GuiView.cpp:4133
+#: src/frontends/qt/GuiView.cpp:4039 src/frontends/qt/GuiView.cpp:4171
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42117,16 +42124,16 @@ msgstr ""
 "\n"
 "Хотите сохранить документ?"
 
-#: src/frontends/qt/GuiView.cpp:4004 src/frontends/qt/GuiView.cpp:4136
+#: src/frontends/qt/GuiView.cpp:4042 src/frontends/qt/GuiView.cpp:4174
 msgid "Save new document?"
 msgstr "Сохранить новый документ?"
 
-#: src/frontends/qt/GuiView.cpp:4005 src/frontends/qt/GuiView.cpp:4019
-#: src/frontends/qt/GuiView.cpp:4138
+#: src/frontends/qt/GuiView.cpp:4043 src/frontends/qt/GuiView.cpp:4057
+#: src/frontends/qt/GuiView.cpp:4176
 msgid "&Save"
 msgstr "&Сохранить"
 
-#: src/frontends/qt/GuiView.cpp:4010
+#: src/frontends/qt/GuiView.cpp:4048
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42137,7 +42144,7 @@ msgstr ""
 "\n"
 "Хотите ли вы сохранить документ или отклонить изменения?"
 
-#: src/frontends/qt/GuiView.cpp:4013
+#: src/frontends/qt/GuiView.cpp:4051
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42148,19 +42155,19 @@ msgstr ""
 "\n"
 "Хотите сохранить документ?"
 
-#: src/frontends/qt/GuiView.cpp:4017 src/frontends/qt/GuiView.cpp:4130
+#: src/frontends/qt/GuiView.cpp:4055 src/frontends/qt/GuiView.cpp:4168
 msgid "Save changed document?"
 msgstr "Сохранить изменённый документ?"
 
-#: src/frontends/qt/GuiView.cpp:4017
+#: src/frontends/qt/GuiView.cpp:4055
 msgid "Save document?"
 msgstr "Сохранить документ?"
 
-#: src/frontends/qt/GuiView.cpp:4019
+#: src/frontends/qt/GuiView.cpp:4057
 msgid "&Discard"
 msgstr "&Не сохранять"
 
-#: src/frontends/qt/GuiView.cpp:4127
+#: src/frontends/qt/GuiView.cpp:4165
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42171,7 +42178,7 @@ msgstr ""
 "\n"
 "Сохранить документ?"
 
-#: src/frontends/qt/GuiView.cpp:4159
+#: src/frontends/qt/GuiView.cpp:4197
 #, c-format
 msgid ""
 "Document \n"
@@ -42182,37 +42189,37 @@ msgstr ""
 "%1$s\n"
 " был изменён извне. Перезагрузить? Все локальные изменения будут утрачены."
 
-#: src/frontends/qt/GuiView.cpp:4162
+#: src/frontends/qt/GuiView.cpp:4200
 msgid "Reload externally changed document?"
 msgstr "Перезагрузить изменённый внешней программой документ?"
 
-#: src/frontends/qt/GuiView.cpp:4207
+#: src/frontends/qt/GuiView.cpp:4245
 msgid "Document could not be checked in."
 msgstr "Документ невозможно прочесть."
 
-#: src/frontends/qt/GuiView.cpp:4250
+#: src/frontends/qt/GuiView.cpp:4288
 msgid "Error when setting the locking property."
 msgstr "Ошибка при попытке установить блокировку."
 
-#: src/frontends/qt/GuiView.cpp:4299
+#: src/frontends/qt/GuiView.cpp:4337
 msgid "Directory is not accessible."
 msgstr "Каталог недоступен."
 
-#: src/frontends/qt/GuiView.cpp:4376
+#: src/frontends/qt/GuiView.cpp:4414
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "Открывается дочерний документ %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:4434
+#: src/frontends/qt/GuiView.cpp:4472
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "Нет буфера для файла: %1$s."
 
-#: src/frontends/qt/GuiView.cpp:4444
+#: src/frontends/qt/GuiView.cpp:4482
 msgid "Inverse Search Failed"
 msgstr "Обратный поиск не удался"
 
-#: src/frontends/qt/GuiView.cpp:4445
+#: src/frontends/qt/GuiView.cpp:4483
 msgid ""
 "Invalid position requested by inverse search.\n"
 "You may need to update the viewed document."
@@ -42220,35 +42227,35 @@ msgstr ""
 "Обратный поиск запросил неверное положение.\n"
 "Обновите просматриваемый документ."
 
-#: src/frontends/qt/GuiView.cpp:4518
+#: src/frontends/qt/GuiView.cpp:4556
 msgid "Export Error"
 msgstr "Ошибка экспорта"
 
-#: src/frontends/qt/GuiView.cpp:4519
+#: src/frontends/qt/GuiView.cpp:4557
 msgid "Error cloning the Buffer."
 msgstr "Ошибка клонирования буфера."
 
-#: src/frontends/qt/GuiView.cpp:4670 src/frontends/qt/GuiView.cpp:4696
+#: src/frontends/qt/GuiView.cpp:4708 src/frontends/qt/GuiView.cpp:4734
 msgid "Exporting ..."
 msgstr "Экспорт ..."
 
-#: src/frontends/qt/GuiView.cpp:4718
+#: src/frontends/qt/GuiView.cpp:4756
 msgid "Preparing externally referenced file ..."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4740
+#: src/frontends/qt/GuiView.cpp:4778
 msgid "Previewing ..."
 msgstr "Предварительный просмотр..."
 
-#: src/frontends/qt/GuiView.cpp:4802
+#: src/frontends/qt/GuiView.cpp:4840
 msgid "Document not loaded"
 msgstr "Документ не загружен"
 
-#: src/frontends/qt/GuiView.cpp:4898
+#: src/frontends/qt/GuiView.cpp:4936
 msgid "Select file to insert"
 msgstr "Выберите файл для вставки"
 
-#: src/frontends/qt/GuiView.cpp:4929
+#: src/frontends/qt/GuiView.cpp:4967
 #, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
@@ -42257,7 +42264,7 @@ msgstr ""
 "Все изменения будут потеряны. Вы уверены, что хотите откатиться к "
 "сохранённой версии документа %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4936
+#: src/frontends/qt/GuiView.cpp:4974
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
@@ -42266,61 +42273,61 @@ msgstr ""
 "Все изменения будут потеряны. Вы уверены, что хотите откатиться к "
 "сохранённой версии документа %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4939
+#: src/frontends/qt/GuiView.cpp:4977
 msgid "Revert to saved document?"
 msgstr "Вернуться к сохранённому документу?"
 
-#: src/frontends/qt/GuiView.cpp:4956
+#: src/frontends/qt/GuiView.cpp:4994
 msgid "Buffer export reset."
 msgstr "Сброс экспорта буфера."
 
-#: src/frontends/qt/GuiView.cpp:4979
+#: src/frontends/qt/GuiView.cpp:5017
 msgid "Saving all documents..."
 msgstr "Сохраняются все документы..."
 
-#: src/frontends/qt/GuiView.cpp:4989
+#: src/frontends/qt/GuiView.cpp:5027
 msgid "All documents saved."
 msgstr "Все документы сохранены."
 
-#: src/frontends/qt/GuiView.cpp:5028
+#: src/frontends/qt/GuiView.cpp:5066
 msgid "Developer mode is now enabled."
 msgstr "Режим разработчика включён."
 
-#: src/frontends/qt/GuiView.cpp:5030
+#: src/frontends/qt/GuiView.cpp:5068
 msgid "Developer mode is now disabled."
 msgstr "Режим разработчика отключен."
 
-#: src/frontends/qt/GuiView.cpp:5062
+#: src/frontends/qt/GuiView.cpp:5100
 msgid "Toolbars unlocked."
 msgstr "Панели инструментов разблокированы."
 
-#: src/frontends/qt/GuiView.cpp:5064
+#: src/frontends/qt/GuiView.cpp:5102
 msgid "Toolbars locked."
 msgstr "Панели инструментов заблокированы."
 
-#: src/frontends/qt/GuiView.cpp:5076
+#: src/frontends/qt/GuiView.cpp:5114
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr "Размер значков установлен на %1$dx%2$d."
 
-#: src/frontends/qt/GuiView.cpp:5183
+#: src/frontends/qt/GuiView.cpp:5221
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "%1$s неизвестная команда!"
 
-#: src/frontends/qt/GuiView.cpp:5292
+#: src/frontends/qt/GuiView.cpp:5330
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "Текущий масштаб %1$d% (по умолчанию: %2$d%)"
 
-#: src/frontends/qt/GuiView.cpp:5355
+#: src/frontends/qt/GuiView.cpp:5393
 msgid "Please, preview the document first."
 msgstr "Пожалуйста, сначала просмотрите документ."
 
-#: src/frontends/qt/GuiView.cpp:5373
+#: src/frontends/qt/GuiView.cpp:5411
 msgid "Couldn't proceed."
 msgstr "Невозможно продолжить."
 
-#: src/frontends/qt/GuiView.cpp:5753
+#: src/frontends/qt/GuiView.cpp:5791
 msgid "Disable Shell Escape"
 msgstr "Отключить выход из shell"
 
@@ -42409,273 +42416,273 @@ msgstr "Введите критерий для фильтрации списка
 msgid "%1$s (unknown)"
 msgstr "%1$s (неизвестен)"
 
-#: src/frontends/qt/Menus.cpp:767
+#: src/frontends/qt/Menus.cpp:773
 msgid "More...|M"
 msgstr "Больше...|Б"
 
-#: src/frontends/qt/Menus.cpp:905
+#: src/frontends/qt/Menus.cpp:911
 msgid "No Group"
 msgstr "Нет группы"
 
-#: src/frontends/qt/Menus.cpp:935 src/frontends/qt/Menus.cpp:936
+#: src/frontends/qt/Menus.cpp:941 src/frontends/qt/Menus.cpp:942
 msgid "More Spelling Suggestions"
 msgstr "Больше предложений"
 
-#: src/frontends/qt/Menus.cpp:960
+#: src/frontends/qt/Menus.cpp:966
 #, fuzzy
 msgid "Add to Personal Dictionary|r"
 msgstr "Добавить в личный словарь"
 
-#: src/frontends/qt/Menus.cpp:962
+#: src/frontends/qt/Menus.cpp:968
 #, fuzzy
 msgid "Ignore this Occurrence|o"
 msgstr "Пропустить это слово"
 
-#: src/frontends/qt/Menus.cpp:964
+#: src/frontends/qt/Menus.cpp:970
 #, fuzzy
 msgid "Ignore All for this Session|t"
 msgstr "Пропустить всё для текущей сессии"
 
-#: src/frontends/qt/Menus.cpp:966
+#: src/frontends/qt/Menus.cpp:972
 #, fuzzy
 msgid "Ignore All in this Document|u"
 msgstr "Пропустить всё для этого документа"
 
-#: src/frontends/qt/Menus.cpp:974
+#: src/frontends/qt/Menus.cpp:980
 msgid "Remove from personal dictionary|r"
 msgstr "Убрать из личного словаря"
 
-#: src/frontends/qt/Menus.cpp:981
+#: src/frontends/qt/Menus.cpp:987
 msgid "Remove from document dictionary|r"
 msgstr "Убрать из словаря документа"
 
-#: src/frontends/qt/Menus.cpp:1011
+#: src/frontends/qt/Menus.cpp:1017
 #, fuzzy
 msgid "Switch Language...|w"
 msgstr "Переключить язык...|я"
 
-#: src/frontends/qt/Menus.cpp:1025
+#: src/frontends/qt/Menus.cpp:1031
 msgid "Language|L"
 msgstr "Язык|Я"
 
-#: src/frontends/qt/Menus.cpp:1027
+#: src/frontends/qt/Menus.cpp:1033
 msgid "More Languages ...|M"
 msgstr "Больше языков...|Б"
 
-#: src/frontends/qt/Menus.cpp:1097 src/frontends/qt/Menus.cpp:1098
+#: src/frontends/qt/Menus.cpp:1103 src/frontends/qt/Menus.cpp:1104
 msgid "Hidden|H"
 msgstr "Скрытые"
 
-#: src/frontends/qt/Menus.cpp:1102
+#: src/frontends/qt/Menus.cpp:1108
 msgid "(No Documents Open)"
 msgstr "(Нет открытых документов)"
 
-#: src/frontends/qt/Menus.cpp:1168
+#: src/frontends/qt/Menus.cpp:1174
 msgid "(No Bookmarks Saved Yet)"
 msgstr "(Нет закладок)"
 
-#: src/frontends/qt/Menus.cpp:1208
+#: src/frontends/qt/Menus.cpp:1214
 msgid "View (Other Formats)|F"
 msgstr "Просмотреть (другие форматы)"
 
-#: src/frontends/qt/Menus.cpp:1209
+#: src/frontends/qt/Menus.cpp:1215
 msgid "Update (Other Formats)|p"
 msgstr "Обновить (другие форматы)"
 
-#: src/frontends/qt/Menus.cpp:1239
+#: src/frontends/qt/Menus.cpp:1245
 #, c-format
 msgid "View [%1$s]|V"
 msgstr "Просмотреть [%1$s]|с"
 
-#: src/frontends/qt/Menus.cpp:1240
+#: src/frontends/qt/Menus.cpp:1246
 #, c-format
 msgid "Update [%1$s]|U"
 msgstr "Обновить [%1$s]|б"
 
-#: src/frontends/qt/Menus.cpp:1356
+#: src/frontends/qt/Menus.cpp:1362
 msgid "(No Custom Insets Defined)"
 msgstr "(Нет пользовательских вставок)"
 
-#: src/frontends/qt/Menus.cpp:1443
+#: src/frontends/qt/Menus.cpp:1449
 msgid "(No Document Open)"
 msgstr "(Нет открытого документа)"
 
-#: src/frontends/qt/Menus.cpp:1452
+#: src/frontends/qt/Menus.cpp:1458
 msgid "Master Document"
 msgstr "Главный документ"
 
-#: src/frontends/qt/Menus.cpp:1475
+#: src/frontends/qt/Menus.cpp:1481
 msgid "Other Lists"
 msgstr "Другие списки"
 
-#: src/frontends/qt/Menus.cpp:1489
+#: src/frontends/qt/Menus.cpp:1495
 msgid "(Empty Table of Contents)"
 msgstr "(Пустое содержание)"
 
-#: src/frontends/qt/Menus.cpp:1498
+#: src/frontends/qt/Menus.cpp:1504
 msgid "Open Outliner..."
 msgstr "Показать на панели навигации..."
 
-#: src/frontends/qt/Menus.cpp:1533
+#: src/frontends/qt/Menus.cpp:1539
 msgid "[[Toolbar]]On|O"
 msgstr "Вкл.|В"
 
-#: src/frontends/qt/Menus.cpp:1535
+#: src/frontends/qt/Menus.cpp:1541
 msgid "[[Toolbar]]Off|f"
 msgstr "Выкл.|ы"
 
-#: src/frontends/qt/Menus.cpp:1537
+#: src/frontends/qt/Menus.cpp:1543
 msgid "[[Toolbar]]Automatic|A"
 msgstr "Автоматически|А"
 
-#: src/frontends/qt/Menus.cpp:1549
+#: src/frontends/qt/Menus.cpp:1555
 msgid "Other Toolbars"
 msgstr "Другие панели инструментов"
 
-#: src/frontends/qt/Menus.cpp:1612
+#: src/frontends/qt/Menus.cpp:1618
 msgid "Master Documents"
 msgstr "Главные документы"
 
-#: src/frontends/qt/Menus.cpp:1628
+#: src/frontends/qt/Menus.cpp:1634
 msgid "Index List|I"
 msgstr "Предметный указатель|у"
 
-#: src/frontends/qt/Menus.cpp:1633
+#: src/frontends/qt/Menus.cpp:1639
 msgid "Index Entry|d"
 msgstr "Рубрика указателя|Р"
 
-#: src/frontends/qt/Menus.cpp:1648
+#: src/frontends/qt/Menus.cpp:1654
 #, c-format
 msgid "Index: %1$s"
 msgstr "Указатель: %1$s"
 
-#: src/frontends/qt/Menus.cpp:1653 src/frontends/qt/Menus.cpp:1682
+#: src/frontends/qt/Menus.cpp:1659 src/frontends/qt/Menus.cpp:1688
 #, c-format
 msgid "Index Entry (%1$s)"
 msgstr "Рубрика указателя (%1$s)"
 
-#: src/frontends/qt/Menus.cpp:1699
+#: src/frontends/qt/Menus.cpp:1705
 msgid "No Citation in Scope!"
 msgstr "Нет библиографических ссылок в поле зрения!"
 
-#: src/frontends/qt/Menus.cpp:1713 src/insets/InsetCitation.cpp:324
+#: src/frontends/qt/Menus.cpp:1719 src/insets/InsetCitation.cpp:324
 #: src/insets/InsetCitation.cpp:462
 msgid "No citations selected!"
 msgstr "Библиографическая ссылка не выбрана!"
 
-#: src/frontends/qt/Menus.cpp:1765
+#: src/frontends/qt/Menus.cpp:1771
 msgid "All authors|h"
 msgstr "Все авторы"
 
-#: src/frontends/qt/Menus.cpp:1796
+#: src/frontends/qt/Menus.cpp:1802
 msgid "Force upper case|u"
 msgstr "&Верхний регистр"
 
-#: src/frontends/qt/Menus.cpp:1810
+#: src/frontends/qt/Menus.cpp:1816
 msgid "No Text Field in Scope!"
 msgstr "Нет текстового поля в поле зрения!"
 
-#: src/frontends/qt/Menus.cpp:1829
+#: src/frontends/qt/Menus.cpp:1835
 msgid "Custom..."
 msgstr "Другое..."
 
-#: src/frontends/qt/Menus.cpp:1905
+#: src/frontends/qt/Menus.cpp:1911
 #, c-format
 msgid "Caption (%1$s)"
 msgstr "Подпись (%1$s)"
 
-#: src/frontends/qt/Menus.cpp:1925
+#: src/frontends/qt/Menus.cpp:1931
 msgid "Reset to Default (%1$d%)|R"
 msgstr "Сбросить к стандартному (%1$d%)"
 
-#: src/frontends/qt/Menus.cpp:1928
+#: src/frontends/qt/Menus.cpp:1934
 msgid "Zoom In|I"
 msgstr "Увеличить"
 
-#: src/frontends/qt/Menus.cpp:1930
+#: src/frontends/qt/Menus.cpp:1936
 msgid "Zoom Out|O"
 msgstr "Уменьшить"
 
-#: src/frontends/qt/Menus.cpp:1972
+#: src/frontends/qt/Menus.cpp:1978
 msgid "No Quote in Scope!"
 msgstr "Нет кавычки в поле зрения!"
 
-#: src/frontends/qt/Menus.cpp:2004 src/frontends/qt/Menus.cpp:2008
-#: src/frontends/qt/Menus.cpp:2012 src/frontends/qt/Menus.cpp:2016
+#: src/frontends/qt/Menus.cpp:2010 src/frontends/qt/Menus.cpp:2014
+#: src/frontends/qt/Menus.cpp:2018 src/frontends/qt/Menus.cpp:2022
 #, c-format
 msgid "%1$s (dynamic)"
 msgstr "%1$s (динамическая)"
 
-#: src/frontends/qt/Menus.cpp:2050
+#: src/frontends/qt/Menus.cpp:2056
 #, c-format
 msgid "Use dynamic quotes (%1$s)|d"
 msgstr "Использовать динамические кавычки (%1$s)"
 
-#: src/frontends/qt/Menus.cpp:2056
+#: src/frontends/qt/Menus.cpp:2062
 msgid "dynamic[[Quotes]]"
 msgstr "динамические"
 
-#: src/frontends/qt/Menus.cpp:2056 src/frontends/qt/Menus.cpp:2066
+#: src/frontends/qt/Menus.cpp:2062 src/frontends/qt/Menus.cpp:2072
 msgid "static[[Quotes]]"
 msgstr "статические"
 
-#: src/frontends/qt/Menus.cpp:2058
+#: src/frontends/qt/Menus.cpp:2064
 #, c-format
 msgid "Reset to document default (%1$s, %2$s)|o"
 msgstr "Сбросить к стандартному для документа (%1$s, %2$s)|o"
 
-#: src/frontends/qt/Menus.cpp:2065
+#: src/frontends/qt/Menus.cpp:2071
 #, c-format
 msgid "Reset to language default (%1$s, %2$s)|l"
 msgstr "Сбросить к стандартному для языка (%1$s, %2$s)"
 
-#: src/frontends/qt/Menus.cpp:2067
+#: src/frontends/qt/Menus.cpp:2073
 #, c-format
 msgid "Reset to language default (%1$s)|l"
 msgstr "Сбросить к стандартному для языка (%1$s)"
 
-#: src/frontends/qt/Menus.cpp:2075
+#: src/frontends/qt/Menus.cpp:2081
 msgid "Change Style|y"
 msgstr "Изменить стиль"
 
-#: src/frontends/qt/Menus.cpp:2116
+#: src/frontends/qt/Menus.cpp:2122
 #, c-format
 msgid "Insert Separated %1$s Above"
 msgstr "Вставить отдельное \"%1$s\" выше"
 
-#: src/frontends/qt/Menus.cpp:2118
+#: src/frontends/qt/Menus.cpp:2124
 #, c-format
 msgid "Separated %1$s Above"
 msgstr "Отдельное \"%1$s\" выше"
 
-#: src/frontends/qt/Menus.cpp:2124 src/frontends/qt/Menus.cpp:2137
-#: src/frontends/qt/Menus.cpp:2154
+#: src/frontends/qt/Menus.cpp:2130 src/frontends/qt/Menus.cpp:2143
+#: src/frontends/qt/Menus.cpp:2160
 #, c-format
 msgid "Insert Separated %1$s Below"
 msgstr "Вставить отдельное \"%1$s\" ниже"
 
-#: src/frontends/qt/Menus.cpp:2126 src/frontends/qt/Menus.cpp:2139
-#: src/frontends/qt/Menus.cpp:2160
+#: src/frontends/qt/Menus.cpp:2132 src/frontends/qt/Menus.cpp:2145
+#: src/frontends/qt/Menus.cpp:2166
 #, c-format
 msgid "Separated %1$s Below"
 msgstr "Отдельное \"%1$s\" ниже"
 
-#: src/frontends/qt/Menus.cpp:2152
+#: src/frontends/qt/Menus.cpp:2158
 #, c-format
 msgid "Insert Separated Outer %1$s Below"
 msgstr "Вставить отдельное внешнее \"%1$s\" ниже"
 
-#: src/frontends/qt/Menus.cpp:2158
+#: src/frontends/qt/Menus.cpp:2164
 #, c-format
 msgid "Separated Outer %1$s Below"
 msgstr "Отдельное внешнее \"%1$s\" ниже"
 
-#: src/frontends/qt/Menus.cpp:2476
+#: src/frontends/qt/Menus.cpp:2499
 #, c-format
 msgid "Export [%1$s]|E"
 msgstr "Экспортировать [%1$s]|Э"
 
-#: src/frontends/qt/Menus.cpp:2827
+#: src/frontends/qt/Menus.cpp:2850
 msgid "No Action Defined!"
 msgstr "Действие не определено!"
 
@@ -44435,15 +44442,15 @@ msgstr ""
 "Информация об отслеживании изменений для табличной строки/столбца является "
 "неполной. Это будет проигнорировано."
 
-#: src/insets/InsetTabular.cpp:6356
+#: src/insets/InsetTabular.cpp:6386
 msgid "Column movement not supported with multi-columns."
 msgstr "Перемещение столбцов недоступно для объединённых столбцов."
 
-#: src/insets/InsetTabular.cpp:6374
+#: src/insets/InsetTabular.cpp:6404
 msgid "Row movement not supported with multi-rows."
 msgstr "Перемещение строк недоступно для объединённых строк."
 
-#: src/insets/InsetTabular.cpp:6897
+#: src/insets/InsetTabular.cpp:6956
 msgid "Selection size should match clipboard content."
 msgstr "Размер выделения должен совпадать с размером буфера обмена."
 

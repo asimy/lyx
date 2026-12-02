@@ -72,7 +72,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lyx\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-09-18 21:19-0400\n"
+"POT-Creation-Date: 2026-12-02 17:21-0500\n"
 "PO-Revision-Date: 2017-11-14 17:46+0200\n"
 "Last-Translator: Jari-Matti Mäkelä <jmjm@iki.fi>\n"
 "Language-Team: Finnish <fi@li.org>\n"
@@ -777,7 +777,7 @@ msgid "Remove the selected branch"
 msgstr "Poista valittu haara"
 
 #: src/frontends/qt/ui/BranchesUi.ui:74 src/frontends/qt/ui/ColorUi.ui:257
-#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4957 src/Buffer.cpp:4970
+#: src/frontends/qt/ui/IndicesUi.ui:169 src/Buffer.cpp:4958 src/Buffer.cpp:4971
 msgid "&Remove"
 msgstr "&Poista"
 
@@ -854,18 +854,18 @@ msgid "Add A&ll"
 msgstr "Lisää k&aikki"
 
 #: src/frontends/qt/ui/BranchesUnknownUi.ui:58 src/Buffer.cpp:1529
-#: src/Buffer.cpp:4931 src/Buffer.cpp:5041 src/LyXVC.cpp:114 src/LyXVC.cpp:309
+#: src/Buffer.cpp:4932 src/Buffer.cpp:5042 src/LyXVC.cpp:114 src/LyXVC.cpp:309
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
-#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3134
-#: src/frontends/qt/GuiView.cpp:3297 src/frontends/qt/GuiView.cpp:3527
-#: src/frontends/qt/GuiView.cpp:3551 src/frontends/qt/GuiView.cpp:3565
-#: src/frontends/qt/GuiView.cpp:3669 src/frontends/qt/GuiView.cpp:3713
-#: src/frontends/qt/GuiView.cpp:3768 src/frontends/qt/GuiView.cpp:4005
-#: src/frontends/qt/GuiView.cpp:4019 src/frontends/qt/GuiView.cpp:4138
-#: src/frontends/qt/GuiView.cpp:4163 src/frontends/qt/GuiView.cpp:4934
-#: src/frontends/qt/GuiView.cpp:4941 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3171
+#: src/frontends/qt/GuiView.cpp:3335 src/frontends/qt/GuiView.cpp:3565
+#: src/frontends/qt/GuiView.cpp:3589 src/frontends/qt/GuiView.cpp:3603
+#: src/frontends/qt/GuiView.cpp:3707 src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3806 src/frontends/qt/GuiView.cpp:4043
+#: src/frontends/qt/GuiView.cpp:4057 src/frontends/qt/GuiView.cpp:4176
+#: src/frontends/qt/GuiView.cpp:4201 src/frontends/qt/GuiView.cpp:4972
+#: src/frontends/qt/GuiView.cpp:4979 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "&Peru"
 
@@ -921,7 +921,7 @@ msgstr "K&oko:"
 #: src/frontends/qt/GuiPrintNomencl.cpp:43 src/frontends/qt/GuiTabular.cpp:65
 #: src/frontends/qt/GuiTabular.cpp:66 src/frontends/qt/GuiTabular.cpp:67
 #: src/frontends/qt/GuiTabular.cpp:68 src/frontends/qt/GuiTabularCreate.cpp:105
-#: src/frontends/qt/GuiView.cpp:1271 src/frontends/qt/GuiViewSource.cpp:351
+#: src/frontends/qt/GuiView.cpp:1308 src/frontends/qt/GuiViewSource.cpp:351
 msgid "Default"
 msgstr "Oletus"
 
@@ -1121,7 +1121,7 @@ msgstr "&Kieli:"
 #: lib/layouts/europasscv.layout:483 lib/layouts/europecv.layout:322
 #: lib/layouts/europecv.layout:328 lib/layouts/moderncv.layout:581
 #: src/frontends/qt/GuiDocument.cpp:1906 src/frontends/qt/GuiPrefs.cpp:3224
-#: src/frontends/qt/Menus.cpp:1026
+#: src/frontends/qt/Menus.cpp:1032
 msgid "Language"
 msgstr "Kieli"
 
@@ -1308,8 +1308,8 @@ msgstr "Varjostetut laatikot:"
 msgid "Pa&ge:"
 msgstr ""
 
-#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1279
-#: src/frontends/qt/GuiView.cpp:1311
+#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1316
+#: src/frontends/qt/GuiView.cpp:1348
 #, fuzzy
 msgid "Custom Colors"
 msgstr "Mukautettu värilaatikko 1"
@@ -2513,8 +2513,8 @@ msgstr "Sisällytä"
 msgid "Input"
 msgstr "Syötä"
 
-#: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/stdlayouts.inc:69
-#: src/insets/InsetInclude.cpp:417
+#: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/beamer.layout:1309
+#: lib/layouts/stdlayouts.inc:69 src/insets/InsetInclude.cpp:417
 msgid "Verbatim"
 msgstr "Sinänsä"
 
@@ -5564,8 +5564,9 @@ msgstr "Saatavilla o&levat nimikkeet:"
 msgid "Selected &Labels:"
 msgstr "Valittu nnimike:"
 
-#: src/frontends/qt/ui/RefUi.ui:144 lib/layouts/econsocart.layout:422
-#: lib/layouts/econsocart.layout:441 src/insets/InsetRef.cpp:1060
+#: src/frontends/qt/ui/RefUi.ui:144 src/frontends/qt/ui/RefUi.ui:183
+#: lib/layouts/econsocart.layout:422 lib/layouts/econsocart.layout:441
+#: src/insets/InsetRef.cpp:1060
 msgid "Label"
 msgstr "Nimike"
 
@@ -6659,8 +6660,8 @@ msgstr "Vain dokumentin runko"
 msgid "Select the output format"
 msgstr "Valitse tulostusmuoto"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4163
-#: src/frontends/qt/GuiView.cpp:4934
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4201
+#: src/frontends/qt/GuiView.cpp:4972
 msgid "&Reload"
 msgstr "Lataa uudelleen"
 
@@ -7374,36 +7375,36 @@ msgstr "Kuvat"
 #: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:26
 #: lib/layouts/apax.inc:22 lib/layouts/beamer.layout:67
 #: lib/layouts/beamer.layout:1231 lib/layouts/beamer.layout:1258
-#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1410
-#: lib/layouts/beamer.layout:1447 lib/layouts/broadway.layout:181
-#: lib/layouts/cl2emult.layout:152 lib/layouts/db_stdclass.inc:17
-#: lib/layouts/dtk.layout:33 lib/layouts/egs.layout:20
-#: lib/layouts/elsart.layout:42 lib/layouts/elsarticle.layout:36
-#: lib/layouts/europasscv.layout:60 lib/layouts/europasscv.layout:296
-#: lib/layouts/europecv.layout:19 lib/layouts/europecv.layout:227
-#: lib/layouts/europecv.layout:293 lib/layouts/foils.layout:32
-#: lib/layouts/g-brief2.layout:35 lib/layouts/hollywood.layout:290
-#: lib/layouts/ijmpc.layout:24 lib/layouts/ijmpd.layout:29
-#: lib/layouts/initials.module:30 lib/layouts/iopart.layout:36
-#: lib/layouts/iucr.layout:21 lib/layouts/jasatex.layout:37
-#: lib/layouts/kluwer.layout:35 lib/layouts/llncs.layout:25
-#: lib/layouts/ltugboat.layout:32 lib/layouts/lyxmacros.inc:13
-#: lib/layouts/maa-monthly.layout:51 lib/layouts/memoir.layout:40
-#: lib/layouts/memoir.layout:202 lib/layouts/memoir.layout:295
-#: lib/layouts/moderncv.layout:23 lib/layouts/paper.layout:27
-#: lib/layouts/powerdot.layout:121 lib/layouts/powerdot.layout:434
-#: lib/layouts/powerdot.layout:456 lib/layouts/powerdot.layout:478
-#: lib/layouts/powerdot.layout:498 lib/layouts/revtex.layout:24
-#: lib/layouts/revtex4.layout:49 lib/layouts/rsphrase.module:44
-#: lib/layouts/scrclass.inc:29 lib/layouts/scrclass.inc:375
-#: lib/layouts/scrlettr.layout:10 lib/layouts/scrlttr2.layout:20
-#: lib/layouts/siamltex.layout:38 lib/layouts/sigplanconf.layout:42
-#: lib/layouts/simplecv.layout:19 lib/layouts/slides.layout:62
-#: lib/layouts/stdclass.inc:29 lib/layouts/stdlayouts.inc:13
-#: lib/layouts/stdlayouts.inc:48 lib/layouts/stdlayouts.inc:70
-#: lib/layouts/stdletter.inc:13 lib/layouts/svcommon.inc:27
-#: lib/layouts/svcommon.inc:711 lib/layouts/svcommon.inc:722
-#: lib/layouts/tufte-book.layout:241
+#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1310
+#: lib/layouts/beamer.layout:1441 lib/layouts/beamer.layout:1484
+#: lib/layouts/broadway.layout:181 lib/layouts/cl2emult.layout:152
+#: lib/layouts/db_stdclass.inc:17 lib/layouts/dtk.layout:33
+#: lib/layouts/egs.layout:20 lib/layouts/elsart.layout:42
+#: lib/layouts/elsarticle.layout:36 lib/layouts/europasscv.layout:60
+#: lib/layouts/europasscv.layout:296 lib/layouts/europecv.layout:19
+#: lib/layouts/europecv.layout:227 lib/layouts/europecv.layout:293
+#: lib/layouts/foils.layout:32 lib/layouts/g-brief2.layout:35
+#: lib/layouts/hollywood.layout:290 lib/layouts/ijmpc.layout:24
+#: lib/layouts/ijmpd.layout:29 lib/layouts/initials.module:30
+#: lib/layouts/iopart.layout:36 lib/layouts/iucr.layout:21
+#: lib/layouts/jasatex.layout:37 lib/layouts/kluwer.layout:35
+#: lib/layouts/llncs.layout:25 lib/layouts/ltugboat.layout:32
+#: lib/layouts/lyxmacros.inc:13 lib/layouts/maa-monthly.layout:51
+#: lib/layouts/memoir.layout:40 lib/layouts/memoir.layout:202
+#: lib/layouts/memoir.layout:295 lib/layouts/moderncv.layout:23
+#: lib/layouts/paper.layout:27 lib/layouts/powerdot.layout:121
+#: lib/layouts/powerdot.layout:434 lib/layouts/powerdot.layout:456
+#: lib/layouts/powerdot.layout:478 lib/layouts/powerdot.layout:498
+#: lib/layouts/revtex.layout:24 lib/layouts/revtex4.layout:49
+#: lib/layouts/rsphrase.module:44 lib/layouts/scrclass.inc:29
+#: lib/layouts/scrclass.inc:375 lib/layouts/scrlettr.layout:10
+#: lib/layouts/scrlttr2.layout:20 lib/layouts/siamltex.layout:38
+#: lib/layouts/sigplanconf.layout:42 lib/layouts/simplecv.layout:19
+#: lib/layouts/slides.layout:62 lib/layouts/stdclass.inc:29
+#: lib/layouts/stdlayouts.inc:13 lib/layouts/stdlayouts.inc:48
+#: lib/layouts/stdlayouts.inc:70 lib/layouts/stdletter.inc:13
+#: lib/layouts/svcommon.inc:27 lib/layouts/svcommon.inc:711
+#: lib/layouts/svcommon.inc:722 lib/layouts/tufte-book.layout:241
 msgid "MainText"
 msgstr "PääTeksti"
 
@@ -7417,7 +7418,7 @@ msgid "Text of a note in a figure"
 msgstr "Muistiinpanon teksti kuviossa"
 
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1459 lib/layouts/cas-common.inc:352
+#: lib/layouts/beamer.layout:1496 lib/layouts/cas-common.inc:352
 #: lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "Muistiinpano:"
@@ -7436,7 +7437,7 @@ msgstr "Muistiinpanon teksti taulukolle"
 
 #: lib/layouts/AEA.layout:183 lib/layouts/IEEEtran.layout:50
 #: lib/layouts/acmart.layout:574 lib/layouts/acmart.layout:585
-#: lib/layouts/beamer.layout:1398 lib/layouts/econsocart.layout:169
+#: lib/layouts/beamer.layout:1429 lib/layouts/econsocart.layout:169
 #: lib/layouts/elsart.layout:297 lib/layouts/elsart.layout:313
 #: lib/layouts/foils.layout:249 lib/layouts/heb-article.layout:22
 #: lib/layouts/ijmpc.layout:425 lib/layouts/ijmpd.layout:432
@@ -7636,7 +7637,7 @@ msgid "Conjecture"
 msgstr "Otaksuma"
 
 #: lib/layouts/AEA.layout:265 lib/layouts/acmart.layout:620
-#: lib/layouts/beamer.layout:1314 lib/layouts/econsocart.layout:221
+#: lib/layouts/beamer.layout:1345 lib/layouts/econsocart.layout:221
 #: lib/layouts/elsart.layout:393 lib/layouts/foils.layout:282
 #: lib/layouts/heb-article.layout:71 lib/layouts/ijmpc.layout:446
 #: lib/layouts/ijmpd.layout:463 lib/layouts/ijmpd.layout:467
@@ -7682,7 +7683,7 @@ msgid "Criterion"
 msgstr "Kriteeri"
 
 #: lib/layouts/AEA.layout:284 lib/layouts/acmart.layout:648
-#: lib/layouts/beamer.layout:1352 lib/layouts/econsocart.layout:238
+#: lib/layouts/beamer.layout:1383 lib/layouts/econsocart.layout:238
 #: lib/layouts/elsart.layout:441 lib/layouts/foils.layout:296
 #: lib/layouts/heb-article.layout:93 lib/layouts/llncs.layout:367
 #: lib/layouts/siamltex.layout:128 lib/layouts/svmono.layout:34
@@ -7709,7 +7710,7 @@ msgid "Definition"
 msgstr "Määritelmä"
 
 #: lib/layouts/AEA.layout:293 lib/layouts/acmart.layout:662
-#: lib/layouts/beamer.layout:1364 lib/layouts/econsocart.layout:247
+#: lib/layouts/beamer.layout:1395 lib/layouts/econsocart.layout:247
 #: lib/layouts/elsart.layout:472 lib/layouts/llncs.layout:374
 #: lib/layouts/svmono.layout:74 lib/layouts/theorems-ams-bytype.inc:214
 #: lib/layouts/theorems-ams-bytype.inc:221
@@ -7761,7 +7762,7 @@ msgid "Exercise"
 msgstr "Harjoitus"
 
 #: lib/layouts/AEA.layout:311 lib/layouts/acmart.layout:627
-#: lib/layouts/beamer.layout:1386 lib/layouts/econsocart.layout:196
+#: lib/layouts/beamer.layout:1417 lib/layouts/econsocart.layout:196
 #: lib/layouts/elsart.layout:381 lib/layouts/foils.layout:275
 #: lib/layouts/heb-article.layout:60 lib/layouts/ijmpc.layout:450
 #: lib/layouts/ijmpd.layout:472 lib/layouts/ijmpd.layout:476
@@ -8020,13 +8021,13 @@ msgstr "Yhteenveto"
 msgid "summaries ##"
 msgstr "&Sarja:"
 
-#: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1897
-#: src/frontends/qt/Menus.cpp:1912
+#: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1903
+#: src/frontends/qt/Menus.cpp:1918
 msgid "Caption"
 msgstr "Kuvateksti"
 
 #: lib/layouts/AEA.layout:407 lib/layouts/IEEEtran.layout:464
-#: lib/layouts/beamer.layout:1392 lib/layouts/econsocart.layout:271
+#: lib/layouts/beamer.layout:1423 lib/layouts/econsocart.layout:271
 #: lib/layouts/elsart.layout:348 lib/layouts/foils.layout:310
 #: lib/layouts/heb-article.layout:115 lib/layouts/ijmpc.layout:403
 #: lib/layouts/ijmpd.layout:409 lib/layouts/llncs.layout:408
@@ -8854,7 +8855,7 @@ msgid "BiographyNoPhoto"
 msgstr "Elämäkerta"
 
 #: lib/layouts/IEEEtran.layout:465 lib/layouts/acmart.layout:586
-#: lib/layouts/beamer.layout:1315 lib/layouts/elsart.layout:314
+#: lib/layouts/beamer.layout:1346 lib/layouts/elsart.layout:314
 #: lib/layouts/elsart.layout:349 lib/layouts/foils.layout:250
 #: lib/layouts/heb-article.layout:23 lib/layouts/heb-article.layout:116
 #: lib/layouts/ijmpc.layout:406 lib/layouts/ijmpd.layout:412
@@ -8877,7 +8878,7 @@ msgstr "Vaihtoehtoinen todistuksen merkkijono"
 msgid "An alternative proof string"
 msgstr "Vaihtoehtoinen todistuksen merkkijono"
 
-#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1395
+#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1426
 #: lib/layouts/foils.layout:313 lib/layouts/llncs.layout:411
 #: lib/layouts/siamltex.layout:176 lib/layouts/svcommon.inc:749
 #: lib/layouts/svmono.layout:103 lib/layouts/svmono.layout:107
@@ -10125,7 +10126,7 @@ msgstr "Ainoastaan päätiedosto"
 msgid "Sub-Margin figure (sigchi-a only)"
 msgstr "Ainoastaan päätiedosto"
 
-#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
+#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1793
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
 #: lib/layouts/stdfloats.inc:34 lib/layouts/tufte-book.layout:293
 msgid "List of Figures"
@@ -10140,7 +10141,7 @@ msgstr ""
 msgid "Sub-Margin table (sigchi-a only)"
 msgstr "Ainoastaan päätiedosto"
 
-#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
+#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1779
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
 #: lib/layouts/stdfloats.inc:18 lib/layouts/tufte-book.layout:277
 msgid "List of Tables"
@@ -10153,7 +10154,7 @@ msgstr "Taulukot"
 msgid "Definitions & Theorems"
 msgstr "Määritelmät & väittämät"
 
-#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1344
+#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1375
 #: lib/layouts/theorems-ams-bytype.inc:40
 #: lib/layouts/theorems-ams-chap-bytype.inc:82 lib/layouts/theorems-ams.inc:37
 #: lib/layouts/theorems-bytype.inc:35 lib/layouts/theorems-named.module:22
@@ -10161,7 +10162,7 @@ msgstr "Määritelmät & väittämät"
 msgid "Additional Theorem Text"
 msgstr "Lisäväiteteksti"
 
-#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1345
+#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1376
 #: lib/layouts/theorems-ams-bytype.inc:41
 #: lib/layouts/theorems-ams-chap-bytype.inc:83 lib/layouts/theorems-ams.inc:38
 #: lib/layouts/theorems-bytype.inc:36 lib/layouts/theorems-named.module:23
@@ -10600,7 +10601,7 @@ msgstr "Kokosivutaulukko"
 msgid "Sub-Planotable"
 msgstr "Kokosivutaulukko"
 
-#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
+#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1774
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #: lib/ui/stdtoolbars.inc:157 src/insets/Inset.cpp:101
@@ -11038,7 +11039,7 @@ msgstr "Järjestö"
 msgid "SixAffiliations"
 msgstr "Järjestö"
 
-#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1682
+#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1719
 #: lib/layouts/econsocart.layout:338 lib/layouts/elsart.layout:504
 #: lib/layouts/fixme.module:108 lib/layouts/iopart.layout:106
 #: lib/layouts/jlreq-common.inc:188 lib/layouts/llncs.layout:394
@@ -11154,7 +11155,7 @@ msgstr "Esitykset"
 #: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:895
 #: lib/layouts/beamer.layout:925 lib/layouts/beamer.layout:1249
 #: lib/layouts/beamer.layout:1274 lib/layouts/beamer.layout:1301
-#: lib/layouts/beamer.layout:1467
+#: lib/layouts/beamer.layout:1504
 #, fuzzy
 msgid "Overlay Specifications|v"
 msgstr "&Valinta"
@@ -11175,7 +11176,7 @@ msgstr ""
 #: lib/layouts/beamer.layout:676 lib/layouts/beamer.layout:817
 #: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:924
 #: lib/layouts/beamer.layout:1248 lib/layouts/beamer.layout:1273
-#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1466
+#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1503
 #: lib/layouts/powerdot.layout:305 lib/layouts/powerdot.layout:370
 msgid "On Slide"
 msgstr "Kalvolla"
@@ -11304,12 +11305,12 @@ msgid "Frames"
 msgstr "Diat"
 
 #: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:959
-#: lib/layouts/beamer.layout:1336 lib/layouts/beamer.layout:1493
-#: lib/layouts/beamer.layout:1513 lib/layouts/beamer.layout:1533
-#: lib/layouts/beamer.layout:1553 lib/layouts/beamer.layout:1573
-#: lib/layouts/beamer.layout:1595 lib/layouts/beamer.layout:1617
-#: lib/layouts/beamer.layout:1639 lib/layouts/beamer.layout:1661
-#: lib/layouts/beamer.layout:1690 lib/layouts/pdfform.module:124
+#: lib/layouts/beamer.layout:1367 lib/layouts/beamer.layout:1530
+#: lib/layouts/beamer.layout:1550 lib/layouts/beamer.layout:1570
+#: lib/layouts/beamer.layout:1590 lib/layouts/beamer.layout:1610
+#: lib/layouts/beamer.layout:1632 lib/layouts/beamer.layout:1654
+#: lib/layouts/beamer.layout:1676 lib/layouts/beamer.layout:1698
+#: lib/layouts/beamer.layout:1727 lib/layouts/pdfform.module:124
 msgid "Action"
 msgstr "Toiminto"
 
@@ -11381,12 +11382,12 @@ msgstr "Dian otsikko"
 #: lib/layouts/beamer.layout:896 lib/layouts/beamer.layout:926
 #: lib/layouts/beamer.layout:961 lib/layouts/beamer.layout:1250
 #: lib/layouts/beamer.layout:1275 lib/layouts/beamer.layout:1302
-#: lib/layouts/beamer.layout:1338 lib/layouts/beamer.layout:1468
-#: lib/layouts/beamer.layout:1495 lib/layouts/beamer.layout:1515
-#: lib/layouts/beamer.layout:1535 lib/layouts/beamer.layout:1555
-#: lib/layouts/beamer.layout:1575 lib/layouts/beamer.layout:1597
-#: lib/layouts/beamer.layout:1619 lib/layouts/beamer.layout:1641
-#: lib/layouts/beamer.layout:1663 lib/layouts/beamer.layout:1692
+#: lib/layouts/beamer.layout:1369 lib/layouts/beamer.layout:1505
+#: lib/layouts/beamer.layout:1532 lib/layouts/beamer.layout:1552
+#: lib/layouts/beamer.layout:1572 lib/layouts/beamer.layout:1592
+#: lib/layouts/beamer.layout:1612 lib/layouts/beamer.layout:1634
+#: lib/layouts/beamer.layout:1656 lib/layouts/beamer.layout:1678
+#: lib/layouts/beamer.layout:1700 lib/layouts/beamer.layout:1729
 msgid "Specify the overlay settings (see beamer manual)"
 msgstr ""
 
@@ -11520,8 +11521,8 @@ msgstr "&Korkeus"
 msgid "The height of the overlay area"
 msgstr ""
 
-#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1586
-#: lib/layouts/beamer.layout:1588 lib/layouts/powerdot.layout:674
+#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1623
+#: lib/layouts/beamer.layout:1625 lib/layouts/powerdot.layout:674
 msgid "Uncover"
 msgstr "Tuo näkyviin"
 
@@ -11529,8 +11530,8 @@ msgstr "Tuo näkyviin"
 msgid "Uncovered on slides"
 msgstr "Näkyvä kalvoissa"
 
-#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1564
-#: lib/layouts/beamer.layout:1566 lib/layouts/powerdot.layout:680
+#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1601
+#: lib/layouts/beamer.layout:1603 lib/layouts/powerdot.layout:680
 msgid "Only"
 msgstr "Vain"
 
@@ -11645,52 +11646,58 @@ msgstr "Lainaus"
 msgid "Verse"
 msgstr "Säe"
 
-#: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
+#: lib/layouts/beamer.layout:1335 lib/layouts/stdlayouts.inc:94
+#: src/insets/InsetInclude.cpp:420
+#, fuzzy
+msgid "Verbatim*"
+msgstr "Sinänsä"
+
+#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:341
 #: lib/layouts/theorems-starred.inc:81
 msgid "Corollary."
 msgstr "Seuraus."
 
-#: lib/layouts/beamer.layout:1337 lib/layouts/beamer.layout:1494
-#: lib/layouts/beamer.layout:1514 lib/layouts/beamer.layout:1534
-#: lib/layouts/beamer.layout:1554 lib/layouts/beamer.layout:1574
-#: lib/layouts/beamer.layout:1596 lib/layouts/beamer.layout:1618
-#: lib/layouts/beamer.layout:1640 lib/layouts/beamer.layout:1662
-#: lib/layouts/beamer.layout:1691
+#: lib/layouts/beamer.layout:1368 lib/layouts/beamer.layout:1531
+#: lib/layouts/beamer.layout:1551 lib/layouts/beamer.layout:1571
+#: lib/layouts/beamer.layout:1591 lib/layouts/beamer.layout:1611
+#: lib/layouts/beamer.layout:1633 lib/layouts/beamer.layout:1655
+#: lib/layouts/beamer.layout:1677 lib/layouts/beamer.layout:1699
+#: lib/layouts/beamer.layout:1728
 msgid "Action Specifications|S"
 msgstr "Toiminnan määritykset"
 
-#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
+#: lib/layouts/beamer.layout:1386 lib/layouts/foils.layout:355
 #: lib/layouts/theorems-starred.inc:177
 msgid "Definition."
 msgstr "Määritelmä."
 
-#: lib/layouts/beamer.layout:1358 lib/layouts/theorems-ams-bytype.inc:201
+#: lib/layouts/beamer.layout:1389 lib/layouts/theorems-ams-bytype.inc:201
 #: lib/layouts/theorems-ams-chap-bytype.inc:250
 #: lib/layouts/theorems-ams.inc:205 lib/layouts/theorems-bytype.inc:195
 #: lib/layouts/theorems.inc:206
 msgid "Definitions"
 msgstr "Määritelmät"
 
-#: lib/layouts/beamer.layout:1361
+#: lib/layouts/beamer.layout:1392
 msgid "Definitions."
 msgstr "Määritelmät."
 
-#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:204
+#: lib/layouts/beamer.layout:1398 lib/layouts/theorems-starred.inc:204
 msgid "Example."
 msgstr "Esimerkki."
 
-#: lib/layouts/beamer.layout:1374 lib/layouts/theorems-ams-bytype.inc:222
+#: lib/layouts/beamer.layout:1405 lib/layouts/theorems-ams-bytype.inc:222
 #: lib/layouts/theorems-ams-chap-bytype.inc:272
 #: lib/layouts/theorems-ams.inc:226 lib/layouts/theorems-bytype.inc:216
 #: lib/layouts/theorems.inc:227
 msgid "Examples"
 msgstr "Esimerkit"
 
-#: lib/layouts/beamer.layout:1377
+#: lib/layouts/beamer.layout:1408
 msgid "Examples."
 msgstr "Esimerkit."
 
-#: lib/layouts/beamer.layout:1380 lib/layouts/econsocart.layout:204
+#: lib/layouts/beamer.layout:1411 lib/layouts/econsocart.layout:204
 #: lib/layouts/theorems-ams-bytype.inc:164
 #: lib/layouts/theorems-ams-bytype.inc:170
 #: lib/layouts/theorems-ams-bytype.inc:174
@@ -11712,49 +11719,54 @@ msgstr "Esimerkit."
 msgid "Fact"
 msgstr "Fakta"
 
-#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:157
+#: lib/layouts/beamer.layout:1414 lib/layouts/theorems-starred.inc:157
 msgid "Fact."
 msgstr "Fakta."
 
-#: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
+#: lib/layouts/beamer.layout:1420 lib/layouts/foils.layout:334
 #: lib/layouts/theorems-starred.inc:100
 msgid "Lemma."
 msgstr "Lemma."
 
-#: lib/layouts/beamer.layout:1401 lib/layouts/foils.layout:327
+#: lib/layouts/beamer.layout:1432 lib/layouts/foils.layout:327
 #: lib/layouts/theorems-named.module:18 lib/layouts/theorems-starred.inc:35
 msgid "Theorem."
 msgstr "Väite."
 
-#: lib/layouts/beamer.layout:1409 lib/layouts/egs.layout:738
+#: lib/layouts/beamer.layout:1440 lib/layouts/egs.layout:738
 #: lib/layouts/lyxmacros.inc:12
 msgid "LyX-Code"
 msgstr "LyX-koodi"
 
-#: lib/layouts/beamer.layout:1446
+#: lib/layouts/beamer.layout:1479
+#, fuzzy
+msgid "SemiVerbatim"
+msgstr "Sinänsä"
+
+#: lib/layouts/beamer.layout:1483
 msgid "NoteItem"
 msgstr "Muistiinpano"
 
-#: lib/layouts/beamer.layout:1484 lib/layouts/beamer.layout:1486
+#: lib/layouts/beamer.layout:1521 lib/layouts/beamer.layout:1523
 #: src/FontInfo.cpp:48 src/frontends/qt/GuiCharacter.cpp:106
 #: src/frontends/qt/GuiIndex.cpp:45
 msgid "Bold"
 msgstr "Lihavoitu"
 
-#: lib/layouts/beamer.layout:1504 lib/layouts/econsocart.layout:136
+#: lib/layouts/beamer.layout:1541 lib/layouts/econsocart.layout:136
 #: lib/layouts/ectaart.layout:178
 msgid "Emphasize"
 msgstr "Korostus"
 
-#: lib/layouts/beamer.layout:1506
+#: lib/layouts/beamer.layout:1543
 msgid "Emph."
 msgstr "Korostus."
 
-#: lib/layouts/beamer.layout:1524 lib/layouts/beamer.layout:1526
+#: lib/layouts/beamer.layout:1561 lib/layouts/beamer.layout:1563
 msgid "Alert"
 msgstr "Huomio"
 
-#: lib/layouts/beamer.layout:1544 lib/layouts/beamer.layout:1546
+#: lib/layouts/beamer.layout:1581 lib/layouts/beamer.layout:1583
 #: lib/layouts/jlreq-book.layout:25 lib/layouts/jlreq-book.layout:52
 #: lib/layouts/jlreq-book.layout:59 lib/layouts/sn-jnl.layout:243
 #: lib/layouts/svcommon.inc:73 lib/layouts/svcommon.inc:100
@@ -11762,118 +11774,118 @@ msgstr "Huomio"
 msgid "Structure"
 msgstr "Rakenne"
 
-#: lib/layouts/beamer.layout:1608 lib/layouts/beamer.layout:1610
+#: lib/layouts/beamer.layout:1645 lib/layouts/beamer.layout:1647
 #: lib/layouts/powerdot.layout:658
 msgid "Visible"
 msgstr "Näkyvä"
 
-#: lib/layouts/beamer.layout:1630 lib/layouts/beamer.layout:1632
+#: lib/layouts/beamer.layout:1667 lib/layouts/beamer.layout:1669
 msgid "Invisible"
 msgstr "Näkymätön"
 
-#: lib/layouts/beamer.layout:1652 lib/layouts/beamer.layout:1654
+#: lib/layouts/beamer.layout:1689 lib/layouts/beamer.layout:1691
 msgid "Alternative"
 msgstr "Vaihtoehtoinen"
 
-#: lib/layouts/beamer.layout:1670
+#: lib/layouts/beamer.layout:1707
 msgid "Default Text"
 msgstr "Oletusteksti"
 
-#: lib/layouts/beamer.layout:1671
+#: lib/layouts/beamer.layout:1708
 msgid "Enter the default text here"
 msgstr "Syötä oletusteksti tähän"
 
-#: lib/layouts/beamer.layout:1680
+#: lib/layouts/beamer.layout:1717
 #, fuzzy
 msgid "Beamer Note"
 msgstr "Uusi muistiinpano:"
 
-#: lib/layouts/beamer.layout:1698
+#: lib/layouts/beamer.layout:1735
 msgid "Note Options"
 msgstr "Muistiinpanon valinnat"
 
-#: lib/layouts/beamer.layout:1699
+#: lib/layouts/beamer.layout:1736
 msgid "Specifiy note options (see beamer manual)"
 msgstr ""
 
-#: lib/layouts/beamer.layout:1704
+#: lib/layouts/beamer.layout:1741
 msgid "ArticleMode"
 msgstr "ArtikkeliTila"
 
-#: lib/layouts/beamer.layout:1710
+#: lib/layouts/beamer.layout:1747
 msgid "Article"
 msgstr "Artikkeli"
 
-#: lib/layouts/beamer.layout:1716
+#: lib/layouts/beamer.layout:1753
 #, fuzzy
 msgid "PresentationMode"
 msgstr "Asento"
 
-#: lib/layouts/beamer.layout:1722
+#: lib/layouts/beamer.layout:1759
 msgid "Presentation"
 msgstr "Esitys"
 
-#: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
+#: lib/layouts/beamer.layout:1774 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #, fuzzy
 msgid "Sub-Table"
 msgstr "Taulukko"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Table ##"
 msgstr "Taulukko"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "table ##"
 msgstr "Taulukko"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "Tables ##"
 msgstr "Taulukko"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 #, fuzzy
 msgid "tables ##"
 msgstr "Taulukko"
 
-#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1788 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
 #: lib/layouts/stdfloats.inc:29
 msgid "Figure"
 msgstr "Kuva"
 
-#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1788 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
 #, fuzzy
 msgid "Sub-Figure"
 msgstr "&Alikuva"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figure ##"
 msgstr "Kuva"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figure ##"
 msgstr "Kuva"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "Figures ##"
 msgstr "Kuva"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 #, fuzzy
 msgid "figures ##"
@@ -20204,11 +20216,6 @@ msgstr "sivu"
 msgid "Nomenclature[[output]]"
 msgstr "Termistö"
 
-#: lib/layouts/stdlayouts.inc:94 src/insets/InsetInclude.cpp:420
-#, fuzzy
-msgid "Verbatim*"
-msgstr "Sinänsä"
-
 #: lib/layouts/stdlists.inc:76
 #, fuzzy
 msgid "Item[[enumerate]]"
@@ -26434,17 +26441,17 @@ msgid "Copy as Reference|R"
 msgstr "Kopioi viittauksena|v"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5001 src/mathed/InsetMathNest.cpp:874
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5028 src/mathed/InsetMathNest.cpp:874
 msgid "Cut"
 msgstr "Leikkaa"
 
 #: lib/ui/stdcontext.inc:62 lib/ui/stdcontext.inc:381 lib/ui/stdmenus.inc:109
-#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2692
+#: lib/ui/stdtoolbars.inc:90 src/BufferView.cpp:2700
 msgid "Copy"
 msgstr "Kopioi"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4946
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4973
 #: src/frontends/qt/GuiToolbar.cpp:468 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:844
 msgid "Paste"
@@ -34068,7 +34075,7 @@ msgstr "MS Word Office Open XML|O"
 msgid "Table (CSV)"
 msgstr "Taulukko (CSV)"
 
-#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
+#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1989
 #: src/mathed/InsetMathMacroTemplate.cpp:550
 msgid "LyX"
 msgstr "LyX"
@@ -34679,7 +34686,7 @@ msgstr ""
 "Tiedosto %1$s on tehty aiemmalla LyXin versiolla, mutta lyx2lyx-"
 "skriptiepäonnistui muuntamaan sitä."
 
-#: src/Buffer.cpp:1516 src/Buffer.cpp:4941 src/Buffer.cpp:5050
+#: src/Buffer.cpp:1516 src/Buffer.cpp:4942 src/Buffer.cpp:5051
 msgid "File is read-only"
 msgstr "Asiakirja on kirjoitussuojattu"
 
@@ -34702,8 +34709,8 @@ msgid "Overwrite modified file?"
 msgstr "Kirjoitetaanko muutetun tiedoston päälle?"
 
 #: src/Buffer.cpp:1529 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3297
-#: src/frontends/qt/GuiView.cpp:3564 src/frontends/qt/GuiView.cpp:3669
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3335
+#: src/frontends/qt/GuiView.cpp:3602 src/frontends/qt/GuiView.cpp:3707
 msgid "&Overwrite"
 msgstr "Päällekirjoitus"
 
@@ -34922,7 +34929,7 @@ msgstr ""
 msgid "Error viewing the output file."
 msgstr "Virhe tulostiedoston katselussa."
 
-#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3151
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -34957,55 +34964,55 @@ msgid ""
 "BibTeX will be unable to find them."
 msgstr ""
 
-#: src/Buffer.cpp:4296
+#: src/Buffer.cpp:4297
 #, c-format
 msgid "Preview source code for paragraph %1$d"
 msgstr "Esikatsele lähdekoodia kappaleelle %1$d"
 
-#: src/Buffer.cpp:4301
+#: src/Buffer.cpp:4302
 #, c-format
 msgid "Preview source code from paragraph %1$s to %2$s"
 msgstr "Lähdekoodin esikatselu, kappaleet %1$s -- %2$s"
 
-#: src/Buffer.cpp:4359
+#: src/Buffer.cpp:4360
 msgid "Preview source code"
 msgstr "Lähdekoodin esikatselu"
 
-#: src/Buffer.cpp:4361
+#: src/Buffer.cpp:4362
 msgid "Preview preamble"
 msgstr "Esikatsele aloitusosa"
 
-#: src/Buffer.cpp:4363
+#: src/Buffer.cpp:4364
 msgid "Preview body"
 msgstr "Esikatsele runko"
 
-#: src/Buffer.cpp:4379
+#: src/Buffer.cpp:4380
 msgid "Plain text does not have a preamble."
 msgstr ""
 
-#: src/Buffer.cpp:4523
+#: src/Buffer.cpp:4524
 msgid "Autosaving current document..."
 msgstr "Asiakirjan automaattinen tallennus käynnissä..."
 
-#: src/Buffer.cpp:4653
+#: src/Buffer.cpp:4654
 #, c-format
 msgid "No information for exporting the format %1$s."
 msgstr "Ei tietoa, miten viedä tiedostomuodoksi %1$s."
 
-#: src/Buffer.cpp:4657
+#: src/Buffer.cpp:4658
 #, c-format
 msgid "Hint: use non-TeX fonts or set input encoding to '%1$s'"
 msgstr ""
 
-#: src/Buffer.cpp:4659
+#: src/Buffer.cpp:4660
 msgid "Couldn't export file"
 msgstr "Ei voitu viedä tiedostoa"
 
-#: src/Buffer.cpp:4727 src/frontends/qt/GuiView.cpp:3270
+#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3308
 msgid "File name error"
 msgstr "Tiedostonimessä virhe"
 
-#: src/Buffer.cpp:4728
+#: src/Buffer.cpp:4729
 #, c-format
 msgid ""
 "The directory path to the document\n"
@@ -35014,21 +35021,21 @@ msgid ""
 "save the file to a directory whose name does not contain spaces."
 msgstr ""
 
-#: src/Buffer.cpp:4818 src/Buffer.cpp:4848 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4819 src/Buffer.cpp:4849 src/frontends/qt/GuiView.cpp:959
 msgid "Document export cancelled."
 msgstr "Asiakirja vienti peruutettu."
 
-#: src/Buffer.cpp:4851
+#: src/Buffer.cpp:4852
 #, c-format
 msgid "Document exported as %1$s to file `%2$s'"
 msgstr "Asiakirja viety nimellä %1$s tiedostoon `%2$s'"
 
-#: src/Buffer.cpp:4858
+#: src/Buffer.cpp:4859
 #, c-format
 msgid "Document exported as %1$s"
 msgstr "Asiakirja viety nimellä %1$s"
 
-#: src/Buffer.cpp:4927
+#: src/Buffer.cpp:4928
 #, c-format
 msgid ""
 "An emergency save of the document %1$s exists.\n"
@@ -35038,39 +35045,39 @@ msgstr ""
 "Asiakirjasta %1$s on olemassa hätätallennusversio.\n"
 "Ladataanko hätätallennus?"
 
-#: src/Buffer.cpp:4930
+#: src/Buffer.cpp:4931
 msgid "Load emergency save?"
 msgstr "Ladataanko hätätallennus?"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 msgid "&Recover"
 msgstr "Pelasta"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 msgid "&Load Original"
 msgstr "Lataa alkuperäinen"
 
-#: src/Buffer.cpp:4931
+#: src/Buffer.cpp:4932
 #, fuzzy
 msgid "&Only show difference"
 msgstr "eroavaisuudet"
 
-#: src/Buffer.cpp:4942
+#: src/Buffer.cpp:4943
 #, c-format
 msgid ""
 "An emergency file is successfully loaded, but the original file %1$s is "
 "marked read-only. Please make sure to save the document as a different file."
 msgstr ""
 
-#: src/Buffer.cpp:4949
+#: src/Buffer.cpp:4950
 msgid "Document was successfully recovered."
 msgstr ""
 
-#: src/Buffer.cpp:4951
+#: src/Buffer.cpp:4952
 msgid "Document was NOT successfully recovered."
 msgstr ""
 
-#: src/Buffer.cpp:4952
+#: src/Buffer.cpp:4953
 #, c-format
 msgid ""
 "Remove emergency file now?\n"
@@ -35079,44 +35086,44 @@ msgstr ""
 "Poistetaanko hätätallennustiedosto nyt?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:4956 src/Buffer.cpp:4968
+#: src/Buffer.cpp:4957 src/Buffer.cpp:4969
 msgid "Delete emergency file?"
 msgstr "Poistetaanko hätätallennustiedosto?"
 
-#: src/Buffer.cpp:4957 src/Buffer.cpp:4970
+#: src/Buffer.cpp:4958 src/Buffer.cpp:4971
 msgid "&Keep"
 msgstr "Säilytä"
 
-#: src/Buffer.cpp:4961
+#: src/Buffer.cpp:4962
 msgid "Emergency file deleted"
 msgstr ""
 
-#: src/Buffer.cpp:4962
+#: src/Buffer.cpp:4963
 msgid "Do not forget to save your file now!"
 msgstr ""
 
-#: src/Buffer.cpp:4969
+#: src/Buffer.cpp:4970
 msgid "Remove emergency file now?"
 msgstr "Poistetaanko hätätallennustiedosto nyt?"
 
-#: src/Buffer.cpp:4992
+#: src/Buffer.cpp:4993
 #, fuzzy
 msgid "Can't rename emergency file!"
 msgstr "Poistetaanko hätätallennustiedosto?"
 
-#: src/Buffer.cpp:4993
+#: src/Buffer.cpp:4994
 msgid ""
 "LyX was unable to rename the emergency file. You should do so manually. "
 "Otherwise, you will be asked about it again the next time you try to load "
 "this file, and may over-write your own work."
 msgstr ""
 
-#: src/Buffer.cpp:4998
+#: src/Buffer.cpp:4999
 #, fuzzy
 msgid "Emergency File Renamed"
 msgstr "Tiedostonimi"
 
-#: src/Buffer.cpp:4999
+#: src/Buffer.cpp:5000
 #, fuzzy, c-format
 msgid ""
 "Emergency file renamed as:\n"
@@ -35125,7 +35132,7 @@ msgstr ""
 "Poistetaanko hätätallennustiedosto nyt?\n"
 "(%1$s)"
 
-#: src/Buffer.cpp:5038
+#: src/Buffer.cpp:5039
 #, c-format
 msgid ""
 "The backup of the document %1$s is newer.\n"
@@ -35136,44 +35143,44 @@ msgstr ""
 "\n"
 "Ladataanko mieluummin varmuuskopio?"
 
-#: src/Buffer.cpp:5040
+#: src/Buffer.cpp:5041
 msgid "Load backup?"
 msgstr "Ladataanko varmuuskopio?"
 
-#: src/Buffer.cpp:5041
+#: src/Buffer.cpp:5042
 msgid "&Load backup"
 msgstr "Lataa varmuuskopio"
 
-#: src/Buffer.cpp:5041
+#: src/Buffer.cpp:5042
 msgid "Load &original"
 msgstr "Lataa alkuperäinen"
 
-#: src/Buffer.cpp:5051
+#: src/Buffer.cpp:5052
 #, c-format
 msgid ""
 "A backup file is successfully loaded, but the original file %1$s is marked "
 "read-only. Please make sure to save the document as a different file."
 msgstr ""
 
-#: src/Buffer.cpp:5443
+#: src/Buffer.cpp:5444
 msgid "Senseless!!! "
 msgstr "Järjetöntä!!! "
 
-#: src/Buffer.cpp:5667
+#: src/Buffer.cpp:5668
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Asiakirja %1$s ladattu uudelleen."
 
-#: src/Buffer.cpp:5670
+#: src/Buffer.cpp:5671
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Asiakirjan %1$s uudelleenluku epäonnistui."
 
-#: src/Buffer.cpp:5843
+#: src/Buffer.cpp:5844
 msgid "File deleted from disk"
 msgstr ""
 
-#: src/Buffer.cpp:5844
+#: src/Buffer.cpp:5845
 #, c-format
 msgid ""
 "The file\n"
@@ -35260,8 +35267,8 @@ msgstr ""
 msgid "Document class not available"
 msgstr "Asiakirjaluokka puuttuu"
 
-#: src/BufferParams.cpp:2153 src/BufferParams.cpp:2314
-#: src/BufferParams.cpp:2873 src/Encoding.cpp:264 src/Paragraph.cpp:3214
+#: src/BufferParams.cpp:2159 src/BufferParams.cpp:2320
+#: src/BufferParams.cpp:2879 src/Encoding.cpp:264 src/Paragraph.cpp:3214
 #: src/frontends/qt/LaTeXHighlighter.cpp:178
 #: src/insets/InsetCommandParams.cpp:515 src/insets/InsetCommandParams.cpp:523
 #: src/insets/InsetGraphics.cpp:901 src/insets/InsetGraphics.cpp:909
@@ -35271,8 +35278,8 @@ msgstr "Asiakirjaluokka puuttuu"
 msgid "LyX Warning: "
 msgstr "LyX-varoitus: "
 
-#: src/BufferParams.cpp:2154 src/BufferParams.cpp:2315
-#: src/BufferParams.cpp:2874 src/Encoding.cpp:265 src/Paragraph.cpp:3215
+#: src/BufferParams.cpp:2160 src/BufferParams.cpp:2321
+#: src/BufferParams.cpp:2880 src/Encoding.cpp:265 src/Paragraph.cpp:3215
 #: src/insets/InsetCommandParams.cpp:516 src/insets/InsetCommandParams.cpp:524
 #: src/insets/InsetGraphics.cpp:902 src/insets/InsetGraphics.cpp:910
 #: src/insets/InsetListings.cpp:300 src/insets/InsetListings.cpp:308
@@ -35281,12 +35288,12 @@ msgstr "LyX-varoitus: "
 msgid "uncodable character"
 msgstr "koodaamaton merkki"
 
-#: src/BufferParams.cpp:2167
+#: src/BufferParams.cpp:2173
 #, fuzzy
 msgid "Uncodable character in document metadata"
 msgstr "Koodaamaton merkki tekijän nimessä"
 
-#: src/BufferParams.cpp:2169
+#: src/BufferParams.cpp:2175
 #, c-format
 msgid ""
 "The metadata of your document contains glyphs that are unknown in the "
@@ -35298,12 +35305,12 @@ msgid ""
 "(such as utf8) or change the metadata accordingly."
 msgstr ""
 
-#: src/BufferParams.cpp:2328
+#: src/BufferParams.cpp:2334
 #, fuzzy
 msgid "Uncodable character in class options"
 msgstr "Koodaamattomia merkkejä listauksen upotteessa"
 
-#: src/BufferParams.cpp:2330
+#: src/BufferParams.cpp:2336
 #, c-format
 msgid ""
 "The class options of your document contain glyphs that are unknown in the "
@@ -35315,7 +35322,7 @@ msgid ""
 "(such as utf8) or change the class options accordingly."
 msgstr ""
 
-#: src/BufferParams.cpp:2839
+#: src/BufferParams.cpp:2845
 #, c-format
 msgid ""
 "A layout definition sets the catcode of '@' to 12 ('other') in a context "
@@ -35323,15 +35330,15 @@ msgid ""
 "%1$sPlease fix or report!"
 msgstr ""
 
-#: src/BufferParams.cpp:2843
+#: src/BufferParams.cpp:2849
 msgid "Catcode mismatch"
 msgstr ""
 
-#: src/BufferParams.cpp:2887
+#: src/BufferParams.cpp:2893
 msgid "Uncodable character in user preamble"
 msgstr "Koodaamaton merkki käyttäjän johdantokoodissa"
 
-#: src/BufferParams.cpp:2889
+#: src/BufferParams.cpp:2895
 #, c-format
 msgid ""
 "The user preamble of your document contains glyphs that are unknown in the "
@@ -35343,7 +35350,7 @@ msgid ""
 "(such as utf8) or change the preamble code accordingly."
 msgstr ""
 
-#: src/BufferParams.cpp:3228
+#: src/BufferParams.cpp:3234
 #, c-format
 msgid ""
 "The layout file:\n"
@@ -35353,11 +35360,11 @@ msgid ""
 "correct output."
 msgstr ""
 
-#: src/BufferParams.cpp:3234
+#: src/BufferParams.cpp:3240
 msgid "Document class not found"
 msgstr "Asiakirjaluokka puuttuu"
 
-#: src/BufferParams.cpp:3241
+#: src/BufferParams.cpp:3247
 #, c-format
 msgid ""
 "Due to some error in it, the layout file:\n"
@@ -35367,24 +35374,24 @@ msgid ""
 "correct output."
 msgstr ""
 
-#: src/BufferParams.cpp:3247 src/BufferView.cpp:1551 src/BufferView.cpp:1583
+#: src/BufferParams.cpp:3253 src/BufferView.cpp:1551 src/BufferView.cpp:1583
 msgid "Could not load class"
 msgstr "En voitu ladata asiakirjaluokkaa"
 
-#: src/BufferParams.cpp:3293
+#: src/BufferParams.cpp:3299
 msgid "Error reading internal layout information"
 msgstr "Sisäisten muotoilutietojen lukemisessa virhe"
 
-#: src/BufferParams.cpp:3294 src/TextClass.cpp:2033 src/TextClass.cpp:2066
+#: src/BufferParams.cpp:3300 src/TextClass.cpp:2033 src/TextClass.cpp:2066
 msgid "Read Error"
 msgstr "Lukuvirhe"
 
-#: src/BufferParams.cpp:4484
+#: src/BufferParams.cpp:4490
 #, fuzzy
 msgid "No bibliography processor found!"
 msgstr "Kirjallisuusviitekantaa ei ole asetettu!"
 
-#: src/BufferParams.cpp:4486
+#: src/BufferParams.cpp:4492
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -35393,12 +35400,12 @@ msgid ""
 "Please fix your installation!"
 msgstr ""
 
-#: src/BufferParams.cpp:4494
+#: src/BufferParams.cpp:4500
 #, fuzzy
 msgid "Requested bibliography processor not found!"
 msgstr "Viitettä ei löytynyt!"
 
-#: src/BufferParams.cpp:4496
+#: src/BufferParams.cpp:4502
 #, c-format
 msgid ""
 "The bibliography processor requested by this document (%1$s) is not "
@@ -35408,12 +35415,12 @@ msgid ""
 "It is suggested to install the missing processor."
 msgstr ""
 
-#: src/BufferParams.cpp:4527
+#: src/BufferParams.cpp:4533
 #, fuzzy
 msgid "Requested bibliography command rejected"
 msgstr "Viitettä ei löytynyt!"
 
-#: src/BufferParams.cpp:4528
+#: src/BufferParams.cpp:4534
 msgid "The bibliography processor command contains prohibited characters."
 msgstr ""
 
@@ -35433,12 +35440,12 @@ msgstr "Asiakirja on kirjoitussuojattu"
 msgid "Document has been modified externally"
 msgstr "Tiedostoa on muokattu ohjelman ulkopuolella"
 
-#: src/BufferView.cpp:1235 src/insets/InsetTabular.cpp:4872
+#: src/BufferView.cpp:1235 src/insets/InsetTabular.cpp:4902
 msgid "This portion of the document is deleted."
 msgstr "Tämä osa asiakirjasta on poistettu."
 
-#: src/BufferView.cpp:1278 src/BufferView.cpp:2677
-#: src/frontends/qt/GuiView.cpp:4795 src/frontends/qt/GuiView.cpp:4892
+#: src/BufferView.cpp:1278 src/BufferView.cpp:2685
+#: src/frontends/qt/GuiView.cpp:4833 src/frontends/qt/GuiView.cpp:4930
 msgid "Absolute filename expected."
 msgstr "Odotettiin absoluuttista tiedostonimeä."
 
@@ -35455,135 +35462,135 @@ msgstr "Ei enää muuta kumottavaa"
 msgid "No further redo information"
 msgstr "Ei muuta uudelleen tehtävää"
 
-#: src/BufferView.cpp:1917 src/BufferView.cpp:1932 src/BufferView.cpp:1965
+#: src/BufferView.cpp:1925 src/BufferView.cpp:1940 src/BufferView.cpp:1973
 #, fuzzy
 msgid "Search string not found!"
 msgstr "Merkkijonoa ei löytynyt."
 
-#: src/BufferView.cpp:1987 src/lyxfind.cpp:372
+#: src/BufferView.cpp:1995 src/lyxfind.cpp:372
 msgid ""
 "End of file reached while searching forward.\n"
 "Continue searching from the beginning?"
 msgstr ""
 
-#: src/BufferView.cpp:1989 src/BufferView.cpp:2000
+#: src/BufferView.cpp:1997 src/BufferView.cpp:2008
 #: src/frontends/qt/FindAndReplace.cpp:389 src/lyxfind.cpp:377
 msgid "Wrap search?"
 msgstr ""
 
-#: src/BufferView.cpp:1990 src/BufferView.cpp:2001 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1998 src/BufferView.cpp:2009 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:324 src/lyxfind.cpp:354
 #: src/lyxfind.cpp:378
 msgid "&Yes"
 msgstr "&Kyllä"
 
-#: src/BufferView.cpp:1990 src/BufferView.cpp:2001 src/VCBackend.cpp:1519
+#: src/BufferView.cpp:1998 src/BufferView.cpp:2009 src/VCBackend.cpp:1519
 #: src/VCBackend.cpp:1523 src/frontends/qt/FindAndReplace.cpp:390
 #: src/frontends/qt/GuiPrefs.cpp:2682 src/lyxfind.cpp:324 src/lyxfind.cpp:354
 #: src/lyxfind.cpp:378
 msgid "&No"
 msgstr "&Ei"
 
-#: src/BufferView.cpp:1998 src/lyxfind.cpp:375
+#: src/BufferView.cpp:2006 src/lyxfind.cpp:375
 msgid ""
 "Beginning of file reached while searching backward.\n"
 "Continue searching from the end?"
 msgstr ""
 
-#: src/BufferView.cpp:2107
+#: src/BufferView.cpp:2115
 msgid "Mark off"
 msgstr "Merkintä pois päältä"
 
-#: src/BufferView.cpp:2113
+#: src/BufferView.cpp:2121
 msgid "Mark on"
 msgstr "Merkintä päälle"
 
-#: src/BufferView.cpp:2120
+#: src/BufferView.cpp:2128
 msgid "Mark removed"
 msgstr "Merkintä poistettu"
 
-#: src/BufferView.cpp:2123
+#: src/BufferView.cpp:2131
 msgid "Mark set"
 msgstr "Merkintä asetettu"
 
-#: src/BufferView.cpp:2226
+#: src/BufferView.cpp:2234
 msgid "Statistics for the selection:"
 msgstr "Valitun alueen tilastot:"
 
-#: src/BufferView.cpp:2228
+#: src/BufferView.cpp:2236
 msgid "Statistics for the document:"
 msgstr "Asiakirjan tilastot:"
 
-#: src/BufferView.cpp:2231
+#: src/BufferView.cpp:2239
 #, c-format
 msgid "%1$d words"
 msgstr "%1$d sanaa"
 
-#: src/BufferView.cpp:2233
+#: src/BufferView.cpp:2241
 msgid "One word"
 msgstr "Yksi sana"
 
-#: src/BufferView.cpp:2236
+#: src/BufferView.cpp:2244
 #, fuzzy, c-format
 msgid "%1$d characters"
 msgstr "Koodaamattomat merkit"
 
-#: src/BufferView.cpp:2238
+#: src/BufferView.cpp:2246
 #, fuzzy
 msgid "One character"
 msgstr "koodaamaton merkki"
 
-#: src/BufferView.cpp:2241
+#: src/BufferView.cpp:2249
 #, fuzzy, c-format
 msgid "%1$d characters (no blanks)"
 msgstr "%1$d merkkiä (sis. välilyönnit)"
 
-#: src/BufferView.cpp:2243
+#: src/BufferView.cpp:2251
 #, fuzzy
 msgid "One character (no blanks)"
 msgstr "Yksi merkki (sis. välilyönnit)"
 
-#: src/BufferView.cpp:2245
+#: src/BufferView.cpp:2253
 msgid "Statistics"
 msgstr "Tilastot"
 
-#: src/BufferView.cpp:2513
+#: src/BufferView.cpp:2521
 #, c-format
 msgid ""
 "`inset-forall' interrupted because number of actions is larger than %1$d"
 msgstr ""
 
-#: src/BufferView.cpp:2515
+#: src/BufferView.cpp:2523
 #, c-format
 msgid "Applied \"%1$s\" to %2$d insets"
 msgstr ""
 
-#: src/BufferView.cpp:2523
+#: src/BufferView.cpp:2531
 msgid "Branch name"
 msgstr "Haaran nimi"
 
-#: src/BufferView.cpp:2530 src/frontends/qt/GuiBranches.cpp:191
+#: src/BufferView.cpp:2538 src/frontends/qt/GuiBranches.cpp:191
 #: src/frontends/qt/GuiBranches.cpp:255
 msgid "Branch already exists"
 msgstr ""
 
-#: src/BufferView.cpp:3500
+#: src/BufferView.cpp:3509
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "Lisätään asiakirja %1$s..."
 
-#: src/BufferView.cpp:3517
+#: src/BufferView.cpp:3526
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "Asiakirja %1$s lisätty."
 
-#: src/BufferView.cpp:3519
+#: src/BufferView.cpp:3528
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "Asiakirjaa %1$s ei voi lisätä"
 
-#: src/BufferView.cpp:4043
+#: src/BufferView.cpp:4052
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -35594,11 +35601,11 @@ msgstr ""
 "%1$s\n"
 " luku epäonnistui seuraavan virheen takia: %2$s"
 
-#: src/BufferView.cpp:4045
+#: src/BufferView.cpp:4054
 msgid "Could not read file"
 msgstr "Ei voitu lukea tiedostoa"
 
-#: src/BufferView.cpp:4052
+#: src/BufferView.cpp:4061
 #, c-format
 msgid ""
 "%1$s\n"
@@ -35607,17 +35614,17 @@ msgstr ""
 "%1$s\n"
 " ei ole lukukelpoinen."
 
-#: src/BufferView.cpp:4053 src/frontends/qt/qt_helpers.cpp:324
+#: src/BufferView.cpp:4062 src/frontends/qt/qt_helpers.cpp:324
 #: src/frontends/qt/qt_helpers.cpp:331 src/frontends/qt/qt_helpers.cpp:397
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "Ei voitu avata tiedostoa"
 
-#: src/BufferView.cpp:4060
+#: src/BufferView.cpp:4069
 msgid "Reading not UTF-8 encoded file"
 msgstr "Luen ei-UTF-8-koodattua tiedostoa"
 
-#: src/BufferView.cpp:4061
+#: src/BufferView.cpp:4070
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -36206,7 +36213,7 @@ msgid ""
 "origin/sender of the LyX document!</b></p>"
 msgstr ""
 
-#: src/Converter.cpp:384 src/LaTeX.cpp:960 src/LaTeX.cpp:966
+#: src/Converter.cpp:384 src/LaTeX.cpp:967 src/LaTeX.cpp:973
 msgid "Do &not allow"
 msgstr "Älä salli"
 
@@ -36214,7 +36221,7 @@ msgstr "Älä salli"
 msgid "Do &not run"
 msgstr "Älä suorita"
 
-#: src/Converter.cpp:385 src/LaTeX.cpp:960 src/LaTeX.cpp:966
+#: src/Converter.cpp:385 src/LaTeX.cpp:967 src/LaTeX.cpp:973
 msgid "A&llow"
 msgstr "Sa&lli"
 
@@ -36222,7 +36229,7 @@ msgstr "Sa&lli"
 msgid "&Run"
 msgstr ""
 
-#: src/Converter.cpp:387 src/LaTeX.cpp:967
+#: src/Converter.cpp:387 src/LaTeX.cpp:974
 msgid "&Always allow for this document"
 msgstr "S&alli aina tässä asiakirjassa"
 
@@ -36493,7 +36500,7 @@ msgstr "&Säilytä tiedosto"
 msgid "Overwrite &all"
 msgstr "Kirjoita kaikkien päälle"
 
-#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:831
+#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:867
 msgid "&Cancel export"
 msgstr "Peru vienti"
 
@@ -36612,7 +36619,7 @@ msgstr "Nimityyli %1$s, "
 msgid "Cannot view file"
 msgstr "Tiedostoa ei voi katsella"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4427
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4465
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "Tiedostoa ei ole olemassa: %1$s"
@@ -36706,36 +36713,36 @@ msgstr "Odotan LaTeXin %1$d. ajon loppumista"
 msgid "Running Bibliography Processor."
 msgstr "Indeksointikäsittelijää suoritetaan."
 
-#: src/LaTeX.cpp:433
+#: src/LaTeX.cpp:440
 #, fuzzy
 msgid "Re-Running Bibliography Processor."
 msgstr "Indeksointikäsittelijää suoritetaan."
 
-#: src/LaTeX.cpp:475 src/LaTeX.cpp:507
+#: src/LaTeX.cpp:482 src/LaTeX.cpp:514
 msgid "Running Index Processor."
 msgstr "Indeksointikäsittelijää suoritetaan."
 
-#: src/LaTeX.cpp:484 src/LaTeX.cpp:516
+#: src/LaTeX.cpp:491 src/LaTeX.cpp:523
 #, fuzzy
 msgid "Index Processor Error"
 msgstr "Indeksointikäsittelijää suoritetaan."
 
-#: src/LaTeX.cpp:485 src/LaTeX.cpp:517
+#: src/LaTeX.cpp:492 src/LaTeX.cpp:524
 msgid ""
 "The index processor did not run successfully. Please check the output of "
 "View > Messages Pane!"
 msgstr ""
 
-#: src/LaTeX.cpp:692
+#: src/LaTeX.cpp:699
 #, fuzzy
 msgid "Running Nomenclature Processor."
 msgstr "Indeksointikäsittelijää suoritetaan."
 
-#: src/LaTeX.cpp:943
+#: src/LaTeX.cpp:950
 msgid "A bibliography or index processor requires your authorization"
 msgstr ""
 
-#: src/LaTeX.cpp:945
+#: src/LaTeX.cpp:952
 #, c-format
 msgid ""
 "<p>The following bibliography or index processor has been requested to run "
@@ -36744,30 +36751,30 @@ msgid ""
 "instructed to do so by a maliciously crafted LyX document.</p>"
 msgstr ""
 
-#: src/LaTeX.cpp:952
+#: src/LaTeX.cpp:959
 msgid ""
 "<p>Should this processor be allowed to run?</p><p><b>Allow it only if you "
 "trust the origin/sender of the LyX document!</b></p>"
 msgstr ""
 
-#: src/LaTeX.cpp:1355
+#: src/LaTeX.cpp:1377
 msgid "(NOTE: The erroneous command is in the preamble)"
 msgstr ""
 
-#: src/LaTeX.cpp:1851 src/LaTeX.cpp:1857 src/LaTeX.cpp:1866
+#: src/LaTeX.cpp:1873 src/LaTeX.cpp:1879 src/LaTeX.cpp:1888
 msgid "BibTeX error: "
 msgstr "BibTeX-virhe: "
 
-#: src/LaTeX.cpp:1873
+#: src/LaTeX.cpp:1895
 msgid "Biber error: "
 msgstr "Biber-virhe: "
 
-#: src/LaTeX.cpp:1902
+#: src/LaTeX.cpp:1924
 #, fuzzy
 msgid "Makeindex error: "
 msgstr "Biber-virhe: "
 
-#: src/LaTeX.cpp:1911
+#: src/LaTeX.cpp:1933
 #, fuzzy
 msgid "Xindy error: "
 msgstr "Biber-virhe: "
@@ -37653,7 +37660,7 @@ msgstr "LyX VC: Lokiviesti"
 msgid "(no log message)"
 msgstr "(ei lokiviestejä)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4290
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4328
 msgid "LyX VC: Log Message"
 msgstr "LyX VC: Lokiviesti"
 
@@ -37670,7 +37677,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "Ladataanko levyllä oleva versio muistissa olevan asiakirjan päälle?"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4941
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4979
 msgid "&Revert"
 msgstr "Hylkää muutokset"
 
@@ -37777,84 +37784,84 @@ msgstr ", Merkki: 0x"
 msgid ", Boundary: "
 msgstr ", Raja: "
 
-#: src/Text.cpp:2854
+#: src/Text.cpp:2859
 msgid "No font change defined."
 msgstr "Ei kirjasinvuorottelua tarjolla."
 
-#: src/Text.cpp:3531
+#: src/Text.cpp:3545
 msgid "Math editor mode"
 msgstr "Matematiikkaeditoritila"
 
-#: src/Text.cpp:3533
+#: src/Text.cpp:3547
 msgid "No valid math formula"
 msgstr "Ei validi matematiikkalauseke"
 
-#: src/Text.cpp:3541 src/mathed/InsetMathNest.cpp:1355
+#: src/Text.cpp:3555 src/mathed/InsetMathNest.cpp:1355
 msgid "Already in regular expression mode"
 msgstr "Jo säännöllisten ilmaisujen tilassa"
 
-#: src/Text.cpp:3554
+#: src/Text.cpp:3568
 msgid "Regexp editor mode"
 msgstr "Säännöllisten lausekkeiden muokkaustila"
 
-#: src/Text.cpp:3968
+#: src/Text.cpp:3995
 msgid "Action flattens document structure"
 msgstr ""
 
-#: src/Text.cpp:3969
+#: src/Text.cpp:3996
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
 "heading level. Continue still?"
 msgstr ""
 
-#: src/Text.cpp:3974
+#: src/Text.cpp:4001
 msgid "&Yes, continue nonetheless"
 msgstr ""
 
-#: src/Text.cpp:3975
+#: src/Text.cpp:4002
 msgid "&No, quit operation"
 msgstr ""
 
-#: src/Text.cpp:5035
+#: src/Text.cpp:5062
 msgid "Layout "
 msgstr "Muotoilu "
 
-#: src/Text.cpp:5036 src/Text.cpp:5597
+#: src/Text.cpp:5063 src/Text.cpp:5622
 msgid " not known"
 msgstr " tuntematon"
 
-#: src/Text.cpp:5596
+#: src/Text.cpp:5621
 #, fuzzy
 msgid "Table Style "
 msgstr "Taulukon muistiinpano"
 
-#: src/Text.cpp:5806 src/frontends/qt/GuiApplication.cpp:1941
+#: src/Text.cpp:5831 src/frontends/qt/GuiApplication.cpp:1941
 msgid "Missing argument"
 msgstr "Argumentti puuttuu"
 
-#: src/Text.cpp:5973
+#: src/Text.cpp:5998
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr ""
 
-#: src/Text.cpp:5977
+#: src/Text.cpp:6002
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr ""
 
-#: src/Text.cpp:5982 src/Text.cpp:5996
+#: src/Text.cpp:6007 src/Text.cpp:6021
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr ""
 
-#: src/Text.cpp:5998
+#: src/Text.cpp:6023
 msgid "Invalid argument of textstyle-update"
 msgstr ""
 
-#: src/Text.cpp:6155
+#: src/Text.cpp:6180
 msgid "Path to thesaurus directory not set!"
 msgstr ""
 
-#: src/Text.cpp:6156
+#: src/Text.cpp:6181
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -37862,7 +37869,7 @@ msgid ""
 "instructions."
 msgstr ""
 
-#: src/Text.cpp:6282 src/Text.cpp:6293
+#: src/Text.cpp:6307 src/Text.cpp:6318
 msgid "Paragraph layout set"
 msgstr "Kappaletyyli asetettu"
 
@@ -38050,7 +38057,7 @@ msgstr ""
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4206 src/frontends/qt/GuiView.cpp:4249
+#: src/frontends/qt/GuiView.cpp:4244 src/frontends/qt/GuiView.cpp:4287
 msgid "Revision control error."
 msgstr "Versiohallinnan virhe."
 
@@ -38230,7 +38237,7 @@ msgstr ""
 "Asiakirja %1$s on jo ladattu ja sisältää tallentamattomia muutoksia.\n"
 "Haluatko hävittää muutokset ja ladata levyllä olevan version?"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4932
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4970
 msgid "Reload saved document?"
 msgstr "Perutaanko kaikki muokkaukset?"
 
@@ -38611,7 +38618,7 @@ msgstr "Komento ei käytössä"
 msgid "Bad debug value `%1$s'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2575
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2612
 msgid "Command not allowed without a buffer open"
 msgstr "Komento ei toimi ilman avoinna olevaa asiakirjaa"
 
@@ -38877,9 +38884,9 @@ msgstr "kaikki viittausyksiköt"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3014 src/frontends/qt/GuiView.cpp:3078
-#: src/frontends/qt/GuiView.cpp:3236 src/frontends/qt/GuiView.cpp:3370
-#: src/frontends/qt/GuiView.cpp:3490 src/frontends/qt/GuiView.cpp:3610
+#: src/frontends/qt/GuiView.cpp:3051 src/frontends/qt/GuiView.cpp:3115
+#: src/frontends/qt/GuiView.cpp:3274 src/frontends/qt/GuiView.cpp:3408
+#: src/frontends/qt/GuiView.cpp:3528 src/frontends/qt/GuiView.cpp:3648
 #, fuzzy
 msgid "D&ocuments"
 msgstr "Asiakirjat"
@@ -39054,7 +39061,7 @@ msgstr "Poista rivi"
 #: src/frontends/qt/GuiCharacter.cpp:44 src/frontends/qt/GuiCharacter.cpp:57
 #: src/frontends/qt/GuiCharacter.cpp:78 src/frontends/qt/GuiCharacter.cpp:91
 #: src/frontends/qt/GuiCharacter.cpp:103 src/frontends/qt/GuiCharacter.cpp:114
-#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1270
+#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1307
 msgid "No change"
 msgstr "Ei muutosta"
 
@@ -39244,10 +39251,10 @@ msgstr "%1$s tiedostoa"
 msgid "Choose a filename to save the pasted graphic as"
 msgstr "Valitse tiedostonimi, johon liitetty grafiikka tallennetaan"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3096
-#: src/frontends/qt/GuiView.cpp:3255 src/frontends/qt/GuiView.cpp:3271
-#: src/frontends/qt/GuiView.cpp:3283 src/frontends/qt/GuiView.cpp:3300
-#: src/frontends/qt/GuiView.cpp:3385 src/frontends/qt/GuiView.cpp:4904
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3309
+#: src/frontends/qt/GuiView.cpp:3321 src/frontends/qt/GuiView.cpp:3338
+#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:4942
 msgid "Canceled."
 msgstr "Peruttu."
 
@@ -39277,8 +39284,8 @@ msgid "Select document"
 msgstr "Valitse asiakirja"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3018 src/frontends/qt/GuiView.cpp:3082
-#: src/frontends/qt/GuiView.cpp:3374 src/frontends/qt/GuiView.cpp:3500
+#: src/frontends/qt/GuiView.cpp:3055 src/frontends/qt/GuiView.cpp:3119
+#: src/frontends/qt/GuiView.cpp:3412 src/frontends/qt/GuiView.cpp:3538
 msgid "LyX Documents (*.lyx)"
 msgstr "LyX-asiakirjat (*.lyx)"
 
@@ -40802,18 +40809,18 @@ msgstr ""
 msgid "Select example file"
 msgstr "Valitse mallitiedosto"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3079
-#: src/frontends/qt/GuiView.cpp:3237 src/frontends/qt/GuiView.cpp:3371
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3116
+#: src/frontends/qt/GuiView.cpp:3275 src/frontends/qt/GuiView.cpp:3409
 #, fuzzy
 msgid "&Examples"
 msgstr "Esimerkit"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3013
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3050
 msgid "Select template file"
 msgstr "Valitse mallitiedosto"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3015
-#: src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3052
+#: src/frontends/qt/GuiView.cpp:3529
 #, fuzzy
 msgid "&Templates"
 msgstr "Mallip&ohja"
@@ -40944,7 +40951,7 @@ msgid ""
 "the items is used."
 msgstr ""
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3768
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3806
 msgid "&Close"
 msgstr "&Sulje"
 
@@ -42016,208 +42023,208 @@ msgstr "ei-siirrettävä"
 msgid "Vertical Space Settings"
 msgstr "Pystyväliasetukset"
 
-#: src/frontends/qt/GuiView.cpp:162
+#: src/frontends/qt/GuiView.cpp:163
 msgid ""
 "The Document\n"
 "Processor[[welcome banner]]"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:163
+#: src/frontends/qt/GuiView.cpp:164
 msgid ""
 "1.0[[translating this to different value scales the welcome banner text size "
 "for your language]]"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:166
+#: src/frontends/qt/GuiView.cpp:167
 msgid "version "
 msgstr "versio "
 
-#: src/frontends/qt/GuiView.cpp:166
+#: src/frontends/qt/GuiView.cpp:167
 msgid "unknown version"
 msgstr "tuntematon versio"
 
-#: src/frontends/qt/GuiView.cpp:646
+#: src/frontends/qt/GuiView.cpp:682
 msgid "Click here to stop export/output process"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:685
+#: src/frontends/qt/GuiView.cpp:721
 msgid "Workarea zoom level. Drag, use Ctrl-+/- or Shift-Mousewheel to adjust."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:737 src/frontends/qt/GuiView.cpp:845
-#: src/frontends/qt/GuiView.cpp:1032 src/frontends/qt/Menus.cpp:1936
-#: src/frontends/qt/Menus.cpp:1940 src/frontends/qt/Menus.cpp:1944
-#: src/frontends/qt/Menus.cpp:1948 src/frontends/qt/Menus.cpp:1952
-#: src/frontends/qt/Menus.cpp:1956
+#: src/frontends/qt/GuiView.cpp:773 src/frontends/qt/GuiView.cpp:881
+#: src/frontends/qt/GuiView.cpp:1069 src/frontends/qt/Menus.cpp:1942
+#: src/frontends/qt/Menus.cpp:1946 src/frontends/qt/Menus.cpp:1950
+#: src/frontends/qt/Menus.cpp:1954 src/frontends/qt/Menus.cpp:1958
+#: src/frontends/qt/Menus.cpp:1962
 msgid "[[ZOOM]]%1$d%"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:753
+#: src/frontends/qt/GuiView.cpp:789
 msgid ""
 "WARNING: LaTeX is allowed to execute external commands for this document. "
 "Right click to change."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:827
+#: src/frontends/qt/GuiView.cpp:863
 #, fuzzy
 msgid "Cancel Export?"
 msgstr "Peru vienti"
 
-#: src/frontends/qt/GuiView.cpp:828
+#: src/frontends/qt/GuiView.cpp:864
 msgid "Do you want to cancel the background export process?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:831
+#: src/frontends/qt/GuiView.cpp:867
 #, fuzzy
 msgid "Co&ntinue"
 msgstr "Jatka"
 
-#: src/frontends/qt/GuiView.cpp:920
+#: src/frontends/qt/GuiView.cpp:956
 #, c-format
 msgid "Successful export to format: %1$s"
 msgstr "Vietiin onnistuneesti muotoon: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:929
+#: src/frontends/qt/GuiView.cpp:965
 #, c-format
 msgid "Error while exporting format: %1$s"
 msgstr "Virhe vietäessä muotoon: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:932
+#: src/frontends/qt/GuiView.cpp:968
 #, c-format
 msgid "Successful preview of format: %1$s"
 msgstr "Onnistunut esikatselu muodosta: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:935
+#: src/frontends/qt/GuiView.cpp:971
 #, c-format
 msgid "Error while previewing format: %1$s"
 msgstr "Esikatselu muodosta epäonnistui: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:938
+#: src/frontends/qt/GuiView.cpp:974
 #, fuzzy, c-format
 msgid "Conversion cancelled while previewing format: %1$s"
 msgstr "Esikatselu muodosta epäonnistui: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:1272
+#: src/frontends/qt/GuiView.cpp:1309
 #, fuzzy
 msgid "None[[color]]"
 msgstr "Ei väriä"
 
-#: src/frontends/qt/GuiView.cpp:1273
+#: src/frontends/qt/GuiView.cpp:1310
 msgid "(Without)[[color]]"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:1421
+#: src/frontends/qt/GuiView.cpp:1458
 msgid "Exit LyX"
 msgstr "Lopeta LyX"
 
-#: src/frontends/qt/GuiView.cpp:1422
+#: src/frontends/qt/GuiView.cpp:1459
 msgid "LyX could not be closed because documents are being processed by LyX."
 msgstr "LyXia ei voi sulkea, koska asiakirjoja käsitellään yhä."
 
-#: src/frontends/qt/GuiView.cpp:1603
+#: src/frontends/qt/GuiView.cpp:1640
 #, fuzzy, c-format
 msgid "%1$d Word"
 msgstr "%1$d sanaa"
 
-#: src/frontends/qt/GuiView.cpp:1605
+#: src/frontends/qt/GuiView.cpp:1642
 #, fuzzy, c-format
 msgid "%1$d Words"
 msgstr "%1$d sanaa"
 
-#: src/frontends/qt/GuiView.cpp:1611
+#: src/frontends/qt/GuiView.cpp:1648
 #, fuzzy, c-format
 msgid "%1$d Character"
 msgstr "Merkki: "
 
-#: src/frontends/qt/GuiView.cpp:1613
+#: src/frontends/qt/GuiView.cpp:1650
 #, fuzzy, c-format
 msgid "%1$d Characters"
 msgstr "Merkistö"
 
-#: src/frontends/qt/GuiView.cpp:1618
+#: src/frontends/qt/GuiView.cpp:1655
 #, fuzzy, c-format
 msgid "%1$d Character (no Blanks)"
 msgstr "%1$d merkkiä (sis. välilyönnit)"
 
-#: src/frontends/qt/GuiView.cpp:1620
+#: src/frontends/qt/GuiView.cpp:1657
 #, fuzzy, c-format
 msgid "%1$d Characters (no Blanks)"
 msgstr "%1$d merkkiä (sis. välilyönnit)"
 
-#: src/frontends/qt/GuiView.cpp:1624
+#: src/frontends/qt/GuiView.cpp:1661
 msgid ", [[stats separator]]"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:1643
+#: src/frontends/qt/GuiView.cpp:1680
 #, c-format
 msgid "%1$s (modified externally)"
 msgstr "%1$s (muokattu ulkoisesti)"
 
-#: src/frontends/qt/GuiView.cpp:1773
+#: src/frontends/qt/GuiView.cpp:1810
 msgid "Welcome to LyX!"
 msgstr "Tervetuloa LyXiin!"
 
-#: src/frontends/qt/GuiView.cpp:2422
+#: src/frontends/qt/GuiView.cpp:2459
 msgid "Automatic save done."
 msgstr "Automaattinen päivitys valmis."
 
-#: src/frontends/qt/GuiView.cpp:2423
+#: src/frontends/qt/GuiView.cpp:2460
 msgid "Automatic save failed!"
 msgstr "Automaattinen tallennus epäonnistui!"
 
-#: src/frontends/qt/GuiView.cpp:2503
+#: src/frontends/qt/GuiView.cpp:2540
 msgid "Command not allowed without any document open"
 msgstr "Komento ei toimi ilman avoinna olevaa asiakirjaa"
 
-#: src/frontends/qt/GuiView.cpp:2581
+#: src/frontends/qt/GuiView.cpp:2618
 msgid "Invalid argument of master-buffer-forall"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2712
+#: src/frontends/qt/GuiView.cpp:2749
 msgid "Function toolbar-set requires two arguments!"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2719
+#: src/frontends/qt/GuiView.cpp:2756
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2735 src/frontends/qt/GuiView.cpp:2748
-#: src/frontends/qt/GuiView.cpp:2765
+#: src/frontends/qt/GuiView.cpp:2772 src/frontends/qt/GuiView.cpp:2785
+#: src/frontends/qt/GuiView.cpp:2802
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "Tuntematon työkalupalkki \"%1$s\""
 
-#: src/frontends/qt/GuiView.cpp:2907
+#: src/frontends/qt/GuiView.cpp:2944
 msgid "Zoom level cannot be less than %1$d%."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2912
+#: src/frontends/qt/GuiView.cpp:2949
 #, fuzzy
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "Ei voida toistaa enempää kuin %1$d kertaa"
 
-#: src/frontends/qt/GuiView.cpp:3042
+#: src/frontends/qt/GuiView.cpp:3079
 msgid "Document not loaded."
 msgstr "Asiakirjaa ei ladattu."
 
-#: src/frontends/qt/GuiView.cpp:3077
+#: src/frontends/qt/GuiView.cpp:3114
 #, fuzzy
 msgid "Select documents to open"
 msgstr "Valitse avattava asiakirja"
 
-#: src/frontends/qt/GuiView.cpp:3083
+#: src/frontends/qt/GuiView.cpp:3120
 #, fuzzy
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "LyX-asiakirjat (*.lyx)"
 
-#: src/frontends/qt/GuiView.cpp:3084 src/frontends/qt/GuiView.cpp:4901
+#: src/frontends/qt/GuiView.cpp:3121 src/frontends/qt/GuiView.cpp:4939
 #: src/frontends/qt/qt_helpers.cpp:691
 #, fuzzy
 msgid "All Files"
 msgstr "Kaikki tiedostot "
 
-#: src/frontends/qt/GuiView.cpp:3115
+#: src/frontends/qt/GuiView.cpp:3152
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -42225,7 +42232,7 @@ msgid ""
 "does not exist."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3127
+#: src/frontends/qt/GuiView.cpp:3164
 #, c-format
 msgid ""
 "File\n"
@@ -42233,58 +42240,58 @@ msgid ""
 "does not exist. Create empty file?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3131
+#: src/frontends/qt/GuiView.cpp:3168
 #, fuzzy
 msgid "File does not exist"
 msgstr "Tiedostoa ei ole olemassa: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3170
 #, fuzzy
 msgid "Create &File"
 msgstr "Vioittunut tiedosto"
 
-#: src/frontends/qt/GuiView.cpp:3145
+#: src/frontends/qt/GuiView.cpp:3182
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "Asiakirja %1$s avautuu..."
 
-#: src/frontends/qt/GuiView.cpp:3150
+#: src/frontends/qt/GuiView.cpp:3187
 #, c-format
 msgid "Document %1$s opened."
 msgstr "Asiakirja %1$s avautui."
 
-#: src/frontends/qt/GuiView.cpp:3153
+#: src/frontends/qt/GuiView.cpp:3190
 msgid "Version control detected."
 msgstr "Versiohallinta havaittu."
 
-#: src/frontends/qt/GuiView.cpp:3155
+#: src/frontends/qt/GuiView.cpp:3192
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "Asiakirjan %1$s avaaminen epäonnistui"
 
-#: src/frontends/qt/GuiView.cpp:3184
+#: src/frontends/qt/GuiView.cpp:3221
 msgid "Couldn't import file"
 msgstr "Ei voi tuoda tiedostoa"
 
-#: src/frontends/qt/GuiView.cpp:3185
+#: src/frontends/qt/GuiView.cpp:3222
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "Ei tietoa, miten tuoda tiedostomuodosta %1$s."
 
-#: src/frontends/qt/GuiView.cpp:3232
+#: src/frontends/qt/GuiView.cpp:3270
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "Valitse tuotava %1$s-tiedosto"
 
-#: src/frontends/qt/GuiView.cpp:3267
+#: src/frontends/qt/GuiView.cpp:3305
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
 "Aborting import."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3294 src/frontends/qt/GuiView.cpp:3559
-#: src/frontends/qt/GuiView.cpp:3664
+#: src/frontends/qt/GuiView.cpp:3332 src/frontends/qt/GuiView.cpp:3597
+#: src/frontends/qt/GuiView.cpp:3702
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -42295,33 +42302,33 @@ msgstr ""
 "\n"
 "Haluatko ylikirjoittaa asiakirjan?"
 
-#: src/frontends/qt/GuiView.cpp:3296 src/frontends/qt/GuiView.cpp:3563
-#: src/frontends/qt/GuiView.cpp:3668
+#: src/frontends/qt/GuiView.cpp:3334 src/frontends/qt/GuiView.cpp:3601
+#: src/frontends/qt/GuiView.cpp:3706
 msgid "Overwrite document?"
 msgstr "Kirjoitetaanko asiakirjan päälle?"
 
-#: src/frontends/qt/GuiView.cpp:3305
+#: src/frontends/qt/GuiView.cpp:3343
 #, c-format
 msgid "Importing %1$s..."
 msgstr "Tuo: %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3308
+#: src/frontends/qt/GuiView.cpp:3346
 msgid "imported."
 msgstr "tuotu."
 
-#: src/frontends/qt/GuiView.cpp:3310
+#: src/frontends/qt/GuiView.cpp:3348
 msgid "file not imported!"
 msgstr "tiedostoa ei tuotu!"
 
-#: src/frontends/qt/GuiView.cpp:3336
+#: src/frontends/qt/GuiView.cpp:3374
 msgid "newfile"
 msgstr "uusitiedosto"
 
-#: src/frontends/qt/GuiView.cpp:3369
+#: src/frontends/qt/GuiView.cpp:3407
 msgid "Select LyX document to insert"
 msgstr "Valitse lisättävä LyX-asiakirja"
 
-#: src/frontends/qt/GuiView.cpp:3416
+#: src/frontends/qt/GuiView.cpp:3454
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -42330,26 +42337,26 @@ msgid ""
 "Do you want to create it?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3421
+#: src/frontends/qt/GuiView.cpp:3459
 #, fuzzy
 msgid "Create Language Directory?"
 msgstr "Luo hakemiston"
 
-#: src/frontends/qt/GuiView.cpp:3422 src/frontends/qt/GuiView.cpp:3453
+#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
 #, fuzzy
 msgid "&Yes, Create"
 msgstr "Luo"
 
-#: src/frontends/qt/GuiView.cpp:3422 src/frontends/qt/GuiView.cpp:3453
+#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
 msgid "&No, Save Template in Parent Directory"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3425 src/frontends/qt/GuiView.cpp:3456
+#: src/frontends/qt/GuiView.cpp:3463 src/frontends/qt/GuiView.cpp:3494
 #, fuzzy
 msgid "Subdirectory creation failed!"
 msgstr "Kokoonpanoasetusten uudelleensäätö epäonnistui"
 
-#: src/frontends/qt/GuiView.cpp:3426 src/frontends/qt/GuiView.cpp:3457
+#: src/frontends/qt/GuiView.cpp:3464 src/frontends/qt/GuiView.cpp:3495
 #, fuzzy
 msgid ""
 "Could not create subdirectory.\n"
@@ -42359,7 +42366,7 @@ msgstr ""
 "%1$s\n"
 "ei voitu kopioida väliaikaiseen hakemistoon."
 
-#: src/frontends/qt/GuiView.cpp:3447
+#: src/frontends/qt/GuiView.cpp:3485
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -42368,21 +42375,21 @@ msgid ""
 "Do you want to create it?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3452
+#: src/frontends/qt/GuiView.cpp:3490
 #, fuzzy
 msgid "Create Category Directory?"
 msgstr "Luo hakemiston"
 
-#: src/frontends/qt/GuiView.cpp:3487
+#: src/frontends/qt/GuiView.cpp:3525
 #, fuzzy
 msgid "Choose a filename to save template as"
 msgstr "Valitse talletettavan asiakirjan tiedostonimi"
 
-#: src/frontends/qt/GuiView.cpp:3488
+#: src/frontends/qt/GuiView.cpp:3526
 msgid "Choose a filename to save document as"
 msgstr "Valitse talletettavan asiakirjan tiedostonimi"
 
-#: src/frontends/qt/GuiView.cpp:3522
+#: src/frontends/qt/GuiView.cpp:3560
 #, c-format
 msgid ""
 "The file\n"
@@ -42392,17 +42399,17 @@ msgid ""
 "Do you want to choose a new filename?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3526
+#: src/frontends/qt/GuiView.cpp:3564
 msgid "Chosen File Already Open"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3527 src/frontends/qt/GuiView.cpp:3549
-#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3669
-#: src/frontends/qt/GuiView.cpp:3713
+#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3587
+#: src/frontends/qt/GuiView.cpp:3603 src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiView.cpp:3751
 msgid "&Rename"
 msgstr "Muuta nimeä"
 
-#: src/frontends/qt/GuiView.cpp:3542
+#: src/frontends/qt/GuiView.cpp:3580
 #, fuzzy, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -42412,27 +42419,27 @@ msgstr ""
 "Tiedosto %1$s on jo olemassa.\n"
 "Haluatko kirjoittaa sen päälle?"
 
-#: src/frontends/qt/GuiView.cpp:3547
+#: src/frontends/qt/GuiView.cpp:3585
 msgid "Rename document?"
 msgstr "Nimetäänkö asiakirja uudelleen?"
 
-#: src/frontends/qt/GuiView.cpp:3547
+#: src/frontends/qt/GuiView.cpp:3585
 msgid "Copy document?"
 msgstr "Kopioidaanko asiakirja?"
 
-#: src/frontends/qt/GuiView.cpp:3549
+#: src/frontends/qt/GuiView.cpp:3587
 msgid "&Copy"
 msgstr "Kopioi"
 
-#: src/frontends/qt/GuiView.cpp:3609
+#: src/frontends/qt/GuiView.cpp:3647
 msgid "Choose a filename to export the document as"
 msgstr "Valitse tiedostonimi asiakirjan viennille"
 
-#: src/frontends/qt/GuiView.cpp:3613
+#: src/frontends/qt/GuiView.cpp:3651
 msgid "Guess from extension (*.*)"
 msgstr "Arvaa tiedostopäätteestä (*.*)"
 
-#: src/frontends/qt/GuiView.cpp:3709
+#: src/frontends/qt/GuiView.cpp:3747
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -42443,15 +42450,15 @@ msgstr ""
 "\n"
 "Haluatko tallentaa asiakirjan eri nimellä ja yrittää uudelleen?"
 
-#: src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3750
 msgid "Rename and save?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3713
+#: src/frontends/qt/GuiView.cpp:3751
 msgid "&Retry"
 msgstr "Yritä uudelleen"
 
-#: src/frontends/qt/GuiView.cpp:3758
+#: src/frontends/qt/GuiView.cpp:3796
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -42464,23 +42471,23 @@ msgid ""
 "  Tools->Preferences->Look&Feel->UserInterface\n"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3767
+#: src/frontends/qt/GuiView.cpp:3805
 msgid "Close or hide document?"
 msgstr "Sulje tai piilota asiakirja?"
 
-#: src/frontends/qt/GuiView.cpp:3768
+#: src/frontends/qt/GuiView.cpp:3806
 msgid "&Hide"
 msgstr "Piilota"
 
-#: src/frontends/qt/GuiView.cpp:3866
+#: src/frontends/qt/GuiView.cpp:3904
 msgid "Close document"
 msgstr "Sulje asiakirja"
 
-#: src/frontends/qt/GuiView.cpp:3867
+#: src/frontends/qt/GuiView.cpp:3905
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4001 src/frontends/qt/GuiView.cpp:4133
+#: src/frontends/qt/GuiView.cpp:4039 src/frontends/qt/GuiView.cpp:4171
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42491,16 +42498,16 @@ msgstr ""
 "\n"
 "Haluatko tallentaa asiakirjan?"
 
-#: src/frontends/qt/GuiView.cpp:4004 src/frontends/qt/GuiView.cpp:4136
+#: src/frontends/qt/GuiView.cpp:4042 src/frontends/qt/GuiView.cpp:4174
 msgid "Save new document?"
 msgstr "Tallennetaanko uusi asiakirja?"
 
-#: src/frontends/qt/GuiView.cpp:4005 src/frontends/qt/GuiView.cpp:4019
-#: src/frontends/qt/GuiView.cpp:4138
+#: src/frontends/qt/GuiView.cpp:4043 src/frontends/qt/GuiView.cpp:4057
+#: src/frontends/qt/GuiView.cpp:4176
 msgid "&Save"
 msgstr "Ta&llenna"
 
-#: src/frontends/qt/GuiView.cpp:4010
+#: src/frontends/qt/GuiView.cpp:4048
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42510,7 +42517,7 @@ msgstr ""
 "Asiakirjassa %1$s on tallennettomia muutoksia.\n"
 "Haluatko tallentaa asiakirja vai heittää muutokset pois?"
 
-#: src/frontends/qt/GuiView.cpp:4013
+#: src/frontends/qt/GuiView.cpp:4051
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42521,19 +42528,19 @@ msgstr ""
 "\n"
 "Haluatko tallentaa asiakirjan tai heittää sen pois kokonaan?"
 
-#: src/frontends/qt/GuiView.cpp:4017 src/frontends/qt/GuiView.cpp:4130
+#: src/frontends/qt/GuiView.cpp:4055 src/frontends/qt/GuiView.cpp:4168
 msgid "Save changed document?"
 msgstr "Tallennetaanko muutunut asiakirja?"
 
-#: src/frontends/qt/GuiView.cpp:4017
+#: src/frontends/qt/GuiView.cpp:4055
 msgid "Save document?"
 msgstr "Tallennetaanko asiakirja?"
 
-#: src/frontends/qt/GuiView.cpp:4019
+#: src/frontends/qt/GuiView.cpp:4057
 msgid "&Discard"
 msgstr "Heitä pois"
 
-#: src/frontends/qt/GuiView.cpp:4127
+#: src/frontends/qt/GuiView.cpp:4165
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42544,7 +42551,7 @@ msgstr ""
 "\n"
 "Haluatko tallentaa asiakirja?"
 
-#: src/frontends/qt/GuiView.cpp:4159
+#: src/frontends/qt/GuiView.cpp:4197
 #, c-format
 msgid ""
 "Document \n"
@@ -42554,78 +42561,78 @@ msgstr ""
 "Asiakirjaa %1$s on ulkoisesti muutettu. Ladataanko uudelleen? Paikalliset "
 "muutokset menetetään."
 
-#: src/frontends/qt/GuiView.cpp:4162
+#: src/frontends/qt/GuiView.cpp:4200
 msgid "Reload externally changed document?"
 msgstr "Tallennetaanko ohjelman ulkopuolella muutettu asiakirja?"
 
-#: src/frontends/qt/GuiView.cpp:4207
+#: src/frontends/qt/GuiView.cpp:4245
 msgid "Document could not be checked in."
 msgstr "Asiakirjaa ei voitu tallettaa."
 
-#: src/frontends/qt/GuiView.cpp:4250
+#: src/frontends/qt/GuiView.cpp:4288
 msgid "Error when setting the locking property."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4299
+#: src/frontends/qt/GuiView.cpp:4337
 msgid "Directory is not accessible."
 msgstr "Hakemistoon ei voitu siirtyä."
 
-#: src/frontends/qt/GuiView.cpp:4376
+#: src/frontends/qt/GuiView.cpp:4414
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "Aliasiakirja %1$s avautuu..."
 
-#: src/frontends/qt/GuiView.cpp:4434
+#: src/frontends/qt/GuiView.cpp:4472
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "Ei puskuri tiedostolle: %1$s."
 
-#: src/frontends/qt/GuiView.cpp:4444
+#: src/frontends/qt/GuiView.cpp:4482
 msgid "Inverse Search Failed"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4445
+#: src/frontends/qt/GuiView.cpp:4483
 msgid ""
 "Invalid position requested by inverse search.\n"
 "You may need to update the viewed document."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4518
+#: src/frontends/qt/GuiView.cpp:4556
 msgid "Export Error"
 msgstr "Vientivirhe"
 
-#: src/frontends/qt/GuiView.cpp:4519
+#: src/frontends/qt/GuiView.cpp:4557
 msgid "Error cloning the Buffer."
 msgstr "Virhe kloonatessa puskuria."
 
-#: src/frontends/qt/GuiView.cpp:4670 src/frontends/qt/GuiView.cpp:4696
+#: src/frontends/qt/GuiView.cpp:4708 src/frontends/qt/GuiView.cpp:4734
 msgid "Exporting ..."
 msgstr "Viedään ..."
 
-#: src/frontends/qt/GuiView.cpp:4718
+#: src/frontends/qt/GuiView.cpp:4756
 msgid "Preparing externally referenced file ..."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4740
+#: src/frontends/qt/GuiView.cpp:4778
 msgid "Previewing ..."
 msgstr "Esikatsellaan ..."
 
-#: src/frontends/qt/GuiView.cpp:4802
+#: src/frontends/qt/GuiView.cpp:4840
 msgid "Document not loaded"
 msgstr "Asiakirjaa ei voitu ladata"
 
-#: src/frontends/qt/GuiView.cpp:4898
+#: src/frontends/qt/GuiView.cpp:4936
 msgid "Select file to insert"
 msgstr "Valitse lisättävä tiedosto"
 
-#: src/frontends/qt/GuiView.cpp:4929
+#: src/frontends/qt/GuiView.cpp:4967
 #, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
 "on disk of the document %1$s?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4936
+#: src/frontends/qt/GuiView.cpp:4974
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
@@ -42634,61 +42641,61 @@ msgstr ""
 "Kaikki muutokset menetetään. Haluatko varmasti palauttaa asiakirjan "
 "tallennettuun versioon %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4939
+#: src/frontends/qt/GuiView.cpp:4977
 msgid "Revert to saved document?"
 msgstr "Perutaanko kaikki muokkaukset?"
 
-#: src/frontends/qt/GuiView.cpp:4956
+#: src/frontends/qt/GuiView.cpp:4994
 msgid "Buffer export reset."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4979
+#: src/frontends/qt/GuiView.cpp:5017
 msgid "Saving all documents..."
 msgstr "Talennan kaikki asiakirjat..."
 
-#: src/frontends/qt/GuiView.cpp:4989
+#: src/frontends/qt/GuiView.cpp:5027
 msgid "All documents saved."
 msgstr "Kaikki asiakirjat tallennettu."
 
-#: src/frontends/qt/GuiView.cpp:5028
+#: src/frontends/qt/GuiView.cpp:5066
 msgid "Developer mode is now enabled."
 msgstr "Kehittäjätila on nyt kytketty päälle."
 
-#: src/frontends/qt/GuiView.cpp:5030
+#: src/frontends/qt/GuiView.cpp:5068
 msgid "Developer mode is now disabled."
 msgstr "Kehittäjätila on nyt kytketty pois."
 
-#: src/frontends/qt/GuiView.cpp:5062
+#: src/frontends/qt/GuiView.cpp:5100
 msgid "Toolbars unlocked."
 msgstr "Työkalupalkkien lukitus poistettu."
 
-#: src/frontends/qt/GuiView.cpp:5064
+#: src/frontends/qt/GuiView.cpp:5102
 msgid "Toolbars locked."
 msgstr "Työkalupalkit lukitut."
 
-#: src/frontends/qt/GuiView.cpp:5076
+#: src/frontends/qt/GuiView.cpp:5114
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:5183
+#: src/frontends/qt/GuiView.cpp:5221
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "%1$s on tuntematon komento!"
 
-#: src/frontends/qt/GuiView.cpp:5292
+#: src/frontends/qt/GuiView.cpp:5330
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "Suurennustaso asetettu nyt arvoon %1$d% (oletusarvo: %2$d%)"
 
-#: src/frontends/qt/GuiView.cpp:5355
+#: src/frontends/qt/GuiView.cpp:5393
 msgid "Please, preview the document first."
 msgstr "Esikatsele asiakirja ensin."
 
-#: src/frontends/qt/GuiView.cpp:5373
+#: src/frontends/qt/GuiView.cpp:5411
 msgid "Couldn't proceed."
 msgstr "Ei voitu jatkaa."
 
-#: src/frontends/qt/GuiView.cpp:5753
+#: src/frontends/qt/GuiView.cpp:5791
 msgid "Disable Shell Escape"
 msgstr ""
 
@@ -42781,283 +42788,283 @@ msgstr ""
 msgid "%1$s (unknown)"
 msgstr "%1$s (tuntematon)"
 
-#: src/frontends/qt/Menus.cpp:767
+#: src/frontends/qt/Menus.cpp:773
 msgid "More...|M"
 msgstr "Lisää...|L"
 
-#: src/frontends/qt/Menus.cpp:905
+#: src/frontends/qt/Menus.cpp:911
 msgid "No Group"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:935 src/frontends/qt/Menus.cpp:936
+#: src/frontends/qt/Menus.cpp:941 src/frontends/qt/Menus.cpp:942
 msgid "More Spelling Suggestions"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:960
+#: src/frontends/qt/Menus.cpp:966
 #, fuzzy
 msgid "Add to Personal Dictionary|r"
 msgstr "Lisää omaan sanastoon"
 
-#: src/frontends/qt/Menus.cpp:962
+#: src/frontends/qt/Menus.cpp:968
 #, fuzzy
 msgid "Ignore this Occurrence|o"
 msgstr "Ohita tämä sana"
 
-#: src/frontends/qt/Menus.cpp:964
+#: src/frontends/qt/Menus.cpp:970
 #, fuzzy
 msgid "Ignore All for this Session|t"
 msgstr "Hyväksy sana tässä istunnossa"
 
-#: src/frontends/qt/Menus.cpp:966
+#: src/frontends/qt/Menus.cpp:972
 #, fuzzy
 msgid "Ignore All in this Document|u"
 msgstr "S&alli aina tässä asiakirjassa"
 
-#: src/frontends/qt/Menus.cpp:974
+#: src/frontends/qt/Menus.cpp:980
 msgid "Remove from personal dictionary|r"
 msgstr "Poista omasta sanastosta"
 
-#: src/frontends/qt/Menus.cpp:981
+#: src/frontends/qt/Menus.cpp:987
 #, fuzzy
 msgid "Remove from document dictionary|r"
 msgstr "Poista omasta sanastosta"
 
-#: src/frontends/qt/Menus.cpp:1011
+#: src/frontends/qt/Menus.cpp:1017
 #, fuzzy
 msgid "Switch Language...|w"
 msgstr "Kieli|l"
 
-#: src/frontends/qt/Menus.cpp:1025
+#: src/frontends/qt/Menus.cpp:1031
 msgid "Language|L"
 msgstr "Kieli|l"
 
-#: src/frontends/qt/Menus.cpp:1027
+#: src/frontends/qt/Menus.cpp:1033
 msgid "More Languages ...|M"
 msgstr "Lisää kieliä...|k"
 
-#: src/frontends/qt/Menus.cpp:1097 src/frontends/qt/Menus.cpp:1098
+#: src/frontends/qt/Menus.cpp:1103 src/frontends/qt/Menus.cpp:1104
 msgid "Hidden|H"
 msgstr "Piilotettu|P"
 
-#: src/frontends/qt/Menus.cpp:1102
+#: src/frontends/qt/Menus.cpp:1108
 #, fuzzy
 msgid "(No Documents Open)"
 msgstr "(Asiakirjaa ei ole avattu)"
 
-#: src/frontends/qt/Menus.cpp:1168
+#: src/frontends/qt/Menus.cpp:1174
 #, fuzzy
 msgid "(No Bookmarks Saved Yet)"
 msgstr "<Kirjanmerkkejä ei vielä tallennettu>"
 
-#: src/frontends/qt/Menus.cpp:1208
+#: src/frontends/qt/Menus.cpp:1214
 msgid "View (Other Formats)|F"
 msgstr "Näytä (muut muodot)|N"
 
-#: src/frontends/qt/Menus.cpp:1209
+#: src/frontends/qt/Menus.cpp:1215
 msgid "Update (Other Formats)|p"
 msgstr "Päivitä (muut muodot)|m"
 
-#: src/frontends/qt/Menus.cpp:1239
+#: src/frontends/qt/Menus.cpp:1245
 #, c-format
 msgid "View [%1$s]|V"
 msgstr "Näytä [%1$s]|ä"
 
-#: src/frontends/qt/Menus.cpp:1240
+#: src/frontends/qt/Menus.cpp:1246
 #, c-format
 msgid "Update [%1$s]|U"
 msgstr "Päivitä [%1$s]|P"
 
-#: src/frontends/qt/Menus.cpp:1356
+#: src/frontends/qt/Menus.cpp:1362
 #, fuzzy
 msgid "(No Custom Insets Defined)"
 msgstr "Mukautettuja upotteita ei ole määritetty!"
 
-#: src/frontends/qt/Menus.cpp:1443
+#: src/frontends/qt/Menus.cpp:1449
 msgid "(No Document Open)"
 msgstr "(Asiakirjaa ei ole avattu)"
 
-#: src/frontends/qt/Menus.cpp:1452
+#: src/frontends/qt/Menus.cpp:1458
 msgid "Master Document"
 msgstr "Pääasiakirja"
 
-#: src/frontends/qt/Menus.cpp:1475
+#: src/frontends/qt/Menus.cpp:1481
 msgid "Other Lists"
 msgstr "Muut listat"
 
-#: src/frontends/qt/Menus.cpp:1489
+#: src/frontends/qt/Menus.cpp:1495
 msgid "(Empty Table of Contents)"
 msgstr "(Sisällysluettelo tyhjä)"
 
-#: src/frontends/qt/Menus.cpp:1498
+#: src/frontends/qt/Menus.cpp:1504
 msgid "Open Outliner..."
 msgstr "Avaa rakenteen muokkain..."
 
-#: src/frontends/qt/Menus.cpp:1533
+#: src/frontends/qt/Menus.cpp:1539
 #, fuzzy
 msgid "[[Toolbar]]On|O"
 msgstr "Arviointi"
 
-#: src/frontends/qt/Menus.cpp:1535
+#: src/frontends/qt/Menus.cpp:1541
 #, fuzzy
 msgid "[[Toolbar]]Off|f"
 msgstr "Arviointi"
 
-#: src/frontends/qt/Menus.cpp:1537
+#: src/frontends/qt/Menus.cpp:1543
 msgid "[[Toolbar]]Automatic|A"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:1549
+#: src/frontends/qt/Menus.cpp:1555
 msgid "Other Toolbars"
 msgstr "Muut työkalupalkit"
 
-#: src/frontends/qt/Menus.cpp:1612
+#: src/frontends/qt/Menus.cpp:1618
 #, fuzzy
 msgid "Master Documents"
 msgstr "Pääasiakirja"
 
-#: src/frontends/qt/Menus.cpp:1628
+#: src/frontends/qt/Menus.cpp:1634
 msgid "Index List|I"
 msgstr "Hakemisto|H"
 
-#: src/frontends/qt/Menus.cpp:1633
+#: src/frontends/qt/Menus.cpp:1639
 msgid "Index Entry|d"
 msgstr "Hakemistoviite"
 
-#: src/frontends/qt/Menus.cpp:1648
+#: src/frontends/qt/Menus.cpp:1654
 #, c-format
 msgid "Index: %1$s"
 msgstr "Hakemisto: %1$s"
 
-#: src/frontends/qt/Menus.cpp:1653 src/frontends/qt/Menus.cpp:1682
+#: src/frontends/qt/Menus.cpp:1659 src/frontends/qt/Menus.cpp:1688
 #, c-format
 msgid "Index Entry (%1$s)"
 msgstr "Hakemistomerkintä (%1$s)"
 
-#: src/frontends/qt/Menus.cpp:1699
+#: src/frontends/qt/Menus.cpp:1705
 msgid "No Citation in Scope!"
 msgstr "Viittausta ei ole näkyvyysalueella!"
 
-#: src/frontends/qt/Menus.cpp:1713 src/insets/InsetCitation.cpp:324
+#: src/frontends/qt/Menus.cpp:1719 src/insets/InsetCitation.cpp:324
 #: src/insets/InsetCitation.cpp:462
 msgid "No citations selected!"
 msgstr "Viittauksia ei valittu!"
 
-#: src/frontends/qt/Menus.cpp:1765
+#: src/frontends/qt/Menus.cpp:1771
 msgid "All authors|h"
 msgstr "Kaikki tekijät|j"
 
-#: src/frontends/qt/Menus.cpp:1796
+#: src/frontends/qt/Menus.cpp:1802
 msgid "Force upper case|u"
 msgstr "Pakota isot kirjaimet"
 
-#: src/frontends/qt/Menus.cpp:1810
+#: src/frontends/qt/Menus.cpp:1816
 #, fuzzy
 msgid "No Text Field in Scope!"
 msgstr "Ei lainausta näkyvyysalueella!"
 
-#: src/frontends/qt/Menus.cpp:1829
+#: src/frontends/qt/Menus.cpp:1835
 #, fuzzy
 msgid "Custom..."
 msgstr "Muu...|M"
 
-#: src/frontends/qt/Menus.cpp:1905
+#: src/frontends/qt/Menus.cpp:1911
 #, c-format
 msgid "Caption (%1$s)"
 msgstr "Kuvateksti (%1$s)"
 
-#: src/frontends/qt/Menus.cpp:1925
+#: src/frontends/qt/Menus.cpp:1931
 #, fuzzy
 msgid "Reset to Default (%1$d%)|R"
 msgstr "Palauta kielen oletukseen (%1$s)|l"
 
-#: src/frontends/qt/Menus.cpp:1928
+#: src/frontends/qt/Menus.cpp:1934
 msgid "Zoom In|I"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:1930
+#: src/frontends/qt/Menus.cpp:1936
 msgid "Zoom Out|O"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:1972
+#: src/frontends/qt/Menus.cpp:1978
 msgid "No Quote in Scope!"
 msgstr "Ei lainausta näkyvyysalueella!"
 
-#: src/frontends/qt/Menus.cpp:2004 src/frontends/qt/Menus.cpp:2008
-#: src/frontends/qt/Menus.cpp:2012 src/frontends/qt/Menus.cpp:2016
+#: src/frontends/qt/Menus.cpp:2010 src/frontends/qt/Menus.cpp:2014
+#: src/frontends/qt/Menus.cpp:2018 src/frontends/qt/Menus.cpp:2022
 #, c-format
 msgid "%1$s (dynamic)"
 msgstr "%1$s (dynaaminen)"
 
-#: src/frontends/qt/Menus.cpp:2050
+#: src/frontends/qt/Menus.cpp:2056
 #, c-format
 msgid "Use dynamic quotes (%1$s)|d"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:2056
+#: src/frontends/qt/Menus.cpp:2062
 msgid "dynamic[[Quotes]]"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:2056 src/frontends/qt/Menus.cpp:2066
+#: src/frontends/qt/Menus.cpp:2062 src/frontends/qt/Menus.cpp:2072
 msgid "static[[Quotes]]"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:2058
+#: src/frontends/qt/Menus.cpp:2064
 #, c-format
 msgid "Reset to document default (%1$s, %2$s)|o"
 msgstr "Palauta asiakirjan oletukseksi (%1$s, %2$s)|o"
 
-#: src/frontends/qt/Menus.cpp:2065
+#: src/frontends/qt/Menus.cpp:2071
 #, c-format
 msgid "Reset to language default (%1$s, %2$s)|l"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:2067
+#: src/frontends/qt/Menus.cpp:2073
 #, c-format
 msgid "Reset to language default (%1$s)|l"
 msgstr "Palauta kielen oletukseen (%1$s)|l"
 
-#: src/frontends/qt/Menus.cpp:2075
+#: src/frontends/qt/Menus.cpp:2081
 msgid "Change Style|y"
 msgstr "Vaihda tyyliä|y"
 
-#: src/frontends/qt/Menus.cpp:2116
+#: src/frontends/qt/Menus.cpp:2122
 #, c-format
 msgid "Insert Separated %1$s Above"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:2118
+#: src/frontends/qt/Menus.cpp:2124
 #, fuzzy, c-format
 msgid "Separated %1$s Above"
 msgstr "Parametri %1$s: "
 
-#: src/frontends/qt/Menus.cpp:2124 src/frontends/qt/Menus.cpp:2137
-#: src/frontends/qt/Menus.cpp:2154
+#: src/frontends/qt/Menus.cpp:2130 src/frontends/qt/Menus.cpp:2143
+#: src/frontends/qt/Menus.cpp:2160
 #, c-format
 msgid "Insert Separated %1$s Below"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:2126 src/frontends/qt/Menus.cpp:2139
-#: src/frontends/qt/Menus.cpp:2160
+#: src/frontends/qt/Menus.cpp:2132 src/frontends/qt/Menus.cpp:2145
+#: src/frontends/qt/Menus.cpp:2166
 #, fuzzy, c-format
 msgid "Separated %1$s Below"
 msgstr "Parametri %1$s: "
 
-#: src/frontends/qt/Menus.cpp:2152
+#: src/frontends/qt/Menus.cpp:2158
 #, c-format
 msgid "Insert Separated Outer %1$s Below"
 msgstr ""
 
-#: src/frontends/qt/Menus.cpp:2158
+#: src/frontends/qt/Menus.cpp:2164
 #, fuzzy, c-format
 msgid "Separated Outer %1$s Below"
 msgstr "Parametri %1$s: "
 
-#: src/frontends/qt/Menus.cpp:2476
+#: src/frontends/qt/Menus.cpp:2499
 #, c-format
 msgid "Export [%1$s]|E"
 msgstr "Vie [%1$s]|e"
 
-#: src/frontends/qt/Menus.cpp:2827
+#: src/frontends/qt/Menus.cpp:2850
 msgid "No Action Defined!"
 msgstr "Toimitoa ei määritetty!"
 
@@ -44798,15 +44805,15 @@ msgid ""
 "ignore this."
 msgstr ""
 
-#: src/insets/InsetTabular.cpp:6356
+#: src/insets/InsetTabular.cpp:6386
 msgid "Column movement not supported with multi-columns."
 msgstr ""
 
-#: src/insets/InsetTabular.cpp:6374
+#: src/insets/InsetTabular.cpp:6404
 msgid "Row movement not supported with multi-rows."
 msgstr ""
 
-#: src/insets/InsetTabular.cpp:6897
+#: src/insets/InsetTabular.cpp:6956
 msgid "Selection size should match clipboard content."
 msgstr ""
 

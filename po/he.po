@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: he\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-10-15 04:20+0300\n"
+"POT-Creation-Date: 2026-12-02 17:21-0500\n"
 "PO-Revision-Date: 2026-10-15 12:00+0300\n"
 "Last-Translator: Udi Fogiel <udifogiel@proton.me>\n"
 "Language-Team: Hebrew <>\n"
@@ -802,14 +802,14 @@ msgstr "הוסף ה&כל"
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
-#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3134
-#: src/frontends/qt/GuiView.cpp:3298 src/frontends/qt/GuiView.cpp:3528
-#: src/frontends/qt/GuiView.cpp:3552 src/frontends/qt/GuiView.cpp:3566
-#: src/frontends/qt/GuiView.cpp:3670 src/frontends/qt/GuiView.cpp:3714
-#: src/frontends/qt/GuiView.cpp:3769 src/frontends/qt/GuiView.cpp:4006
-#: src/frontends/qt/GuiView.cpp:4020 src/frontends/qt/GuiView.cpp:4139
-#: src/frontends/qt/GuiView.cpp:4164 src/frontends/qt/GuiView.cpp:4935
-#: src/frontends/qt/GuiView.cpp:4942 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3171
+#: src/frontends/qt/GuiView.cpp:3335 src/frontends/qt/GuiView.cpp:3565
+#: src/frontends/qt/GuiView.cpp:3589 src/frontends/qt/GuiView.cpp:3603
+#: src/frontends/qt/GuiView.cpp:3707 src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3806 src/frontends/qt/GuiView.cpp:4043
+#: src/frontends/qt/GuiView.cpp:4057 src/frontends/qt/GuiView.cpp:4176
+#: src/frontends/qt/GuiView.cpp:4201 src/frontends/qt/GuiView.cpp:4972
+#: src/frontends/qt/GuiView.cpp:4979 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "&ביטול"
 
@@ -865,7 +865,7 @@ msgstr "ג&ודל:"
 #: src/frontends/qt/GuiPrintNomencl.cpp:43 src/frontends/qt/GuiTabular.cpp:65
 #: src/frontends/qt/GuiTabular.cpp:66 src/frontends/qt/GuiTabular.cpp:67
 #: src/frontends/qt/GuiTabular.cpp:68 src/frontends/qt/GuiTabularCreate.cpp:105
-#: src/frontends/qt/GuiView.cpp:1271 src/frontends/qt/GuiViewSource.cpp:351
+#: src/frontends/qt/GuiView.cpp:1308 src/frontends/qt/GuiViewSource.cpp:351
 msgid "Default"
 msgstr "ברירת־מחדל"
 
@@ -1057,7 +1057,7 @@ msgstr "&שפה:"
 #: lib/layouts/europasscv.layout:483 lib/layouts/europecv.layout:322
 #: lib/layouts/europecv.layout:328 lib/layouts/moderncv.layout:581
 #: src/frontends/qt/GuiDocument.cpp:1906 src/frontends/qt/GuiPrefs.cpp:3224
-#: src/frontends/qt/Menus.cpp:1026
+#: src/frontends/qt/Menus.cpp:1032
 msgid "Language"
 msgstr "שפה"
 
@@ -1238,8 +1238,8 @@ msgstr "תיבות מוצל&לות:"
 msgid "Pa&ge:"
 msgstr "ע&מוד:"
 
-#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1279
-#: src/frontends/qt/GuiView.cpp:1311
+#: src/frontends/qt/ui/ColorUi.ui:234 src/frontends/qt/GuiView.cpp:1316
+#: src/frontends/qt/GuiView.cpp:1348
 msgid "Custom Colors"
 msgstr "צבעים מותאמים אישית"
 
@@ -2359,8 +2359,8 @@ msgstr "סוג קישור"
 
 #: src/frontends/qt/ui/HyperlinkUi.ui:136
 msgid ""
-"Link to the web or any other target with an \"authority\" component (i."
-"e., :// in the URI)"
+"Link to the web or any other target with an \"authority\" component "
+"(i.e., :// in the URI)"
 msgstr ""
 "קישור לאינטרנט או לכל יעד עם רכיב \"רָשׁוּת\" (כלומר, כתובת המכילה :// בתחילתה)"
 
@@ -2408,8 +2408,8 @@ msgstr "כלול"
 msgid "Input"
 msgstr "קלט"
 
-#: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/stdlayouts.inc:69
-#: src/insets/InsetInclude.cpp:417
+#: src/frontends/qt/ui/IncludeUi.ui:56 lib/layouts/beamer.layout:1309
+#: lib/layouts/stdlayouts.inc:69 src/insets/InsetInclude.cpp:417
 msgid "Verbatim"
 msgstr "מילה במילה"
 
@@ -3401,8 +3401,8 @@ msgid ""
 "Line numbering (lineno package) options (e.g. right, modulo, switch(*), "
 "pagewise). Please refer to the lineno package manual for details."
 msgstr ""
-"אפשרויות למספור שורות (פרמטרים לחבילת ⁦lineno⁩. לדוגמא: ⁦right,modulo,switch(*),"
-"pagewise⁩ וכד'). לפיוט ראה את המדריך לחבילה."
+"אפשרויות למספור שורות (פרמטרים לחבילת ⁦lineno⁩. לדוגמא: "
+"⁦right,modulo,switch(*),pagewise⁩ וכד'). לפיוט ראה את המדריך לחבילה."
 
 #: src/frontends/qt/ui/NumberingUi.ui:82
 msgid "&List in Table of Contents"
@@ -3579,8 +3579,8 @@ msgstr "mml"
 
 #: src/frontends/qt/ui/OutputUi.ui:604 src/frontends/qt/ui/OutputUi.ui:622
 msgid ""
-"Scaling factor for images that are generated for some LaTeX constructs (e."
-"g., math formulae) in non-LaTeX output."
+"Scaling factor for images that are generated for some LaTeX constructs "
+"(e.g., math formulae) in non-LaTeX output."
 msgstr ""
 "מקדם קנה־המידה לתמונות המיוצרות עבור מבני LaTeX מסוימים (כגון נוסחאות "
 "מתמטיות) בפלט שאינו ⁦LaTeX⁩."
@@ -4800,8 +4800,8 @@ msgid ""
 "Select to use the current keyboard language, as set from the operating "
 "system, as default input language."
 msgstr ""
-"סמן לשימוש בשפת המקלדת הנוכחית, כפי שנקבעה על ידי מערכת ההפעלה, כשפת "
-"ברירת־מחדל לקלט."
+"סמן לשימוש בשפת המקלדת הנוכחית, כפי שנקבעה על ידי מערכת ההפעלה, כשפת ברירת־"
+"מחדל לקלט."
 
 #: src/frontends/qt/ui/PrefLanguageUi.ui:211
 msgid "Respect &OS keyboard language"
@@ -5028,8 +5028,8 @@ msgstr ""
 "נתיבים יחסיים ומוחלטים מותרים. נתיבים יחסיים יורחבו ביחס לתיקיית העבודה "
 "⁦(WD)⁩. עבור כל הנתיבים פרט ל\"קידומת ⁦TEXINPUTS\"⁩, תיקיית העבודה היא התיקייה "
 "שממנה מופעל ⁦LyX⁩, ולכן היא עשויה להשתנות בכל הפעלה של ⁦LyX⁩. עבור הנתיב "
-"\"קידומת ⁦TEXINPUTS\"⁩, תיקיית העבודה היא התיקייה המכילה את המסמך. הנתיב \"."
-"\" (ללא המרכאות) הוא דוגמה נפוצה לנתיב יחסי והוא מתייחס לתיקיית העבודה."
+"\"קידומת ⁦TEXINPUTS\"⁩, תיקיית העבודה היא התיקייה המכילה את המסמך. הנתיב \".\" "
+"(ללא המרכאות) הוא דוגמה נפוצה לנתיב יחסי והוא מתייחס לתיקיית העבודה."
 
 #: src/frontends/qt/ui/PrefPathsUi.ui:30
 msgid "&PATH prefix:"
@@ -6500,8 +6500,8 @@ msgstr "גוף בלבד"
 msgid "Select the output format"
 msgstr "בחר את פורמט הפלט"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4164
-#: src/frontends/qt/GuiView.cpp:4935
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4201
+#: src/frontends/qt/GuiView.cpp:4972
 msgid "&Reload"
 msgstr "&טען מחדש"
 
@@ -7218,36 +7218,36 @@ msgstr "הערות איור"
 #: lib/layouts/amsbook.layout:34 lib/layouts/apa.layout:26
 #: lib/layouts/apax.inc:22 lib/layouts/beamer.layout:67
 #: lib/layouts/beamer.layout:1231 lib/layouts/beamer.layout:1258
-#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1410
-#: lib/layouts/beamer.layout:1447 lib/layouts/broadway.layout:181
-#: lib/layouts/cl2emult.layout:152 lib/layouts/db_stdclass.inc:17
-#: lib/layouts/dtk.layout:33 lib/layouts/egs.layout:20
-#: lib/layouts/elsart.layout:42 lib/layouts/elsarticle.layout:36
-#: lib/layouts/europasscv.layout:60 lib/layouts/europasscv.layout:296
-#: lib/layouts/europecv.layout:19 lib/layouts/europecv.layout:227
-#: lib/layouts/europecv.layout:293 lib/layouts/foils.layout:32
-#: lib/layouts/g-brief2.layout:35 lib/layouts/hollywood.layout:290
-#: lib/layouts/ijmpc.layout:24 lib/layouts/ijmpd.layout:29
-#: lib/layouts/initials.module:30 lib/layouts/iopart.layout:36
-#: lib/layouts/iucr.layout:21 lib/layouts/jasatex.layout:37
-#: lib/layouts/kluwer.layout:35 lib/layouts/llncs.layout:25
-#: lib/layouts/ltugboat.layout:32 lib/layouts/lyxmacros.inc:13
-#: lib/layouts/maa-monthly.layout:51 lib/layouts/memoir.layout:40
-#: lib/layouts/memoir.layout:202 lib/layouts/memoir.layout:295
-#: lib/layouts/moderncv.layout:23 lib/layouts/paper.layout:27
-#: lib/layouts/powerdot.layout:121 lib/layouts/powerdot.layout:434
-#: lib/layouts/powerdot.layout:456 lib/layouts/powerdot.layout:478
-#: lib/layouts/powerdot.layout:498 lib/layouts/revtex.layout:24
-#: lib/layouts/revtex4.layout:49 lib/layouts/rsphrase.module:44
-#: lib/layouts/scrclass.inc:29 lib/layouts/scrclass.inc:375
-#: lib/layouts/scrlettr.layout:10 lib/layouts/scrlttr2.layout:20
-#: lib/layouts/siamltex.layout:38 lib/layouts/sigplanconf.layout:42
-#: lib/layouts/simplecv.layout:19 lib/layouts/slides.layout:62
-#: lib/layouts/stdclass.inc:29 lib/layouts/stdlayouts.inc:13
-#: lib/layouts/stdlayouts.inc:48 lib/layouts/stdlayouts.inc:70
-#: lib/layouts/stdletter.inc:13 lib/layouts/svcommon.inc:27
-#: lib/layouts/svcommon.inc:711 lib/layouts/svcommon.inc:722
-#: lib/layouts/tufte-book.layout:241
+#: lib/layouts/beamer.layout:1285 lib/layouts/beamer.layout:1310
+#: lib/layouts/beamer.layout:1441 lib/layouts/beamer.layout:1484
+#: lib/layouts/broadway.layout:181 lib/layouts/cl2emult.layout:152
+#: lib/layouts/db_stdclass.inc:17 lib/layouts/dtk.layout:33
+#: lib/layouts/egs.layout:20 lib/layouts/elsart.layout:42
+#: lib/layouts/elsarticle.layout:36 lib/layouts/europasscv.layout:60
+#: lib/layouts/europasscv.layout:296 lib/layouts/europecv.layout:19
+#: lib/layouts/europecv.layout:227 lib/layouts/europecv.layout:293
+#: lib/layouts/foils.layout:32 lib/layouts/g-brief2.layout:35
+#: lib/layouts/hollywood.layout:290 lib/layouts/ijmpc.layout:24
+#: lib/layouts/ijmpd.layout:29 lib/layouts/initials.module:30
+#: lib/layouts/iopart.layout:36 lib/layouts/iucr.layout:21
+#: lib/layouts/jasatex.layout:37 lib/layouts/kluwer.layout:35
+#: lib/layouts/llncs.layout:25 lib/layouts/ltugboat.layout:32
+#: lib/layouts/lyxmacros.inc:13 lib/layouts/maa-monthly.layout:51
+#: lib/layouts/memoir.layout:40 lib/layouts/memoir.layout:202
+#: lib/layouts/memoir.layout:295 lib/layouts/moderncv.layout:23
+#: lib/layouts/paper.layout:27 lib/layouts/powerdot.layout:121
+#: lib/layouts/powerdot.layout:434 lib/layouts/powerdot.layout:456
+#: lib/layouts/powerdot.layout:478 lib/layouts/powerdot.layout:498
+#: lib/layouts/revtex.layout:24 lib/layouts/revtex4.layout:49
+#: lib/layouts/rsphrase.module:44 lib/layouts/scrclass.inc:29
+#: lib/layouts/scrclass.inc:375 lib/layouts/scrlettr.layout:10
+#: lib/layouts/scrlttr2.layout:20 lib/layouts/siamltex.layout:38
+#: lib/layouts/sigplanconf.layout:42 lib/layouts/simplecv.layout:19
+#: lib/layouts/slides.layout:62 lib/layouts/stdclass.inc:29
+#: lib/layouts/stdlayouts.inc:13 lib/layouts/stdlayouts.inc:48
+#: lib/layouts/stdlayouts.inc:70 lib/layouts/stdletter.inc:13
+#: lib/layouts/svcommon.inc:27 lib/layouts/svcommon.inc:711
+#: lib/layouts/svcommon.inc:722 lib/layouts/tufte-book.layout:241
 msgid "MainText"
 msgstr "טקסט ראשי"
 
@@ -7260,7 +7260,7 @@ msgid "Text of a note in a figure"
 msgstr "טקסט של הערה באיור"
 
 #: lib/layouts/AEA.layout:159 lib/layouts/apax.inc:240
-#: lib/layouts/beamer.layout:1459 lib/layouts/cas-common.inc:352
+#: lib/layouts/beamer.layout:1496 lib/layouts/cas-common.inc:352
 #: lib/layouts/powerdot.layout:228
 msgid "Note:"
 msgstr "הערה:"
@@ -7279,7 +7279,7 @@ msgstr "טקסט של הערה בטבלה"
 
 #: lib/layouts/AEA.layout:183 lib/layouts/IEEEtran.layout:50
 #: lib/layouts/acmart.layout:574 lib/layouts/acmart.layout:585
-#: lib/layouts/beamer.layout:1398 lib/layouts/econsocart.layout:169
+#: lib/layouts/beamer.layout:1429 lib/layouts/econsocart.layout:169
 #: lib/layouts/elsart.layout:297 lib/layouts/elsart.layout:313
 #: lib/layouts/foils.layout:249 lib/layouts/heb-article.layout:22
 #: lib/layouts/ijmpc.layout:425 lib/layouts/ijmpd.layout:432
@@ -7476,7 +7476,7 @@ msgid "Conjecture"
 msgstr "השערה"
 
 #: lib/layouts/AEA.layout:265 lib/layouts/acmart.layout:620
-#: lib/layouts/beamer.layout:1314 lib/layouts/econsocart.layout:221
+#: lib/layouts/beamer.layout:1345 lib/layouts/econsocart.layout:221
 #: lib/layouts/elsart.layout:393 lib/layouts/foils.layout:282
 #: lib/layouts/heb-article.layout:71 lib/layouts/ijmpc.layout:446
 #: lib/layouts/ijmpd.layout:463 lib/layouts/ijmpd.layout:467
@@ -7522,7 +7522,7 @@ msgid "Criterion"
 msgstr "קריטריון"
 
 #: lib/layouts/AEA.layout:284 lib/layouts/acmart.layout:648
-#: lib/layouts/beamer.layout:1352 lib/layouts/econsocart.layout:238
+#: lib/layouts/beamer.layout:1383 lib/layouts/econsocart.layout:238
 #: lib/layouts/elsart.layout:441 lib/layouts/foils.layout:296
 #: lib/layouts/heb-article.layout:93 lib/layouts/llncs.layout:367
 #: lib/layouts/siamltex.layout:128 lib/layouts/svmono.layout:34
@@ -7549,7 +7549,7 @@ msgid "Definition"
 msgstr "הגדרה"
 
 #: lib/layouts/AEA.layout:293 lib/layouts/acmart.layout:662
-#: lib/layouts/beamer.layout:1364 lib/layouts/econsocart.layout:247
+#: lib/layouts/beamer.layout:1395 lib/layouts/econsocart.layout:247
 #: lib/layouts/elsart.layout:472 lib/layouts/llncs.layout:374
 #: lib/layouts/svmono.layout:74 lib/layouts/theorems-ams-bytype.inc:214
 #: lib/layouts/theorems-ams-bytype.inc:221
@@ -7601,7 +7601,7 @@ msgid "Exercise"
 msgstr "תרגיל"
 
 #: lib/layouts/AEA.layout:311 lib/layouts/acmart.layout:627
-#: lib/layouts/beamer.layout:1386 lib/layouts/econsocart.layout:196
+#: lib/layouts/beamer.layout:1417 lib/layouts/econsocart.layout:196
 #: lib/layouts/elsart.layout:381 lib/layouts/foils.layout:275
 #: lib/layouts/heb-article.layout:60 lib/layouts/ijmpc.layout:450
 #: lib/layouts/ijmpd.layout:472 lib/layouts/ijmpd.layout:476
@@ -7849,13 +7849,13 @@ msgstr "סיכומים ##"
 msgid "summaries ##"
 msgstr "סיכומים ##"
 
-#: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1897
-#: src/frontends/qt/Menus.cpp:1912
+#: lib/layouts/AEA.layout:396 src/frontends/qt/Menus.cpp:1903
+#: src/frontends/qt/Menus.cpp:1918
 msgid "Caption"
 msgstr "כותרת"
 
 #: lib/layouts/AEA.layout:407 lib/layouts/IEEEtran.layout:464
-#: lib/layouts/beamer.layout:1392 lib/layouts/econsocart.layout:271
+#: lib/layouts/beamer.layout:1423 lib/layouts/econsocart.layout:271
 #: lib/layouts/elsart.layout:348 lib/layouts/foils.layout:310
 #: lib/layouts/heb-article.layout:115 lib/layouts/ijmpc.layout:403
 #: lib/layouts/ijmpd.layout:409 lib/layouts/llncs.layout:408
@@ -8621,7 +8621,7 @@ msgid "BiographyNoPhoto"
 msgstr "ביוגרפיה_ללא_תמונה"
 
 #: lib/layouts/IEEEtran.layout:465 lib/layouts/acmart.layout:586
-#: lib/layouts/beamer.layout:1315 lib/layouts/elsart.layout:314
+#: lib/layouts/beamer.layout:1346 lib/layouts/elsart.layout:314
 #: lib/layouts/elsart.layout:349 lib/layouts/foils.layout:250
 #: lib/layouts/heb-article.layout:23 lib/layouts/heb-article.layout:116
 #: lib/layouts/ijmpc.layout:406 lib/layouts/ijmpd.layout:412
@@ -8644,7 +8644,7 @@ msgstr "מחרוזת הוכחה חלופית"
 msgid "An alternative proof string"
 msgstr "מחרוזת הוכחה חלופית"
 
-#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1395
+#: lib/layouts/IEEEtran.layout:484 lib/layouts/beamer.layout:1426
 #: lib/layouts/foils.layout:313 lib/layouts/llncs.layout:411
 #: lib/layouts/siamltex.layout:176 lib/layouts/svcommon.inc:749
 #: lib/layouts/svmono.layout:103 lib/layouts/svmono.layout:107
@@ -9848,7 +9848,7 @@ msgstr "איור שוליים (⁦sigchi-a⁩ בלבד)"
 msgid "Sub-Margin figure (sigchi-a only)"
 msgstr "תת־איור שוליים (⁦sigchi-a⁩ בלבד)"
 
-#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1756
+#: lib/layouts/acmart.layout:552 lib/layouts/beamer.layout:1793
 #: lib/layouts/powerdot.layout:585 lib/layouts/sciposter.layout:110
 #: lib/layouts/stdfloats.inc:34 lib/layouts/tufte-book.layout:293
 msgid "List of Figures"
@@ -9862,7 +9862,7 @@ msgstr "טבלת שוליים (⁦sigchi-a⁩ בלבד)"
 msgid "Sub-Margin table (sigchi-a only)"
 msgstr "תת־טבלת שוליים (⁦sigchi-a⁩ בלבד)"
 
-#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1742
+#: lib/layouts/acmart.layout:565 lib/layouts/beamer.layout:1779
 #: lib/layouts/powerdot.layout:567 lib/layouts/sciposter.layout:125
 #: lib/layouts/stdfloats.inc:18 lib/layouts/tufte-book.layout:277
 msgid "List of Tables"
@@ -9875,7 +9875,7 @@ msgstr "רשימת טבלאות"
 msgid "Definitions & Theorems"
 msgstr "הגדרות ומשפטים"
 
-#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1344
+#: lib/layouts/acmart.layout:595 lib/layouts/beamer.layout:1375
 #: lib/layouts/theorems-ams-bytype.inc:40
 #: lib/layouts/theorems-ams-chap-bytype.inc:82 lib/layouts/theorems-ams.inc:37
 #: lib/layouts/theorems-bytype.inc:35 lib/layouts/theorems-named.module:22
@@ -9883,7 +9883,7 @@ msgstr "הגדרות ומשפטים"
 msgid "Additional Theorem Text"
 msgstr "טקסט נוסף למשפט"
 
-#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1345
+#: lib/layouts/acmart.layout:596 lib/layouts/beamer.layout:1376
 #: lib/layouts/theorems-ams-bytype.inc:41
 #: lib/layouts/theorems-ams-chap-bytype.inc:83 lib/layouts/theorems-ams.inc:38
 #: lib/layouts/theorems-bytype.inc:36 lib/layouts/theorems-named.module:23
@@ -10303,7 +10303,7 @@ msgstr "טבלת־לוח"
 msgid "Sub-Planotable"
 msgstr "תת־טבלת־לוח"
 
-#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1737
+#: lib/layouts/aguplus.inc:211 lib/layouts/beamer.layout:1774
 #: lib/layouts/powerdot.layout:560 lib/layouts/powerdot.layout:645
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 #: lib/ui/stdtoolbars.inc:157 src/insets/Inset.cpp:101
@@ -10724,7 +10724,7 @@ msgstr "חמישה שיוכים"
 msgid "SixAffiliations"
 msgstr "שישה שיוכים"
 
-#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1682
+#: lib/layouts/apax.inc:227 lib/layouts/beamer.layout:1719
 #: lib/layouts/econsocart.layout:338 lib/layouts/elsart.layout:504
 #: lib/layouts/fixme.module:108 lib/layouts/iopart.layout:106
 #: lib/layouts/jlreq-common.inc:188 lib/layouts/llncs.layout:394
@@ -10835,7 +10835,7 @@ msgstr "מצגות"
 #: lib/layouts/beamer.layout:677 lib/layouts/beamer.layout:895
 #: lib/layouts/beamer.layout:925 lib/layouts/beamer.layout:1249
 #: lib/layouts/beamer.layout:1274 lib/layouts/beamer.layout:1301
-#: lib/layouts/beamer.layout:1467
+#: lib/layouts/beamer.layout:1504
 msgid "Overlay Specifications|v"
 msgstr "מפרטי שכבה|ש"
 
@@ -10855,7 +10855,7 @@ msgstr "מפרטי שכבה לפריט"
 #: lib/layouts/beamer.layout:676 lib/layouts/beamer.layout:817
 #: lib/layouts/beamer.layout:894 lib/layouts/beamer.layout:924
 #: lib/layouts/beamer.layout:1248 lib/layouts/beamer.layout:1273
-#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1466
+#: lib/layouts/beamer.layout:1300 lib/layouts/beamer.layout:1503
 #: lib/layouts/powerdot.layout:305 lib/layouts/powerdot.layout:370
 msgid "On Slide"
 msgstr "בשקף"
@@ -10978,12 +10978,12 @@ msgid "Frames"
 msgstr "מסגרת שקפים"
 
 #: lib/layouts/beamer.layout:518 lib/layouts/beamer.layout:959
-#: lib/layouts/beamer.layout:1336 lib/layouts/beamer.layout:1493
-#: lib/layouts/beamer.layout:1513 lib/layouts/beamer.layout:1533
-#: lib/layouts/beamer.layout:1553 lib/layouts/beamer.layout:1573
-#: lib/layouts/beamer.layout:1595 lib/layouts/beamer.layout:1617
-#: lib/layouts/beamer.layout:1639 lib/layouts/beamer.layout:1661
-#: lib/layouts/beamer.layout:1690 lib/layouts/pdfform.module:124
+#: lib/layouts/beamer.layout:1367 lib/layouts/beamer.layout:1530
+#: lib/layouts/beamer.layout:1550 lib/layouts/beamer.layout:1570
+#: lib/layouts/beamer.layout:1590 lib/layouts/beamer.layout:1610
+#: lib/layouts/beamer.layout:1632 lib/layouts/beamer.layout:1654
+#: lib/layouts/beamer.layout:1676 lib/layouts/beamer.layout:1698
+#: lib/layouts/beamer.layout:1727 lib/layouts/pdfform.module:124
 msgid "Action"
 msgstr "פעולה"
 
@@ -11055,12 +11055,12 @@ msgstr "כותרת מסגרת השקפים"
 #: lib/layouts/beamer.layout:896 lib/layouts/beamer.layout:926
 #: lib/layouts/beamer.layout:961 lib/layouts/beamer.layout:1250
 #: lib/layouts/beamer.layout:1275 lib/layouts/beamer.layout:1302
-#: lib/layouts/beamer.layout:1338 lib/layouts/beamer.layout:1468
-#: lib/layouts/beamer.layout:1495 lib/layouts/beamer.layout:1515
-#: lib/layouts/beamer.layout:1535 lib/layouts/beamer.layout:1555
-#: lib/layouts/beamer.layout:1575 lib/layouts/beamer.layout:1597
-#: lib/layouts/beamer.layout:1619 lib/layouts/beamer.layout:1641
-#: lib/layouts/beamer.layout:1663 lib/layouts/beamer.layout:1692
+#: lib/layouts/beamer.layout:1369 lib/layouts/beamer.layout:1505
+#: lib/layouts/beamer.layout:1532 lib/layouts/beamer.layout:1552
+#: lib/layouts/beamer.layout:1572 lib/layouts/beamer.layout:1592
+#: lib/layouts/beamer.layout:1612 lib/layouts/beamer.layout:1634
+#: lib/layouts/beamer.layout:1656 lib/layouts/beamer.layout:1678
+#: lib/layouts/beamer.layout:1700 lib/layouts/beamer.layout:1729
 msgid "Specify the overlay settings (see beamer manual)"
 msgstr "ציין את הגדרות השכבה (ראה את המדריך של ⁦beamer⁩)"
 
@@ -11192,8 +11192,8 @@ msgstr "גובה"
 msgid "The height of the overlay area"
 msgstr "גובה אזור השכבה"
 
-#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1586
-#: lib/layouts/beamer.layout:1588 lib/layouts/powerdot.layout:674
+#: lib/layouts/beamer.layout:874 lib/layouts/beamer.layout:1623
+#: lib/layouts/beamer.layout:1625 lib/layouts/powerdot.layout:674
 msgid "Uncover"
 msgstr "חשיפה"
 
@@ -11201,8 +11201,8 @@ msgstr "חשיפה"
 msgid "Uncovered on slides"
 msgstr "נגלה בשקפים"
 
-#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1564
-#: lib/layouts/beamer.layout:1566 lib/layouts/powerdot.layout:680
+#: lib/layouts/beamer.layout:904 lib/layouts/beamer.layout:1601
+#: lib/layouts/beamer.layout:1603 lib/layouts/powerdot.layout:680
 msgid "Only"
 msgstr "בלבד"
 
@@ -11316,52 +11316,57 @@ msgstr "ציטוט"
 msgid "Verse"
 msgstr "שירה"
 
-#: lib/layouts/beamer.layout:1324 lib/layouts/foils.layout:341
+#: lib/layouts/beamer.layout:1335 lib/layouts/stdlayouts.inc:94
+#: src/insets/InsetInclude.cpp:420
+msgid "Verbatim*"
+msgstr "מילה במילה*"
+
+#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:341
 #: lib/layouts/theorems-starred.inc:81
 msgid "Corollary."
 msgstr "מסקנה."
 
-#: lib/layouts/beamer.layout:1337 lib/layouts/beamer.layout:1494
-#: lib/layouts/beamer.layout:1514 lib/layouts/beamer.layout:1534
-#: lib/layouts/beamer.layout:1554 lib/layouts/beamer.layout:1574
-#: lib/layouts/beamer.layout:1596 lib/layouts/beamer.layout:1618
-#: lib/layouts/beamer.layout:1640 lib/layouts/beamer.layout:1662
-#: lib/layouts/beamer.layout:1691
+#: lib/layouts/beamer.layout:1368 lib/layouts/beamer.layout:1531
+#: lib/layouts/beamer.layout:1551 lib/layouts/beamer.layout:1571
+#: lib/layouts/beamer.layout:1591 lib/layouts/beamer.layout:1611
+#: lib/layouts/beamer.layout:1633 lib/layouts/beamer.layout:1655
+#: lib/layouts/beamer.layout:1677 lib/layouts/beamer.layout:1699
+#: lib/layouts/beamer.layout:1728
 msgid "Action Specifications|S"
 msgstr "מפרטי פעולה|פ"
 
-#: lib/layouts/beamer.layout:1355 lib/layouts/foils.layout:355
+#: lib/layouts/beamer.layout:1386 lib/layouts/foils.layout:355
 #: lib/layouts/theorems-starred.inc:177
 msgid "Definition."
 msgstr "הגדרה."
 
-#: lib/layouts/beamer.layout:1358 lib/layouts/theorems-ams-bytype.inc:201
+#: lib/layouts/beamer.layout:1389 lib/layouts/theorems-ams-bytype.inc:201
 #: lib/layouts/theorems-ams-chap-bytype.inc:250
 #: lib/layouts/theorems-ams.inc:205 lib/layouts/theorems-bytype.inc:195
 #: lib/layouts/theorems.inc:206
 msgid "Definitions"
 msgstr "הגדרות"
 
-#: lib/layouts/beamer.layout:1361
+#: lib/layouts/beamer.layout:1392
 msgid "Definitions."
 msgstr "הגדרות."
 
-#: lib/layouts/beamer.layout:1367 lib/layouts/theorems-starred.inc:204
+#: lib/layouts/beamer.layout:1398 lib/layouts/theorems-starred.inc:204
 msgid "Example."
 msgstr "דוגמה."
 
-#: lib/layouts/beamer.layout:1374 lib/layouts/theorems-ams-bytype.inc:222
+#: lib/layouts/beamer.layout:1405 lib/layouts/theorems-ams-bytype.inc:222
 #: lib/layouts/theorems-ams-chap-bytype.inc:272
 #: lib/layouts/theorems-ams.inc:226 lib/layouts/theorems-bytype.inc:216
 #: lib/layouts/theorems.inc:227
 msgid "Examples"
 msgstr "דוגמאות"
 
-#: lib/layouts/beamer.layout:1377
+#: lib/layouts/beamer.layout:1408
 msgid "Examples."
 msgstr "דוגמאות."
 
-#: lib/layouts/beamer.layout:1380 lib/layouts/econsocart.layout:204
+#: lib/layouts/beamer.layout:1411 lib/layouts/econsocart.layout:204
 #: lib/layouts/theorems-ams-bytype.inc:164
 #: lib/layouts/theorems-ams-bytype.inc:170
 #: lib/layouts/theorems-ams-bytype.inc:174
@@ -11383,49 +11388,54 @@ msgstr "דוגמאות."
 msgid "Fact"
 msgstr "עובדה"
 
-#: lib/layouts/beamer.layout:1383 lib/layouts/theorems-starred.inc:157
+#: lib/layouts/beamer.layout:1414 lib/layouts/theorems-starred.inc:157
 msgid "Fact."
 msgstr "עובדה."
 
-#: lib/layouts/beamer.layout:1389 lib/layouts/foils.layout:334
+#: lib/layouts/beamer.layout:1420 lib/layouts/foils.layout:334
 #: lib/layouts/theorems-starred.inc:100
 msgid "Lemma."
 msgstr "למה."
 
-#: lib/layouts/beamer.layout:1401 lib/layouts/foils.layout:327
+#: lib/layouts/beamer.layout:1432 lib/layouts/foils.layout:327
 #: lib/layouts/theorems-named.module:18 lib/layouts/theorems-starred.inc:35
 msgid "Theorem."
 msgstr "משפט."
 
-#: lib/layouts/beamer.layout:1409 lib/layouts/egs.layout:738
+#: lib/layouts/beamer.layout:1440 lib/layouts/egs.layout:738
 #: lib/layouts/lyxmacros.inc:12
 msgid "LyX-Code"
 msgstr "קוד LyX"
 
-#: lib/layouts/beamer.layout:1446
+#: lib/layouts/beamer.layout:1479
+#, fuzzy
+msgid "SemiVerbatim"
+msgstr "מילה במילה"
+
+#: lib/layouts/beamer.layout:1483
 msgid "NoteItem"
 msgstr "NoteItem"
 
-#: lib/layouts/beamer.layout:1484 lib/layouts/beamer.layout:1486
+#: lib/layouts/beamer.layout:1521 lib/layouts/beamer.layout:1523
 #: src/FontInfo.cpp:48 src/frontends/qt/GuiCharacter.cpp:106
 #: src/frontends/qt/GuiIndex.cpp:45
 msgid "Bold"
 msgstr "מובלט"
 
-#: lib/layouts/beamer.layout:1504 lib/layouts/econsocart.layout:136
+#: lib/layouts/beamer.layout:1541 lib/layouts/econsocart.layout:136
 #: lib/layouts/ectaart.layout:178
 msgid "Emphasize"
 msgstr "הדגשה|ד"
 
-#: lib/layouts/beamer.layout:1506
+#: lib/layouts/beamer.layout:1543
 msgid "Emph."
 msgstr "הדגש."
 
-#: lib/layouts/beamer.layout:1524 lib/layouts/beamer.layout:1526
+#: lib/layouts/beamer.layout:1561 lib/layouts/beamer.layout:1563
 msgid "Alert"
 msgstr "Alert"
 
-#: lib/layouts/beamer.layout:1544 lib/layouts/beamer.layout:1546
+#: lib/layouts/beamer.layout:1581 lib/layouts/beamer.layout:1583
 #: lib/layouts/jlreq-book.layout:25 lib/layouts/jlreq-book.layout:52
 #: lib/layouts/jlreq-book.layout:59 lib/layouts/sn-jnl.layout:243
 #: lib/layouts/svcommon.inc:73 lib/layouts/svcommon.inc:100
@@ -11433,107 +11443,107 @@ msgstr "Alert"
 msgid "Structure"
 msgstr "מבנה"
 
-#: lib/layouts/beamer.layout:1608 lib/layouts/beamer.layout:1610
+#: lib/layouts/beamer.layout:1645 lib/layouts/beamer.layout:1647
 #: lib/layouts/powerdot.layout:658
 msgid "Visible"
 msgstr "נראה"
 
-#: lib/layouts/beamer.layout:1630 lib/layouts/beamer.layout:1632
+#: lib/layouts/beamer.layout:1667 lib/layouts/beamer.layout:1669
 msgid "Invisible"
 msgstr "בלתי־נראה"
 
-#: lib/layouts/beamer.layout:1652 lib/layouts/beamer.layout:1654
+#: lib/layouts/beamer.layout:1689 lib/layouts/beamer.layout:1691
 msgid "Alternative"
 msgstr "חלופי"
 
-#: lib/layouts/beamer.layout:1670
+#: lib/layouts/beamer.layout:1707
 msgid "Default Text"
 msgstr "טקסט ברירת־מחדל"
 
-#: lib/layouts/beamer.layout:1671
+#: lib/layouts/beamer.layout:1708
 msgid "Enter the default text here"
 msgstr "כתוב את טקסט ברירת המחדל כאן"
 
-#: lib/layouts/beamer.layout:1680
+#: lib/layouts/beamer.layout:1717
 msgid "Beamer Note"
 msgstr "הערת Beamer"
 
-#: lib/layouts/beamer.layout:1698
+#: lib/layouts/beamer.layout:1735
 msgid "Note Options"
 msgstr "אפשרויות הערה"
 
-#: lib/layouts/beamer.layout:1699
+#: lib/layouts/beamer.layout:1736
 msgid "Specifiy note options (see beamer manual)"
 msgstr "ציין אפשרויות הערה (ראה תיעוד של ⁦Beamer⁩)"
 
-#: lib/layouts/beamer.layout:1704
+#: lib/layouts/beamer.layout:1741
 msgid "ArticleMode"
 msgstr "מצב_מאמר"
 
-#: lib/layouts/beamer.layout:1710
+#: lib/layouts/beamer.layout:1747
 msgid "Article"
 msgstr "מאמר"
 
-#: lib/layouts/beamer.layout:1716
+#: lib/layouts/beamer.layout:1753
 msgid "PresentationMode"
 msgstr "מצב_מצגת"
 
-#: lib/layouts/beamer.layout:1722
+#: lib/layouts/beamer.layout:1759
 msgid "Presentation"
 msgstr "מצגת"
 
-#: lib/layouts/beamer.layout:1737 lib/layouts/powerdot.layout:560
+#: lib/layouts/beamer.layout:1774 lib/layouts/powerdot.layout:560
 #: lib/layouts/sciposter.layout:120 lib/layouts/stdfloats.inc:13
 msgid "Sub-Table"
 msgstr "תת־טבלה"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "Table ##"
 msgstr "טבלה ##"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "table ##"
 msgstr "טבלה ##"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "Tables ##"
 msgstr "טבלאות ##"
 
-#: lib/layouts/beamer.layout:1746 lib/layouts/powerdot.layout:572
+#: lib/layouts/beamer.layout:1783 lib/layouts/powerdot.layout:572
 #: lib/layouts/sciposter.layout:130 lib/layouts/stdfloats.inc:23
 msgid "tables ##"
 msgstr "טבלאות ##"
 
-#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1788 lib/layouts/powerdot.layout:578
 #: lib/layouts/powerdot.layout:641 lib/layouts/sciposter.layout:105
 #: lib/layouts/stdfloats.inc:29
 msgid "Figure"
 msgstr "איור"
 
-#: lib/layouts/beamer.layout:1751 lib/layouts/powerdot.layout:578
+#: lib/layouts/beamer.layout:1788 lib/layouts/powerdot.layout:578
 #: lib/layouts/sciposter.layout:105 lib/layouts/stdfloats.inc:29
 msgid "Sub-Figure"
 msgstr "תת־איור"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "Figure ##"
 msgstr "איור ##"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "figure ##"
 msgstr "איור ##"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "Figures ##"
 msgstr "איורים ##"
 
-#: lib/layouts/beamer.layout:1760 lib/layouts/powerdot.layout:590
+#: lib/layouts/beamer.layout:1797 lib/layouts/powerdot.layout:590
 #: lib/layouts/sciposter.layout:115 lib/layouts/stdfloats.inc:39
 msgid "figures ##"
 msgstr "איורים ##"
@@ -14055,10 +14065,10 @@ msgid ""
 "also that you need version 4 or later of the FiXme package for some features."
 msgstr ""
 "מספק הערות שוליים מסוג ⁦'FiXme'⁩ לצורכי תיקון מסמכים. ניתן להפיק רשימת הערות "
-"באמצעות סגנון הפסקה 'רשימת ⁦FIXMEs'⁩. ניתן להתאים את ההערות באמצעות הקדמת ה־⁦"
-"LaTeX⁩. לפרטים נוספים ראה את התיעוד של ⁦FiXme⁩. לתשומת לבך: כברירת מחדל, ההערות "
-"מוצגות רק במצב 'טיוטה' (אם האפשרות ⁦'draft'⁩ הוכנסה תחת מסמך > הגדרות > מחלקת "
-"מסמך > אפשרויות מחלקה > מותאם אישית). כדי להציג אותן תמיד, הכנס "
+"באמצעות סגנון הפסקה 'רשימת ⁦FIXMEs'⁩. ניתן להתאים את ההערות באמצעות הקדמת "
+"ה־⁦LaTeX⁩. לפרטים נוספים ראה את התיעוד של ⁦FiXme⁩. לתשומת לבך: כברירת מחדל, "
+"ההערות מוצגות רק במצב 'טיוטה' (אם האפשרות ⁦'draft'⁩ הוכנסה תחת מסמך > הגדרות > "
+"מחלקת מסמך > אפשרויות מחלקה > מותאם אישית). כדי להציג אותן תמיד, הכנס "
 "⁦\\fxsetup{draft}⁩ תחת מסמך > הגדרות > הקדמה. שים לב גם שנדרשת גרסה 4 ואילך של "
 "חבילת FiXme עבור חלק מהתכונות."
 
@@ -14399,10 +14409,9 @@ msgid ""
 "References > Endnotes) where you want the endnotes to appear."
 msgstr ""
 "הופך את כל הערות השוליים להערות סיום. זה משתמש בחבילת ⁦enotez⁩, שהיא עוצמתית "
-"וניתנת להתאמה יותר מחבילת endnotes (מודול \"הערות שוליים כהערות סיום "
-"(בסיסי)\"), אך דורשת הפצת LaTeX חדשה יחסית (עם ⁦LaTeX3⁩). יש להוסיף רשימת "
-"הערות סיום (הוספה > רשימה/תוכן/הפניות > הערות סיום) במקום שבו רוצים שהערות "
-"הסיום יופיעו."
+"וניתנת להתאמה יותר מחבילת endnotes (מודול \"הערות שוליים כהערות סיום (בסיסי)"
+"\"), אך דורשת הפצת LaTeX חדשה יחסית (עם ⁦LaTeX3⁩). יש להוסיף רשימת הערות סיום "
+"(הוספה > רשימה/תוכן/הפניות > הערות סיום) במקום שבו רוצים שהערות הסיום יופיעו."
 
 #: lib/layouts/frletter.layout:3 lib/examples/Articles:0
 msgid "French Letter (frletter)"
@@ -18959,8 +18968,8 @@ msgid ""
 "hyphenated."
 msgstr ""
 "מגדיר סגנונות טקסט להדגשה, ריווח, קו חוצה, קו תחתי והפיכה לאותיות "
-"גדולות/קטנות־גדולות באמצעות חבילת ⁦soul⁩. בשונה מהסימון המסופק על ידי תיבת "
-"הדו־שיח מאפייני טקסט, מילים המסומנות באמצעות soul ניתנות לחלוקה להברות."
+"גדולות/קטנות־גדולות באמצעות חבילת ⁦soul⁩. בשונה מהסימון המסופק על ידי תיבת הדו־"
+"שיח מאפייני טקסט, מילים המסומנות באמצעות soul ניתנות לחלוקה להברות."
 
 #: lib/layouts/soul.module:17
 msgid "Spaceletters"
@@ -19372,10 +19381,6 @@ msgstr "עמוד"
 #: lib/layouts/stdinsets.inc:840 lib/layouts/stdinsets.inc:848
 msgid "Nomenclature[[output]]"
 msgstr "נומנקלטורה"
-
-#: lib/layouts/stdlayouts.inc:94 src/insets/InsetInclude.cpp:420
-msgid "Verbatim*"
-msgstr "מילה במילה*"
 
 #: lib/layouts/stdlists.inc:76
 msgid "Item[[enumerate]]"
@@ -25138,7 +25143,7 @@ msgid "Copy as Reference|R"
 msgstr "העתק כהפניה|ה"
 
 #: lib/ui/stdcontext.inc:61 lib/ui/stdcontext.inc:380 lib/ui/stdmenus.inc:108
-#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5019 src/mathed/InsetMathNest.cpp:874
+#: lib/ui/stdtoolbars.inc:89 src/Text.cpp:5028 src/mathed/InsetMathNest.cpp:874
 msgid "Cut"
 msgstr "גזור"
 
@@ -25148,7 +25153,7 @@ msgid "Copy"
 msgstr "העתק"
 
 #: lib/ui/stdcontext.inc:63 lib/ui/stdcontext.inc:382 lib/ui/stdmenus.inc:110
-#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4964
+#: lib/ui/stdtoolbars.inc:91 src/Text.cpp:4973
 #: src/frontends/qt/GuiToolbar.cpp:468 src/mathed/InsetMathGrid.cpp:1571
 #: src/mathed/InsetMathNest.cpp:844
 msgid "Paste"
@@ -32538,7 +32543,7 @@ msgstr "MS Word Office Open XML|O"
 msgid "Table (CSV)"
 msgstr "טבלה ⁦(CSV)⁩"
 
-#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1952
+#: lib/configure.py:852 src/frontends/qt/GuiView.cpp:1989
 #: src/mathed/InsetMathMacroTemplate.cpp:550
 msgid "LyX"
 msgstr "LyX"
@@ -33101,8 +33106,8 @@ msgid "Overwrite modified file?"
 msgstr "להחליף את הקובץ ששונה?"
 
 #: src/Buffer.cpp:1529 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3298
-#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3670
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3335
+#: src/frontends/qt/GuiView.cpp:3602 src/frontends/qt/GuiView.cpp:3707
 msgid "&Overwrite"
 msgstr "החלף"
 
@@ -33342,7 +33347,7 @@ msgstr "הענף \"⁨%1$s⁩\" כבר קיים."
 msgid "Error viewing the output file."
 msgstr "שגיאה בתצוגת קובץ הפלט."
 
-#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3114
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3151
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -33425,7 +33430,7 @@ msgstr "רמז: השתמש בגופני ⁦non-TeX⁩ או שנה את קידו�
 msgid "Couldn't export file"
 msgstr "לא ניתן לייצא קובץ"
 
-#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3271
+#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3308
 msgid "File name error"
 msgstr "שגיאה בשם הקובץ"
 
@@ -33442,7 +33447,7 @@ msgstr ""
 "מכיל רווחים, אבל התקנת ה־TeX הזו לא מאפשרת אותם. יש לשמור את הקובץ בתיקייה "
 "ששמה אינו מכיל רווחים."
 
-#: src/Buffer.cpp:4819 src/Buffer.cpp:4849 src/frontends/qt/GuiView.cpp:923
+#: src/Buffer.cpp:4819 src/Buffer.cpp:4849 src/frontends/qt/GuiView.cpp:959
 msgid "Document export cancelled."
 msgstr "ייצוא מסמך בוטל."
 
@@ -33925,12 +33930,12 @@ msgstr "המסמך הוא לקריאה בלבד"
 msgid "Document has been modified externally"
 msgstr "הקובץ שוּנה חיצונית"
 
-#: src/BufferView.cpp:1235 src/insets/InsetTabular.cpp:4874
+#: src/BufferView.cpp:1235 src/insets/InsetTabular.cpp:4902
 msgid "This portion of the document is deleted."
 msgstr "חלק זה של המסמך נמחק."
 
 #: src/BufferView.cpp:1278 src/BufferView.cpp:2685
-#: src/frontends/qt/GuiView.cpp:4796 src/frontends/qt/GuiView.cpp:4893
+#: src/frontends/qt/GuiView.cpp:4833 src/frontends/qt/GuiView.cpp:4930
 msgid "Absolute filename expected."
 msgstr "יש להזין שם קובץ מוחלט (אבסולוטי)"
 
@@ -34061,22 +34066,22 @@ msgstr "שם הענף"
 msgid "Branch already exists"
 msgstr "הענף כבר קיים"
 
-#: src/BufferView.cpp:3508
+#: src/BufferView.cpp:3509
 #, c-format
 msgid "Inserting document %1$s..."
 msgstr "מוסיף מסמף ⁦%1$s⁩..."
 
-#: src/BufferView.cpp:3525
+#: src/BufferView.cpp:3526
 #, c-format
 msgid "Document %1$s inserted."
 msgstr "המסמך ⁦%1$s⁩ הוסף."
 
-#: src/BufferView.cpp:3527
+#: src/BufferView.cpp:3528
 #, c-format
 msgid "Could not insert document %1$s"
 msgstr "לא יכול להוסיף את המסמך ⁦%1$s⁩"
 
-#: src/BufferView.cpp:4051
+#: src/BufferView.cpp:4052
 #, c-format
 msgid ""
 "Could not read the specified document\n"
@@ -34087,11 +34092,11 @@ msgstr ""
 "⁦%1$s⁩\n"
 "בעטיה של השגיאה: ⁨%2$s⁩"
 
-#: src/BufferView.cpp:4053
+#: src/BufferView.cpp:4054
 msgid "Could not read file"
 msgstr "לא יכול לקרוא את הקובץ"
 
-#: src/BufferView.cpp:4060
+#: src/BufferView.cpp:4061
 #, c-format
 msgid ""
 "%1$s\n"
@@ -34100,17 +34105,17 @@ msgstr ""
 "⁦%1$s⁩\n"
 "אינו קריא."
 
-#: src/BufferView.cpp:4061 src/frontends/qt/qt_helpers.cpp:324
+#: src/BufferView.cpp:4062 src/frontends/qt/qt_helpers.cpp:324
 #: src/frontends/qt/qt_helpers.cpp:331 src/frontends/qt/qt_helpers.cpp:397
 #: src/output.cpp:38
 msgid "Could not open file"
 msgstr "לא ניתן לפתוח את הקובץ"
 
-#: src/BufferView.cpp:4068
+#: src/BufferView.cpp:4069
 msgid "Reading not UTF-8 encoded file"
 msgstr "קורא קובץ שאינו מקודד ב־⁦UTF-8⁩"
 
-#: src/BufferView.cpp:4069
+#: src/BufferView.cpp:4070
 msgid ""
 "The file is not UTF-8 encoded.\n"
 "It will be read as local 8Bit-encoded.\n"
@@ -34991,7 +34996,7 @@ msgstr "&השאר את הקובץ"
 msgid "Overwrite &all"
 msgstr "החלף הכול"
 
-#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:831
+#: src/Exporter.cpp:51 src/frontends/qt/GuiView.cpp:867
 msgid "&Cancel export"
 msgstr "&בטל ייצוא"
 
@@ -35110,7 +35115,7 @@ msgstr "שם עצם ⁨%1$s⁩, "
 msgid "Cannot view file"
 msgstr "לא ניתן לצפות בקובץ"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4428
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4465
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "הקובץ ⁦%1$s⁩ אינו קיים"
@@ -35712,11 +35717,11 @@ msgstr "סמן כדי לבדוק האם הקבצים האחרונים עדיין
 
 #: src/LyXRC.cpp:3219
 msgid ""
-"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 -"
-"n38\" Refer to the ChkTeX documentation."
+"Define how to run chktex. E.g. \"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -n30 "
+"-n38\" Refer to the ChkTeX documentation."
 msgstr ""
-"הגדר כיצד להריץ את ⁦chktex⁩. לדוגמה, ⁦\"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 -"
-"n30 -n38\"⁩ עיין בתיעוד ⁦ChkTeX⁩."
+"הגדר כיצד להריץ את ⁦chktex⁩. לדוגמה, ⁦\"chktex -n11 -n1 -n3 -n6 -n9 -22 -n25 "
+"-n30 -n38\"⁩ עיין בתיעוד ⁦ChkTeX⁩."
 
 #: src/LyXRC.cpp:3226
 msgid ""
@@ -35834,8 +35839,8 @@ msgid ""
 "\"makeindex.sh -m $$lang\"."
 msgstr ""
 "הגדר אפשרויות עבור makeindex (לפרטים ⁦man makeindex⁩) או בחר מהדר חלופי. "
-"לדוגמה, שימוש ב־⁦xindy/make-rules⁩, מחרוזת הפקודה צריכה להיות ⁦\"makeindex.sh -"
-"m $$lang\"⁩."
+"לדוגמה, שימוש ב־⁦xindy/make-rules⁩, מחרוזת הפקודה צריכה להיות ⁦\"makeindex.sh "
+"-m $$lang\"⁩."
 
 #: src/LyXRC.cpp:3308
 msgid "Define the options of the index program for PLaTeX (Japanese LaTeX)."
@@ -36172,7 +36177,7 @@ msgstr "⁦LyX VC⁩: הודעת יומן"
 msgid "(no log message)"
 msgstr "(אין הודעת יומן)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4291
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4328
 msgid "LyX VC: Log Message"
 msgstr "⁦LyX VC⁩: הודעת יומן"
 
@@ -36192,7 +36197,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "לחזור לגרסה השמורה של המסמך?"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4942
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4979
 msgid "&Revert"
 msgstr "&חזור"
 
@@ -36306,27 +36311,27 @@ msgstr ", גבול:"
 msgid "No font change defined."
 msgstr "לא הוגדר שינוי גופן."
 
-#: src/Text.cpp:3536
+#: src/Text.cpp:3545
 msgid "Math editor mode"
 msgstr "מצב עורך מתמטיקה"
 
-#: src/Text.cpp:3538
+#: src/Text.cpp:3547
 msgid "No valid math formula"
 msgstr "אין נוסחה מתמטית קבילה"
 
-#: src/Text.cpp:3546 src/mathed/InsetMathNest.cpp:1355
+#: src/Text.cpp:3555 src/mathed/InsetMathNest.cpp:1355
 msgid "Already in regular expression mode"
 msgstr "כבר במצב של ביטויים רגולריים"
 
-#: src/Text.cpp:3559
+#: src/Text.cpp:3568
 msgid "Regexp editor mode"
 msgstr "מצב עורך ביטויים רגולריים"
 
-#: src/Text.cpp:3986
+#: src/Text.cpp:3995
 msgid "Action flattens document structure"
 msgstr "הפעולה משטחת את מבנה המסמך"
 
-#: src/Text.cpp:3987
+#: src/Text.cpp:3996
 msgid ""
 "This action will cause some headings that have been on different level "
 "before to be on the same level since there is no more lower or higher "
@@ -36335,52 +36340,52 @@ msgstr ""
 "פעולה זו תגרום לכך שכותרות שהיו קודם ברמות שונות יהיו באותה רמה, מכיוון שאין "
 "יותר רמת כותרת נמוכה או גבוהה יותר. להמשיך בכל זאת?"
 
-#: src/Text.cpp:3992
+#: src/Text.cpp:4001
 msgid "&Yes, continue nonetheless"
 msgstr "&כן, המשך בכל־מקרה"
 
-#: src/Text.cpp:3993
+#: src/Text.cpp:4002
 msgid "&No, quit operation"
 msgstr "&לא, הפסק הפעולה"
 
-#: src/Text.cpp:5053
+#: src/Text.cpp:5062
 msgid "Layout "
 msgstr "פריסה "
 
-#: src/Text.cpp:5054 src/Text.cpp:5615
+#: src/Text.cpp:5063 src/Text.cpp:5622
 msgid " not known"
 msgstr "לא ידוע"
 
-#: src/Text.cpp:5614
+#: src/Text.cpp:5621
 msgid "Table Style "
 msgstr "סגנון טבלה "
 
-#: src/Text.cpp:5824 src/frontends/qt/GuiApplication.cpp:1941
+#: src/Text.cpp:5831 src/frontends/qt/GuiApplication.cpp:1941
 msgid "Missing argument"
 msgstr "ארגומנט חסר"
 
-#: src/Text.cpp:5991
+#: src/Text.cpp:5998
 msgid "Invalid argument (number exceeds stack size)!"
 msgstr "ארגומנט לא תקין (המספר גדול מגודל המחסנית)!"
 
-#: src/Text.cpp:5995
+#: src/Text.cpp:6002
 msgid "Invalid argument (must be a non-negative number)!"
 msgstr "ארגומנט לא תקין (חייב להיות מספר אי־שלילי)!"
 
-#: src/Text.cpp:6000 src/Text.cpp:6014
+#: src/Text.cpp:6007 src/Text.cpp:6021
 #, c-format
 msgid "Text properties applied: %1$s"
 msgstr "מאפייני טקסט הוחלו: ⁨%1$s⁩"
 
-#: src/Text.cpp:6016
+#: src/Text.cpp:6023
 msgid "Invalid argument of textstyle-update"
 msgstr "ארגומנט לא תקין עבור ⁦textstyle-update⁩"
 
-#: src/Text.cpp:6173
+#: src/Text.cpp:6180
 msgid "Path to thesaurus directory not set!"
 msgstr "נתיב לתיקיית מילוני אוֹצָר מילים לא הוגדר!"
 
-#: src/Text.cpp:6174
+#: src/Text.cpp:6181
 msgid ""
 "The path to the thesaurus directory has not been specified.\n"
 "The thesaurus is not functional.\n"
@@ -36391,7 +36396,7 @@ msgstr ""
 "מילון אוצר המילים לא יתפקד.\n"
 "אנא פנה לחלק ⁦6.15.1⁩ במדריך למשתמש להנחיות התקנה."
 
-#: src/Text.cpp:6300 src/Text.cpp:6311
+#: src/Text.cpp:6307 src/Text.cpp:6318
 msgid "Paragraph layout set"
 msgstr "נקבע מתווה הפסקה"
 
@@ -36598,7 +36603,7 @@ msgstr "בדוק האם החבילה ⁦GNU RCS⁩ מותקנת על המערכ�
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4207 src/frontends/qt/GuiView.cpp:4250
+#: src/frontends/qt/GuiView.cpp:4244 src/frontends/qt/GuiView.cpp:4287
 msgid "Revision control error."
 msgstr "שגיאת ניהול גרסאות."
 
@@ -36817,7 +36822,7 @@ msgstr ""
 "המסמך ⁦%1$s⁩ כבר טעון ומכיל שינויים לא שמורים.\n"
 "התרצה לזנוח את השינויים ולטעון מחדש את הגרסה שעל הדיסק?"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4933
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4970
 msgid "Reload saved document?"
 msgstr "לטעון מחדש את המסמך השמור?"
 
@@ -37209,7 +37214,7 @@ msgstr "פקודה לא פעילה"
 msgid "Bad debug value `%1$s'."
 msgstr "ערך ניפוי שגוי ⁦`%1$s'⁩."
 
-#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2575
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2612
 msgid "Command not allowed without a buffer open"
 msgstr "הפקודה איננה אפשרית ללא מסמך פתוח"
 
@@ -37410,8 +37415,8 @@ msgid ""
 "Pass content of the `Author', `Year' and `All Authors' fields literally to "
 "LaTeX. Check this if you want to enter LaTeX code."
 msgstr ""
-"מעביר את התוכן של השדות \"מחבר\", 'שנה' ו־\"כל המחברים\" באופן מילולי ל־⁦"
-"LaTeX⁩. סמן זאת אם ברצונך להזין קוד ⁦LaTeX⁩."
+"מעביר את התוכן של השדות \"מחבר\", 'שנה' ו־\"כל המחברים\" באופן מילולי "
+"ל־⁦LaTeX⁩. סמן זאת אם ברצונך להזין קוד ⁦LaTeX⁩."
 
 #: src/frontends/qt/GuiBibitem.h:36
 msgid "Bibliography Item Settings"
@@ -37490,9 +37495,9 @@ msgstr "כל יחידות ההפניה"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3014 src/frontends/qt/GuiView.cpp:3078
-#: src/frontends/qt/GuiView.cpp:3237 src/frontends/qt/GuiView.cpp:3371
-#: src/frontends/qt/GuiView.cpp:3491 src/frontends/qt/GuiView.cpp:3611
+#: src/frontends/qt/GuiView.cpp:3051 src/frontends/qt/GuiView.cpp:3115
+#: src/frontends/qt/GuiView.cpp:3274 src/frontends/qt/GuiView.cpp:3408
+#: src/frontends/qt/GuiView.cpp:3528 src/frontends/qt/GuiView.cpp:3648
 msgid "D&ocuments"
 msgstr "מ&סמכים"
 
@@ -37658,7 +37663,7 @@ msgstr "נמחק ב־⁦%1⁩"
 #: src/frontends/qt/GuiCharacter.cpp:44 src/frontends/qt/GuiCharacter.cpp:57
 #: src/frontends/qt/GuiCharacter.cpp:78 src/frontends/qt/GuiCharacter.cpp:91
 #: src/frontends/qt/GuiCharacter.cpp:103 src/frontends/qt/GuiCharacter.cpp:114
-#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1270
+#: src/frontends/qt/GuiCharacter.cpp:189 src/frontends/qt/GuiView.cpp:1307
 msgid "No change"
 msgstr "ללא שינוי"
 
@@ -37850,10 +37855,10 @@ msgstr "⁨%1$s⁩ קבצים"
 msgid "Choose a filename to save the pasted graphic as"
 msgstr "בחר שם קובץ לשמירת האיור המודבק"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3096
-#: src/frontends/qt/GuiView.cpp:3256 src/frontends/qt/GuiView.cpp:3272
-#: src/frontends/qt/GuiView.cpp:3284 src/frontends/qt/GuiView.cpp:3301
-#: src/frontends/qt/GuiView.cpp:3386 src/frontends/qt/GuiView.cpp:4905
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3309
+#: src/frontends/qt/GuiView.cpp:3321 src/frontends/qt/GuiView.cpp:3338
+#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:4942
 msgid "Canceled."
 msgstr "בוטל."
 
@@ -37883,8 +37888,8 @@ msgid "Select document"
 msgstr "בחירת מסמך"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3018 src/frontends/qt/GuiView.cpp:3082
-#: src/frontends/qt/GuiView.cpp:3375 src/frontends/qt/GuiView.cpp:3501
+#: src/frontends/qt/GuiView.cpp:3055 src/frontends/qt/GuiView.cpp:3119
+#: src/frontends/qt/GuiView.cpp:3412 src/frontends/qt/GuiView.cpp:3538
 msgid "LyX Documents (*.lyx)"
 msgstr "מסמכי ⁦LyX (*.lyx)⁩"
 
@@ -39418,17 +39423,17 @@ msgstr ""
 msgid "Select example file"
 msgstr "בחר קובץ דוגמה"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3079
-#: src/frontends/qt/GuiView.cpp:3238 src/frontends/qt/GuiView.cpp:3372
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3116
+#: src/frontends/qt/GuiView.cpp:3275 src/frontends/qt/GuiView.cpp:3409
 msgid "&Examples"
 msgstr "&דוגמאות"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3013
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3050
 msgid "Select template file"
 msgstr "בחר קובץ תבנית"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3015
-#: src/frontends/qt/GuiView.cpp:3492
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3052
+#: src/frontends/qt/GuiView.cpp:3529
 msgid "&Templates"
 msgstr "&תבניות"
 
@@ -39550,7 +39555,7 @@ msgstr ""
 "באופן רגיל, לא תצטרך לקבוע את זה מכיוון שהתווית הגדולה ביותר מכל הפריטים "
 "משמשת לצורך זה."
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3769
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3806
 msgid "&Close"
 msgstr "&סגור"
 
@@ -40570,7 +40575,7 @@ msgstr "לא ניתן להזזה"
 msgid "Vertical Space Settings"
 msgstr "הגדרות מרווח אנכי"
 
-#: src/frontends/qt/GuiView.cpp:162
+#: src/frontends/qt/GuiView.cpp:163
 msgid ""
 "The Document\n"
 "Processor[[welcome banner]]"
@@ -40578,39 +40583,39 @@ msgstr ""
 "מעבד\n"
 "המסמכים"
 
-#: src/frontends/qt/GuiView.cpp:163
+#: src/frontends/qt/GuiView.cpp:164
 msgid ""
 "1.0[[translating this to different value scales the welcome banner text size "
 "for your language]]"
 msgstr "1.0"
 
-#: src/frontends/qt/GuiView.cpp:166
+#: src/frontends/qt/GuiView.cpp:167
 msgid "version "
 msgstr "גרסה"
 
-#: src/frontends/qt/GuiView.cpp:166
+#: src/frontends/qt/GuiView.cpp:167
 msgid "unknown version"
 msgstr "גרסה לא ידועה"
 
-#: src/frontends/qt/GuiView.cpp:646
+#: src/frontends/qt/GuiView.cpp:682
 msgid "Click here to stop export/output process"
 msgstr "לחץ כאן כדי לעצור תהליך יצוא/פלט."
 
-#: src/frontends/qt/GuiView.cpp:685
+#: src/frontends/qt/GuiView.cpp:721
 msgid "Workarea zoom level. Drag, use Ctrl-+/- or Shift-Mousewheel to adjust."
 msgstr ""
 "רמת הזום של משטח העבודה. גרור, השתמש ב־⁦Ctrl-+/-⁩ או ב־⁦Shift-⁩גלגלת העכבר כדי "
 "לכוונן."
 
-#: src/frontends/qt/GuiView.cpp:737 src/frontends/qt/GuiView.cpp:845
-#: src/frontends/qt/GuiView.cpp:1032 src/frontends/qt/Menus.cpp:1936
-#: src/frontends/qt/Menus.cpp:1940 src/frontends/qt/Menus.cpp:1944
-#: src/frontends/qt/Menus.cpp:1948 src/frontends/qt/Menus.cpp:1952
-#: src/frontends/qt/Menus.cpp:1956
+#: src/frontends/qt/GuiView.cpp:773 src/frontends/qt/GuiView.cpp:881
+#: src/frontends/qt/GuiView.cpp:1069 src/frontends/qt/Menus.cpp:1942
+#: src/frontends/qt/Menus.cpp:1946 src/frontends/qt/Menus.cpp:1950
+#: src/frontends/qt/Menus.cpp:1954 src/frontends/qt/Menus.cpp:1958
+#: src/frontends/qt/Menus.cpp:1962
 msgid "[[ZOOM]]%1$d%"
 msgstr "[[ZOOM]]%1$d%"
 
-#: src/frontends/qt/GuiView.cpp:753
+#: src/frontends/qt/GuiView.cpp:789
 msgid ""
 "WARNING: LaTeX is allowed to execute external commands for this document. "
 "Right click to change."
@@ -40618,159 +40623,159 @@ msgstr ""
 "א ז ה ר ה: LaTeX מאופשר להריץ פקודות חיצוניות עבורה מסמך זה. לחיצה ימנית "
 "לשינוי."
 
-#: src/frontends/qt/GuiView.cpp:827
+#: src/frontends/qt/GuiView.cpp:863
 msgid "Cancel Export?"
 msgstr "ביטול ייצוא?"
 
-#: src/frontends/qt/GuiView.cpp:828
+#: src/frontends/qt/GuiView.cpp:864
 msgid "Do you want to cancel the background export process?"
 msgstr "האם ברצונך לבטל את תהליך היצוא ברקע?"
 
-#: src/frontends/qt/GuiView.cpp:831
+#: src/frontends/qt/GuiView.cpp:867
 msgid "Co&ntinue"
 msgstr "ה&משך"
 
-#: src/frontends/qt/GuiView.cpp:920
+#: src/frontends/qt/GuiView.cpp:956
 #, c-format
 msgid "Successful export to format: %1$s"
 msgstr "יצוא מוצלח לפורמט: ⁨%1$s⁩"
 
-#: src/frontends/qt/GuiView.cpp:929
+#: src/frontends/qt/GuiView.cpp:965
 #, c-format
 msgid "Error while exporting format: %1$s"
 msgstr "שגיאה בעת יצוא לפורמט: ⁨%1$s⁩"
 
-#: src/frontends/qt/GuiView.cpp:932
+#: src/frontends/qt/GuiView.cpp:968
 #, c-format
 msgid "Successful preview of format: %1$s"
 msgstr "תצוגה־מקדימה מוצלחת לפורמט: ⁨%1$s⁩"
 
-#: src/frontends/qt/GuiView.cpp:935
+#: src/frontends/qt/GuiView.cpp:971
 #, c-format
 msgid "Error while previewing format: %1$s"
 msgstr "שגיאה בעת תצוגה־מקדימה לפורמט: ⁨%1$s⁩"
 
-#: src/frontends/qt/GuiView.cpp:938
+#: src/frontends/qt/GuiView.cpp:974
 #, c-format
 msgid "Conversion cancelled while previewing format: %1$s"
 msgstr "ההמרה בוטלה בעת תצוגה־מקדימה של הפורמט: ⁨%1$s⁩"
 
-#: src/frontends/qt/GuiView.cpp:1272
+#: src/frontends/qt/GuiView.cpp:1309
 msgid "None[[color]]"
 msgstr "ללא"
 
-#: src/frontends/qt/GuiView.cpp:1273
+#: src/frontends/qt/GuiView.cpp:1310
 msgid "(Without)[[color]]"
 msgstr "(ללא)"
 
-#: src/frontends/qt/GuiView.cpp:1421
+#: src/frontends/qt/GuiView.cpp:1458
 msgid "Exit LyX"
 msgstr "יציאה מ־LyX"
 
-#: src/frontends/qt/GuiView.cpp:1422
+#: src/frontends/qt/GuiView.cpp:1459
 msgid "LyX could not be closed because documents are being processed by LyX."
 msgstr "לא ניתן לסגור את LyX בשל תהליכי יצוא מסמך פעילים ב־⁦LyX⁩."
 
-#: src/frontends/qt/GuiView.cpp:1603
+#: src/frontends/qt/GuiView.cpp:1640
 #, c-format
 msgid "%1$d Word"
 msgstr "⁦%1$d⁩ מילה"
 
-#: src/frontends/qt/GuiView.cpp:1605
+#: src/frontends/qt/GuiView.cpp:1642
 #, c-format
 msgid "%1$d Words"
 msgstr "⁦%1$d⁩ מילים"
 
-#: src/frontends/qt/GuiView.cpp:1611
+#: src/frontends/qt/GuiView.cpp:1648
 #, c-format
 msgid "%1$d Character"
 msgstr "⁦%1$d⁩ תו"
 
-#: src/frontends/qt/GuiView.cpp:1613
+#: src/frontends/qt/GuiView.cpp:1650
 #, c-format
 msgid "%1$d Characters"
 msgstr "⁦%1$d⁩ תווים"
 
-#: src/frontends/qt/GuiView.cpp:1618
+#: src/frontends/qt/GuiView.cpp:1655
 #, c-format
 msgid "%1$d Character (no Blanks)"
 msgstr "⁦%1$d⁩ תו (ללא רווחים)"
 
-#: src/frontends/qt/GuiView.cpp:1620
+#: src/frontends/qt/GuiView.cpp:1657
 #, c-format
 msgid "%1$d Characters (no Blanks)"
 msgstr "⁦%1$d⁩ תווים (ללא רווחים)"
 
-#: src/frontends/qt/GuiView.cpp:1624
+#: src/frontends/qt/GuiView.cpp:1661
 msgid ", [[stats separator]]"
 msgstr ", [[מפריד סטטיסטיקה]]"
 
-#: src/frontends/qt/GuiView.cpp:1643
+#: src/frontends/qt/GuiView.cpp:1680
 #, c-format
 msgid "%1$s (modified externally)"
 msgstr "⁦%1$s⁩ (ערוך חיצונית)"
 
-#: src/frontends/qt/GuiView.cpp:1773
+#: src/frontends/qt/GuiView.cpp:1810
 msgid "Welcome to LyX!"
 msgstr "ברוכים הבאים ל־⁦LyX⁩!"
 
-#: src/frontends/qt/GuiView.cpp:2422
+#: src/frontends/qt/GuiView.cpp:2459
 msgid "Automatic save done."
 msgstr "שמירה אוטומטית הסתיימה."
 
-#: src/frontends/qt/GuiView.cpp:2423
+#: src/frontends/qt/GuiView.cpp:2460
 msgid "Automatic save failed!"
 msgstr "שמירה אוטומטית נכשלה!"
 
-#: src/frontends/qt/GuiView.cpp:2503
+#: src/frontends/qt/GuiView.cpp:2540
 msgid "Command not allowed without any document open"
 msgstr "הפקודה איננה אפשרית ללא מסמך פתוח"
 
-#: src/frontends/qt/GuiView.cpp:2581
+#: src/frontends/qt/GuiView.cpp:2618
 msgid "Invalid argument of master-buffer-forall"
 msgstr "ארגומנט לא תקין עבור ⁦master-buffer-forall⁩"
 
-#: src/frontends/qt/GuiView.cpp:2712
+#: src/frontends/qt/GuiView.cpp:2749
 msgid "Function toolbar-set requires two arguments!"
 msgstr "הפונקציה ⁦toolbar-set⁩ זקוקה לשני ארגומנטים!"
 
-#: src/frontends/qt/GuiView.cpp:2719
+#: src/frontends/qt/GuiView.cpp:2756
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr "ארגומנט ⁦\"%1$s\"⁩ לא תקין עבור הפונקציה ⁦toolbar-set⁩!"
 
-#: src/frontends/qt/GuiView.cpp:2735 src/frontends/qt/GuiView.cpp:2748
-#: src/frontends/qt/GuiView.cpp:2765
+#: src/frontends/qt/GuiView.cpp:2772 src/frontends/qt/GuiView.cpp:2785
+#: src/frontends/qt/GuiView.cpp:2802
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "סרגל־כלים לא מוכר ⁦\"%1$s\"⁩"
 
-#: src/frontends/qt/GuiView.cpp:2907
+#: src/frontends/qt/GuiView.cpp:2944
 msgid "Zoom level cannot be less than %1$d%."
 msgstr "רמת הזום לא יכולה להיות פחותה מ־⁦%1$d%⁩."
 
-#: src/frontends/qt/GuiView.cpp:2912
+#: src/frontends/qt/GuiView.cpp:2949
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "רמת הזום לא יכולה להיות גבוהה מ־⁦%1$d%⁩."
 
-#: src/frontends/qt/GuiView.cpp:3042
+#: src/frontends/qt/GuiView.cpp:3079
 msgid "Document not loaded."
 msgstr "המסמך אינו טעון."
 
-#: src/frontends/qt/GuiView.cpp:3077
+#: src/frontends/qt/GuiView.cpp:3114
 msgid "Select documents to open"
 msgstr "בחר מסמכים לפתיחה"
 
-#: src/frontends/qt/GuiView.cpp:3083
+#: src/frontends/qt/GuiView.cpp:3120
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "גיבויי מסמכים של ⁦LyX (*.lyx~)⁩"
 
-#: src/frontends/qt/GuiView.cpp:3084 src/frontends/qt/GuiView.cpp:4902
+#: src/frontends/qt/GuiView.cpp:3121 src/frontends/qt/GuiView.cpp:4939
 #: src/frontends/qt/qt_helpers.cpp:691
 msgid "All Files"
 msgstr "כל הקבצים"
 
-#: src/frontends/qt/GuiView.cpp:3115
+#: src/frontends/qt/GuiView.cpp:3152
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -40781,7 +40786,7 @@ msgstr ""
 "⁦%1$s⁩\n"
 "אינה קיימת."
 
-#: src/frontends/qt/GuiView.cpp:3127
+#: src/frontends/qt/GuiView.cpp:3164
 #, c-format
 msgid ""
 "File\n"
@@ -40792,48 +40797,48 @@ msgstr ""
 "⁦%1$s⁩\n"
 "אינו קיים. ליצור קובץ ריק?"
 
-#: src/frontends/qt/GuiView.cpp:3131
+#: src/frontends/qt/GuiView.cpp:3168
 msgid "File does not exist"
 msgstr "הקובץ אינו קיים"
 
-#: src/frontends/qt/GuiView.cpp:3133
+#: src/frontends/qt/GuiView.cpp:3170
 msgid "Create &File"
 msgstr "צור &קובץ"
 
-#: src/frontends/qt/GuiView.cpp:3145
+#: src/frontends/qt/GuiView.cpp:3182
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "פותח מסמך ⁦%1$s⁩..."
 
-#: src/frontends/qt/GuiView.cpp:3150
+#: src/frontends/qt/GuiView.cpp:3187
 #, c-format
 msgid "Document %1$s opened."
 msgstr "המסמך ⁦%1$s⁩ נפתח."
 
-#: src/frontends/qt/GuiView.cpp:3153
+#: src/frontends/qt/GuiView.cpp:3190
 msgid "Version control detected."
 msgstr "זוהה ניהול גרסאות."
 
-#: src/frontends/qt/GuiView.cpp:3155
+#: src/frontends/qt/GuiView.cpp:3192
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "לא ניתן לפתוח את הקובץ ⁦%1$s⁩"
 
-#: src/frontends/qt/GuiView.cpp:3184
+#: src/frontends/qt/GuiView.cpp:3221
 msgid "Couldn't import file"
 msgstr "לא ניתן לייבא קובץ"
 
-#: src/frontends/qt/GuiView.cpp:3185
+#: src/frontends/qt/GuiView.cpp:3222
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "אין מידע ליבוא קובץ מפורמט ⁨%1$s⁩."
 
-#: src/frontends/qt/GuiView.cpp:3233
+#: src/frontends/qt/GuiView.cpp:3270
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "בחר קובץ ⁨%1$s⁩ לייבוא"
 
-#: src/frontends/qt/GuiView.cpp:3268
+#: src/frontends/qt/GuiView.cpp:3305
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
@@ -40842,8 +40847,8 @@ msgstr ""
 "שם הקובץ ⁦'%1$s'⁩ אינו תקין!\n"
 "מבטל יבוא."
 
-#: src/frontends/qt/GuiView.cpp:3295 src/frontends/qt/GuiView.cpp:3560
-#: src/frontends/qt/GuiView.cpp:3665
+#: src/frontends/qt/GuiView.cpp:3332 src/frontends/qt/GuiView.cpp:3597
+#: src/frontends/qt/GuiView.cpp:3702
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -40854,33 +40859,33 @@ msgstr ""
 "\n"
 "האם אתה רוצה להחליף אותו?"
 
-#: src/frontends/qt/GuiView.cpp:3297 src/frontends/qt/GuiView.cpp:3564
-#: src/frontends/qt/GuiView.cpp:3669
+#: src/frontends/qt/GuiView.cpp:3334 src/frontends/qt/GuiView.cpp:3601
+#: src/frontends/qt/GuiView.cpp:3706
 msgid "Overwrite document?"
 msgstr "להחליף את המסמך הקיים?"
 
-#: src/frontends/qt/GuiView.cpp:3306
+#: src/frontends/qt/GuiView.cpp:3343
 #, c-format
 msgid "Importing %1$s..."
 msgstr "מייבא ⁦%1$s⁩..."
 
-#: src/frontends/qt/GuiView.cpp:3309
+#: src/frontends/qt/GuiView.cpp:3346
 msgid "imported."
 msgstr "יובא."
 
-#: src/frontends/qt/GuiView.cpp:3311
+#: src/frontends/qt/GuiView.cpp:3348
 msgid "file not imported!"
 msgstr "יבוא הקובץ כשל!"
 
-#: src/frontends/qt/GuiView.cpp:3337
+#: src/frontends/qt/GuiView.cpp:3374
 msgid "newfile"
 msgstr "קובץ_חדש"
 
-#: src/frontends/qt/GuiView.cpp:3370
+#: src/frontends/qt/GuiView.cpp:3407
 msgid "Select LyX document to insert"
 msgstr "בחר מסמך LyX להוספה"
 
-#: src/frontends/qt/GuiView.cpp:3417
+#: src/frontends/qt/GuiView.cpp:3454
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -40893,23 +40898,23 @@ msgstr ""
 "תת־תיקייה זו אינה קיימת עדיין.\n"
 "האם ברצונך ליצור אותה?"
 
-#: src/frontends/qt/GuiView.cpp:3422
+#: src/frontends/qt/GuiView.cpp:3459
 msgid "Create Language Directory?"
 msgstr "ליצור תיקיית שפה?"
 
-#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:3454
+#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
 msgid "&Yes, Create"
 msgstr "&כן, צור"
 
-#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:3454
+#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
 msgid "&No, Save Template in Parent Directory"
 msgstr "&לא, שמור את התבנית בתיקיית העל"
 
-#: src/frontends/qt/GuiView.cpp:3426 src/frontends/qt/GuiView.cpp:3457
+#: src/frontends/qt/GuiView.cpp:3463 src/frontends/qt/GuiView.cpp:3494
 msgid "Subdirectory creation failed!"
 msgstr "יצירת תת־תיקייה נכשלה!"
 
-#: src/frontends/qt/GuiView.cpp:3427 src/frontends/qt/GuiView.cpp:3458
+#: src/frontends/qt/GuiView.cpp:3464 src/frontends/qt/GuiView.cpp:3495
 msgid ""
 "Could not create subdirectory.\n"
 "The template will be saved in the parent directory."
@@ -40917,7 +40922,7 @@ msgstr ""
 "לא ניתן ליצור תת־תיקייה.\n"
 "התבנית תישמר בתיקיית העל."
 
-#: src/frontends/qt/GuiView.cpp:3448
+#: src/frontends/qt/GuiView.cpp:3485
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -40930,19 +40935,19 @@ msgstr ""
 "תת־תיקייה זו אינה קיימת עדיין.\n"
 "האם ברצונך ליצור אותה?"
 
-#: src/frontends/qt/GuiView.cpp:3453
+#: src/frontends/qt/GuiView.cpp:3490
 msgid "Create Category Directory?"
 msgstr "ליצור תיקיית קטגוריה?"
 
-#: src/frontends/qt/GuiView.cpp:3488
+#: src/frontends/qt/GuiView.cpp:3525
 msgid "Choose a filename to save template as"
 msgstr "בחר שם לשמירת התבנית בשם"
 
-#: src/frontends/qt/GuiView.cpp:3489
+#: src/frontends/qt/GuiView.cpp:3526
 msgid "Choose a filename to save document as"
 msgstr "בחר שם למסמך כדי לשמור אותו"
 
-#: src/frontends/qt/GuiView.cpp:3523
+#: src/frontends/qt/GuiView.cpp:3560
 #, c-format
 msgid ""
 "The file\n"
@@ -40957,17 +40962,17 @@ msgstr ""
 "אנא סגור אותו לפני נסיונות לשכתב אותו.\n"
 "האם ברצונך לבחור שם קובץ חדש?"
 
-#: src/frontends/qt/GuiView.cpp:3527
+#: src/frontends/qt/GuiView.cpp:3564
 msgid "Chosen File Already Open"
 msgstr "הקובץ הנבחר פתוח"
 
-#: src/frontends/qt/GuiView.cpp:3528 src/frontends/qt/GuiView.cpp:3550
-#: src/frontends/qt/GuiView.cpp:3566 src/frontends/qt/GuiView.cpp:3670
-#: src/frontends/qt/GuiView.cpp:3714
+#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3587
+#: src/frontends/qt/GuiView.cpp:3603 src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiView.cpp:3751
 msgid "&Rename"
 msgstr "&שנה שם"
 
-#: src/frontends/qt/GuiView.cpp:3543
+#: src/frontends/qt/GuiView.cpp:3580
 #, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -40978,27 +40983,27 @@ msgstr ""
 "\n"
 "האם ברצונך לבחור שם חדש?"
 
-#: src/frontends/qt/GuiView.cpp:3548
+#: src/frontends/qt/GuiView.cpp:3585
 msgid "Rename document?"
 msgstr "שינוי שם למסמך?"
 
-#: src/frontends/qt/GuiView.cpp:3548
+#: src/frontends/qt/GuiView.cpp:3585
 msgid "Copy document?"
 msgstr "להעתיק את המסמך?"
 
-#: src/frontends/qt/GuiView.cpp:3550
+#: src/frontends/qt/GuiView.cpp:3587
 msgid "&Copy"
 msgstr "העתק"
 
-#: src/frontends/qt/GuiView.cpp:3610
+#: src/frontends/qt/GuiView.cpp:3647
 msgid "Choose a filename to export the document as"
 msgstr "בחר שם קובץ עבור ייצוא המסמך"
 
-#: src/frontends/qt/GuiView.cpp:3614
+#: src/frontends/qt/GuiView.cpp:3651
 msgid "Guess from extension (*.*)"
 msgstr "נחש לפי סיומת (*.*)"
 
-#: src/frontends/qt/GuiView.cpp:3710
+#: src/frontends/qt/GuiView.cpp:3747
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -41009,15 +41014,15 @@ msgstr ""
 "\n"
 "האם אתה רוצה לשנות את שמו ולנסות שוב?"
 
-#: src/frontends/qt/GuiView.cpp:3713
+#: src/frontends/qt/GuiView.cpp:3750
 msgid "Rename and save?"
 msgstr "לשנות שם ולשמור?"
 
-#: src/frontends/qt/GuiView.cpp:3714
+#: src/frontends/qt/GuiView.cpp:3751
 msgid "&Retry"
 msgstr "נסה שוב"
 
-#: src/frontends/qt/GuiView.cpp:3759
+#: src/frontends/qt/GuiView.cpp:3796
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -41037,23 +41042,23 @@ msgstr ""
 "להסרת שאלה זו, הגדר את העדפותיך ב:\n"
 "כלים->העדפות->מראה ומרגש->ממשק משתמש\n"
 
-#: src/frontends/qt/GuiView.cpp:3768
+#: src/frontends/qt/GuiView.cpp:3805
 msgid "Close or hide document?"
 msgstr "סוגר או הסתר את המסמך?"
 
-#: src/frontends/qt/GuiView.cpp:3769
+#: src/frontends/qt/GuiView.cpp:3806
 msgid "&Hide"
 msgstr "הסתר"
 
-#: src/frontends/qt/GuiView.cpp:3867
+#: src/frontends/qt/GuiView.cpp:3904
 msgid "Close document"
 msgstr "סגירת מסמך"
 
-#: src/frontends/qt/GuiView.cpp:3868
+#: src/frontends/qt/GuiView.cpp:3905
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr "לא ניתן לסגור את המסמך היות שהוא מעובד כרגע על ידי ⁦LyX⁩."
 
-#: src/frontends/qt/GuiView.cpp:4002 src/frontends/qt/GuiView.cpp:4134
+#: src/frontends/qt/GuiView.cpp:4039 src/frontends/qt/GuiView.cpp:4171
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -41064,16 +41069,16 @@ msgstr ""
 "\n"
 "האם לשמור את המסמך?"
 
-#: src/frontends/qt/GuiView.cpp:4005 src/frontends/qt/GuiView.cpp:4137
+#: src/frontends/qt/GuiView.cpp:4042 src/frontends/qt/GuiView.cpp:4174
 msgid "Save new document?"
 msgstr "לשמור את המסמך החדש?"
 
-#: src/frontends/qt/GuiView.cpp:4006 src/frontends/qt/GuiView.cpp:4020
-#: src/frontends/qt/GuiView.cpp:4139
+#: src/frontends/qt/GuiView.cpp:4043 src/frontends/qt/GuiView.cpp:4057
+#: src/frontends/qt/GuiView.cpp:4176
 msgid "&Save"
 msgstr "שמור"
 
-#: src/frontends/qt/GuiView.cpp:4011
+#: src/frontends/qt/GuiView.cpp:4048
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -41084,7 +41089,7 @@ msgstr ""
 "\n"
 "האם אתה רוצה לשמור את השינויים במסמך או להתעלם מהם?"
 
-#: src/frontends/qt/GuiView.cpp:4014
+#: src/frontends/qt/GuiView.cpp:4051
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -41095,19 +41100,19 @@ msgstr ""
 "\n"
 "האם לשמור את המסמך או להתעלם ממנו כליל?"
 
-#: src/frontends/qt/GuiView.cpp:4018 src/frontends/qt/GuiView.cpp:4131
+#: src/frontends/qt/GuiView.cpp:4055 src/frontends/qt/GuiView.cpp:4168
 msgid "Save changed document?"
 msgstr "האם לשמור את השינויים במסמך?"
 
-#: src/frontends/qt/GuiView.cpp:4018
+#: src/frontends/qt/GuiView.cpp:4055
 msgid "Save document?"
 msgstr "לשמור מסמך?"
 
-#: src/frontends/qt/GuiView.cpp:4020
+#: src/frontends/qt/GuiView.cpp:4057
 msgid "&Discard"
 msgstr "התעלם"
 
-#: src/frontends/qt/GuiView.cpp:4128
+#: src/frontends/qt/GuiView.cpp:4165
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -41118,7 +41123,7 @@ msgstr ""
 "\n"
 "האם לשמור את המסמך?"
 
-#: src/frontends/qt/GuiView.cpp:4160
+#: src/frontends/qt/GuiView.cpp:4197
 #, c-format
 msgid ""
 "Document \n"
@@ -41130,37 +41135,37 @@ msgstr ""
 "שונה באופן חיצוני. האם ברצונך לטעון אותו מחדש כעת? כל השינויים המקומיים "
 "יאבדו."
 
-#: src/frontends/qt/GuiView.cpp:4163
+#: src/frontends/qt/GuiView.cpp:4200
 msgid "Reload externally changed document?"
 msgstr "האם לטעון מחדש מסמך שעבר שינוי חיצוני?"
 
-#: src/frontends/qt/GuiView.cpp:4208
+#: src/frontends/qt/GuiView.cpp:4245
 msgid "Document could not be checked in."
 msgstr "לא ניתן היה לקלוט את המסמך."
 
-#: src/frontends/qt/GuiView.cpp:4251
+#: src/frontends/qt/GuiView.cpp:4288
 msgid "Error when setting the locking property."
 msgstr "שגיאת בעת הגדרת תכונת הנעילה."
 
-#: src/frontends/qt/GuiView.cpp:4300
+#: src/frontends/qt/GuiView.cpp:4337
 msgid "Directory is not accessible."
 msgstr "לא ניתן לגשת לתיקייה."
 
-#: src/frontends/qt/GuiView.cpp:4377
+#: src/frontends/qt/GuiView.cpp:4414
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "פותח את מסמך הבן ⁦%1$s⁩..."
 
-#: src/frontends/qt/GuiView.cpp:4435
+#: src/frontends/qt/GuiView.cpp:4472
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "אין מאגר עבור הקובץ: ⁦%1$s⁩."
 
-#: src/frontends/qt/GuiView.cpp:4445
+#: src/frontends/qt/GuiView.cpp:4482
 msgid "Inverse Search Failed"
 msgstr "חיפוש הפוך נכשל"
 
-#: src/frontends/qt/GuiView.cpp:4446
+#: src/frontends/qt/GuiView.cpp:4483
 msgid ""
 "Invalid position requested by inverse search.\n"
 "You may need to update the viewed document."
@@ -41168,35 +41173,35 @@ msgstr ""
 "מיקום לא תקין לביצוע חיפוש הפוך.\n"
 "עליך לעדכן את המסמך המוצג."
 
-#: src/frontends/qt/GuiView.cpp:4519
+#: src/frontends/qt/GuiView.cpp:4556
 msgid "Export Error"
 msgstr "שגיאת ייצוא"
 
-#: src/frontends/qt/GuiView.cpp:4520
+#: src/frontends/qt/GuiView.cpp:4557
 msgid "Error cloning the Buffer."
 msgstr "שגיאה בשכפול המאגר."
 
-#: src/frontends/qt/GuiView.cpp:4671 src/frontends/qt/GuiView.cpp:4697
+#: src/frontends/qt/GuiView.cpp:4708 src/frontends/qt/GuiView.cpp:4734
 msgid "Exporting ..."
 msgstr "מייצא..."
 
-#: src/frontends/qt/GuiView.cpp:4719
+#: src/frontends/qt/GuiView.cpp:4756
 msgid "Preparing externally referenced file ..."
 msgstr "מכין קובץ המופנה חיצונית..."
 
-#: src/frontends/qt/GuiView.cpp:4741
+#: src/frontends/qt/GuiView.cpp:4778
 msgid "Previewing ..."
 msgstr "תצוגה־מקדימה..."
 
-#: src/frontends/qt/GuiView.cpp:4803
+#: src/frontends/qt/GuiView.cpp:4840
 msgid "Document not loaded"
 msgstr "המסמך לא נטען"
 
-#: src/frontends/qt/GuiView.cpp:4899
+#: src/frontends/qt/GuiView.cpp:4936
 msgid "Select file to insert"
 msgstr "בחר קובץ להוספה"
 
-#: src/frontends/qt/GuiView.cpp:4930
+#: src/frontends/qt/GuiView.cpp:4967
 #, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
@@ -41204,68 +41209,68 @@ msgid ""
 msgstr ""
 "הגרסה הנוכחית תאבד. האם אתה בטוח שברצונך לחזור לגרסה השמורה של המסמך ⁦%1$s⁩?"
 
-#: src/frontends/qt/GuiView.cpp:4937
+#: src/frontends/qt/GuiView.cpp:4974
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
 "version of the document %1$s?"
 msgstr "כל השינויים יאבדו. אתה בטוח שברצונך לחזור לגרסה השמורה של המסמך ⁦%1$s⁩?"
 
-#: src/frontends/qt/GuiView.cpp:4940
+#: src/frontends/qt/GuiView.cpp:4977
 msgid "Revert to saved document?"
 msgstr "לחזור למסמך השמור?"
 
-#: src/frontends/qt/GuiView.cpp:4957
+#: src/frontends/qt/GuiView.cpp:4994
 msgid "Buffer export reset."
 msgstr "איפוס ייצוא המאגר."
 
-#: src/frontends/qt/GuiView.cpp:4980
+#: src/frontends/qt/GuiView.cpp:5017
 msgid "Saving all documents..."
 msgstr "שומר את כל המסמכים..."
 
-#: src/frontends/qt/GuiView.cpp:4990
+#: src/frontends/qt/GuiView.cpp:5027
 msgid "All documents saved."
 msgstr "כל המסמכים נשמרו."
 
-#: src/frontends/qt/GuiView.cpp:5029
+#: src/frontends/qt/GuiView.cpp:5066
 msgid "Developer mode is now enabled."
 msgstr "מצב מְפַתֵּחַ בפעולה."
 
-#: src/frontends/qt/GuiView.cpp:5031
+#: src/frontends/qt/GuiView.cpp:5068
 msgid "Developer mode is now disabled."
 msgstr "מצב מפתחים מושבת כעת."
 
-#: src/frontends/qt/GuiView.cpp:5063
+#: src/frontends/qt/GuiView.cpp:5100
 msgid "Toolbars unlocked."
 msgstr "נפתחה נעילת סרגלי־הכלים"
 
-#: src/frontends/qt/GuiView.cpp:5065
+#: src/frontends/qt/GuiView.cpp:5102
 msgid "Toolbars locked."
 msgstr "סרגלי־הכלים ננעלו."
 
-#: src/frontends/qt/GuiView.cpp:5077
+#: src/frontends/qt/GuiView.cpp:5114
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr "גודלי הצלמיות שונה ל־⁦%1$dx%2$d⁩."
 
-#: src/frontends/qt/GuiView.cpp:5184
+#: src/frontends/qt/GuiView.cpp:5221
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "⁦%1$s⁩ פקודה לא ידועה!"
 
-#: src/frontends/qt/GuiView.cpp:5293
+#: src/frontends/qt/GuiView.cpp:5330
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "רמת הזום היא כעת ⁦%1$d%⁩ (ערך ברירת מחדל: ⁦%2$d%⁩)"
 
-#: src/frontends/qt/GuiView.cpp:5356
+#: src/frontends/qt/GuiView.cpp:5393
 msgid "Please, preview the document first."
 msgstr "אנא הצג תחילה תצוגה מקדימה של המסמך."
 
-#: src/frontends/qt/GuiView.cpp:5374
+#: src/frontends/qt/GuiView.cpp:5411
 msgid "Couldn't proceed."
 msgstr "לא ניתן להמשיך."
 
-#: src/frontends/qt/GuiView.cpp:5754
+#: src/frontends/qt/GuiView.cpp:5791
 msgid "Disable Shell Escape"
 msgstr "בטל בריחת מעטפת ⁦(Shell Escape)⁩"
 
@@ -41353,269 +41358,269 @@ msgstr "הכנס תווים לסינון רשימת התַסְדִירים."
 msgid "%1$s (unknown)"
 msgstr "⁨%1$s⁩ (לא ידוע)"
 
-#: src/frontends/qt/Menus.cpp:767
+#: src/frontends/qt/Menus.cpp:773
 msgid "More...|M"
 msgstr "עוד..."
 
-#: src/frontends/qt/Menus.cpp:905
+#: src/frontends/qt/Menus.cpp:911
 msgid "No Group"
 msgstr "ללא קבוצה"
 
-#: src/frontends/qt/Menus.cpp:935 src/frontends/qt/Menus.cpp:936
+#: src/frontends/qt/Menus.cpp:941 src/frontends/qt/Menus.cpp:942
 msgid "More Spelling Suggestions"
 msgstr "הצעות איות נוספות"
 
-#: src/frontends/qt/Menus.cpp:960
+#: src/frontends/qt/Menus.cpp:966
 msgid "Add to Personal Dictionary|r"
 msgstr "הוסף למילון האישי|א"
 
-#: src/frontends/qt/Menus.cpp:962
+#: src/frontends/qt/Menus.cpp:968
 msgid "Ignore this Occurrence|o"
 msgstr "התעלם ממופע זה|ת"
 
 # איך מתרגמים session?
-#: src/frontends/qt/Menus.cpp:964
+#: src/frontends/qt/Menus.cpp:970
 msgid "Ignore All for this Session|t"
 msgstr "התעלם מהכול עד להפעלה מחדש|ע"
 
-#: src/frontends/qt/Menus.cpp:966
+#: src/frontends/qt/Menus.cpp:972
 msgid "Ignore All in this Document|u"
 msgstr "התעלם מהכול במסמך זה|מ"
 
-#: src/frontends/qt/Menus.cpp:974
+#: src/frontends/qt/Menus.cpp:980
 msgid "Remove from personal dictionary|r"
 msgstr "הסר מהמילון האישי"
 
-#: src/frontends/qt/Menus.cpp:981
+#: src/frontends/qt/Menus.cpp:987
 msgid "Remove from document dictionary|r"
 msgstr "הסר ממילון המסמך|ה"
 
-#: src/frontends/qt/Menus.cpp:1011
+#: src/frontends/qt/Menus.cpp:1017
 msgid "Switch Language...|w"
 msgstr "החלף שפה...|ש"
 
-#: src/frontends/qt/Menus.cpp:1025
+#: src/frontends/qt/Menus.cpp:1031
 msgid "Language|L"
 msgstr "שפה"
 
-#: src/frontends/qt/Menus.cpp:1027
+#: src/frontends/qt/Menus.cpp:1033
 msgid "More Languages ...|M"
 msgstr "שפות נוספות..."
 
-#: src/frontends/qt/Menus.cpp:1097 src/frontends/qt/Menus.cpp:1098
+#: src/frontends/qt/Menus.cpp:1103 src/frontends/qt/Menus.cpp:1104
 msgid "Hidden|H"
 msgstr "מוסתר"
 
-#: src/frontends/qt/Menus.cpp:1102
+#: src/frontends/qt/Menus.cpp:1108
 msgid "(No Documents Open)"
 msgstr "(אין מסמכים פתוחים)"
 
-#: src/frontends/qt/Menus.cpp:1168
+#: src/frontends/qt/Menus.cpp:1174
 msgid "(No Bookmarks Saved Yet)"
 msgstr "(אין סימניות שמורות)"
 
-#: src/frontends/qt/Menus.cpp:1208
+#: src/frontends/qt/Menus.cpp:1214
 msgid "View (Other Formats)|F"
 msgstr "הצג (פורמטים אחרים)"
 
-#: src/frontends/qt/Menus.cpp:1209
+#: src/frontends/qt/Menus.cpp:1215
 msgid "Update (Other Formats)|p"
 msgstr "עדכן (פורמטים אחרים)"
 
-#: src/frontends/qt/Menus.cpp:1239
+#: src/frontends/qt/Menus.cpp:1245
 #, c-format
 msgid "View [%1$s]|V"
 msgstr "הצג [⁨%1$s⁩]|צ"
 
-#: src/frontends/qt/Menus.cpp:1240
+#: src/frontends/qt/Menus.cpp:1246
 #, c-format
 msgid "Update [%1$s]|U"
 msgstr "עדכן [⁨%1$s⁩]|ע"
 
-#: src/frontends/qt/Menus.cpp:1356
+#: src/frontends/qt/Menus.cpp:1362
 msgid "(No Custom Insets Defined)"
 msgstr "(לא הוגדרו הבלעות מותאמות אישית)"
 
-#: src/frontends/qt/Menus.cpp:1443
+#: src/frontends/qt/Menus.cpp:1449
 msgid "(No Document Open)"
 msgstr "(אין מסמך פתוח)"
 
-#: src/frontends/qt/Menus.cpp:1452
+#: src/frontends/qt/Menus.cpp:1458
 msgid "Master Document"
 msgstr "מסמך ראשי"
 
-#: src/frontends/qt/Menus.cpp:1475
+#: src/frontends/qt/Menus.cpp:1481
 msgid "Other Lists"
 msgstr "רשימות אחרות"
 
-#: src/frontends/qt/Menus.cpp:1489
+#: src/frontends/qt/Menus.cpp:1495
 msgid "(Empty Table of Contents)"
 msgstr "(תוכן עניינים ריק)"
 
-#: src/frontends/qt/Menus.cpp:1498
+#: src/frontends/qt/Menus.cpp:1504
 msgid "Open Outliner..."
 msgstr "פתח מתאר..."
 
-#: src/frontends/qt/Menus.cpp:1533
+#: src/frontends/qt/Menus.cpp:1539
 msgid "[[Toolbar]]On|O"
 msgstr "פעיל|פ"
 
-#: src/frontends/qt/Menus.cpp:1535
+#: src/frontends/qt/Menus.cpp:1541
 msgid "[[Toolbar]]Off|f"
 msgstr "כבוי|כ"
 
-#: src/frontends/qt/Menus.cpp:1537
+#: src/frontends/qt/Menus.cpp:1543
 msgid "[[Toolbar]]Automatic|A"
 msgstr "אוטומטי|א"
 
-#: src/frontends/qt/Menus.cpp:1549
+#: src/frontends/qt/Menus.cpp:1555
 msgid "Other Toolbars"
 msgstr "סרגלי־כלים אחרים"
 
-#: src/frontends/qt/Menus.cpp:1612
+#: src/frontends/qt/Menus.cpp:1618
 msgid "Master Documents"
 msgstr "מסמכים ראשיים"
 
-#: src/frontends/qt/Menus.cpp:1628
+#: src/frontends/qt/Menus.cpp:1634
 msgid "Index List|I"
 msgstr "רשימת אינדקסים"
 
-#: src/frontends/qt/Menus.cpp:1633
+#: src/frontends/qt/Menus.cpp:1639
 msgid "Index Entry|d"
 msgstr "ערך באינדקס"
 
-#: src/frontends/qt/Menus.cpp:1648
+#: src/frontends/qt/Menus.cpp:1654
 #, c-format
 msgid "Index: %1$s"
 msgstr "אינדקס: ⁨%1$s⁩"
 
-#: src/frontends/qt/Menus.cpp:1653 src/frontends/qt/Menus.cpp:1682
+#: src/frontends/qt/Menus.cpp:1659 src/frontends/qt/Menus.cpp:1688
 #, c-format
 msgid "Index Entry (%1$s)"
 msgstr "ערך באינדקס (⁨%1$s⁩)"
 
-#: src/frontends/qt/Menus.cpp:1699
+#: src/frontends/qt/Menus.cpp:1705
 msgid "No Citation in Scope!"
 msgstr "אין מובאה בטווח!"
 
-#: src/frontends/qt/Menus.cpp:1713 src/insets/InsetCitation.cpp:324
+#: src/frontends/qt/Menus.cpp:1719 src/insets/InsetCitation.cpp:324
 #: src/insets/InsetCitation.cpp:462
 msgid "No citations selected!"
 msgstr "לא נבחרו מובאות"
 
-#: src/frontends/qt/Menus.cpp:1765
+#: src/frontends/qt/Menus.cpp:1771
 msgid "All authors|h"
 msgstr "כל המחברים"
 
-#: src/frontends/qt/Menus.cpp:1796
+#: src/frontends/qt/Menus.cpp:1802
 msgid "Force upper case|u"
 msgstr "כפה אותיות רישיות|כ"
 
-#: src/frontends/qt/Menus.cpp:1810
+#: src/frontends/qt/Menus.cpp:1816
 msgid "No Text Field in Scope!"
 msgstr "אין שדה טקסט בטווח!"
 
-#: src/frontends/qt/Menus.cpp:1829
+#: src/frontends/qt/Menus.cpp:1835
 msgid "Custom..."
 msgstr "מותאם־אישית..."
 
-#: src/frontends/qt/Menus.cpp:1905
+#: src/frontends/qt/Menus.cpp:1911
 #, c-format
 msgid "Caption (%1$s)"
 msgstr "כותרת  (⁨%1$s⁩)"
 
-#: src/frontends/qt/Menus.cpp:1925
+#: src/frontends/qt/Menus.cpp:1931
 msgid "Reset to Default (%1$d%)|R"
 msgstr "אתחול לברירת־מחדל ⁦(%1$d%)⁩"
 
-#: src/frontends/qt/Menus.cpp:1928
+#: src/frontends/qt/Menus.cpp:1934
 msgid "Zoom In|I"
 msgstr "הגדל תצוגה|ה"
 
-#: src/frontends/qt/Menus.cpp:1930
+#: src/frontends/qt/Menus.cpp:1936
 msgid "Zoom Out|O"
 msgstr "הקטן תצוגה|ק"
 
-#: src/frontends/qt/Menus.cpp:1972
+#: src/frontends/qt/Menus.cpp:1978
 msgid "No Quote in Scope!"
 msgstr "אין מרכאה בטווח!"
 
-#: src/frontends/qt/Menus.cpp:2004 src/frontends/qt/Menus.cpp:2008
-#: src/frontends/qt/Menus.cpp:2012 src/frontends/qt/Menus.cpp:2016
+#: src/frontends/qt/Menus.cpp:2010 src/frontends/qt/Menus.cpp:2014
+#: src/frontends/qt/Menus.cpp:2018 src/frontends/qt/Menus.cpp:2022
 #, c-format
 msgid "%1$s (dynamic)"
 msgstr "⁨%1$s⁩ (דינמיות)"
 
-#: src/frontends/qt/Menus.cpp:2050
+#: src/frontends/qt/Menus.cpp:2056
 #, c-format
 msgid "Use dynamic quotes (%1$s)|d"
 msgstr "השתמש במירכאות דינמיות (⁨%1$s⁩)"
 
-#: src/frontends/qt/Menus.cpp:2056
+#: src/frontends/qt/Menus.cpp:2062
 msgid "dynamic[[Quotes]]"
 msgstr "דינמיות"
 
-#: src/frontends/qt/Menus.cpp:2056 src/frontends/qt/Menus.cpp:2066
+#: src/frontends/qt/Menus.cpp:2062 src/frontends/qt/Menus.cpp:2072
 msgid "static[[Quotes]]"
 msgstr "סטטיות"
 
-#: src/frontends/qt/Menus.cpp:2058
+#: src/frontends/qt/Menus.cpp:2064
 #, c-format
 msgid "Reset to document default (%1$s, %2$s)|o"
 msgstr "אתחל לברירת־המחדל של המסמך (⁨%1$s⁩, ⁨%2$s⁩)"
 
-#: src/frontends/qt/Menus.cpp:2065
+#: src/frontends/qt/Menus.cpp:2071
 #, c-format
 msgid "Reset to language default (%1$s, %2$s)|l"
 msgstr "אתחל לברירת־המחדל של השפה (⁨%1$s⁩, ⁨%2$s⁩)"
 
-#: src/frontends/qt/Menus.cpp:2067
+#: src/frontends/qt/Menus.cpp:2073
 #, c-format
 msgid "Reset to language default (%1$s)|l"
 msgstr "אתחל לברירת־המחדל של השפה (⁨%1$s⁩)"
 
-#: src/frontends/qt/Menus.cpp:2075
+#: src/frontends/qt/Menus.cpp:2081
 msgid "Change Style|y"
 msgstr "שנה סגנון|ס"
 
-#: src/frontends/qt/Menus.cpp:2116
+#: src/frontends/qt/Menus.cpp:2122
 #, c-format
 msgid "Insert Separated %1$s Above"
 msgstr "הכנס ⁨%1$s⁩ מופרד מעל"
 
-#: src/frontends/qt/Menus.cpp:2118
+#: src/frontends/qt/Menus.cpp:2124
 #, c-format
 msgid "Separated %1$s Above"
 msgstr "⁨%1$s⁩ מופרד מעל"
 
-#: src/frontends/qt/Menus.cpp:2124 src/frontends/qt/Menus.cpp:2137
-#: src/frontends/qt/Menus.cpp:2154
+#: src/frontends/qt/Menus.cpp:2130 src/frontends/qt/Menus.cpp:2143
+#: src/frontends/qt/Menus.cpp:2160
 #, c-format
 msgid "Insert Separated %1$s Below"
 msgstr "הכנס ⁨%1$s⁩ מופרד מתחת"
 
-#: src/frontends/qt/Menus.cpp:2126 src/frontends/qt/Menus.cpp:2139
-#: src/frontends/qt/Menus.cpp:2160
+#: src/frontends/qt/Menus.cpp:2132 src/frontends/qt/Menus.cpp:2145
+#: src/frontends/qt/Menus.cpp:2166
 #, c-format
 msgid "Separated %1$s Below"
 msgstr "⁨%1$s⁩ מופרד מתחת"
 
-#: src/frontends/qt/Menus.cpp:2152
+#: src/frontends/qt/Menus.cpp:2158
 #, c-format
 msgid "Insert Separated Outer %1$s Below"
 msgstr "הכנס ⁨%1$s⁩ חיצוני מופרד מתחת"
 
-#: src/frontends/qt/Menus.cpp:2158
+#: src/frontends/qt/Menus.cpp:2164
 #, c-format
 msgid "Separated Outer %1$s Below"
 msgstr "⁨%1$s⁩ חיצוני מופרד מתחת"
 
-#: src/frontends/qt/Menus.cpp:2476
+#: src/frontends/qt/Menus.cpp:2499
 #, c-format
 msgid "Export [%1$s]|E"
 msgstr "יצוא [⁨%1$s⁩]"
 
-#: src/frontends/qt/Menus.cpp:2827
+#: src/frontends/qt/Menus.cpp:2850
 msgid "No Action Defined!"
 msgstr "לא הוגדרה פעולה!"
 
@@ -43366,15 +43371,15 @@ msgid ""
 "ignore this."
 msgstr "מידע מעקב שינויים עבור שורה/עמודה בטבלה חלקי. מידע זה יתעלם."
 
-#: src/insets/InsetTabular.cpp:6358
+#: src/insets/InsetTabular.cpp:6386
 msgid "Column movement not supported with multi-columns."
 msgstr "הזזת עמודות אינה נתמכת עם עמודות מרובות."
 
-#: src/insets/InsetTabular.cpp:6376
+#: src/insets/InsetTabular.cpp:6404
 msgid "Row movement not supported with multi-rows."
 msgstr "הזזת שורות אינה נתמכת עם שורות מרובות."
 
-#: src/insets/InsetTabular.cpp:6928
+#: src/insets/InsetTabular.cpp:6956
 msgid "Selection size should match clipboard content."
 msgstr "גודל הבחירה צריכה להיות תואמת לתוכן הלוח."
 
