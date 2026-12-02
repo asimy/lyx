@@ -11,6 +11,7 @@
 #include <config.h>
 
 #include "IconPalette.h"
+#include "GuiApplication.h"
 #include "qt_helpers.h"
 
 #include <QGridLayout>
@@ -141,6 +142,16 @@ void IconPalette::tearOff()
 {
 	blockSignals(true);
 	hide();
+#if QT_VERSION < QT_VERSION_CHECK(6, 12, 2)
+	// On wayland native windows role can not be changed once created. 
+	// Qt < 6.12.2 does not handle Qt::Popup <-> Qt::Tool 
+	// (QTBUG-136110, fixed by qtbase 5ce4fac4bd91).
+       // Workaround for now - we destroy and then shows a new one.
+	// FIXME: drop this (also in hideEvent()) and #include GuiApplication.h
+	// include once we require Qt >= 6.12.2. 
+	if (guiApp->platformName().contains("wayland") && windowHandle())
+		windowHandle()->destroy();
+#endif
 	setWindowFlags(Qt::Tool);
 	tornoff_ = true;
 	tearoffwidget_->setVisible(!tornoff_);
@@ -206,6 +217,11 @@ void IconPalette::hideEvent(QHideEvent * event )
 	QWidget::hideEvent(event);
 	visible(false);
 	if (tornoff_) {
+		// See tearOff()
+#if QT_VERSION < QT_VERSION_CHECK(6, 12, 2)
+		if (guiApp->platformName().contains("wayland") && windowHandle())
+			windowHandle()->destroy();
+#endif
 		setWindowFlags(Qt::Popup);
 		tornoff_ = false;
 		tearoffwidget_->setVisible(!tornoff_);
