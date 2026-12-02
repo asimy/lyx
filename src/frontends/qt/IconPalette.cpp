@@ -11,6 +11,7 @@
 #include <config.h>
 
 #include "IconPalette.h"
+#include "GuiApplication.h"
 #include "qt_helpers.h"
 
 #include <QGridLayout>
@@ -141,6 +142,11 @@ void IconPalette::tearOff()
 {
 	blockSignals(true);
 	hide();
+	// Wayland cannot change the role of a native window (popup <-> toplevel)
+	// and Qt does not handle Qt::Popup <-> Qt::Tool itself (QTBUG-136110),
+	// so destroy it and let show() create a new one.
+	if (guiApp->platformName().contains("wayland") && windowHandle())
+		windowHandle()->destroy();
 	setWindowFlags(Qt::Tool);
 	tornoff_ = true;
 	tearoffwidget_->setVisible(!tornoff_);
@@ -206,6 +212,9 @@ void IconPalette::hideEvent(QHideEvent * event )
 	QWidget::hideEvent(event);
 	visible(false);
 	if (tornoff_) {
+		// See tearOff()
+		if (guiApp->platformName().contains("wayland") && windowHandle())
+			windowHandle()->destroy();
 		setWindowFlags(Qt::Popup);
 		tornoff_ = false;
 		tearoffwidget_->setVisible(!tornoff_);
