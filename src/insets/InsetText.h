@@ -270,13 +270,13 @@ private:
 	void closeAddToTocForParagraph(pit_type start, pit_type end,
 	                               TocBackend & backend) const;
 	///
-	bool drawFrame_;
+	bool drawFrame_ = false;
 	/// true if the inset contains change
-	mutable bool is_changed_;
+	mutable bool is_changed_ = false;
 	///
-	bool intitle_context_;
+	bool intitle_context_ = false;
 	///
-	ColorCode frame_color_;
+	ColorCode frame_color_ = Color_insetframe;
 	///
 	Text text_;
 };
