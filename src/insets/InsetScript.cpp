@@ -80,7 +80,6 @@ ScriptTranslatorLoc const & scripttranslator_loc()
 
 
 InsetScriptParams::InsetScriptParams()
-	: type(Subscript)
 {}
 
 

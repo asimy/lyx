@@ -34,7 +34,7 @@ public:
 	///
 	int shift(FontInfo const & font) const;
 	///
-	Type type;
+	Type type = Subscript;
 };
 
 
