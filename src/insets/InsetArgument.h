@@ -114,29 +114,29 @@ private:
 	///
 	docstring tooltip_;
 	///
-	FontInfo font_;
+	FontInfo font_ = inherit_font;
 	///
-	FontInfo labelfont_;
+	FontInfo labelfont_ = inherit_font;
 	///
 	std::string decoration_;
 	/// Are we in a pass-thru context?
-	bool pass_thru_context_;
+	bool pass_thru_context_ = false;
 	/// Is the argument itself have an explicitly pass-thru?
 	bool pass_thru_local_;
 	/// Effective pass-thru setting (inherited or local)
-	bool pass_thru_;
+	bool pass_thru_ = false;
 	///
-	bool inherit_font_;
+	bool inherit_font_ = true;
 	///
-	bool is_inherited_;
+	bool is_inherited_ = false;
 	///
-	bool free_spacing_;
+	bool free_spacing_ = false;
 	///
 	docstring escape_chars_;
 	///
 	docstring pass_thru_chars_;
 	/// Does this argument provide content for the TOC?
-	bool is_toc_caption_;
+	bool is_toc_caption_ = false;
 	/// The type of Toc this is the caption of, empty otherwise.
 	std::string caption_of_toc_;
 	/// Specific line break macro

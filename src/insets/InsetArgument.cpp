@@ -42,11 +42,7 @@ namespace lyx {
 using support::Lexer;
 
 InsetArgument::InsetArgument(Buffer * buf, string const & name)
-    : InsetCollapsible(buf), name_(name), labelstring_(docstring()),
-      font_(inherit_font), labelfont_(inherit_font), decoration_(string()),
-      pass_thru_context_(false), pass_thru_local_(false), pass_thru_(false),
-      inherit_font_(true), is_inherited_(false), free_spacing_(false), escape_chars_(docstring()),
-      pass_thru_chars_(docstring()), is_toc_caption_(false), newline_cmd_(string())
+    : InsetCollapsible(buf), name_(name)
 {}
 
 
