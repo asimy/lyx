@@ -3464,13 +3464,9 @@ void mathDispatch(Cursor & cur, FuncRequest const & cmd)
 	bool valid = true;
 
 	if (sel.empty()) {
-#ifdef ENABLE_ASSERTIONS
 		const pos_type old_pos = cur.pos();
-#endif
 		cur.insert(new InsetMathHull(cur.buffer(), hullSimple));
-#ifdef ENABLE_ASSERTIONS
 		LATTEST(old_pos == cur.pos());
-#endif
 		cur.nextInset()->edit(cur, true);
 		if (cmd.action() != LFUN_MATH_MODE)
 			// LFUN_MATH_MODE has a different meaning in math mode
