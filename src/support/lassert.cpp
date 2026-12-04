@@ -43,11 +43,13 @@ void doAssertWithCallstack(bool value)
 {
 	if (!value) {
 		printCallStack();
+#ifdef ENABLE_ASSERTIONS
 		// FIXME: by default we exit here but we could also inform the
 		// user about the assertion and do the emergency cleanup
 		// without exiting.
 		// FIXME: do we have a list of exit codes defined somewhere?
 		lyx::lyx_exit(1);
+#endif
 	}
 }
 
@@ -63,10 +65,12 @@ void doAssert(char const * expr, char const * file, long line)
 void doAssertStatic(char const * expr, char const * file, long line)
 {
 	cerr << "ASSERTION " << expr << " VIOLATED IN " << file << ":" << line << endl;
+#ifdef ENABLE_ASSERTIONS
 	// FIXME: by default we exit here but we could also inform the user
 	// about the assertion and do the emergency cleanup without exiting.
 	// FIXME: do we have a list of exit codes defined somewhere?
 	lyx::lyx_exit(1);
+#endif
 }
 
 

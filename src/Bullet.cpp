@@ -523,7 +523,6 @@ docstring const Bullet::bulletLabel(int f, int c)
 
 void Bullet::testInvariant() const
 {
-#ifdef ENABLE_ASSERTIONS
 	LATTEST(font >= MIN);
 	LATTEST(font < FONTMAX);
 	LATTEST(character >= MIN);
@@ -544,7 +543,6 @@ void Bullet::testInvariant() const
 	//        // user_text == 0
 	//        LATTEST(text.empty()); // not usually true
 	//      }
-#endif
 }
 
 
