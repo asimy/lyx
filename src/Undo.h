@@ -17,6 +17,7 @@
 #ifndef UNDO_H
 #define UNDO_H
 
+#include "support/signals.h"
 #include "support/types.h"
 
 namespace lyx {
@@ -97,6 +98,10 @@ public:
 	void splitUndoGroup(CursorData const & cur);
 	/// return true if an undo group is open and contains at least one element
 	bool activeUndoGroup() const;
+
+	/// Emitted when activeUndoGroup() may have changed value. Whoever
+	/// postponed work because we were busy can catch up (see #13303).
+	signal<void()> busyChanged;
 
 	/// The general case: record undo information for an arbitrary range.
 	/**

@@ -38,6 +38,7 @@
 #include "LyXVC.h"
 #include "Text.h"
 #include "TextMetrics.h"
+#include "Undo.h"
 
 #include "support/convert.h"
 #include "support/debug.h"
@@ -250,6 +251,9 @@ void GuiWorkArea::setBuffer(Buffer & buffer)
 	d->buffer_view_ = new BufferView(buffer);
 	setInputMethod();
 	buffer.workAreaManager().add(this);
+	d->busy_connection_ = buffer.undo().busyChanged.connect([this](){
+			flushPendingUpdate();
+		});
 
 	// HACK: Prevents an additional redraw when the scrollbar pops up
 	// which regularly happens on documents with more than one page.
@@ -372,6 +376,17 @@ void GuiWorkArea::toggleCaret()
 		d->hideCaret();
 	else
 		d->showCaret();
+}
+
+
+void GuiWorkArea::flushPendingUpdate()
+{
+	if (!d->pending_update_ || view().busy() || d->buffer_view_->busy())
+		return;
+	d->pending_update_ = false;
+	// The screen may have scrolled in the meantime, so do not try to
+	// be clever with the region of the event we ignored.
+	viewport()->update();
 }
 
 
@@ -1378,8 +1393,14 @@ void GuiWorkArea::paintEvent(QPaintEvent * ev)
 		// except when our drawing strategy is "backingstore" (macOS,
 		// Wayland, or set in prefs).
 		d->updateScreen(ev->rect());
-		// Ignore this paint event, but request a new one for later.
-		viewport()->update(ev->rect());
+		// Ignore this paint event, but remember that a repaint is
+		// owed. Requesting it right away would busy-loop for as long
+		// as we stay busy: a modal dialog opened from within a
+		// dispatch runs a nested event loop, which would turn each
+		// ignored paint event into the next one (see #13303). The
+		// event is replayed in flushPendingUpdate() when the busy
+		// state ends.
+		d->pending_update_ = true;
 		ev->accept();
 		return;
 	}
@@ -1412,6 +1433,9 @@ void GuiWorkArea::paintEvent(QPaintEvent * ev)
 			d->drawPreeditCaret(pain);
 	}
 	d->updateScreen(ev->rect());
+
+	// We just painted, so any repaint we owed has been honoured.
+	d->pending_update_ = false;
 
 	ev->accept();
 }

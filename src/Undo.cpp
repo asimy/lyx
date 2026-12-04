@@ -612,6 +612,7 @@ void Undo::endUndoGroup()
 		d->group_cur_before_ = CursorData();
 		LYXERR(Debug::UNDO, "------- End of group " << d->group_id_
 		       << " of buffer " << &d->buffer_);
+		busyChanged();
 	}
 }
 

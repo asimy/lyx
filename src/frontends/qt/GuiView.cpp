@@ -2082,6 +2082,11 @@ void GuiView::setBusy(bool busy)
 	}
 	QApplication::restoreOverrideCursor();
 	updateLayoutList();
+	// Honour any paint event that had to be ignored while we were busy
+	// (see #13303).
+	for (int i = 0; i != d.tabWorkAreaCount(); ++i)
+		if (GuiWorkArea * wa = d.tabWorkArea(i)->currentWorkArea())
+			wa->flushPendingUpdate();
 }
 
 
