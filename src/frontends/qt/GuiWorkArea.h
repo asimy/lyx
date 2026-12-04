@@ -70,6 +70,8 @@ public:
 	void resizeBufferView();
 	///
 	void scheduleRedraw(bool update_metrics) override;
+	/// Replay a paint event that had to be ignored because we were busy
+	void flushPendingUpdate();
 
 	/// return true if the key is part of a shortcut
 	bool queryKeySym(KeySymbol const & key, KeyModifier mod) const;

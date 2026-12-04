@@ -16,6 +16,7 @@
 
 #include "support/FileName.h"
 #include "support/Timeout.h"
+#include "support/signals.h"
 
 #include <QMouseEvent>
 #include <QTimer>
@@ -135,6 +136,12 @@ struct GuiWorkArea::Private
 
 	///
 	bool need_resize_ = false;
+
+	/// A paint event was ignored because we were busy; it has to be
+	/// replayed once we are not busy any more (see #13303).
+	bool pending_update_ = false;
+	/// Connection to Undo::busyChanged of the current buffer.
+	scoped_connection busy_connection_;
 
 	/// an instance of GuiInputMethod class
 	GuiInputMethod * im_ = nullptr;
