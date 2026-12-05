@@ -45,17 +45,19 @@ InsetLayout Flex:Transcript
 	EndFont
 	Requires           transcript
 	LangPreamble
-     \providecommand{\transcriptname}{_(Transcript)}
-     \providecommand{\transcriptsname}{_(Transcripts)}
-     \providecommand{\transcriptlinename}{_(l.[[line]])}
-     \providecommand{\transcriptlinesname}{_(ll.[[lines]])}
-    EndLangPreamble
-    BabelPreamble
-     \addto\captions$$lang{\renewcommand{\transcriptname}{_(Transcript)}}
-     \addto\captions$$lang{\renewcommand{\transcriptsname}{_(Transcripts)}}
-     \addto\captions$$lang{\renewcommand{\transcriptlinename}{_(l.[[line]])}}
-     \addto\captions$$lang{\renewcommand{\transcriptlinesname}{_(ll.[[lines]])}}
-    EndBabelPreamble
+	  \providecommand{\transcriptname}{_(Transcript)}
+	  \providecommand{\transcriptsname}{_(Transcripts)}
+	  \providecommand{\transcriptlinename}{_(l.[[line]])}
+	  \providecommand{\transcriptlinesname}{_(ll.[[lines]])}
+	  \providecommand{\listtranscriptname}{_(List of Transcripts)}
+	EndLangPreamble
+	BabelPreamble
+	  \addto\captions$$lang{\renewcommand{\transcriptname}{_(Transcript)}}
+	  \addto\captions$$lang{\renewcommand{\transcriptsname}{_(Transcripts)}}
+	  \addto\captions$$lang{\renewcommand{\transcriptlinename}{_(l.[[line]])}}
+	  \addto\captions$$lang{\renewcommand{\transcriptlinesname}{_(ll.[[lines]])}}
+	  \addto\captions$$lang{\renewcommand{\listtranscriptname}{_(List of Transcripts)}}
+	EndBabelPreamble
 End
 
 
@@ -147,12 +149,12 @@ InsetLayout Flex:Down
 End
 
 InsetLayout Flex:Mark_Line
-    CopyStyle             Flex:End_Overlap_1
+	CopyStyle             Flex:End_Overlap_1
 	LatexName             Mark
 	LabelString           "[Line Marked]"
 End
 
-InsetLayout Flex:Transkript_Translation
+InsetLayout Flex:Transcript_Translation
 	LyXType               custom
 	Decoration            conglomerate
 	LatexType             command
@@ -163,8 +165,8 @@ InsetLayout Flex:Transkript_Translation
 	ForceLocalFontSwitch  true
 	NewlineCmd            \*
 	Font
-	  Family           Typewriter
-	  Size             Small
+	  Family           	Typewriter
+	  Size             	Small
 	  Shape		       Italic
 	EndFont
 	AllowedInInsets
@@ -212,10 +214,10 @@ End
 
 # We are only interested in the list
 Float
-   Type             transcript
-   ListName         "List of Transcripts"
-   IsPredefined     true
-   UsesFloatPkg     false
-   ListCommand      listoftranscripts
-   Requires         transcript
+	Type             transcript
+	ListName         "List of Transcripts"
+	IsPredefined     true
+	UsesFloatPkg     false
+	ListCommand      listoftranscripts
+	Requires         transcript
 End
