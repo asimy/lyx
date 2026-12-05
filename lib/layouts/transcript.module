@@ -82,7 +82,7 @@ InsetLayout Flex:Turn
 End
 
 InsetLayout Flex:Overlap_1
-    CopyStyle             Flex:Turn
+	CopyStyle             Flex:Turn
 	LatexName             OL
 	LabelString           "Overlap 1"
 	ParbreakIsNewline     true
@@ -94,13 +94,13 @@ InsetLayout Flex:Overlap_1
 End
 
 InsetLayout Flex:Overlap_2
-    CopyStyle             Flex:Overlap_1
+	CopyStyle             Flex:Overlap_1
 	LatexName             OL*
 	LabelString           "Overlap 2"
 End
 
 InsetLayout Flex:Start_Overlap_1
-    CopyStyle             Flex:Overlap_1
+	CopyStyle             Flex:Overlap_1
 	Decoration            classic
 	LatexType             SimpleCommand
 	LatexName             OLS
@@ -108,7 +108,7 @@ InsetLayout Flex:Start_Overlap_1
 End
 
 InsetLayout Flex:Start_Overlap_2
-    CopyStyle             Flex:Overlap_1
+	CopyStyle             Flex:Overlap_1
 	Decoration            classic
 	LatexType             SimpleCommand
 	LatexName             OLS*
@@ -131,21 +131,21 @@ InsetLayout Flex:End_Overlap_1
 End
 
 InsetLayout Flex:End_Overlap_2
-    CopyStyle             Flex:End_Overlap_1
+	CopyStyle             Flex:End_Overlap_1
 	LatexName             OLE*
 	LabelString           "End Overlap 2"
 End
 
 InsetLayout Flex:Up
-    CopyStyle             Flex:End_Overlap_1
+	CopyStyle             Flex:End_Overlap_1
 	LatexName             Up
-	LabelString           "↑"
+	LabelString           "Up[[Replace with Unicode up arrow]]"
 End
 
 InsetLayout Flex:Down
-    CopyStyle             Flex:End_Overlap_1
-	LatexName             Up
-	LabelString           "↓"
+	CopyStyle             Flex:End_Overlap_1
+	LatexName             Dn
+	LabelString           "Down[[Replace with Unicode down arrow]]"
 End
 
 InsetLayout Flex:Mark_Line
