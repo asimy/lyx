@@ -3175,6 +3175,7 @@ dist_layouts_DATA =\
 	layouts/theorems-std.module \
 	layouts/theorems-without-preamble.inc \
 	layouts/todonotes.module \
+	layouts/transcript.module \
 	layouts/treport.layout \
 	layouts/tufte-book.layout \
 	layouts/tufte-handout.layout \
