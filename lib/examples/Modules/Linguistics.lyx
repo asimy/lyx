@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 661
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -34,13 +34,13 @@
 \use_default_options false
 \begin_modules
 linguistics
+transcript
 \end_modules
 \maintain_unincluded_children no
 \begin_local_layout
 Counter examplei
 	PrettyFormat         "Example|Examples ##"
 End
-
 Counter subexamplei
 	PrettyFormat         "Example|Examples ##"
 End
@@ -84,6 +84,7 @@ End
 \pdf_pdfusetitle true
 \papersize default
 \use_geometry false
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -116,12 +117,13 @@ End
 \table_alt_row_colors_start 1
 \index Index
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \secnumdepth 3
 \tocdepth 3
 \paragraph_separation indent
 \paragraph_indentation default
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style english
@@ -189,7 +191,12 @@ This paper describes some features that \SpecialChar LyX
  semantic markup,
  structure trees,
  Discourse Representation Structures,
- and phonetic symbols (IPA).
+ 
+\change_inserted -712698321 1796551911
+conversation transcripts,
+ 
+\change_unchanged
+and phonetic symbols (IPA).
 \end_layout
 
 \begin_layout Section
@@ -197,8 +204,27 @@ Aims and Prerequisites
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted -712698321 1796551921
 Basically,
- this paper describes the features of the 
+ this paper
+\change_inserted -712698321 1796551923
+This manual
+\change_unchanged
+ describes 
+\change_deleted -712698321 1796551957
+the
+\change_inserted -712698321 1796551957
+some
+\change_unchanged
+ features 
+\change_inserted -712698321 1796552015
+\SpecialChar LyX
+ particularly needed in linguistics.
+ The features are made available in several modules.
+ 
+\change_deleted -712698321 1796552026
+of the 
 \begin_inset Quotes eld
 \end_inset
 
@@ -209,6 +235,8 @@ Linguistics
  module that ships with \SpecialChar LyX
  as of version 1.6.0.
  
+\change_unchanged
+
 \begin_inset Quotes eld
 \end_inset
 
@@ -216,9 +244,62 @@ Modules
 \begin_inset Quotes erd
 \end_inset
 
- are support files (introduced with \SpecialChar LyX
- 1.6.0) that can easily be selected for any document.
- In order to use the Linguistics module,
+ are support files 
+\change_deleted -712698321 1796552033
+(introduced with \SpecialChar LyX
+ 1.6.0) 
+\change_unchanged
+that can easily be selected for any document.
+ 
+\change_inserted -712698321 1796552036
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1796552055
+For the features documented here,
+ two modules are relevant:
+\end_layout
+
+\begin_layout Enumerate
+
+\change_inserted -712698321 1796552095
+The 
+\begin_inset Quotes eld
+\end_inset
+
+Linguistics
+\begin_inset Quotes erd
+\end_inset
+
+ module which provides features mainly used in formal linguistics
+\end_layout
+
+\begin_layout Enumerate
+
+\change_inserted -712698321 1796552137
+The 
+\begin_inset Quotes eld
+\end_inset
+
+Transcript
+\begin_inset Quotes erd
+\end_inset
+
+ module which provides support for conversation transcripts (used in interactional linguistics and conversation analysis).
+\end_layout
+
+\begin_layout Standard
+In order to use the 
+\change_deleted -712698321 1796552160
+Linguistics 
+\change_unchanged
+module
+\change_inserted -712698321 1796552165
+s
+\change_unchanged
+,
  go to 
 \family sans
 Document\SpecialChar menuseparator
@@ -234,16 +315,39 @@ Linguistics
 \begin_inset Quotes erd
 \end_inset
 
- from the list of available modules,
+ 
+\change_inserted -712698321 1796552180
+and\SpecialChar breakableslash
+or 
+\begin_inset Quotes eld
+\end_inset
+
+Transcript
+\begin_inset Quotes erd
+\end_inset
+
+ 
+\change_unchanged
+from the list of available modules,
  and hit the 
 \family sans
 Add
 \family default
- button to select it for your document (as already done for this document).
+ button to select 
+\change_deleted -712698321 1796552189
+it
+\change_inserted -712698321 1796552192
+the module(s)
+\change_unchanged
+ for your document (as already done for this document).
 \end_layout
 
 \begin_layout Standard
-You should be able to use the module with any document class (please inform me,
+You should be able to use the module
+\change_inserted -712698321 1796552221
+s
+\change_unchanged
+ with any document class (please inform me,
  if not).
  However,
  in order to use all the features,
@@ -447,6 +551,44 @@ arg   "pict2e"
 \end_inset
 
 .
+\change_inserted -712698321 1796552233
+
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\change_inserted -712698321 1796552413
+
+\emph on
+transcript.sty
+\emph default
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "transcript"
+literal "false"
+
+\end_inset
+
+:
+ Needed by the Transcript module for conversation transcripts.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted -712698321 1796552278
+Installed on your system:
+ 
+\begin_inset Info
+type  "package"
+arg   "transcript"
+\end_inset
+
+.
+\change_unchanged
+
 \end_layout
 
 \end_deeper
@@ -3596,6 +3738,1457 @@ literal "false"
 \end_layout
 
 \begin_layout Section
+
+\change_inserted -712698321 1796552523
+Conversation Transcripts
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1796552744
+Conversation transcripts can be inserted with the help of the Transcript module.
+ The module provides the main 
+\family sans
+transcript
+\family default
+ environment and some helper commands to be used within in.
+ These can be found in 
+\family sans
+Insert\SpecialChar menuseparator
+Custom Inset
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1796561163
+Here is an example transcript showcasing the main features,
+ following the Jeffersonian transcription conventions 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "jefferson"
+literal "false"
+
+\end_inset
+
+.
+ Please refer to the transcript package manual 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "transcript"
+literal "false"
+
+\end_inset
+
+ for details.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1796552787
+\begin_inset Flex Transcript
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796552821
+\begin_inset Argument 1
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556753
+caption=
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796552831
+{
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+The Argument Clinic
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796552861
+}
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+,
+ postcaption=
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796552865
+{
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+Participants:
+ CUS:
+ The Customer (Michael Palin),
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556016
+
+\backslash
+
+\backslash
+
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+VIB:
+ Mr.
+ Vibrating (John Cleese)
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796552892
+}
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+,
+ linenumbers,
+ widestnumber=10,
+ padzeros,
+ widestactor=VIB,
+ actorsep=:
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559737
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554194
+CUS
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+  look >thisn't an 
+\bar under
+ar
+\bar default
+gument.<=
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556893
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556753
+VIB
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+  =yes it
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+is.
+\bar default
+=
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559755
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554195
+CUS
+\end_layout
+
+\end_inset
+
+  =no it 
+\bar under
+is
+\bar default
+n't >its just contra
+\bar under
+dic
+\bar default
+tion.<=
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796553977
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556754
+VIB
+\end_layout
+
+\end_inset
+
+  =no it 
+\bar under
+is
+\bar default
+n't.
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557214
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554195
+CUS
+\end_layout
+
+\end_inset
+
+  yes it
+\bar under
+=
+\begin_inset Flex Down
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+is
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557171
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556754
+VIB
+\end_layout
+
+\end_inset
+
+  it is 
+\bar under
+NOT.
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557247
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557171
+CUS
+\end_layout
+
+\end_inset
+
+  =it 
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557177
+
+\end_layout
+
+\end_inset
+
+IS
+\bar default
+!
+ (.)
+\begin_inset Newline newline
+\end_inset
+
+      you just contra
+\bar under
+dic
+\bar default
+ted me.=
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559776
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556755
+VIB
+\end_layout
+
+\end_inset
+
+  =>no i 
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557278
+
+\end_layout
+
+\end_inset
+
+did
+\bar default
+n't.<=
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557284
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554196
+CUS
+\end_layout
+
+\end_inset
+
+  =
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557269
+
+\end_layout
+
+\end_inset
+
+
+\bar default
+oh you 
+\bar under
+DID!
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557289
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556755
+VIB
+\end_layout
+
+\end_inset
+
+  no no 
+\bar under
+no
+\bar default
+ no no.=
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557352
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554196
+CUS
+\end_layout
+
+\end_inset
+
+  =you 
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557352
+
+\end_layout
+
+\end_inset
+
+did
+\bar default
+ 
+\begin_inset Flex Overlap 1
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560913
+just 
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557353
+
+\end_layout
+
+\end_inset
+
+THEN!
+\begin_inset space ~
+\end_inset
+
+
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557355
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556756
+VIB
+\end_layout
+
+\end_inset
+
+              
+\begin_inset Flex Overlap 2
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557369
+
+\bar under
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557366
+
+\end_layout
+
+\end_inset
+
+
+\bar default
+no 
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557367
+
+\end_layout
+
+\end_inset
+
+
+\bar default
+no 
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557369
+
+\end_layout
+
+\end_inset
+
+non
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+sense.
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557397
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554196
+CUS
+\end_layout
+
+\end_inset
+
+  (oh) look,
+ this is 
+\bar under
+FU
+\bar default
+tile.=
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796557416
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556756
+VIB
+\end_layout
+
+\end_inset
+
+  =no it 
+\bar under
+is
+\bar default
+n't.
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559814
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554197
+CUS
+\end_layout
+
+\end_inset
+
+  i came here for=a=
+\bar under
+good 
+\bar default
+
+\begin_inset Flex Overlap 1
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560934
+
+\bar under
+AR
+\bar default
+gument!
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559829
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556757
+VIB
+\end_layout
+
+\end_inset
+
+                         
+\begin_inset Flex Overlap 2
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559821
+>no you 
+\bar under
+did
+\bar default
+n't
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+ you came here for an
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796555566
+
+\backslash
+
+\backslash
+*
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559838
+      
+\bar under
+ar
+\bar default
+gument.<=
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559866
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554198
+CUS
+\end_layout
+
+\end_inset
+
+  =>(well) an 
+\bar under
+ar
+\bar default
+gument's not the 
+\bar under
+same
+\bar default
+ thing as contra
+\bar under
+dic
+\bar default
+tion.<=
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559962
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556757
+VIB
+\end_layout
+
+\end_inset
+
+  =(it) 
+\bar under
+can
+\bar default
+ be.
+\begin_inset space ~
+\end_inset
+
+
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560976
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554198
+CUS
+\end_layout
+
+\end_inset
+
+ 
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559963
+
+\end_layout
+
+\end_inset
+
+
+\bar default
+na it 
+\begin_inset Flex Down
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796559963
+
+\end_layout
+
+\end_inset
+
+
+\bar under
+ca
+\bar default
+n't
+\begin_inset Newline newline
+\end_inset
+
+(0.5)
+\begin_inset Newline newline
+\end_inset
+
+      <an 
+\bar under
+ar
+\bar default
+gument is a con
+\bar under
+nec
+\bar default
+ted 
+\bar under
+se
+\bar default
+ries of
+\begin_inset Newline newline
+\end_inset
+
+      
+\bar under
+state
+\bar default
+ments in
+\bar under
+ten
+\bar default
+ded to es
+\bar under
+tab
+\bar default
+lish a 
+\bar under
+de
+\bar default
+finite propo
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560095
+
+\end_layout
+
+\end_inset
+
+sit
+\bar default
+ion>.
+\begin_inset Newline newline
+\end_inset
+
+(2.0)
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560231
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556758
+VIB
+\end_layout
+
+\end_inset
+
+ <no it 
+\bar under
+is
+\bar default
+n't>,
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560359
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554199
+CUS
+\end_layout
+
+\end_inset
+
+  
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560166
+
+\end_layout
+
+\end_inset
+
+
+\bar default
+YES it 
+\bar under
+IS!
+
+\bar default
+ it isn't just contra
+\bar under
+dic
+\bar default
+tion?=
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796561262
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556759
+VIB
+\end_layout
+
+\end_inset
+
+  =look if I 
+\bar under
+ar
+\bar default
+gue with you
+\begin_inset Newline newline
+\end_inset
+
+      i must take up a 
+\bar under
+con
+\bar default
+trary po
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560399
+
+\end_layout
+
+\end_inset
+
+si
+\bar default
+tion.
+\begin_inset Newline newline
+\end_inset
+
+(0.5)
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796561288
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554199
+CUS
+\end_layout
+
+\end_inset
+
+  
+\bar under
+
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560450
+
+\end_layout
+
+\end_inset
+
+
+\bar default
+but it 
+\bar under
+is
+\bar default
+n't just 
+\bar under
+say
+\bar default
+ing 
+\begin_inset Flex Down
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+no it 
+\bar under
+is
+\bar default
+n't,
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560518
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796556759
+VIB
+\end_layout
+
+\end_inset
+
+  yes it 
+\bar under
+IS
+\bar default
+!=
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796561085
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796554200
+CUS
+\end_layout
+
+\end_inset
+
+  =
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560510
+
+\end_layout
+
+\end_inset
+
+no it 
+\bar under
+IS
+\bar default
+N'T!
+\begin_inset Newline newline
+\end_inset
+
+      (1.0)
+\bar under
+
+\begin_inset Newline newline
+\end_inset
+
+
+\bar default
+      
+\bar under
+ar
+\bar default
+gument is an intel
+\bar under
+lec
+\bar default
+tual 
+\bar under
+pro
+\bar default
+cess (.) contra
+\bar under
+dic
+\bar default
+tion is
+\begin_inset Newline newline
+\end_inset
+
+      just the (.) auto
+\bar under
+ma
+\bar default
+tic 
+\bar under
+GAIN
+\bar default
+saying of anything
+\begin_inset Newline newline
+\end_inset
+
+      the 
+\bar under
+o
+\bar default
+ther 
+\bar under
+per
+\bar default
+son 
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560617
+
+\end_layout
+
+\end_inset
+
+
+\bar under
+says
+\bar default
+,=
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796553937
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560781
+VIB
+\end_layout
+
+\end_inset
+
+  =no it 
+\bar under
+is
+\bar default
+n't.
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560683
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560785
+CUS
+\end_layout
+
+\end_inset
+
+  
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\bar under
+yes
+\bar default
+ it IS!=
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560736
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560789
+VIB
+\end_layout
+
+\end_inset
+
+  =
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796555245
+
+\end_layout
+
+\end_inset
+
+
+\bar under
+not
+\bar default
+ at 
+\bar under
+all
+\bar default
+.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560810
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560792
+CUS
+\end_layout
+
+\end_inset
+
+           now 
+\begin_inset Flex Overlap 1
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796561120
+look-
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796561142
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560810
+VIB
+\end_layout
+
+\end_inset
+
+               
+\begin_inset Flex Overlap 2
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560833
+((rings bell))
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796560859
+
+\end_layout
+
+\end_inset
+
+THANK 
+\begin_inset Flex Down
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+you,
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1796562565
+A List of Transcripts can be inserted via 
+\family sans
+Insert\SpecialChar menuseparator
+Lists & TOC
+\family default
+:
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted -712698321 1796562176
+\begin_inset FloatList transcript
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
 Phonetic Symbols (IPA)
 \end_layout
 
@@ -4124,6 +5717,60 @@ https://www.ctan.org/tex-archive/graphics/pgf/contrib/forest
 \end_inset
 
 .
+\change_inserted -712698321 1796555827
+
+\end_layout
+
+\begin_layout Bibliography
+
+\change_inserted -712698321 1796555956
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "jefferson"
+literal "false"
+
+\end_inset
+
+Jefferson,
+ Gail.
+ 2004.
+ 
+\begin_inset Quotes eld
+\end_inset
+
+Glossary of Transcript Symbols with an Introduction.
+\begin_inset Quotes erd
+\end_inset
+
+ 
+\emph on
+Conversation Analysis:
+ Studies from the First Generation
+\emph default
+,
+ ed.
+ by Gene H.
+ Lerner.
+ Amsterdam:
+ Benjamins,
+ 13–31.
+ 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796555918
+https://doi.org/10.1075/pbns.125.02jef
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Bibliography
@@ -4215,6 +5862,38 @@ https://www.ctan.org/tex-archive/fonts/tipa
 \end_inset
 
 .
+\change_inserted -712698321 1796552331
+
+\end_layout
+
+\begin_layout Bibliography
+
+\change_inserted -712698321 1796552339
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "transcript"
+literal "false"
+
+\end_inset
+
+The transcript package:
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted -712698321 1796552386
+https://www.ctan.org/tex-archive/macros/latex/contrib/transcript
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Bibliography

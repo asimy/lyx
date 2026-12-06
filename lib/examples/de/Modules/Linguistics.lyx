@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 661
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -38,13 +38,13 @@
 \use_default_options false
 \begin_modules
 linguistics
+transcript
 \end_modules
 \maintain_unincluded_children no
 \begin_local_layout
 Counter examplei
 	PrettyFormat         "Example|Examples ##"
 End
-
 Counter subexamplei
 	PrettyFormat         "Example|Examples ##"
 End
@@ -88,6 +88,7 @@ End
 \pdf_pdfusetitle true
 \papersize default
 \use_geometry false
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -120,12 +121,13 @@ End
 \table_alt_row_colors_start 1
 \index Stichwortverzeichnis
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \secnumdepth 3
 \tocdepth 3
 \paragraph_separation indent
 \paragraph_indentation default
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style german
@@ -186,7 +188,8 @@ In diesem Text werden einige Funktionen von \SpecialChar LyX
  OT-Tableaux,
  semantische Auszeichnung,
  Strukturbäume,
- Diskursrepräsentationsstrukturen und phonetische Notation (IPA) erzeugt werden können.
+ Diskursrepräsentationsstrukturen,
+ Gesprächstranskripte und phonetische Notation (IPA) erzeugt werden können.
 \end_layout
 
 \begin_layout Section
@@ -194,17 +197,9 @@ Voraussetzungen und Ziele
 \end_layout
 
 \begin_layout Standard
-Die meisten der hier beschriebenen Funktionen werden vom 
-\begin_inset Quotes gld
-\end_inset
-
-Linguistik
-\begin_inset Quotes grd
-\end_inset
-
--Modul bereitgestellt,
- das seit Version 1.6.0 mit \SpecialChar LyX
- mitgeliefert wird.
+In diesem Dokument werden Funktionen beschrieben,
+ die vor allem in der Sprachwissenschaft gebraucht werden.
+ Sie werden von verschiedenen Modulen bereitgestellt.
  
 \begin_inset Quotes gld
 \end_inset
@@ -213,10 +208,44 @@ Module
 \begin_inset Quotes grd
 \end_inset
 
- – das Konzept wurde ebenfalls mit \SpecialChar LyX
- 1.6.0 eingeführt – sind Ergänzungsdateien,
+ sind Ergänzungsdateien,
  welche die von der Dokumentklasse bereitgestellten Möglichkeiten zumeist für sehr spezifische Aufgaben erweitern und die für jedes Dokument (egal welcher Klasse) einfach ausgewählt werden können.
- Um das Linguistik-Modul zu verwenden,
+ 
+\end_layout
+
+\begin_layout Standard
+Für die hier beschriebenen Funktionen sind zwei Module relevant:
+\end_layout
+
+\begin_layout Enumerate
+Das 
+\begin_inset Quotes gld
+\end_inset
+
+Linguistik
+\begin_inset Quotes grd
+\end_inset
+
+-Modul,
+ das Funktionen anbietet,
+ die vor allem in der formalen Linguistik verwendet werden
+\end_layout
+
+\begin_layout Enumerate
+Das 
+\begin_inset Quotes gld
+\end_inset
+
+Transkript
+\begin_inset Quotes grd
+\end_inset
+
+-Modul,
+ das Unterstützung für Gesprächstranskripte bietet (die vor allem in der interaktionalen Linguistik und Konversationsanalyse eingesetzt werden).
+\end_layout
+
+\begin_layout Standard
+Um diese Module zu verwenden,
  gehen sie zu 
 \family sans
 Dokument\SpecialChar menuseparator
@@ -232,6 +261,15 @@ Linguistik
 \begin_inset Quotes grd
 \end_inset
 
+ und\SpecialChar breakableslash
+oder 
+\begin_inset Quotes gld
+\end_inset
+
+Transkript
+\begin_inset Quotes grd
+\end_inset
+
  aus der Liste der verfügbaren Module und drücken auf den Knopf 
 \family sans
 Hinzufügen
@@ -240,7 +278,7 @@ Hinzufügen
 \end_layout
 
 \begin_layout Standard
-Grundsätzlich sollte das Modul in jeder von \SpecialChar LyX
+Grundsätzlich sollten die Module in jeder von \SpecialChar LyX
  unterstützten Dokumentklasse funktionieren (falls nicht,
  informieren Sie bitte den Autor dieses Textes).
  Allerdings müssen Sie,
@@ -448,6 +486,36 @@ Auf Ihrem System installiert:
 \begin_inset Info
 type  "package"
 arg   "pict2e"
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\emph on
+transcript.sty
+\emph default
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "transcript"
+literal "false"
+
+\end_inset
+
+:
+ wird vom Transkript-Modul für Gesprächstranskripte gebraucht.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Auf Ihrem System installiert:
+ 
+\begin_inset Info
+type  "package"
+arg   "transcript"
 \end_inset
 
 .
@@ -2038,8 +2106,7 @@ Ein Verzeichnis der Tableaux geben Sie,
  über 
 \family sans
 Einfügen\SpecialChar menuseparator
-Liste\SpecialChar breakableslash
-Inhaltsverzeichnis
+Verzeichnis
 \family default
  ein.
  Dies sieht dann so aus:
@@ -3041,6 +3108,509 @@ literal "false"
 \end_layout
 
 \begin_layout Section
+Gesprächstranskripte
+\end_layout
+
+\begin_layout Standard
+Gesprächstranskripte können mithilfe des Transkript-Moduls eingefügt werden.
+ Das Modul stellt die zentrale 
+\family sans
+Transkript
+\family default
+-Umgebung und einige Hilfsmarkos,
+ die in ihm verwendet werden,
+ zur Verfügung.
+ Diese finden Sie unter 
+\family sans
+Einfügen\SpecialChar menuseparator
+Spezifische Einfügung
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+Hier sehen Sie ein Beispieltranskript,
+ das die wichtigsten Merkmale demonstriert.
+ Das folgt der für das Deutsche gängigsten Transkriptionskonvention,
+ GAT
+\begin_inset space \thinspace{}
+\end_inset
+
+2 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "gat2"
+literal "false"
+
+\end_inset
+
+.
+ Bitte konsultieren Sie die Dokumentation des Pakets transcript 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "transcript"
+literal "false"
+
+\end_inset
+
+ für Einzelheiten.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Flex Transcript
+status open
+
+\begin_layout Plain Layout
+\begin_inset Argument 1
+status open
+
+\begin_layout Plain Layout
+caption=
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+{
+\end_layout
+
+\end_inset
+
+Das Frühstücksei
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+}
+\end_layout
+
+\end_inset
+
+,
+ postcaption=
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+{
+\end_layout
+
+\end_inset
+
+Beteiligte:
+ BER:
+ Berta (Evelyn Hamann),
+\begin_inset Newline newline
+\end_inset
+
+HER:
+ Hermann (Vicco von Bülow)
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+}
+\end_layout
+
+\end_inset
+
+,
+ linenumbers,
+ widestnumber=10,
+ padzeros,
+ widestactor=HER,
+ actorsep=:
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+HER
+\end_layout
+
+\end_inset
+
+ BERta.
+\begin_inset Newline newline
+\end_inset
+
+(0.6)
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+BER
+\end_layout
+
+\end_inset
+
+ ja?
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+HER
+\end_layout
+
+\end_inset
+
+ das !EI!
+ ist 
+\begin_inset Flex Down
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+HART.
+\begin_inset Newline newline
+\end_inset
+
+(1.2)
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+BER
+\end_layout
+
+\end_inset
+
+ (ich hab es) 
+\bar under
+a
+\bar default
+:ber vier
+\bar under
+e
+\bar default
+inhalb miNU:ten gekocht.
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+HER
+\end_layout
+
+\end_inset
+
+ es ist 
+\bar under
+a
+\bar default
+:ber 
+\begin_inset Flex Down
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+HART.
+\begin_inset Newline newline
+\end_inset
+
+(0.8)
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+BER
+\end_layout
+
+\end_inset
+
+ °h ich weiß nicht wie das geKOMmen ist;
+\begin_inset Newline newline
+\end_inset
+
+     ich habe es geNAU nach der !UHR!
+ gekocht.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+HER
+\end_layout
+
+\end_inset
+
+ tja::
+ (.) dann 
+\bar under
+stimmt
+\bar default
+ die 
+\begin_inset Flex Up
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+!UHR!
+ nicht.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+BER
+\end_layout
+
+\end_inset
+
+ die 
+\bar under
+uhr
+\bar default
+ STIMMT;
+ sie geht nach dem ZEITzeichen.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+HER
+\end_layout
+
+\end_inset
+
+ dann 
+\bar under
+stimmt
+\bar default
+ das ZEITzeichen nicht.
+\begin_inset Newline newline
+\end_inset
+
+(0.5) 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+BER
+\end_layout
+
+\end_inset
+
+ °h aber das 
+\bar under
+zeit
+\bar default
+zeichen wird doch
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+
+\backslash
+*
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+     von der sternwarte 
+\begin_inset Flex Overlap 1
+status open
+
+\begin_layout Plain Layout
+geGEben.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+HER
+\end_layout
+
+\end_inset
+
+                    
+\begin_inset Flex Overlap 2
+status open
+
+\begin_layout Plain Layout
+jaJA:
+\end_layout
+
+\end_inset
+
+  es kann ja mal was
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+
+\backslash
+*
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+     kaPUTTgehen.
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+BER
+\end_layout
+
+\end_inset
+
+ <<p,
+ h> an der STERNwarte?>
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status open
+
+\begin_layout Plain Layout
+HER
+\end_layout
+
+\end_inset
+
+ <<all> naTÜRlich;>
+\begin_inset Newline newline
+\end_inset
+
+(0.4)
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status collapsed
+
+\begin_layout Plain Layout
+BER
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Flex Overlap 1
+status open
+
+\begin_layout Plain Layout
+a:ber
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Flex Turn
+status collapsed
+
+\begin_layout Plain Layout
+HER
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Flex Overlap 2
+status open
+
+\begin_layout Plain Layout
+in so
+\end_layout
+
+\end_inset
+
+  einer sternwarte sind doch auch nur MENschen.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ein Transkriptverzeichnis kann über 
+\family sans
+Einfügen\SpecialChar menuseparator
+Verzeichnis
+\family default
+ eingefügt werden:
+\end_layout
+
+\begin_layout Standard
+\begin_inset FloatList transcript
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
 Phonetische Notation (IPA)
 \end_layout
 
@@ -3523,6 +4093,61 @@ https://www.ctan.org/tex-archive/graphics/pgf/contrib/forest
 \begin_layout Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+key "gat2"
+literal "false"
+
+\end_inset
+
+ Selting,
+ Margret,
+ Peter Auer,
+ Dagmar Barth-Weingarten,
+ Jörg Bergmann,
+ Pia Bergmann,
+ Karin Birkner,
+ Elizabeth Couper-Kuhlen,
+ Arnulf Deppermann,
+ Peter Gilles,
+ Susanne Günthner,
+ Martin Hartung,
+ Friederike Kern,
+ Christine Mertzluﬀt,
+ Christian Meyer,
+ Miriam Morek,
+ Frank Oberzaucher,
+ Jörg Peters,
+ Uta Quasthoff,
+ Wilfried Schütte,
+ Anja Stukenbrock & Susanne Uhmann.
+ 2009.
+ Gesprächsanalytisches Transkriptionssystem 2 (GAT
+\begin_inset space \thinspace{}
+\end_inset
+
+2).
+ 
+\emph on
+Gesprächsforschung:
+ Online-Zeitschrift zur verbalen Interaktion
+\emph default
+ 10.
+ 353–402.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+http://www.gespraechsforschung-ozs.de/heft2009/px-gat2.pdf
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
 key "linguistlyx"
 literal "true"
 
@@ -3604,6 +4229,28 @@ status collapsed
 
 \begin_layout Plain Layout
 https://www.ctan.org/tex-archive/fonts/tipa
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "transcript"
+literal "false"
+
+\end_inset
+
+Das transcript-Paket:
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://www.ctan.org/tex-archive/macros/latex/contrib/transcript
 \end_layout
 
 \end_inset
