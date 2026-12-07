@@ -250,7 +250,6 @@ jamoduleexamplesdir = $(pkgdatadir)/examples/ja/Modules
 dist_jamoduleexamples_DATA = \
 	examples/ja/Modules/Braille.lyx \
 	examples/ja/Modules/LilyPond_Book.lyx \
-	examples/ja/Modules/Linguistics.lyx \
 	examples/ja/Modules/Multilingual_Captions.lyx \
 	examples/ja/Modules/Rnw_%28knitr%29.lyx \
 	examples/ja/Modules/Sweave.lyx
