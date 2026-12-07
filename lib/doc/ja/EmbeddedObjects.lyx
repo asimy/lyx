@@ -2529,6 +2529,25 @@ nolink "false"
 \end_layout
 
 \begin_layout Description
+色彩 このタブでは，
+表の色彩を設定することができます．各セルや行全体，
+列全体の背景色を設定できるほか，
+罫線の色を設定できます．詳細は第
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:色付きの表"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+節を参照してください．
+\end_layout
+
+\begin_layout Description
 多頁表 このタブは，
 複数のページにわたる，
 いわゆる「
@@ -17860,7 +17879,7 @@ status open
 \end_layout
 
 \begin_layout Subsection
-色付きのセル
+色付きのセル・行・列
 \begin_inset Index idx
 range none
 pageformat default
@@ -17957,25 +17976,11 @@ status open
 \begin_layout Plain Layout
 \begin_inset CommandInset label
 LatexCommand label
-name "tab:colortblなしの表"
+name "tab:色付きテキストの表"
 
 \end_inset
 
-
-\series bold
-colortbl
-\series default
-パッケージを使用しない色付き表
-\begin_inset Argument 1
-status collapsed
-
-\begin_layout Plain Layout
-colortblなしの表
-\end_layout
-
-\end_inset
-
-
+色付きテキストを入れた表
 \end_layout
 
 \end_inset
@@ -18111,23 +18116,52 @@ colortblなしの表
 \begin_layout Standard
 もし色の付いた文章が欲しいだけならば，
 そのセルを選択して，
-
+表以外で色を付けるのと同じように
 \family sans
-編集\SpecialChar menuseparator
-文字様式
+\series bold
+文辞特性
 \family default
-メニューで色を選んでください．表
+\series default
+ダイアログ（ツールバー
+\begin_inset Info
+type  "icon"
+arg   "dialog-show character"
+\end_inset
+
+）で色を選んでください．表
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "tab:colortblなしの表"
+reference "tab:色付きテキストの表"
 nolink "false"
 
 \end_inset
 
 を作るのに，
 この方法が使われています．それ以外の場合には，
+（すべての表に適用するような大域的な設定については）
+\family sans
+\series bold
+文書\SpecialChar menuseparator
+設定\SpecialChar menuseparator
+色彩
+\family default
+\series default
+か，
+各表ごとの色設定については
+\family sans
+\series bold
+表の設定
+\family default
+\series default
+ダイアログ（
+\family sans
+\series bold
+色彩
+\family default
+\series default
+セクション）で色を設定してください．これらの設定は，
 \SpecialChar LaTeX
-パッケージの
+パッケージ
 \series bold
 colortbl
 \series default
@@ -18163,331 +18197,50 @@ colortbl
 
 \end_inset
 
-を使用しなくてはなりません．
+が必要とされます．
 \end_layout
 
 \begin_layout Standard
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-ifcolortbl
-\end_layout
-
-\end_inset
-
-
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-本節の以下の部分は，
-\SpecialChar LaTeX
-パッケージ
+（
+\family sans
 \series bold
-colortbl
+文辞特性
+\family default
 \series default
-が導入済みのときのみ表示されます．
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-色付きの表を作成するには，
-プリアンブルに
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-usepackage{colortbl}
-\end_layout
-
-\begin_layout Standard
-という行を書いて
-\series bold
-colortbl
-\series default
-を読み込まなくてはなりません．列の色は，
-
-\series bold
->{ }
-\series default
-コマンドの中に
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-columncolor{色彩名}
-\end_layout
-
-\begin_layout Standard
-というコマンドを書いて指定することができます．
-\series bold
->{}
-\series default
-コマンドに関する詳細は，
-第
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "subsec:連結列の計算"
-nolink "false"
-
-\end_inset
-
-節に述べられています．
-\end_layout
-
-\begin_layout Standard
-以下の色彩名が事前に定義されています．
-\end_layout
-
-\begin_layout Standard
-
-\family sans
-red
-\family default
-・
-\family sans
-green
-\family default
-・
-\family sans
-yellow
-\family default
-・
-\family sans
-blue
-\family default
-・
-\family sans
-cyan
-\family default
-・
-\family sans
-magenta
-\family default
-・
-\family sans
-black
-\family default
-・
-\family sans
-white
-\end_layout
-
-\begin_layout Standard
-\begin_inset VSpace medskip
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-また，
-文書設定中で，
-文書クラスオプションに
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-dvipsnames
-\end_layout
-
-\begin_layout Standard
-を与えると，
-さらに６１色を使用することができます．これらの色は，
-附録
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:dvips色名一覧"
-nolink "false"
-
-\end_inset
-
-に列挙されています．それらの色の１つ，
-
-\family sans
-Maroon
-\family default
-が，
-例として表
+ダイアログ等の）色選択ウィジェットに列挙されている大量の色のすべては，
+原則として使用することができます．表
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:色付き表"
+plural "false"
+caps "false"
+noprefix "false"
 nolink "false"
+tuple "list"
 
 \end_inset
 
-に使用されています．
-\end_layout
-
-\begin_layout Standard
-\begin_inset VSpace medskip
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-また
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-definecolor{色彩名}{色彩モデル}{色彩値}
-\end_layout
-
-\begin_layout Standard
-というコマンドを使用すれば，
-自分自身の色彩を定義することができます．ここで色彩モデルは
-\end_layout
-
-\begin_layout Labeling
-\labelwidthstring 00.00.0000
-cmyk：
- シアン(cyan)・マゼンタ(magenta)・黄(yellow)・黒(black)
-\end_layout
-
-\begin_layout Labeling
-\labelwidthstring 00.00.0000
-rgb：
- 赤(red)・緑(green)・青(blue)
-\end_layout
-
-\begin_layout Labeling
-\labelwidthstring 00.00.0000
-gray：
- グレー
-\end_layout
-
-\begin_layout Standard
-から選択することができ，
-色彩値は，
-0から1の間の数字をコンマで区切ったもので，
-それぞれ当該色彩モデルにおける各色彩の大きさを示します．
-\end_layout
-
-\begin_layout Standard
-たとえば，
-プリアンブルに
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-definecolor{darkgreen}{cmyk}{0.5,
- 0,
- 1,
- 0.5}
-\end_layout
-
-\begin_layout Standard
-と書くことによって，
-「
+の
 \emph on
-darkgreen
+Maroon
 \emph default
-」色を定義することができますし，
-
+はその例です．
 \end_layout
 
 \begin_layout Standard
+これらの色がどれもお気に召さなければ，
 
-\series bold
-
-\backslash
-definecolor{lightgray}{gray}{0.8}
-\end_layout
-
-\begin_layout Standard
-と書けば，
-「
-\emph on
-lightgray
-\emph default
-」色を定義することができます．
-\end_layout
-
-\begin_layout Standard
-\begin_inset VSpace medskip
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-罫線は
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-rowcolor{色彩名}
-\end_layout
-
-\begin_layout Standard
-というコマンドを使用して色付けすることができ，
-セルは
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-cellcolor{色彩名}
-\end_layout
-
-\begin_layout Standard
-というコマンドで色付けすることができます．どちらのコマンドも，
-セルの冒頭に\SpecialChar TeX
-コードで書き込みます．
-\end_layout
-
-\begin_layout Standard
-表中の文字に色付けをするには，
-セルを選択してから，
-\SpecialChar LyX
-のメニュー
 \family sans
-
-\begin_inset space \thinspace{}
-\end_inset
-
-
 \series bold
-編集\SpecialChar menuseparator
-文字様式
+文書\SpecialChar menuseparator
+設定\SpecialChar ldots
+\SpecialChar menuseparator
+色彩\SpecialChar menuseparator
+カスタム色
 \family default
 \series default
-
-\begin_inset space \thinspace{}
-\end_inset
-
-を使用します．セルに\SpecialChar TeX
-コードが入っている場合には，
-文章部分だけ選択してください．さもないと色付け指定された\SpecialChar TeX
-コードが\SpecialChar LaTeX
-エラーを引き起こしてしまいます．
+でお好みの色を定義し，
+後ほどダイアログからそれを使用することができます．
 \end_layout
 
 \begin_layout Standard
@@ -18508,13 +18261,6 @@ DVIビューアーのすべてが自己定義の色を表示できるわけで�
 \end_layout
 
 \begin_layout Standard
-\begin_inset VSpace bigskip
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
 表
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -18523,63 +18269,53 @@ nolink "false"
 
 \end_inset
 
-を作成するには，
-以下のようにしてください．第一列の色は
+を作成するのは簡単です．第一列の色はダークグリーンにしたいので，
+カーソルをこの列において
+\family sans
+\series bold
+表の設定
+\family default
+\series default
+にある
+\family sans
+\series bold
+列色
+\family default
+\series default
+ドロップダウンから
 \emph on
-darkgreen
+DarkGreen
 \emph default
-にしたいので，
-この列の\SpecialChar LaTeX
-変数として
-\end_layout
+を選択します．第一行の色は思案にしたいので，
+この行にカーソルを置いて，
 
-\begin_layout Standard
-
+\family sans
 \series bold
->{
-\backslash
-columncolor{darkgreen}
-\backslash
-centering}c
-\end_layout
-
-\begin_layout Standard
-と書き込みます．第一列は青にしたいので，
-この列の最初のセルに
-\end_layout
-
-\begin_layout Standard
-
+行色
+\family default
+\series default
+を
+\emph on
+Cyan
+\emph default
+に設定します．これによって最初のセルの列色が上書きされていることに注意してください．最終行の最後のセルを，
+今度は
+\family sans
 \series bold
-
-\backslash
-rowcolow{cyan}
+セル色
+\family default
+\series default
+を使って同様にしてマルーンに設定します．セル色は，
+行色と列色を上書きします．
 \end_layout
 
 \begin_layout Standard
-という\SpecialChar TeX
-コードコマンドを書き込みます．これによって，
-第一セルの列色指定が上書きされてしまうことに注意してください．最終行の最後のセルは，
-
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-cellcolor{Maroon}
-\end_layout
-
-\begin_layout Standard
-という\SpecialChar TeX
-コードコマンドを書き込むことで，
-マルーンに色づけされています．この後，
+この後，
 
 \family sans
 \series bold
 編集\SpecialChar menuseparator
-文字様式
+文辞特性
 \family default
 \series default
 
@@ -18610,19 +18346,9 @@ name "tab:色付き表"
 
 \end_inset
 
-colortbl
+
 \series default
-パッケージを使用した色付き表
-\begin_inset Argument 1
-status collapsed
-
-\begin_layout Plain Layout
-colortblを使った表
-\end_layout
-
-\end_inset
-
-
+表設定ダイアログを使用した色付き表
 \end_layout
 
 \end_inset
@@ -18635,25 +18361,14 @@ colortblを使った表
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="3">
 <features tabularvalignment="middle">
-<column alignment="center" valignment="top" special=">{\columncolor{darkgreen}\centering}c">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<row>
+<column alignment="center" valignment="top" color="svg:darkgreen" special=">{\columncolor{darkgreen}\centering}c">
+<column alignment="center" valignment="top" color="default">
+<column alignment="center" valignment="top" color="default">
+<row color="svg:cyan">
 <cell alignment="center" valignment="top" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-rowcolor{cyan}
-\end_layout
-
-\end_inset
-
 
 \color magenta
 い
@@ -18742,21 +18457,10 @@ rowcolor{cyan}
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" usebox="none">
+<cell alignment="center" valignment="top" color="svg:maroon" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-cellcolor{Maroon}
-\end_layout
-
-\end_inset
-
 
 \color green
 り
@@ -18777,63 +18481,8 @@ cellcolor{Maroon}
 
 \end_layout
 
-\begin_layout Standard
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-else
-\end_layout
-
-\end_inset
-
-
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-以下は，
-\SpecialChar LaTeX
-パッケージ
-\series bold
-colortbl
-\series default
-が導入されていないときに表示されます．
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-この節の内容を出力で表示させるには，
-
-\series bold
-colortbl
-\series default
-パッケージを導入する必要があります．
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-fi
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
 \begin_layout Subsection
-色付き行
+ストライプ色の行
 \begin_inset Index idx
 range none
 pageformat default
@@ -18917,185 +18566,41 @@ status open
 \end_layout
 
 \begin_layout Standard
-表の行を交互に色付けする必要がある場合，
-前節に述べたのとは別な方法があります．文書プリアンブルに
-\end_layout
-
-\begin_layout Standard
-
+表の行を交互に色付け（「しましま模様に」）したい場合，
+各行を手動で色づけする（そしてあいだに行を入れるともう一度色づけする）必要はありません．
+\family sans
 \series bold
-
-\backslash
-usepackage[table]{xcolor}
-\end_layout
-
-\begin_layout Standard
-というコマンドを使用して，
-
-\series bold
-xcolor
+文書\SpecialChar menuseparator
+設定\SpecialChar menuseparator
+色彩
+\family default
 \series default
+（文書のすべての表に適用したい場合）か，
 
-\begin_inset Index idx
-range none
-pageformat default
-status collapsed
-
-\begin_layout Plain Layout
-\begin_inset IndexMacro sortkey
-status open
-
-\begin_layout Plain Layout
-LaTeXはつけし
-\end_layout
-
-\end_inset
-
-\SpecialChar LaTeX
-パッケージ
-\begin_inset IndexMacro subentry
-status open
-
-\begin_layout Plain Layout
-xcolor
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-vspace{4mm}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-パッケージを読み込むのです．
+\family sans
 \series bold
-xcolor
+表の設定
+\family default
 \series default
-は，
-自動的に
+ダイアログ（特定の表だけに適用したい場合）の
+\family sans
 \series bold
-colortbl
+ストライプ行の色
+\family default
 \series default
-
-\begin_inset Index idx
-range none
-pageformat default
-status collapsed
-
-\begin_layout Plain Layout
-\begin_inset IndexMacro sortkey
-status open
-
-\begin_layout Plain Layout
-LaTeXはつけし
-\end_layout
-
-\end_inset
-
-\SpecialChar LaTeX
-パッケージ
-\begin_inset IndexMacro subentry
-status open
-
-\begin_layout Plain Layout
-colortbl
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-パッケージも読み込むので，
-\SpecialChar LaTeX
-エラーを防ぐためには，
-お使いの\SpecialChar LaTeX
-頒布版中に
+から奇数行と偶数行の色を選ぶだけです．
+\family sans
 \series bold
-colortbl
+開始行
+\family default
 \series default
-も導入されていなくてはなりません．
+で設定した数字は，
+どこからストライプ色が始まるかを定めます．「奇数」と「偶数」はつねに全体での行数を意味するので，
+２行目から開始したならば，
+その行には「偶数行」色が使用されます．
 \end_layout
 
 \begin_layout Standard
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-ifcolortbl
-\end_layout
-
-\end_inset
-
-
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-本節の以下の部分は，
-\SpecialChar LaTeX
-パッケージ
-\series bold
-colortbl
-\series default
-が導入済みのときのみ表示されます．
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-表の行は，
-文書プリアンブル中か，
-色付けする最初の表の前に\SpecialChar TeX
-コードで
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-rowcolors[コマンド]{行番号}{奇数行の色}{偶数行の色}
-\end_layout
-
-\begin_layout Standard
-というコマンドを使用すれば，
-色付けすることができます．ここで，
-「行番号」は，
-奇数行色で色付けする最初の行の番号です．「コマンド」は，
-各行の前で実行したいコマンドを付加する時に用います．したがって，
-例えば
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-rowcolors{1}{white}{lightgray}
-\end_layout
-
-\begin_layout Standard
-というコマンドは，
 表
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -19104,23 +18609,9 @@ nolink "false"
 
 \end_inset
 
-のようなカラースキームをもたらします．また，
-
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-rowcolors[
-\backslash
-hline]{1}{lightgray}{cyan}
-\end_layout
-
-\begin_layout Standard
-というコマンドを用いると，
-表
+は，
+白の奇数行色とライトグレイの偶数行色を持つ，
+１行目開始の例です．表
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:表-行色-2"
@@ -19128,43 +18619,11 @@ nolink "false"
 
 \end_inset
 
-のようなカラースキームになります．「奇数行の色」ないし「偶数行の色」(またはその両方)が空のときは，
-色付けはされませんので，
-
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-rowcolors{1}{}{}
-\end_layout
-
-\begin_layout Standard
-というコマンドはすべての色付けを削除することになります．
-\series bold
-
-\backslash
-rowcolors
-\series default
 は，
-コマンドに続くすべての表に影響を及ぼします．
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-\backslash
-rowcolors{1}{white}{lightgray}
-\end_layout
-
-\end_inset
-
-
+濃い水色と淡い水色の行を持っていますが，
+２行目からしか始まらず，
+一行目の（ヘッダ）行は，
+さらに濃い青という独自の色を持っています．
 \end_layout
 
 \begin_layout Standard
@@ -19185,7 +18644,7 @@ name "tab:表-行色"
 
 \end_inset
 
-隔行が灰色に着色された表
+隔行がライトグレイに着色された表
 \end_layout
 
 \end_inset
@@ -19197,7 +18656,7 @@ name "tab:表-行色"
 \align center
 \begin_inset Tabular
 <lyxtabular version="3" rows="4" columns="3">
-<features tabularvalignment="middle">
+<features oddRowsColor="white" evenRowsColor="lightgray" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top" width="0pt">
 <column alignment="center" valignment="top" width="0pt">
@@ -19206,6 +18665,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 せ
 \end_layout
 
@@ -19215,6 +18676,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 す
 \end_layout
 
@@ -19224,6 +18687,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 ん
 \end_layout
 
@@ -19235,6 +18700,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 1
 \end_layout
 
@@ -19244,6 +18711,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 2
 \end_layout
 
@@ -19253,6 +18722,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 3
 \end_layout
 
@@ -19264,6 +18735,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 4
 \end_layout
 
@@ -19273,6 +18746,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 5
 \end_layout
 
@@ -19282,6 +18757,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 6
 \end_layout
 
@@ -19293,6 +18770,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 7
 \end_layout
 
@@ -19302,6 +18781,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 8
 \end_layout
 
@@ -19311,6 +18792,8 @@ name "tab:表-行色"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 9
 \end_layout
 
@@ -19322,23 +18805,6 @@ name "tab:表-行色"
 \end_inset
 
 
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-\backslash
-rowcolors[
-\backslash
-hline]{1}{lightgray}{cyan}
 \end_layout
 
 \end_inset
@@ -19364,8 +18830,8 @@ name "tab:表-行色-2"
 
 \end_inset
 
-隔行でシアン色に着色され，
-行間に線の入った表
+隔行で青いストライプに着色され，
+独立色のヘッダを持つ表
 \end_layout
 
 \end_inset
@@ -19377,15 +18843,17 @@ name "tab:表-行色-2"
 \align center
 \begin_inset Tabular
 <lyxtabular version="3" rows="4" columns="3">
-<features tabularvalignment="middle">
+<features oddRowsColor="svg:lightskyblue" evenRowsColor="svg:deepskyblue" startAltRowColors="2" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top" width="0pt">
-<row>
+<row color="svg:midnightblue">
 <cell alignment="center" valignment="top" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color white
 せ
 \end_layout
 
@@ -19395,6 +18863,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color white
 す
 \end_layout
 
@@ -19404,6 +18874,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color white
 ん
 \end_layout
 
@@ -19415,6 +18887,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 1
 \end_layout
 
@@ -19424,6 +18898,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 2
 \end_layout
 
@@ -19433,6 +18909,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 3
 \end_layout
 
@@ -19444,6 +18922,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 4
 \end_layout
 
@@ -19453,6 +18933,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 5
 \end_layout
 
@@ -19462,6 +18944,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 6
 \end_layout
 
@@ -19473,6 +18957,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 7
 \end_layout
 
@@ -19482,6 +18968,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 8
 \end_layout
 
@@ -19491,6 +18979,8 @@ name "tab:表-行色-2"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\color black
 9
 \end_layout
 
@@ -19510,83 +19000,11 @@ name "tab:表-行色-2"
 \end_layout
 
 \begin_layout Standard
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-rowcolors{1}{}{}
-\end_layout
-
-\end_inset
-
-
-\begin_inset Note Note
-status collapsed
-
-\begin_layout Plain Layout
-行色を解除
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-else
-\end_layout
-
-\end_inset
-
-
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-以下は，
-\SpecialChar LaTeX
-パッケージ
-\series bold
-colortbl
-\series default
-が導入されていないときに表示されます．
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-この節の内容を出力で表示させるには，
-
-\series bold
-colortbl
-\series default
-パッケージを導入する必要があります．
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-fi
-\end_layout
-
-\end_inset
-
-
+ストライプ色は，
+各セル色や行色，
+列色によって上書きすることができ，
+もちろん罫線を使うこともできます（ただし，
+そうすると着色をした目的が失われてしまうかもしれませんが）．
 \end_layout
 
 \begin_layout Subsection
@@ -19673,6 +19091,236 @@ status collapsed
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+表罫線を既定の黒から異なる色にするには，
+
+\family sans
+\series bold
+文書\SpecialChar menuseparator
+設定\SpecialChar menuseparator
+色彩
+\family default
+\series default
+（文書のすべての表に適用したい場合）か，
+
+\family sans
+\series bold
+表の設定
+\family default
+\series default
+ダイアログ（特定の表だけに適用したい場合）で色を選ぶことができます．表
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:ライム罫線の表"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+では，
+
+\family sans
+\series bold
+表の設定
+\family default
+\series default
+ダイアログにおいて
+\family sans
+\series bold
+罫線色
+\family default
+\series default
+として
+\emph on
+Lime
+\emph default
+を選択しています．
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:ライム罫線の表"
+
+\end_inset
+
+ライム罫線の表
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="3">
+<features borderColor="lime" oddRowsColor="default" evenRowsColor="default" startAltRowColors="2" tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top" width="0pt">
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+せ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+す
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ん
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+7
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+8
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+9
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:より手の込んだもの"
+
+\end_inset
+
+より手の込んだもの
+\end_layout
+
+\begin_layout Standard
+\SpecialChar TeX
+コードを使えば，
+より手の込んだ（しかし視覚的には効果が疑わしい）色づけをすることもできます．表の罫線を個別に突拍子もない色にすることもできます．以下では，
+これらが可能であることを示すために，
+これらを陳列します．もし貴方が本当にこれらの一部を貴方の文書で使おうと考えているならば，
+ご再考ください．
 \end_layout
 
 \begin_layout Standard
@@ -25792,7 +25440,20 @@ nolink "false"
 
 \end_inset
 
-のように色付けをすることができます．
+のように色付けをすることができます．第
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:より手の込んだもの"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+節で論じた手の込んだ罫線色と同様に，
+滑稽で気が散るので文書中でこのような色づけをすることはお勧めしません．
 \end_layout
 
 \begin_layout Standard
@@ -25972,7 +25633,7 @@ name "tab:Colored-table-with"
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="5">
 <features tabularvalignment="middle">
-<column alignment="center" valignment="top" width="0pt" special=">{\columncolor{darkgreen}\centering}c">
+<column alignment="center" valignment="top" width="0pt" color="svg:darkgreen" special=">{\columncolor{darkgreen}\centering}c">
 <column alignment="center" valignment="top" width="0pt">
 <column alignment="center" valignment="top" width="0pt" special=":c">
 <column alignment="center" valignment="top">

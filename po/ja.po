@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lyx-japanese\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
 "POT-Creation-Date: 2026-12-02 17:21-0500\n"
-"PO-Revision-Date: 2026-09-01 13:57+0900\n"
+"PO-Revision-Date: 2026-12-06 09:59+0900\n"
 "Last-Translator: Koji Yokota <yokota@lyx.org>\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 "X-Crowdin-Project: lyx-japanese\n"
 "X-Crowdin-Project-ID: 488981\n"
 "X-Crowdin-Language: ja\n"
@@ -3598,11 +3598,12 @@ msgid ""
 "Scaling factor for images that are generated for some LaTeX constructs "
 "(e.g., math formulae) in non-LaTeX output."
 msgstr ""
-"非LaTeX出力において数式のようなLaTeX要素を表すために生成された画像の伸縮因子"
+"非LaTeX出力において数式のようなLaTeX要素を表すために生成された画像の解像度因"
+"子"
 
 #: src/frontends/qt/ui/OutputUi.ui:607
 msgid "Scaling of generated &images:"
-msgstr "生成された画像の伸縮因子(&I)："
+msgstr "生成された画像の解像度因子(&I)："
 
 #: src/frontends/qt/ui/OutputUi.ui:659
 msgid ""
@@ -6102,7 +6103,7 @@ msgstr "左ぶら下げ(&H)："
 
 #: src/frontends/qt/ui/TabularUi.ui:1415
 msgid "Ro&w color:"
-msgstr "行の色(&W)："
+msgstr "行色(&W)："
 
 #: src/frontends/qt/ui/TabularUi.ui:1428
 msgid "Left O&verhang:"
@@ -13787,13 +13788,13 @@ msgstr "写真後ろの余白："
 #: lib/layouts/europecv.layout:295 src/insets/Inset.cpp:116
 #: src/insets/InsetVSpace.cpp:121
 msgid "Vertical Space"
-msgstr "縦方向の空白"
+msgstr "垂直方向の空白"
 
 #: lib/layouts/europasscv.layout:273 lib/layouts/europasscv.layout:299
 #: lib/layouts/europasscv.layout:340 lib/layouts/europecv.layout:230
 #: lib/layouts/europecv.layout:296
 msgid "Additional vertical space"
-msgstr "縦方向の空白の追加"
+msgstr "垂直方向の空白の追加"
 
 #: lib/layouts/europasscv.layout:292 lib/layouts/europecv.layout:223
 #: lib/layouts/moderncv.layout:480
@@ -14014,11 +14015,11 @@ msgstr "個人情報"
 
 #: lib/layouts/europecv.layout:395
 msgid "VerticalSpace"
-msgstr "縦方向の空白"
+msgstr "垂直方向の空白"
 
 #: lib/layouts/europecv.layout:400
 msgid "Vertical space"
-msgstr "縦方向の空白"
+msgstr "垂直方向の空白"
 
 #: lib/layouts/extarticle.layout:3
 msgid "Article (Standard Class with Extra Font Sizes)"
@@ -26301,7 +26302,7 @@ msgstr "やり直す(R)|R"
 
 #: lib/ui/stdmenus.inc:112
 msgid "Paste Special"
-msgstr "特別な貼り付け"
+msgstr "特殊な貼り付け"
 
 #: lib/ui/stdmenus.inc:114
 msgid "Select Whole Inset"
@@ -26953,7 +26954,7 @@ msgstr "非改行小空白(T)|T"
 
 #: lib/ui/stdmenus.inc:461
 msgid "Horizontal Space...|o"
-msgstr "横方向の空白(O)...|O"
+msgstr "水平方向の空白(O)...|O"
 
 #: lib/ui/stdmenus.inc:462
 msgid "Horizontal Line...|L"
@@ -26961,7 +26962,7 @@ msgstr "水平線(L)|L"
 
 #: lib/ui/stdmenus.inc:463
 msgid "Vertical Space...|V"
-msgstr "縦方向の空白(V)...|V"
+msgstr "垂直方向の空白(V)...|V"
 
 #: lib/ui/stdmenus.inc:464
 msgid "Phantom|m"
@@ -39140,7 +39141,7 @@ msgstr "改行の後でも空白を挿入する"
 
 #: src/frontends/qt/GuiHSpace.h:39
 msgid "Horizontal Space Settings"
-msgstr "横方向の空白の設定"
+msgstr "水平方向の空白の設定"
 
 #: src/frontends/qt/GuiHyperlink.h:35
 msgid "Hyperlink Settings"
@@ -40743,7 +40744,7 @@ msgstr "移動不可"
 
 #: src/frontends/qt/GuiVSpace.h:40
 msgid "Vertical Space Settings"
-msgstr "縦方向の空白の設定"
+msgstr "垂直方向の空白の設定"
 
 #: src/frontends/qt/GuiView.cpp:163
 msgid ""
@@ -41943,11 +41944,11 @@ msgstr "ボックス"
 
 #: src/insets/Inset.cpp:115
 msgid "Horizontal Space"
-msgstr "横方向の空白"
+msgstr "水平方向の空白"
 
 #: src/insets/Inset.cpp:166
 msgid "Horizontal Math Space"
-msgstr "数式の横方向の空白"
+msgstr "数式の水平方向の空白"
 
 #: src/insets/InsetArgument.cpp:155
 msgid "Unknown Argument"
@@ -43530,12 +43531,12 @@ msgstr "非改行水平フィル(下波括弧)"
 #: src/insets/InsetSpace.cpp:121
 #, c-format
 msgid "Horizontal Space (%1$s)"
-msgstr "横方向の空白(%1$s)"
+msgstr "水平方向の空白(%1$s)"
 
 #: src/insets/InsetSpace.cpp:126
 #, c-format
 msgid "Non-Breaking Horizontal Space (%1$s)"
-msgstr "横方向の非改行空白(%1$s)"
+msgstr "水平方向の非改行空白(%1$s)"
 
 #: src/insets/InsetTOC.cpp:78
 msgid "Unknown TOC type"

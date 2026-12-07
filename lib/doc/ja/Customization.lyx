@@ -1,5 +1,5 @@
 #LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 642
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties false
@@ -249,7 +249,7 @@ LatexCommand tableofcontents
 
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 本文書を修正する際には，
@@ -943,29 +943,9 @@ nolink "false"
 
 \begin_layout Labeling
 \labelwidthstring 00.00.0000
-\begin_inset Flex Code
-status collapsed
-
-\begin_layout Plain Layout
-templates/
-\end_layout
-
-\end_inset
-
- このディレクトリには，
-色彩テーマを定義する拡張子
-\begin_inset Flex Code
-status collapsed
-
-\begin_layout Plain Layout
-.theme
-\end_layout
-
-\end_inset
-
-のファイルが収められています．色彩テーマは，
-\SpecialChar LyX
-文書ビューの各要素の色彩を定義する色彩の組です．
+themes/ 色彩テーマを定義する，
+拡張子が.themeのファイルが含まれています．色彩テーマは，
+LyXの文書表示の各要素の色を定義する色彩セットです．文書の出力自体には影響しません．
 \end_layout
 
 \begin_layout Labeling
@@ -18329,7 +18309,17 @@ CopyStyle
 
 \end_inset
 
- [<型>] 段落様式と同様です．第
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+<型>
+\end_layout
+
+\end_inset
+
+] 段落様式と同様です．第
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:段落様式"
@@ -18348,6 +18338,29 @@ CopyStyle Flex:<名称>
 \end_inset
 
 ．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Counter
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+<名称>
+\end_layout
+
+\end_inset
+
+] この差込枠が使用しカウントを刻むカウンタ（使用しなくても良い）．
 \end_layout
 
 \begin_layout Description
@@ -18622,12 +18635,22 @@ InsetLayout
 status collapsed
 
 \begin_layout Plain Layout
-Escape
+EscapeChars
 \end_layout
 
 \end_inset
 
- この差込枠の文脈でエスケープしなくてはならない各文字を定義します．
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+] この差込枠の文脈でエスケープしなくてはならない各文字を定義します．
 \end_layout
 
 \begin_layout Description
@@ -19303,9 +19326,53 @@ status collapsed
 \lang english
  
 \lang japanese
-ボタンなどに差込枠のラベルとして表示されるもの．差込枠型によっては（\SpecialChar TeX
-コードや派生枝），
-ラベルが動的に変更されます．
+ボタンなどに差込枠のラベルとして表示されるもの．差込枠型によっては（
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+TeXコード
+\end_layout
+
+\end_inset
+
+や
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+派生枝
+\end_layout
+
+\end_inset
+
+），
+ラベルが動的に変更されます．差込枠にカウンタがあるならば，
+ラベルに配置シンボル
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+##
+\end_layout
+
+\end_inset
+
+を使ってラベルに取り込むことができます（例：
+「脚註##」）．他のカウンタ値を参照するには，
+第
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:カウンタ"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+節に述べられている整形コマンドを入れることができます．
 \end_layout
 
 \begin_layout Description
@@ -20770,6 +20837,46 @@ status collapsed
 \end_inset
 
 ] この差込枠の内容をスペルチェックするか否か．既定値は真です．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+StepParentCounter
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+0
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+
+] 差込枠の開始時に，
+この差込枠のカウンタの親カウンタを進めます．
 \end_layout
 
 \begin_layout Subsection
@@ -22564,6 +22671,49 @@ PrettyFormat
 \end_inset
 
 が使用されます．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+StepOtherCounter
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+=
+\begin_inset Quotes erd
+\end_inset
+
+
+\begin_inset Quotes erd
+\end_inset
+
+] ここで定義されるカウンタが進むときに，
+同時につねに進むような別のカウンタを（カウンタ名で）指定します．「none」を指定したときには，
+同時に進む別のカウンタはありません（これは継承した
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+StepOtherCounter
+\end_layout
+
+\end_inset
+
+設定をリセットするのに使うことができます）．
 \end_layout
 
 \begin_layout Description
