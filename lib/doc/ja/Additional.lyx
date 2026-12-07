@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 661
 \begin_document
 \begin_header
 \save_transient_properties false
@@ -61,6 +61,41 @@ ruby
 \end_modules
 \maintain_unincluded_children no
 \begin_local_layout
+### Inserted by lyx2lyx (legacy LyX-Code) ###
+Style LyX-Code
+	Category              MainText
+	Margin                Static
+	LatexType             Environment
+	LatexName             lyxcode
+	NextNoIndent          1
+	LeftMargin            MMM
+	RightMargin           MMM
+	TopSep                0.5
+	BottomSep             0.5
+	Align                 Left
+	AlignPossible         Block, Left, Right, Center
+	LabelType             No_Label
+	FreeSpacing           1
+	Preamble
+		\newenvironment{lyxcode}
+			{\par\begin{list}{}{
+				\setlength{\rightmargin}{\leftmargin}
+				\setlength{\listparindent}{0pt}% needed for AMS classes
+				\raggedright
+				\setlength{\itemsep}{0pt}
+				\setlength{\parsep}{0pt}
+				\normalfont\ttfamily}%
+			 \item[]}
+			{\end{list}}
+	EndPreamble
+	Font
+	  Family              Typewriter
+	EndFont
+	DocBookTag            programlisting
+	DocBookTagType        paragraph
+	DocBookAttr           language='lyx'
+End
+### End of insertion by lyx2lyx (legacy LyX-Code) ###
 ### Inserted by lyx2lyx (ams extended theorems) ###
 ### This requires a theorems-ams-extended-* module to be loaded
 Style Acknowledgement*
@@ -169,6 +204,7 @@ End
 \pdf_quoted_options "pdfencoding=pdfdoc, linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue, pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
 \papersize default
 \use_geometry false
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -202,12 +238,13 @@ End
 \table_alt_row_colors_start 1
 \index 索引
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \secnumdepth 3
 \tocdepth 3
 \paragraph_separation indent
 \paragraph_indentation default
+\parfillskip "default" ""
 \is_math_indent 1
 \math_indentation default
 \math_numbering_side default
@@ -239,7 +276,7 @@ End
 
 
 \size large
-第2.4.x版
+第2.5.x版
 \end_layout
 
 \begin_layout Author
@@ -18226,7 +18263,7 @@ It can be imagined that my close intimacy with Sherlock Holmes had interested me
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -19984,7 +20021,7 @@ left/right
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -20072,7 +20109,7 @@ shapepar
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -20185,7 +20222,7 @@ Shapepar段落は，
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -23957,7 +23994,7 @@ echo $a
 \end_layout
 
 \begin_layout Subsection
-AppleScript (Mac OS)
+AppleScript (macOS)
 \end_layout
 
 \begin_layout Standard
@@ -24863,6 +24900,70 @@ exit 1
 \begin_layout Standard
 原文検索は，
 Alt-クリック（OPTION-クリック）で始動します．
+\end_layout
+
+\begin_layout Subsubsection*
+Sioyek (all platforms)
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+設定\SpecialChar menuseparator
+出力\SpecialChar menuseparator
+一般\SpecialChar menuseparator
+PDF
+\family default
+を
+\end_layout
+
+\begin_layout LyX-Code
+sioyek "$$o" --forward-search-file "$$f" --forward-search-line $$n --inverse-search "lyxclient -g %1 %2"
+\end_layout
+
+\begin_layout Standard
+に設定して，
+
+\family sans
+設定\SpecialChar menuseparator
+ファイル処理\SpecialChar menuseparator
+ファイル形式
+\family default
+で各PDFファイル形式の
+\family sans
+閲覧ソフトウェア
+\family default
+で
+\begin_inset Quotes erd
+\end_inset
+
+sioyek
+\begin_inset Quotes erd
+\end_inset
+
+を選んでください．このようにすると，
+
+\family sans
+SioYek
+\family default
+側で\SpecialChar LyX
+固有の設定をする必要はありません．
+\family sans
+Sioyek
+\family default
+の既定では，
+マウスクリックでの遡及検索は切になっています．有効にするにはF4を打鍵してください（
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+toggle_synctex
+\end_layout
+
+\end_inset
+
+コマンド）．すると，
+テキスト上で右クリックすると遡及検索を入切することができます．
 \end_layout
 
 \begin_layout Subsubsection*

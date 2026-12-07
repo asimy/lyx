@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 640
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 661
 \begin_document
 \begin_header
 \save_transient_properties false
@@ -68,6 +68,41 @@ ruby
 \end_modules
 \maintain_unincluded_children no
 \begin_local_layout
+### Inserted by lyx2lyx (legacy LyX-Code) ###
+Style LyX-Code
+	Category              MainText
+	Margin                Static
+	LatexType             Environment
+	LatexName             lyxcode
+	NextNoIndent          1
+	LeftMargin            MMM
+	RightMargin           MMM
+	TopSep                0.5
+	BottomSep             0.5
+	Align                 Left
+	AlignPossible         Block, Left, Right, Center
+	LabelType             No_Label
+	FreeSpacing           1
+	Preamble
+		\newenvironment{lyxcode}
+			{\par\begin{list}{}{
+				\setlength{\rightmargin}{\leftmargin}
+				\setlength{\listparindent}{0pt}% needed for AMS classes
+				\raggedright
+				\setlength{\itemsep}{0pt}
+				\setlength{\parsep}{0pt}
+				\normalfont\ttfamily}%
+			 \item[]}
+			{\end{list}}
+	EndPreamble
+	Font
+	  Family              Typewriter
+	EndFont
+	DocBookTag            programlisting
+	DocBookTagType        paragraph
+	DocBookAttr           language='lyx'
+End
+### End of insertion by lyx2lyx (legacy LyX-Code) ###
 InsetLayout Flex:圏点
   LyxType       charstyle
   LatexType     command
@@ -142,6 +177,7 @@ End
 \pdf_quoted_options "linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue, pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
 \papersize a4
 \use_geometry false
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -185,12 +221,13 @@ End
 \end_branch
 \index 索引
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \secnumdepth 3
 \tocdepth 3
 \paragraph_separation skip
 \defskip halfline
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style english
@@ -250,7 +287,7 @@ literal "false"
 \begin_inset Newline newline
 \end_inset
 
-第2.4.x版
+第2.5.x版
 \begin_inset Note Note
 status collapsed
 
@@ -1499,6 +1536,13 @@ arg   "copy"
 
 \family sans
 \series bold
+特殊なコピー
+\end_layout
+
+\begin_layout Itemize
+
+\family sans
+\series bold
 貼り付け
 \family default
 \series default
@@ -1630,24 +1674,29 @@ arg   "dialog-show findreplace"
 \end_layout
 
 \begin_layout Standard
-はじめの3つに関しては自明でしょう．\SpecialChar LyX
-と他のプログラムの間でも，
 
 \family sans
 \series bold
 切り取り
+\family default
 \series default
-・
+，
+
+\family sans
 \series bold
 コピー
+\family default
 \series default
-・
+，
+
+\family sans
 \series bold
 貼り付け
 \family default
 \series default
-を使って，
-文をコピーすることができます．
+に関しては自明でしょう．\SpecialChar LyX
+と他のプログラムの間でも，
+これらの機能を使って文をコピーすることができます．
 \family sans
 \series bold
 切り取り
@@ -1703,6 +1752,44 @@ arg   "dialog-show findreplace"
 
 \family sans
 \series bold
+特殊なコピー
+\family default
+\series default
+
+\begin_inset space \thinspace{}
+\end_inset
+
+では，
+選択した文を外部クリップボードに，
+\SpecialChar LaTeX
+やXHTML，
+DocBookのような特定の形式でコピーすることができます（つまり\SpecialChar LyX
+がこれらの形式に書き出すときと同じように）．さらに下層メニュー内には
+\family sans
+\series bold
+平文としてコピー（除ラベル）
+\family default
+\series default
+もあります．これは既定の
+\family sans
+\series bold
+コピー
+\family default
+\series default
+動作に似ていますが，
+一つだけ違う点があります．（「概要」や「定理」，
+さらには連番箇条書き段落の番号のように）段落にラベルが割り当てられている場合，
+そのラベルを前に付けないのです．選択部分の文のみが得られることになります．
+\end_layout
+
+\begin_layout Standard
+下層メニュー
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\family sans
+\series bold
 特別な貼付け
 \family default
 \series default
@@ -1730,7 +1817,7 @@ PDF
 status collapsed
 
 \begin_layout Plain Layout
-OS Xのみ
+macOSのみ
 \end_layout
 
 \end_inset
@@ -2538,7 +2625,7 @@ arg   "screen-recenter"
 キーを押すと，
 カーソル位置が，
 \SpecialChar LyX
-メインウィンドウの縦方向中央に来るようにすることができます．
+メインウィンドウの垂直方向中央に来るようにすることができます．
 \end_layout
 
 \begin_layout Subsection
@@ -10559,11 +10646,36 @@ nolink "false"
 \begin_layout Subsubsection
 
 \family sans
-\SpecialChar LyX
 コード
+\family default
+
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+コード
+\begin_inset IndexMacro sortkey
+status open
+
+\begin_layout Plain Layout
+こと
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\family sans
+
 \begin_inset CommandInset label
 LatexCommand label
-name "subsec:LyXコード"
+name "subsec:コード"
 
 \end_inset
 
@@ -10571,84 +10683,15 @@ name "subsec:LyXコード"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Index idx
-range none
-pageformat default
-status collapsed
-
-\begin_layout Plain Layout
-\SpecialChar LyX
-コード
-\begin_inset IndexMacro sortkey
-status open
-
-\begin_layout Plain Layout
-Lyxこと
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
 
 \family sans
-\SpecialChar LyX
-
 \series bold
 コード
 \family default
 \series default
-環境は，
-\SpecialChar LyX
-独自の拡張です．この環境中では，
-文章は，
-タイプライタ様式のフォントで組版され，
-
+環境では，
+文章はタイプライタ様式のフォントで組版されます．
 \family sans
-\series bold
-スペース
-\family default
-\series default
-キーは，
-固定幅の空白として取り扱われます
-\begin_inset Foot
-status collapsed
-
-\begin_layout Plain Layout
-
-\family sans
-\SpecialChar LyX
-
-\series bold
-コード
-\family default
-\series default
-環境中では，
-
-\family sans
-\series bold
-スペース
-\family default
-\series default
-キーは単語区切りではなく，
-
-\family sans
-\series bold
-非改行空白
-\family default
-\series default
-として扱われます．
-\end_layout
-
-\end_inset
-
-．
-\family sans
-\SpecialChar LyX
-
 \series bold
 コード
 \family default
@@ -10669,28 +10712,38 @@ status collapsed
 \family default
 環境は，
 \SpecialChar LyX
-中で空白を連続して入れることのできる唯一の環境です．ただし空白行を入れたい場合には
+中で空白を連続して入れることのできる唯一の環境です．
 \begin_inset Info
 type  "shortcut"
 arg   "newline-insert newline"
 \end_inset
 
-(
+（
 \family typewriter
 break-line
 \family default
-関数)が必要です．
+関数）と
 \family sans
 Return
 \family default
-では段落が終わってしまいます．けれども
+は，
+ともに改行を行います．
 \family sans
 Return
 \family default
-で段落環境がリセットされるわけではありません．そのため
-\family sans
-\SpecialChar LyX
+を繰り返し打鍵することで（複数の）空行を入力することができます（ただし
+\begin_inset Info
+type  "shortcut"
+arg   "newline-insert newline"
+\end_inset
 
+ではだめです）．
+\family sans
+Return
+\family default
+では，
+段落環境がリセットされるわけではありません．そのため
+\family sans
 \series bold
 コード
 \family default
@@ -10698,8 +10751,6 @@ Return
 環境を終わる場合には，
 自分で段落環境を変える必要があります．また
 \family sans
-\SpecialChar LyX
-
 \series bold
 コード
 \family default
@@ -10708,60 +10759,7 @@ Return
 \end_layout
 
 \begin_layout Standard
-この環境には，
-少しわかりにくい，
-いくつかの癖があります．
-\end_layout
-
-\begin_layout Itemize
-新しい段落の初めでは
-\begin_inset Info
-type  "shortcut"
-arg   "newline-insert newline"
-\end_inset
-
-を使えません．(つまり，
-
-\family sans
-Return
-\family default
-のすぐ後に
-\begin_inset Info
-type  "shortcut"
-arg   "newline-insert newline"
-\end_inset
-
-を入れることができません．)
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Info
-type  "shortcut"
-arg   "newline-insert newline"
-\end_inset
-
-のすぐ後に
-\family sans
-Space
-\family default
-を入れることができないので，
-
-\begin_inset Info
-type  "shortcut"
-arg   "command-alternatives math-space ; space-insert protected"
-\end_inset
-
-を使ってください．
-\end_layout
-
-\begin_layout Itemize
-何も入っていない段落や何も入っていない行を作ることはできません．空白にしたい行には，
-少なくとも一つの
-\family sans
-Space
-\family default
-を入れて下さい．さもないと \SpecialChar LaTeX
-がエラーを起こします．
+以下の点に留意してください．
 \end_layout
 
 \begin_layout Itemize
@@ -10824,8 +10822,6 @@ n");
 \begin_layout Standard
 
 \family sans
-\SpecialChar LyX
-
 \series bold
 コード
 \family default
@@ -10943,44 +10939,20 @@ status open
 環境は，
 
 \family sans
-\SpecialChar LyX
-
 \series bold
 コード
 \family default
 \series default
 に類似の環境ですが，
-中身がコンピュータのコンソールテキストのように取り扱われる点が異なります．つまり，
-
-\family sans
-\series bold
+すべての\SpecialChar LaTeX
+出力が，
+処理された形ではなくコードのまま（文字通り）
+\emph on
 原文儘
-\series default
-(verbatim)
-\family default
-には段落が存在しないので，
+\emph default
+で出力される点が異なります．したがって，
 
 \family sans
-Return
-\family default
-は改行を行います．
-\family sans
-\SpecialChar LyX
-
-\family default
-\series bold
-コード
-\series default
-と比較すると，
-
-\family sans
-Space
-\family default
-キーは，
-(非改行空白ではなく)文中の通常の空白として取り扱われ，
-空白行を作ることもできます．
-\family sans
-\SpecialChar LyX
 コード
 \family default
 とは違って，
@@ -10999,6 +10971,7 @@ Space
 \end_layout
 
 \begin_layout Itemize
+あるいは，
 ハイパーリンク・ボックス・脚註・傍註・註釈・数式・引用・目次項目・用語項目・ラベル・表・図・プログラムリスト・フロート・\SpecialChar TeX
 コードを入れること
 \end_layout
@@ -11399,8 +11372,6 @@ arg   "depth-decrement"
 \begin_layout Itemize
 
 \family sans
-\SpecialChar LyX
-
 \series bold
 コード
 \end_layout
@@ -12412,8 +12383,7 @@ Return
 \end_layout
 
 \begin_layout LyX-Code
-ここは\SpecialChar LyX
-コード環境で，
+ここはコード環境で，
 第1階層すなわちもっとも外側の階層です．これから私たちは
 \family sans
 Return
@@ -12458,10 +12428,6 @@ arg   "depth-increment"
 \series default
 が，
 親環境(
-\family sans
-\SpecialChar LyX
-
-\family default
 \series bold
 コード
 \series default
@@ -13573,7 +13539,7 @@ arg   "command-alternatives math-space ; space-insert protected"
 \end_layout
 
 \begin_layout Subsection
-横方向の空白
+水平方向の空白
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:横方向の空白"
@@ -13602,7 +13568,7 @@ status open
 status open
 
 \begin_layout Plain Layout
-横方向の—
+水平方向の—
 —
 
 \begin_inset IndexMacro sortkey
@@ -13628,7 +13594,7 @@ status open
 \end_layout
 
 \begin_layout Standard
-横方向の空白は，
+水平方向の空白は，
 すべて
 \begin_inset space \thinspace{}
 \end_inset
@@ -13638,7 +13604,7 @@ status open
 \series bold
 挿入\SpecialChar menuseparator
 整形\SpecialChar menuseparator
-横方向の空白
+水平方向の空白
 \family default
 \series default
 
@@ -14842,7 +14808,7 @@ Edge
 \end_layout
 
 \begin_layout Subsection
-縦方向の空白
+垂直方向の空白
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:縦方向の空白"
@@ -14871,7 +14837,7 @@ status open
 status open
 
 \begin_layout Plain Layout
-縦方向の—
+垂直方向の—
 —
 
 \begin_inset IndexMacro sortkey
@@ -14903,7 +14869,7 @@ status open
 \series bold
 挿入\SpecialChar menuseparator
 整形\SpecialChar menuseparator
-縦方向の空白
+垂直方向の空白
 \family default
 \series default
 
@@ -16483,7 +16449,27 @@ nolink "false"
 出力を失敗させてしまうものがあるかもしれません．これも，
 \SpecialChar LyX
 は事前に同定することができないので，
-ユーザーが試験してみる必要があります．
+ユーザーが試験してみる必要があります．また，
+
+\family sans
+\series bold
+副フォント
+\family default
+\series default
+欄では，
+第二言語や（キリル文字のような）特定の文字を用いるすべての言語用に特定のフォントを設定することができます．詳しくは第
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:言語固有フォント"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+節を参照してください．
 \end_layout
 
 \begin_layout Standard
@@ -17421,6 +17407,43 @@ Modern
 \family default
 」)しか，
 数式フォントに指定することはできません．
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:言語固有フォント"
+
+\end_inset
+
+言語固有フォント・文字固有フォント
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+\series bold
+非TeXフォントを使用
+\family default
+\series default
+を選択すると，
+文書設定内に
+\family sans
+\series bold
+副フォント
+\family default
+\series default
+というパネルが新たに表示され，
+一般のフォント設定パネルは
+\family sans
+\series bold
+主フォント
+\family default
+\series default
+に改名されます．この新しいパネルでは，
+特定の言語や（キリル文字のような）特定の文字用にいろいろなフォントを設定することができます．これは，
+選択した主フォントが第二言語のすべての文字をサポートしない場合に，
+往々にして必要となります．
 \end_layout
 
 \begin_layout Subsection
@@ -19180,6 +19203,19 @@ nolink "false"
 \end_inset
 
 を有効にしてください．これをマークしてもハイフネーションは正しく行われます．
+\begin_inset Newline newline
+\end_inset
+
+短い一節の言語を段落全体の言語にすることなく切り替えたいとき —
+ その一節が段落の一番最初に来ているときでさえも —
+，
+そのときには
+\family sans
+\series bold
+行内言語切替
+\family default
+\series default
+を有効にしてください．
 \end_layout
 
 \begin_layout Standard
@@ -25011,7 +25047,7 @@ name "subsec:画像形式"
 \begin_layout Standard
 画像
 \begin_inset Foot
-status open
+status collapsed
 
 \begin_layout Plain Layout
 静的な画像以外にも画像生成スクリプトを使用することができます．たとえば，
@@ -30415,14 +30451,14 @@ name "subsec:範囲付き演算子"
 記号の直後で上付き文字や下付き文字を入力するときと同じようにすれば入力することができます．和記号の場合は，
 別行立て数式では上限は記号の上に下限は記号の下に自動的に配置され，
 行内数式の場合は記号の横に配置されます．つまり行内数式は
-\begin_inset Formula $\sum_{n=0}^{\infty}\frac{1}{n!}=e$
+\begin_inset Formula $\sum^{\infty}_{n=0}\frac{1}{n!}=e$
 \end_inset
 
  と表記され，
 別行立て数式では
 \begin_inset Formula 
 \[
-\sum_{n=0}^{\infty}\frac{1}{n!}=e
+\sum^{\infty}_{n=0}\frac{1}{n!}=e
 \]
 
 \end_inset
@@ -32951,11 +32987,11 @@ boldsymbol
 \end_layout
 
 \begin_layout Subsection
-数式内文章
+数式内テキスト
 \begin_inset Index idx
 range none
 pageformat default
-status collapsed
+status open
 
 \begin_layout Plain Layout
 数式
@@ -32970,15 +33006,15 @@ status open
 
 
 \begin_inset IndexMacro subentry
-status open
+status collapsed
 
 \begin_layout Plain Layout
-文章
+テキスト
 \begin_inset IndexMacro sortkey
 status open
 
 \begin_layout Plain Layout
-ふんしよう
+てきすと
 \end_layout
 
 \end_inset
@@ -33006,20 +33042,533 @@ status open
 数式パネル
 \family default
 \series default
-の中の
+の
 \begin_inset Info
 type  "icon"
 arg   "math-insert \\font"
 \end_inset
 
-ボタンにある項目「
+ボタンにある各項目から得られる数式内テキストを使用してください．項目のうち
 \family sans
 \series bold
-標準文章モード
+基本テキスト
 \family default
 \series default
-」(あるいを選択して得られる，
-数式内文章を使用してください．\SpecialChar LyX
+，
+
+\family sans
+\series bold
+適応テキスト（AMS）
+\family default
+\series default
+，
+
+\family sans
+\series bold
+ローマン体テキスト
+\family default
+\series default
+，
+
+\family sans
+\series bold
+標準フォントテキスト
+\family default
+\series default
+は，
+通常の文章を打つのに用いることができます．これらのテキストは改行することができないことに注意してください．これらのコマンドの違いは，
+フォントがどのように設定されるかです．
+\family sans
+\series bold
+基本テキスト
+\family default
+\series default
+と
+\family sans
+\series bold
+適応テキスト（AMS）
+\family default
+\series default
+は，
+周りに設定されているフォントを継承します．
+\family sans
+\series bold
+ローマン体テキスト
+\family default
+\series default
+はテキストがセリフ体フォントで設定されることを確実にします．
+\family sans
+\series bold
+標準フォントテキスト
+\family default
+\series default
+は，
+ベースフォント（フォント族，
+字型など）に設定します．また，
+
+\family sans
+\series bold
+基本テキスト
+\family default
+\series default
+と
+\family sans
+\series bold
+適応テキスト（AMS）
+\family default
+\series default
+の違いは，
+
+\family sans
+\series bold
+適応テキスト（AMS）
+\family default
+\series default
+が周囲のテキストの特性（上付き文字の小さいフォント寸法，
+など）に適応するのに対して，
+
+\family sans
+\series bold
+基本テキスト
+\family default
+\series default
+は既定設定を保持するところにあります．これらの実装についての詳細な違いについては，
+下層で使用している\SpecialChar LaTeX
+コマンドの取扱説明書を参照してください（対応する\SpecialChar LaTeX
+コマンドについては表
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:数式内テキストのコマンド"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+をご覧ください）．
+\begin_inset Float table
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:数式内テキストのコマンド"
+
+\end_inset
+
+数式内テキストのコマンド
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="9" columns="2">
+<features borderColor="default" oddRowsColor="default" evenRowsColor="default" tabularvalignment="middle">
+<column alignment="center" valignment="top" color="default">
+<column alignment="center" valignment="top" color="default">
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+メニュー項目
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+使用している\SpecialChar LaTeX
+コマンド
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series bold
+基本テキスト
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+mbox
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series bold
+適応テキスト（AMS）
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+text
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series bold
+ローマン体テキスト
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+textrm
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series bold
+標準フォントテキスト
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+textnormal
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series bold
+枠付きテキスト
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+fbox
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series bold
+枠付きテキスト（調整可）
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+framebox
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series bold
+行間テキスト
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+intertext
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series bold
+低高行間テキスト
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+shortintertext
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+\series bold
+枠付きテキスト
+\family default
+\series default
+と
+\family sans
+\series bold
+枠付きテキスト（調整可）
+\family default
+\series default
+は，
+テキストを枠付きボックス中に組みます．前者は既定寸法の枠付きボックスにテキストを設定します．後者のコマンドは，
+画面上に３つの空欄を表示し，
+最初の２つは角括弧に囲まれています．角括弧に囲まれた最初の空欄は幅を指定するための欄であり，
+２番目の空欄は枠内でのテキストの位置を指定するための欄です．幅は，
+付録
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:LyXで使用できる単位"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+に挙げられている通常の単位を使って指定することができます．テキスト位置は，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+l
+\end_layout
+
+\end_inset
+
+（左）・
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+c
+\end_layout
+
+\end_inset
+
+（中央）・
+\begin_inset Flex Code
+status open
+
+\begin_layout Plain Layout
+r
+\end_layout
+
+\end_inset
+
+（右）のいずれかの文字を使って指定することができます．
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+\series bold
+行間テキスト
+\family default
+\series default
+と
+\family sans
+\series bold
+低高行間テキスト
+\family default
+\series default
+は，
+多行数式環境の中にテキスト行を挿入するために用いられます．これらは他の場所では使うことができません．これらの使い方については，
+数式説明書の第18.7節「多行数式中のテキスト」を参照してください．
+\end_layout
+
+\begin_layout Standard
+\SpecialChar LyX
 内では，
 数式内文章は，
 青色ではなく黒色で表示されます．数式内文章では，
@@ -33199,7 +33748,7 @@ displaystyle
 \begin_layout Standard
 
 \size largest
-\begin_inset Formula $\mathrm{e}=\sum_{n=0}^{\infty}\frac{1}{n!}$
+\begin_inset Formula $\mathrm{e}=\sum^{\infty}_{n=0}\frac{1}{n!}$
 \end_inset
 
 
@@ -33490,7 +34039,7 @@ name "sec:相互参照"
 の強みの一つは，
 強力な相互参照機能です．カウンタを持つ文書中のすべてのもの（たとえば，
 節・フロート・脚註・数式・箇条書きなど）を参照することが可能です．文書の一部を参照するには，
-その部分にラベルが付いていることが必要です．ラベルは，
+ラベルが付いていることが必要です．ラベルは，
 参照位置を固定するとともに，
 参照用の名前をつけるのに使われます．例として，
 以下の箇条書きの第2項目を参照したいものとしましょう．
@@ -33635,6 +34184,33 @@ enu:
 は項目にラベルが既にあるかどうかをチェックし，
 なければ挿入前にラベルを生成します．ラベルを自分自身で挿入することに悩まされることはありません！
 
+\end_layout
+
+\begin_layout Standard
+
+\lang japanese
+選択された要素（節見出しや脚註，
+表および図フロート）については，
+この手順は文書構造からもっと簡単に行うことができます（第
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:文書構造"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+節参照）．参照を挿入するには，
+参照したい項目の上で右クリックして，
+この項目の相互参照を挿入を選択し，
+コンテキストメニューから希望の相互参照形式（下記参照）を選択してください．\SpecialChar LyX
+は，
+項目にダイアログの通りのラベルがあるかチェックし，
+もしなければ参照を挿入する前にそれを作成します．したがって，
+上記のすべての操作は２回のクリックで済みます．
 \end_layout
 
 \begin_layout Standard
@@ -33898,7 +34474,7 @@ on page <ページ>
 
 
 \begin_inset Note Greyedout
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -34058,10 +34634,18 @@ refstyle
 refstyle
 \series default
 パッケージが使われます．
+\lang japanese
+既定の
 \series bold
 prettyref
 \series default
-は（自分自身で設定を変えない限り）英語しかサポートしないので注意してください．書式は，
+（\SpecialChar LyX
+の「ローカライズされていない」バージョン）は（自分自身で設定を変えない限り）英語しかサポートしませんが，
+「prettyrefおよびvarioref」を選択すれば，
+多くの言語で\SpecialChar LyX
+はローカライズされた定義を生成することができます．ただし，
+これはプリアンブルやスタイルファイルに定義されている固有の定義を上書きしてしまうかもしれませんので，
+注意してください．もし自前の文字列が必要な場合には，
 文書の\SpecialChar LaTeX
 プリアンブルで，
 
@@ -34099,8 +34683,14 @@ newref
 \series bold
 refstyle
 \series default
-の場合)コマンドを使用して指定することができます．例えば，
-図への参照(ラベル接頭辞
+の場合)コマンドを使用して，
+書式を指定することができます．例えば，
+
+\series bold
+refstyle
+\series default
+の場合，
+図への参照（ラベルのショートカット
 \family sans
 
 \begin_inset Quotes erd
@@ -34112,7 +34702,7 @@ fig
 
 
 \family default
-を持つもの)を全て変更するには，
+を持つもの）を全て変更するには，
 
 \begin_inset Newline newline
 \end_inset
@@ -34129,6 +34719,8 @@ pageref{#1}ページにある図}}}
 \begin_inset Newline newline
 \end_inset
 
+というコマンドで行うことができます．（数学「定理」環境の多くのように）幅広い範囲が\SpecialChar LyX
+によって自動定義されているものの，
 
 \series bold
 prettyref
@@ -34137,10 +34729,8 @@ prettyref
 \series bold
 refstyle
 \series default
-も全型に対する参照形式を事前に定義しているわけではないことに注意してください．特に，
-数学「定理」環境の多くに対してはそうです（cleverefはこの点において，
-もっと「クレバー」です）．したがって，
-例えば命題に対して整形された参照を行いたい場合には，
+も全型に対する参照形式を事前に定義しているわけではないことに注意してください．したがって，
+例えばMyTypeに対して整形された参照を行いたい場合には，
 関連した形式を自身で定義する必要があります．
 \series bold
 prettyref
@@ -34154,7 +34744,7 @@ prettyref
 \series bold
 
 \backslash
-newrefformat{prop}{Proposition 
+newrefformat{mytype}{My Type 
 \backslash
 ref{#1}}
 \series default
@@ -34825,13 +35415,11 @@ URL文はつねに
 \series bold
 文書\SpecialChar menuseparator
 設定\SpecialChar menuseparator
+プリアンブル\SpecialChar menuseparator
 
 \series default
 LaTeX
-\series bold
-プリアンブル
 \family default
-\series default
 
 \begin_inset space \thinspace{}
 \end_inset
@@ -34938,10 +35526,10 @@ usepackage{xurl}
 \series bold
 文書\SpecialChar menuseparator
 設定\SpecialChar menuseparator
-
-\series default
-LsTeXプリアンブル
+プリアンブル\SpecialChar menuseparator
+LaTeX
 \family default
+\series default
 
 \begin_inset space \thinspace{}
 \end_inset
@@ -35255,6 +35843,35 @@ DocBoocの出力に反映します．
 現在の文書クラスで利用可能なすべてのカウンタのうち，
 どれを変更したいか，
 選択することができます．
+\end_layout
+
+\begin_layout Section
+構成ユニット
+\end_layout
+
+\begin_layout Standard
+文書クラスの中には，
+とくにbookクラスにおいて，
+「前付け」（扉や目次，
+前書きのような書籍の導入部）「本体」（本文の部分）「後付け」（付録など）と名付けられた構成ユニットに文書を分割することがサポートされているものがあります．通常，
+前付け部分は（ローマ数字などで）独立したページ番号が振られており，
+本体はまたページ１から始まります．後付け部分は，
+多くの場合独立したページ振りは行いません．これら３つのユニットの外観の詳細は，
+クラスごとに定義されています．
+\end_layout
+
+\begin_layout Standard
+\SpecialChar LyX
+では，
+これらの分割をサポートしているクラスにおいて，
+各ユニットを
+\family sans
+\series bold
+文書\SpecialChar menuseparator
+ここから構成ユニットを開始
+\family default
+\series default
+で始めることができます．
 \end_layout
 
 \begin_layout Section
@@ -39512,9 +40129,9 @@ bookクラスを使用している場合，
 \begin_inset space \thinspace{}
 \end_inset
 
-オプションを有効にすると、索引名で\SpecialChar TeX
-コードが使えるようになります。
-
+オプションを有効にすると，
+索引名で\SpecialChar TeX
+コードが使えるようになります．
 \end_layout
 
 \begin_layout Section
@@ -40320,9 +40937,9 @@ protect
 
 \begin_layout Standard
 「page」のような表現は，
-自動的に他の文書言語に翻訳されます．うまくいかない場合には、用語集の前に\SpecialChar TeX
-コードで以下の行を書き加えてください。
-
+自動的に他の文書言語に翻訳されます．うまくいかない場合には，
+用語集の前に\SpecialChar TeX
+コードで以下の行を書き加えてください．
 \end_layout
 
 \begin_layout Standard
@@ -40391,7 +41008,8 @@ nobreakspace{}ページ}
 \end_layout
 
 \begin_layout Standard
-番号をハイパーリンクにしたい場合には、文書設定の
+番号をハイパーリンクにしたい場合には，
+文書設定の
 \family sans
 PDF
 \series bold
@@ -40413,8 +41031,8 @@ Hyperref
 \begin_inset space \thinspace{}
 \end_inset
 
-を有効にし、以下のように書いてください。
-
+を有効にし，
+以下のように書いてください．
 \end_layout
 
 \begin_layout Standard
@@ -41021,8 +41639,7 @@ status open
 無回答：
 
 \series default
-なぜなら「解答」派生枝が無効になっているから。
-
+なぜなら「解答」派生枝が無効になっているから．
 \end_layout
 
 \end_inset
@@ -41035,197 +41652,8 @@ status open
 \end_layout
 
 \begin_layout Standard
-数式内など，
-派生枝を挿入することができない場所で条件付き出力を使用するには，
-各派生枝に特別な\SpecialChar LaTeX
-定義を書くとよいでしょう．例えば，
-質問派生枝用に以下のように定義し
-\begin_inset Foot
-status collapsed
-
-\begin_layout Plain Layout
-\SpecialChar LaTeX
-の文法への入門は，
-第
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "subsec:LaTeX文法"
-nolink "false"
-
-\end_inset
-
-節を参照してください．
-\end_layout
-
-\end_inset
-
-，
-
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-newcommand{
-\backslash
-question}[1]{#1}
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-newcommand{
-\backslash
-answer}[1]{}
-\end_layout
-
-\begin_layout Standard
-解答派生枝用には
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-newcommand{
-\backslash
-question}[1]{}
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-
-\backslash
-newcommand{
-\backslash
-answer}[1]{#1}
-\end_layout
-
-\begin_layout Standard
-のように定義します．
-\end_layout
-
-\begin_layout Standard
-\begin_inset Branch 質問
-inverted 0
-status open
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-\backslash
-newcommand{
-\backslash
-question}[1]{#1}
-\end_layout
-
-\begin_layout Plain Layout
-
-\backslash
-newcommand{
-\backslash
-answer}[1]{}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset Branch 解答
-inverted 0
-status collapsed
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-\backslash
-newcommand{
-\backslash
-question}[1]{}
-\end_layout
-
-\begin_layout Plain Layout
-
-\backslash
-newcommand{
-\backslash
-answer}[1]{#1}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-すると，
-条件付き出力を得るのに
-\series bold
-
-\backslash
-question{
-\series default
-\SpecialChar ldots
-
-\series bold
-}
-\series default
-と
-\series bold
-
-\backslash
-answer{
-\series default
-\SpecialChar ldots
-
-\series bold
-}
-\series default
-を使用することができるようになります．以下の例では，
-
-\series bold
-
-\backslash
-question
-\series default
-部分のみが現れます．
-\begin_inset Formula 
-\[
-x^{2}-2x-2\Rightarrow\question{x_{1}}\answer{x_{2}}=1\question{+\sqrt{3}}\answer{-\sqrt{3}}
-\]
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-数式中では，
-同様のことを数式マクロを使用して実現することができます．取扱説明書『数式篇』をご覧ください．
+派生枝を挿入することができない数式内部で条件付き出力を使用するには，
+派生枝内に数式マクロを定義するとよいでしょう．取扱説明書『数式篇』をご覧ください．
 \end_layout
 
 \begin_layout Standard
@@ -41521,8 +41949,7 @@ pdfborderstyle={/S/U/W 1}
 \end_inset
 
 とします．詳細については，
-hyperref説明書を参照してください。
-
+hyperref説明書を参照してください．
 \end_layout
 
 \end_inset
@@ -41871,8 +42298,8 @@ arg   "ert-insert"
 status collapsed
 
 \begin_layout Plain Layout
-LyX流には、枠付きボックスを使います。
-
+LyX流には，
+枠付きボックスを使います．
 \end_layout
 
 \end_inset
@@ -42100,11 +42527,15 @@ caption
 \SpecialChar menuseparator
 
 \family sans
-LaTeX
 \series bold
 プリアンブル
 \family default
 \series default
+\SpecialChar menuseparator
+
+\family sans
+LaTeX
+\family default
 
 \begin_inset space \thinspace{}
 \end_inset
@@ -42247,7 +42678,7 @@ literal "true"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage clearpage
+\begin_inset Textbreak clearpage
 \end_inset
 
 
@@ -43084,7 +43515,8 @@ literal "true"
 \series bold
 文書\SpecialChar menuseparator
 設定\SpecialChar menuseparator
-LaTeXプリアンブル
+プリアンブル\SpecialChar menuseparator
+LaTeX
 \family default
 \series default
 
@@ -43296,7 +43728,7 @@ literal "true"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage clearpage
+\begin_inset Textbreak clearpage
 \end_inset
 
 
@@ -44408,7 +44840,7 @@ func()
 
 オプションを無効にするとよいでしょう)，
 
-\begin_inset Formula $x_{j}^{i}$
+\begin_inset Formula $x^{i}_{j}$
 \end_inset
 
 を
@@ -46412,7 +46844,9 @@ name "subsec:キーボード配置表の設定"
 \end_inset
 
 ダイアログでは，
-二つまでのキーボード配置表を選ぶことができます．第
+既定のキーボード配置表を設定するか，
+カーソル下の文の言語によって自動的に\SpecialChar LyX
+に選択させることができます．第
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:キーボード配置表"
@@ -46420,8 +46854,7 @@ nolink "false"
 
 \end_inset
 
-節を参照してください．第1及び第2キーボード言語を選択することができるので，
-その後どちらを使用するかを指定してください．
+節を参照してください．
 \end_layout
 
 \begin_layout Standard
@@ -47545,7 +47978,7 @@ nolink "false"
 \end_layout
 
 \begin_layout Subsection
-切り取り・コピー・貼り付け・直近のものを貼り付け・特別な貼り付け
+切り取り・コピー・特殊なコピー・貼り付け・直近のものを貼り付け・特殊な貼り付け
 \end_layout
 
 \begin_layout Standard
@@ -48693,7 +49126,7 @@ nolink "false"
 \end_layout
 
 \begin_layout Description
-縦方向の空白 第
+垂直方向の空白 第
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:縦方向の空白"
@@ -48701,7 +49134,7 @@ nolink "false"
 
 \end_inset
 
-節に述べられている縦方向の空白を挿入します．
+節に述べられている垂直方向の空白を挿入します．
 \end_layout
 
 \begin_layout Description
@@ -53374,15 +53807,72 @@ nolink "false"
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:本文レイアウト"
+
+\end_inset
+
 本文レイアウト
 \end_layout
 
 \begin_layout Standard
-段落を字下げで区切るか行間を広げて区切るかを指定することができます．また，
-行間と本文の段組数もここで指定することができます．また，
-文章が\SpecialChar LyX
-中で整形されて表示するようにするかどうか決めることができます．これは，
-出力中で文章が整形されるかどうかを決めるのではないことに注意してください．
+このセクションでは，
+文がページ上でどのように組版されるか，
+あるいは\SpecialChar LyX
+作業域においてどのように表示されるかをカスタマイズすることができます．
+\end_layout
+
+\begin_layout Standard
+まず，
+段落を
+\family sans
+\series bold
+行頭下げ
+\family default
+\series default
+で区切るのか，
+
+\family sans
+\series bold
+垂直スペース
+\family default
+\series default
+で区切るのか，
+またそれらをどのくらいの大きさで行うのかを指定することができます．
+\family sans
+\series bold
+段落フィル
+\family default
+\series default
+では，
+段落の最後の行にある大きさ以上の余白を残すかどうかを指定し，
+またその最低限の余白の大きさを指定することができます（既定では，
+ほとんどのクラスで最小限の余白がつねに指定されているので，
+段落の最終行が完全に埋められることはありません）．
+\end_layout
+
+\begin_layout Standard
+次に，
+一般的な
+\family sans
+\series bold
+行間
+\family default
+\series default
+の指定をすることができます（各段落の余白は段落設定によって調整されるかもしれませんが）．
+\end_layout
+
+\begin_layout Standard
+さらに，
+文書が一段組のレイアウトを用いるのか（ほとんどのクラスでの既定です），
+
+\family sans
+\series bold
+二段組文書
+\family default
+\series default
+にするのかを指定することができます．
 \end_layout
 
 \begin_layout Standard
@@ -53395,30 +53885,62 @@ WYSIWYMの概念に反するのです．しかし，
 \end_layout
 
 \begin_layout Standard
-\SpecialChar LyX
-作業域で整形を行うオプションを使うと，
-\SpecialChar LyX
-画面上で文を整形するかどうか指定することができます．これは，
-\SpecialChar LyX
-内部の文にのみ影響し，
-出力には影響しません．
-\end_layout
-
-\begin_layout Standard
 
 \family sans
 \series bold
 表様式
 \family default
 \series default
-中の
+における
 \family sans
 \series bold
-既定様式設定
+既定様式
 \family default
 \series default
-では，
-新しく挿入された表がどの様式を既定として使用するかを選択できます．
+の設定は，
+新しく挿入される表が既定でどの様式を用いるかを指定することができます．
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+\series bold
+\SpecialChar LyX
+作業域で整形を行う
+\family default
+\series default
+オプションを使うと，
+\SpecialChar LyX
+画面上で文を整形するかどうか指定することができます．これは，
+\SpecialChar LyX
+内部の文にのみ影響し，
+出力には影響しません．選択肢の
+\emph on
+既定値
+\emph default
+は，
+
+\family sans
+\series bold
+ツール\SpecialChar menuseparator
+設定\SpecialChar menuseparator
+操作性\SpecialChar menuseparator
+表示
+\family default
+\series default
+で設定するのと同じような大域的な整形が使用されることを意味します（第
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:表示"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+節参照）．
 \end_layout
 
 \begin_layout Section
@@ -53782,6 +54304,14 @@ polyglossia
 babel
 \series default
 を用います．
+\end_layout
+
+\begin_layout Description
+可能ならばPolyglossia Xe\SpecialChar TeX
+またはLua\SpecialChar TeX
+を使用する場合にpolyglossiaを使用し，
+異なる設定を持つ言語においても非\SpecialChar TeX
+フォントを用います．
 \end_layout
 
 \begin_layout Description
@@ -55248,7 +55778,13 @@ nolink "false"
 
 \begin_layout Standard
 ここでは，
-索引の生成に用いる生成子を定義することができるほか，
+索引の生成に用いる
+\family sans
+\series bold
+生成子
+\family default
+\series default
+を定義することができるほか，
 複数の索引を定義することもできます(詳細は第
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -55900,23 +56436,19 @@ status open
 \series default
 記号によっては，
 プリアンブル中で(
+\family sans
 \series bold
 文書\SpecialChar menuseparator
-設定
-\begin_inset space \thinspace{}
-\end_inset
-
-
-\begin_inset space \thinspace{}
-\end_inset
-
-
-\family sans
-\series default
-\SpecialChar menuseparator
-\SpecialChar LaTeX
-プリアンブル
+設定\SpecialChar menuseparator
+プリアンブル\SpecialChar menuseparator
+LaTeX
 \family default
+
+\begin_inset space \thinspace{}
+\end_inset
+
+
+\series default
 メニュー)特別な\SpecialChar LaTeX
 パッケージを読み込む必要があることがあります．例えば，
 ユーロ記号を入れるには，
@@ -55975,6 +56507,41 @@ name "sec:形式"
 \end_layout
 
 \begin_layout Description
+LyX形式 
+\family sans
+\series bold
+一時特性を保存
+\family default
+\series default
+
+\begin_inset space \thinspace{}
+\end_inset
+
+オプションは，
+頻繁に書き換えられる文書設定やユーザー個別の設定などを文書とともに保存するかどうかを制御するものです．オプションによって制御される特性は，
+現在のところ
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+変更追跡の有効無効
+\end_layout
+
+\begin_layout Itemize
+追跡された変更の出力
+\end_layout
+
+\begin_layout Itemize
+文書ディレクトリパスの記録
+\end_layout
+
+\begin_layout Standard
+です．このオプションを無効にしておくことで，
+協働作業やバージョン管理システムを使用している時に生じうる問題（例えば不必要なマージ衝突など）を回避できます．
+\end_layout
+
+\end_deeper
+\begin_layout Description
 既定出力形式 
 \family sans
 表示
@@ -56002,19 +56569,6 @@ nolink "false"
 \end_inset
 
 をご参照ください．
-\end_layout
-
-\begin_layout Description
-外部プログラムの実行を許可 有効にすると，
-いくつかのパッケージが要求する
-\family typewriter
--shell-escape
-\family default
-オプションを付けて\SpecialChar LaTeX
-を実行します．これにはセキュリティ上のリスクがつきまとうことに注意してください．したがって，
-本当に必要なときに，
-自分のすることをよく理解している場合に限って，
-使用してください．
 \end_layout
 
 \begin_layout Description
@@ -56078,11 +56632,11 @@ LaTeX出力オプション LaTeXの書き出し時の設定を提供します．
 
 \end_deeper
 \begin_layout Description
-XHTML出力オプション 書き出し形式
+XHTML出力オプション 
 \family sans
 LyXHTML
 \family default
-用の設定．
+用での書き出し用の設定．
 \family sans
 \series bold
 厳密型
@@ -56101,72 +56655,95 @@ XHTML
 \family default
 \series default
 のそれぞれの設定については，
-取扱説明書『高度な機能篇』の「XHTMLでの数式出力」の節に詳細な解説があります．伸縮は，
-出力における数式の大きさを調整するのに用いられます．
+取扱説明書『高度な機能篇』の「XHTMLでの数式出力」の節に詳細な解説があります．
 \end_layout
 
 \begin_layout Description
-LyX形式 
+DocBook出力オプション 
 \family sans
-\series bold
-一時特性を保存
+DocBook
 \family default
-\series default
+形式での書き出し用の設定．このオプションの詳細は，
+取扱説明書『高度な機能篇』の「DocBook出力」の章に述べられています．
+\end_layout
 
+\begin_layout Description
+生成された画像の解像度因子 非\SpecialChar LaTeX
+出力（XHTML，
+DocBook）中の\SpecialChar LaTeX
+要素（数式や言語学の構造ツリーなど）をグラフィカルに表現するのに生成される画像に用いられる解像度因子です．因子は72
 \begin_inset space \thinspace{}
 \end_inset
 
-オプションは，
-頻繁に書き換えられる文書設定やユーザー個別の設定などを文書とともに保存するかどうかを制御するものです．オプションによって制御される特性は，
-現在のところ
+dpiの倍数です．したがって，
+値が高いほど画像の質が良くなります（そしてファイルサイズが大きくなります）．
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-変更追跡の有効無効
+\begin_layout Description
+外部プログラムの実行を許可 有効にすると，
+いくつかのパッケージが要求する
+\family typewriter
+-shell-escape
+\family default
+オプションを付けて\SpecialChar LaTeX
+を実行します．これにはセキュリティ上のリスクがつきまとうことに注意してください．したがって，
+本当に必要なときに，
+自分のすることをよく理解している場合に限って，
+使用してください．
 \end_layout
 
-\begin_layout Itemize
-追跡された変更の出力
-\end_layout
-
-\begin_layout Itemize
-文書ディレクトリパスの記録
-\end_layout
-
-\begin_layout Standard
-です．このオプションを無効にしておくことで，
-協働作業やバージョン管理システムを使用している時に生じうる問題（例えば不必要なマージ衝突など）を回避できます．
-\end_layout
-
-\end_deeper
 \begin_layout Section
-LaTeXプリアンブル
+プリアンブル
 \end_layout
 
 \begin_layout Standard
-このテキストフィールドには，
-特別な\SpecialChar LaTeX
-パッケージを読み込むコマンドや，
-\SpecialChar LaTeX
-コマンドの定義が入れられます．プリアンブルは，
-\SpecialChar LaTeX
-熟練者向けです．よくわからないうちは，
-ここにコマンドを入れるべきではありません．
+このセクションには，
+生成された\SpecialChar LaTeX
+文書やXHTML文書の特定の場所，
+メイン文書本体が始まる前に，
+原文儘の形で出力されるコードを書き込むことができます．書き込みには，
+各入力ウィジェット（
+\family sans
+LaTeX
+\family default
+または
+\family sans
+HTML
+\family default
+）を使用してください．
 \end_layout
 
 \begin_layout Standard
 \SpecialChar LaTeX
-の文法の入門は，
-第
+の場合は，
+プリアンブルは，
+手動でパッケージを読み込んだりコマンドを定義したりできる場所です（\SpecialChar LaTeX
+文法への入門は第
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:LaTeX文法"
+plural "false"
+caps "false"
+noprefix "false"
 nolink "false"
+tuple "list"
 
 \end_inset
 
-節にあります．
+節を参照）．XHTMLの場合は，
+たとえばCSS定義をここに追加したり変更したりすることができます．
+\end_layout
+
+\begin_layout Standard
+いずれにしても，
+プリアンブルは，
+熟練者向けツールです．よくわからないうちは，
+これを使うべきではありません．
+\end_layout
+
+\begin_layout Standard
+プリアンブルの詳細については，
+取扱説明書『高度な機能篇』の第2.4節を参照してください．
 \end_layout
 
 \begin_layout Chapter
@@ -57544,6 +58121,12 @@ URL
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:表示"
+
+\end_inset
+
 表示
 \begin_inset Index idx
 range none
@@ -57592,7 +58175,18 @@ status open
 \begin_layout Standard
 ここでは，
 \SpecialChar LyX
-内で図がどのように表示されるかを指定できます．
+の作業域内で様々な要素がどのように表示されるかを指定することができます．
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+\series bold
+画像を表示
+\family default
+\series default
+は，
+画像が表示されるのか単純に記号で表示されるのかを定めます．
 \end_layout
 
 \begin_layout Standard
@@ -57620,6 +58214,18 @@ nolink "false"
 \end_layout
 
 \begin_layout Standard
+オプションの
+\family sans
+\series bold
+LyX作業域で整形を行う
+\family default
+\series default
+を用いると，
+\SpecialChar LyX
+の画面上でテキストの整形を行うかどうかを定めることができます．
+\end_layout
+
+\begin_layout Standard
 
 \family sans
 \series bold
@@ -57632,6 +58238,25 @@ nolink "false"
 
 オプションは，
 各段落の終わりに段落標(¶)を表示します．
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+\series bold
+変更追跡中の追記に下線を引く
+\family default
+\series default
+は，
+追跡されている追記の，
+作業域におけるマークアップが対象です（出力には出ません）．
+\end_layout
+
+\begin_layout Standard
+しおりを表示では，
+作業域においてしおりがどのように視覚化されるかを選択することができます（余白内か，
+行内か，
+まったく表示しないか）．
 \end_layout
 
 \begin_layout Section
@@ -58449,41 +59074,50 @@ status open
 \begin_inset space \thinspace{}
 \end_inset
 
-を有効にして
+を有効にし，
+
+\family sans
+\series bold
+既定
+\family default
+\series default
+フィールドを
 \shape italic
-romanian.kmap
+romanian
 \shape default
-というファイル名のキーボード配置表を選択するします．
+というキーボード配置表に設定します．
 \end_layout
 
 \begin_layout Standard
-第1・第2キーボード配列表を指定することもでき，
-
-\emph on
-cua
-\emph default
-割り当てを使用している場合は，
-
-\begin_inset Info
-type  "shortcut"
-arg   "keymap-primary"
-\end_inset
-
-で第1キーボード，
-
-\begin_inset Info
-type  "shortcut"
-arg   "keymap-secondary"
-\end_inset
-
-で第2キーボードを選択することができ，
-
-\begin_inset Info
-type  "shortcut"
-arg   "keymap-toggle"
-\end_inset
-
-で二つの間を行き来することができます．
+二つ以上の言語で日常的に作業をするならば，
+カーソル下の文の言語によって自動的に\SpecialChar LyX
+がキーボード配列表を選ぶようにすることもできます．
+\family sans
+\series bold
+言語によって自動的にキーボード配列表を選択
+\family default
+\series default
+を有効にし，
+使用する各言語にキーボード配列表を割り当てると同時に，
+割り当てていない言語用に
+\family sans
+\series bold
+既定
+\family default
+\series default
+配列表を指定してください．また，
+\SpecialChar LyX
+関数の
+\family sans
+keymap-select
+\family default
+と
+\family sans
+keymap-off
+\family default
+を好みのキーに割り当てることによって，
+いつでも手動で設定したキーボード配列表に切り替えたり，
+キーボード配列表をオフにしたりすることができます．
 \end_layout
 
 \begin_layout Standard
@@ -60790,7 +61424,7 @@ baselineskip
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -61308,7 +61942,7 @@ literal "false"
 
 
 \begin_inset Flex URL
-status open
+status collapsed
 
 \begin_layout Plain Layout
 https://mirrors.ctan.org/indexing/xindex/doc/xindex-doc.pdf
@@ -61456,6 +62090,77 @@ status collapsed
 
 \begin_layout Plain Layout
 https://mirrors.ctan.org/macros/latex/contrib/caption/caption.pdf
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "cleveref"
+literal "false"
+
+\end_inset
+
+\SpecialChar LaTeX
+パッケージ
+\series bold
+cleveref
+\series default
+
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset IndexMacro sortkey
+status open
+
+\begin_layout Plain Layout
+latexはつけし
+\end_layout
+
+\end_inset
+
+\SpecialChar LaTeX
+パッケージ
+\begin_inset IndexMacro subentry
+status collapsed
+
+\begin_layout Plain Layout
+cleveref
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+の
+\begin_inset CommandInset href
+LatexCommand href
+name "取扱説明書"
+target "https://mirrors.ctan.org/macros/latex/contrib/enumitem/enumitem.pdf"
+literal "false"
+
+\end_inset
+
+:
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://mirrors.ctan.org/macros/latex/contrib/cleveref/cleveref.pdf
 \end_layout
 
 \end_inset
@@ -61963,6 +62668,77 @@ https://mirrors.ctan.org/macros/latex/contrib/refstyle/refstyle.pdf
 \begin_layout Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+key "zref-clever"
+literal "false"
+
+\end_inset
+
+\SpecialChar LaTeX
+パッケージ
+\series bold
+zref-cleveref
+\series default
+
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset IndexMacro sortkey
+status open
+
+\begin_layout Plain Layout
+latexはつけし
+\end_layout
+
+\end_inset
+
+\SpecialChar LaTeX
+パッケージ
+\begin_inset IndexMacro subentry
+status open
+
+\begin_layout Plain Layout
+zref-cleveref
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+の
+\begin_inset CommandInset href
+LatexCommand href
+name "取扱説明書"
+target "https://mirrors.ctan.org/macros/latex/contrib/zref-clever/zref-clever-doc.pdf"
+literal "false"
+
+\end_inset
+
+:
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://mirrors.ctan.org/macros/latex/contrib/zref-clever/zref-clever-doc.pdf
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
 key "Arabic"
 literal "true"
 
@@ -62171,7 +62947,7 @@ https://wiki.lyx.org/Windows/Japanese
 \end_layout
 
 \begin_layout Standard
-\begin_inset Newpage newpage
+\begin_inset Textbreak newpage
 \end_inset
 
 
@@ -62272,8 +63048,8 @@ nobreakspace{}ページ}}
 status collapsed
 
 \begin_layout Plain Layout
-このコマンドは、頁番号をクリック可能なハイパーリンクにします。
-詳しくは第
+このコマンドは，
+頁番号をクリック可能なハイパーリンクにします．詳しくは第
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:用語集オプション"
@@ -62281,8 +63057,7 @@ nolink "false"
 
 \end_inset
 
-節を参照。
-
+節を参照．
 \end_layout
 
 \end_inset

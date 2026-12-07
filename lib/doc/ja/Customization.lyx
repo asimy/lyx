@@ -1,5 +1,5 @@
 #LyX 2.6 created this file. For more info see https://www.lyx.org/
-\lyxformat 658
+\lyxformat 661
 \begin_document
 \begin_header
 \save_transient_properties false
@@ -33,6 +33,41 @@ ruby
 \maintain_unincluded_children no
 \begin_local_layout
 Format 57
+### Inserted by lyx2lyx (legacy LyX-Code) ###
+Style LyX-Code
+	Category              MainText
+	Margin                Static
+	LatexType             Environment
+	LatexName             lyxcode
+	NextNoIndent          1
+	LeftMargin            MMM
+	RightMargin           MMM
+	TopSep                0.5
+	BottomSep             0.5
+	Align                 Left
+	AlignPossible         Block, Left, Right, Center
+	LabelType             No_Label
+	FreeSpacing           1
+	Preamble
+		\newenvironment{lyxcode}
+			{\par\begin{list}{}{
+				\setlength{\rightmargin}{\leftmargin}
+				\setlength{\listparindent}{0pt}% needed for AMS classes
+				\raggedright
+				\setlength{\itemsep}{0pt}
+				\setlength{\parsep}{0pt}
+				\normalfont\ttfamily}%
+			 \item[]}
+			{\end{list}}
+	EndPreamble
+	Font
+	  Family              Typewriter
+	EndFont
+	DocBookTag            programlisting
+	DocBookTagType        paragraph
+	DocBookAttr           language='lyx'
+End
+### End of insertion by lyx2lyx (legacy LyX-Code) ###
 InsetLayout Flex:MenuItem
 LyxType               charstyle
 LabelString           menu
@@ -251,7 +286,7 @@ LatexCommand tableofcontents
 
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 本文書を修正する際には，
@@ -949,13 +984,13 @@ nolink "false"
 status collapsed
 
 \begin_layout Plain Layout
-templates/
+themes/
 \end_layout
 
 \end_inset
 
- このディレクトリには，
-色彩テーマを定義する拡張子
+ 色彩テーマを定義する，
+拡張子が
 \begin_inset Flex Code
 status collapsed
 
@@ -965,9 +1000,9 @@ status collapsed
 
 \end_inset
 
-のファイルが収められています．色彩テーマは，
+のファイルが含まれています．色彩テーマは，
 \SpecialChar LyX
-文書ビューの各要素の色彩を定義する色彩の組です．
+の文書表示の各要素の色を定義する色彩セットです．文書の出力自体には影響しません．
 \end_layout
 
 \begin_layout Labeling
@@ -8639,7 +8674,8 @@ AddToCiteEngine <エンジン>
 
 \end_inset
 
- 引用参考文献の表示能力を拡張します．詳細については、第
+ 引用参考文献の表示能力を拡張します．詳細については，
+第
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:引用エンジンの説明"
@@ -16024,7 +16060,7 @@ TheoremName
 \end_inset
 
  これを使用すると，
-現行のスタイルがAMS定理（
+この様式がAMS定理（
 \begin_inset Flex Code
 status collapsed
 
@@ -16046,7 +16082,61 @@ newtheorem
 
 \end_inset
 
-の最初の必須引数）で使用されます．
+の最初の必須引数）で使用されるものです．文書中でこの様式が用いられると，
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+newtheorem
+\end_layout
+
+\end_inset
+
+を使った，
+一致する定理の定義がプリアンブルに挿入されます．この
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+newtheorem
+\end_layout
+
+\end_inset
+
+コマンドをなくしたいときには（たとえば文書クラスが既にそれを提供しているなど），
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+theoremname
+\end_layout
+
+\end_inset
+
+をこの定理名として，
+レイアウト中に
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+Provides newtheorem:
+\emph on
+theoremname
+\emph default
+ 1
+\end_layout
+
+\end_inset
+
+と宣言することができます．
 \end_layout
 
 \begin_layout Description
@@ -16112,7 +16202,7 @@ TheoremCrossRefName
  この定理に対する整形された相互参照のラベルで使用される（英語）名です．これは，
 ある相互参照パッケージが，
 特定の定理型に対して定義を提供していない場合で，
-自動的に多言語に翻訳されない場合に使用されます．相互参照以外では，
+自動的に他言語に翻訳される場合に使用されます．相互参照以外では，
 文書自身のこの定理の名前（「caption」）を定義するのに使用されますので，
 つねに指定されなくてはなりません．つねに最初の文字を大文字で綴るようにしてください（例：
 「Theorem」）．
@@ -17761,7 +17851,7 @@ nolink "false"
 
 の
 \begin_inset Flex Code
-status open
+status collapsed
 
 \begin_layout Plain Layout
 LabelString
@@ -19480,12 +19570,22 @@ InsetLayout
 status collapsed
 
 \begin_layout Plain Layout
-Escape
+EscapeChars
 \end_layout
 
 \end_inset
 
- この差込枠の文脈でエスケープしなくてはならない各文字を定義します．
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+]　この差込枠の文脈でエスケープしなくてはならない各文字を定義します．
 \end_layout
 
 \begin_layout Description
@@ -20165,8 +20265,6 @@ status collapsed
 コードや派生枝），
 ラベルが動的に変更されます．差込枠がカウンタを持っている場合には，
 プレースホルダ
-\lang japanese
-
 \begin_inset Flex Code
 status collapsed
 
@@ -20176,8 +20274,6 @@ status collapsed
 
 \end_inset
 
-
-\lang japanese
 を使ってラベルにカウンタを表示させることができます（例：
 「脚註##」）．さらに，
 他のカウンタ値を参照するときには，
@@ -20328,6 +20424,7 @@ status collapsed
 \begin_layout Plain Layout
 Command,
  Environment,
+ SimpleCommand,
  None
 \end_layout
 
@@ -24614,6 +24711,40 @@ PrettyFormat
 \end_inset
 
 が使用されます．
+\end_layout
+
+\begin_layout Description
+StepOtherCounter [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+文字列
+\end_layout
+
+\end_inset
+
+=
+\begin_inset Quotes erd
+\end_inset
+
+
+\begin_inset Quotes erd
+\end_inset
+
+] ここで定義されるカウンタが進むときに，
+同時につねに進むような別のカウンタを（カウンタ名で）指定します．「none」を指定したときには，
+同時に進む別のカウンタはありません（これは継承した
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+StepOtherCounter
+\end_layout
+
+\end_inset
+
+設定をリセットするのに使うことができます）．
 \end_layout
 
 \begin_layout Description

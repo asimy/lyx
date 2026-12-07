@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 661
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -48,6 +48,7 @@
 \use_hyperref false
 \papersize default
 \use_geometry true
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -80,12 +81,13 @@
 \table_alt_row_colors_start 1
 \index Index
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \secnumdepth 3
 \tocdepth 3
 \paragraph_separation indent
 \paragraph_indentation default
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style english
@@ -202,13 +204,14 @@ Beamer
 
 \end_inset
 
-クラスを用いると、発表スライドを生成することができます。
-これは
+クラスを用いると，
+発表スライドを生成することができます．これは
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-視覚的に、高度にカスタマイズ可能であり
+視覚的に，
+高度にカスタマイズ可能であり
 \end_layout
 
 \begin_layout Itemize
@@ -224,7 +227,8 @@ Beamer
 \end_layout
 
 \begin_layout Itemize
-多様な進行ルートを入れ込むことが可能で(スライドには、あらゆるハイパーリンクを入れることができます)
+多様な進行ルートを入れ込むことが可能で(スライドには，
+あらゆるハイパーリンクを入れることができます)
 \end_layout
 
 \begin_layout Itemize
@@ -241,8 +245,7 @@ Beamer
 \end_layout
 
 \begin_layout Itemize
-他にも多くの特徴を持ちます。
-
+他にも多くの特徴を持ちます．
 \end_layout
 
 \end_deeper
@@ -267,7 +270,8 @@ status open
 \end_layout
 
 \begin_layout Frame
-この発表は、
+この発表は，
+
 \end_layout
 
 \begin_deeper
@@ -285,14 +289,14 @@ Beamer
 \end_layout
 
 \begin_layout Itemize
-とくに、これらを\SpecialChar LyX
+とくに，
+これらを\SpecialChar LyX
 中でどのように使うことができるか
 \end_layout
 
 \end_deeper
 \begin_layout Frame
-を説明します。
-
+を説明します．
 \begin_inset Flex Structure
 status collapsed
 
@@ -302,7 +306,9 @@ Beamer
 
 \end_inset
 
-自身についての、もっと一般的で包括的な情報は、当該クラスの浩瀚な取扱説明書
+自身についての，
+もっと一般的で包括的な情報は，
+当該クラスの浩瀚な取扱説明書
 \begin_inset CommandInset citation
 LatexCommand cite
 key "beamer-ug"
@@ -310,8 +316,7 @@ literal "true"
 
 \end_inset
 
-を参照してください。
-
+を参照してください．
 \end_layout
 
 \begin_layout Section
@@ -332,7 +337,8 @@ status open
 \end_layout
 
 \begin_layout Frame
-通常、発表には
+通常，
+発表には
 \end_layout
 
 \begin_deeper
@@ -350,9 +356,9 @@ status open
 
 \end_deeper
 \begin_layout Frame
-などが含まれます。
-以下では、全体構造のうちの、これらの各部について説明します。
-
+などが含まれます．以下では，
+全体構造のうちの，
+これらの各部について説明します．
 \end_layout
 
 \begin_layout Standard
@@ -377,7 +383,9 @@ status open
 
 \begin_layout Frame
 \SpecialChar LyX
-では、表題ページは、
+では，
+表題ページは，
+
 \begin_inset Flex Structure
 status collapsed
 
@@ -437,14 +445,14 @@ status collapsed
 
 \end_inset
 
-の各レイアウトで構成されます。
-
+の各レイアウトで構成されます．
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-これらの要素は、各々はどれも必須ではありませんが、少なくともひとつは必要です。
-
+これらの要素は，
+各々はどれも必須ではありませんが，
+少なくともひとつは必要です．
 \end_layout
 
 \begin_layout Itemize
@@ -458,8 +466,7 @@ Beamer
 
 \end_inset
 
-のテーマで決められています)。
-
+のテーマで決められています)．
 \end_layout
 
 \begin_layout Itemize
@@ -512,7 +519,8 @@ status collapsed
 
 \end_inset
 
-では、
+では，
+
 \begin_inset Flex Alert
 status collapsed
 
@@ -526,9 +534,9 @@ status collapsed
 
 \end_inset
 
-で「短縮形」を定義することができます。
-これらは、サイドバーやヘディングで使用されます(ただし、サイドバーやヘディングがテーマで実際に提供されている場合のみ)。
-
+で「短縮形」を定義することができます．これらは，
+サイドバーやヘディングで使用されます(ただし，
+サイドバーやヘディングがテーマで実際に提供されている場合のみ)．
 \end_layout
 
 \begin_layout Itemize
@@ -551,8 +559,8 @@ status collapsed
 
 \end_inset
 
-を選ぶと、表題頁にはサイドバーやヘディングが現れません。
-
+を選ぶと，
+表題頁にはサイドバーやヘディングが現れません．
 \end_layout
 
 \end_deeper
@@ -586,9 +594,9 @@ Beamer
 
 \end_inset
 
-では、スライドのことを「フレーム」と呼びます。
-フレーム内のものは全て、1つのスライドに収められます(スライドの中に副スライドを収めることもあります)。
-
+では，
+スライドのことを「フレーム」と呼びます．フレーム内のものは全て，
+1つのスライドに収められます(スライドの中に副スライドを収めることもあります)．
 \end_layout
 
 \begin_deeper
@@ -603,13 +611,13 @@ status collapsed
 
 \end_inset
 
-段落様式を選んでください。
-
+段落様式を選んでください．
 \end_layout
 
 \begin_layout Itemize
-フレームの見出しは「フレーム見出し」差込枠に書き込まなくてはなりません。
-この差込枠は、新規フレームには自動的に用意されますが、 
+フレームの見出しは「フレーム見出し」差込枠に書き込まなくてはなりません．この差込枠は，
+新規フレームには自動的に用意されますが，
+ 
 \begin_inset Flex Alert
 status collapsed
 
@@ -620,12 +628,12 @@ status collapsed
 
 \end_inset
 
-で手動で挿入することもできます。
-
+で手動で挿入することもできます．
 \end_layout
 
 \begin_layout Itemize
-あるいは、
+あるいは，
+
 \begin_inset Flex Structure
 status collapsed
 
@@ -635,9 +643,9 @@ status collapsed
 
 \end_inset
 
-レイアウトを使用することもできます。
-これを使うと、(あまり用いられませんが)フレーム見出し短縮形のオプションと、重ね合わせ指定のオプション(こちらの方が重要です)が提供されます。
-
+レイアウトを使用することもできます．これを使うと，
+(あまり用いられませんが)フレーム見出し短縮形のオプションと，
+重ね合わせ指定のオプション(こちらの方が重要です)が提供されます．
 \end_layout
 
 \begin_layout Itemize
@@ -651,8 +659,7 @@ status collapsed
 
 \end_inset
 
-レイアウトで付けることができます。
-
+レイアウトで付けることができます．
 \end_layout
 
 \begin_layout Itemize
@@ -675,7 +682,8 @@ literal "true"
 
 \end_inset
 
-参照)、
+参照)，
+
 \begin_inset Flex Alert
 status collapsed
 
@@ -697,8 +705,7 @@ status collapsed
 
 \end_inset
 
-で重ね合わせオプションを指定することができます(これが何であるかについては後述します)。
-
+で重ね合わせオプションを指定することができます(これが何であるかについては後述します)．
 \end_layout
 
 \end_deeper
@@ -743,13 +750,15 @@ status open
 \end_layout
 
 \begin_layout Frame
-各フレームは、フレーム全体あるいは選択した副フレームだけを、発表の後の方で何度でも再表示させることができます。
-
+各フレームは，
+フレーム全体あるいは選択した副フレームだけを，
+発表の後の方で何度でも再表示させることができます．
 \end_layout
 
 \begin_layout Frame
-それには、(このフレームで行なっているように)各フレームのフレームオプションに「label」を指定して、ラベル名を付けます。
-
+それには，
+(このフレームで行なっているように)各フレームのフレームオプションに「label」を指定して，
+ラベル名を付けます．
 \end_layout
 
 \begin_deeper
@@ -759,7 +768,8 @@ status open
 
 \end_deeper
 \begin_layout Frame
-そうしておいて、発表の後の方で
+そうしておいて，
+発表の後の方で
 \begin_inset Flex Structure
 status collapsed
 
@@ -769,8 +779,9 @@ status collapsed
 
 \end_inset
 
-レイアウトを使えば、このフレームを再表示させることができます。
-それには、ただ
+レイアウトを使えば，
+このフレームを再表示させることができます．それには，
+ただ
 \begin_inset Flex Structure
 status collapsed
 
@@ -780,7 +791,9 @@ status collapsed
 
 \end_inset
 
-レイアウトにラベル名を入力し、必要ならば、どの副スレイドを再表示させたいかを
+レイアウトにラベル名を入力し，
+必要ならば，
+どの副スレイドを再表示させたいかを
 \begin_inset Flex Alert
 status collapsed
 
@@ -791,8 +804,8 @@ status collapsed
 
 \end_inset
 
-で指定するだけです(再度「重ね合わせ」の概念については、下記参照)。
-
+で指定するだけです(再度「重ね合わせ」の概念については，
+下記参照)．
 \end_layout
 
 \begin_deeper
@@ -816,9 +829,10 @@ status collapsed
 
 \end_inset
 
- (この文章は、副スライド3でのみ表示されます。
-副スライド3は、このフレームが後で再表示された時にのみ表示されます。
-)証明ブロックの見出しの日本語化には、プリアンブルで
+ (この文章は，
+副スライド3でのみ表示されます．副スライド3は，
+このフレームが後で再表示された時にのみ表示されます．)証明ブロックの見出しの日本語化には，
+プリアンブルで
 \begin_inset Flex Bold
 status open
 
@@ -845,8 +859,7 @@ status collapsed
 
 \end_inset
 
-を参照)。
-
+を参照)．
 \end_layout
 
 \end_deeper
@@ -885,7 +898,8 @@ status collapsed
 
 \end_inset
 
-様式以外のフレームの内容物は、すべて(
+様式以外のフレームの内容物は，
+すべて(
 \begin_inset Flex Alert
 status collapsed
 
@@ -902,27 +916,27 @@ type  "shortcut"
 arg   "depth-increment"
 \end_inset
 
-を使用して)フレーム環境に入れ子にしなくてはならないことに注意してください。
-
+を使用して)フレーム環境に入れ子にしなくてはならないことに注意してください．
 \lang english
  This is done automatically if you insert new frame paragraphs.
 \end_layout
 
 \begin_layout Itemize
-内容物を入れ子にしたことは、\SpecialChar LyX
-作業領域の余白に赤い傍線で表示されます。
-
+内容物を入れ子にしたことは，
+\SpecialChar LyX
+作業領域の余白に赤い傍線で表示されます．
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-(この行のように)入れ子にしない内容物も、発表に(別のスライドとして)表示されますが、綺麗に整えられないのです。
-
+(この行のように)入れ子にしない内容物も，
+発表に(別のスライドとして)表示されますが，
+綺麗に整えられないのです．
 \end_layout
 
 \begin_layout Itemize
-ですから、これは避けてくださいね。
-
+ですから，
+これは避けてくださいね．
 \end_layout
 
 \begin_layout Standard
@@ -947,7 +961,8 @@ status open
 
 \begin_layout Frame
 \noindent
-連続したフレームは、
+連続したフレームは，
+
 \begin_inset Flex Structure
 status collapsed
 
@@ -957,8 +972,7 @@ status collapsed
 
 \end_inset
 
-段落様式で分けることができます。
-
+段落様式で分けることができます．
 \end_layout
 
 \begin_deeper
@@ -972,7 +986,8 @@ status collapsed
 
 \end_inset
 
-を挿入して新規フレームを自動で開始するのに最も便利な方法は、
+を挿入して新規フレームを自動で開始するのに最も便利な方法は，
+
 \begin_inset Flex Structure
 status collapsed
 
@@ -993,8 +1008,7 @@ status collapsed
 
 \end_inset
 
-を選ぶことです。
-
+を選ぶことです．
 \end_layout
 
 \begin_layout Block
@@ -1011,86 +1025,62 @@ status open
 \end_layout
 
 \begin_layout Block
-何のレイアウトであれ、入れ子になっている段落から、外の
+
+\lang japanese
+新規フレームを作る単純でもっと便利な方法があります．
+\begin_inset Flex Alert
+status collapsed
+
+\begin_layout Plain Layout
+
+\lang japanese
+挿入\SpecialChar menuseparator
+フレームの別段落を下に
+\end_layout
+
+\end_inset
+
+（入れ子にしていない
 \begin_inset Flex Structure
 status collapsed
 
 \begin_layout Plain Layout
+
+\lang japanese
 フレーム
 \end_layout
 
 \end_inset
 
-レイアウトに出るには、
-\begin_inset Info
-type  "shortcut"
-arg   "paragraph-break inverse"
-\end_inset
-
-を打鍵してください!
-\end_layout
-
-\begin_layout Block
-
-\lang english
-There is a simple and much more convenient way to start a new frame:
- Issue 
-\begin_inset Flex Alert
-status collapsed
-
-\begin_layout Plain Layout
-
-\lang english
-Insert\SpecialChar menuseparator
-Separated Frame Below
-\end_layout
-
-\end_inset
-
- (
+段落にいるならば
 \begin_inset Info
 type  "shortcut"
 arg   "environment-split"
 \end_inset
 
- if you are in a non-nested 
-\begin_inset Flex Structure
-status collapsed
-
-\begin_layout Plain Layout
-
-\lang english
-Frame
-\end_layout
-
-\end_inset
-
- paragraph,
- or 
+，
+フレーム内の入れ子の段落にいるならば
 \begin_inset Info
 type  "shortcut"
 arg   "environment-split outer"
 \end_inset
 
-,
- respectively,
- if you are in a nested paragraph within the frame).
- If you are in the frame heading,
- 
+）を実行してください．フレーム見出しにいるならば，
+
 \begin_inset Flex Alert
 status collapsed
 
 \begin_layout Plain Layout
 
-\lang english
-Insert\SpecialChar menuseparator
-Separated Frame Above
+\lang japanese
+挿入\SpecialChar menuseparator
+フレームの別段落を上に
 \end_layout
 
 \end_inset
 
- inserts a new,
- properly separated frame above the current one!
+で現在のフレームの上に適切に分離されたフレームが挿入されます！
+
 \end_layout
 
 \end_deeper
@@ -1129,8 +1119,8 @@ status open
 
 \begin_layout PlainFrame
 \SpecialChar LyX
-は、以下の2つの特殊なフレーム型を提供しています。
-
+は，
+以下の2つの特殊なフレーム型を提供しています．
 \end_layout
 
 \begin_deeper
@@ -1144,9 +1134,9 @@ status collapsed
 
 \end_inset
 
-は、(このフレームのように)サイドバーやヘッダがないフレームです。
-これは、内容が多かったり幅広な表があるスライドに便利です。
-
+は，
+(このフレームのように)サイドバーやヘッダがないフレームです．これは，
+内容が多かったり幅広な表があるスライドに便利です．
 \end_layout
 
 \begin_layout Enumerate
@@ -1159,14 +1149,16 @@ status collapsed
 
 \end_inset
 
-は、プログラムリストなど字句通り(verbatim)の内容が含まれている場合のように、フレームに「脆弱な」内容が含まれている時に使用します。
-
+は，
+プログラムリストなど字句通り(verbatim)の内容が含まれている場合のように，
+フレームに「脆弱な」内容が含まれている時に使用します．
 \end_layout
 
 \end_deeper
 \begin_layout PlainFrame
-白紙の脆弱フレームが欲しい場合には、脆弱フレームに「plain」オプションを渡すか、白紙フレームに「fragile」オプションを渡してください。
-
+白紙の脆弱フレームが欲しい場合には，
+脆弱フレームに「plain」オプションを渡すか，
+白紙フレームに「fragile」オプションを渡してください．
 \end_layout
 
 \begin_layout Standard
@@ -1191,7 +1183,8 @@ status open
 
 \begin_deeper
 \begin_layout Itemize
-フレームをグループ分けするには、(
+フレームをグループ分けするには，
+(
 \begin_inset Flex Structure
 status collapsed
 
@@ -1221,13 +1214,93 @@ status collapsed
 
 \end_inset
 
-のような)通常の節分けコマンドを使用してください。
+のような)通常の節分けコマンドを使用してください．
+\end_layout
+
+\begin_layout Itemize
+これらは，
+目次や(テーマに依存して)サイドバー・ヘッダ，
+およびarticle出力に表示されます(「article」については，
+下記「モード」に関する節を参照)．
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\lang japanese
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\lang japanese
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+
+\lang japanese
+特別な意味を持つ部
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\lang japanese
+ご自身のプレゼンテーションを
+\begin_inset Flex Structure
+status collapsed
+
+\begin_layout Plain Layout
+
+\lang japanese
+部
+\end_layout
+
+\end_inset
+
+に分けることができます．しかしながら，
+
+\begin_inset Flex Structure
+status collapsed
+
+\begin_layout Plain Layout
+
+\lang japanese
+Beamer
+\end_layout
+
+\end_inset
+
+中の部は他の文書クラスとは異なる挙動をすることに注意してください．部は，
+「それ自身の目次やナビゲーションバー等を持つ『独立したトーク』として考えられます」．
+\begin_inset CommandInset citation
+LatexCommand cite
+after "第10.3節"
+key "beamer-ug"
+literal "false"
+
+\end_inset
+
 
 \end_layout
 
 \begin_layout Itemize
-これらは、目次や(テーマに依存して)サイドバー・ヘッダ、およびarticle出力に表示されます(「article」については、下記「モード」に関する節を参照)。
 
+\lang japanese
+これは，
+たとえば部を使うと，
+目次には目次を含む部の節と小節のみが列挙され，
+サイドバーやヘッダには，
+現在の部のセクションのみが表示されることを意味します．
 \end_layout
 
 \end_deeper
@@ -1266,7 +1339,8 @@ status open
 \end_layout
 
 \begin_layout Block
-全フレームを再調整したり移動したりするのに、文書構造面(
+全フレームを再調整したり移動したりするのに，
+文書構造面(
 \begin_inset Flex Alert
 status collapsed
 
@@ -1281,7 +1355,9 @@ status collapsed
 \end_layout
 
 \begin_layout Block
-また、特定のフレームに移動するには、
+また，
+特定のフレームに移動するには，
+
 \begin_inset Flex Alert
 status collapsed
 
@@ -1291,8 +1367,7 @@ status collapsed
 
 \end_inset
 
-メニューを使うことができます。
-
+メニューを使うことができます．
 \end_layout
 
 \end_deeper
@@ -1318,20 +1393,23 @@ status open
 
 \begin_deeper
 \begin_layout Itemize
-付録は、追加の内容や留保しておいた内容を書くのに便利かもしれません。
-付録は発表の一部ですが、目次やサイドバー、ヘッダには表示されません。
-
+付録は，
+追加の内容や留保しておいた内容を書くのに便利かもしれません．付録は発表の一部ですが，
+目次やサイドバー，
+ヘッダには表示されません．
 \end_layout
 
 \begin_layout Itemize
-付録は、\SpecialChar LyX
-中では、以下のようにして通常通り入力することができます。
-
+付録は，
+\SpecialChar LyX
+中では，
+以下のようにして通常通り入力することができます．
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-付録を開始するには、開始する箇所で
+付録を開始するには，
+開始する箇所で
 \begin_inset Flex Alert
 status collapsed
 
@@ -1342,20 +1420,19 @@ status collapsed
 
 \end_inset
 
-を選択します。
-
+を選択します．
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-付録によく収録されるのは書誌情報です。
-
+付録によく収録されるのは書誌情報です．
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
 他の全\SpecialChar LyX
-クラスで行われるように、
+クラスで行われるように，
+
 \begin_inset Flex Structure
 status collapsed
 
@@ -1365,8 +1442,7 @@ status collapsed
 
 \end_inset
 
-段落様式を用いて書き込みます(例としてこの発表の最後にある書誌情報を参照)。
-
+段落様式を用いて書き込みます(例としてこの発表の最後にある書誌情報を参照)．
 \end_layout
 
 \begin_layout Itemize
@@ -1381,9 +1457,9 @@ Beamer
 
 \end_inset
 
-と協働できる訳ではないですが、Bib\SpecialChar TeX
-を使うこともできます。
-
+と協働できる訳ではないですが，
+Bib\SpecialChar TeX
+を使うこともできます．
 \end_layout
 
 \end_deeper
@@ -1406,9 +1482,12 @@ status open
 \end_layout
 
 \begin_layout Frame
-基本的には、重ね合わせは、スライドの中身を動的に変更できるようにするものです。
-ものや文章を少しずつ開示したり、内容をフェイドアウトさせ、強調したり、文字や画像を取り替えたりといったことができます。
-
+基本的には，
+重ね合わせは，
+スライドの中身を動的に変更できるようにするものです．ものや文章を少しずつ開示したり，
+内容をフェイドアウトさせ，
+強調したり，
+文字や画像を取り替えたりといったことができます．
 \end_layout
 
 \begin_deeper
@@ -1426,22 +1505,23 @@ status open
 
 \end_inset
 
-重ね合わせは、喋る内容に合わせてスライドを作り上げていくのに便利です。
-
+重ね合わせは，
+喋る内容に合わせてスライドを作り上げていくのに便利です．
 \end_layout
 
 \begin_layout Itemize
-これによって、聴衆の関心を特定のものに合わせていくことができます。
-
+これによって，
+聴衆の関心を特定のものに合わせていくことができます．
 \end_layout
 
 \begin_layout Itemize
-そして、聴衆があなたの話に付いていく手助けとなります。
-
+そして，
+聴衆があなたの話に付いていく手助けとなります．
 \end_layout
 
 \begin_layout Itemize
-ですから、重ね合わせを使いましょう！
+ですから，
+重ね合わせを使いましょう！
  
 \begin_inset Flex Alert
 status open
@@ -1496,8 +1576,8 @@ Beamer
 
 \end_inset
 
-では、多くの重ね合わせ型が提供されています。
-中でも重要なものは
+では，
+多くの重ね合わせ型が提供されています．中でも重要なものは
 \end_layout
 
 \begin_deeper
@@ -1518,8 +1598,8 @@ Beamer
 
 \end_deeper
 \begin_layout Frame
-これらの型の例は後に挙げますが、まずは重ね合わせの指定可能性についての一般的な注意から始めましょう。
-
+これらの型の例は後に挙げますが，
+まずは重ね合わせの指定可能性についての一般的な注意から始めましょう．
 \end_layout
 
 \begin_layout Standard
@@ -1553,8 +1633,8 @@ Beamer
 
 \end_inset
 
-構成要素は、重ね合わせの設定をすることができます。
-どの副スライドに特定の内容が表示されるかを指定したり(
+構成要素は，
+重ね合わせの設定をすることができます．どの副スライドに特定の内容が表示されるかを指定したり(
 \begin_inset Quotes eld
 \end_inset
 
@@ -1589,7 +1669,8 @@ Beamer
 \begin_inset Quotes erd
 \end_inset
 
-など)、どの出力モードで表示するかを指定することができます(
+など)，
+どの出力モードで表示するかを指定することができます(
 \begin_inset Quotes eld
 \end_inset
 
@@ -1606,14 +1687,15 @@ article
 \begin_inset Quotes erd
 \end_inset
 
-など)。
-
+など)．
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
 \SpecialChar LyX
-では、これらの設定は、一般に
+では，
+これらの設定は，
+一般に
 \begin_inset Flex Alert
 status collapsed
 
@@ -1635,8 +1717,7 @@ status collapsed
 
 \end_inset
 
-で指定することができます。
-
+で指定することができます．
 \end_layout
 
 \begin_layout Overprint
@@ -1654,14 +1735,16 @@ status open
 
 \begin_deeper
 \begin_layout Definition
-「動作」はより一般的な概念で、これまで「重ね合わせ」と呼んできたもの(この上に副スライドを表示したり隠したり強調したりするもの)を含むだけでなく、「この発表には表示するけれども配布資料には表示しない」とか「これは第2画面にのみ表示する」といった指定(いわゆる「モード」)を含みます。
-
+「動作」はより一般的な概念で，
+これまで「重ね合わせ」と呼んできたもの(この上に副スライドを表示したり隠したり強調したりするもの)を含むだけでなく，
+「この発表には表示するけれども配布資料には表示しない」とか「これは第2画面にのみ表示する」といった指定(いわゆる「モード」)を含みます．
 \end_layout
 
 \begin_layout Definition
 
 \size footnotesize
-定義を始めとする定理様式ブロックの見出しを日本語化するには、プリアンブルで
+定義を始めとする定理様式ブロックの見出しを日本語化するには，
+プリアンブルで
 \begin_inset Flex Bold
 status open
 
@@ -1690,8 +1773,7 @@ status collapsed
 
 \end_inset
 
-を参照)。
-
+を参照)．
 \end_layout
 
 \end_deeper
@@ -1724,7 +1806,8 @@ status open
 \end_layout
 
 \begin_layout AlertBlock
-上述の重ね合わせと動作の設定は、\SpecialChar LaTeX
+上述の重ね合わせと動作の設定は，
+\SpecialChar LaTeX
 出力では
 \begin_inset Flex Alert
 status collapsed
@@ -1750,15 +1833,17 @@ status collapsed
 
 \end_inset
 
-で囲んだコマンドオプションや環境オプションに対応します。
-
+で囲んだコマンドオプションや環境オプションに対応します．
 \end_layout
 
 \begin_layout AlertBlock
 \SpecialChar LyX
-は、書き出し時に括弧を追加しますので、括弧は自分で入れてはなりません。
-つまり、重ね合わせ/動作差込枠には、「<1>」や「[<+->]」ではなく、「1」や「+-」と入力してください。
-
+は，
+書き出し時に括弧を追加しますので，
+括弧は自分で入れてはなりません．つまり，
+重ね合わせ/動作差込枠には，
+「<1>」や「[<+->]」ではなく，
+「1」や「+-」と入力してください．
 \end_layout
 
 \end_deeper
@@ -1784,8 +1869,7 @@ status open
 \end_layout
 
 \begin_layout Frame
-用例として引用を取り上げてみましょう。
-
+用例として引用を取り上げてみましょう．
 \begin_inset Flex Structure
 status collapsed
 
@@ -1795,7 +1879,8 @@ status collapsed
 
 \end_inset
 
-環境では、重ね合わせ設定は
+環境では，
+重ね合わせ設定は
 \begin_inset Flex Alert
 status collapsed
 
@@ -1806,9 +1891,8 @@ status collapsed
 
 \end_inset
 
-で指定することができます。
-このようにして「2」を入力すれば、引用は第2(副)スライドにのみ表示されます。
-
+で指定することができます．このようにして「2」を入力すれば，
+引用は第2(副)スライドにのみ表示されます．
 \end_layout
 
 \begin_deeper
@@ -1823,34 +1907,33 @@ status open
 \end_inset
 
 
-\lang ngerman
-Ich weiß nicht,
- was ich will
+\lang japanese
+Fear no more the heat o’ the sun
 \end_layout
 
 \begin_layout Quote
 
-\lang ngerman
-ich will nicht,
- was ich weiß
+\lang japanese
+Nor the furious winter’s rages
 \end_layout
 
 \begin_layout Quote
 
-\lang ngerman
-im Sommer ist mir kalt
+\lang japanese
+Thou thy worldly task hast done
 \end_layout
 
 \begin_layout Quote
 
-\lang ngerman
-im Winter ist mir heiß.
+\lang japanese
+Home art gone,
+ and ta’en thy wages
 \end_layout
 
 \end_deeper
 \begin_layout Frame
-重ね合わせは、基本的にこのように動作します。
-
+重ね合わせは，
+基本的にこのように動作します．
 \end_layout
 
 \begin_layout Standard
@@ -1874,9 +1957,11 @@ status open
 \end_layout
 
 \begin_layout Frame
-「被覆(covering)」と「蔵匿(hiding)」の違いは、蔵匿対象がそこに無いかのごとく扱われるのに対し、被覆対象は覆われているだけである(スペースは確保されている)という点です。
-前スライドの引用を被覆する代わりに蔵匿したとすると、以下のように、スペースは表示される時だけ確保されます。
-
+「被覆(covering)」と「蔵匿(hiding)」の違いは，
+蔵匿対象がそこに無いかのごとく扱われるのに対し，
+被覆対象は覆われているだけである(スペースは確保されている)という点です．前スライドの引用を被覆する代わりに蔵匿したとすると，
+以下のように，
+スペースは表示される時だけ確保されます．
 \end_layout
 
 \begin_deeper
@@ -1891,34 +1976,33 @@ only@2
 \end_inset
 
 
-\lang ngerman
-Ich weiß nicht,
- was ich will
+\lang japanese
+Fear no more the heat o’ the sun
 \end_layout
 
 \begin_layout Quote
 
-\lang ngerman
-ich will nicht,
- was ich weiß
+\lang japanese
+Nor the furious winter’s rages
 \end_layout
 
 \begin_layout Quote
 
-\lang ngerman
-im Sommer ist mir kalt
+\lang japanese
+Thou thy worldly task hast done
 \end_layout
 
 \begin_layout Quote
 
-\lang ngerman
-im Winter ist mir heiß.
+\lang japanese
+Home art gone,
+ and ta’en thy wages
 \end_layout
 
 \end_deeper
 \begin_layout Frame
-引用の蔵匿が解かれるとともに、この文が移動するのがわかるでしょう。
-
+引用の蔵匿が解かれるとともに，
+この文が移動するのがわかるでしょう．
 \end_layout
 
 \begin_layout Standard
@@ -1966,7 +2050,8 @@ Beamer
 
 \end_inset
 
-には「被覆」の濃度があり、
+には「被覆」の濃度があり，
+
 \begin_inset Flex Alert
 status collapsed
 
@@ -1978,10 +2063,12 @@ setbeamercovered
 
 \end_inset
 
-コマンドを使って、(発表全体にわたって)グローバルにも、(ここでのように1フレームのみなど)ローカルにも設定することができます。
-既定では、対象は完全に被覆されます。
-「transparent(透過)」モードでは、被覆文は、以下のように淡色表示されているのがわかります。
-
+コマンドを使って，
+(発表全体にわたって)グローバルにも，
+(ここでのように1フレームのみなど)ローカルにも設定することができます．既定では，
+対象は完全に被覆されます．「transparent(透過)」モードでは，
+被覆文は，
+以下のように淡色表示されているのがわかります．
 \end_layout
 
 \begin_deeper
@@ -1996,33 +2083,33 @@ status open
 \end_inset
 
 
-\lang ngerman
-Ich weiß nicht,
- was ich will
+\lang japanese
+Fear no more the heat o’ the sun
 \end_layout
 
 \begin_layout Quote
 
-\lang ngerman
-ich will nicht,
- was ich weiß
+\lang japanese
+Nor the furious winter’s rages
 \end_layout
 
 \begin_layout Quote
 
-\lang ngerman
-im Sommer ist mir kalt
+\lang japanese
+Thou thy worldly task hast done
 \end_layout
 
 \begin_layout Quote
 
-\lang ngerman
-im Winter ist mir heiß.
+\lang japanese
+Home art gone,
+ and ta’en thy wages
 \end_layout
 
 \end_deeper
 \begin_layout Frame
-他の選択肢については、
+他の選択肢については，
+
 \begin_inset Flex Structure
 status collapsed
 
@@ -2032,8 +2119,7 @@ Beamer
 
 \end_inset
 
-取扱説明書を参照してください。
-
+取扱説明書を参照してください．
 \end_layout
 
 \begin_layout Standard
@@ -2062,19 +2148,24 @@ status open
 
 \begin_deeper
 \begin_layout Itemize
-環境によっては(箇条書きやフレームなど)、通常の重ね合わせ指定や動作指定に加えて(箇条書きの場合には、箇条書き全体に対しては「重ね合わせ指定」、項目単独に対しては「項目重ね合わせ指定」に加えて)「指定の既定値」を選ぶことができます。
-
+環境によっては(箇条書きやフレームなど)，
+通常の重ね合わせ指定や動作指定に加えて(箇条書きの場合には，
+箇条書き全体に対しては「重ね合わせ指定」，
+項目単独に対しては「項目重ね合わせ指定」に加えて)「指定の既定値」を選ぶことができます．
 \end_layout
 
 \begin_layout Itemize
-指定の既定値は、個別に新たに設定しない限りは、その環境の全内容に対して適用されます。
-
+指定の既定値は，
+個別に新たに設定しない限りは，
+その環境の全内容に対して適用されます．
 \end_layout
 
 \begin_layout Itemize
-通常の重ね合わせ/動作指定には、順序指定用文法を用います。
-例えば「+(1)-」とすると、以下のように、個別の項目指定がない限りは、箇条書き中の各項目を一つづつ(開始オフセット1で)開示します。
-
+通常の重ね合わせ/動作指定には，
+順序指定用文法を用います．例えば「+(1)-」とすると，
+以下のように，
+個別の項目指定がない限りは，
+箇条書き中の各項目を一つづつ(開始オフセット1で)開示します．
 \end_layout
 
 \begin_deeper
@@ -2115,7 +2206,8 @@ status open
 \end_deeper
 \end_deeper
 \begin_layout Frame
-この文法についての詳細は、
+この文法についての詳細は，
+
 \begin_inset Flex Structure
 status collapsed
 
@@ -2125,8 +2217,7 @@ Beamer
 
 \end_inset
 
-取扱説明書を参照してください。
-
+取扱説明書を参照してください．
 \end_layout
 
 \begin_layout Frame
@@ -2169,12 +2260,13 @@ status open
 
 \begin_layout Frame
 \noindent
-このフレームは、既定の重ね合わせ指定を使用しています。
-
+このフレームは，
+既定の重ね合わせ指定を使用しています．
 \end_layout
 
 \begin_layout Frame
-これによって、重ね合わせ対応の段落や\SpecialChar ldots
+これによって，
+重ね合わせ対応の段落や\SpecialChar ldots
 
 \end_layout
 
@@ -2252,14 +2344,16 @@ status open
 
 \begin_layout Frame
 \noindent
-このフレームは、既定の重ね合わせ指定を使用しています\SpecialChar ldots
+このフレームは，
+既定の重ね合わせ指定を使用しています\SpecialChar ldots
 
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
 \SpecialChar ldots
-これによって、重ね合わせ対応の箇条書き各項目は\SpecialChar ldots
+これによって，
+重ね合わせ対応の箇条書き各項目は\SpecialChar ldots
 
 \end_layout
 
@@ -2305,8 +2399,11 @@ status collapsed
 
 \end_inset
 
-レイアウトを用いると、以下のように、それ以降のすべての内容を被覆する点を指定できます(既定では、一時停止以前の内容が開示された後、1つのスライドの間のみ被覆します)。
-
+レイアウトを用いると，
+以下のように，
+それ以降のすべての内容を被覆する点を指定できます(既定では，
+一時停止以前の内容が開示された後，
+1つのスライドの間のみ被覆します)．
 \end_layout
 
 \begin_deeper
@@ -2341,8 +2438,8 @@ status open
 
 \end_deeper
 \begin_layout Frame
-既定では、一連の一時停止は一つづつ解除されます。
-
+既定では，
+一連の一時停止は一つづつ解除されます．
 \end_layout
 
 \begin_layout Frame
@@ -2357,8 +2454,9 @@ status collapsed
 
 \end_inset
 
-を使えば、それ以前に挿入された一時停止の数に関わらず、一時停止を解除する副スライドを指定することができます。
-
+を使えば，
+それ以前に挿入された一時停止の数に関わらず，
+一時停止を解除する副スライドを指定することができます．
 \end_layout
 
 \begin_layout Standard
@@ -2392,8 +2490,9 @@ Beamer
 \end_inset
 
 および\SpecialChar LyX
-は、段落全体や複数の段落を、特定のスライドで表示させたり隠したりするための段落レイアウトを用意しています。
-
+は，
+段落全体や複数の段落を，
+特定のスライドで表示させたり隠したりするための段落レイアウトを用意しています．
 \end_layout
 
 \begin_layout Frame
@@ -2432,8 +2531,7 @@ status collapsed
 \begin_deeper
 \begin_layout Itemize
 \SpecialChar ldots
-これには入れ子になっている他のレイアウト段落も追従します。
-
+これには入れ子になっている他のレイアウト段落も追従します．
 \end_layout
 
 \end_deeper
@@ -2461,8 +2559,8 @@ status collapsed
 
 \end_inset
 
-レイアウト(前の例と同じように、これが表示されるようになった時に周りの文が「移動する」のがわかるでしょう)。
-
+レイアウト(前の例と同じように，
+これが表示されるようになった時に周りの文が「移動する」のがわかるでしょう)．
 \end_layout
 
 \begin_layout Overprint
@@ -2511,15 +2609,13 @@ status collapsed
 
 \end_inset
 
-環境。
-
+環境．
 \end_layout
 
 \end_deeper
 \end_deeper
 \begin_layout Frame
-ここに表示されています。
-
+ここに表示されています．
 \end_layout
 
 \begin_layout Standard
@@ -2580,8 +2676,11 @@ Beamer
 
 \end_inset
 
-は、文章の一部の行内での重ね合わせをサポートしており、\SpecialChar LyX
-中では、以下のように
+は，
+文章の一部の行内での重ね合わせをサポートしており，
+\SpecialChar LyX
+中では，
+以下のように
 \begin_inset Flex Alert
 status collapsed
 
@@ -2592,8 +2691,7 @@ status collapsed
 
 \end_inset
 
-で設定することができます。
-
+で設定することができます．
 \end_layout
 
 \begin_layout Frame
@@ -2631,8 +2729,7 @@ status collapsed
 
 \end_inset
 
-することができます。
-
+することができます．
 \end_layout
 
 \begin_layout Itemize
@@ -2664,8 +2761,8 @@ status collapsed
 
 \end_inset
 
-にすることができます(このスライドでローカルに用いられているように「transparent」被覆設定が指定されたときのみ、「限定開示(uncover)」との違いが出てきます。
-
+にすることができます(このスライドでローカルに用いられているように「transparent」被覆設定が指定されたときのみ，
+「限定開示(uncover)」との違いが出てきます．
 \end_layout
 
 \begin_layout Itemize
@@ -2697,8 +2794,7 @@ status collapsed
 
 \end_inset
 
-することができます。
-
+することができます．
 \end_layout
 
 \begin_layout Itemize
@@ -2730,8 +2826,7 @@ status collapsed
 
 \end_inset
 
-にすることができます。
-
+にすることができます．
 \end_layout
 
 \begin_layout Itemize
@@ -2773,13 +2868,13 @@ status collapsed
 
 \end_inset
 
-文を表示することができます。
-
+文を表示することができます．
 \end_layout
 
 \end_deeper
 \begin_layout Frame
-段落レイアウトと同様に、重ね合わせの設定は
+段落レイアウトと同様に，
+重ね合わせの設定は
 \begin_inset Flex Alert
 status collapsed
 
@@ -2789,8 +2884,7 @@ status collapsed
 
 \end_inset
 
-メニューから行うことができます。
-
+メニューから行うことができます．
 \end_layout
 
 \begin_layout Standard
@@ -2825,13 +2919,14 @@ status collapsed
 
 \end_inset
 
-でも見つけられます)が重ねあわせを認識します。
-
+でも見つけられます)が重ねあわせを認識します．
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-したがって、特定のスライドにある文を、例えば
+したがって，
+特定のスライドにある文を，
+例えば
 \begin_inset Flex Emphasize
 status open
 
@@ -2850,7 +2945,8 @@ status open
 
 \end_inset
 
-、
+，
+
 \begin_inset Flex Bold
 status open
 
@@ -2869,7 +2965,8 @@ status open
 
 \end_inset
 
-、
+，
+
 \begin_inset Flex Alert
 status open
 
@@ -2907,8 +3004,7 @@ status open
 
 \end_inset
 
-で表示したりすることができます。
-
+で表示したりすることができます．
 \end_layout
 
 \begin_layout Block
@@ -2935,8 +3031,8 @@ status open
 \end_layout
 
 \begin_layout Block
-(通常のフォント設定を通じてではなく)強調差込枠やボールド体差込枠を使用してください。
-単に重ね合わせ指定をしなくていいという他に、
+(通常のフォント設定を通じてではなく)強調差込枠やボールド体差込枠を使用してください．単に重ね合わせ指定をしなくていいという他に，
+
 \begin_inset Flex Structure
 status collapsed
 
@@ -2946,9 +3042,11 @@ Beamer
 
 \end_inset
 
-における強調やボールド体の定義のされ方のおかげで、通常の強調やボールド体の指定の仕方では、例えば節見出しで使用したりすると、\SpecialChar LaTeX
-エラーが発生することがあります。
-
+における強調やボールド体の定義のされ方のおかげで，
+通常の強調やボールド体の指定の仕方では，
+例えば節見出しで使用したりすると，
+\SpecialChar LaTeX
+エラーが発生することがあります．
 \end_layout
 
 \end_deeper
@@ -2988,9 +3086,8 @@ status open
 
 \end_deeper
 \begin_layout Frame
-があります。
-以下では、これらを簡単に説明します。
-
+があります．以下では，
+これらを簡単に説明します．
 \end_layout
 
 \begin_layout Standard
@@ -3014,9 +3111,9 @@ status open
 \end_layout
 
 \begin_layout Frame
-ブロックには、あらゆる種類の情報を入れることができます。
-ここでは、これらを「ヒント」と「こつ」に使用しました。
-
+ブロックには，
+あらゆる種類の情報を入れることができます．ここでは，
+これらを「ヒント」と「こつ」に使用しました．
 \begin_inset Flex Structure
 status collapsed
 
@@ -3026,8 +3123,9 @@ Beamer
 
 \end_inset
 
-クラスは、外見の異なる、以下の3つの定義済ブロックを提供しています。
-
+クラスは，
+外見の異なる，
+以下の3つの定義済ブロックを提供しています．
 \end_layout
 
 \begin_deeper
@@ -3136,25 +3234,25 @@ status open
 \begin_deeper
 \begin_layout Itemize
 \SpecialChar LyX
-では、ブロックは、フレームに類似のインターフェースを持ちます。
-つまり
+では，
+ブロックは，
+フレームに類似のインターフェースを持ちます．つまり
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-ブロックの内容は、(「ブロック」段落レイアウト自身を除き)入れ子にする必要があります。
-
+ブロックの内容は，
+(「ブロック」段落レイアウト自身を除き)入れ子にする必要があります．
 \end_layout
 
 \begin_layout Itemize
-同種のブロックが続く際には、「分離線」段落様式で分離してやる必要があります。
-
+同種のブロックが続く際には，
+「分離線」段落様式で分離してやる必要があります．
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-ブロックは重ね合わせに対応しています。
-
+ブロックは重ね合わせに対応しています．
 \end_layout
 
 \end_deeper
@@ -3185,8 +3283,9 @@ status open
 
 \end_deeper
 \begin_layout Frame
-定理は、出力はブロックに類似していますが、(型に依存して)固定した見出しを持っています。
-
+定理は，
+出力はブロックに類似していますが，
+(型に依存して)固定した見出しを持っています．
 \end_layout
 
 \begin_deeper
@@ -3198,7 +3297,8 @@ status open
 \begin_layout Theorem
 
 \size footnotesize
-定理様式ブロックの見出しを日本語化するには、プリアンブルで
+定理様式ブロックの見出しを日本語化するには，
+プリアンブルで
 \begin_inset Flex Bold
 status open
 
@@ -3227,8 +3327,7 @@ status collapsed
 
 \end_inset
 
-を参照)。
-
+を参照)．
 \end_layout
 
 \begin_layout Fact
@@ -3252,8 +3351,8 @@ status collapsed
 
 \end_inset
 
-を使えば、この固定した見出しに文を追記することができます。
-
+を使えば，
+この固定した見出しに文を追記することができます．
 \end_layout
 
 \begin_layout Frame
@@ -3301,8 +3400,7 @@ status open
 \end_layout
 
 \begin_layout Frame
-発表を段組にすると便利なことがあります。
-
+発表を段組にすると便利なことがあります．
 \end_layout
 
 \begin_deeper
@@ -3327,7 +3425,9 @@ textwidth
 \end_layout
 
 \begin_layout Standard
-そのためには、段組を開始するために、まず
+そのためには，
+段組を開始するために，
+まず
 \begin_inset Flex Structure
 status collapsed
 
@@ -3337,8 +3437,7 @@ status collapsed
 
 \end_inset
 
-(段ではない)を選択してください。
-
+(段ではない)を選択してください．
 \end_layout
 
 \begin_layout Pause
@@ -3361,7 +3460,9 @@ textwidth
 \end_layout
 
 \begin_layout Standard
-それから、特定の段を開始するために、次の段落で
+それから，
+特定の段を開始するために，
+次の段落で
 \begin_inset Flex Structure
 status collapsed
 
@@ -3371,8 +3472,7 @@ status collapsed
 
 \end_inset
 
-(段組ではない)を選択してください。
-
+(段組ではない)を選択してください．
 \end_layout
 
 \end_deeper
@@ -3403,9 +3503,9 @@ status collapsed
 
 \end_inset
 
-環境では、\SpecialChar LaTeX
-文法を使って(とはいえ「3.5cm」のようなものも大丈夫です)幅を指定しなくてはなりません。
-
+環境では，
+\SpecialChar LaTeX
+文法を使って(とはいえ「3.5cm」のようなものも大丈夫です)幅を指定しなくてはなりません．
 \end_layout
 
 \begin_layout Itemize
@@ -3428,8 +3528,8 @@ status collapsed
 
 \end_inset
 
-の下に入れ子にしなくてはなりません。
-同様に、段の内容は
+の下に入れ子にしなくてはなりません．同様に，
+段の内容は
 \begin_inset Flex Structure
 status collapsed
 
@@ -3439,8 +3539,8 @@ status collapsed
 
 \end_inset
 
-に入れ子にすれば、どのような段落様式でも構いません。
-
+に入れ子にすれば，
+どのような段落様式でも構いません．
 \end_layout
 
 \end_deeper
@@ -3471,9 +3571,9 @@ Beamer
 
 \end_inset
 
-用語では、「モード」は特定の出力経路を指します。
-各目的のためにモードがいくつか存在しますが、特に3つを取り上げてみたいと思います。
-
+用語では，
+「モード」は特定の出力経路を指します．各目的のためにモードがいくつか存在しますが，
+特に3つを取り上げてみたいと思います．
 \end_layout
 
 \begin_deeper
@@ -3491,8 +3591,8 @@ Beamer
 
 \end_deeper
 \begin_layout Frame
-beamerモードが既定値です。
-明示的に指定しない限り、
+beamerモードが既定値です．明示的に指定しない限り，
+
 \begin_inset Flex Structure
 status collapsed
 
@@ -3502,8 +3602,7 @@ Beamer
 
 \end_inset
 
-文書は「beamer」モードになります。
-
+文書は「beamer」モードになります．
 \end_layout
 
 \begin_layout Standard
@@ -3537,9 +3636,12 @@ status open
 \end_layout
 
 \begin_layout Frame
-しかし、文書の一部やフレーム、見出し、すべての「動作」対応環境は、別のモードに切り替えることができます。
-例えば、このフレームは「presentation」モードに切り替えられています。
-
+しかし，
+文書の一部やフレーム，
+見出し，
+すべての「動作」対応環境は，
+別のモードに切り替えることができます．例えば，
+このフレームは「presentation」モードに切り替えられています．
 \end_layout
 
 \begin_deeper
@@ -3550,8 +3652,11 @@ status open
 
 \begin_deeper
 \begin_layout Itemize
-つまり、このフレームは、発表(presentation)でのみ表示され、付随の「原稿(article)」を作ったとしても、それには表示されないということです(この点は後述します)。
-
+つまり，
+このフレームは，
+発表(presentation)でのみ表示され，
+付随の「原稿(article)」を作ったとしても，
+それには表示されないということです(この点は後述します)．
 \end_layout
 
 \end_deeper
@@ -3587,8 +3692,9 @@ status open
 \end_layout
 
 \begin_layout Frame
-このフレームは、発表では表示されませんが、「article」モードにあるので原稿には表示されます。
-
+このフレームは，
+発表では表示されませんが，
+「article」モードにあるので原稿には表示されます．
 \end_layout
 
 \begin_layout Standard
@@ -3613,16 +3719,18 @@ status open
 \end_layout
 
 \begin_layout Frame
-これは、本当に便利なのですよ！
-文書を一つだけ作っておいて、発表と配布資料—
+これは，
+本当に便利なのですよ！
+文書を一つだけ作っておいて，
+発表と配布資料—
 article(原稿)モードを使って—
-の両方を生成することができるのです。
-
+の両方を生成することができるのです．
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-ここで、私たちは
+ここで，
+私たちは
 \begin_inset Flex Emphasize
 status collapsed
 
@@ -3632,18 +3740,20 @@ status collapsed
 
 \end_inset
 
-役立つハンドアウトを意味しているのであって、このところふつうに見られるようになったスライドの単なる縮刷版を意味しているのではないのです(どうしてもそうしたければ、そのような縮刷版を作ることも可能です)。
-
+役立つハンドアウトを意味しているのであって，
+このところふつうに見られるようになったスライドの単なる縮刷版を意味しているのではないのです(どうしてもそうしたければ，
+そのような縮刷版を作ることも可能です)．
 \end_layout
 
 \begin_layout Itemize
-モードを使うと、配布資料に文章を追加したり、一部を隠したりすることが可能です。
-
+モードを使うと，
+配布資料に文章を追加したり，
+一部を隠したりすることが可能です．
 \end_layout
 
 \begin_layout Itemize
-例えば、発表と配布資料で異なる画像を使用することも可能です。
-
+例えば，
+発表と配布資料で異なる画像を使用することも可能です．
 \end_layout
 
 \begin_layout Itemize
@@ -3673,8 +3783,7 @@ status open
 \end_layout
 
 \begin_layout Frame
-既述のように多くの要素がモードに対応しています。
-
+既述のように多くの要素がモードに対応しています．
 \end_layout
 
 \begin_deeper
@@ -3691,7 +3800,8 @@ status collapsed
 
 \end_inset
 
-を使って、特定の文を
+を使って，
+特定の文を
 \begin_inset Flex Only
 status open
 
@@ -3729,8 +3839,7 @@ article
 
 \end_inset
 
-表示することができます。
-
+表示することができます．
 \end_layout
 
 \end_deeper
@@ -3739,7 +3848,8 @@ article
 status open
 
 \begin_layout Itemize
-あるいは、
+あるいは，
+
 \begin_inset Flex Alert
 status collapsed
 
@@ -3751,8 +3861,9 @@ status collapsed
 
 \end_inset
 
-を使えば、原稿(article)モードでのみ出力される差込枠が挿入されるので、そこにはどんな複雑な内容でも入れることもできます。
-
+を使えば，
+原稿(article)モードでのみ出力される差込枠が挿入されるので，
+そこにはどんな複雑な内容でも入れることもできます．
 \end_layout
 
 \end_inset
@@ -3762,7 +3873,8 @@ status collapsed
 status open
 
 \begin_layout Itemize
-あるいは、
+あるいは，
+
 \begin_inset Flex Alert
 status collapsed
 
@@ -3774,8 +3886,9 @@ status collapsed
 
 \end_inset
 
-を使えば、発表(presentation)モードでのみ出力される差込枠が挿入されるので、そこにはどんな複雑な内容でも入れることもできます。
-
+を使えば，
+発表(presentation)モードでのみ出力される差込枠が挿入されるので，
+そこにはどんな複雑な内容でも入れることもできます．
 \end_layout
 
 \end_inset
@@ -3785,7 +3898,8 @@ status collapsed
 
 \begin_deeper
 \begin_layout Itemize
-あるいは、
+あるいは，
+
 \begin_inset Flex Emphasize
 status collapsed
 
@@ -3804,7 +3918,8 @@ presentation
 
 \end_inset
 
-が発表にのみ適用され、
+が発表にのみ適用され，
+
 \begin_inset Flex Bold
 status open
 
@@ -3823,13 +3938,13 @@ article
 
 \end_inset
 
-は原稿にのみ適用されるように定義することもできます。
-
+は原稿にのみ適用されるように定義することもできます．
 \end_layout
 
 \begin_layout Itemize
-また、節見出しやフレーム表題・副題を、発表若しくは原稿のみで表示させることもできます(この発表でも「目次」と「参考文献」のフレーム表題でそのようにしています)。
-
+また，
+節見出しやフレーム表題・副題を，
+発表若しくは原稿のみで表示させることもできます(この発表でも「目次」と「参考文献」のフレーム表題でそのようにしています)．
 \end_layout
 
 \begin_layout Itemize
@@ -3860,8 +3975,7 @@ status open
 
 \begin_layout Frame
 \SpecialChar LyX
-でbeamer article(原稿)を作るのは簡単です。
-
+でbeamer article(原稿)を作るのは簡単です．
 \end_layout
 
 \begin_deeper
@@ -3890,7 +4004,8 @@ Beamer Article (KOMA-Script)
 \end_layout
 
 \begin_layout Itemize
-この文書に、(
+この文書に，
+(
 \begin_inset Flex Alert
 status collapsed
 
@@ -3907,17 +4022,15 @@ status collapsed
 \end_layout
 
 \begin_layout Itemize
-それだけです。
-これら二つの文書のいずれかをコンパイルすることによって、配布資料や発表を作ることができます。
-その一方で、編集するのは片方、即ち発表の方だけで構いません。
-
+それだけです．これら二つの文書のいずれかをコンパイルすることによって，
+配布資料や発表を作ることができます．その一方で，
+編集するのは片方，
+即ち発表の方だけで構いません．
 \end_layout
 
 \end_deeper
 \begin_layout Frame
-この発表に付随するbeamer-article文書もご覧ください。
-この文書と同じフォルダにあります。
-
+この発表に付随するbeamer-article文書もご覧ください．この文書と同じフォルダにあります．
 \end_layout
 
 \begin_layout Section
@@ -3948,9 +4061,13 @@ Beamer
 
 \end_inset
 
-発表の外観は、テーマ化されています。
-テーマは、使用される色やマクロ構造(サイドバーやヘッドラインの使用法など)、フォント、箇条書きの表示の仕方、ブロック、及び発表全体の印象一般を定義するものです。
-
+発表の外観は，
+テーマ化されています．テーマは，
+使用される色やマクロ構造(サイドバーやヘッドラインの使用法など)，
+フォント，
+箇条書きの表示の仕方，
+ブロック，
+及び発表全体の印象一般を定義するものです．
 \end_layout
 
 \begin_layout Itemize
@@ -3963,8 +4080,8 @@ Beamer
 
 \end_inset
 
-自体、異なった外見を持つたくさんのテーマを同梱しています(この発表では「Berkeley」テーマを使用しています。
-
+自体，
+異なった外見を持つたくさんのテーマを同梱しています(この発表では「Berkeley」テーマを使用しています．
 \begin_inset Flex Alert
 status collapsed
 
@@ -3976,12 +4093,13 @@ LaTeXプリアンブル
 
 \end_inset
 
-を見れば、このテーマを有効にして微調整を加えている様を見ることができるでしょう)。
-
+を見れば，
+このテーマを有効にして微調整を加えている様を見ることができるでしょう)．
 \end_layout
 
 \begin_layout Itemize
-この標準セットに加えて、
+この標準セットに加えて，
+
 \begin_inset CommandInset href
 LatexCommand href
 name "CTAN"
@@ -3990,12 +4108,13 @@ literal "false"
 
 \end_inset
 
-やインターネット上の他の所からもテーマを手に入れることができます。
-
+やインターネット上の他の所からもテーマを手に入れることができます．
 \end_layout
 
 \begin_layout Itemize
-それでも満足できなかったり、あなたの大学や会社のコーポレートデザインにあったテーマを作りたい場合には、
+それでも満足できなかったり，
+あなたの大学や会社のコーポレートデザインにあったテーマを作りたい場合には，
+
 \begin_inset Flex Structure
 status collapsed
 
@@ -4013,8 +4132,7 @@ literal "true"
 
 \end_inset
 
-に自作テーマの作り方の説明があります。
-
+に自作テーマの作り方の説明があります．
 \end_layout
 
 \end_deeper
@@ -4039,14 +4157,16 @@ status open
 \end_layout
 
 \begin_layout Frame
-しかし、外見を変更したい時に、更の状態からテーマを書く必要はありません。
-
+しかし，
+外見を変更したい時に，
+更の状態からテーマを書く必要はありません．
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-既存のテーマは、細部に亘るまで変更したり、(色彩等)大雑把な領域だけを変更したりすることができます。
-
+既存のテーマは，
+細部に亘るまで変更したり，
+(色彩等)大雑把な領域だけを変更したりすることができます．
 \end_layout
 
 \begin_layout Itemize
@@ -4068,8 +4188,7 @@ literal "true"
 
 \end_inset
 
-を参照してください。
-
+を参照してください．
 \end_layout
 
 \end_deeper
@@ -4103,8 +4222,9 @@ Beamer
 
 \end_inset
 
-は、ここで取り上げたよりも、もっと多くのことができるのです。
-
+は，
+ここで取り上げたよりも，
+もっと多くのことができるのです．
 \begin_inset Flex Structure
 status collapsed
 
@@ -4122,12 +4242,13 @@ literal "true"
 
 \end_inset
 
-に、包括的な説明があります。
-
+に，
+包括的な説明があります．
 \end_layout
 
 \begin_layout Frame
-また、\SpecialChar LyX
+また，
+\SpecialChar LyX
 に同梱されている
 \begin_inset Flex Structure
 status collapsed
@@ -4152,8 +4273,10 @@ Beamer
 status open
 
 \begin_layout Plain Layout
-以下では、原稿(article)で表題が重複しないように、フレーム表題レイアウトを使います(そしてフレーム表題差込枠は使いません)。
-また、書誌情報に
+以下では，
+原稿(article)で表題が重複しないように，
+フレーム表題レイアウトを使います(そしてフレーム表題差込枠は使いません)．また，
+書誌情報に
 \begin_inset Flex Alert
 status collapsed
 
@@ -4165,9 +4288,8 @@ newblock
 
 \end_inset
 
-を使っていることに留意してください。
-これは、項目が正しく出力されるのに必要です(PDF出力では著者の色が違うことに注意)。
-
+を使っていることに留意してください．これは，
+項目が正しく出力されるのに必要です(PDF出力では著者の色が違うことに注意)．
 \end_layout
 
 \end_inset

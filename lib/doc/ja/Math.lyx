@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 661
 \begin_document
 \begin_header
 \save_transient_properties false
@@ -229,6 +229,7 @@ End
 \pdf_quoted_options "linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue, pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
 \papersize a4
 \use_geometry true
+\use_package aligned-overset 0
 \use_package amsmath 2
 \use_package amssymb 2
 \use_package cancel 1
@@ -262,7 +263,7 @@ End
 \table_alt_row_colors_start 1
 \index 索引
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \leftmargin 3.5cm
 \topmargin 3cm
@@ -272,6 +273,7 @@ End
 \tocdepth 3
 \paragraph_separation skip
 \defskip halfline
+\parfillskip "default" ""
 \is_math_indent 0
 \math_numbering_side default
 \quotes_style english
@@ -349,7 +351,7 @@ Uwe Stöhr
 
 
 \family sans
-第2.4.x版
+第2.5.x版
 \end_layout
 
 \begin_layout Standard
@@ -27923,17 +27925,6 @@ eurosym
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset ERT
-status collapsed
-
-\begin_layout Plain Layout
-
-\backslash
-cmidrule[0.08em]{2-3}
-\end_layout
-
-\end_inset
-
 
 \end_layout
 
@@ -28065,24 +28056,6 @@ officialeuro
 </cell>
 </row>
 </lyxtabular>
-
-\end_inset
-
-
-\begin_inset Note Note
-status collapsed
-
-\begin_layout Plain Layout
-ここでは，
-
-\series bold
-
-\backslash
-cmidrule
-\series default
-は表罫線のためだけに用いられています．詳細については，
-取扱説明書埋込『オブジェクト篇』の「フォーマル形式の表」の節をご覧下さい．
-\end_layout
 
 \end_inset
 
@@ -35294,6 +35267,101 @@ ptの空白が第1列の頭に入れてあります．
 \end_layout
 
 \begin_layout Subsection
+overset/underset中の整列点
+\end_layout
+
+\begin_layout Standard
+align系環境の中で，
+セルが
+\series bold
+
+\backslash
+overset
+\series default
+もしくは
+\series bold
+
+\backslash
+underset
+\series default
+で始まる場合，
+整列点はoverset/undersetアトム全体の端にあり，
+ベースやアクセントがどれほど長くてもその長さになります．もしアクセント（例：
+
+\series bold
+
+\backslash
+text{
+\series default
+Def
+\series bold
+}
+\series default
+）がベース（例：
+=）よりも長い場合は，
+視覚的な整列点は，
+読者が予測するもの（ベース）からは，
+ずれたものになり，
+何行かがベース文字に合わせて揃うようにしたいときには不具合のように見えます．
+\end_layout
+
+\begin_layout Standard
+\SpecialChar LyX
+ 2.6の時点では，
+
+\series bold
+
+\backslash
+overset
+\series default
+もしくは
+\series bold
+
+\backslash
+underset
+\series default
+がセルの最初のアイテムとして使われていて，
+最初の列（つまり&の直後）になく，
+
+\family sans
+\series bold
+文書\SpecialChar menuseparator
+設定\SpecialChar menuseparator
+数式オプション\SpecialChar menuseparator
+aligned-overset
+\family default
+\series default
+が読み込まれていれば，
+aligned-oversetパッケージの書式が使用され，
+たとえば
+\series bold
+&
+\backslash
+overset{
+\backslash
+text{Def}}{=}
+\series default
+は
+\series bold
+
+\backslash
+overset{
+\backslash
+text{Def}}&{=}
+\series default
+として書き出されます．
+\begin_inset Formula 
+\begin{align*}
+f(x) & \overset{\text{Def}}{=}x+x\\
+ & =2x
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 eqnarray環境
 \begin_inset CommandInset label
 LatexCommand label
@@ -36348,7 +36416,8 @@ status open
 \begin_layout Standard
 各align系環境およびmultline・gather環境では，
 独立した行に列揃えの影響を受けない形でテキストを挿入することができます．これを行うには，
-以下の書式を持つ
+バックグラウンドで\SpecialChar LaTeX
+が
 \series bold
 
 \backslash
@@ -36397,37 +36466,37 @@ intertext
 
 \end_inset
 
-コマンドを使います．
-\end_layout
+コマンドを使うようにさせます．\SpecialChar LyX
+では，
+数式行の始めに直接コマンドを打ち込んでスペースを押すか，
+数式パネルのテキストアイコン
+\begin_inset Info
+type  "icon"
+arg   "math-insert \\math-texts"
+\end_inset
 
-\begin_layout Standard
+をクリックして「行間テキスト」を選ぶことで挿入できます．数式パネルが表示されていない場合には，
 
+\family sans
+\series bold
+表示\SpecialChar menuseparator
+ツールバー\SpecialChar menuseparator
+数式パネル
+\family default
+\series default
+の設定を変えてください．画面上には入力スペースが表示されますので，
+数式のあいだに印字したいテキストを入力してください．この高さが低いバージョンの
 \series bold
 
 \backslash
-intertext{テキスト}
+shortintertext
+\series default
+も同様にして挿入することができます．
 \end_layout
 
 \begin_layout Standard
 テキストのハイフネーションを行うことはできないので，
-テキストは一行に収めなくてはなりません．\SpecialChar LyX
-は，
-現時点では
-\series bold
-
-\backslash
-intertext
-\series default
-を直接サポートしていないので，
-テキストは数式テキストとして書き入れます．ここで，
-
-\series bold
-
-\backslash
-intertext
-\series default
-は行頭になくてはならず，
-当該行の上に出力されます．以下は，
+テキストは一行に収めなくてはなりません．以下は，
 二行めの行頭にテキストを入れた例です．
 \begin_inset Formula 
 \begin{align}
@@ -36450,60 +36519,7 @@ intertext
 は，
 文と数式行の間に，
 常に縦方向の空白を生み出します．この空白を抑制するには，
-文書設定の
-\family sans
-\series bold
-数式オプション
-\family default
-\series default
-で
-\series bold
-mathtools
-\series default
-
-\begin_inset Index idx
-range none
-pageformat default
-status collapsed
-
-\begin_layout Plain Layout
-\begin_inset IndexMacro sortkey
-status open
-
-\begin_layout Plain Layout
-はつけし
-\end_layout
-
-\end_inset
-
-パッケージ
-\begin_inset IndexMacro subentry
-status open
-
-\begin_layout Plain Layout
-mathtools
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-パッケージを
-\family sans
-常に読み込み
-\family default
-に設定してください．そうすると，
-以下のように，
-
-\series bold
-
-\backslash
-intertext
-\series default
-の代わりに
+上記の
 \series bold
 
 \backslash
@@ -36552,7 +36568,44 @@ shortintertext
 
 \end_inset
 
-コマンドを使うことができます．
+コマンドを使うことができます．これは
+\series bold
+mathtools
+\series default
+
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset IndexMacro sortkey
+status open
+
+\begin_layout Plain Layout
+はつけし
+\end_layout
+
+\end_inset
+
+パッケージ
+\begin_inset IndexMacro subentry
+status open
+
+\begin_layout Plain Layout
+mathtools
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+パッケージを使用しますが，
+\SpecialChar LyX
+が自動的に読み込んでくれます．出力は以下のようになります．
 \begin_inset Formula 
 \begin{align}
 I & =a\sqrt{2}\int^{2\pi}_{0}\sqrt{1+\cos(\phi)}\;\mathrm{d}\phi\\
@@ -42157,7 +42210,7 @@ status open
 
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 外部コマンド用の数式マクロ
 \end_layout
 
@@ -42362,6 +42415,364 @@ status open
 \end_inset
 
 
+\end_layout
+
+\begin_layout Subsubsection
+より洗練された使用法への覚え書き
+\end_layout
+
+\begin_layout Standard
+\SpecialChar LyX
+のCASインタフェースは，
+セマンティックな解釈を加えることなく，
+数式表現を各プログラムの入力に適した形に変換しようと試みます．したがって
+\begin_inset Formula $ab$
+\end_inset
+
+と書けば，
+\SpecialChar LyX
+は，
+それを
+\begin_inset Formula $a$
+\end_inset
+
+と
+\begin_inset Formula $b$
+\end_inset
+
+の積と解釈しようとすることなく，
+修正なしで渡します．このような方法は，
+それによって特定の言語に固有な関数を使用することができるようになるので，
+実は有用なのです．たとえば，
+以下は
+\family typewriter
+Mathematica
+\family default
+から直接得られるものです．
+\end_layout
+
+\begin_layout Code
+In[1]:= (ab + 2ab)/b + 1/a + ab
+\end_layout
+
+\begin_layout Code
+        1        3 ab
+\end_layout
+
+\begin_layout Code
+Out[1]= - + ab + ----
+\end_layout
+
+\begin_layout Code
+        a         b
+\end_layout
+
+\begin_layout Standard
+ご覧のように
+\family typewriter
+ab
+\family default
+ は，
+
+\family typewriter
+a
+\family default
+と
+\family typewriter
+b
+\family default
+との積としてではなく，
+一つの変数として解釈されています．積として解釈させるためには，
+以下のように
+\family typewriter
+*
+\family default
+かスペースで両者を区切らなくてはなりません．
+\end_layout
+
+\begin_layout Code
+In[2]:= (a b + 2a b)/b + 1/a + a b
+\end_layout
+
+\begin_layout Code
+        1
+\end_layout
+
+\begin_layout Code
+Out[2]= - + 3 a + a b
+\end_layout
+
+\begin_layout Code
+        a
+\end_layout
+
+\begin_layout Standard
+\SpecialChar LyX
+中で
+\family typewriter
+Mathematica
+\family default
+を用いると
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $\frac{ab+2ab}{b}+\frac{1}{a}+ab=\frac{1}{a}+ab+\frac{3\,ab}{b}$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $\frac{a\,b+2a\,b}{b}+\frac{1}{a}+a\,b=\frac{1}{a}+3\,a+a\,b$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $\frac{a*b+2a*b}{b}+\frac{1}{a}+a*b=\frac{1}{a}+3\,a+a\,b$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\noindent
+のようになります．一方で，
+次のように
+\family typewriter
+Mathematica
+\family default
+ 関数を使用することもできます．
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $Simplify[\frac{a\,b+2a\,b}{b}+\frac{1}{a}+a\,b]=\frac{1}{a}+a\,\left(3+b\right)$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $Sin[Pi/4]=\frac{1}{{\sqrt{2}}}$
+\end_inset
+
+ but 
+\begin_inset Formula $Sin[P\,i/4]=\sin(\frac{i\,P}{4})$
+\end_inset
+
+,
+ even if we could use 
+\begin_inset Formula $\sin(\pi/4)=\frac{1}{{\sqrt{2}}}$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $TrigExpand[Cos[\alpha+\beta]]=\cos(\alpha)\,\cos(\beta)-\sin(\alpha)\,\sin(\beta)$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $TrigExpand[\cos\left(\alpha+\beta\right)]=\cos(\alpha)\,\cos(\beta)-\sin(\alpha)\,\sin(\beta)$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\noindent
+それぞれのCASプログラムは固有のルールに従います．
+\end_layout
+
+\begin_layout Standard
+\noindent
+
+\family typewriter
+Maxima
+\family default
+は文法にとてもうるさく，
+積を表すのには
+\family typewriter
+*
+\family default
+しか受け付けません．
+\end_layout
+
+\begin_layout Code
+(%i1) (ab + 2ab)/b + 1/a + ab;
+\end_layout
+
+\begin_layout Code
+incorrect syntax:
+ ab is not an infix operator
+\end_layout
+
+\begin_layout Code
+(ab + 2ab)
+\end_layout
+
+\begin_layout Code
+        ^
+\end_layout
+
+\begin_layout Code
+(%i1) (a b + 2 a b)/b + 1/a + a b;
+\end_layout
+
+\begin_layout Code
+incorrect syntax:
+ b is not an infix operator
+\end_layout
+
+\begin_layout Code
+(a b
+\end_layout
+
+\begin_layout Code
+   ^
+\end_layout
+
+\begin_layout Code
+(%i1) (a*b + 2a*b)/b + 1/a + a*b;
+\end_layout
+
+\begin_layout Code
+incorrect syntax:
+ a is not an infix operator
+\end_layout
+
+\begin_layout Code
+(a*b + 2a*
+\end_layout
+
+\begin_layout Code
+        ^
+\end_layout
+
+\begin_layout Code
+(%i1) (a*b + 2*a*b)/b + 1/a + a*b;
+\end_layout
+
+\begin_layout Code
+                                             1
+\end_layout
+
+\begin_layout Code
+(%o1)                            a b + 3 a + -
+\end_layout
+
+\begin_layout Code
+                                             a
+\end_layout
+
+\begin_layout Standard
+ご覧のように，
+
+\begin_inset Formula $2a$
+\end_inset
+
+のように積であることが明らかな場合でも
+\family typewriter
+*
+\family default
+を使わなくてはなりません．\SpecialChar LyX
+中で
+\family typewriter
+Maxima
+\family default
+を使用した場合には，
+最初の三例は以下のように出力を生み出しません．
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $\frac{ab+2ab}{b}+\frac{1}{a}+ab=$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $\frac{a\,b+2\,a\,b}{b}+\frac{1}{a}+a\,b=$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $\frac{a*b+2a*b}{b}+\frac{1}{a}+a*b=$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $\frac{a*b+2*a*b}{b}+\frac{1}{a}+a*b=a\,b+3\,a+\frac{1}{a}$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\noindent
+\SpecialChar LyX
+は，
+
+\family typewriter
+Maxima
+\family default
+が返したTeX出力を表示することに注意してください．それが故に，
+いくつかのまれな例において，
+出力が入力と少し違う書式になる場合があります．たとえば，
+
+\family typewriter
+Maxima
+\family default
+は，
+ギリシャ文字の一部で派生版を既定としますので，
+ファイを表すのに
+\begin_inset Formula $\phi$
+\end_inset
+
+を使うと，
+
+\family typewriter
+Maxima
+\family default
+は，
+解は正しいのですがこの字を
+\begin_inset Formula $\varphi$
+\end_inset
+
+に置き換えてしまいます．
+\end_layout
+
+\begin_layout Standard
+\noindent
+すなわち，
+
+\family typewriter
+Maxima
+\family default
+はより複雑な記号表現を取り扱うことができますが，
+固有のルールを知っている必要があります．
+\family sans
+\series bold
+ファイル\SpecialChar menuseparator
+用例を開く\SpecialChar menuseparator
+グラフィックと差込枠\SpecialChar menuseparator
+コンピュータ代数システム
+\family default
+\series default
+には，
+
+\family typewriter
+Maxima
+\family default
+で使うことのできる例がたくさん挙げられています．
 \end_layout
 
 \begin_layout Subsection
