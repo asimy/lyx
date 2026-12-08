@@ -124,25 +124,13 @@ enum BranchAction {
 	BRANCH_IGNORE, // leave the branch undefined
 	BRANCH_ASK // ask the user whether the branch should be added
 };
+
 /// Paste the paragraph list \p parlist at the position given by \p cur.
 /// Does not handle undo. Does only work in text, not mathed.
 void pasteParagraphList(Cursor & cur, ParagraphList const & parlist,
 			DocumentClassConstPtr const & textclass, AuthorList const & authors,
 			ErrorList & errorList,
 			BranchAction branchAction = BRANCH_ASK);
-
-
-/** Needed to switch between different classes. This works
- *  for a list of paragraphs beginning with the specified par.
- *  It changes layouts and character styles. Errors are reported
- *  in the passed ErrorList.
- */
-void switchBetweenClasses(DocumentClassConstPtr const & oldone,
-            DocumentClassConstPtr const & newone, InsetText & in, ErrorList & el);
-/// Same but without error reporting.
-void switchBetweenClasses(DocumentClassConstPtr const & oldone,
-            DocumentClassConstPtr const & newone, InsetText & in);
-
 /// Get the current selection as a string. Does not change the selection.
 /// Does only work if the whole selection is in mathed.
 docstring grabSelection(CursorData const & cur);

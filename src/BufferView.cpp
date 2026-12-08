@@ -1172,9 +1172,8 @@ void BufferView::updateDocumentClass(DocumentClassConstPtr const & olddc)
 {
 	StableDocIterator backcur(d->cursor_);
 	ErrorList & el = buffer_.errorList("Class Switch");
-	cap::switchBetweenClasses(
-			olddc, buffer_.params().documentClassPtr(),
-			static_cast<InsetText &>(buffer_.inset()), el);
+	buffer_.inset().switchBetweenClasses(
+		olddc, buffer_.params().documentClassPtr(), el);
 
 	setCursor(backcur.asDocIterator(&buffer_));
 
@@ -1507,7 +1506,7 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 	}
 
 	case LFUN_LAYOUT_MODULES_CLEAR: {
-		// FIXME: this modifies the document in cap::switchBetweenClasses
+		// FIXME: this modifies the document in switchBetweenClasses
 		//  without calling recordUndo. Fix this before using
 		//  recordUndoBufferParams().
 		cur.recordUndoFullBuffer();
@@ -1526,7 +1525,7 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 				"conflicts with installed modules.");
 			break;
 		}
-		// FIXME: this modifies the document in cap::switchBetweenClasses
+		// FIXME: this modifies the document in switchBetweenClasses
 		//  without calling recordUndo. Fix this before using
 		//  recordUndoBufferParams().
 		cur.recordUndoFullBuffer();
@@ -1558,7 +1557,7 @@ void BufferView::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 			break;
 
 		// Save the old, possibly modular, layout for use in conversion.
-		// FIXME: this modifies the document in cap::switchBetweenClasses
+		// FIXME: this modifies the document in switchBetweenClasses
 		//  without calling recordUndo. Fix this before using
 		//  recordUndoBufferParams().
 		cur.recordUndoFullBuffer();

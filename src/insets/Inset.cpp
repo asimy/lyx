@@ -25,6 +25,7 @@
 #include "Cursor.h"
 #include "Dimension.h"
 #include "DispatchResult.h"
+#include "ErrorList.h"
 #include "FuncRequest.h"
 #include "FuncStatus.h"
 #include "InsetLayout.h"
@@ -251,6 +252,13 @@ bool Inset::isBufferValid() const
 docstring Inset::layoutName() const
 {
 	return from_ascii("unknown");
+}
+
+
+void Inset::switchBetweenClasses(DocumentClassConstPtr const & oldone,
+		DocumentClassConstPtr const & newone) {
+	ErrorList el = {};
+	switchBetweenClasses(oldone, newone, el);
 }
 
 

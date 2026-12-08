@@ -36,7 +36,6 @@
 #include "Color.h"
 #include "Converter.h"
 #include "Cursor.h"
-#include "CutAndPaste.h"
 #include "Font.h"
 #include "FuncRequest.h"
 #include "FuncStatus.h"
@@ -2272,8 +2271,7 @@ void GuiApplication::dispatch(FuncRequest const & cmd, DispatchResult & dr)
 		DocumentClassConstPtr olddc = defaults.params().documentClassPtr();
 		int const unknown_tokens = defaults.readHeader(lex);
 		DocumentClassConstPtr newdc = defaults.params().documentClassPtr();
-		InsetText & theinset = static_cast<InsetText &>(defaults.inset());
-		cap::switchBetweenClasses(olddc, newdc, theinset);
+		defaults.inset().switchBetweenClasses(olddc, newdc);
 
 		if (unknown_tokens != 0) {
 			lyxerr << "Warning in LFUN_BUFFER_SAVE_AS_DEFAULT!\n"

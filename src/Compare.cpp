@@ -205,7 +205,6 @@
 #include "Buffer.h"
 #include "BufferParams.h"
 #include "Changes.h"
-#include "CutAndPaste.h"
 #include "Font.h"
 #include "Language.h"
 
@@ -600,9 +599,7 @@ void Compare::run()
 	// new buffer with the document class from wherever they came from.
 	// So we need to reset the document class of all the paragraphs.
 	// See bug #10295.
-	cap::switchBetweenClasses(
-			olddc, dest_buffer->params().documentClassPtr(),
-			static_cast<InsetText &>(dest_buffer->inset()));
+	dest_buffer->inset().switchBetweenClasses(olddc, dest_buffer->params().documentClassPtr());
 
 	finished(pimpl_->abort_);
 }

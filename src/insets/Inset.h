@@ -17,6 +17,7 @@
 
 #include "ColorCode.h"
 #include "Dimension.h"
+#include "DocumentClassPtr.h"
 #include "InsetLayout.h"
 #include "InsetCode.h"
 #include "LayoutEnums.h"
@@ -41,6 +42,7 @@ class CursorSlice;
 class Dimension;
 class DocIterator;
 class Encoding;
+class ErrorList;
 class FuncRequest;
 class FuncStatus;
 class InsetArgument;
@@ -122,6 +124,19 @@ public:
 	bool isBufferLoaded() const;
 	/// Returns true if this is a loaded buffer or a cloned buffer.
 	bool isBufferValid() const;
+
+	/** Needed to switch between different classes. This works for a
+	 *  list of paragraphs beginning with the specified par. It
+	 *  changes layouts and character styles. Errors are reported in
+	 *  the passed ErrorList.
+	 */
+	virtual void switchBetweenClasses(DocumentClassConstPtr const & /*old*/,
+	                                  DocumentClassConstPtr const & /*new*/,
+	                                  ErrorList &) {}
+
+	/// Same but without error reporting.
+	void switchBetweenClasses(DocumentClassConstPtr const & oldone,
+	                          DocumentClassConstPtr const & newone);
 
 	/// initialize view for this inset.
 	/**

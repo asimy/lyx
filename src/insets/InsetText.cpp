@@ -1042,6 +1042,48 @@ void InsetText::appendParagraphs(ParagraphList & plist)
 }
 
 
+void InsetText::switchBetweenClasses(DocumentClassConstPtr const & oldone,
+		DocumentClassConstPtr const & newone, ErrorList & errorlist)
+{
+	errorlist.clear();
+
+	LBUFERR(!paragraphs().empty());
+	if (oldone == newone)
+		return;
+
+	// layouts
+	// for remembering which layouts we've had to add
+	for (Paragraph & par : paragraphs()) {
+		docstring const name = par.layout().name();
+
+		// the pasted text will keep their own layout name. If this layout does
+		// not exist in the new document, it will behave like a standard layout.
+		bool const added_one = newone->addLayoutIfNeeded(name);
+		if (added_one)
+			errorlist.newlayouts.insert(name);
+
+		if (errorlist.newlayouts.count(name) > 0) {
+			// Warn the user.
+			docstring const s = bformat(_("Layout `%1$s' was not found."), name);
+			errorlist.push_back(ErrorItem(_("Layout Not Found"), s,
+			                    {par.id(), 0}, {par.id(), -1}));
+		}
+
+		if (usePlainLayout())
+			par.setLayout(newone->plainLayout());
+		else
+			par.setLayout((*newone)[name]);
+
+		// insets in the paragraph
+		for (auto & elt : par.insetList()) {
+			errorlist.parid = par.id();
+			errorlist.parpos = elt.pos;
+			elt.inset->switchBetweenClasses(oldone, newone, errorlist);
+		}
+	}
+}
+
+
 void InsetText::addPreview(DocIterator const & text_inset_pos,
 	graphics::PreviewLoader & loader) const
 {

@@ -32,6 +32,7 @@
 #include "Cursor.h"
 #include "CutAndPaste.h"
 #include "DispatchResult.h"
+#include "ErrorList.h"
 #include "FuncRequest.h"
 #include "FuncStatus.h"
 #include "InsetIterator.h"
@@ -8725,19 +8726,17 @@ string InsetTabular::params2string(InsetTabular const & inset)
 }
 
 
-void InsetTabular::setLayoutForHiddenCells(DocumentClass const & dc)
+void InsetTabular::switchBetweenClasses(DocumentClassConstPtr const & oldone,
+		DocumentClassConstPtr const & newone, ErrorList & errorlist)
 {
+	int const parid = errorlist.parid;
+	int const parpos = errorlist.parpos;
 	for (col_type c = 0; c < tabular.ncols(); ++c) {
 		for (row_type r = 0; r < tabular.nrows(); ++r) {
-			if (!tabular.isPartOfMultiColumn(r,c) &&
-			    !tabular.isPartOfMultiRow(r,c))
-				continue;
-
-			ParagraphList & parlist = tabular.cellInset(r,c)->paragraphs();
-			ParagraphList::iterator it = parlist.begin();
-			ParagraphList::iterator const en = parlist.end();
-			for (; it != en; ++it)
-					it->setLayout(dc.plainLayout());
+			// Re-set the position of the tabular in test
+			errorlist.parid = parid;
+			errorlist.parpos = parpos;
+			tabular.cellInset(r, c)->switchBetweenClasses(oldone, newone, errorlist);
 		}
 	}
 }

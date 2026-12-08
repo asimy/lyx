@@ -627,9 +627,8 @@ void Buffer::cloneWithChildren(BufferMap & bufmap, CloneList_ptr clones) const
 	// The clone needs its own DocumentClass, since running updateBuffer() will
 	// modify it, and we would otherwise be sharing it with the original Buffer.
 	buffer_clone->params().makeDocumentClass(true);
-	cap::switchBetweenClasses(
-			params().documentClassPtr(), buffer_clone->params().documentClassPtr(),
-			static_cast<InsetText &>(buffer_clone->inset()));
+	buffer_clone->inset().switchBetweenClasses(
+			params().documentClassPtr(), buffer_clone->params().documentClassPtr());
 
 	bufmap[this] = buffer_clone;
 	clones->insert(buffer_clone);
@@ -673,9 +672,8 @@ Buffer * Buffer::cloneBufferOnly() const {
 	// The clone needs its own DocumentClass, since running updateBuffer() will
 	// modify it, and we would otherwise be sharing it with the original Buffer.
 	buffer_clone->params().makeDocumentClass(true);
-	cap::switchBetweenClasses(
-			params().documentClassPtr(), buffer_clone->params().documentClassPtr(),
-			static_cast<InsetText &>(buffer_clone->inset()));
+	buffer_clone->inset().switchBetweenClasses(
+			params().documentClassPtr(), buffer_clone->params().documentClassPtr());
 
 	clones->insert(buffer_clone);
 	buffer_clone->d->clone_list_ = clones;

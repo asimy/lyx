@@ -256,7 +256,7 @@ pasteSelectionHelper(DocIterator const & cur, ParagraphList const & parlist,
 	// since we store pointers to insets at some places and we don't
 	// want to invalidate them.
 	insertion.swap(in.paragraphs());
-	cap::switchBetweenClasses(oldDocClass, newDocClass, in, errorlist);
+	in.switchBetweenClasses(oldDocClass, newDocClass, errorlist);
 	// Do this here since switchBetweenClasses clears the errorlist
 	if (!uncodable_content.empty())
 		errorlist.push_back(ErrorItem(_("Uncodable content"), uncodable_content));
@@ -824,96 +824,6 @@ bool multipleCellsSelected(CursorData const & cur)
 		return false;
 
 	return true;
-}
-
-
-void switchBetweenClasses(DocumentClassConstPtr const & oldone,
-		DocumentClassConstPtr const & newone, InsetText & in) {
-	ErrorList el = {};
-	switchBetweenClasses(oldone, newone, in, el);
-}
-
-
-void switchBetweenClasses(DocumentClassConstPtr const & oldone,
-		DocumentClassConstPtr const & newone, InsetText & in, ErrorList & errorlist)
-{
-	errorlist.clear();
-
-	LBUFERR(!in.paragraphs().empty());
-	if (oldone == newone)
-		return;
-
-	DocumentClass const & oldtc = *oldone;
-	DocumentClass const & newtc = *newone;
-
-	// layouts
-	ParIterator it = par_iterator_begin(in);
-	ParIterator pend = par_iterator_end(in);
-	// for remembering which layouts we've had to add
-	set<docstring> newlayouts;
-	for (; it != pend; ++it) {
-		docstring const name = it->layout().name();
-
-		// the pasted text will keep their own layout name. If this layout does
-		// not exist in the new document, it will behave like a standard layout.
-		bool const added_one = newtc.addLayoutIfNeeded(name);
-		if (added_one)
-			newlayouts.insert(name);
-
-		if (added_one || newlayouts.find(name) != newlayouts.end()) {
-			// Warn the user.
-			docstring const s = bformat(_("Layout `%1$s' was not found."), name);
-			errorlist.push_back(ErrorItem(_("Layout Not Found"), s,
-			                              {it->id(), 0}, {it->id(), -1}));
-		}
-
-		if (in.usePlainLayout())
-			it->setLayout(newtc.plainLayout());
-		else
-			it->setLayout(newtc[name]);
-	}
-
-	// character styles and hidden table cells
-	InsetIterator const i_end = end(in);
-	for (InsetIterator iit = begin(in); iit != i_end; ++iit) {
-		InsetCode const code = iit->lyxCode();
-		if (code == FLEX_CODE) {
-			// FIXME: Should we verify all InsetCollapsible?
-			docstring const layoutName = iit->layoutName();
-			docstring const & n = newone->insetLayout(layoutName).name();
-			bool const is_undefined = n.empty() ||
-				n == InsetLayout::undefined().name();
-			docstring const & oldn = oldone->insetLayout(layoutName).name();
-			bool const was_undefined = oldn.empty() ||
-				oldn == InsetLayout::undefined().name();
-			if (!is_undefined || was_undefined)
-				continue;
-
-			// The flex inset is undefined in newtc
-			docstring const oldname = from_utf8(oldtc.name());
-			docstring const newname = from_utf8(newtc.name());
-			docstring s;
-			if (oldname == newname)
-				s = bformat(_("Flex inset %1$s is undefined after "
-					"reloading `%2$s' layout."), layoutName, oldname);
-			else
-				s = bformat(_("Flex inset %1$s is undefined because of "
-					"conversion from `%2$s' layout to `%3$s'."),
-					layoutName, oldname, newname);
-			// To warn the user that something had to be done.
-			errorlist.push_back(ErrorItem(
-			                              _("Undefined flex inset"), s,
-						      {iit.paragraph().id(), iit.pos()},
-						      {iit.paragraph().id(), iit.pos() + 1}));
-		} else if (code == TABULAR_CODE) {
-			// The recursion above does not catch paragraphs in "hidden" cells,
-			// i.e., ones that are part of a multirow or multicolum. So we need
-			// to handle those separately.
-			// This is the cause of bug #9049.
-			InsetTabular * table = iit->asInsetTabular();
-			table->setLayoutForHiddenCells(newtc);
-		}
-	}
 }
 
 

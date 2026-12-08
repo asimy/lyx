@@ -149,6 +149,11 @@ public:
 	/// append text onto the existing text
 	void appendParagraphs(ParagraphList &);
 
+	//
+	void switchBetweenClasses(DocumentClassConstPtr const & oldone,
+	                          DocumentClassConstPtr const & newone,
+	                          ErrorList & el) override;
+
 	///
 	void addPreview(DocIterator const &, graphics::PreviewLoader &) const override;
 

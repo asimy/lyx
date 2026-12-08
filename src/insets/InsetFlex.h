@@ -46,6 +46,11 @@ public:
 		FuncStatus &) const override;
 	///
 	void doDispatch(Cursor & cur, FuncRequest & cmd) override;
+	//
+	void switchBetweenClasses(DocumentClassConstPtr const & oldone,
+	                          DocumentClassConstPtr const & newone,
+	                          ErrorList & errorlist) override;
+
 	///
 	void updateBuffer(ParIterator const & it, UpdateType utype, bool const deleted = false) override;
 

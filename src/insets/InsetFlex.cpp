@@ -17,6 +17,7 @@
 #include "Buffer.h"
 #include "BufferParams.h"
 #include "Cursor.h"
+#include "ErrorList.h"
 #include "FuncRequest.h"
 #include "FuncStatus.h"
 #include "Language.h"
@@ -33,6 +34,7 @@ using namespace std;
 
 namespace lyx {
 
+using support::bformat;
 
 InsetFlex::InsetFlex(Buffer * buf, string const & layoutName)
 	: InsetDynamicArgs(buf), name_(layoutName)
@@ -144,6 +146,35 @@ void InsetFlex::doDispatch(Cursor & cur, FuncRequest & cmd)
 		InsetDynamicArgs::doDispatch(cur, cmd);
 		break;
 	}
+}
+
+
+void InsetFlex::switchBetweenClasses(DocumentClassConstPtr const & oldone,
+	DocumentClassConstPtr const & newone, ErrorList & errorlist)
+{
+	// FIXME: Should we verify all InsetCollapsible?
+	docstring const lname = layoutName();
+	docstring const & n = newone->insetLayout(lname).name();
+	bool const is_undefined = n.empty() || n == InsetLayout::undefined().name();
+	docstring const & oldn = oldone->insetLayout(lname).name();
+	bool const was_undefined = oldn.empty() || oldn == InsetLayout::undefined().name();
+	if (is_undefined && !was_undefined) {
+		// The flex inset is undefined in newtc
+		docstring const oldname = from_utf8(oldone->name());
+		docstring const newname = from_utf8(newone->name());
+		docstring s;
+		if (oldname == newname)
+			s = bformat(_("Flex inset %1$s is undefined after "
+			              "reloading `%2$s' layout."), lname, oldname);
+		else
+			s = bformat(_("Flex inset %1$s is undefined because of "
+			              "conversion from `%2$s' layout to `%3$s'."),
+			            lname, oldname, newname);
+		// To warn the user that something had to be done.
+		// The position has been set by the caller.
+		errorlist.emplace_back(_("Undefined flex inset"), s);
+	}
+	InsetText::switchBetweenClasses(oldone, newone, errorlist);
 }
 
 
