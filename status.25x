@@ -74,6 +74,11 @@ What's new
 
 - Avoid crash involving previews and zoom (bug 13384).
 
+- Avoid crash when iediting a file in two views and one of the instances is
+  not visible.
+
+- Fix crash when cursor leaves an empty inset (bug 13383).
+
 - Fix handling of multirows on row insertion and handle dangling multirow
   cells produced by previous handling that could lead to crashes (bug 13377).
 
@@ -94,11 +99,9 @@ What's new
 
 - Avoid unwanted line break (bug 13373).
 
-- Fix crash when cursor leaves an empty inset (bug 13383).
-
 - Fix Wayland crash when tearing off math panels (bug 13387).
 
-- 100% CPU use while displaying a warning dialog (bug 13303).
+- Fix 100% CPU use while displaying a warning dialog (bug 13303).
 
 
 * INTERNALS
