@@ -5534,6 +5534,10 @@ void Buffer::Impl::setLabel(ParIterator & it, UpdateType utype) const
 
 void Buffer::updateBuffer(ParIterator & parit, UpdateType utype, bool const deleted) const
 {
+	// we need the counters of the master buffer, since the local
+	// buffer isn't tracking anything.
+	Counters & counters = masterBuffer()->params().documentClass().counters();
+
 	// if fomatted references are shown in workarea update buffer accordingly
 	if (params().use_formatted_ref)
 		utype = OutputUpdate;
@@ -5569,12 +5573,15 @@ void Buffer::updateBuffer(ParIterator & parit, UpdateType utype, bool const dele
 			parit->fixBiblio(parit);
 		}
 
+		// Check for consecutive start of appendix markers
+		if (parit->params().startOfAppendix() && counters.appendix()) {
+			CursorData(parit).recordUndo();
+			parit->params().startOfAppendix(false);
+		}
+
 		if (utype == OutputUpdate) {
 			// track the active counters
-			// we have to do this for the master buffer, since the local
-			// buffer isn't tracking anything.
-			masterBuffer()->params().documentClass().counters().
-					setActiveLayout(parit->layout());
+			counters.setActiveLayout(parit->layout());
 		}
 
 		// set the counter for this paragraph
