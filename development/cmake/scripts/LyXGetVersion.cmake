@@ -70,7 +70,7 @@ foreach(_hf lyx_date lyx_commit_hash)
     endif()
 
     EXECUTE_PROCESS(
-      COMMAND ${CMAKE_COMMAND} -E remove ${TOP_BINARY_DIR}/${_hf}.tmp
+      COMMAND ${CMAKE_COMMAND} -E rm ${TOP_BINARY_DIR}/${_hf}.tmp
     )
   endif()
 endforeach()

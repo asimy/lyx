@@ -44,7 +44,7 @@ if(NOT createdLyx)
   message(STATUS "Created file empty")
 endif()
 
-execute_process(COMMAND ${CMAKE_COMMAND} -E remove ${errorfile} ${outputfile})
+execute_process(COMMAND ${CMAKE_COMMAND} -E rm ${errorfile} ${outputfile})
 if(_erg)
   message(FATAL_ERROR "lyx2lyx failed")
 endif()

@@ -68,7 +68,7 @@ set(LYX_EXE "${BINDIR}/${LYX}")
 set(ENV{QT_FRONTEND} ${FRONTEND})
 
 if(EXISTS "${LYX_TESTS_USERDIR}/session")
-  execute_process(COMMAND ${CMAKE_COMMAND} -E remove -f "${LYX_TESTS_USERDIR}/session")
+  execute_process(COMMAND ${CMAKE_COMMAND} -E rm -f "${LYX_TESTS_USERDIR}/session")
 endif()
 # Environments needed by keytest.py
 set(ENV{EXTRA_PATH} "${AUTOTEST_ROOT}")
@@ -89,13 +89,13 @@ set(ENV{MAX_LOOPS} 1)
 string(REGEX REPLACE "-in\\.(txt|sh)$" "" _jj ${KEYTEST_INFILE})
 if(EXISTS "${WORKDIR}/../${_jj}.lyx.emergency")
   execute_process(
-  COMMAND ${CMAKE_COMMAND} -E remove -f "${WORKDIR}/../${_jj}.lyx.emergency" )
+  COMMAND ${CMAKE_COMMAND} -E rm -f "${WORKDIR}/../${_jj}.lyx.emergency" )
 endif()
 file(GLOB _testfiles RELATIVE "${WORKDIR}" "test*.*" "#test*.*")
 if(_testfiles)
   # remove some leftover files from previous test
   execute_process(
-  COMMAND ${CMAKE_COMMAND} -E remove -f ${_testfiles} )
+  COMMAND ${CMAKE_COMMAND} -E rm -f ${_testfiles} )
 endif()
 if(EXISTS "${AUTOTEST_ROOT}/${_jj}.lyx")
   configure_file("${AUTOTEST_ROOT}/${_jj}.lyx" "${WORKDIR}/../${_jj}.lyx" COPYONLY)

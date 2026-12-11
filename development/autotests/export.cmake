@@ -388,7 +388,7 @@ if ($ENV{LYX_DEBUG_LATEX})
   # $ cd build-dir
   # $ find autotests/out-home -name AbC_\* | xargs rm -rf
 else()
-  execute_process(COMMAND ${CMAKE_COMMAND} -E remove_directory "${TempDir}")
+  execute_process(COMMAND ${CMAKE_COMMAND} -E rm "${TempDir}")
 endif()
 if(_TestResultMessage)
   message(STATUS "Msg Summary:")

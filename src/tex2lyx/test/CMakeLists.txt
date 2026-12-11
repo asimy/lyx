@@ -98,7 +98,7 @@ set_target_properties(updatetex2lyxtests PROPERTIES FOLDER "tests/tex2lyx")
 # now remove some untracked files created by the target updatetex2lyxtests
 add_custom_command(
   OUTPUT UpdateFilesRemoved
-  COMMAND ${CMAKE_COMMAND} -E remove -f ${LyxRemoveFiles}
+  COMMAND ${CMAKE_COMMAND} -E rm -f ${LyxRemoveFiles}
   COMMAND ${CMAKE_COMMAND} -E touch UpdateFilesRemoved
   DEPENDS Tex2lyxFilesUpdated
 )
