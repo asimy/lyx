@@ -857,7 +857,10 @@ bool LyX::init()
 	signal(SIGSEGV, error_handler);
 	signal(SIGINT, error_handler);
 	signal(SIGTERM, error_handler);
-	// SIGPIPE can be safely ignored.
+#ifdef SIGPIPE
+	// if our lyxclient peer disconnects, write() should fail with EPIPE and not crash
+	signal(SIGPIPE, SIG_IGN);
+#endif
 
 #if defined (USE_MACOSX_PACKAGING)
 	cleanDuplicateEnvVars();
