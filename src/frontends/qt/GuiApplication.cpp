@@ -3657,8 +3657,8 @@ bool GuiApplication::nativeEventFilter(const QByteArray & eventType,
 					XCB_EVENT_MASK_NO_EVENT,
 					reinterpret_cast<char const *>(&nev));
 				xcb_flush(con);
-#endif
 				return true;
+#endif
 			}
 		}
 		break;
