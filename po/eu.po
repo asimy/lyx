@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lyx_2.0.0_eu\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-12-02 17:21-0500\n"
+"POT-Creation-Date: 2026-12-18 12:18-0500\n"
 "PO-Revision-Date: 2024-09-25 19:55+0200\n"
 "Last-Translator: dooteo <dooteo@zundan.com>\n"
 "Language-Team: Basque <>\n"
@@ -784,14 +784,14 @@ msgstr "Gehitu &denak"
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
-#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3171
-#: src/frontends/qt/GuiView.cpp:3335 src/frontends/qt/GuiView.cpp:3565
-#: src/frontends/qt/GuiView.cpp:3589 src/frontends/qt/GuiView.cpp:3603
-#: src/frontends/qt/GuiView.cpp:3707 src/frontends/qt/GuiView.cpp:3751
-#: src/frontends/qt/GuiView.cpp:3806 src/frontends/qt/GuiView.cpp:4043
-#: src/frontends/qt/GuiView.cpp:4057 src/frontends/qt/GuiView.cpp:4176
-#: src/frontends/qt/GuiView.cpp:4201 src/frontends/qt/GuiView.cpp:4972
-#: src/frontends/qt/GuiView.cpp:4979 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3176
+#: src/frontends/qt/GuiView.cpp:3340 src/frontends/qt/GuiView.cpp:3570
+#: src/frontends/qt/GuiView.cpp:3594 src/frontends/qt/GuiView.cpp:3608
+#: src/frontends/qt/GuiView.cpp:3712 src/frontends/qt/GuiView.cpp:3756
+#: src/frontends/qt/GuiView.cpp:3811 src/frontends/qt/GuiView.cpp:4048
+#: src/frontends/qt/GuiView.cpp:4062 src/frontends/qt/GuiView.cpp:4181
+#: src/frontends/qt/GuiView.cpp:4206 src/frontends/qt/GuiView.cpp:4977
+#: src/frontends/qt/GuiView.cpp:4984 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "&Utzi"
 
@@ -6698,8 +6698,8 @@ msgstr "Gorputza soilik"
 msgid "Select the output format"
 msgstr "Hautatu irteerako formatua"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4201
-#: src/frontends/qt/GuiView.cpp:4972
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4206
+#: src/frontends/qt/GuiView.cpp:4977
 msgid "&Reload"
 msgstr "&Birkargatu"
 
@@ -34030,7 +34030,7 @@ msgstr ""
 "eko atarikoan."
 
 #: src/Buffer.cpp:1120 src/BufferParams.cpp:487 src/frontends/qt/GuiLog.cpp:257
-#: src/insets/InsetIndex.cpp:1296
+#: src/insets/InsetIndex.cpp:1291
 msgid "Index"
 msgstr "Indizea"
 
@@ -34137,8 +34137,8 @@ msgid "Overwrite modified file?"
 msgstr "Gainidatzi aldatutako fitxategia?"
 
 #: src/Buffer.cpp:1529 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3335
-#: src/frontends/qt/GuiView.cpp:3602 src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3340
+#: src/frontends/qt/GuiView.cpp:3607 src/frontends/qt/GuiView.cpp:3712
 msgid "&Overwrite"
 msgstr "&Gainidatzi"
 
@@ -34387,7 +34387,7 @@ msgstr "\"%1$s\" adarra badago lehendik ere."
 msgid "Error viewing the output file."
 msgstr "Errorea irteerako fitxategia bistaratzean."
 
-#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3151
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3156
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -34474,7 +34474,7 @@ msgstr ""
 msgid "Couldn't export file"
 msgstr "Ezin izan da fitxategia esportatu"
 
-#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3308
+#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3313
 msgid "File name error"
 msgstr "Fitxategi-izenean errorea"
 
@@ -34643,21 +34643,21 @@ msgstr ""
 msgid "Senseless!!! "
 msgstr "Zentzugabea! "
 
-#: src/Buffer.cpp:5668
+#: src/Buffer.cpp:5675
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "%1$s dokumentua kargatuta."
 
-#: src/Buffer.cpp:5671
+#: src/Buffer.cpp:5678
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Ezin izan da %1$s dokumentua birkargatu."
 
-#: src/Buffer.cpp:5844
+#: src/Buffer.cpp:5851
 msgid "File deleted from disk"
 msgstr "Fitxategia diskotik ezabatuta"
 
-#: src/Buffer.cpp:5845
+#: src/Buffer.cpp:5852
 #, fuzzy, c-format
 msgid ""
 "The file\n"
@@ -34985,7 +34985,7 @@ msgid "This portion of the document is deleted."
 msgstr "Dokumentuaren zati hau ezabatu egin da."
 
 #: src/BufferView.cpp:1278 src/BufferView.cpp:2685
-#: src/frontends/qt/GuiView.cpp:4833 src/frontends/qt/GuiView.cpp:4930
+#: src/frontends/qt/GuiView.cpp:4838 src/frontends/qt/GuiView.cpp:4935
 msgid "Absolute filename expected."
 msgstr "Fitxategi-izen absolutua espero da."
 
@@ -36189,7 +36189,7 @@ msgstr "Izena %1$s, "
 msgid "Cannot view file"
 msgstr "Ezin da fitxategia ikusi"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4465
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4470
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "Fitxategia ez da existitzen: %1$s"
@@ -37311,7 +37311,7 @@ msgstr "LyX BK: egunkari-mezua"
 msgid "(no log message)"
 msgstr "(egunkari-mezurik ez)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4328
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4333
 msgid "LyX VC: Log Message"
 msgstr "LyX BK: egunkari-mezua"
 
@@ -37332,7 +37332,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "Leheneratu dokumentuaren gordetako bertsiora?"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4979
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4984
 msgid "&Revert"
 msgstr "&Leheneratu"
 
@@ -37688,8 +37688,8 @@ msgstr "Errorea aipuen %1$s modulua irakurtzean\n"
 msgid "MISSING: "
 msgstr "FALTA DA: "
 
-#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1031
-#: src/insets/InsetIndex.cpp:1066
+#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1026
+#: src/insets/InsetIndex.cpp:1061
 msgid "unknown type!"
 msgstr "mota ezezaguna!"
 
@@ -37747,7 +37747,7 @@ msgstr "Egiaztatu GNU RCS paketea sisteman instalatuta dagoen ala ez."
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4244 src/frontends/qt/GuiView.cpp:4287
+#: src/frontends/qt/GuiView.cpp:4249 src/frontends/qt/GuiView.cpp:4292
 msgid "Revision control error."
 msgstr "Berrikuspenaren kontrolaren errorea."
 
@@ -37971,7 +37971,7 @@ msgstr ""
 "Zure aldaketak baztertu, eta diskoan gordetako bertsioa berreskuratzea nahi "
 "duzu?"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4970
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4975
 msgid "Reload saved document?"
 msgstr "Gordetako dokumentua birkargatu?"
 
@@ -38361,7 +38361,7 @@ msgstr "Komandoa desgaitua"
 msgid "Bad debug value `%1$s'."
 msgstr "'%1$s' balio txarra arazketan."
 
-#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2612
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2617
 msgid "Command not allowed without a buffer open"
 msgstr "Komandoa ez dago baimenduta irekitako bufferrik gabe"
 
@@ -38654,9 +38654,9 @@ msgstr "erreferentzia unitate guztiak"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3051 src/frontends/qt/GuiView.cpp:3115
-#: src/frontends/qt/GuiView.cpp:3274 src/frontends/qt/GuiView.cpp:3408
-#: src/frontends/qt/GuiView.cpp:3528 src/frontends/qt/GuiView.cpp:3648
+#: src/frontends/qt/GuiView.cpp:3056 src/frontends/qt/GuiView.cpp:3120
+#: src/frontends/qt/GuiView.cpp:3279 src/frontends/qt/GuiView.cpp:3413
+#: src/frontends/qt/GuiView.cpp:3533 src/frontends/qt/GuiView.cpp:3653
 msgid "D&ocuments"
 msgstr "D&okumentuak"
 
@@ -39020,10 +39020,10 @@ msgstr "%1$s fitxategiak"
 msgid "Choose a filename to save the pasted graphic as"
 msgstr "Aukeratu fitxategi-izena itsatsitako grafikoak gordetzeko"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3133
-#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3309
-#: src/frontends/qt/GuiView.cpp:3321 src/frontends/qt/GuiView.cpp:3338
-#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:4942
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3138
+#: src/frontends/qt/GuiView.cpp:3298 src/frontends/qt/GuiView.cpp:3314
+#: src/frontends/qt/GuiView.cpp:3326 src/frontends/qt/GuiView.cpp:3343
+#: src/frontends/qt/GuiView.cpp:3428 src/frontends/qt/GuiView.cpp:4947
 msgid "Canceled."
 msgstr "Bertan behera utzita."
 
@@ -39054,8 +39054,8 @@ msgid "Select document"
 msgstr "Hautatu dokumentua"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3055 src/frontends/qt/GuiView.cpp:3119
-#: src/frontends/qt/GuiView.cpp:3412 src/frontends/qt/GuiView.cpp:3538
+#: src/frontends/qt/GuiView.cpp:3060 src/frontends/qt/GuiView.cpp:3124
+#: src/frontends/qt/GuiView.cpp:3417 src/frontends/qt/GuiView.cpp:3543
 msgid "LyX Documents (*.lyx)"
 msgstr "LyX dokumentuak (*.lyx)"
 
@@ -40620,17 +40620,17 @@ msgstr ""
 msgid "Select example file"
 msgstr "Hautatu adibidearen fitxategia"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3116
-#: src/frontends/qt/GuiView.cpp:3275 src/frontends/qt/GuiView.cpp:3409
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3121
+#: src/frontends/qt/GuiView.cpp:3280 src/frontends/qt/GuiView.cpp:3414
 msgid "&Examples"
 msgstr "&Adibideak"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3050
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3055
 msgid "Select template file"
 msgstr "Hautatu txantiloia"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3052
-#: src/frontends/qt/GuiView.cpp:3529
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3057
+#: src/frontends/qt/GuiView.cpp:3534
 msgid "&Templates"
 msgstr "&Txantiloiak"
 
@@ -40753,7 +40753,7 @@ msgstr ""
 "Normalean, ez daukazu hau zer ezarri beharrik, elementu guztien artetik "
 "etiketa luzeenaren zabalera erabiltzen delako."
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3806
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3811
 msgid "&Close"
 msgstr "It&xi"
 
@@ -41967,63 +41967,63 @@ msgstr "%1$s (kanpoan eraldatua)"
 msgid "Welcome to LyX!"
 msgstr "Ongi etorri LyX-era!"
 
-#: src/frontends/qt/GuiView.cpp:2459
+#: src/frontends/qt/GuiView.cpp:2464
 msgid "Automatic save done."
 msgstr "Gordeketa automatikoa eginda."
 
-#: src/frontends/qt/GuiView.cpp:2460
+#: src/frontends/qt/GuiView.cpp:2465
 msgid "Automatic save failed!"
 msgstr "Huts egin du automatikoki gordetzean!"
 
-#: src/frontends/qt/GuiView.cpp:2540
+#: src/frontends/qt/GuiView.cpp:2545
 msgid "Command not allowed without any document open"
 msgstr "Ezin da komandoa erabili dokumentu bat ireki arte"
 
-#: src/frontends/qt/GuiView.cpp:2618
+#: src/frontends/qt/GuiView.cpp:2623
 msgid "Invalid argument of master-buffer-forall"
 msgstr "Baliogabeko argumentua 'master-buffer-forall' komandoan"
 
-#: src/frontends/qt/GuiView.cpp:2749
+#: src/frontends/qt/GuiView.cpp:2754
 msgid "Function toolbar-set requires two arguments!"
 msgstr "'toolbar-set' funtzioak bi argumentu behar ditu!"
 
-#: src/frontends/qt/GuiView.cpp:2756
+#: src/frontends/qt/GuiView.cpp:2761
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr "Baliogabeko '%1$s' argumentua 'toolbar-set' funtzioarentzako!"
 
-#: src/frontends/qt/GuiView.cpp:2772 src/frontends/qt/GuiView.cpp:2785
-#: src/frontends/qt/GuiView.cpp:2802
+#: src/frontends/qt/GuiView.cpp:2777 src/frontends/qt/GuiView.cpp:2790
+#: src/frontends/qt/GuiView.cpp:2807
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "\"%1$s\" tresna-barra ezezaguna"
 
-#: src/frontends/qt/GuiView.cpp:2944
+#: src/frontends/qt/GuiView.cpp:2949
 msgid "Zoom level cannot be less than %1$d%."
 msgstr "Zoomaren maila ezin da %1$d% baino gutxiago izan."
 
-#: src/frontends/qt/GuiView.cpp:2949
+#: src/frontends/qt/GuiView.cpp:2954
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "Zoomaren maila ezin da %1$d% baino gehiago izan."
 
-#: src/frontends/qt/GuiView.cpp:3079
+#: src/frontends/qt/GuiView.cpp:3084
 msgid "Document not loaded."
 msgstr "Dokumentua ez da kargatu."
 
-#: src/frontends/qt/GuiView.cpp:3114
+#: src/frontends/qt/GuiView.cpp:3119
 msgid "Select documents to open"
 msgstr "Hautatu dokumentuak irekitzeko"
 
-#: src/frontends/qt/GuiView.cpp:3120
+#: src/frontends/qt/GuiView.cpp:3125
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "LyX dokumentuen babes-kopiak (*.lyx~)"
 
-#: src/frontends/qt/GuiView.cpp:3121 src/frontends/qt/GuiView.cpp:4939
+#: src/frontends/qt/GuiView.cpp:3126 src/frontends/qt/GuiView.cpp:4944
 #: src/frontends/qt/qt_helpers.cpp:691
 msgid "All Files"
 msgstr "Fitxategi guztiak"
 
-#: src/frontends/qt/GuiView.cpp:3152
+#: src/frontends/qt/GuiView.cpp:3157
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -42034,7 +42034,7 @@ msgstr ""
 "%1$s\n"
 "ez da direktorioa existitzen."
 
-#: src/frontends/qt/GuiView.cpp:3164
+#: src/frontends/qt/GuiView.cpp:3169
 #, c-format
 msgid ""
 "File\n"
@@ -42045,48 +42045,48 @@ msgstr ""
 "%1$s\n"
 "Sortu fitxategi hutsa?"
 
-#: src/frontends/qt/GuiView.cpp:3168
+#: src/frontends/qt/GuiView.cpp:3173
 msgid "File does not exist"
 msgstr "Fitxategia ez da existitzen"
 
-#: src/frontends/qt/GuiView.cpp:3170
+#: src/frontends/qt/GuiView.cpp:3175
 msgid "Create &File"
 msgstr "Sortu &fitxategia"
 
-#: src/frontends/qt/GuiView.cpp:3182
+#: src/frontends/qt/GuiView.cpp:3187
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "%1$s dokumentua irekitzen..."
 
-#: src/frontends/qt/GuiView.cpp:3187
+#: src/frontends/qt/GuiView.cpp:3192
 #, c-format
 msgid "Document %1$s opened."
 msgstr "%1$s dokumentua irekita."
 
-#: src/frontends/qt/GuiView.cpp:3190
+#: src/frontends/qt/GuiView.cpp:3195
 msgid "Version control detected."
 msgstr "Bertsio-kontrola antzemanda."
 
-#: src/frontends/qt/GuiView.cpp:3192
+#: src/frontends/qt/GuiView.cpp:3197
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "Ezin izan da %1$s dokumentua ireki"
 
-#: src/frontends/qt/GuiView.cpp:3221
+#: src/frontends/qt/GuiView.cpp:3226
 msgid "Couldn't import file"
 msgstr "Ezin izan da fitxategia inportatu"
 
-#: src/frontends/qt/GuiView.cpp:3222
+#: src/frontends/qt/GuiView.cpp:3227
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "Ez dago informaziorik %1$s formatutik inportatzeko."
 
-#: src/frontends/qt/GuiView.cpp:3270
+#: src/frontends/qt/GuiView.cpp:3275
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "Hautatu %1$s fitxategia inportatzeko"
 
-#: src/frontends/qt/GuiView.cpp:3305
+#: src/frontends/qt/GuiView.cpp:3310
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
@@ -42095,8 +42095,8 @@ msgstr ""
 "'%1$s' fitxategia baliogabea da.\n"
 "Inportatzea bertan behera uzten."
 
-#: src/frontends/qt/GuiView.cpp:3332 src/frontends/qt/GuiView.cpp:3597
-#: src/frontends/qt/GuiView.cpp:3702
+#: src/frontends/qt/GuiView.cpp:3337 src/frontends/qt/GuiView.cpp:3602
+#: src/frontends/qt/GuiView.cpp:3707
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -42107,33 +42107,33 @@ msgstr ""
 "\n"
 "Nahi duzu dokumentua gainidaztea?"
 
-#: src/frontends/qt/GuiView.cpp:3334 src/frontends/qt/GuiView.cpp:3601
-#: src/frontends/qt/GuiView.cpp:3706
+#: src/frontends/qt/GuiView.cpp:3339 src/frontends/qt/GuiView.cpp:3606
+#: src/frontends/qt/GuiView.cpp:3711
 msgid "Overwrite document?"
 msgstr "Gainidatzi dokumentua?"
 
-#: src/frontends/qt/GuiView.cpp:3343
+#: src/frontends/qt/GuiView.cpp:3348
 #, c-format
 msgid "Importing %1$s..."
 msgstr "%1$s inportatzen..."
 
-#: src/frontends/qt/GuiView.cpp:3346
+#: src/frontends/qt/GuiView.cpp:3351
 msgid "imported."
 msgstr "inportatua."
 
-#: src/frontends/qt/GuiView.cpp:3348
+#: src/frontends/qt/GuiView.cpp:3353
 msgid "file not imported!"
 msgstr "ez da fitxategirik inportatu!"
 
-#: src/frontends/qt/GuiView.cpp:3374
+#: src/frontends/qt/GuiView.cpp:3379
 msgid "newfile"
 msgstr "fitxategiberria"
 
-#: src/frontends/qt/GuiView.cpp:3407
+#: src/frontends/qt/GuiView.cpp:3412
 msgid "Select LyX document to insert"
 msgstr "Hautatu LyX dokumentua txertatzeko"
 
-#: src/frontends/qt/GuiView.cpp:3454
+#: src/frontends/qt/GuiView.cpp:3459
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -42146,23 +42146,23 @@ msgstr ""
 "Azpi-direktorio hau ez da oraindik existitzen.\n"
 "Sortzea nahi duzu?"
 
-#: src/frontends/qt/GuiView.cpp:3459
+#: src/frontends/qt/GuiView.cpp:3464
 msgid "Create Language Directory?"
 msgstr "Hizkuntzaren direktorioa sortu?"
 
-#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiView.cpp:3465 src/frontends/qt/GuiView.cpp:3496
 msgid "&Yes, Create"
 msgstr "&Bai, sortu"
 
-#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiView.cpp:3465 src/frontends/qt/GuiView.cpp:3496
 msgid "&No, Save Template in Parent Directory"
 msgstr "&Ez, gorde txantiloia guraso direktorioan"
 
-#: src/frontends/qt/GuiView.cpp:3463 src/frontends/qt/GuiView.cpp:3494
+#: src/frontends/qt/GuiView.cpp:3468 src/frontends/qt/GuiView.cpp:3499
 msgid "Subdirectory creation failed!"
 msgstr "Huts egin du azpi-direktorioa sortzean!"
 
-#: src/frontends/qt/GuiView.cpp:3464 src/frontends/qt/GuiView.cpp:3495
+#: src/frontends/qt/GuiView.cpp:3469 src/frontends/qt/GuiView.cpp:3500
 msgid ""
 "Could not create subdirectory.\n"
 "The template will be saved in the parent directory."
@@ -42170,7 +42170,7 @@ msgstr ""
 "Ezin izan da azpi-direktorioa sortu.\n"
 "Txantiloia direktorio gurasoan gordeko da."
 
-#: src/frontends/qt/GuiView.cpp:3485
+#: src/frontends/qt/GuiView.cpp:3490
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -42183,19 +42183,19 @@ msgstr ""
 "Azpi-direktorio hau ez da oraindik existitzen.\n"
 "Sortzea nahi duzu?"
 
-#: src/frontends/qt/GuiView.cpp:3490
+#: src/frontends/qt/GuiView.cpp:3495
 msgid "Create Category Directory?"
 msgstr "Kategorien direktorioa sortu?"
 
-#: src/frontends/qt/GuiView.cpp:3525
+#: src/frontends/qt/GuiView.cpp:3530
 msgid "Choose a filename to save template as"
 msgstr "Aukeratu fitxategi-izena txantiloia gordetzeko"
 
-#: src/frontends/qt/GuiView.cpp:3526
+#: src/frontends/qt/GuiView.cpp:3531
 msgid "Choose a filename to save document as"
 msgstr "Aukeratu fitxategi-izena dokumentua gordetzeko"
 
-#: src/frontends/qt/GuiView.cpp:3560
+#: src/frontends/qt/GuiView.cpp:3565
 #, c-format
 msgid ""
 "The file\n"
@@ -42210,17 +42210,17 @@ msgstr ""
 "Itxi ezazu gainidazten saiatu aurretik.\n"
 "Fitxategi-izen berria aukeratzea nahi duzu?"
 
-#: src/frontends/qt/GuiView.cpp:3564
+#: src/frontends/qt/GuiView.cpp:3569
 msgid "Chosen File Already Open"
 msgstr "Aukeratu jadanik irekitako fitxategia"
 
-#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3587
-#: src/frontends/qt/GuiView.cpp:3603 src/frontends/qt/GuiView.cpp:3707
-#: src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3570 src/frontends/qt/GuiView.cpp:3592
+#: src/frontends/qt/GuiView.cpp:3608 src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3756
 msgid "&Rename"
 msgstr "&Aldatu izena"
 
-#: src/frontends/qt/GuiView.cpp:3580
+#: src/frontends/qt/GuiView.cpp:3585
 #, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -42231,27 +42231,27 @@ msgstr ""
 "\n"
 "Izen berria aukeratzea nahi duzu?"
 
-#: src/frontends/qt/GuiView.cpp:3585
+#: src/frontends/qt/GuiView.cpp:3590
 msgid "Rename document?"
 msgstr "Aldatu dokumentuaren izena?"
 
-#: src/frontends/qt/GuiView.cpp:3585
+#: src/frontends/qt/GuiView.cpp:3590
 msgid "Copy document?"
 msgstr "Kopiatu dokumentua?"
 
-#: src/frontends/qt/GuiView.cpp:3587
+#: src/frontends/qt/GuiView.cpp:3592
 msgid "&Copy"
 msgstr "&Kopiatu"
 
-#: src/frontends/qt/GuiView.cpp:3647
+#: src/frontends/qt/GuiView.cpp:3652
 msgid "Choose a filename to export the document as"
 msgstr "Aukeratu fitxategi-izena dokumentua esportatzeko"
 
-#: src/frontends/qt/GuiView.cpp:3651
+#: src/frontends/qt/GuiView.cpp:3656
 msgid "Guess from extension (*.*)"
 msgstr "Asmatu luzapenetik (*.*)"
 
-#: src/frontends/qt/GuiView.cpp:3747
+#: src/frontends/qt/GuiView.cpp:3752
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -42262,15 +42262,15 @@ msgstr ""
 "\n"
 "Nahi duzu dokumentua izenez aldatzea eta berriro saiatzea?"
 
-#: src/frontends/qt/GuiView.cpp:3750
+#: src/frontends/qt/GuiView.cpp:3755
 msgid "Rename and save?"
 msgstr "Aldatu izenez eta gorde?"
 
-#: src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3756
 msgid "&Retry"
 msgstr "&Saiatu berriro"
 
-#: src/frontends/qt/GuiView.cpp:3796
+#: src/frontends/qt/GuiView.cpp:3801
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -42291,23 +42291,23 @@ msgstr ""
 "Galdera hau hobespenetan desgai dezakezu:\n"
 " Tresnak->Hobespenak->Izaera eta itxura->Erabiltzailearen Interfazea\n"
 
-#: src/frontends/qt/GuiView.cpp:3805
+#: src/frontends/qt/GuiView.cpp:3810
 msgid "Close or hide document?"
 msgstr "Itxi edo ezkutatu dokumentua?"
 
-#: src/frontends/qt/GuiView.cpp:3806
+#: src/frontends/qt/GuiView.cpp:3811
 msgid "&Hide"
 msgstr "&Ezkutatu"
 
-#: src/frontends/qt/GuiView.cpp:3904
+#: src/frontends/qt/GuiView.cpp:3909
 msgid "Close document"
 msgstr "Itxi dokumentua"
 
-#: src/frontends/qt/GuiView.cpp:3905
+#: src/frontends/qt/GuiView.cpp:3910
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr "Ezin izan da dokumentua itxi, LyX hura prozesatzen ari delako."
 
-#: src/frontends/qt/GuiView.cpp:4039 src/frontends/qt/GuiView.cpp:4171
+#: src/frontends/qt/GuiView.cpp:4044 src/frontends/qt/GuiView.cpp:4176
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42318,16 +42318,16 @@ msgstr ""
 "\n"
 "Nahi duzu dokumentua gordetzea?"
 
-#: src/frontends/qt/GuiView.cpp:4042 src/frontends/qt/GuiView.cpp:4174
+#: src/frontends/qt/GuiView.cpp:4047 src/frontends/qt/GuiView.cpp:4179
 msgid "Save new document?"
 msgstr "Gorde dokumentu berria?"
 
-#: src/frontends/qt/GuiView.cpp:4043 src/frontends/qt/GuiView.cpp:4057
-#: src/frontends/qt/GuiView.cpp:4176
+#: src/frontends/qt/GuiView.cpp:4048 src/frontends/qt/GuiView.cpp:4062
+#: src/frontends/qt/GuiView.cpp:4181
 msgid "&Save"
 msgstr "&Gorde"
 
-#: src/frontends/qt/GuiView.cpp:4048
+#: src/frontends/qt/GuiView.cpp:4053
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42338,7 +42338,7 @@ msgstr ""
 "\n"
 "Nahi duzu dokumentua gordetzea edo aldaketak baztertu nahi dituzu?"
 
-#: src/frontends/qt/GuiView.cpp:4051
+#: src/frontends/qt/GuiView.cpp:4056
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42349,19 +42349,19 @@ msgstr ""
 "\n"
 "Nahi duzu dokumentua gordetzea, edo erabat baztertzea?"
 
-#: src/frontends/qt/GuiView.cpp:4055 src/frontends/qt/GuiView.cpp:4168
+#: src/frontends/qt/GuiView.cpp:4060 src/frontends/qt/GuiView.cpp:4173
 msgid "Save changed document?"
 msgstr "Gorde aldatutako dokumentua?"
 
-#: src/frontends/qt/GuiView.cpp:4055
+#: src/frontends/qt/GuiView.cpp:4060
 msgid "Save document?"
 msgstr "Gorde dokumentua?"
 
-#: src/frontends/qt/GuiView.cpp:4057
+#: src/frontends/qt/GuiView.cpp:4062
 msgid "&Discard"
 msgstr "&Baztertu"
 
-#: src/frontends/qt/GuiView.cpp:4165
+#: src/frontends/qt/GuiView.cpp:4170
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42372,7 +42372,7 @@ msgstr ""
 "\n"
 "Nahi duzu dokumentua gordetzea?"
 
-#: src/frontends/qt/GuiView.cpp:4197
+#: src/frontends/qt/GuiView.cpp:4202
 #, c-format
 msgid ""
 "Document \n"
@@ -42384,37 +42384,37 @@ msgstr ""
 "\n"
 "Orain birkargatu? Aldaketa lokal guztiak galduko dira."
 
-#: src/frontends/qt/GuiView.cpp:4200
+#: src/frontends/qt/GuiView.cpp:4205
 msgid "Reload externally changed document?"
 msgstr "Birkargatu kanpoan aldatutako dokumentua?"
 
-#: src/frontends/qt/GuiView.cpp:4245
+#: src/frontends/qt/GuiView.cpp:4250
 msgid "Document could not be checked in."
 msgstr "Ezin izan dira aldaketak erregistratu."
 
-#: src/frontends/qt/GuiView.cpp:4288
+#: src/frontends/qt/GuiView.cpp:4293
 msgid "Error when setting the locking property."
 msgstr "Errorea blokeatze-propietatea ezartzean."
 
-#: src/frontends/qt/GuiView.cpp:4337
+#: src/frontends/qt/GuiView.cpp:4342
 msgid "Directory is not accessible."
 msgstr "Direktorioa ez dago atzigarri."
 
-#: src/frontends/qt/GuiView.cpp:4414
+#: src/frontends/qt/GuiView.cpp:4419
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "%1$s ume-dokumentua irekitzen..."
 
-#: src/frontends/qt/GuiView.cpp:4472
+#: src/frontends/qt/GuiView.cpp:4477
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "'%1$s' fitxategiaren bufferrik ez."
 
-#: src/frontends/qt/GuiView.cpp:4482
+#: src/frontends/qt/GuiView.cpp:4487
 msgid "Inverse Search Failed"
 msgstr "Huts egin du alderantzizko bilaketak"
 
-#: src/frontends/qt/GuiView.cpp:4483
+#: src/frontends/qt/GuiView.cpp:4488
 msgid ""
 "Invalid position requested by inverse search.\n"
 "You may need to update the viewed document."
@@ -42422,35 +42422,35 @@ msgstr ""
 "Alderantzizko bilaketak posizio baliogabea eskatu du.\n"
 "Ikusitako dokumentua eguneratu beharko zenuke."
 
-#: src/frontends/qt/GuiView.cpp:4556
+#: src/frontends/qt/GuiView.cpp:4561
 msgid "Export Error"
 msgstr "Errorea esportatzean"
 
-#: src/frontends/qt/GuiView.cpp:4557
+#: src/frontends/qt/GuiView.cpp:4562
 msgid "Error cloning the Buffer."
 msgstr "Errorea bufferra klonatzean."
 
-#: src/frontends/qt/GuiView.cpp:4708 src/frontends/qt/GuiView.cpp:4734
+#: src/frontends/qt/GuiView.cpp:4713 src/frontends/qt/GuiView.cpp:4739
 msgid "Exporting ..."
 msgstr "Esportatzen..."
 
-#: src/frontends/qt/GuiView.cpp:4756
+#: src/frontends/qt/GuiView.cpp:4761
 msgid "Preparing externally referenced file ..."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4778
+#: src/frontends/qt/GuiView.cpp:4783
 msgid "Previewing ..."
 msgstr "Aurrebista lantzen..."
 
-#: src/frontends/qt/GuiView.cpp:4840
+#: src/frontends/qt/GuiView.cpp:4845
 msgid "Document not loaded"
 msgstr "Dokumentua ez da kargatu"
 
-#: src/frontends/qt/GuiView.cpp:4936
+#: src/frontends/qt/GuiView.cpp:4941
 msgid "Select file to insert"
 msgstr "Hautatu fitxategia txertatzeko"
 
-#: src/frontends/qt/GuiView.cpp:4967
+#: src/frontends/qt/GuiView.cpp:4972
 #, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
@@ -42459,7 +42459,7 @@ msgstr ""
 "Uneko bertsioaren edozer aldaketa galdu egingo da. Ziur zaude %1$s "
 "dokumentuaren diskoan gordetako bertsioa kargatu nahi duzula?"
 
-#: src/frontends/qt/GuiView.cpp:4974
+#: src/frontends/qt/GuiView.cpp:4979
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
@@ -42468,61 +42468,61 @@ msgstr ""
 "Edozein aldaketa galdu egingo da. Ziur zaude %1$s dokumentuaren gordetako "
 "bertsioa leheneratu nahi duzula?"
 
-#: src/frontends/qt/GuiView.cpp:4977
+#: src/frontends/qt/GuiView.cpp:4982
 msgid "Revert to saved document?"
 msgstr "Leheneratu gordetako dokumentua?"
 
-#: src/frontends/qt/GuiView.cpp:4994
+#: src/frontends/qt/GuiView.cpp:4999
 msgid "Buffer export reset."
 msgstr "Bufferra esportatzea berrezarri."
 
-#: src/frontends/qt/GuiView.cpp:5017
+#: src/frontends/qt/GuiView.cpp:5022
 msgid "Saving all documents..."
 msgstr "Dokumentu guztiak gordetzen..."
 
-#: src/frontends/qt/GuiView.cpp:5027
+#: src/frontends/qt/GuiView.cpp:5032
 msgid "All documents saved."
 msgstr "Dokumentu guztiak gordeta."
 
-#: src/frontends/qt/GuiView.cpp:5066
+#: src/frontends/qt/GuiView.cpp:5071
 msgid "Developer mode is now enabled."
 msgstr "Garatzailearen modua gaituta dago orain."
 
-#: src/frontends/qt/GuiView.cpp:5068
+#: src/frontends/qt/GuiView.cpp:5073
 msgid "Developer mode is now disabled."
 msgstr "Garatzailearen modua desgaituta dago orain."
 
-#: src/frontends/qt/GuiView.cpp:5100
+#: src/frontends/qt/GuiView.cpp:5105
 msgid "Toolbars unlocked."
 msgstr "Tresna-barrak desblokeatuta."
 
-#: src/frontends/qt/GuiView.cpp:5102
+#: src/frontends/qt/GuiView.cpp:5107
 msgid "Toolbars locked."
 msgstr "Tresna-barrak blokeatuta."
 
-#: src/frontends/qt/GuiView.cpp:5114
+#: src/frontends/qt/GuiView.cpp:5119
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr "Ikonoaren tamaina %1$dx%2$d gisa ezarrita."
 
-#: src/frontends/qt/GuiView.cpp:5221
+#: src/frontends/qt/GuiView.cpp:5226
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "%1$s komando ezezaguna!"
 
-#: src/frontends/qt/GuiView.cpp:5330
+#: src/frontends/qt/GuiView.cpp:5335
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "Zoomaren maila %1$s% da orain (lehenetsia: %2$d%)"
 
-#: src/frontends/qt/GuiView.cpp:5393
+#: src/frontends/qt/GuiView.cpp:5398
 msgid "Please, preview the document first."
 msgstr "Aurreikusi dokumentua aurrenik."
 
-#: src/frontends/qt/GuiView.cpp:5411
+#: src/frontends/qt/GuiView.cpp:5416
 msgid "Couldn't proceed."
 msgstr "Ezin izan da prozesatu."
 
-#: src/frontends/qt/GuiView.cpp:5791
+#: src/frontends/qt/GuiView.cpp:5796
 msgid "Disable Shell Escape"
 msgstr "Desgaitu shell-aren ihes-ikurra"
 
@@ -42536,53 +42536,53 @@ msgstr "Kodearen aurrebista"
 msgid "%1[[preview format name]] Preview"
 msgstr "%1 aurrebista"
 
-#: src/frontends/qt/GuiWorkArea.cpp:1512
+#: src/frontends/qt/GuiWorkArea.cpp:1536
 msgid "Close File"
 msgstr "Itxi fitxategia"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2163
+#: src/frontends/qt/GuiWorkArea.cpp:2187
 msgid "%1 (read only)"
 msgstr "%1 (irakurtzeko soilik)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2171
+#: src/frontends/qt/GuiWorkArea.cpp:2195
 msgid "%1 (modified externally)"
 msgstr "%1 (kanpoan eraldatua)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2193
+#: src/frontends/qt/GuiWorkArea.cpp:2217
 msgid "&Hide Tab"
 msgstr "&Ezkutatu fitxa"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2198
+#: src/frontends/qt/GuiWorkArea.cpp:2222
 msgid "&Close Tab"
 msgstr "&Itxi fitxa"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2202
+#: src/frontends/qt/GuiWorkArea.cpp:2226
 #, fuzzy
 msgid "Close &Other Tabs"
 msgstr "&Itxi fitxa"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2204
+#: src/frontends/qt/GuiWorkArea.cpp:2228
 msgid "Close Tabs to the &Right"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2206
+#: src/frontends/qt/GuiWorkArea.cpp:2230
 msgid "Close Tabs to the &Left"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2235
 msgid "Move Tab to &Start"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2213
+#: src/frontends/qt/GuiWorkArea.cpp:2237
 msgid "Move Tab to &End"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2218
+#: src/frontends/qt/GuiWorkArea.cpp:2242
 #, fuzzy
 msgid "Open Enclosing &Directory"
 msgstr "&Ireki daukan direktorioa"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2263
+#: src/frontends/qt/GuiWorkArea.cpp:2287
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>%1 fitxategia diskoan aldatu egin da.</b>"
 
@@ -42590,7 +42590,7 @@ msgstr "<b>%1 fitxategia diskoan aldatu egin da.</b>"
 msgid "Wrap Float Settings"
 msgstr "Bilgarri mugikorren ezarpenak"
 
-#: src/frontends/qt/IconPalette.cpp:37
+#: src/frontends/qt/IconPalette.cpp:38
 msgid "Click to detach"
 msgstr "Egin klik desuztartzeko"
 
@@ -43182,7 +43182,7 @@ msgid "active"
 msgstr "aktibo"
 
 #: src/insets/InsetBranch.cpp:72 src/insets/InsetBranch.cpp:74
-#: src/insets/InsetIndex.cpp:1304
+#: src/insets/InsetIndex.cpp:1299
 msgid "non-active"
 msgstr "desaktibo"
 
@@ -43703,7 +43703,7 @@ msgstr ""
 msgid "Index sorting failed"
 msgstr "Huts egin du indizeak ordenatzean"
 
-#: src/insets/InsetIndex.cpp:781
+#: src/insets/InsetIndex.cpp:776
 #, c-format
 msgid ""
 "There is an empty index subentry in the entry '%1$s'.\n"
@@ -43712,39 +43712,39 @@ msgstr ""
 "Indizearen azpi-sarrera bat hutsik dago '%1$s' sarreran.\n"
 "Ez ikusi egingo zaio irteeran."
 
-#: src/insets/InsetIndex.cpp:784
+#: src/insets/InsetIndex.cpp:779
 msgid "Empty index subentry!"
 msgstr "Indizearen azpi-sarrera hutsa!"
 
-#: src/insets/InsetIndex.cpp:1024
+#: src/insets/InsetIndex.cpp:1019
 msgid "Index Entry"
 msgstr "Indize-sarrera"
 
-#: src/insets/InsetIndex.cpp:1041
+#: src/insets/InsetIndex.cpp:1036
 msgid "Pagination format:"
 msgstr "Orrikatze-formatua:"
 
-#: src/insets/InsetIndex.cpp:1043
+#: src/insets/InsetIndex.cpp:1038
 msgid "bold"
 msgstr "lodia"
 
-#: src/insets/InsetIndex.cpp:1045
+#: src/insets/InsetIndex.cpp:1040
 msgid "italic"
 msgstr "etzana"
 
-#: src/insets/InsetIndex.cpp:1047
+#: src/insets/InsetIndex.cpp:1042
 msgid "emphasized"
 msgstr "hanpatua"
 
-#: src/insets/InsetIndex.cpp:1301
+#: src/insets/InsetIndex.cpp:1296
 msgid "Unknown index type!"
 msgstr "Indize mota ezezaguna!"
 
-#: src/insets/InsetIndex.cpp:1302
+#: src/insets/InsetIndex.cpp:1297
 msgid "All indexes"
 msgstr "Indize guztiak"
 
-#: src/insets/InsetIndex.cpp:1306
+#: src/insets/InsetIndex.cpp:1301
 msgid "subindex"
 msgstr "azpiindizea"
 

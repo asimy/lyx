@@ -118,7 +118,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lyx 2.1.0\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-12-02 17:21-0500\n"
+"POT-Creation-Date: 2026-12-18 12:18-0500\n"
 "PO-Revision-Date: 2014-04-11 19:41+0800\n"
 "Last-Translator: Mingyi Wu <mingi.wu@gmail.com>\n"
 "Language-Team: Chinese (traditional) <zh-l10n@linux.org.tw>\n"
@@ -935,14 +935,14 @@ msgstr "全部加入(&l)"
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
-#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3171
-#: src/frontends/qt/GuiView.cpp:3335 src/frontends/qt/GuiView.cpp:3565
-#: src/frontends/qt/GuiView.cpp:3589 src/frontends/qt/GuiView.cpp:3603
-#: src/frontends/qt/GuiView.cpp:3707 src/frontends/qt/GuiView.cpp:3751
-#: src/frontends/qt/GuiView.cpp:3806 src/frontends/qt/GuiView.cpp:4043
-#: src/frontends/qt/GuiView.cpp:4057 src/frontends/qt/GuiView.cpp:4176
-#: src/frontends/qt/GuiView.cpp:4201 src/frontends/qt/GuiView.cpp:4972
-#: src/frontends/qt/GuiView.cpp:4979 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3176
+#: src/frontends/qt/GuiView.cpp:3340 src/frontends/qt/GuiView.cpp:3570
+#: src/frontends/qt/GuiView.cpp:3594 src/frontends/qt/GuiView.cpp:3608
+#: src/frontends/qt/GuiView.cpp:3712 src/frontends/qt/GuiView.cpp:3756
+#: src/frontends/qt/GuiView.cpp:3811 src/frontends/qt/GuiView.cpp:4048
+#: src/frontends/qt/GuiView.cpp:4062 src/frontends/qt/GuiView.cpp:4181
+#: src/frontends/qt/GuiView.cpp:4206 src/frontends/qt/GuiView.cpp:4977
+#: src/frontends/qt/GuiView.cpp:4984 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "取消(&C)"
 
@@ -6843,8 +6843,8 @@ msgstr "只有內文"
 msgid "Select the output format"
 msgstr "選擇輸出格式"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4201
-#: src/frontends/qt/GuiView.cpp:4972
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4206
+#: src/frontends/qt/GuiView.cpp:4977
 msgid "&Reload"
 msgstr "重新載入(&R)"
 
@@ -34817,7 +34817,7 @@ msgstr ""
 "請安裝這兩個套件, 或者在 LaTeX 前文中重新定義 \\lyxadded 和 \\lyxdeleted."
 
 #: src/Buffer.cpp:1120 src/BufferParams.cpp:487 src/frontends/qt/GuiLog.cpp:257
-#: src/insets/InsetIndex.cpp:1296
+#: src/insets/InsetIndex.cpp:1291
 msgid "Index"
 msgstr "索引"
 
@@ -34913,8 +34913,8 @@ msgid "Overwrite modified file?"
 msgstr "覆寫已修改檔案?"
 
 #: src/Buffer.cpp:1529 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3335
-#: src/frontends/qt/GuiView.cpp:3602 src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3340
+#: src/frontends/qt/GuiView.cpp:3607 src/frontends/qt/GuiView.cpp:3712
 msgid "&Overwrite"
 msgstr "覆寫(&O)"
 
@@ -35142,7 +35142,7 @@ msgstr "分支 \"%1$s\" 已存在."
 msgid "Error viewing the output file."
 msgstr "複製緩衝區時發生錯誤."
 
-#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3151
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3156
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -35224,7 +35224,7 @@ msgstr ""
 msgid "Couldn't export file"
 msgstr "無法匯出檔案"
 
-#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3308
+#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3313
 msgid "File name error"
 msgstr "檔案名稱錯誤"
 
@@ -35385,21 +35385,21 @@ msgstr ""
 msgid "Senseless!!! "
 msgstr "無意義!!! "
 
-#: src/Buffer.cpp:5668
+#: src/Buffer.cpp:5675
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "文件 %1$s 已重新載入."
 
-#: src/Buffer.cpp:5671
+#: src/Buffer.cpp:5678
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "無法讀取文件 %1$s."
 
-#: src/Buffer.cpp:5844
+#: src/Buffer.cpp:5851
 msgid "File deleted from disk"
 msgstr ""
 
-#: src/Buffer.cpp:5845
+#: src/Buffer.cpp:5852
 #, c-format
 msgid ""
 "The file\n"
@@ -35703,7 +35703,7 @@ msgid "This portion of the document is deleted."
 msgstr "此部份的文件已刪除."
 
 #: src/BufferView.cpp:1278 src/BufferView.cpp:2685
-#: src/frontends/qt/GuiView.cpp:4833 src/frontends/qt/GuiView.cpp:4930
+#: src/frontends/qt/GuiView.cpp:4838 src/frontends/qt/GuiView.cpp:4935
 msgid "Absolute filename expected."
 msgstr "預期為絕對路徑的檔名."
 
@@ -36890,7 +36890,7 @@ msgstr "名詞 %1$s, "
 msgid "Cannot view file"
 msgstr "無法檢視檔案"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4465
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4470
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "檔案不存在: %1$s"
@@ -37922,7 +37922,7 @@ msgstr "LyX VC: 記錄檔訊息"
 msgid "(no log message)"
 msgstr "(無記錄檔訊息)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4328
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4333
 msgid "LyX VC: Log Message"
 msgstr "LyX VC:記錄檔訊息"
 
@@ -37942,7 +37942,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "還原成文件的已儲存版本?"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4979
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4984
 msgid "&Revert"
 msgstr "回復(&R)"
 
@@ -38289,8 +38289,8 @@ msgstr "讀取模組 %1$s 發生錯誤\n"
 msgid "MISSING: "
 msgstr ""
 
-#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1031
-#: src/insets/InsetIndex.cpp:1066
+#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1026
+#: src/insets/InsetIndex.cpp:1061
 msgid "unknown type!"
 msgstr "不明的型態"
 
@@ -38350,7 +38350,7 @@ msgstr ""
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4244 src/frontends/qt/GuiView.cpp:4287
+#: src/frontends/qt/GuiView.cpp:4249 src/frontends/qt/GuiView.cpp:4292
 msgid "Revision control error."
 msgstr "版本控制錯誤."
 
@@ -38568,7 +38568,7 @@ msgstr ""
 "文件 %1$s 已經載入, 而且有未儲存的變更\n"
 "您要捨棄這些變更, 並且還原成儲存的版本嗎?"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4970
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4975
 msgid "Reload saved document?"
 msgstr "恢復原儲存文件?"
 
@@ -38960,7 +38960,7 @@ msgstr "命令停用"
 msgid "Bad debug value `%1$s'."
 msgstr ""
 
-#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2612
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2617
 msgid "Command not allowed without a buffer open"
 msgstr "無已開啟的緩衝區, 命令不允許"
 
@@ -39241,9 +39241,9 @@ msgstr "所有參考資料"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3051 src/frontends/qt/GuiView.cpp:3115
-#: src/frontends/qt/GuiView.cpp:3274 src/frontends/qt/GuiView.cpp:3408
-#: src/frontends/qt/GuiView.cpp:3528 src/frontends/qt/GuiView.cpp:3648
+#: src/frontends/qt/GuiView.cpp:3056 src/frontends/qt/GuiView.cpp:3120
+#: src/frontends/qt/GuiView.cpp:3279 src/frontends/qt/GuiView.cpp:3413
+#: src/frontends/qt/GuiView.cpp:3533 src/frontends/qt/GuiView.cpp:3653
 #, fuzzy
 msgid "D&ocuments"
 msgstr "文件(D)|D"
@@ -39612,10 +39612,10 @@ msgstr "%1$s 檔案"
 msgid "Choose a filename to save the pasted graphic as"
 msgstr "選擇檔名以儲存貼上的圖案"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3133
-#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3309
-#: src/frontends/qt/GuiView.cpp:3321 src/frontends/qt/GuiView.cpp:3338
-#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:4942
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3138
+#: src/frontends/qt/GuiView.cpp:3298 src/frontends/qt/GuiView.cpp:3314
+#: src/frontends/qt/GuiView.cpp:3326 src/frontends/qt/GuiView.cpp:3343
+#: src/frontends/qt/GuiView.cpp:3428 src/frontends/qt/GuiView.cpp:4947
 msgid "Canceled."
 msgstr "已取消."
 
@@ -39645,8 +39645,8 @@ msgid "Select document"
 msgstr "選擇文件"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3055 src/frontends/qt/GuiView.cpp:3119
-#: src/frontends/qt/GuiView.cpp:3412 src/frontends/qt/GuiView.cpp:3538
+#: src/frontends/qt/GuiView.cpp:3060 src/frontends/qt/GuiView.cpp:3124
+#: src/frontends/qt/GuiView.cpp:3417 src/frontends/qt/GuiView.cpp:3543
 msgid "LyX Documents (*.lyx)"
 msgstr "LyX 文件 (*.lyx)"
 
@@ -41210,18 +41210,18 @@ msgstr ""
 msgid "Select example file"
 msgstr "選取模板檔案"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3116
-#: src/frontends/qt/GuiView.cpp:3275 src/frontends/qt/GuiView.cpp:3409
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3121
+#: src/frontends/qt/GuiView.cpp:3280 src/frontends/qt/GuiView.cpp:3414
 #, fuzzy
 msgid "&Examples"
 msgstr "Examples 範例"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3050
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3055
 msgid "Select template file"
 msgstr "選取模板檔案"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3052
-#: src/frontends/qt/GuiView.cpp:3529
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3057
+#: src/frontends/qt/GuiView.cpp:3534
 #, fuzzy
 msgid "&Templates"
 msgstr "模板(&T)"
@@ -41356,7 +41356,7 @@ msgstr ""
 "\n"
 "通常, 您並不需要設定這個, 因為已使用所有項目的最大標籤寬度."
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3806
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3811
 msgid "&Close"
 msgstr "關閉(&C)"
 
@@ -42558,67 +42558,67 @@ msgstr ""
 msgid "Welcome to LyX!"
 msgstr "歡迎使用 LyX!"
 
-#: src/frontends/qt/GuiView.cpp:2459
+#: src/frontends/qt/GuiView.cpp:2464
 msgid "Automatic save done."
 msgstr "完成自動儲存."
 
-#: src/frontends/qt/GuiView.cpp:2460
+#: src/frontends/qt/GuiView.cpp:2465
 msgid "Automatic save failed!"
 msgstr "自動儲存失敗!"
 
-#: src/frontends/qt/GuiView.cpp:2540
+#: src/frontends/qt/GuiView.cpp:2545
 msgid "Command not allowed without any document open"
 msgstr "沒有任何文件開啟就無法允許命令"
 
-#: src/frontends/qt/GuiView.cpp:2618
+#: src/frontends/qt/GuiView.cpp:2623
 msgid "Invalid argument of master-buffer-forall"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2749
+#: src/frontends/qt/GuiView.cpp:2754
 msgid "Function toolbar-set requires two arguments!"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2756
+#: src/frontends/qt/GuiView.cpp:2761
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2772 src/frontends/qt/GuiView.cpp:2785
-#: src/frontends/qt/GuiView.cpp:2802
+#: src/frontends/qt/GuiView.cpp:2777 src/frontends/qt/GuiView.cpp:2790
+#: src/frontends/qt/GuiView.cpp:2807
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "不明的工具列「%1$s」"
 
-#: src/frontends/qt/GuiView.cpp:2944
+#: src/frontends/qt/GuiView.cpp:2949
 msgid "Zoom level cannot be less than %1$d%."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2949
+#: src/frontends/qt/GuiView.cpp:2954
 #, fuzzy
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "無法移除標準索引"
 
-#: src/frontends/qt/GuiView.cpp:3079
+#: src/frontends/qt/GuiView.cpp:3084
 msgid "Document not loaded."
 msgstr "文件尚未載入."
 
-#: src/frontends/qt/GuiView.cpp:3114
+#: src/frontends/qt/GuiView.cpp:3119
 #, fuzzy
 msgid "Select documents to open"
 msgstr "選取要開啟的文件"
 
-#: src/frontends/qt/GuiView.cpp:3120
+#: src/frontends/qt/GuiView.cpp:3125
 #, fuzzy
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "LyX 文件 (*.lyx)"
 
-#: src/frontends/qt/GuiView.cpp:3121 src/frontends/qt/GuiView.cpp:4939
+#: src/frontends/qt/GuiView.cpp:3126 src/frontends/qt/GuiView.cpp:4944
 #: src/frontends/qt/qt_helpers.cpp:691
 #, fuzzy
 msgid "All Files"
 msgstr "所有檔案 "
 
-#: src/frontends/qt/GuiView.cpp:3152
+#: src/frontends/qt/GuiView.cpp:3157
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -42629,7 +42629,7 @@ msgstr ""
 "%1$s\n"
 "不存在"
 
-#: src/frontends/qt/GuiView.cpp:3164
+#: src/frontends/qt/GuiView.cpp:3169
 #, c-format
 msgid ""
 "File\n"
@@ -42637,58 +42637,58 @@ msgid ""
 "does not exist. Create empty file?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3168
+#: src/frontends/qt/GuiView.cpp:3173
 #, fuzzy
 msgid "File does not exist"
 msgstr "檔案不存在: %1$s"
 
-#: src/frontends/qt/GuiView.cpp:3170
+#: src/frontends/qt/GuiView.cpp:3175
 #, fuzzy
 msgid "Create &File"
 msgstr "檔案損毀"
 
-#: src/frontends/qt/GuiView.cpp:3182
+#: src/frontends/qt/GuiView.cpp:3187
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "開啟文件 %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3187
+#: src/frontends/qt/GuiView.cpp:3192
 #, c-format
 msgid "Document %1$s opened."
 msgstr "文件 %1$s 已開啟."
 
-#: src/frontends/qt/GuiView.cpp:3190
+#: src/frontends/qt/GuiView.cpp:3195
 msgid "Version control detected."
 msgstr "偵測到版本控制."
 
-#: src/frontends/qt/GuiView.cpp:3192
+#: src/frontends/qt/GuiView.cpp:3197
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "無法開啟文件 %1$s"
 
-#: src/frontends/qt/GuiView.cpp:3221
+#: src/frontends/qt/GuiView.cpp:3226
 msgid "Couldn't import file"
 msgstr "無法匯入檔案"
 
-#: src/frontends/qt/GuiView.cpp:3222
+#: src/frontends/qt/GuiView.cpp:3227
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "沒有資訊用於匯入格式 %1$s."
 
-#: src/frontends/qt/GuiView.cpp:3270
+#: src/frontends/qt/GuiView.cpp:3275
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "選取 %1$s 檔案以匯入"
 
-#: src/frontends/qt/GuiView.cpp:3305
+#: src/frontends/qt/GuiView.cpp:3310
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
 "Aborting import."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3332 src/frontends/qt/GuiView.cpp:3597
-#: src/frontends/qt/GuiView.cpp:3702
+#: src/frontends/qt/GuiView.cpp:3337 src/frontends/qt/GuiView.cpp:3602
+#: src/frontends/qt/GuiView.cpp:3707
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -42699,33 +42699,33 @@ msgstr ""
 "\n"
 "您要覆寫該文件嗎?"
 
-#: src/frontends/qt/GuiView.cpp:3334 src/frontends/qt/GuiView.cpp:3601
-#: src/frontends/qt/GuiView.cpp:3706
+#: src/frontends/qt/GuiView.cpp:3339 src/frontends/qt/GuiView.cpp:3606
+#: src/frontends/qt/GuiView.cpp:3711
 msgid "Overwrite document?"
 msgstr "覆寫文件?"
 
-#: src/frontends/qt/GuiView.cpp:3343
+#: src/frontends/qt/GuiView.cpp:3348
 #, c-format
 msgid "Importing %1$s..."
 msgstr "匯入 %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3346
+#: src/frontends/qt/GuiView.cpp:3351
 msgid "imported."
 msgstr "已匯入."
 
-#: src/frontends/qt/GuiView.cpp:3348
+#: src/frontends/qt/GuiView.cpp:3353
 msgid "file not imported!"
 msgstr "檔案沒有匯入!"
 
-#: src/frontends/qt/GuiView.cpp:3374
+#: src/frontends/qt/GuiView.cpp:3379
 msgid "newfile"
 msgstr "新檔案"
 
-#: src/frontends/qt/GuiView.cpp:3407
+#: src/frontends/qt/GuiView.cpp:3412
 msgid "Select LyX document to insert"
 msgstr "選取要插入的 LyX 文件"
 
-#: src/frontends/qt/GuiView.cpp:3454
+#: src/frontends/qt/GuiView.cpp:3459
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -42734,26 +42734,26 @@ msgid ""
 "Do you want to create it?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3459
+#: src/frontends/qt/GuiView.cpp:3464
 #, fuzzy
 msgid "Create Language Directory?"
 msgstr "建立目錄(&C)"
 
-#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiView.cpp:3465 src/frontends/qt/GuiView.cpp:3496
 #, fuzzy
 msgid "&Yes, Create"
 msgstr "建立(&C)"
 
-#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiView.cpp:3465 src/frontends/qt/GuiView.cpp:3496
 msgid "&No, Save Template in Parent Directory"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3463 src/frontends/qt/GuiView.cpp:3494
+#: src/frontends/qt/GuiView.cpp:3468 src/frontends/qt/GuiView.cpp:3499
 #, fuzzy
 msgid "Subdirectory creation failed!"
 msgstr "系統重新配置失敗"
 
-#: src/frontends/qt/GuiView.cpp:3464 src/frontends/qt/GuiView.cpp:3495
+#: src/frontends/qt/GuiView.cpp:3469 src/frontends/qt/GuiView.cpp:3500
 #, fuzzy
 msgid ""
 "Could not create subdirectory.\n"
@@ -42763,7 +42763,7 @@ msgstr ""
 "%1$s\n"
 "進入暫存目錄."
 
-#: src/frontends/qt/GuiView.cpp:3485
+#: src/frontends/qt/GuiView.cpp:3490
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -42772,21 +42772,21 @@ msgid ""
 "Do you want to create it?"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3490
+#: src/frontends/qt/GuiView.cpp:3495
 #, fuzzy
 msgid "Create Category Directory?"
 msgstr "建立目錄(&C)"
 
-#: src/frontends/qt/GuiView.cpp:3525
+#: src/frontends/qt/GuiView.cpp:3530
 #, fuzzy
 msgid "Choose a filename to save template as"
 msgstr "選擇檔名以儲存文件"
 
-#: src/frontends/qt/GuiView.cpp:3526
+#: src/frontends/qt/GuiView.cpp:3531
 msgid "Choose a filename to save document as"
 msgstr "選擇檔名以儲存文件"
 
-#: src/frontends/qt/GuiView.cpp:3560
+#: src/frontends/qt/GuiView.cpp:3565
 #, c-format
 msgid ""
 "The file\n"
@@ -42801,17 +42801,17 @@ msgstr ""
 "請先關閉開啟的檔案, 再嘗試覆寫檔案. \n"
 "您想要選個新的檔名嗎?"
 
-#: src/frontends/qt/GuiView.cpp:3564
+#: src/frontends/qt/GuiView.cpp:3569
 msgid "Chosen File Already Open"
 msgstr "選擇的檔案已經開啟"
 
-#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3587
-#: src/frontends/qt/GuiView.cpp:3603 src/frontends/qt/GuiView.cpp:3707
-#: src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3570 src/frontends/qt/GuiView.cpp:3592
+#: src/frontends/qt/GuiView.cpp:3608 src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3756
 msgid "&Rename"
 msgstr "重新命名(&R)"
 
-#: src/frontends/qt/GuiView.cpp:3580
+#: src/frontends/qt/GuiView.cpp:3585
 #, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -42822,27 +42822,27 @@ msgstr ""
 "\n"
 "您要選個新名稱嗎?"
 
-#: src/frontends/qt/GuiView.cpp:3585
+#: src/frontends/qt/GuiView.cpp:3590
 msgid "Rename document?"
 msgstr "重新命名文件?"
 
-#: src/frontends/qt/GuiView.cpp:3585
+#: src/frontends/qt/GuiView.cpp:3590
 msgid "Copy document?"
 msgstr "複製文件?"
 
-#: src/frontends/qt/GuiView.cpp:3587
+#: src/frontends/qt/GuiView.cpp:3592
 msgid "&Copy"
 msgstr "複製(&C)"
 
-#: src/frontends/qt/GuiView.cpp:3647
+#: src/frontends/qt/GuiView.cpp:3652
 msgid "Choose a filename to export the document as"
 msgstr "選擇欲輸出文件的檔名"
 
-#: src/frontends/qt/GuiView.cpp:3651
+#: src/frontends/qt/GuiView.cpp:3656
 msgid "Guess from extension (*.*)"
 msgstr "從延伸檔名猜測 (*.*)"
 
-#: src/frontends/qt/GuiView.cpp:3747
+#: src/frontends/qt/GuiView.cpp:3752
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -42853,15 +42853,15 @@ msgstr ""
 "\n"
 "您要重新命名文件並再次嘗試嗎?"
 
-#: src/frontends/qt/GuiView.cpp:3750
+#: src/frontends/qt/GuiView.cpp:3755
 msgid "Rename and save?"
 msgstr "重新命名和儲存?"
 
-#: src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3756
 msgid "&Retry"
 msgstr "重試(&R)"
 
-#: src/frontends/qt/GuiView.cpp:3796
+#: src/frontends/qt/GuiView.cpp:3801
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -42882,23 +42882,23 @@ msgstr ""
 "若不想再收到此詢問, 請設定您的偏好設定:\n"
 "  工具->偏好設定->外觀 & 感覺->文件處理->關閉目前檢視:\n"
 
-#: src/frontends/qt/GuiView.cpp:3805
+#: src/frontends/qt/GuiView.cpp:3810
 msgid "Close or hide document?"
 msgstr "關閉或隱藏文件"
 
-#: src/frontends/qt/GuiView.cpp:3806
+#: src/frontends/qt/GuiView.cpp:3811
 msgid "&Hide"
 msgstr "隱藏(&H)"
 
-#: src/frontends/qt/GuiView.cpp:3904
+#: src/frontends/qt/GuiView.cpp:3909
 msgid "Close document"
 msgstr "關閉文件"
 
-#: src/frontends/qt/GuiView.cpp:3905
+#: src/frontends/qt/GuiView.cpp:3910
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr "文件無法關閉, 因為 LyX 正在處理它."
 
-#: src/frontends/qt/GuiView.cpp:4039 src/frontends/qt/GuiView.cpp:4171
+#: src/frontends/qt/GuiView.cpp:4044 src/frontends/qt/GuiView.cpp:4176
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42909,16 +42909,16 @@ msgstr ""
 "\n"
 "您要儲存文件嗎?"
 
-#: src/frontends/qt/GuiView.cpp:4042 src/frontends/qt/GuiView.cpp:4174
+#: src/frontends/qt/GuiView.cpp:4047 src/frontends/qt/GuiView.cpp:4179
 msgid "Save new document?"
 msgstr "儲存新文件?"
 
-#: src/frontends/qt/GuiView.cpp:4043 src/frontends/qt/GuiView.cpp:4057
-#: src/frontends/qt/GuiView.cpp:4176
+#: src/frontends/qt/GuiView.cpp:4048 src/frontends/qt/GuiView.cpp:4062
+#: src/frontends/qt/GuiView.cpp:4181
 msgid "&Save"
 msgstr "儲存(&S)"
 
-#: src/frontends/qt/GuiView.cpp:4048
+#: src/frontends/qt/GuiView.cpp:4053
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42929,7 +42929,7 @@ msgstr ""
 "\n"
 "您要儲存文件或是捨棄變更?"
 
-#: src/frontends/qt/GuiView.cpp:4051
+#: src/frontends/qt/GuiView.cpp:4056
 #, fuzzy, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42940,20 +42940,20 @@ msgstr ""
 "\n"
 "您要儲存文件嗎?"
 
-#: src/frontends/qt/GuiView.cpp:4055 src/frontends/qt/GuiView.cpp:4168
+#: src/frontends/qt/GuiView.cpp:4060 src/frontends/qt/GuiView.cpp:4173
 msgid "Save changed document?"
 msgstr "儲存變更的文件?"
 
-#: src/frontends/qt/GuiView.cpp:4055
+#: src/frontends/qt/GuiView.cpp:4060
 #, fuzzy
 msgid "Save document?"
 msgstr "儲存文件"
 
-#: src/frontends/qt/GuiView.cpp:4057
+#: src/frontends/qt/GuiView.cpp:4062
 msgid "&Discard"
 msgstr "捨棄(&D)"
 
-#: src/frontends/qt/GuiView.cpp:4165
+#: src/frontends/qt/GuiView.cpp:4170
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42964,7 +42964,7 @@ msgstr ""
 "\n"
 "您要儲存文件嗎?"
 
-#: src/frontends/qt/GuiView.cpp:4197
+#: src/frontends/qt/GuiView.cpp:4202
 #, c-format
 msgid ""
 "Document \n"
@@ -42975,37 +42975,37 @@ msgstr ""
 "%1$s\n"
 "已經由外部修改過. 要重新載入嗎? 任何本地的修改將會遺失唷!"
 
-#: src/frontends/qt/GuiView.cpp:4200
+#: src/frontends/qt/GuiView.cpp:4205
 msgid "Reload externally changed document?"
 msgstr "重新載入外部變更過的文件?"
 
-#: src/frontends/qt/GuiView.cpp:4245
+#: src/frontends/qt/GuiView.cpp:4250
 msgid "Document could not be checked in."
 msgstr "文件無法簽入."
 
-#: src/frontends/qt/GuiView.cpp:4288
+#: src/frontends/qt/GuiView.cpp:4293
 msgid "Error when setting the locking property."
 msgstr "設定 鎖定屬性 時發生錯誤."
 
-#: src/frontends/qt/GuiView.cpp:4337
+#: src/frontends/qt/GuiView.cpp:4342
 msgid "Directory is not accessible."
 msgstr "目錄無法存取."
 
-#: src/frontends/qt/GuiView.cpp:4414
+#: src/frontends/qt/GuiView.cpp:4419
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "開啟子文件 %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:4472
+#: src/frontends/qt/GuiView.cpp:4477
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "檔案: %1$s 無緩衝區可用."
 
-#: src/frontends/qt/GuiView.cpp:4482
+#: src/frontends/qt/GuiView.cpp:4487
 msgid "Inverse Search Failed"
 msgstr "反向搜尋失敗"
 
-#: src/frontends/qt/GuiView.cpp:4483
+#: src/frontends/qt/GuiView.cpp:4488
 #, fuzzy
 msgid ""
 "Invalid position requested by inverse search.\n"
@@ -43014,105 +43014,105 @@ msgstr ""
 "反向搜尋要求的位置無效.\n"
 "您需要更新檢視的文件."
 
-#: src/frontends/qt/GuiView.cpp:4556
+#: src/frontends/qt/GuiView.cpp:4561
 msgid "Export Error"
 msgstr "匯出錯誤"
 
-#: src/frontends/qt/GuiView.cpp:4557
+#: src/frontends/qt/GuiView.cpp:4562
 msgid "Error cloning the Buffer."
 msgstr "複製緩衝區時發生錯誤."
 
-#: src/frontends/qt/GuiView.cpp:4708 src/frontends/qt/GuiView.cpp:4734
+#: src/frontends/qt/GuiView.cpp:4713 src/frontends/qt/GuiView.cpp:4739
 msgid "Exporting ..."
 msgstr "匯出中 ..."
 
-#: src/frontends/qt/GuiView.cpp:4756
+#: src/frontends/qt/GuiView.cpp:4761
 msgid "Preparing externally referenced file ..."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4778
+#: src/frontends/qt/GuiView.cpp:4783
 msgid "Previewing ..."
 msgstr "預覽中 ..."
 
-#: src/frontends/qt/GuiView.cpp:4840
+#: src/frontends/qt/GuiView.cpp:4845
 msgid "Document not loaded"
 msgstr "文件尚未載入"
 
-#: src/frontends/qt/GuiView.cpp:4936
+#: src/frontends/qt/GuiView.cpp:4941
 msgid "Select file to insert"
 msgstr "選取檔案以插入"
 
-#: src/frontends/qt/GuiView.cpp:4967
+#: src/frontends/qt/GuiView.cpp:4972
 #, fuzzy, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
 "on disk of the document %1$s?"
 msgstr "任何變更將會失去. 確定要還原成儲存的文件版本 %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4974
+#: src/frontends/qt/GuiView.cpp:4979
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
 "version of the document %1$s?"
 msgstr "任何變更將會失去. 確定要還原成儲存的文件版本 %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4977
+#: src/frontends/qt/GuiView.cpp:4982
 #, fuzzy
 msgid "Revert to saved document?"
 msgstr "恢復原儲存文件?"
 
-#: src/frontends/qt/GuiView.cpp:4994
+#: src/frontends/qt/GuiView.cpp:4999
 msgid "Buffer export reset."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:5017
+#: src/frontends/qt/GuiView.cpp:5022
 msgid "Saving all documents..."
 msgstr "正在儲存全部文件..."
 
-#: src/frontends/qt/GuiView.cpp:5027
+#: src/frontends/qt/GuiView.cpp:5032
 msgid "All documents saved."
 msgstr "所有文件已儲存."
 
-#: src/frontends/qt/GuiView.cpp:5066
+#: src/frontends/qt/GuiView.cpp:5071
 msgid "Developer mode is now enabled."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:5068
+#: src/frontends/qt/GuiView.cpp:5073
 msgid "Developer mode is now disabled."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:5100
+#: src/frontends/qt/GuiView.cpp:5105
 msgid "Toolbars unlocked."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:5102
+#: src/frontends/qt/GuiView.cpp:5107
 #, fuzzy
 msgid "Toolbars locked."
 msgstr "工具列(b)|b"
 
-#: src/frontends/qt/GuiView.cpp:5114
+#: src/frontends/qt/GuiView.cpp:5119
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:5221
+#: src/frontends/qt/GuiView.cpp:5226
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "%1$s 未知的命令!"
 
-#: src/frontends/qt/GuiView.cpp:5330
+#: src/frontends/qt/GuiView.cpp:5335
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:5393
+#: src/frontends/qt/GuiView.cpp:5398
 msgid "Please, preview the document first."
 msgstr "請先預覽文件."
 
-#: src/frontends/qt/GuiView.cpp:5411
+#: src/frontends/qt/GuiView.cpp:5416
 msgid "Couldn't proceed."
 msgstr "無法執行."
 
-#: src/frontends/qt/GuiView.cpp:5791
+#: src/frontends/qt/GuiView.cpp:5796
 msgid "Disable Shell Escape"
 msgstr ""
 
@@ -43126,56 +43126,56 @@ msgstr "預覽"
 msgid "%1[[preview format name]] Preview"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:1512
+#: src/frontends/qt/GuiWorkArea.cpp:1536
 msgid "Close File"
 msgstr "關閉檔案"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2163
+#: src/frontends/qt/GuiWorkArea.cpp:2187
 #, fuzzy
 msgid "%1 (read only)"
 msgstr " (唯讀)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2171
+#: src/frontends/qt/GuiWorkArea.cpp:2195
 msgid "%1 (modified externally)"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2193
+#: src/frontends/qt/GuiWorkArea.cpp:2217
 #, fuzzy
 msgid "&Hide Tab"
 msgstr "隱藏標籤頁"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2198
+#: src/frontends/qt/GuiWorkArea.cpp:2222
 #, fuzzy
 msgid "&Close Tab"
 msgstr "關閉標籤頁"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2202
+#: src/frontends/qt/GuiWorkArea.cpp:2226
 #, fuzzy
 msgid "Close &Other Tabs"
 msgstr "關閉標籤頁"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2204
+#: src/frontends/qt/GuiWorkArea.cpp:2228
 msgid "Close Tabs to the &Right"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2206
+#: src/frontends/qt/GuiWorkArea.cpp:2230
 msgid "Close Tabs to the &Left"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2235
 msgid "Move Tab to &Start"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2213
+#: src/frontends/qt/GuiWorkArea.cpp:2237
 msgid "Move Tab to &End"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2218
+#: src/frontends/qt/GuiWorkArea.cpp:2242
 #, fuzzy
 msgid "Open Enclosing &Directory"
 msgstr "工作目錄(&W):"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2263
+#: src/frontends/qt/GuiWorkArea.cpp:2287
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr ""
 
@@ -43183,7 +43183,7 @@ msgstr ""
 msgid "Wrap Float Settings"
 msgstr "文繞浮動框設定值"
 
-#: src/frontends/qt/IconPalette.cpp:37
+#: src/frontends/qt/IconPalette.cpp:38
 msgid "Click to detach"
 msgstr "按一下卸離"
 
@@ -43782,7 +43782,7 @@ msgid "active"
 msgstr "啟動"
 
 #: src/insets/InsetBranch.cpp:72 src/insets/InsetBranch.cpp:74
-#: src/insets/InsetIndex.cpp:1304
+#: src/insets/InsetIndex.cpp:1299
 msgid "non-active"
 msgstr "不啟動"
 
@@ -44308,50 +44308,50 @@ msgstr ""
 msgid "Index sorting failed"
 msgstr "索引排序失敗"
 
-#: src/insets/InsetIndex.cpp:781
+#: src/insets/InsetIndex.cpp:776
 #, c-format
 msgid ""
 "There is an empty index subentry in the entry '%1$s'.\n"
 "It will be ignored in the output."
 msgstr ""
 
-#: src/insets/InsetIndex.cpp:784
+#: src/insets/InsetIndex.cpp:779
 #, fuzzy
 msgid "Empty index subentry!"
 msgstr "插入索引項目"
 
-#: src/insets/InsetIndex.cpp:1024
+#: src/insets/InsetIndex.cpp:1019
 msgid "Index Entry"
 msgstr "索引項目"
 
-#: src/insets/InsetIndex.cpp:1041
+#: src/insets/InsetIndex.cpp:1036
 #, fuzzy
 msgid "Pagination format:"
 msgstr "日期格式(&D):"
 
-#: src/insets/InsetIndex.cpp:1043
+#: src/insets/InsetIndex.cpp:1038
 msgid "bold"
 msgstr ""
 
-#: src/insets/InsetIndex.cpp:1045
+#: src/insets/InsetIndex.cpp:1040
 #, fuzzy
 msgid "italic"
 msgstr "斜體"
 
-#: src/insets/InsetIndex.cpp:1047
+#: src/insets/InsetIndex.cpp:1042
 #, fuzzy
 msgid "emphasized"
 msgstr "Emphasize 強調樣式"
 
-#: src/insets/InsetIndex.cpp:1301
+#: src/insets/InsetIndex.cpp:1296
 msgid "Unknown index type!"
 msgstr "不明的索引型態"
 
-#: src/insets/InsetIndex.cpp:1302
+#: src/insets/InsetIndex.cpp:1297
 msgid "All indexes"
 msgstr "全部索引"
 
-#: src/insets/InsetIndex.cpp:1306
+#: src/insets/InsetIndex.cpp:1301
 msgid "subindex"
 msgstr "子索引"
 

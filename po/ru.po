@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.4\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-12-02 17:21-0500\n"
+"POT-Creation-Date: 2026-12-18 12:18-0500\n"
 "PO-Revision-Date: 2024-02-12 18:54+0100\n"
 "Last-Translator: Yuriy Skalko <yuriy.skalko@gmail.com>\n"
 "Language-Team: Russian <lyx-docs@lists.lyx.org>\n"
@@ -783,14 +783,14 @@ msgstr "Добавить всё"
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
-#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3171
-#: src/frontends/qt/GuiView.cpp:3335 src/frontends/qt/GuiView.cpp:3565
-#: src/frontends/qt/GuiView.cpp:3589 src/frontends/qt/GuiView.cpp:3603
-#: src/frontends/qt/GuiView.cpp:3707 src/frontends/qt/GuiView.cpp:3751
-#: src/frontends/qt/GuiView.cpp:3806 src/frontends/qt/GuiView.cpp:4043
-#: src/frontends/qt/GuiView.cpp:4057 src/frontends/qt/GuiView.cpp:4176
-#: src/frontends/qt/GuiView.cpp:4201 src/frontends/qt/GuiView.cpp:4972
-#: src/frontends/qt/GuiView.cpp:4979 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3176
+#: src/frontends/qt/GuiView.cpp:3340 src/frontends/qt/GuiView.cpp:3570
+#: src/frontends/qt/GuiView.cpp:3594 src/frontends/qt/GuiView.cpp:3608
+#: src/frontends/qt/GuiView.cpp:3712 src/frontends/qt/GuiView.cpp:3756
+#: src/frontends/qt/GuiView.cpp:3811 src/frontends/qt/GuiView.cpp:4048
+#: src/frontends/qt/GuiView.cpp:4062 src/frontends/qt/GuiView.cpp:4181
+#: src/frontends/qt/GuiView.cpp:4206 src/frontends/qt/GuiView.cpp:4977
+#: src/frontends/qt/GuiView.cpp:4984 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "&Отмена"
 
@@ -6677,8 +6677,8 @@ msgstr "Только текст документа"
 msgid "Select the output format"
 msgstr "Выберите формат вывода"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4201
-#: src/frontends/qt/GuiView.cpp:4972
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4206
+#: src/frontends/qt/GuiView.cpp:4977
 msgid "&Reload"
 msgstr "&Перезагрузить"
 
@@ -33888,7 +33888,7 @@ msgstr ""
 "\\lyxdeleted в преамбуле LaTeX."
 
 #: src/Buffer.cpp:1120 src/BufferParams.cpp:487 src/frontends/qt/GuiLog.cpp:257
-#: src/insets/InsetIndex.cpp:1296
+#: src/insets/InsetIndex.cpp:1291
 msgid "Index"
 msgstr "Предметный указатель"
 
@@ -33995,8 +33995,8 @@ msgid "Overwrite modified file?"
 msgstr "Перезаписать изменённый файл?"
 
 #: src/Buffer.cpp:1529 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3335
-#: src/frontends/qt/GuiView.cpp:3602 src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3340
+#: src/frontends/qt/GuiView.cpp:3607 src/frontends/qt/GuiView.cpp:3712
 msgid "&Overwrite"
 msgstr "&Перезаписать"
 
@@ -34240,7 +34240,7 @@ msgstr "Ветка \"%1$s\" уже существует."
 msgid "Error viewing the output file."
 msgstr "Ошибка при просмотре выходного файла."
 
-#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3151
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3156
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -34327,7 +34327,7 @@ msgstr ""
 msgid "Couldn't export file"
 msgstr "Невозможно экспортировать файл"
 
-#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3308
+#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3313
 msgid "File name error"
 msgstr "Ошибка в названии файла"
 
@@ -34494,21 +34494,21 @@ msgstr ""
 msgid "Senseless!!! "
 msgstr "Бессмысленно!!! "
 
-#: src/Buffer.cpp:5668
+#: src/Buffer.cpp:5675
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "Документ %1$s перезагружен."
 
-#: src/Buffer.cpp:5671
+#: src/Buffer.cpp:5678
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "Не удалось перезагрузить документ %1$s."
 
-#: src/Buffer.cpp:5844
+#: src/Buffer.cpp:5851
 msgid "File deleted from disk"
 msgstr "Файл удалён с диска"
 
-#: src/Buffer.cpp:5845
+#: src/Buffer.cpp:5852
 #, fuzzy, c-format
 msgid ""
 "The file\n"
@@ -34833,7 +34833,7 @@ msgid "This portion of the document is deleted."
 msgstr "Эта часть документа удалена."
 
 #: src/BufferView.cpp:1278 src/BufferView.cpp:2685
-#: src/frontends/qt/GuiView.cpp:4833 src/frontends/qt/GuiView.cpp:4930
+#: src/frontends/qt/GuiView.cpp:4838 src/frontends/qt/GuiView.cpp:4935
 msgid "Absolute filename expected."
 msgstr "Ожидается абсолютное имя файла."
 
@@ -36034,7 +36034,7 @@ msgstr "Имя %1$s, "
 msgid "Cannot view file"
 msgstr "Просмотр файла невозможен"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4465
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4470
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "Файл не существует: %1$s"
@@ -37144,7 +37144,7 @@ msgstr "LyX VC: Сообщение журнала"
 msgid "(no log message)"
 msgstr "(нет сообщения)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4328
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4333
 msgid "LyX VC: Log Message"
 msgstr "LyX VC: Сообщение для журнала сообщений"
 
@@ -37165,7 +37165,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "Откат к версии из репозитория"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4979
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4984
 msgid "&Revert"
 msgstr "Откатить"
 
@@ -37523,8 +37523,8 @@ msgstr "Ошибка чтения модуля цитирования %1$s\n"
 msgid "MISSING: "
 msgstr "ОТСУТСТВУЕТ: "
 
-#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1031
-#: src/insets/InsetIndex.cpp:1066
+#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1026
+#: src/insets/InsetIndex.cpp:1061
 msgid "unknown type!"
 msgstr "неизвестный тип!"
 
@@ -37582,7 +37582,7 @@ msgstr "Проверьте, установлен ли пакет GNU RCS в ва
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4244 src/frontends/qt/GuiView.cpp:4287
+#: src/frontends/qt/GuiView.cpp:4249 src/frontends/qt/GuiView.cpp:4292
 msgid "Revision control error."
 msgstr "Ошибка системы контроля версий."
 
@@ -37803,7 +37803,7 @@ msgstr ""
 "Документ %1$s уже загружен и содержит несохранённые изменения.\n"
 "Хотите ли вы отбросить эти изменения и загрузить версию документа с диска?"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4970
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4975
 msgid "Reload saved document?"
 msgstr "Вернуться к сохранённому документу?"
 
@@ -38190,7 +38190,7 @@ msgstr "Команда отключена"
 msgid "Bad debug value `%1$s'."
 msgstr "Недопустимое отладочное значение `%1$s'."
 
-#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2612
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2617
 msgid "Command not allowed without a buffer open"
 msgstr "Команда недопустима без открытых документов"
 
@@ -38482,9 +38482,9 @@ msgstr "все ссылки"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3051 src/frontends/qt/GuiView.cpp:3115
-#: src/frontends/qt/GuiView.cpp:3274 src/frontends/qt/GuiView.cpp:3408
-#: src/frontends/qt/GuiView.cpp:3528 src/frontends/qt/GuiView.cpp:3648
+#: src/frontends/qt/GuiView.cpp:3056 src/frontends/qt/GuiView.cpp:3120
+#: src/frontends/qt/GuiView.cpp:3279 src/frontends/qt/GuiView.cpp:3413
+#: src/frontends/qt/GuiView.cpp:3533 src/frontends/qt/GuiView.cpp:3653
 msgid "D&ocuments"
 msgstr "Документы"
 
@@ -38846,10 +38846,10 @@ msgstr "Файлы %1$s"
 msgid "Choose a filename to save the pasted graphic as"
 msgstr "Выберите имя файла, для сохранения вставленной графики"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3133
-#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3309
-#: src/frontends/qt/GuiView.cpp:3321 src/frontends/qt/GuiView.cpp:3338
-#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:4942
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3138
+#: src/frontends/qt/GuiView.cpp:3298 src/frontends/qt/GuiView.cpp:3314
+#: src/frontends/qt/GuiView.cpp:3326 src/frontends/qt/GuiView.cpp:3343
+#: src/frontends/qt/GuiView.cpp:3428 src/frontends/qt/GuiView.cpp:4947
 msgid "Canceled."
 msgstr "Отменено."
 
@@ -38879,8 +38879,8 @@ msgid "Select document"
 msgstr "Выберите документ"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3055 src/frontends/qt/GuiView.cpp:3119
-#: src/frontends/qt/GuiView.cpp:3412 src/frontends/qt/GuiView.cpp:3538
+#: src/frontends/qt/GuiView.cpp:3060 src/frontends/qt/GuiView.cpp:3124
+#: src/frontends/qt/GuiView.cpp:3417 src/frontends/qt/GuiView.cpp:3543
 msgid "LyX Documents (*.lyx)"
 msgstr "Документы LyX (*.lyx)"
 
@@ -40431,17 +40431,17 @@ msgstr ""
 msgid "Select example file"
 msgstr "Выберите файл примера"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3116
-#: src/frontends/qt/GuiView.cpp:3275 src/frontends/qt/GuiView.cpp:3409
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3121
+#: src/frontends/qt/GuiView.cpp:3280 src/frontends/qt/GuiView.cpp:3414
 msgid "&Examples"
 msgstr "&Примеры"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3050
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3055
 msgid "Select template file"
 msgstr "Выберите файл шаблона"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3052
-#: src/frontends/qt/GuiView.cpp:3529
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3057
+#: src/frontends/qt/GuiView.cpp:3534
 msgid "&Templates"
 msgstr "&Шаблоны"
 
@@ -40562,7 +40562,7 @@ msgstr ""
 " Обычно, вам не нужно устанавливать это, поскольку ширина наибольшей метки "
 "используется для всех элементов."
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3806
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3811
 msgid "&Close"
 msgstr "&Закрыть"
 
@@ -41773,63 +41773,63 @@ msgstr "%1$s (изменён внешней программой)"
 msgid "Welcome to LyX!"
 msgstr "Добро пожаловать в LyX!"
 
-#: src/frontends/qt/GuiView.cpp:2459
+#: src/frontends/qt/GuiView.cpp:2464
 msgid "Automatic save done."
 msgstr "Автосохранение выполнено."
 
-#: src/frontends/qt/GuiView.cpp:2460
+#: src/frontends/qt/GuiView.cpp:2465
 msgid "Automatic save failed!"
 msgstr "Автосохранение не удалось!"
 
-#: src/frontends/qt/GuiView.cpp:2540
+#: src/frontends/qt/GuiView.cpp:2545
 msgid "Command not allowed without any document open"
 msgstr "Команда недопустима без открытых документов"
 
-#: src/frontends/qt/GuiView.cpp:2618
+#: src/frontends/qt/GuiView.cpp:2623
 msgid "Invalid argument of master-buffer-forall"
 msgstr "Недопустимый аргумент для master-buffer-forall"
 
-#: src/frontends/qt/GuiView.cpp:2749
+#: src/frontends/qt/GuiView.cpp:2754
 msgid "Function toolbar-set requires two arguments!"
 msgstr "Для функции toolbar-set нужно задать 2 аргумента!"
 
-#: src/frontends/qt/GuiView.cpp:2756
+#: src/frontends/qt/GuiView.cpp:2761
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr "Неверный аргумент \"%1$s\" для функции toolbar-set!"
 
-#: src/frontends/qt/GuiView.cpp:2772 src/frontends/qt/GuiView.cpp:2785
-#: src/frontends/qt/GuiView.cpp:2802
+#: src/frontends/qt/GuiView.cpp:2777 src/frontends/qt/GuiView.cpp:2790
+#: src/frontends/qt/GuiView.cpp:2807
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "Неизвестная панель инструментов \"%1$s\""
 
-#: src/frontends/qt/GuiView.cpp:2944
+#: src/frontends/qt/GuiView.cpp:2949
 msgid "Zoom level cannot be less than %1$d%."
 msgstr "Масштаб не может быть меньше %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:2949
+#: src/frontends/qt/GuiView.cpp:2954
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "Масштаб не может быть больше %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:3079
+#: src/frontends/qt/GuiView.cpp:3084
 msgid "Document not loaded."
 msgstr "Документ невозможно загрузить."
 
-#: src/frontends/qt/GuiView.cpp:3114
+#: src/frontends/qt/GuiView.cpp:3119
 msgid "Select documents to open"
 msgstr "Выберите документы для открытия"
 
-#: src/frontends/qt/GuiView.cpp:3120
+#: src/frontends/qt/GuiView.cpp:3125
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "Резервные копии документов LyX (*.lyx~)"
 
-#: src/frontends/qt/GuiView.cpp:3121 src/frontends/qt/GuiView.cpp:4939
+#: src/frontends/qt/GuiView.cpp:3126 src/frontends/qt/GuiView.cpp:4944
 #: src/frontends/qt/qt_helpers.cpp:691
 msgid "All Files"
 msgstr "Все файлы"
 
-#: src/frontends/qt/GuiView.cpp:3152
+#: src/frontends/qt/GuiView.cpp:3157
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -41840,7 +41840,7 @@ msgstr ""
 "%1$s\n"
 "не существует."
 
-#: src/frontends/qt/GuiView.cpp:3164
+#: src/frontends/qt/GuiView.cpp:3169
 #, c-format
 msgid ""
 "File\n"
@@ -41851,48 +41851,48 @@ msgstr ""
 "%1$s\n"
 "не существует. Создать пустой файл?"
 
-#: src/frontends/qt/GuiView.cpp:3168
+#: src/frontends/qt/GuiView.cpp:3173
 msgid "File does not exist"
 msgstr "Файл не существует"
 
-#: src/frontends/qt/GuiView.cpp:3170
+#: src/frontends/qt/GuiView.cpp:3175
 msgid "Create &File"
 msgstr "Создать файл"
 
-#: src/frontends/qt/GuiView.cpp:3182
+#: src/frontends/qt/GuiView.cpp:3187
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "Открывается документ %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3187
+#: src/frontends/qt/GuiView.cpp:3192
 #, c-format
 msgid "Document %1$s opened."
 msgstr "Документ %1$s открыт."
 
-#: src/frontends/qt/GuiView.cpp:3190
+#: src/frontends/qt/GuiView.cpp:3195
 msgid "Version control detected."
 msgstr "Обнаружено управление версиями."
 
-#: src/frontends/qt/GuiView.cpp:3192
+#: src/frontends/qt/GuiView.cpp:3197
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "Невозможно открыть документ %1$s"
 
-#: src/frontends/qt/GuiView.cpp:3221
+#: src/frontends/qt/GuiView.cpp:3226
 msgid "Couldn't import file"
 msgstr "Невозможно импортировать файл"
 
-#: src/frontends/qt/GuiView.cpp:3222
+#: src/frontends/qt/GuiView.cpp:3227
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "Нет информации для импортирования из формата %1$s."
 
-#: src/frontends/qt/GuiView.cpp:3270
+#: src/frontends/qt/GuiView.cpp:3275
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "Выберите файл \"%1$s\" для импорта"
 
-#: src/frontends/qt/GuiView.cpp:3305
+#: src/frontends/qt/GuiView.cpp:3310
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
@@ -41901,8 +41901,8 @@ msgstr ""
 "Имя файла '%1$s' неверно!\n"
 "Прерывание импорта."
 
-#: src/frontends/qt/GuiView.cpp:3332 src/frontends/qt/GuiView.cpp:3597
-#: src/frontends/qt/GuiView.cpp:3702
+#: src/frontends/qt/GuiView.cpp:3337 src/frontends/qt/GuiView.cpp:3602
+#: src/frontends/qt/GuiView.cpp:3707
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -41913,33 +41913,33 @@ msgstr ""
 "\n"
 "Хотите перезаписать его?"
 
-#: src/frontends/qt/GuiView.cpp:3334 src/frontends/qt/GuiView.cpp:3601
-#: src/frontends/qt/GuiView.cpp:3706
+#: src/frontends/qt/GuiView.cpp:3339 src/frontends/qt/GuiView.cpp:3606
+#: src/frontends/qt/GuiView.cpp:3711
 msgid "Overwrite document?"
 msgstr "Перезаписать документ?"
 
-#: src/frontends/qt/GuiView.cpp:3343
+#: src/frontends/qt/GuiView.cpp:3348
 #, c-format
 msgid "Importing %1$s..."
 msgstr "Импортирование %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3346
+#: src/frontends/qt/GuiView.cpp:3351
 msgid "imported."
 msgstr "импортирован."
 
-#: src/frontends/qt/GuiView.cpp:3348
+#: src/frontends/qt/GuiView.cpp:3353
 msgid "file not imported!"
 msgstr "файл не импортирован!"
 
-#: src/frontends/qt/GuiView.cpp:3374
+#: src/frontends/qt/GuiView.cpp:3379
 msgid "newfile"
 msgstr "Новый документ "
 
-#: src/frontends/qt/GuiView.cpp:3407
+#: src/frontends/qt/GuiView.cpp:3412
 msgid "Select LyX document to insert"
 msgstr "Выберите документ LyX для вставки"
 
-#: src/frontends/qt/GuiView.cpp:3454
+#: src/frontends/qt/GuiView.cpp:3459
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -41952,23 +41952,23 @@ msgstr ""
 "Этот подкаталог ещё не существует.\n"
 "Вы хотите создать его?"
 
-#: src/frontends/qt/GuiView.cpp:3459
+#: src/frontends/qt/GuiView.cpp:3464
 msgid "Create Language Directory?"
 msgstr "Создать каталог языка?"
 
-#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiView.cpp:3465 src/frontends/qt/GuiView.cpp:3496
 msgid "&Yes, Create"
 msgstr "Да, создать"
 
-#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiView.cpp:3465 src/frontends/qt/GuiView.cpp:3496
 msgid "&No, Save Template in Parent Directory"
 msgstr "&Нет, сохранить шаблон в родительском каталоге"
 
-#: src/frontends/qt/GuiView.cpp:3463 src/frontends/qt/GuiView.cpp:3494
+#: src/frontends/qt/GuiView.cpp:3468 src/frontends/qt/GuiView.cpp:3499
 msgid "Subdirectory creation failed!"
 msgstr "Сбой создания подкаталога!"
 
-#: src/frontends/qt/GuiView.cpp:3464 src/frontends/qt/GuiView.cpp:3495
+#: src/frontends/qt/GuiView.cpp:3469 src/frontends/qt/GuiView.cpp:3500
 msgid ""
 "Could not create subdirectory.\n"
 "The template will be saved in the parent directory."
@@ -41976,7 +41976,7 @@ msgstr ""
 "Не удалось создать подкаталог.\n"
 "Шаблон будет сохранён в родительский каталог."
 
-#: src/frontends/qt/GuiView.cpp:3485
+#: src/frontends/qt/GuiView.cpp:3490
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -41989,19 +41989,19 @@ msgstr ""
 "Этот подкаталог ещё не существует.\n"
 "Вы хотите создать его?"
 
-#: src/frontends/qt/GuiView.cpp:3490
+#: src/frontends/qt/GuiView.cpp:3495
 msgid "Create Category Directory?"
 msgstr "Создать каталог категории?"
 
-#: src/frontends/qt/GuiView.cpp:3525
+#: src/frontends/qt/GuiView.cpp:3530
 msgid "Choose a filename to save template as"
 msgstr "Введите имя файла для сохраняемого шаблона"
 
-#: src/frontends/qt/GuiView.cpp:3526
+#: src/frontends/qt/GuiView.cpp:3531
 msgid "Choose a filename to save document as"
 msgstr "Введите имя файла для сохраняемого документа"
 
-#: src/frontends/qt/GuiView.cpp:3560
+#: src/frontends/qt/GuiView.cpp:3565
 #, c-format
 msgid ""
 "The file\n"
@@ -42016,17 +42016,17 @@ msgstr ""
 "Пожалуйста, закройте его, прежде чем пытаться перезаписать его.\n"
 "Вы хотите выбрать новое имя?"
 
-#: src/frontends/qt/GuiView.cpp:3564
+#: src/frontends/qt/GuiView.cpp:3569
 msgid "Chosen File Already Open"
 msgstr "Выбранный файл уже открыт"
 
-#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3587
-#: src/frontends/qt/GuiView.cpp:3603 src/frontends/qt/GuiView.cpp:3707
-#: src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3570 src/frontends/qt/GuiView.cpp:3592
+#: src/frontends/qt/GuiView.cpp:3608 src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3756
 msgid "&Rename"
 msgstr "Пе&реименовать"
 
-#: src/frontends/qt/GuiView.cpp:3580
+#: src/frontends/qt/GuiView.cpp:3585
 #, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -42037,27 +42037,27 @@ msgstr ""
 "\n"
 "Хотите выбрать новое имя?"
 
-#: src/frontends/qt/GuiView.cpp:3585
+#: src/frontends/qt/GuiView.cpp:3590
 msgid "Rename document?"
 msgstr "Переименовать документ?"
 
-#: src/frontends/qt/GuiView.cpp:3585
+#: src/frontends/qt/GuiView.cpp:3590
 msgid "Copy document?"
 msgstr "Скопировать документ?"
 
-#: src/frontends/qt/GuiView.cpp:3587
+#: src/frontends/qt/GuiView.cpp:3592
 msgid "&Copy"
 msgstr "Копировать"
 
-#: src/frontends/qt/GuiView.cpp:3647
+#: src/frontends/qt/GuiView.cpp:3652
 msgid "Choose a filename to export the document as"
 msgstr "Введите имя файла для экспортируемого документа"
 
-#: src/frontends/qt/GuiView.cpp:3651
+#: src/frontends/qt/GuiView.cpp:3656
 msgid "Guess from extension (*.*)"
 msgstr "Угадать по расширению (*.*)"
 
-#: src/frontends/qt/GuiView.cpp:3747
+#: src/frontends/qt/GuiView.cpp:3752
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -42068,15 +42068,15 @@ msgstr ""
 "\n"
 "Хотите ли вы переименовать его и попытаться ещё раз?"
 
-#: src/frontends/qt/GuiView.cpp:3750
+#: src/frontends/qt/GuiView.cpp:3755
 msgid "Rename and save?"
 msgstr "Переименовать и сохранить?"
 
-#: src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3756
 msgid "&Retry"
 msgstr "&Повторить"
 
-#: src/frontends/qt/GuiView.cpp:3796
+#: src/frontends/qt/GuiView.cpp:3801
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -42097,23 +42097,23 @@ msgstr ""
 "Чтобы убрать этот вопрос, задайте ваше предпочтение в:\n"
 "  Инструменты->Настройки->Вид и поведение->Интерфейс пользователя\n"
 
-#: src/frontends/qt/GuiView.cpp:3805
+#: src/frontends/qt/GuiView.cpp:3810
 msgid "Close or hide document?"
 msgstr "Закрыть или спрятать документ?"
 
-#: src/frontends/qt/GuiView.cpp:3806
+#: src/frontends/qt/GuiView.cpp:3811
 msgid "&Hide"
 msgstr "Скрыть"
 
-#: src/frontends/qt/GuiView.cpp:3904
+#: src/frontends/qt/GuiView.cpp:3909
 msgid "Close document"
 msgstr "Закрыть документ"
 
-#: src/frontends/qt/GuiView.cpp:3905
+#: src/frontends/qt/GuiView.cpp:3910
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr "Документ нельзя закрыть, он обрабатывается LyX."
 
-#: src/frontends/qt/GuiView.cpp:4039 src/frontends/qt/GuiView.cpp:4171
+#: src/frontends/qt/GuiView.cpp:4044 src/frontends/qt/GuiView.cpp:4176
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42124,16 +42124,16 @@ msgstr ""
 "\n"
 "Хотите сохранить документ?"
 
-#: src/frontends/qt/GuiView.cpp:4042 src/frontends/qt/GuiView.cpp:4174
+#: src/frontends/qt/GuiView.cpp:4047 src/frontends/qt/GuiView.cpp:4179
 msgid "Save new document?"
 msgstr "Сохранить новый документ?"
 
-#: src/frontends/qt/GuiView.cpp:4043 src/frontends/qt/GuiView.cpp:4057
-#: src/frontends/qt/GuiView.cpp:4176
+#: src/frontends/qt/GuiView.cpp:4048 src/frontends/qt/GuiView.cpp:4062
+#: src/frontends/qt/GuiView.cpp:4181
 msgid "&Save"
 msgstr "&Сохранить"
 
-#: src/frontends/qt/GuiView.cpp:4048
+#: src/frontends/qt/GuiView.cpp:4053
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42144,7 +42144,7 @@ msgstr ""
 "\n"
 "Хотите ли вы сохранить документ или отклонить изменения?"
 
-#: src/frontends/qt/GuiView.cpp:4051
+#: src/frontends/qt/GuiView.cpp:4056
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -42155,19 +42155,19 @@ msgstr ""
 "\n"
 "Хотите сохранить документ?"
 
-#: src/frontends/qt/GuiView.cpp:4055 src/frontends/qt/GuiView.cpp:4168
+#: src/frontends/qt/GuiView.cpp:4060 src/frontends/qt/GuiView.cpp:4173
 msgid "Save changed document?"
 msgstr "Сохранить изменённый документ?"
 
-#: src/frontends/qt/GuiView.cpp:4055
+#: src/frontends/qt/GuiView.cpp:4060
 msgid "Save document?"
 msgstr "Сохранить документ?"
 
-#: src/frontends/qt/GuiView.cpp:4057
+#: src/frontends/qt/GuiView.cpp:4062
 msgid "&Discard"
 msgstr "&Не сохранять"
 
-#: src/frontends/qt/GuiView.cpp:4165
+#: src/frontends/qt/GuiView.cpp:4170
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -42178,7 +42178,7 @@ msgstr ""
 "\n"
 "Сохранить документ?"
 
-#: src/frontends/qt/GuiView.cpp:4197
+#: src/frontends/qt/GuiView.cpp:4202
 #, c-format
 msgid ""
 "Document \n"
@@ -42189,37 +42189,37 @@ msgstr ""
 "%1$s\n"
 " был изменён извне. Перезагрузить? Все локальные изменения будут утрачены."
 
-#: src/frontends/qt/GuiView.cpp:4200
+#: src/frontends/qt/GuiView.cpp:4205
 msgid "Reload externally changed document?"
 msgstr "Перезагрузить изменённый внешней программой документ?"
 
-#: src/frontends/qt/GuiView.cpp:4245
+#: src/frontends/qt/GuiView.cpp:4250
 msgid "Document could not be checked in."
 msgstr "Документ невозможно прочесть."
 
-#: src/frontends/qt/GuiView.cpp:4288
+#: src/frontends/qt/GuiView.cpp:4293
 msgid "Error when setting the locking property."
 msgstr "Ошибка при попытке установить блокировку."
 
-#: src/frontends/qt/GuiView.cpp:4337
+#: src/frontends/qt/GuiView.cpp:4342
 msgid "Directory is not accessible."
 msgstr "Каталог недоступен."
 
-#: src/frontends/qt/GuiView.cpp:4414
+#: src/frontends/qt/GuiView.cpp:4419
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "Открывается дочерний документ %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:4472
+#: src/frontends/qt/GuiView.cpp:4477
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "Нет буфера для файла: %1$s."
 
-#: src/frontends/qt/GuiView.cpp:4482
+#: src/frontends/qt/GuiView.cpp:4487
 msgid "Inverse Search Failed"
 msgstr "Обратный поиск не удался"
 
-#: src/frontends/qt/GuiView.cpp:4483
+#: src/frontends/qt/GuiView.cpp:4488
 msgid ""
 "Invalid position requested by inverse search.\n"
 "You may need to update the viewed document."
@@ -42227,35 +42227,35 @@ msgstr ""
 "Обратный поиск запросил неверное положение.\n"
 "Обновите просматриваемый документ."
 
-#: src/frontends/qt/GuiView.cpp:4556
+#: src/frontends/qt/GuiView.cpp:4561
 msgid "Export Error"
 msgstr "Ошибка экспорта"
 
-#: src/frontends/qt/GuiView.cpp:4557
+#: src/frontends/qt/GuiView.cpp:4562
 msgid "Error cloning the Buffer."
 msgstr "Ошибка клонирования буфера."
 
-#: src/frontends/qt/GuiView.cpp:4708 src/frontends/qt/GuiView.cpp:4734
+#: src/frontends/qt/GuiView.cpp:4713 src/frontends/qt/GuiView.cpp:4739
 msgid "Exporting ..."
 msgstr "Экспорт ..."
 
-#: src/frontends/qt/GuiView.cpp:4756
+#: src/frontends/qt/GuiView.cpp:4761
 msgid "Preparing externally referenced file ..."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4778
+#: src/frontends/qt/GuiView.cpp:4783
 msgid "Previewing ..."
 msgstr "Предварительный просмотр..."
 
-#: src/frontends/qt/GuiView.cpp:4840
+#: src/frontends/qt/GuiView.cpp:4845
 msgid "Document not loaded"
 msgstr "Документ не загружен"
 
-#: src/frontends/qt/GuiView.cpp:4936
+#: src/frontends/qt/GuiView.cpp:4941
 msgid "Select file to insert"
 msgstr "Выберите файл для вставки"
 
-#: src/frontends/qt/GuiView.cpp:4967
+#: src/frontends/qt/GuiView.cpp:4972
 #, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
@@ -42264,7 +42264,7 @@ msgstr ""
 "Все изменения будут потеряны. Вы уверены, что хотите откатиться к "
 "сохранённой версии документа %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4974
+#: src/frontends/qt/GuiView.cpp:4979
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
@@ -42273,61 +42273,61 @@ msgstr ""
 "Все изменения будут потеряны. Вы уверены, что хотите откатиться к "
 "сохранённой версии документа %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4977
+#: src/frontends/qt/GuiView.cpp:4982
 msgid "Revert to saved document?"
 msgstr "Вернуться к сохранённому документу?"
 
-#: src/frontends/qt/GuiView.cpp:4994
+#: src/frontends/qt/GuiView.cpp:4999
 msgid "Buffer export reset."
 msgstr "Сброс экспорта буфера."
 
-#: src/frontends/qt/GuiView.cpp:5017
+#: src/frontends/qt/GuiView.cpp:5022
 msgid "Saving all documents..."
 msgstr "Сохраняются все документы..."
 
-#: src/frontends/qt/GuiView.cpp:5027
+#: src/frontends/qt/GuiView.cpp:5032
 msgid "All documents saved."
 msgstr "Все документы сохранены."
 
-#: src/frontends/qt/GuiView.cpp:5066
+#: src/frontends/qt/GuiView.cpp:5071
 msgid "Developer mode is now enabled."
 msgstr "Режим разработчика включён."
 
-#: src/frontends/qt/GuiView.cpp:5068
+#: src/frontends/qt/GuiView.cpp:5073
 msgid "Developer mode is now disabled."
 msgstr "Режим разработчика отключен."
 
-#: src/frontends/qt/GuiView.cpp:5100
+#: src/frontends/qt/GuiView.cpp:5105
 msgid "Toolbars unlocked."
 msgstr "Панели инструментов разблокированы."
 
-#: src/frontends/qt/GuiView.cpp:5102
+#: src/frontends/qt/GuiView.cpp:5107
 msgid "Toolbars locked."
 msgstr "Панели инструментов заблокированы."
 
-#: src/frontends/qt/GuiView.cpp:5114
+#: src/frontends/qt/GuiView.cpp:5119
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr "Размер значков установлен на %1$dx%2$d."
 
-#: src/frontends/qt/GuiView.cpp:5221
+#: src/frontends/qt/GuiView.cpp:5226
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "%1$s неизвестная команда!"
 
-#: src/frontends/qt/GuiView.cpp:5330
+#: src/frontends/qt/GuiView.cpp:5335
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "Текущий масштаб %1$d% (по умолчанию: %2$d%)"
 
-#: src/frontends/qt/GuiView.cpp:5393
+#: src/frontends/qt/GuiView.cpp:5398
 msgid "Please, preview the document first."
 msgstr "Пожалуйста, сначала просмотрите документ."
 
-#: src/frontends/qt/GuiView.cpp:5411
+#: src/frontends/qt/GuiView.cpp:5416
 msgid "Couldn't proceed."
 msgstr "Невозможно продолжить."
 
-#: src/frontends/qt/GuiView.cpp:5791
+#: src/frontends/qt/GuiView.cpp:5796
 msgid "Disable Shell Escape"
 msgstr "Отключить выход из shell"
 
@@ -42340,53 +42340,53 @@ msgstr "Предварительный просмотр кода"
 msgid "%1[[preview format name]] Preview"
 msgstr "Просмотр %1"
 
-#: src/frontends/qt/GuiWorkArea.cpp:1512
+#: src/frontends/qt/GuiWorkArea.cpp:1536
 msgid "Close File"
 msgstr "Закрыть файл"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2163
+#: src/frontends/qt/GuiWorkArea.cpp:2187
 msgid "%1 (read only)"
 msgstr "%1 (только для чтения)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2171
+#: src/frontends/qt/GuiWorkArea.cpp:2195
 msgid "%1 (modified externally)"
 msgstr "%1 (изменён внешней программой)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2193
+#: src/frontends/qt/GuiWorkArea.cpp:2217
 msgid "&Hide Tab"
 msgstr "Скрыть вкладку"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2198
+#: src/frontends/qt/GuiWorkArea.cpp:2222
 msgid "&Close Tab"
 msgstr "Закрыть вкладку"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2202
+#: src/frontends/qt/GuiWorkArea.cpp:2226
 #, fuzzy
 msgid "Close &Other Tabs"
 msgstr "Закрыть вкладку"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2204
+#: src/frontends/qt/GuiWorkArea.cpp:2228
 msgid "Close Tabs to the &Right"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2206
+#: src/frontends/qt/GuiWorkArea.cpp:2230
 msgid "Close Tabs to the &Left"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2235
 msgid "Move Tab to &Start"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2213
+#: src/frontends/qt/GuiWorkArea.cpp:2237
 msgid "Move Tab to &End"
 msgstr ""
 
-#: src/frontends/qt/GuiWorkArea.cpp:2218
+#: src/frontends/qt/GuiWorkArea.cpp:2242
 #, fuzzy
 msgid "Open Enclosing &Directory"
 msgstr "&Открыть каталог"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2263
+#: src/frontends/qt/GuiWorkArea.cpp:2287
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>Файл %1 изменён на диске.</b>"
 
@@ -42394,7 +42394,7 @@ msgstr "<b>Файл %1 изменён на диске.</b>"
 msgid "Wrap Float Settings"
 msgstr "Обтекаемый объект"
 
-#: src/frontends/qt/IconPalette.cpp:37
+#: src/frontends/qt/IconPalette.cpp:38
 msgid "Click to detach"
 msgstr "Нажмите, чтобы отделить"
 
@@ -42982,7 +42982,7 @@ msgid "active"
 msgstr "активна"
 
 #: src/insets/InsetBranch.cpp:72 src/insets/InsetBranch.cpp:74
-#: src/insets/InsetIndex.cpp:1304
+#: src/insets/InsetIndex.cpp:1299
 msgid "non-active"
 msgstr "не активна"
 
@@ -43499,7 +43499,7 @@ msgstr ""
 msgid "Index sorting failed"
 msgstr "Сортировка указателя завершилась неудачно"
 
-#: src/insets/InsetIndex.cpp:781
+#: src/insets/InsetIndex.cpp:776
 #, c-format
 msgid ""
 "There is an empty index subentry in the entry '%1$s'.\n"
@@ -43508,39 +43508,39 @@ msgstr ""
 "В элементе '%1$s' имеется пустая подрубрика.\n"
 "Она будет проигнорирована в выводе."
 
-#: src/insets/InsetIndex.cpp:784
+#: src/insets/InsetIndex.cpp:779
 msgid "Empty index subentry!"
 msgstr "Пустая подрубрика указателя!"
 
-#: src/insets/InsetIndex.cpp:1024
+#: src/insets/InsetIndex.cpp:1019
 msgid "Index Entry"
 msgstr "Рубрика указателя"
 
-#: src/insets/InsetIndex.cpp:1041
+#: src/insets/InsetIndex.cpp:1036
 msgid "Pagination format:"
 msgstr "Формат номера страницы:"
 
-#: src/insets/InsetIndex.cpp:1043
+#: src/insets/InsetIndex.cpp:1038
 msgid "bold"
 msgstr "Полужирный"
 
-#: src/insets/InsetIndex.cpp:1045
+#: src/insets/InsetIndex.cpp:1040
 msgid "italic"
 msgstr "Курсивный"
 
-#: src/insets/InsetIndex.cpp:1047
+#: src/insets/InsetIndex.cpp:1042
 msgid "emphasized"
 msgstr "Выделение"
 
-#: src/insets/InsetIndex.cpp:1301
+#: src/insets/InsetIndex.cpp:1296
 msgid "Unknown index type!"
 msgstr "Неизвестный тип указателя!"
 
-#: src/insets/InsetIndex.cpp:1302
+#: src/insets/InsetIndex.cpp:1297
 msgid "All indexes"
 msgstr "Все указатели"
 
-#: src/insets/InsetIndex.cpp:1306
+#: src/insets/InsetIndex.cpp:1301
 msgid "subindex"
 msgstr "подуказатель"
 

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LyX 2.5.0\n"
 "Report-Msgid-Bugs-To: lyx-devel@lists.lyx.org\n"
-"POT-Creation-Date: 2026-12-02 17:21-0500\n"
+"POT-Creation-Date: 2026-12-18 12:18-0500\n"
 "PO-Revision-Date: 2025-09-09 21:12+0300\n"
 "Last-Translator: Hatim Alahmadi <Dr.Hatim@hotmail.com>\n"
 "Language-Team: abdul ghafor <abdul_ghafor@hotmail.com>\n"
@@ -777,14 +777,14 @@ msgstr "إضافة الك&ل"
 #: src/buffer_funcs.cpp:56 src/frontends/qt/GuiBranches.cpp:256
 #: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiDocument.cpp:3062
 #: src/frontends/qt/GuiParagraph.cpp:173 src/frontends/qt/GuiPrefs.cpp:4286
-#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3171
-#: src/frontends/qt/GuiView.cpp:3335 src/frontends/qt/GuiView.cpp:3565
-#: src/frontends/qt/GuiView.cpp:3589 src/frontends/qt/GuiView.cpp:3603
-#: src/frontends/qt/GuiView.cpp:3707 src/frontends/qt/GuiView.cpp:3751
-#: src/frontends/qt/GuiView.cpp:3806 src/frontends/qt/GuiView.cpp:4043
-#: src/frontends/qt/GuiView.cpp:4057 src/frontends/qt/GuiView.cpp:4176
-#: src/frontends/qt/GuiView.cpp:4201 src/frontends/qt/GuiView.cpp:4972
-#: src/frontends/qt/GuiView.cpp:4979 src/insets/InsetBibtex.cpp:150
+#: src/frontends/qt/GuiPrefs.cpp:4310 src/frontends/qt/GuiView.cpp:3176
+#: src/frontends/qt/GuiView.cpp:3340 src/frontends/qt/GuiView.cpp:3570
+#: src/frontends/qt/GuiView.cpp:3594 src/frontends/qt/GuiView.cpp:3608
+#: src/frontends/qt/GuiView.cpp:3712 src/frontends/qt/GuiView.cpp:3756
+#: src/frontends/qt/GuiView.cpp:3811 src/frontends/qt/GuiView.cpp:4048
+#: src/frontends/qt/GuiView.cpp:4062 src/frontends/qt/GuiView.cpp:4181
+#: src/frontends/qt/GuiView.cpp:4206 src/frontends/qt/GuiView.cpp:4977
+#: src/frontends/qt/GuiView.cpp:4984 src/insets/InsetBibtex.cpp:150
 msgid "&Cancel"
 msgstr "&الغاء"
 
@@ -6482,8 +6482,8 @@ msgstr "الجسم فقط"
 msgid "Select the output format"
 msgstr "تحديد تنسيق الخرج"
 
-#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4201
-#: src/frontends/qt/GuiView.cpp:4972
+#: src/frontends/qt/ui/WorkAreaUi.ui:82 src/frontends/qt/GuiView.cpp:4206
+#: src/frontends/qt/GuiView.cpp:4977
 msgid "&Reload"
 msgstr "&اعادة تحميل"
 
@@ -32932,7 +32932,7 @@ msgstr ""
 "الرجاء تثبيت الحزم أو إعادة تعريف \\lyxadded و \\lyxlow في ديباجة LaTex."
 
 #: src/Buffer.cpp:1120 src/BufferParams.cpp:487 src/frontends/qt/GuiLog.cpp:257
-#: src/insets/InsetIndex.cpp:1296
+#: src/insets/InsetIndex.cpp:1291
 msgid "Index"
 msgstr "فهرس"
 
@@ -33038,8 +33038,8 @@ msgid "Overwrite modified file?"
 msgstr "استبدال الملف المعدل؟"
 
 #: src/Buffer.cpp:1529 src/Exporter.cpp:50
-#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3335
-#: src/frontends/qt/GuiView.cpp:3602 src/frontends/qt/GuiView.cpp:3707
+#: src/frontends/qt/GuiClipboard.cpp:251 src/frontends/qt/GuiView.cpp:3340
+#: src/frontends/qt/GuiView.cpp:3607 src/frontends/qt/GuiView.cpp:3712
 msgid "&Overwrite"
 msgstr "&استبدال"
 
@@ -33272,7 +33272,7 @@ msgstr "الفرع \"%1$s\" موجود حاليا."
 msgid "Error viewing the output file."
 msgstr "خطأ عرض ملف الخرج."
 
-#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3151
+#: src/Buffer.cpp:3538 src/frontends/qt/GuiView.cpp:3156
 #: src/frontends/qt/Validator.cpp:256 src/insets/ExternalSupport.cpp:400
 #: src/insets/InsetGraphics.cpp:694 src/insets/InsetInclude.cpp:608
 msgid "Invalid filename"
@@ -33353,7 +33353,7 @@ msgstr "تلميح: استخدام خطوط non-TeX أو تعيين ترميز �
 msgid "Couldn't export file"
 msgstr "لم يتم تصدير الملف"
 
-#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3308
+#: src/Buffer.cpp:4728 src/frontends/qt/GuiView.cpp:3313
 msgid "File name error"
 msgstr "اسم الملف خاطئ"
 
@@ -33520,21 +33520,21 @@ msgstr ""
 msgid "Senseless!!! "
 msgstr "بلا معنى!!! "
 
-#: src/Buffer.cpp:5668
+#: src/Buffer.cpp:5675
 #, c-format
 msgid "Document %1$s reloaded."
 msgstr "المستند %1$s حمل."
 
-#: src/Buffer.cpp:5671
+#: src/Buffer.cpp:5678
 #, c-format
 msgid "Could not reload document %1$s."
 msgstr "لم يتم إعادة تحميل المستند %1$s."
 
-#: src/Buffer.cpp:5844
+#: src/Buffer.cpp:5851
 msgid "File deleted from disk"
 msgstr "الملف المحذوف من القرص"
 
-#: src/Buffer.cpp:5845
+#: src/Buffer.cpp:5852
 #, c-format
 msgid ""
 "The file\n"
@@ -33857,7 +33857,7 @@ msgid "This portion of the document is deleted."
 msgstr "تم حذف هذا الجزء من المستند."
 
 #: src/BufferView.cpp:1278 src/BufferView.cpp:2685
-#: src/frontends/qt/GuiView.cpp:4833 src/frontends/qt/GuiView.cpp:4930
+#: src/frontends/qt/GuiView.cpp:4838 src/frontends/qt/GuiView.cpp:4935
 msgid "Absolute filename expected."
 msgstr "متوقع إدراج المسار الكامل لاسم الملف."
 
@@ -35006,7 +35006,7 @@ msgstr "الاسم %1$s, "
 msgid "Cannot view file"
 msgstr "فشل عرض ملف"
 
-#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4465
+#: src/Format.cpp:633 src/frontends/qt/GuiView.cpp:4470
 #, c-format
 msgid "File does not exist: %1$s"
 msgstr "ملف غير موجود: %1$s"
@@ -35976,7 +35976,7 @@ msgstr "ليك VC: رسالة سجل"
 msgid "(no log message)"
 msgstr "(لا توجد رسالة سجل)"
 
-#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4328
+#: src/LyXVC.cpp:251 src/frontends/qt/GuiView.cpp:4333
 msgid "LyX VC: Log Message"
 msgstr "LyX VC: رسالة سجل الأحداث"
 
@@ -35996,7 +35996,7 @@ msgstr ""
 msgid "Revert to stored version of document?"
 msgstr "العودة لإصدار المستند المحفوظ؟"
 
-#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4979
+#: src/LyXVC.cpp:309 src/frontends/qt/GuiView.cpp:4984
 msgid "&Revert"
 msgstr "عودة"
 
@@ -36313,8 +36313,8 @@ msgstr "خطأ في قراءة محرك الاستشهاد %1$s\n"
 msgid "MISSING: "
 msgstr "مفقود: "
 
-#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1031
-#: src/insets/InsetIndex.cpp:1066
+#: src/TocBackend.cpp:273 src/insets/InsetIndex.cpp:1026
+#: src/insets/InsetIndex.cpp:1061
 msgid "unknown type!"
 msgstr "نوع مجهول!"
 
@@ -36372,7 +36372,7 @@ msgstr ""
 #: src/VCBackend.cpp:931 src/VCBackend.cpp:990 src/VCBackend.cpp:1049
 #: src/VCBackend.cpp:1057 src/VCBackend.cpp:1345 src/VCBackend.cpp:1447
 #: src/VCBackend.cpp:1453 src/VCBackend.cpp:1476 src/VCBackend.cpp:1961
-#: src/frontends/qt/GuiView.cpp:4244 src/frontends/qt/GuiView.cpp:4287
+#: src/frontends/qt/GuiView.cpp:4249 src/frontends/qt/GuiView.cpp:4292
 msgid "Revision control error."
 msgstr "خطأ مراجعة التحكم."
 
@@ -36576,7 +36576,7 @@ msgstr ""
 "المستند %1$s تم تحميله بالفعل ويوجد به تغييرات غير محفوظة.\n"
 "هل ترغب في التنازل عن تغييراتك ثم اعادة تحميل النسخة الموجودة على القرص؟"
 
-#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4970
+#: src/buffer_funcs.cpp:55 src/frontends/qt/GuiView.cpp:4975
 msgid "Reload saved document?"
 msgstr "اعادة تحميل المستند المحفوظ؟"
 
@@ -36939,7 +36939,7 @@ msgstr "تعطيل الأمر"
 msgid "Bad debug value `%1$s'."
 msgstr "قيمة التصحيح غير صالحة %1$s'."
 
-#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2612
+#: src/frontends/qt/GuiApplication.cpp:1535 src/frontends/qt/GuiView.cpp:2617
 msgid "Command not allowed without a buffer open"
 msgstr "الامر غير مسموح به بدون وجود بفر مفتوح"
 
@@ -37200,9 +37200,9 @@ msgstr "وحدات كل المراجع"
 #: src/frontends/qt/GuiDocument.cpp:3113 src/frontends/qt/GuiExternal.cpp:685
 #: src/frontends/qt/GuiGraphics.cpp:837 src/frontends/qt/GuiInclude.cpp:377
 #: src/frontends/qt/GuiLyXFiles.cpp:365 src/frontends/qt/GuiLyXFiles.cpp:371
-#: src/frontends/qt/GuiView.cpp:3051 src/frontends/qt/GuiView.cpp:3115
-#: src/frontends/qt/GuiView.cpp:3274 src/frontends/qt/GuiView.cpp:3408
-#: src/frontends/qt/GuiView.cpp:3528 src/frontends/qt/GuiView.cpp:3648
+#: src/frontends/qt/GuiView.cpp:3056 src/frontends/qt/GuiView.cpp:3120
+#: src/frontends/qt/GuiView.cpp:3279 src/frontends/qt/GuiView.cpp:3413
+#: src/frontends/qt/GuiView.cpp:3533 src/frontends/qt/GuiView.cpp:3653
 msgid "D&ocuments"
 msgstr "&المستندات"
 
@@ -37553,10 +37553,10 @@ msgstr "ملفات %1$s"
 msgid "Choose a filename to save the pasted graphic as"
 msgstr "اختر اسم الملف لحفظ الصورة الملصقة كـ"
 
-#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3133
-#: src/frontends/qt/GuiView.cpp:3293 src/frontends/qt/GuiView.cpp:3309
-#: src/frontends/qt/GuiView.cpp:3321 src/frontends/qt/GuiView.cpp:3338
-#: src/frontends/qt/GuiView.cpp:3423 src/frontends/qt/GuiView.cpp:4942
+#: src/frontends/qt/GuiClipboard.cpp:219 src/frontends/qt/GuiView.cpp:3138
+#: src/frontends/qt/GuiView.cpp:3298 src/frontends/qt/GuiView.cpp:3314
+#: src/frontends/qt/GuiView.cpp:3326 src/frontends/qt/GuiView.cpp:3343
+#: src/frontends/qt/GuiView.cpp:3428 src/frontends/qt/GuiView.cpp:4947
 msgid "Canceled."
 msgstr "الغي."
 
@@ -37586,8 +37586,8 @@ msgid "Select document"
 msgstr "تحديد مستند"
 
 #: src/frontends/qt/GuiCompare.cpp:159 src/frontends/qt/GuiLyXFiles.cpp:364
-#: src/frontends/qt/GuiView.cpp:3055 src/frontends/qt/GuiView.cpp:3119
-#: src/frontends/qt/GuiView.cpp:3412 src/frontends/qt/GuiView.cpp:3538
+#: src/frontends/qt/GuiView.cpp:3060 src/frontends/qt/GuiView.cpp:3124
+#: src/frontends/qt/GuiView.cpp:3417 src/frontends/qt/GuiView.cpp:3543
 msgid "LyX Documents (*.lyx)"
 msgstr "مستند ليك (*.lyx)"
 
@@ -39062,17 +39062,17 @@ msgstr ""
 msgid "Select example file"
 msgstr "حدد ملف المثال"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3116
-#: src/frontends/qt/GuiView.cpp:3275 src/frontends/qt/GuiView.cpp:3409
+#: src/frontends/qt/GuiLyXFiles.cpp:366 src/frontends/qt/GuiView.cpp:3121
+#: src/frontends/qt/GuiView.cpp:3280 src/frontends/qt/GuiView.cpp:3414
 msgid "&Examples"
 msgstr "&امثلة"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3050
+#: src/frontends/qt/GuiLyXFiles.cpp:370 src/frontends/qt/GuiView.cpp:3055
 msgid "Select template file"
 msgstr "حدد ملف القالب"
 
-#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3052
-#: src/frontends/qt/GuiView.cpp:3529
+#: src/frontends/qt/GuiLyXFiles.cpp:372 src/frontends/qt/GuiView.cpp:3057
+#: src/frontends/qt/GuiView.cpp:3534
 msgid "&Templates"
 msgstr "&قوالب"
 
@@ -39194,7 +39194,7 @@ msgstr ""
 "عادةً، لن تحتاج إلى تعيين هذا، حيث أن أكبر عرض للتسميات لكافة العناصر يتم "
 "استخدامه."
 
-#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3806
+#: src/frontends/qt/GuiParagraph.cpp:171 src/frontends/qt/GuiView.cpp:3811
 msgid "&Close"
 msgstr "&اغلاق"
 
@@ -40358,63 +40358,63 @@ msgstr "%1$s (تم تعديله خارجياً)"
 msgid "Welcome to LyX!"
 msgstr "مرحبا في ليك!"
 
-#: src/frontends/qt/GuiView.cpp:2459
+#: src/frontends/qt/GuiView.cpp:2464
 msgid "Automatic save done."
 msgstr "تم الحفظ الآلي."
 
-#: src/frontends/qt/GuiView.cpp:2460
+#: src/frontends/qt/GuiView.cpp:2465
 msgid "Automatic save failed!"
 msgstr "فشل الحفظ الآلي!"
 
-#: src/frontends/qt/GuiView.cpp:2540
+#: src/frontends/qt/GuiView.cpp:2545
 msgid "Command not allowed without any document open"
 msgstr "هذا الأمر غير متاح بدون مستند مفتوح"
 
-#: src/frontends/qt/GuiView.cpp:2618
+#: src/frontends/qt/GuiView.cpp:2623
 msgid "Invalid argument of master-buffer-forall"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2749
+#: src/frontends/qt/GuiView.cpp:2754
 msgid "Function toolbar-set requires two arguments!"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:2756
+#: src/frontends/qt/GuiView.cpp:2761
 #, c-format
 msgid "Invalid argument \"%1$s\" to function toolbar-set!"
 msgstr "وسيطة غير صالحة \"%1$s\" دالة على شريط الأدوات!"
 
-#: src/frontends/qt/GuiView.cpp:2772 src/frontends/qt/GuiView.cpp:2785
-#: src/frontends/qt/GuiView.cpp:2802
+#: src/frontends/qt/GuiView.cpp:2777 src/frontends/qt/GuiView.cpp:2790
+#: src/frontends/qt/GuiView.cpp:2807
 #, c-format
 msgid "Unknown toolbar \"%1$s\""
 msgstr "شريط ادوات مجهول \"%1$s\""
 
-#: src/frontends/qt/GuiView.cpp:2944
+#: src/frontends/qt/GuiView.cpp:2949
 msgid "Zoom level cannot be less than %1$d%."
 msgstr "لا يمكن أن يكون مستوى التكبير/التصغير أقل من %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:2949
+#: src/frontends/qt/GuiView.cpp:2954
 msgid "Zoom level cannot be more than %1$d%."
 msgstr "لا يمكن أن يكون مستوى التكبير/التصغير أكثر من %1$d%."
 
-#: src/frontends/qt/GuiView.cpp:3079
+#: src/frontends/qt/GuiView.cpp:3084
 msgid "Document not loaded."
 msgstr "المستند لم يتم تحميله."
 
-#: src/frontends/qt/GuiView.cpp:3114
+#: src/frontends/qt/GuiView.cpp:3119
 msgid "Select documents to open"
 msgstr "تحديد مستندات لفتحها"
 
-#: src/frontends/qt/GuiView.cpp:3120
+#: src/frontends/qt/GuiView.cpp:3125
 msgid "LyX Document Backups (*.lyx~)"
 msgstr "النسخ الاحتياطية لوثيقة ليك (*. lyx ~)"
 
-#: src/frontends/qt/GuiView.cpp:3121 src/frontends/qt/GuiView.cpp:4939
+#: src/frontends/qt/GuiView.cpp:3126 src/frontends/qt/GuiView.cpp:4944
 #: src/frontends/qt/qt_helpers.cpp:691
 msgid "All Files"
 msgstr "كل الملفات"
 
-#: src/frontends/qt/GuiView.cpp:3152
+#: src/frontends/qt/GuiView.cpp:3157
 #, c-format
 msgid ""
 "The directory in the given path\n"
@@ -40425,7 +40425,7 @@ msgstr ""
 "%1$s\n"
 "غير موجود."
 
-#: src/frontends/qt/GuiView.cpp:3164
+#: src/frontends/qt/GuiView.cpp:3169
 #, c-format
 msgid ""
 "File\n"
@@ -40436,48 +40436,48 @@ msgstr ""
 "%1$s \n"
 "غير موجود. إنشاء ملف فارغ؟"
 
-#: src/frontends/qt/GuiView.cpp:3168
+#: src/frontends/qt/GuiView.cpp:3173
 msgid "File does not exist"
 msgstr "ملف غير موجود"
 
-#: src/frontends/qt/GuiView.cpp:3170
+#: src/frontends/qt/GuiView.cpp:3175
 msgid "Create &File"
 msgstr "&إنشاء ملف"
 
-#: src/frontends/qt/GuiView.cpp:3182
+#: src/frontends/qt/GuiView.cpp:3187
 #, c-format
 msgid "Opening document %1$s..."
 msgstr "فتح المستند %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3187
+#: src/frontends/qt/GuiView.cpp:3192
 #, c-format
 msgid "Document %1$s opened."
 msgstr "المستند %1$s تم فتحه."
 
-#: src/frontends/qt/GuiView.cpp:3190
+#: src/frontends/qt/GuiView.cpp:3195
 msgid "Version control detected."
 msgstr "تم رصد تحكم الاصدار."
 
-#: src/frontends/qt/GuiView.cpp:3192
+#: src/frontends/qt/GuiView.cpp:3197
 #, c-format
 msgid "Could not open document %1$s"
 msgstr "لم يتم فتح المستند %1$s"
 
-#: src/frontends/qt/GuiView.cpp:3221
+#: src/frontends/qt/GuiView.cpp:3226
 msgid "Couldn't import file"
 msgstr "لم يتم استيراد ملف"
 
-#: src/frontends/qt/GuiView.cpp:3222
+#: src/frontends/qt/GuiView.cpp:3227
 #, c-format
 msgid "No information for importing the format %1$s."
 msgstr "لا معلومات لاستيراد الهيئة  %1$s."
 
-#: src/frontends/qt/GuiView.cpp:3270
+#: src/frontends/qt/GuiView.cpp:3275
 #, c-format
 msgid "Select %1$s file to import"
 msgstr "حدد الملف  %1$s  لاستيراده"
 
-#: src/frontends/qt/GuiView.cpp:3305
+#: src/frontends/qt/GuiView.cpp:3310
 #, c-format
 msgid ""
 "The file name '%1$s' is invalid!\n"
@@ -40486,8 +40486,8 @@ msgstr ""
 "اسم الملف '%1$s' غير صالح! \n"
 "إحباط الاستيراد."
 
-#: src/frontends/qt/GuiView.cpp:3332 src/frontends/qt/GuiView.cpp:3597
-#: src/frontends/qt/GuiView.cpp:3702
+#: src/frontends/qt/GuiView.cpp:3337 src/frontends/qt/GuiView.cpp:3602
+#: src/frontends/qt/GuiView.cpp:3707
 #, c-format
 msgid ""
 "The document %1$s already exists.\n"
@@ -40498,33 +40498,33 @@ msgstr ""
 "\n"
 "هل ترغب باستبدال هذا المستند؟"
 
-#: src/frontends/qt/GuiView.cpp:3334 src/frontends/qt/GuiView.cpp:3601
-#: src/frontends/qt/GuiView.cpp:3706
+#: src/frontends/qt/GuiView.cpp:3339 src/frontends/qt/GuiView.cpp:3606
+#: src/frontends/qt/GuiView.cpp:3711
 msgid "Overwrite document?"
 msgstr "استبدال المستند؟"
 
-#: src/frontends/qt/GuiView.cpp:3343
+#: src/frontends/qt/GuiView.cpp:3348
 #, c-format
 msgid "Importing %1$s..."
 msgstr "استيراد %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:3346
+#: src/frontends/qt/GuiView.cpp:3351
 msgid "imported."
 msgstr "تم استيراد."
 
-#: src/frontends/qt/GuiView.cpp:3348
+#: src/frontends/qt/GuiView.cpp:3353
 msgid "file not imported!"
 msgstr "تعذر استيراد الملف!"
 
-#: src/frontends/qt/GuiView.cpp:3374
+#: src/frontends/qt/GuiView.cpp:3379
 msgid "newfile"
 msgstr "ملف جديد"
 
-#: src/frontends/qt/GuiView.cpp:3407
+#: src/frontends/qt/GuiView.cpp:3412
 msgid "Select LyX document to insert"
 msgstr "حدد مستند ليك لإدراجه"
 
-#: src/frontends/qt/GuiView.cpp:3454
+#: src/frontends/qt/GuiView.cpp:3459
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -40537,23 +40537,23 @@ msgstr ""
 "هذا الدليل الفرعي غير موجود حتى الآن. \n"
 "هل تريد إنشاءه؟"
 
-#: src/frontends/qt/GuiView.cpp:3459
+#: src/frontends/qt/GuiView.cpp:3464
 msgid "Create Language Directory?"
 msgstr "انشاء مسار اللغة؟"
 
-#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiView.cpp:3465 src/frontends/qt/GuiView.cpp:3496
 msgid "&Yes, Create"
 msgstr "&نعم، أنشيء"
 
-#: src/frontends/qt/GuiView.cpp:3460 src/frontends/qt/GuiView.cpp:3491
+#: src/frontends/qt/GuiView.cpp:3465 src/frontends/qt/GuiView.cpp:3496
 msgid "&No, Save Template in Parent Directory"
 msgstr "&لا، حفظ القالب في الدليل الأصلي"
 
-#: src/frontends/qt/GuiView.cpp:3463 src/frontends/qt/GuiView.cpp:3494
+#: src/frontends/qt/GuiView.cpp:3468 src/frontends/qt/GuiView.cpp:3499
 msgid "Subdirectory creation failed!"
 msgstr "فشل إنشاء الدليل الفرعي!"
 
-#: src/frontends/qt/GuiView.cpp:3464 src/frontends/qt/GuiView.cpp:3495
+#: src/frontends/qt/GuiView.cpp:3469 src/frontends/qt/GuiView.cpp:3500
 msgid ""
 "Could not create subdirectory.\n"
 "The template will be saved in the parent directory."
@@ -40561,7 +40561,7 @@ msgstr ""
 "تعذر إنشاء الدليل الفرعي. \n"
 "سيتم حفظ القالب في الدليل الأصل."
 
-#: src/frontends/qt/GuiView.cpp:3485
+#: src/frontends/qt/GuiView.cpp:3490
 #, c-format
 msgid ""
 "It is suggested to save the template in a subdirectory\n"
@@ -40574,19 +40574,19 @@ msgstr ""
 "هذا الدليل الفرعي غير موجود حتى الآن. \n"
 "هل تريد إنشاءه؟"
 
-#: src/frontends/qt/GuiView.cpp:3490
+#: src/frontends/qt/GuiView.cpp:3495
 msgid "Create Category Directory?"
 msgstr "انشاء مسار الصنف؟"
 
-#: src/frontends/qt/GuiView.cpp:3525
+#: src/frontends/qt/GuiView.cpp:3530
 msgid "Choose a filename to save template as"
 msgstr "اختر اسم الملف لحفظه بإسم"
 
-#: src/frontends/qt/GuiView.cpp:3526
+#: src/frontends/qt/GuiView.cpp:3531
 msgid "Choose a filename to save document as"
 msgstr "اختر اسم الملف لحفظ المستند كـ"
 
-#: src/frontends/qt/GuiView.cpp:3560
+#: src/frontends/qt/GuiView.cpp:3565
 #, c-format
 msgid ""
 "The file\n"
@@ -40601,17 +40601,17 @@ msgstr ""
 "الرجاء إغلاقه قبل محاولة الكتابة فوقه. \n"
 "هل تريد اختيار اسم ملف جديد؟"
 
-#: src/frontends/qt/GuiView.cpp:3564
+#: src/frontends/qt/GuiView.cpp:3569
 msgid "Chosen File Already Open"
 msgstr "الملف المختار مفتوح حاليا"
 
-#: src/frontends/qt/GuiView.cpp:3565 src/frontends/qt/GuiView.cpp:3587
-#: src/frontends/qt/GuiView.cpp:3603 src/frontends/qt/GuiView.cpp:3707
-#: src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3570 src/frontends/qt/GuiView.cpp:3592
+#: src/frontends/qt/GuiView.cpp:3608 src/frontends/qt/GuiView.cpp:3712
+#: src/frontends/qt/GuiView.cpp:3756
 msgid "&Rename"
 msgstr "&إعادة تسمية"
 
-#: src/frontends/qt/GuiView.cpp:3580
+#: src/frontends/qt/GuiView.cpp:3585
 #, c-format
 msgid ""
 "The document %1$s is already registered.\n"
@@ -40622,27 +40622,27 @@ msgstr ""
 "\n"
 "هل ترغب باختيار اسم جديد للمستند؟"
 
-#: src/frontends/qt/GuiView.cpp:3585
+#: src/frontends/qt/GuiView.cpp:3590
 msgid "Rename document?"
 msgstr "تسمية المستند؟"
 
-#: src/frontends/qt/GuiView.cpp:3585
+#: src/frontends/qt/GuiView.cpp:3590
 msgid "Copy document?"
 msgstr "نسخ المستند؟"
 
-#: src/frontends/qt/GuiView.cpp:3587
+#: src/frontends/qt/GuiView.cpp:3592
 msgid "&Copy"
 msgstr "&نسخ"
 
-#: src/frontends/qt/GuiView.cpp:3647
+#: src/frontends/qt/GuiView.cpp:3652
 msgid "Choose a filename to export the document as"
 msgstr "اختر اسم لتصدير المستند كـ"
 
-#: src/frontends/qt/GuiView.cpp:3651
+#: src/frontends/qt/GuiView.cpp:3656
 msgid "Guess from extension (*.*)"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3747
+#: src/frontends/qt/GuiView.cpp:3752
 #, c-format
 msgid ""
 "The document %1$s could not be saved.\n"
@@ -40653,15 +40653,15 @@ msgstr ""
 "\n"
 "هل ترغب بإعادة تسمية المستند ومن ثم المحاولة مجددا؟"
 
-#: src/frontends/qt/GuiView.cpp:3750
+#: src/frontends/qt/GuiView.cpp:3755
 msgid "Rename and save?"
 msgstr "إعادة تسمية وحفظ؟"
 
-#: src/frontends/qt/GuiView.cpp:3751
+#: src/frontends/qt/GuiView.cpp:3756
 msgid "&Retry"
 msgstr "&إعادة المحاولة"
 
-#: src/frontends/qt/GuiView.cpp:3796
+#: src/frontends/qt/GuiView.cpp:3801
 #, c-format
 msgid ""
 "Last view on document %1$s is being closed.\n"
@@ -40674,23 +40674,23 @@ msgid ""
 "  Tools->Preferences->Look&Feel->UserInterface\n"
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:3805
+#: src/frontends/qt/GuiView.cpp:3810
 msgid "Close or hide document?"
 msgstr "إغلاق أو إخفاء المستند؟"
 
-#: src/frontends/qt/GuiView.cpp:3806
+#: src/frontends/qt/GuiView.cpp:3811
 msgid "&Hide"
 msgstr "&اخفاء"
 
-#: src/frontends/qt/GuiView.cpp:3904
+#: src/frontends/qt/GuiView.cpp:3909
 msgid "Close document"
 msgstr "إغلاق المستند"
 
-#: src/frontends/qt/GuiView.cpp:3905
+#: src/frontends/qt/GuiView.cpp:3910
 msgid "Document could not be closed because it is being processed by LyX."
 msgstr "المستند لا يمكن إغلاقه لأن بدأ بمعالجته."
 
-#: src/frontends/qt/GuiView.cpp:4039 src/frontends/qt/GuiView.cpp:4171
+#: src/frontends/qt/GuiView.cpp:4044 src/frontends/qt/GuiView.cpp:4176
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -40701,16 +40701,16 @@ msgstr ""
 "\n"
 "هل ترغب بحفظ المستند؟"
 
-#: src/frontends/qt/GuiView.cpp:4042 src/frontends/qt/GuiView.cpp:4174
+#: src/frontends/qt/GuiView.cpp:4047 src/frontends/qt/GuiView.cpp:4179
 msgid "Save new document?"
 msgstr "حفظ المستند الجديد؟"
 
-#: src/frontends/qt/GuiView.cpp:4043 src/frontends/qt/GuiView.cpp:4057
-#: src/frontends/qt/GuiView.cpp:4176
+#: src/frontends/qt/GuiView.cpp:4048 src/frontends/qt/GuiView.cpp:4062
+#: src/frontends/qt/GuiView.cpp:4181
 msgid "&Save"
 msgstr "حفظ"
 
-#: src/frontends/qt/GuiView.cpp:4048
+#: src/frontends/qt/GuiView.cpp:4053
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -40721,7 +40721,7 @@ msgstr ""
 "\n"
 "هل ترغب بحفظ المستند أم تجاهل التغيير؟"
 
-#: src/frontends/qt/GuiView.cpp:4051
+#: src/frontends/qt/GuiView.cpp:4056
 #, c-format
 msgid ""
 "The document %1$s has not been saved yet.\n"
@@ -40732,19 +40732,19 @@ msgstr ""
 "\n"
 "هل تريد حفظ المستند أو تجاهله بالكامل؟"
 
-#: src/frontends/qt/GuiView.cpp:4055 src/frontends/qt/GuiView.cpp:4168
+#: src/frontends/qt/GuiView.cpp:4060 src/frontends/qt/GuiView.cpp:4173
 msgid "Save changed document?"
 msgstr "حفظ المستند المغير؟"
 
-#: src/frontends/qt/GuiView.cpp:4055
+#: src/frontends/qt/GuiView.cpp:4060
 msgid "Save document?"
 msgstr "حفظ المستند؟"
 
-#: src/frontends/qt/GuiView.cpp:4057
+#: src/frontends/qt/GuiView.cpp:4062
 msgid "&Discard"
 msgstr "&تجاهل التغييرات"
 
-#: src/frontends/qt/GuiView.cpp:4165
+#: src/frontends/qt/GuiView.cpp:4170
 #, c-format
 msgid ""
 "The document %1$s has unsaved changes.\n"
@@ -40755,7 +40755,7 @@ msgstr ""
 "\n"
 "هل تريد حفظ المستند؟"
 
-#: src/frontends/qt/GuiView.cpp:4197
+#: src/frontends/qt/GuiView.cpp:4202
 #, c-format
 msgid ""
 "Document \n"
@@ -40766,71 +40766,71 @@ msgstr ""
 " %1$s \n"
 "تم تعديله خارجياً. إعادة تحميل الآن؟ سيتم فقدان أية تغييرات محلية."
 
-#: src/frontends/qt/GuiView.cpp:4200
+#: src/frontends/qt/GuiView.cpp:4205
 msgid "Reload externally changed document?"
 msgstr "إعادة تحميل مستند تم تغييره بالخارج؟"
 
-#: src/frontends/qt/GuiView.cpp:4245
+#: src/frontends/qt/GuiView.cpp:4250
 msgid "Document could not be checked in."
 msgstr "لم يتم تدقيق المستند."
 
-#: src/frontends/qt/GuiView.cpp:4288
+#: src/frontends/qt/GuiView.cpp:4293
 msgid "Error when setting the locking property."
 msgstr "خطأ أثناء إعداد خاصية القفل."
 
-#: src/frontends/qt/GuiView.cpp:4337
+#: src/frontends/qt/GuiView.cpp:4342
 msgid "Directory is not accessible."
 msgstr "الدليل غير قابل للوصول."
 
-#: src/frontends/qt/GuiView.cpp:4414
+#: src/frontends/qt/GuiView.cpp:4419
 #, c-format
 msgid "Opening child document %1$s..."
 msgstr "فتح المستند الفرعي %1$s..."
 
-#: src/frontends/qt/GuiView.cpp:4472
+#: src/frontends/qt/GuiView.cpp:4477
 #, c-format
 msgid "No buffer for file: %1$s."
 msgstr "لا يوجد بفر للملف: %1$s."
 
-#: src/frontends/qt/GuiView.cpp:4482
+#: src/frontends/qt/GuiView.cpp:4487
 msgid "Inverse Search Failed"
 msgstr "فشل البحث المعكوس"
 
-#: src/frontends/qt/GuiView.cpp:4483
+#: src/frontends/qt/GuiView.cpp:4488
 msgid ""
 "Invalid position requested by inverse search.\n"
 "You may need to update the viewed document."
 msgstr ""
 
-#: src/frontends/qt/GuiView.cpp:4556
+#: src/frontends/qt/GuiView.cpp:4561
 msgid "Export Error"
 msgstr "خطأ في التصدير"
 
-#: src/frontends/qt/GuiView.cpp:4557
+#: src/frontends/qt/GuiView.cpp:4562
 msgid "Error cloning the Buffer."
 msgstr "خطأ في استنساخ المخزن المؤقت."
 
-#: src/frontends/qt/GuiView.cpp:4708 src/frontends/qt/GuiView.cpp:4734
+#: src/frontends/qt/GuiView.cpp:4713 src/frontends/qt/GuiView.cpp:4739
 msgid "Exporting ..."
 msgstr "تصدير..."
 
-#: src/frontends/qt/GuiView.cpp:4756
+#: src/frontends/qt/GuiView.cpp:4761
 msgid "Preparing externally referenced file ..."
 msgstr "جاري تحضير الملف المشار إليه خارجياً..."
 
-#: src/frontends/qt/GuiView.cpp:4778
+#: src/frontends/qt/GuiView.cpp:4783
 msgid "Previewing ..."
 msgstr "استعراض..."
 
-#: src/frontends/qt/GuiView.cpp:4840
+#: src/frontends/qt/GuiView.cpp:4845
 msgid "Document not loaded"
 msgstr "لم يحمل المستند"
 
-#: src/frontends/qt/GuiView.cpp:4936
+#: src/frontends/qt/GuiView.cpp:4941
 msgid "Select file to insert"
 msgstr "حدد الملف لادراجه"
 
-#: src/frontends/qt/GuiView.cpp:4967
+#: src/frontends/qt/GuiView.cpp:4972
 #, c-format
 msgid ""
 "The current version will be lost. Are you sure you want to load the version "
@@ -40839,68 +40839,68 @@ msgstr ""
 "سيتم فقدان الإصدار الحالي. هل تريد بالتأكيد تحميل الإصدار على قرص المستند "
 "%1$s؟"
 
-#: src/frontends/qt/GuiView.cpp:4974
+#: src/frontends/qt/GuiView.cpp:4979
 #, c-format
 msgid ""
 "Any changes will be lost. Are you sure you want to revert to the saved "
 "version of the document %1$s?"
 msgstr "ستفقد كل التغييرات. هل تريد العودة للمستند المحفوظ %1$s?"
 
-#: src/frontends/qt/GuiView.cpp:4977
+#: src/frontends/qt/GuiView.cpp:4982
 msgid "Revert to saved document?"
 msgstr "إعادة حفظ المستند ؟"
 
-#: src/frontends/qt/GuiView.cpp:4994
+#: src/frontends/qt/GuiView.cpp:4999
 msgid "Buffer export reset."
 msgstr "إعادة تعيين مخزن التخزين المؤقت."
 
-#: src/frontends/qt/GuiView.cpp:5017
+#: src/frontends/qt/GuiView.cpp:5022
 msgid "Saving all documents..."
 msgstr "حفظ كل المستندات..."
 
-#: src/frontends/qt/GuiView.cpp:5027
+#: src/frontends/qt/GuiView.cpp:5032
 msgid "All documents saved."
 msgstr "حفظت كل المستندات."
 
-#: src/frontends/qt/GuiView.cpp:5066
+#: src/frontends/qt/GuiView.cpp:5071
 msgid "Developer mode is now enabled."
 msgstr "وضع المطورين مفعل الآن."
 
-#: src/frontends/qt/GuiView.cpp:5068
+#: src/frontends/qt/GuiView.cpp:5073
 msgid "Developer mode is now disabled."
 msgstr "وضع المطورين معطل الآن."
 
-#: src/frontends/qt/GuiView.cpp:5100
+#: src/frontends/qt/GuiView.cpp:5105
 msgid "Toolbars unlocked."
 msgstr "شريط الأدوات مفتوح."
 
-#: src/frontends/qt/GuiView.cpp:5102
+#: src/frontends/qt/GuiView.cpp:5107
 msgid "Toolbars locked."
 msgstr "شريط الأدوات مثبت."
 
-#: src/frontends/qt/GuiView.cpp:5114
+#: src/frontends/qt/GuiView.cpp:5119
 #, c-format
 msgid "Icon size set to %1$dx%2$d."
 msgstr "تعيين حجم الرمز إلى %1$dx%2$d."
 
-#: src/frontends/qt/GuiView.cpp:5221
+#: src/frontends/qt/GuiView.cpp:5226
 #, c-format
 msgid "%1$s unknown command!"
 msgstr "%1$s أمر مجهول!"
 
-#: src/frontends/qt/GuiView.cpp:5330
+#: src/frontends/qt/GuiView.cpp:5335
 msgid "Zoom level is now %1$d% (default value: %2$d%)"
 msgstr "مستوى التكبير الحالي %1$d% (القيمة الافتراضية: %2$d%)"
 
-#: src/frontends/qt/GuiView.cpp:5393
+#: src/frontends/qt/GuiView.cpp:5398
 msgid "Please, preview the document first."
 msgstr "فضلا, استعرض المستند أولا."
 
-#: src/frontends/qt/GuiView.cpp:5411
+#: src/frontends/qt/GuiView.cpp:5416
 msgid "Couldn't proceed."
 msgstr "لم يتم معالجته."
 
-#: src/frontends/qt/GuiView.cpp:5791
+#: src/frontends/qt/GuiView.cpp:5796
 msgid "Disable Shell Escape"
 msgstr ""
 
@@ -40913,51 +40913,51 @@ msgstr "عرض  الكود"
 msgid "%1[[preview format name]] Preview"
 msgstr "%1[[preview format name]] استعراض"
 
-#: src/frontends/qt/GuiWorkArea.cpp:1512
+#: src/frontends/qt/GuiWorkArea.cpp:1536
 msgid "Close File"
 msgstr "اغلاق الملف"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2163
+#: src/frontends/qt/GuiWorkArea.cpp:2187
 msgid "%1 (read only)"
 msgstr "%1 (للقراءة فقط)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2171
+#: src/frontends/qt/GuiWorkArea.cpp:2195
 msgid "%1 (modified externally)"
 msgstr "%1 (تم تعديله خارجياً)"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2193
+#: src/frontends/qt/GuiWorkArea.cpp:2217
 msgid "&Hide Tab"
 msgstr "&اخفاء علامة التبويب"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2198
+#: src/frontends/qt/GuiWorkArea.cpp:2222
 msgid "&Close Tab"
 msgstr "&إغلاق علامة التبويب"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2202
+#: src/frontends/qt/GuiWorkArea.cpp:2226
 msgid "Close &Other Tabs"
 msgstr "&إغلاق علامات تبويب أخرى"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2204
+#: src/frontends/qt/GuiWorkArea.cpp:2228
 msgid "Close Tabs to the &Right"
 msgstr "إغلاق علامات الجدولة إلى &اليمين"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2206
+#: src/frontends/qt/GuiWorkArea.cpp:2230
 msgid "Close Tabs to the &Left"
 msgstr "إغلاق علامات الجدولة إلى &اليسار"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2211
+#: src/frontends/qt/GuiWorkArea.cpp:2235
 msgid "Move Tab to &Start"
 msgstr "نقل علامة التبويب إلى &بدء"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2213
+#: src/frontends/qt/GuiWorkArea.cpp:2237
 msgid "Move Tab to &End"
 msgstr "نقل علامة التبويب إلى &إنهاء"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2218
+#: src/frontends/qt/GuiWorkArea.cpp:2242
 msgid "Open Enclosing &Directory"
 msgstr "&فتح دليل التشفير"
 
-#: src/frontends/qt/GuiWorkArea.cpp:2263
+#: src/frontends/qt/GuiWorkArea.cpp:2287
 msgid "<b>The file %1 changed on disk.</b>"
 msgstr "<b>الملف %1 على القرص تغير.</b>"
 
@@ -40965,7 +40965,7 @@ msgstr "<b>الملف %1 على القرص تغير.</b>"
 msgid "Wrap Float Settings"
 msgstr "إعدادات التفاف التعويم"
 
-#: src/frontends/qt/IconPalette.cpp:37
+#: src/frontends/qt/IconPalette.cpp:38
 msgid "Click to detach"
 msgstr "انقر للفصل"
 
@@ -41537,7 +41537,7 @@ msgid "active"
 msgstr "نشط"
 
 #: src/insets/InsetBranch.cpp:72 src/insets/InsetBranch.cpp:74
-#: src/insets/InsetIndex.cpp:1304
+#: src/insets/InsetIndex.cpp:1299
 msgid "non-active"
 msgstr "غير نشط"
 
@@ -42016,46 +42016,46 @@ msgstr ""
 msgid "Index sorting failed"
 msgstr "فشل فرز الفهرس"
 
-#: src/insets/InsetIndex.cpp:781
+#: src/insets/InsetIndex.cpp:776
 #, c-format
 msgid ""
 "There is an empty index subentry in the entry '%1$s'.\n"
 "It will be ignored in the output."
 msgstr ""
 
-#: src/insets/InsetIndex.cpp:784
+#: src/insets/InsetIndex.cpp:779
 msgid "Empty index subentry!"
 msgstr "مدخل فرعي فارغ في الفهرس!"
 
-#: src/insets/InsetIndex.cpp:1024
+#: src/insets/InsetIndex.cpp:1019
 msgid "Index Entry"
 msgstr "مدخل فهرس"
 
-#: src/insets/InsetIndex.cpp:1041
+#: src/insets/InsetIndex.cpp:1036
 msgid "Pagination format:"
 msgstr "تنسيق تقسيم الصفحات:"
 
-#: src/insets/InsetIndex.cpp:1043
+#: src/insets/InsetIndex.cpp:1038
 msgid "bold"
 msgstr "ثخين"
 
-#: src/insets/InsetIndex.cpp:1045
+#: src/insets/InsetIndex.cpp:1040
 msgid "italic"
 msgstr "مائل"
 
-#: src/insets/InsetIndex.cpp:1047
+#: src/insets/InsetIndex.cpp:1042
 msgid "emphasized"
 msgstr "مشدد"
 
-#: src/insets/InsetIndex.cpp:1301
+#: src/insets/InsetIndex.cpp:1296
 msgid "Unknown index type!"
 msgstr "نوع فهرس مجهول!"
 
-#: src/insets/InsetIndex.cpp:1302
+#: src/insets/InsetIndex.cpp:1297
 msgid "All indexes"
 msgstr "كل الفهارس"
 
-#: src/insets/InsetIndex.cpp:1306
+#: src/insets/InsetIndex.cpp:1301
 msgid "subindex"
 msgstr "فهرس فرعي"
 
