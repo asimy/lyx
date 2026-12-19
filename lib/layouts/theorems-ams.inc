@@ -126,7 +126,7 @@ Style Proposition
 	TheoremName           prop
 	TheoremCounter        thm
 	TheoremLaTeXName      propositionname
-	TheoremZRefName       proposition
+	TheoremZRefName       none
 	TheoremCrossRefName   Proposition
 	TheoremCrossRefPluralName Propositions
 	BabelPreamble
@@ -263,7 +263,7 @@ Style Exercise
 	TheoremStyle          definition
 	TheoremCounter        thm
 	TheoremLaTeXName      exercisename
-	TheoremZRefName       exercise
+	TheoremZRefName       none
 	TheoremCrossRefName   Exercise
 	TheoremCrossRefPluralName Exercises
 	BabelPreamble
