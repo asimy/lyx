@@ -429,7 +429,7 @@ contributors = [
                  "GPL",
                  "License for my contributions",
                  "m=129594232112957",
-                 "28 January 2011",
+                 "25 January 2011",
                  "fix-cm module"),
 
      contributor("Fatihcan Atay",
@@ -499,7 +499,7 @@ contributors = [
      contributor("Kornel Benko",
                  "Kornel.Benko () berlin ! de",
                  "GPL",
-                 "The LyX licence",
+                 "The LyX license",
                  "m=123100818303101",
                  "3 January 2009",
                  "CMake build system, Slovak translation, Advanced search with format"),
@@ -669,7 +669,7 @@ contributors = [
                  "GPL",
                  "Re: View Menu proposal",
                  "m=119030065212621",
-                 "20 Sep 2007",
+                 "20 September 2007",
                  "Advanced search feature"),
 
      contributor("Thibaut Cuvelier",
@@ -693,7 +693,7 @@ contributors = [
                  "GPL",
                  "License of el.po",
                  "m=126738357204586",
-                 "28 February 2010",
+                 "27 February 2010",
                  "Greek translations"),
 
      contributor("Ewan Davies",
@@ -701,7 +701,7 @@ contributors = [
                  "GPL",
                  "Re: Starting Development",
                  "m=124248720628359",
-                 "17 May 2009",
+                 "16 May 2009",
                  "doxygen to LFUNs.lyx conversion"),
 
      contributor("Jack Dessert",
@@ -749,7 +749,7 @@ contributors = [
                  "GPL",
                  "Re: [patch] Icon replacement",
                  "m=123877725311464",
-                 "Apr 3 2009",
+                 "3 April 2009",
                  "icon loading tweaks"),
 
      contributor("Matthias Ettrich",
@@ -781,7 +781,7 @@ contributors = [
                  "GPL",
                  "Re: Contribution License",
                  "m=169260363732687",
-                 "21 Aug 2023",
+                 "21 August 2023",
                  "es/ca translations"),
 
      contributor("Udi Fogiel",
@@ -860,8 +860,8 @@ contributors = [
                  "dfreeman () ieee ! org",
                  "GPL",
                  "Licence",
-                 "m=118612951707590",
-                 "3 August 2007",
+                 "m=118605700231776",
+                 "2 August 2007",
                  "Improvements to mouse wheel scrolling; many bug reports"),
 
      contributor("Max Funk",
@@ -885,13 +885,13 @@ contributors = [
                  "GPL",
                  "Re: es_EmbeddedObjects",
                  "m=117079592919653",
-                 "06 February 2007",
+                 "6 February 2007",
                  "Spanish translation of documentations"),
 
      contributor("Michael Gerz",
                  "michael.gerz () teststep ! org",
                  "GPL",
-                 "Re: The LyX licence",
+                 "Re: The LyX license",
                  "m=110909251110103",
                  "22 February 2005",
                  "Change tracking, German localization, bug fixes"),
@@ -933,7 +933,7 @@ contributors = [
                  "GPL",
                  "Re: r35561 - lyx-devel/trunk/src/insets",
                  "m=128626762015975",
-                 "5 Oct 2010",
+                 "5 October 2010",
                  "Fixing tabular code"),
 
       contributor("Peter Gumm",
@@ -949,7 +949,7 @@ contributors = [
                  "GPL",
                  "Update Turkish Translation",
                  "m=122583550732670",
-                 "4 Nov 2008",
+                 "4 November 2008",
                  "Turkish translation"),
 
      contributor("Hartmut Haase",
@@ -981,7 +981,7 @@ contributors = [
                  "GPL",
                  "Re: Patch to make it possible to open empty files",
                  "m=148163124122780",
-                 "23 December 2016",
+                 "13 December 2016",
                  "File opening enhancement"),
 
      contributor("Richard Kimberly Heck",
@@ -1186,8 +1186,8 @@ contributors = [
 
      contributor("Tomasz Kołodziejski",
                  "tkolodziejski () gmail ! com",
+                 "GPL",
                  "Re: Updated polish translation",
-                 "license statement",
                  "m=172280079927432",
                  "4 August 2024",
                  "Polish translation"),
@@ -1355,7 +1355,7 @@ contributors = [
      contributor("Mohamed Magdy",
                  "physicist2010 () gmail ! com",
                  "GPL",
-                 "A permission to use my Arabic-Translation for LyX?",
+                 "A permission to use my Arabic-Translation for LyX",
                  "m=126877445318267",
                  "16 March 2010",
                  "Arabic translation"),
@@ -1419,7 +1419,7 @@ contributors = [
      contributor("Corrado Mencar",
                  "corrado.mencar () uniba ! it",
                  "GPL",
-                 "Fwd: [cmencar/lyx-sn] Include in LyX distribution? (Issue #2)",
+                 "Fwd: Re: [cmencar/lyx-sn] Include in LyX distribution? (Issue #2)",
                  "msg223615",
                  "11 February 2025",
                  "Springer Nature support"),
@@ -1477,7 +1477,7 @@ contributors = [
                  "GPL",
                  "Re: -std=c++11 and [PATCH] Improve the display of the source (bugs #6501,#7359)",
                  "m=143890980923229",
-                 "07 August 2015",
+                 "7 August 2015",
                  "Several bug fixes, mainly mathed"),
 
      contributor("Iñaki Larrañaga Murgoitio",
@@ -1683,7 +1683,7 @@ contributors = [
      contributor("André Pönitz",
                  "andre.poenitz () mathematik ! tu-chemnitz ! de",
                  "GPL",
-                 "Re: The LyX licence",
+                 "Re: The LyX License",
                  "m=111143534724146",
                  "21 March 2005",
                  "mathed rewrite to use STL file io with streams --export and --import command line options"),
@@ -1725,7 +1725,7 @@ contributors = [
                  "GPL",
                  "lyx-1.3.6cvs configure.in patch",
                  "m=110905169512662",
-                 "21 February 2005",
+                 "22 February 2005",
                  "GUI-I architect, LyX PR head, LDN, bug reports/fixes, Itemize Bullet Selection, xforms-0.81 + gcc-2.6.3 compatibility"),
 
      contributor("Manoj Rajagopalan",
@@ -1733,7 +1733,7 @@ contributors = [
                  "GPL",
                  "Re: patch for case-insensitive reference sorting",
                  "m=123506398801004",
-                 "Feb 19 2009",
+                 "19 February 2009",
                  "reference dialog tweaks"),
 
      contributor("Daniel Ramöller",
@@ -1741,7 +1741,7 @@ contributors = [
                  "GPL",
                  "Permission",
                  "m=147578627921242",
-                 "Oct 6 2016",
+                 "6 October 2016",
                  "UI improvements"),
 
      contributor("Vincent van Ravesteijn",
@@ -1853,7 +1853,7 @@ contributors = [
                  "GPL",
                  "License for my contributions.",
                  "m=129582352017079",
-                 "24 January 2011",
+                 "23 January 2011",
                  "Swedish translation"),
 
      contributor("Paul A. Rubin",
@@ -1868,7 +1868,7 @@ contributors = [
                  "dima.ruinskiy () outlook ! com",
                  "GPL",
                  "Joining LyX development team",
-                 "m=146687842921797",
+                 "m=146675071720666",
                  "24 June 2016",
                  "Reintroduction of Windows Vista support (bug 10186)"),
 
@@ -1973,7 +1973,7 @@ contributors = [
                  "GPL",
                  "Contributions licensing",
                  "m=170428353115475",
-                 "03 January 2024",
+                 "3 January 2024",
                  "Hebrew Localization"),
 
      contributor("Miyata Shigeru",
@@ -2005,7 +2005,7 @@ contributors = [
                  "GPL",
                  "Licence contributions",
                  "m=123595530114385",
-                 "Mar 2 2009",
+                 "2 March 2009",
                  "Indonesian translation"),
 
      contributor("Yuriy Skalko",
@@ -2341,7 +2341,7 @@ contributors = [
                  "GPL",
                  "GPL Statement",
                  "m=130523685427995",
-                 "3 June 2011",
+                 "12 May 2011",
                  "Bugfixing, Chinese translation, Sweave support"),
 
      contributor("Huang Ying",
@@ -2355,7 +2355,7 @@ contributors = [
      contributor("Koji Yokota",
                  "yokota () res ! otaru-uc ! ac ! jp",
                  "GPL",
-                 "Re: [PATCH] po/ja.po: Japanese message file for 1.5.0 (merged from",
+                 "Re: [PATCH] po/ja.po: Japanese message file for 1.5.0 (merged from CJK-1.4.4)",
                  "m=118033214223720",
                  "28 May 2007",
                  "Japanese translation"),
@@ -2373,7 +2373,7 @@ contributors = [
                  "GPL",
                  "blanket pemission for translation etc.",
                  "m=170427463709581",
-                 "03 January 2024",
+                 "3 January 2024",
                  "Hebrew Localization"),
 
      contributor("Kees Zeelenberg",
@@ -2405,7 +2405,7 @@ contributors = [
                  "GPL",
                  "Re: Update zh_CN Translation",
                  "m=171281941029208",
-                 "10 April 2024",
+                 "11 April 2024",
                  "Chinese translation") ]
 
 
