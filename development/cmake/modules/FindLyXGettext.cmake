@@ -58,9 +58,14 @@ MACRO(GETTEXT_CREATE_TRANSLATIONS _potFile _firstPoFile)
          DEPENDS ${_absPotFile} ${_absFile}
       )
 
-      INSTALL(FILES ${_gmoFile} DESTINATION ${LYX_LOCALEDIR}/${_lang}/LC_MESSAGES
-	BUILD_DEPENDS translations
-      	RENAME ${_potBasename}.mo)
+      if (CMAKE_VERSION VERSION_GREATER_EQUAL "4.5.1")
+        INSTALL(FILES ${_gmoFile} DESTINATION ${LYX_LOCALEDIR}/${_lang}/LC_MESSAGES
+          BUILD_DEPENDS translations
+          RENAME ${_potBasename}.mo)
+      else()
+        INSTALL(FILES ${_gmoFile} DESTINATION ${LYX_LOCALEDIR}/${_lang}/LC_MESSAGES
+          RENAME ${_potBasename}.mo)
+      endif()
       SET(_gmoFiles ${_gmoFiles} ${_gmoFile})
 
    ENDFOREACH (_currentPoFile )
