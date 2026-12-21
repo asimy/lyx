@@ -616,7 +616,11 @@ void GuiRef::updateContents()
 	FileNameList const buffers(theBufferList().fileNames());
 	for (FileNameList::const_iterator it = buffers.begin();
 	     it != buffers.end(); ++it) {
-		bufferCO->addItem(toqstr(makeDisplayPath(it->absFileName())));
+		string const path = it->absFileName();
+		bufferCO->addItem(toqstr(makeDisplayPath(path, 40)));
+		// show the full path on hover
+		bufferCO->setItemData(bufferCO->count() - 1,
+			toqstr(makeDisplayPath(path)), Qt::ToolTipRole);
 	}
 
 	int const thebuffer = theBufferList().bufferNum(buffer().fileName());
