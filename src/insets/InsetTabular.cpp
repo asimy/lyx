@@ -76,7 +76,6 @@ using namespace std;
 using namespace lyx::support;
 
 
-
 namespace lyx {
 
 using cap::dirtyTabularStack;
@@ -100,6 +99,7 @@ int const WIDTH_OF_LINE = 5; // space between double lines
 
 ///
 unique_ptr<Tabular> paste_tabular;
+DocumentClassConstPtr paste_tabular_class;
 
 
 struct TabularFeature {
@@ -8193,6 +8193,7 @@ bool InsetTabular::copySelection(Cursor & cur)
 		paste_tabular->deleteColumn(columns, true);
 
 	paste_tabular->setBuffer(tabular.buffer());
+	paste_tabular_class = paste_tabular->buffer().params().documentClassPtr();
 
 	odocstringstream os;
 	OutputParams const runparams(nullptr);
@@ -8223,6 +8224,8 @@ bool InsetTabular::pasteClipboard(Cursor & cur)
 		getSelection(cur, actrow, re, actcol, ce);
 	}
 
+	DocumentClassConstPtr const & newDocClass = tabular.buffer().params().documentClassPtr();
+	ErrorList & el = buffer().errorList("Paste");
 	col_type const oldncols = tabular.ncols();
 	for (row_type r1 = 0, r2 = actrow; r1 < paste_tabular->nrows(); ++r1, ++r2) {
 		// Append rows if needed
@@ -8245,6 +8248,9 @@ bool InsetTabular::pasteClipboard(Cursor & cur)
 			}
 			shared_ptr<InsetTableCell> inset(
 				new InsetTableCell(*paste_tabular->cellInset(r1, c1)));
+			// cap::switchBetweenClasses needs this to be done early
+			inset->setBuffer(buffer());
+			cap::switchBetweenClasses(paste_tabular_class, newDocClass, *inset, el);
 			tabular.setCellInset(r2, c2, inset);
 			// FIXME?: why do we need to do this explicitly? (EL)
 			tabular.cellInset(r2, c2)->setBuffer(tabular.buffer());
@@ -8264,6 +8270,8 @@ bool InsetTabular::pasteClipboard(Cursor & cur)
 	}
 	// amend cursor position if cols have been appended
 	cur.idx() += actrow * (tabular.ncols() - oldncols);
+	// Show potential errors
+	buffer().errors("Paste");
 	// The pasted cells are new insets whose Text has no macro context
 	// position yet (set in Buffer::updateBuffer), so an update is needed
 	// before the next metrics pass.
