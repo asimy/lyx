@@ -1644,7 +1644,7 @@ Rows TextMetrics::breakRow(Row const & bigrow) const
 					break;
 				xtra += fcit->dim.wid;
 			}
-			// Leave peek mode and restor iterator to where it was
+			// Leave peek mode and restore iterator to where it was
 			fcit.peek_mode(false);
 			int const w = max_width_ - leftMargin(pit, elt.pos)
 				- rightMargin(pit) - xtra;
