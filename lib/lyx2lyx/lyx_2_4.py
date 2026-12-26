@@ -135,7 +135,10 @@ class fontmapping:
             if fe.pkgkey in self.pkg2fontmap:
                 # Repeated the same entry? Check content
                 if self.pkg2fontmap[fe.pkgkey] != font_name:
-                    document.error("Something is wrong in pkgname+options <-> fontname mapping")
+                    raise ValueError(
+                        f"Fonts {self.pkg2fontmap[fe.pkgkey]} and {font_name} "
+                        f"map to the same package and options {fe.pkgkey}"
+                    )
             self.pkg2fontmap[fe.pkgkey] = font_name
             self.pkginmap[fe.package] = 1
 
@@ -146,8 +149,7 @@ class fontmapping:
             return None
         fontname = self.pkg2fontmap[pkgkey]
         if fontname not in self.font2pkgmap:
-            document.error("Something is wrong in pkgname+options <-> fontname mapping")
-            return None
+            raise ValueError(f"Font {fontname} is missing from the font mapping")
         if pkgkey == self.font2pkgmap[fontname].pkgkey:
             return fontname
         return None
