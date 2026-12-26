@@ -15,6 +15,8 @@
 
 #include "support/Lexer.h"
 
+#include "xml.h"
+
 #include "support/convert.h"
 #include "support/debug.h"
 #include "support/FileName.h"
@@ -853,6 +855,18 @@ Lexer & Lexer::operator>>(bool & s)
 	} else {
 		lastReadOk_ = false;
 	}
+	return *this;
+}
+
+
+Lexer & Lexer::operator>>(xml::TagNestability & tagNestability)
+{
+	// Piggy back on the bool implementation, which sets lastReadOk_.
+	bool nestable = false;
+	*this >> nestable;
+	if (lastReadOk_)
+		tagNestability = nestable ? xml::TagNestability::Nestable
+				: xml::TagNestability::NotNestable;
 	return *this;
 }
 

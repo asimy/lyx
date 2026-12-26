@@ -29,6 +29,16 @@ class OutputParams;
 // came from MathMLStream and its cousins.
 
 namespace xml {
+/// Whether a tag may be nested within itself.
+///
+///	A nestable tag allows XML constructs like:
+///	    <nestable><...><nestable>...</nestable></...></nestable>
+///	Otherwise, the tag is said not to be nestable. Typically, for both XHTML and DocBook, tags are nestable.
+enum class TagNestability {
+	Nestable,
+	NotNestable
+};
+
 struct StartTag;
 struct EndTag;
 struct CompTag;

@@ -106,6 +106,7 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 		IL_HTMLSTYLE,
 		IL_HTMLPREAMBLE,
 		IL_DOCBOOKTAG,
+		IL_DOCBOOKTAGNESTABILITY,
 		IL_DOCBOOKATTR,
 		IL_DOCBOOKTAGTYPE,
 		IL_DOCBOOKSECTION,
@@ -114,15 +115,19 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 		IL_DOCBOOKARGUMENTAFTERMAINTAG,
 		IL_DOCBOOKNOTINPARA,
 		IL_DOCBOOKWRAPPERTAG,
+		IL_DOCBOOKWRAPPERTAGNESTABILITY,
 		IL_DOCBOOKWRAPPERTAGTYPE,
 		IL_DOCBOOKWRAPPERATTR,
 		IL_DOCBOOKITEMTAG,
+		IL_DOCBOOKITEMTAGNESTABILITY,
 		IL_DOCBOOKITEMTAGTYPE,
 		IL_DOCBOOKITEMATTR,
 		IL_DOCBOOKITEMWRAPPERTAG,
+		IL_DOCBOOKITEMWRAPPERTAGNESTABILITY,
 		IL_DOCBOOKITEMWRAPPERTAGTYPE,
 		IL_DOCBOOKITEMWRAPPERATTR,
 		IL_DOCBOOKINNERTAG,
+		IL_DOCBOOKINNERTAGNESTABILITY,
 		IL_DOCBOOKINNERTAGTYPE,
 		IL_DOCBOOKINNERATTR,
 		IL_DOCBOOKNOFONTINSIDE,
@@ -189,21 +194,26 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 		{ "docbookininfo", IL_DOCBOOKININFO },
 		{ "docbookinnerattr", IL_DOCBOOKINNERATTR },
 		{ "docbookinnertag", IL_DOCBOOKINNERTAG },
+		{ "docbookinnertagnestability", IL_DOCBOOKINNERTAGNESTABILITY },
 		{ "docbookinnertagtype", IL_DOCBOOKINNERTAGTYPE },
 		{ "docbookitemattr", IL_DOCBOOKITEMATTR },
 		{ "docbookitemtag", IL_DOCBOOKITEMTAG },
+		{ "docbookitemtagnestability", IL_DOCBOOKITEMTAGNESTABILITY },
 		{ "docbookitemtagtype", IL_DOCBOOKITEMTAGTYPE },
 		{ "docbookitemwrapperattr", IL_DOCBOOKITEMWRAPPERATTR },
 		{ "docbookitemwrappertag", IL_DOCBOOKITEMWRAPPERTAG },
+		{ "docbookitemwrappertagnestability", IL_DOCBOOKITEMWRAPPERTAGNESTABILITY },
 		{ "docbookitemwrappertagtype", IL_DOCBOOKITEMWRAPPERTAGTYPE },
 		{ "docbooknofontinside", IL_DOCBOOKNOFONTINSIDE },
 		{ "docbooknotinpara", IL_DOCBOOKNOTINPARA },
 		{ "docbookrenderasimage", IL_DOCBOOKRENDERASIMAGE },
 		{ "docbooksection", IL_DOCBOOKSECTION },
 		{ "docbooktag", IL_DOCBOOKTAG },
+		{ "docbooktagnestability", IL_DOCBOOKTAGNESTABILITY },
 		{ "docbooktagtype", IL_DOCBOOKTAGTYPE },
 		{ "docbookwrapperattr", IL_DOCBOOKWRAPPERATTR },
 		{ "docbookwrappertag", IL_DOCBOOKWRAPPERTAG },
+		{ "docbookwrappertagnestability", IL_DOCBOOKWRAPPERTAGNESTABILITY },
 		{ "docbookwrappertagtype", IL_DOCBOOKWRAPPERTAGTYPE },
 		{ "editexternal", IL_EDITEXTERNAL },
 		{ "end", IL_END },
@@ -625,6 +635,9 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 		case IL_DOCBOOKTAG:
 			lex >> docbooktag_;
 			break;
+		case IL_DOCBOOKTAGNESTABILITY:
+			lex >> docbooktagnestability_;
+			break;
 		case IL_DOCBOOKATTR:
 			lex >> docbookattr_;
 			break;
@@ -633,6 +646,9 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 			break;
 		case IL_DOCBOOKINNERTAG:
 			lex >> docbookinnertag_;
+			break;
+		case IL_DOCBOOKINNERTAGNESTABILITY:
+			lex >> docbookinnertagnestability_;
 			break;
 		case IL_DOCBOOKINNERATTR:
 			lex >> docbookinnerattr_;
@@ -658,6 +674,9 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 		case IL_DOCBOOKITEMTAG:
 			lex >> docbookitemtag_;
 			break;
+		case IL_DOCBOOKITEMTAGNESTABILITY:
+			lex >> docbookitemtagnestability_;
+			break;
 		case IL_DOCBOOKITEMTAGTYPE:
 			lex >> docbookitemtagtype_;
 			break;
@@ -667,6 +686,9 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 		case IL_DOCBOOKITEMWRAPPERTAG:
 			lex >> docbookitemwrappertag_;
 			break;
+		case IL_DOCBOOKITEMWRAPPERTAGNESTABILITY:
+			lex >> docbookitemwrappertagnestability_;
+			break;
 		case IL_DOCBOOKITEMWRAPPERTAGTYPE:
 			lex >> docbookitemwrappertagtype_;
 			break;
@@ -675,6 +697,9 @@ bool InsetLayout::read(Lexer & lex, TextClass const & tclass,
 			break;
 		case IL_DOCBOOKWRAPPERTAG:
 			lex >> docbookwrappertag_;
+			break;
+		case IL_DOCBOOKWRAPPERTAGNESTABILITY:
+			lex >> docbookwrappertagnestability_;
 			break;
 		case IL_DOCBOOKWRAPPERTAGTYPE:
 			lex >> docbookwrappertagtype_;

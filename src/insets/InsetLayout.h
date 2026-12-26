@@ -16,6 +16,7 @@
 #include "ColorCode.h"
 #include "FontInfo.h"
 #include "Layout.h"
+#include "xml.h"
 
 #include "support/docstring.h"
 
@@ -167,11 +168,15 @@ public:
 	///
 	std::string const & docbooktag() const { return docbooktag_; }
 	///
+	xml::TagNestability docbooktagnestability() const { return docbooktagnestability_; }
+	///
 	std::string const & docbooktagtype() const;
 	///
 	std::string const & docbookattr() const { return docbookattr_; }
 	///
 	std::string const & docbookinnertag() const { return docbookinnertag_; }
+	///
+	xml::TagNestability docbookinnertagnestability() const { return docbookinnertagnestability_; }
 	///
 	std::string const & docbookinnertagtype() const;
 	///
@@ -189,17 +194,23 @@ public:
 	///
 	std::string const & docbookwrappertag() const { return docbookwrappertag_; }
 	///
+	xml::TagNestability docbookwrappertagnestability() const { return docbookwrappertagnestability_; }
+	///
 	std::string const & docbookwrappertagtype() const;
 	///
 	std::string const & docbookwrapperattr() const { return docbookwrapperattr_; }
 	///
 	std::string const & docbookitemwrappertag() const { return docbookitemwrappertag_; }
 	///
+	xml::TagNestability docbookitemwrappertagnestability() const { return docbookitemwrappertagnestability_; }
+	///
 	std::string const & docbookitemwrappertagtype() const;
 	///
 	std::string const & docbookitemwrapperattr() const { return docbookitemwrapperattr_; }
 	///
 	std::string const & docbookitemtag() const { return docbookitemtag_; }
+	///
+	xml::TagNestability docbookitemtagnestability() const { return docbookitemtagnestability_; }
 	///
 	std::string const & docbookitemtagtype() const;
 	///
@@ -366,11 +377,15 @@ private:
 	///
 	std::string docbooktag_;
 	///
+	xml::TagNestability docbooktagnestability_ = xml::TagNestability::Nestable;
+	///
 	mutable std::string docbooktagtype_;
 	///
 	std::string docbookattr_;
 	///
 	std::string docbookinnertag_;
+	///
+	xml::TagNestability docbookinnertagnestability_ = xml::TagNestability::Nestable;
 	///
 	mutable std::string docbookinnertagtype_;
 	///
@@ -388,17 +403,23 @@ private:
 	///
 	std::string docbookwrappertag_;
 	///
+	xml::TagNestability docbookwrappertagnestability_ = xml::TagNestability::Nestable;
+	///
 	mutable std::string docbookwrappertagtype_;
 	///
 	std::string docbookwrapperattr_;
 	///
 	std::string docbookitemtag_;
 	///
+	xml::TagNestability docbookitemtagnestability_ = xml::TagNestability::Nestable;
+	///
 	mutable std::string docbookitemtagtype_;
 	///
 	std::string docbookitemattr_;
 	///
 	std::string docbookitemwrappertag_;
+	///
+	xml::TagNestability docbookitemwrappertagnestability_ = xml::TagNestability::Nestable;
 	///
 	mutable std::string docbookitemwrappertagtype_;
 	///

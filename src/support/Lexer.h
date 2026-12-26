@@ -21,6 +21,10 @@
 
 namespace lyx {
 
+namespace xml {
+enum class TagNestability;
+}
+
 namespace support {
 
 class FileName;
@@ -176,6 +180,8 @@ public:
 	Lexer & operator>>(unsigned int &);
 	/// extract bool
 	Lexer & operator>>(bool &);
+	/// extract XML tag nestability
+	Lexer & operator>>(xml::TagNestability &);
 	/// extract first char of the string
 	Lexer & operator>>(char &);
 
