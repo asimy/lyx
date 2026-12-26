@@ -640,7 +640,7 @@ bool xml::isNotOnlySpace(docstring const & str)
 {
 	for (auto const & c: str) {
 		if (c != ' ' && c != '\t' && c != '\n' && c != '\v' && c != '\f' && c != '\r')
-		return true;
+			return true;
 	}
 	return false;
 }
@@ -679,31 +679,31 @@ docstring xml::cleanID(docstring const & orig)
 	// Start creating the mangled name by iterating over the characters.
 	docstring content;
 	auto it = orig.cbegin();
-	auto end = orig.cend();
+	const auto end = orig.cend();
 
 	// Make sure it starts with a letter.
 	if (!isAlphaASCII(*it))
-		content += "x";
+		content += 'x';
 
 	// Parse the ID character by character and change what needs to.
 	bool mangle = false; // Indicates whether the ID had to be changed, i.e. if ID no more ensured to be unique.
 	for (; it != end; ++it) {
-		char_type c = *it;
+		const char_type c = *it;
 		if (isAlphaASCII(c) || isDigitASCII(c) || c == '-' || c == '.' || c == '_') {
 			content += c;
 		} else if (c == ':' || c == ',' || c == ';' || c == '!') {
 			mangle = true;
-			content += ".";
+			content += '.';
 		} else { // Other invalid characters, such as ' '.
 			mangle = true;
-			content += "-";
+			content += '-';
 		}
 	}
 
 	// If there had to be a change, check if ID unicity is still guaranteed.
 	// This avoids having a clash if satisfying XML requirements for ID makes two IDs identical, like "a:b" and "a!b",
 	// as both of them would be transformed as "a.b". With this procedure, one will become "a.b" and the other "a.b-1".
-	if (mangle && mangledNames.find(content) != mangledNames.end()) {
+	if (mangle && mangledNames.contains(content)) {
 		if (tMangleID > 0)
 			content += "-" + convert<docstring>(tMangleID);
 		tMangleID += 1;
