@@ -1961,7 +1961,7 @@ def revert_noto(document):
 def revert_xout(document):
     "Reverts \\xout font attribute"
     changed = revert_font_attrs(document.body, "\\xout", "\\xout")
-    if changed == True:
+    if changed:
         insert_to_preamble(
             document,
             [
@@ -2199,7 +2199,7 @@ def revert_longtable_lscape(document):
 
         document.body[i] = document.body[i].replace(' rotate="90"', "")
         lay = get_containing_layout(document.body, i)
-        if lay == False:
+        if not lay:
             document.warning("Longtable has not layout!")
             i += 1
             continue

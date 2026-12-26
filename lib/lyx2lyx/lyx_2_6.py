@@ -671,13 +671,13 @@ def revert_contextual_breaks(document):
             continue
         # get the containing layout
         lay = get_containing_layout(document.body, i)
-        if lay == False:
+        if not lay:
             document.warning("No containing layout found!")
             i += 1
             continue
         beglay = lay[1]
         endlay = find_end_of_layout(document.body, beglay)
-        if endlay == False:
+        if not endlay:
             document.warning("Cannot find endlayout!")
             i += 1
             continue
@@ -2293,7 +2293,7 @@ def revert_matters(document):
 
         # Add ERT
         lay = get_containing_layout(document.body, i)
-        if lay == False:
+        if not lay:
             document.warning("Matter has no layout!")
             i += 1
             continue

@@ -1087,9 +1087,9 @@ def revert_vcolumns(document):
             i = j
 
     finally:
-        if needarray == True:
+        if needarray:
             add_to_preamble(document, ["\\usepackage{array}"])
-        if needvarwidth == True:
+        if needvarwidth:
             add_to_preamble(document, ["\\usepackage{varwidth}"])
 
 
@@ -1973,7 +1973,7 @@ def revert_listpargs(document):
         j = find_end_of_inset(document.body, i)
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             continue
         parbeg = parent[3]
@@ -3807,7 +3807,7 @@ def convert_Semibolds(document):
             romanfont[1] = '"IBMPlexSerif"'
             document.header[i] = " ".join(romanfont)
 
-            if NonTeXFonts == False:
+            if NonTeXFonts is False:
                 regexp = re.compile(r"(\\font_roman_opts)")
                 x = find_re(document.header, regexp, 0)
                 if x == -1:
@@ -3835,7 +3835,7 @@ def convert_Semibolds(document):
             sffont[1] = '"IBMPlexSans"'
             document.header[i] = " ".join(sffont)
 
-            if NonTeXFonts == False:
+            if NonTeXFonts is False:
                 regexp = re.compile(r"(\\font_sans_opts)")
                 x = find_re(document.header, regexp, 0)
                 if x == -1:
@@ -3863,7 +3863,7 @@ def convert_Semibolds(document):
             ttfont[1] = '"IBMPlexMono"'
             document.header[i] = " ".join(ttfont)
 
-            if NonTeXFonts == False:
+            if NonTeXFonts is False:
                 regexp = re.compile(r"(\\font_typewriter_opts)")
                 x = find_re(document.header, regexp, 0)
                 if x == -1:
@@ -4687,7 +4687,7 @@ def revert_ams_spaces(document):
         document.body[i : end + 1] = subst
         Found = True
 
-    if Found == True:
+    if Found:
         # load amsmath in the preamble if not already loaded
         i = find_token(document.header, "\\use_package amsmath 2", 0)
         if i == -1:
@@ -5069,11 +5069,7 @@ def revert_vcolumns2(document):
                     if vcand:
                         if rotate == "" and (
                             (colalignment == "left" and colvalignment == "top")
-                            or (
-                                multicolumn == True
-                                and cellalign == "left"
-                                and cellvalign == "top"
-                            )
+                            or (multicolumn and cellalign == "left" and cellvalign == "top")
                         ):
                             if (
                                 col_info[col][0] == ""
@@ -5195,7 +5191,7 @@ def revert_vcolumns2(document):
                             else:
                                 document.body[nl : nl + 1] = put_cmd_in_ert("\\\\")
                         # Replace parbreaks in multirow with \\endgraf
-                        if multirow == True:
+                        if multirow:
                             flt = find_token(document.body, "\\begin_layout", begcell, endcell)
                             if flt != -1:
                                 while True:
@@ -5217,9 +5213,9 @@ def revert_vcolumns2(document):
             i = j
 
     finally:
-        if needarray == True:
+        if needarray:
             add_to_preamble(document, ["\\usepackage{array}"])
-        if needcellvarwidth == True:
+        if needcellvarwidth:
             add_to_preamble(
                 document,
                 [
@@ -5229,7 +5225,7 @@ def revert_vcolumns2(document):
                     "    {\\@finalstrut\\@arstrutbox\\end{varwidth}}",
                 ],
             )
-        if needvarwidth == True:
+        if needvarwidth:
             add_to_preamble(document, ["\\usepackage{varwidth}"])
 
 
@@ -5309,7 +5305,7 @@ def convert_vcolumns2(document):
                                 ]
 
                         # And \\endgraf
-                        if multirow == True:
+                        if multirow:
                             endcell = find_token(document.body, "</cell>", begcell)
                             nl = find_token(document.body, "endgraf{}", begcell, endcell)
                             if nl == -1 or document.body[nl - 1] != "\\backslash":
@@ -5608,7 +5604,7 @@ def revert_starred_refs(document):
         if i == end:
             in_inset = False
             # If nolink is False, just remove that line
-            if nolink == False or cmd == "formatted" or cmd == "labelonly":
+            if not nolink or cmd == "formatted" or cmd == "labelonly":
                 # document.warning("Skipping " + cmd + " " + ref)
                 if nolinkline != -1:
                     del document.body[nolinkline]

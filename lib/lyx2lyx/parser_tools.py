@@ -775,7 +775,7 @@ def find_end_of_sequence(lines, i):
     Returns the end of a sequence of identical layouts.
     """
     lay = get_containing_layout(lines, i)
-    if lay == False:
+    if not lay:
         return -1
     layout = lay[0]
     endlay = lay[2]

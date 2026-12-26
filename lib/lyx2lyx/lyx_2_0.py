@@ -555,7 +555,7 @@ def revert_strikeout(document):
     changed = revert_font_attrs(document.body, "\\uuline", "\\uuline")
     changed = revert_font_attrs(document.body, "\\uwave", "\\uwave") or changed
     changed = revert_font_attrs(document.body, "\\strikeout", "\\sout") or changed
-    if changed == True:
+    if changed:
         insert_to_preamble(document, strikeout_preamble)
 
 

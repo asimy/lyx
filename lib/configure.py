@@ -385,7 +385,7 @@ def check_java():
 
 def checkMacOSappInstalled(prog):
     result = checkMacOSapp(prog)
-    if result != False:
+    if result is not False:
         return result != ""
     else:
         return result
@@ -407,7 +407,7 @@ def checkMacOSapp(prog, retarderKeys=False):
         # Take the one found first (outcome of cmdOutput is multiple lines if
         # it finds more than one)
         results = cmdOutput(command).split("\n")
-        if retarderKeys != False:
+        if retarderKeys is not False:
             retarder = []
             priority = []
             isRetarder = False
@@ -505,7 +505,7 @@ def checkProgAlternatives(
                             ac_word, r"\"%s\"" % (os.path.join(ac_dir, ac_word))
                         )
                     # write rc entries for this command
-                    if found_prime == False:
+                    if not found_prime:
                         if len(rc_entry) == 1:
                             addToRC(rc_entry[0].replace("%%", ac_prog))
                         elif len(rc_entry) > 1:
@@ -721,7 +721,7 @@ def checkDrawIO(progName, WinLMkey):
 
     # check for MacOS
     appPath = checkMacOSapp(progName + ".app", retarderKeys=["Applications (Parallels)"])
-    if appPath != False and appPath != "":
+    if appPath is not False and appPath != "":
         progPaths = [appPath + "/Contents/MacOS"]
     elif os.name == "nt":
         result = checkWindowsProgram(progName, WinLMkey)[0]

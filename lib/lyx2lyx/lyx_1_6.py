@@ -936,7 +936,7 @@ def revert_pdf_options(document):
         del document.header[i]
 
     # write to the preamble when hyperref was used
-    if hyperref == True:
+    if hyperref:
         # preamble write preparations
         # bookmark numbers are only output when they are turned on
         if bookmarksopen == ",\n bookmarksopen=true":

@@ -1692,13 +1692,13 @@ def revert_textcolor(document):
                         dvips = True
             i += 1
 
-    if xcolor == True:
+    if xcolor:
         opts = []
-        if x11 == True:
+        if x11:
             opts.append("x11names")
-        if svg == True:
+        if svg:
             opts.append("svgnames")
-        if dvips == True:
+        if dvips:
             opts.append("dvipsnames")
         options = "\\SetKeys[xcolor]{" + ",".join(opts) + "}"
         add_to_preamble(document, ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}", options])
@@ -1838,7 +1838,7 @@ def revert_doc_col(document, color, default_value, latexcolors, nonedefault):
                 ccval = get_value(document.header, "\\customcolor", j).split()
                 # and use its hex
                 document.header[i] = color + " #" + ccval[1]
-                if color_used == False:
+                if not color_used:
                     # and delete custom color definition if not otherwise used
                     del document.header[j]
             else:
@@ -2037,12 +2037,12 @@ def revert_colortbl(document):
             or find_token(document.body, 'framecolor "' + gbordercol) != -1
             or find_token(document.body, 'backgroundcolor "' + gbordercol) != -1
         )
-        if color_used == True:
+        if color_used:
             handledcolors.append(gbordercol)
         # check whether it is a known latexcolor only used here
         for color in list(xcolor_names):
             if gbordercol == color.lower():
-                if color_used == False and color.find(":") != -1:
+                if not color_used and color.find(":") != -1:
                     xcolor = True
                     x11 = color.find("X11:") != -1
                     svg = color.find("SVG:") != -1
@@ -2076,12 +2076,12 @@ def revert_colortbl(document):
                 or find_token(document.body, 'framecolor "' + goddrowcol) != -1
                 or find_token(document.body, 'backgroundcolor "' + goddrowcol) != -1
             )
-            if color_used == True:
+            if color_used:
                 handledcolors.append(goddrowcol)
             # check whether it is a known latexcolor only used here
             for color in list(xcolor_names):
                 if goddrowcol == color.lower():
-                    if color_used == False and color.find(":") != -1:
+                    if not color_used and color.find(":") != -1:
                         xcolor = True
                         x11 |= color.find("X11:") != -1
                         svg |= color.find("SVG:") != -1
@@ -2113,12 +2113,12 @@ def revert_colortbl(document):
                 or find_token(document.body, 'framecolor "' + gevenrowcol) != -1
                 or find_token(document.body, 'backgroundcolor "' + gevenrowcol) != -1
             )
-            if color_used == True:
+            if color_used:
                 handledcolors.append(gevenrowcol)
             # check whether it is a known latexcolor only used here
             for color in list(xcolor_names):
                 if gevenrowcol == color.lower():
-                    if color_used == False and color.find(":") != -1:
+                    if not color_used and color.find(":") != -1:
                         xcolor = True
                         x11 |= color.find("X11:") != -1
                         svg |= color.find("SVG:") != -1
@@ -2178,12 +2178,12 @@ def revert_colortbl(document):
                 or find_token(document.body, 'framecolor "' + bcval) != -1
                 or find_token(document.body, 'backgroundcolor "' + bcval) != -1
             )
-            if color_used == True:
+            if color_used:
                 handledcolors.append(bcval)
             # check whether it is a known latexcolor only used here
             for color in list(xcolor_names):
                 if bcval == color.lower():
-                    if color_used == False and color.find(":") != -1:
+                    if not color_used and color.find(":") != -1:
                         xcolor = True
                         x11 |= color.find("X11:") != -1
                         svg |= color.find("SVG:") != -1
@@ -2196,13 +2196,13 @@ def revert_colortbl(document):
 
         # Add ERT
         lay = get_containing_layout(document.body, i)
-        if lay == False:
+        if not lay:
             document.warning("Table has no layout!")
             i += 1
             continue
         beglay = lay[3]
         endlay = find_end_of_layout(document.body, beglay)
-        if endlay == False:
+        if not endlay:
             document.warning("Table has no endlayout!")
             i += 1
             continue
@@ -2273,7 +2273,7 @@ def revert_colortbl(document):
                 erc = m.group(1)
             # remove from table header
             document.body[k] = document.body[k].replace(' evenRowsColor="' + erc + '"', "")
-        if have_startarc == False and have_orc == False and have_erc == False:
+        if not have_startarc and not have_orc and not have_erc:
             # nothing (left)
             break
 
@@ -2295,12 +2295,12 @@ def revert_colortbl(document):
                     or find_token(document.body, 'framecolor "' + arf) != -1
                     or find_token(document.body, 'backgroundcolor "' + arf) != -1
                 )
-                if color_used == True:
+                if color_used:
                     handledcolors.append(arf)
                 # check whether it is a known latexcolor only used here
                 for color in list(xcolor_names):
                     if arf == color.lower():
-                        if color_used == False and color.find(":") != -1:
+                        if not color_used and color.find(":") != -1:
                             xcolor = True
                             x11 |= color.find("X11:") != -1
                             svg |= color.find("SVG:") != -1
@@ -2313,13 +2313,13 @@ def revert_colortbl(document):
 
         # Add ERT
         lay = get_containing_layout(document.body, i)
-        if lay == False:
+        if not lay:
             document.warning("Table has not layout!")
             i += 1
             continue
         beglay = lay[3]
         endlay = find_end_of_layout(document.body, beglay)
-        if endlay == False:
+        if not endlay:
             document.warning("Table has not endlayout!")
             i += 1
             continue
@@ -2369,12 +2369,12 @@ def revert_colortbl(document):
                 or find_token(document.body, 'framecolor "' + ccval) != -1
                 or find_token(document.body, 'backgroundcolor "' + ccval) != -1
             )
-            if color_used == True:
+            if color_used:
                 handledcolors.append(ccval)
             # check whether it is a known latexcolor only used here
             for color in list(xcolor_names):
                 if ccval == color.lower():
-                    if color_used == False and color.find(":") != -1:
+                    if not color_used and color.find(":") != -1:
                         xcolor = True
                         x11 |= color.find("X11:") != -1
                         svg |= color.find("SVG:") != -1
@@ -2387,7 +2387,7 @@ def revert_colortbl(document):
 
         # Add ERT
         lay = find_token(document.body, "\\begin_layout Plain Layout", i)
-        if lay == False:
+        if not lay:
             document.warning("Table cell has not layout!")
             i += 1
             continue
@@ -2452,12 +2452,12 @@ def revert_colortbl(document):
                 or find_token(document.body, 'framecolor "' + rcval) != -1
                 or find_token(document.body, 'backgroundcolor "' + rcval) != -1
             )
-            if color_used == True:
+            if color_used:
                 handledcolors.append(rcval)
             # check whether it is a known latexcolor only used here
             for color in list(xcolor_names):
                 if rcval == color.lower():
-                    if color_used == False and color.find(":") != -1:
+                    if not color_used and color.find(":") != -1:
                         xcolor = True
                         x11 |= color.find("X11:") != -1
                         svg |= color.find("SVG:") != -1
@@ -2537,12 +2537,12 @@ def revert_colortbl(document):
                 or find_token(document.body, 'framecolor "' + ccval) != -1
                 or find_token(document.body, 'backgroundcolor "' + ccval) != -1
             )
-            if color_used == True:
+            if color_used:
                 handledcolors.append(ccval)
             # check whether it is a known latexcolor only used here
             for color in list(xcolor_names):
                 if ccval == color.lower():
-                    if color_used == False and color.find(":") != -1:
+                    if not color_used and color.find(":") != -1:
                         xcolor = True
                         x11 |= color.find("X11:") != -1
                         svg |= color.find("SVG:") != -1
@@ -2588,19 +2588,19 @@ def revert_colortbl(document):
                     )
 
     # To conclude, the preamble stuff
-    if xcolor == True:
+    if xcolor:
         opts = []
-        if x11 == True:
+        if x11:
             opts.append("x11names")
-        if svg == True:
+        if svg:
             opts.append("svgnames")
-        if dvips == True:
+        if dvips:
             opts.append("dvipsnames")
-        if tables == True:
+        if tables:
             opts.append("table")
         options = "\\SetKeys[xcolor]{" + ",".join(opts) + "}"
         add_to_preamble(document, ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}", options])
-    if colortbl == True:
+    if colortbl:
         add_to_preamble(document, ["\\usepackage{colortbl}"])
     if len(preamble) > 0:
         add_to_preamble(document, preamble)

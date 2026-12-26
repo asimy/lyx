@@ -92,8 +92,8 @@ def revert_Argument_to_TeX_brace(document, line, endline, n, nmax, environment, 
                 endInset = find_token(document.body, "\\end_inset", l)
                 k = beginInset + 1
                 l = endInset + 1
-            if environment == False:
-                if opt == False:
+            if not environment:
+                if not opt:
                     document.body[endInset - 2 : endInset + 1] = put_cmd_in_ert("}{")
                     del document.body[lineArg : beginPlain + 1]
                     wasOpt = False
@@ -138,7 +138,7 @@ def convert_TeX_brace_to_Argument(document, line, n, nmax, inset, environment, o
         lineERT = find_token(document.body, "\\begin_inset ERT", lineERT, end_layout)
         if lineERT == -1:
             break
-        if environment == False:
+        if not environment:
             end_ERT = find_end_of_inset(document.body, lineERT)
             if end_ERT == -1:
                 document.warning("Can't find end of ERT!!")
@@ -176,7 +176,7 @@ def convert_TeX_brace_to_Argument(document, line, n, nmax, inset, environment, o
                                     document.body, "\\end_layout", endLayoutArg
                                 )
                             line = endInsetArg + 1
-                    if inset == False:
+                    if not inset:
                         document.body[line + 1 : line + 1] = [
                             "\\begin_inset Argument " + str(n),
                             "status open",
@@ -245,7 +245,7 @@ def convert_TeX_brace_to_Argument(document, line, n, nmax, inset, environment, o
                                             document.body, "\\end_layout", endLayoutArg
                                         )
                                     line = endInsetArg + 1
-                            if inset == False:
+                            if not inset:
                                 document.body[line + 1 : line + 1] = [
                                     "\\begin_inset Argument " + str(n),
                                     "status open",
@@ -277,7 +277,7 @@ def convert_TeX_brace_to_Argument(document, line, n, nmax, inset, environment, o
                         lineERT += 1
                 else:
                     lineERT += 1
-        if environment == True:
+        if environment:
             # FIXME This version of the routine does not check for and pass over
             # arguments before n. So it attempts to process the argument in the
             # document, no matter what has been specified.
@@ -441,7 +441,7 @@ def revert_negative_space(document):
             j = find_token(document.body, "\\begin_inset space \\negthickspace{}", j)
             if j == -1:
                 # load amsmath in the preamble if not already loaded if we are at the end of checking
-                if reverted == True:
+                if reverted:
                     i = find_token(document.header, "\\use_amsmath 2", 0)
                     if i == -1:
                         add_to_preamble(
@@ -1096,7 +1096,7 @@ def revert_verbatim(document, starred=False):
             j -= 1
         # consecutive verbatim environments need to be connected
         k = find_token(document.body, "\\begin_layout %s" % (layout_name), j)
-        if k == j + 2 and consecutive == False:
+        if k == j + 2 and not consecutive:
             consecutive = True
             document.body[j : j + 1] = [
                 "\\end_layout",
@@ -1105,7 +1105,7 @@ def revert_verbatim(document, starred=False):
             ]
             document.body[i : i + 1] = subst_begin
             continue
-        if k == j + 2 and consecutive == True:
+        if k == j + 2 and consecutive:
             document.body[j : j + 1] = [
                 "\\end_layout",
                 "",
@@ -1113,7 +1113,7 @@ def revert_verbatim(document, starred=False):
             ]
             del document.body[i : i + 1]
             continue
-        if k != j + 2 and consecutive == True:
+        if k != j + 2 and consecutive:
             document.body[j : j + 1] = subst_end
             # the next paragraph must not be indented
             k = find_token(document.body, "end{%s}" % (latex_name), j)
@@ -2011,7 +2011,7 @@ def convert_latexargs(document):
 
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             i += 1
             continue
@@ -2064,7 +2064,7 @@ def revert_latexargs(document):
             continue
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             i += 1
             continue
@@ -2474,7 +2474,7 @@ def revert_ModernCV_2(document):
                 flex += 1
                 continue
             document.body[endPlain : flexEnd + 1] = put_cmd_in_ert("}")
-            if wasOpt == True:
+            if wasOpt:
                 document.body[flex : beginPlain + 1] = put_cmd_in_ert("\\cvcolumn")
             else:
                 document.body[flex : beginPlain + 1] = put_cmd_in_ert("\\cvcolumn{")
@@ -2631,7 +2631,7 @@ def revert_itemargs(document):
         j = find_end_of_inset(document.body, i)
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             i += 1
             continue
@@ -2694,7 +2694,7 @@ def convert_beamerargs(document):
             return
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             i += 1
             continue
@@ -3158,7 +3158,7 @@ def revert_beamerargs(document):
             return
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             i += 1
             continue
@@ -3385,7 +3385,7 @@ def revert_beamerargs2(document):
             return
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             i += 1
             continue
@@ -3467,7 +3467,7 @@ def revert_beamerargs3(document):
             return
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             i += 1
             continue
@@ -3627,7 +3627,7 @@ def revert_beamerblocks(document):
             return
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             i += 1
             continue
@@ -3684,7 +3684,7 @@ def convert_beamerblocks(document):
             if i == -1:
                 break
             parent = get_containing_layout(document.body, i)
-            if parent == False or parent[1] != i:
+            if not parent or parent[1] != i:
                 document.warning("Wrong parent layout!")
                 i += 1
                 continue
@@ -5064,7 +5064,7 @@ def convert_lyxframes(document):
             if i == -1:
                 break
             parent = get_containing_layout(document.body, i)
-            if parent == False or parent[1] != i:
+            if not parent or parent[1] != i:
                 document.warning("Wrong parent layout!")
                 i += 1
                 continue
@@ -5110,7 +5110,7 @@ def convert_lyxframes(document):
                         jj = fend + 1
                         continue
                     # is this frame nested in an inset (e.g., Note)?
-                    if inInset != False:
+                    if inInset:
                         # if so, end the frame inside the inset
                         if inInset[2] < fend:
                             fend = inInset[2]
@@ -5275,7 +5275,7 @@ def revert_powerdot_itemargs(document):
             return
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             i += 1
             continue

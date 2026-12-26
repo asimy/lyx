@@ -84,8 +84,8 @@ def revert_Argument_to_TeX_brace(document, line, endline, n, nmax, environment, 
                 endInset = find_token(document.body, "\\end_inset", l)
                 k = beginInset + 1
                 l = endInset + 1
-            if environment == False:
-                if opt == False:
+            if not environment:
+                if not opt:
                     document.body[endInset - 2 : endInset + 1] = put_cmd_in_ert("}")
                     document.body[lineArg : beginPlain + 1] = put_cmd_in_ert("{")
                     wasOpt = False
@@ -94,7 +94,7 @@ def revert_Argument_to_TeX_brace(document, line, endline, n, nmax, environment, 
                     document.body[lineArg : beginPlain + 1] = put_cmd_in_ert("[")
                     wasOpt = True
             else:
-                if opt == False:
+                if not opt:
                     document.body[endInset - 2 : endInset + 1] = put_cmd_in_ert("}")
                     document.body[lineArg : beginPlain + 1] = put_cmd_in_ert("{")
                     wasOpt = False
@@ -177,7 +177,7 @@ def convert_separator(document):
         if j != -1:
             # reset any text style before inserting the inset
             lay = get_containing_layout(document.body, j - 1)
-            if lay != False:
+            if lay:
                 content = "\n".join(document.body[lay[1] : lay[2]])
                 for val in list(sty_dict.keys()):
                     if content.find("\\%s" % val) != -1:
@@ -196,7 +196,7 @@ def convert_separator(document):
             break
 
         lay = get_containing_layout(document.body, i)
-        if lay != False and lay[0] == "Plain Layout":
+        if lay and lay[0] == "Plain Layout":
             i = i + 1
             continue
 
@@ -211,7 +211,7 @@ def convert_separator(document):
                 continue
             lay = get_containing_layout(document.body, j - 1)
             if (
-                lay != False
+                lay
                 and lay[0] == "Standard"
                 and find_token(document.body, "\\align", lay[1], lay[2]) == -1
                 and find_token(document.body, "\\begin_inset VSpace", lay[1], lay[2]) == -1
@@ -247,7 +247,7 @@ def convert_separator(document):
             return
 
         lay = get_containing_layout(document.body, j - 1)
-        if lay != False:
+        if lay:
             lines = document.body[lay[3] : lay[2]]
         else:
             lines = []
@@ -299,7 +299,7 @@ def revert_separator(document):
             return
 
         lay = get_containing_layout(document.body, i)
-        if lay == False:
+        if not lay:
             document.warning(
                 "Malformed LyX document: Can't convert separator inset at line " + str(i)
             )
@@ -359,8 +359,7 @@ def revert_separator(document):
                 if k != -1 and check_token(document.body[k], "\\begin_layout"):
                     lay = get_containing_layout(document.body, k)
                     next_par_is_aligned = (
-                        lay != False
-                        and find_token(document.body, "\\align", lay[1], lay[2]) != -1
+                        lay and find_token(document.body, "\\align", lay[1], lay[2]) != -1
                     )
                 if (
                     k != -1
@@ -397,7 +396,7 @@ def convert_parbreak(document):
         if i == -1:
             return
         lay = get_containing_layout(document.body, i)
-        if lay == False:
+        if not lay:
             document.warning(
                 "Malformed LyX document: Can't convert separator inset at line %d" % i
             )
@@ -1027,7 +1026,7 @@ def revert_ex_itemargs(document):
         j = find_end_of_inset(document.body, i)
         # Find containing paragraph layout
         parent = get_containing_layout(document.body, i)
-        if parent == False:
+        if not parent:
             document.warning("Malformed LyX document: Can't find parent paragraph layout")
             i += 1
             continue
@@ -1441,7 +1440,7 @@ def revert_textcolor(document):
             for color in list(color_names):
                 if document.body[i] == "\\color " + color:
                     # register that xcolor must be loaded in the preamble
-                    if xcolor == False:
+                    if not xcolor:
                         xcolor = True
                         add_to_preamble(
                             document,
@@ -1939,7 +1938,7 @@ def revert_tcolorbox_1(document):
             continue
 
         document.body[ep : flexEnd + 1] = put_cmd_in_ert("}")
-        if wasOpt == True:
+        if wasOpt:
             document.body[flex : bp + 1] = put_cmd_in_ert("\\tcbsubtitle")
         else:
             document.body[flex : bp + 1] = put_cmd_in_ert("\\tcbsubtitle{")
@@ -2670,7 +2669,7 @@ def revert_solution(document):
             return
 
         is_starred = document.body[i].startswith("\\begin_layout Solution*")
-        if is_starred == True:
+        if is_starred:
             LaTeXName = "sol*"
             LyXName = "Solution*"
             theoremName = "newtheorem*"

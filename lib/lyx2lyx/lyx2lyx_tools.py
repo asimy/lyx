@@ -732,7 +732,7 @@ def revert_language(
     # Do we use this language with polyglossia?
     with_polyglossia = use_polyglossia and polyglossianame != ""
     # Do we use this language with babel?
-    with_babel = with_polyglossia == False and babelname != ""
+    with_babel = not with_polyglossia and babelname != ""
 
     # Are we dealing with a primary or secondary language?
     primary = document.language == lyxname
