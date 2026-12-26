@@ -23,27 +23,18 @@ for (opt, param) in options:
 		print(usage)
 		sys.exit(0)
 
-out = sys.stdout
 if outfile:
-	# always write unix line endings, even on windows
-	out = open(outfile, "wb")
+	# Always write unix line endings, even on windows. This is needed since
+	# both gettext and our .pot file manipulation scripts assume them.
+	out = open(outfile, "w", encoding="utf-8", newline="\n")
+else:
+	out = sys.stdout
+	out.reconfigure(encoding="utf-8")
 
 for f in args:
-	if sys.version_info[0] < 3:
-		# accept both windows and unix line endings, since it can
-		# happen that we are on unix, but the file has been written on
-		# windows or vice versa.
-		mode = "rU"
-	else:
-		# The default behavior of Python 3 is to enable universal
-		# newlines in text mode. Adding "U" gives a deprecation
-		# warning.
-		mode = "r"
-	fil = open(f, mode)
+	# This accepts both windows and unix line endings
+	fil = open(f, encoding="utf-8")
 	for l in fil:
-		# this does always write unix line endings since the file has
-		# been opened in binary mode. This is needed since both gettext
-		# and our .pot file manipulation scripts assume unix line ends.
 		out.write(l)
 	fil.close()
 
