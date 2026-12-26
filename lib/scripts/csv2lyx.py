@@ -129,15 +129,15 @@ parser.add_option(
     "--excel",
     metavar="CHAR",
     help="""CHAR corresponds to a CSV type:
-   		       'e': Excel-generated CSV file
-   		       't': Excel-generated TAB-delimited CSV file""",
+                       'e': Excel-generated CSV file
+                       't': Excel-generated TAB-delimited CSV file""",
 )
 parser.add_option(
     "-s",
     "--separator",
     dest="column_sep",
     help="""column separator
-		   		       't' means Tab""",
+                                  't' means Tab""",
 )
 
 group = optparse.OptionGroup(
