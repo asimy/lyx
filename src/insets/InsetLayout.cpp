@@ -882,42 +882,47 @@ std::string const & InsetLayout::docbookininfo() const
 }
 
 
+namespace {
+// Normalises the tag type to one of the recognised values. By default, a tag is a block.
+// The input tag_type is modified.
+void normalize_docbook_tag_type(std::string & tag_type) {
+	if (tag_type != "block" && tag_type != "paragraph" && tag_type != "inline")
+		tag_type = "block";
+}
+}
+
+
 std::string const & InsetLayout::docbooktagtype() const
 {
-	if (docbooktagtype_ != "block" && docbooktagtype_ != "paragraph" && docbooktagtype_ != "inline")
-		docbooktagtype_ = "block";
+	normalize_docbook_tag_type(docbooktagtype_);
 	return docbooktagtype_;
 }
 
 
 std::string const & InsetLayout::docbookinnertagtype() const
 {
-	if (docbookinnertagtype_ != "block" && docbookinnertagtype_ != "paragraph" && docbookinnertagtype_ != "inline")
-		docbookinnertagtype_ = "block";
+	normalize_docbook_tag_type(docbookinnertagtype_);
 	return docbookinnertagtype_;
 }
 
 
 std::string const & InsetLayout::docbookwrappertagtype() const
 {
-	if (docbookwrappertagtype_ != "block" && docbookwrappertagtype_ != "paragraph" && docbookwrappertagtype_ != "inline")
-		docbookwrappertagtype_ = "block";
+	normalize_docbook_tag_type(docbookwrappertagtype_);
 	return docbookwrappertagtype_;
 }
 
 
 std::string const & InsetLayout::docbookitemtagtype() const
 {
-	if (docbookitemtagtype_ != "block" && docbookitemtagtype_ != "paragraph" && docbookitemtagtype_ != "inline")
-		docbookitemtagtype_ = "block";
+	normalize_docbook_tag_type(docbookitemtagtype_);
 	return docbookitemtagtype_;
 }
 
 
 std::string const & InsetLayout::docbookitemwrappertagtype() const
 {
-	if (docbookitemwrappertagtype_ != "block" && docbookitemwrappertagtype_ != "paragraph" && docbookitemwrappertagtype_ != "inline")
-		docbookitemwrappertagtype_ = "block";
+	normalize_docbook_tag_type(docbookitemwrappertagtype_);
 	return docbookitemwrappertagtype_;
 }
 
