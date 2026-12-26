@@ -4282,7 +4282,8 @@ void Tabular::xmlRow(XMLStream & xs, const row_type row, OutputParams const & ru
 
 	xs << xml::StartTag(row_tag, row_attr);
 	xs << xml::CR();
-	for (col_type c = 0; c < ncols(); ++c, ++cell) {
+	for (col_type c = 0; c < ncols(); ++c) {
+		// Should we skip this column? If so, do NOT update the cell.
 		if (isPartOfMultiColumn(row, c) || isPartOfMultiRow(row, c))
 			continue;
 
@@ -4355,6 +4356,9 @@ void Tabular::xmlRow(XMLStream & xs, const row_type row, OutputParams const & ru
 		}
 		xs << xml::EndTag(cell_tag);
 		xs << xml::CR();
+
+		// Increase cell once the cell is output, not when the column is skipped.
+		++cell;
 	}
 	xs << xml::EndTag(row_tag);
 	xs << xml::CR();
@@ -4413,9 +4417,14 @@ void Tabular::xmlBody(XMLStream & xs, OutputParams const & runparams, const XmlO
 	// there is no header and no footer). It never hurts to have it, though.
 	xs << xml::StartTag("tbody");
 	xs << xml::CR();
-	for (row_type r = 0; r < nrows(); ++r)
-		if (isValidRow(r))
+	for (row_type r = 0; r < nrows(); ++r) {
+		std::cout << "xhtml: row " << r << std::endl;
+		if (isValidRow(r)) {
+			std::cout << "  > valid!" << std::endl;
+			xs << XMLStream::ESCAPE_NONE << from_ascii(std::string("<!-- row ") + std::to_string(r) + " -->");
 			xmlRow(xs, r, runparams, false, output_format, buffer().params().docbook_table_output);
+		}
+	}
 	xs << xml::EndTag("tbody");
 	xs << xml::CR();
 }
