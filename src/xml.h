@@ -358,17 +358,31 @@ enum FontTypes {
 struct FontTag : public StartTag
 {
 	///
-	FontTag(docstring const & tag, FontTypes type): StartTag(tag), font_type_(type) {}
+	FontTag(docstring const & tag, FontTypes type, TagNestability nestability = TagNestability::Nestable)
+			: StartTag(tag), font_type_(type), nestability_(nestability) {}
 	///
-	FontTag(std::string const & tag, FontTypes type): StartTag(from_utf8(tag)), font_type_(type) {}
+	FontTag(std::string const & tag, FontTypes type, TagNestability nestability = TagNestability::Nestable)
+			: StartTag(from_utf8(tag)), font_type_(type), nestability_(nestability) {}
 	///
-	FontTag(docstring const & tag, docstring const & attr, FontTypes type): StartTag(tag, attr), font_type_(type) {}
+	FontTag(docstring const & tag, docstring const & attr, FontTypes type,
+			TagNestability nestability = TagNestability::Nestable)
+			: StartTag(tag, attr), font_type_(type), nestability_(nestability) {}
 	///
-	FontTag(std::string const & tag, std::string const & attr, FontTypes type): StartTag(from_utf8(tag), from_utf8(attr)), font_type_(type) {}
+	FontTag(std::string const & tag, std::string const & attr, FontTypes type,
+			TagNestability nestability = TagNestability::Nestable)
+			: StartTag(from_utf8(tag), from_utf8(attr)), font_type_(type), nestability_(nestability) {}
 	///
 	FontTag const * asFontTag() const override { return this; }
 	///
+	docstring writeTag() const override { return suppressed_ ? docstring() : StartTag::writeTag(); }
+	///
+	docstring writeEndTag() const override { return suppressed_ ? docstring() : StartTag::writeEndTag(); }
+	///
 	FontTypes font_type_;
+	/// Whether this font tag can be nested within itself.
+	TagNestability nestability_;
+	/// Whether XMLStream suppressed this tag because it was already open.
+	bool suppressed_ = false;
 };
 
 

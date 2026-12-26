@@ -969,7 +969,14 @@ ParagraphList::const_iterator makeAny(Text const &text,
 
 xml::FontTag docbookStartFontTag(xml::FontTypes type)
 {
-	return xml::FontTag(from_utf8(fontToDocBookTag(type)), from_utf8(fontToAttribute(type)), type);
+	// DocBook doesn't allow some "font" tags to be nested, like <code>.
+	// For now, just hard code the exception here.
+	return xml::FontTag(
+		from_utf8(fontToDocBookTag(type)),
+		from_utf8(fontToAttribute(type)),
+		type,
+		/*nestability=*/type == xml::FT_TYPE
+			? xml::TagNestability::NotNestable : xml::TagNestability::Nestable);
 }
 
 

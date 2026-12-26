@@ -385,8 +385,34 @@ XMLStream &XMLStream::operator<<(xml::CompTag const &tag)
 XMLStream &XMLStream::operator<<(xml::FontTag const &tag)
 {
 	is_last_tag_cr_ = false;
+
+	// Ignore empty tags. This should not happen too often.
 	if (tag.tag_.empty())
 		return *this;
+
+	// Test for nestability of the new font tag: maybe we have to skip it.
+	// For skipping, keep a trace of it, because the calling code doesn't necessarily
+	// know whether the tag is suppressed. The design keeps the whole complexity of
+	// nestability within XMLStream instead of pushing it down to the users (no need
+	// to track whether the tag has been properly output).
+	auto hasSameTagName = [&tag](TagDeque const & tags) {
+		// Only check for the tag, as nestability is defined in terms of the XML tag,
+		// no the LyX font.
+		return std::any_of(
+			tags.begin(), tags.end(),
+		   [&tag](TagPtr const & current) {
+			   return current->tag_ == tag.tag_;
+		   });
+	};
+	if (tag.nestability_ == xml::TagNestability::NotNestable
+			&& (hasSameTagName(tag_stack_) || hasSameTagName(pending_tags_))) {
+		xml::FontTag suppressed_tag(tag);
+		suppressed_tag.suppressed_ = true;
+		pending_tags_.push_back(makeTagPtr(suppressed_tag));
+		return *this;
+	}
+
+	// No nestability problem: just push the new tag.
 	pending_tags_.push_back(makeTagPtr(tag));
 	return *this;
 }
