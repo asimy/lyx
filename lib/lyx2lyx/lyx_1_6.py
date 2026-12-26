@@ -2121,7 +2121,7 @@ def revert_btprintall(document):
                         "\\end_inset",
                     ]
                     document.body[i:i] = subst
-                    addlines = addedlines + len(subst) - 1
+                    addedlines += len(subst) - 1
             i = j + addedlines
 
 
