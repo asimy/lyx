@@ -128,12 +128,11 @@ def copy_tree(src, dst, preserve_symlinks=False, level=0):
     '''
 
     if not os.path.isdir(src):
-        raise FileError("cannot copy tree '%s': not a directory" % src)
+        raise NotADirectoryError("cannot copy tree '%s': not a directory" % src)
     try:
         names = os.listdir(src)
     except os.error as oserror:
-        (errno, errstr) = oserror.args
-        raise FileError(f"error listing files in '{src}': {errstr}")
+        raise OSError(f"error listing files in '{src}': {oserror.strerror}") from oserror
 
     if not os.path.isdir(dst):
         os.makedirs(dst)
