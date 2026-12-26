@@ -286,7 +286,7 @@ class LyX_base:
                     self.end_format = version[1][-1]
                     break
             else:
-                final_version = ""
+                self.error("%s: Version not supported." % final_version)
         else:
             self.end_format = get_end_format()
 
