@@ -127,13 +127,13 @@ def legacy_extract_metrics_info(log_file):
     try:
         for line in open(log_file, "rb").readlines():
             match = log_re.match(line)
-            if match == None:
+            if match is None:
                 continue
 
             snippet = match.group(1) == b"S"
             success = 1
             match = data_re.search(line)
-            if match == None:
+            if match is None:
                 error(f"Unexpected data in {log_file}\n{line}")
 
             if snippet:
@@ -193,9 +193,9 @@ def extract_resolution(log_file, dpi):
 
             if not found_fontsize:
                 match = fontsize_re.match(line)
-                if match != None:
+                if match is not None:
                     match = extract_decimal_re.search(line)
-                    if match == None:
+                    if match is None:
                         error(f"Unable to parse: {line}")
                     fontsize = float(match.group(1))
                     found_fontsize = 1
@@ -203,9 +203,9 @@ def extract_resolution(log_file, dpi):
 
             if not found_magnification:
                 match = magnification_re.match(line)
-                if match != None:
+                if match is not None:
                     match = extract_integer_re.search(line)
-                    if match == None:
+                    if match is None:
                         error("Unable to parse: %s" % line)
                     magnification = float(match.group(1))
                     found_magnification = 1
@@ -249,8 +249,8 @@ def legacy_latex_file(latex_file, fg_color, bg_color):
         # * if polyglossia is used, we need to load color before that
         #   (also, we do not have to load lmodern)
         # * else, color should be loaded before preview
-        if match == None:
-            if polymatch == None:
+        if match is None:
+            if polymatch is None:
                 tmp.write(line)
                 continue
             else:
@@ -437,7 +437,7 @@ def legacy_conversion_pdflatex(
 
     # Search for pdflatex executable
     pdflatex = find_exe(["pdflatex"])
-    if pdflatex == None:
+    if pdflatex is None:
         warning("Can't find pdflatex. Some pages failed with all the possible routes.")
         failed_pages = []
     else:
@@ -467,7 +467,7 @@ def legacy_conversion_pdflatex(
                 seqnum_re = re.compile("-([0-9]+)")
                 for name in glob.glob("%s-*.png" % latex_file_root):
                     match = seqnum_re.search(name)
-                    if match != None:
+                    if match is not None:
                         new_name = seqnum_re.sub(str(int(match.group(1))), name)
                         os.rename(name, new_name)
         else:
@@ -536,7 +536,7 @@ def legacy_conversion_step3(latex_file, dpi, output_format, dvips_failed, skipMe
     pnmcrop = find_exe(["pnmcrop"])
     pdftocairo = find_exe(["pdftocairo"])
     epstopdf = find_exe(["epstopdf"])
-    use_pdftocairo = pdftocairo != None and output_format == "png"
+    use_pdftocairo = pdftocairo is not None and output_format == "png"
     if use_pdftocairo and os.name == "nt":
         # On Windows, check for png support (see #10718)
         conv_status, conv_stdout = run_command("%s --help" % pdftocairo)
@@ -594,7 +594,7 @@ def legacy_conversion_step3(latex_file, dpi, output_format, dvips_failed, skipMe
                 seqnum_re = re.compile("-([0-9]+)")
                 for name in glob.glob("%s-*.png" % latex_file_root):
                     match = seqnum_re.search(name)
-                    if match != None:
+                    if match is not None:
                         new_name = seqnum_re.sub(str(int(match.group(1))), name)
                         os.rename(name, new_name)
         else:
@@ -612,7 +612,7 @@ def legacy_conversion_step3(latex_file, dpi, output_format, dvips_failed, skipMe
             error(f"Failed: {os.path.basename(conv)} {pdf_file}")
     else:
         # Model for calling the converter on each file
-        if use_pdftocairo and epstopdf != None:
+        if use_pdftocairo and epstopdf is not None:
             conv_call = '%s -png -transp -singlefile -r %d "%%s" "%s%%d"' % (
                 pdftocairo,
                 resolution,
@@ -636,7 +636,7 @@ def legacy_conversion_step3(latex_file, dpi, output_format, dvips_failed, skipMe
         for file in ps_files:
             i = i + 1
             progress(f"Processing page {i}, file {file}")
-            if use_pdftocairo and epstopdf != None:
+            if use_pdftocairo and epstopdf is not None:
                 conv_name = "epstopdf"
                 conv_status, conv_stdout = run_command(
                     f"{epstopdf} --outfile={file}.pdf {file}"
@@ -681,7 +681,7 @@ def legacy_conversion_step3(latex_file, dpi, output_format, dvips_failed, skipMe
                 error_count += 1
 
     # Crop the ppm images
-    if pnmcrop != None and output_format == "ppm":
+    if pnmcrop is not None and output_format == "ppm":
         crop_files(pnmcrop, latex_file_root)
 
     # Allow to skip .metrics creation for custom management

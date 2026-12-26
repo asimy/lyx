@@ -615,7 +615,7 @@ def convert_bibitem(document):
         k = document.body[i].rfind("}")
         argument = document.body[i][j:k]
         lines = ["\\begin_inset LatexCommand bibitem"]
-        if option != None:
+        if option is not None:
             lines.append('label "%s"' % option.replace('"', '\\"'))
         lines.append('key "%s"' % argument.replace('"', '\\"'))
         lines.append("")

@@ -67,7 +67,7 @@ def read_unicodesymbols():
         except:
             continue
         m = r.match(command)
-        if m != None:
+        if m is not None:
             command = "\\"
             commandbl = command
             command += m.group(1) + m.group(2)

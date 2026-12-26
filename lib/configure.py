@@ -725,7 +725,7 @@ def checkDrawIO(progName, WinLMkey):
         progPaths = [appPath + "/Contents/MacOS"]
     elif os.name == "nt":
         result = checkWindowsProgram(progName, WinLMkey)[0]
-        if result == None:
+        if result is None:
             progPaths = None
         else:
             progPaths = result
@@ -2411,7 +2411,7 @@ def processModuleFile(file, filename):
     for line in open(file, encoding="utf8").readlines():
         if readingDescription:
             res = redend.match(line)
-            if res != None:
+            if res is not None:
                 readingDescription = False
                 desc = " ".join(descLines)
                 # Escape quotes.
@@ -2420,32 +2420,32 @@ def processModuleFile(file, filename):
             descLines.append(line[1:].strip())
             continue
         res = redbeg.match(line)
-        if res != None:
+        if res is not None:
             readingDescription = True
             continue
         res = remods.match(line)
-        if res != None:
+        if res is not None:
             (pkgs, modname) = res.groups()
-            if pkgs == None:
+            if pkgs is None:
                 pkgs = ""
             else:
                 tmp = [s.strip() for s in pkgs.split(",")]
                 pkgs = ",".join(tmp)
             continue
         res = rereqs.match(line)
-        if res != None:
+        if res is not None:
             req = res.group(1)
             tmp = [s.strip() for s in req.split("|")]
             req = "|".join(tmp)
             continue
         res = reexcs.match(line)
-        if res != None:
+        if res is not None:
             excl = res.group(1)
             tmp = [s.strip() for s in excl.split("|")]
             excl = "|".join(tmp)
             continue
         res = recaty.match(line)
-        if res != None:
+        if res is not None:
             catgy = res.group(1)
             continue
 
@@ -2547,7 +2547,7 @@ def processCiteEngineFile(file, filename):
     for line in open(file, encoding="utf8").readlines():
         if readingDescription:
             res = redend.match(line)
-            if res != None:
+            if res is not None:
                 readingDescription = False
                 desc = " ".join(descLines)
                 # Escape quotes.
@@ -2556,28 +2556,28 @@ def processCiteEngineFile(file, filename):
             descLines.append(line[1:].strip())
             continue
         res = redbeg.match(line)
-        if res != None:
+        if res is not None:
             readingDescription = True
             continue
         res = remods.match(line)
-        if res != None:
+        if res is not None:
             (pkgs, modname) = res.groups()
-            if pkgs == None:
+            if pkgs is None:
                 pkgs = ""
             else:
                 tmp = [s.strip() for s in pkgs.split(",")]
                 pkgs = ",".join(tmp)
             continue
         res = recet.match(line)
-        if res != None:
+        if res is not None:
             cet = res.group(1)
             continue
         res = redb.match(line)
-        if res != None:
+        if res is not None:
             db = res.group(1)
             continue
         res = resfm.match(line)
-        if res != None:
+        if res is not None:
             cfm = res.group(1)
             continue
 

@@ -52,7 +52,7 @@ def manipulated_dtl(data):
     for i in range(len(lines)):
         line = lines[i]
         match = psfile_re.match(line)
-        if match != None:
+        if match is not None:
             file = match.group(4)
             filelen = len(file)
             file = file.replace('"', "")
@@ -108,13 +108,13 @@ def main(argv):
     dv2dt_data = dv2dt_stdout.read()
     dv2dt_status = dv2dt_stdout.close()
 
-    if dv2dt_status != None or len(dv2dt_data) == 0:
+    if dv2dt_status is not None or len(dv2dt_data) == 0:
         dv2dt_err = dv2dt_stderr.read()
         error(f"Failed: {dv2dt_call}\n{dv2dt_err}\n")
 
     # Manipulate the .dtl file.
     dtl_data = manipulated_dtl(dv2dt_data)
-    if dtl_data == None:
+    if dtl_data is None:
         error("Failed to manipulate the dtl file")
 
     # Convert this .dtl file back to .dvi format.

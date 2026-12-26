@@ -89,7 +89,7 @@ def all_insets_toggle(line):
     # this will not be perfect
     if target == "ert":
         target = "ERT"
-    elif target == None:
+    elif target is None:
         target = "*"
     elif target == "tabular":
         # There does not seem to be an InsetLayout for tables, so

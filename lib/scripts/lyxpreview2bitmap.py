@@ -146,12 +146,12 @@ def extract_metrics_info(dvipng_stdout):
     results = []
     while 1:
         match = page_re.search(dvipng_stdout, pos)
-        if match == None:
+        if match is None:
             break
         page = match.group(1)
         pos = match.end()
         match = metrics_re.search(dvipng_stdout, pos)
-        if match == None:
+        if match is None:
             break
         success = 1
 
@@ -195,7 +195,7 @@ def fix_latex_file(latex_file, pdf_output):
             line += b"\\PassOptionsToPackage{draft}{microtype}\n"
         else:
             match = def_re.match(line)
-            if match != None:
+            if match is not None:
                 macroname = match.group(2)
                 if macroname in macros:
                     definecmd = match.group(1)
@@ -281,15 +281,15 @@ def find_ps_pages(dvi_file):
                 pdf_pages.append(page_index)
             ps_or_pdf_pages.append(page_index)
 
-        if psliteral_re.match(line) != None:
+        if psliteral_re.match(line) is not None:
             # Literal PostScript special detected!
             # If hyperref is detected, put this page on the pdf pages list
-            if hyperref_re.match(line) != None:
+            if hyperref_re.match(line) is not None:
                 page_has_ps = False
                 page_has_pdf = True
             else:
                 page_has_ps = True
-        elif pdffile_re.match(line) != None:
+        elif pdffile_re.match(line) is not None:
             # Inclusion of pdflatex image file detected!
             page_has_pdf = True
 
@@ -489,14 +489,14 @@ def main(argv):
 
     # This can go once dvipng becomes widespread.
     dvipng = find_exe(["dvipng"])
-    if dvipng == None:
+    if dvipng is None:
         progress("Using the legacy conversion method (dvipng not found)")
         return legacy_conversion_step1(
             latex_file, dpi, output_format, fg_color, bg_color, latex, pdf_output
         )
 
     dv2dt = find_exe(["dv2dt"])
-    if dv2dt == None:
+    if dv2dt is None:
         progress("Using the legacy conversion method (dv2dt not found)")
         return legacy_conversion_step1(
             latex_file, dpi, output_format, fg_color, bg_color, latex, pdf_output
@@ -505,7 +505,7 @@ def main(argv):
     pngtopnm = ""
     if output_format == "ppm":
         pngtopnm = find_exe(["pngtopnm"])
-        if pngtopnm == None:
+        if pngtopnm is None:
             progress("Using the legacy conversion method (pngtopnm not found)")
             return legacy_conversion_step1(
                 latex_file, dpi, output_format, fg_color, bg_color, latex, pdf_output

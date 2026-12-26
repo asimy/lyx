@@ -111,7 +111,7 @@ def find_exe(candidates):
 
 def find_exe_or_terminate(candidates):
     exe = find_exe(candidates)
-    if exe == None:
+    if exe is None:
         error("Unable to find executable from '%s'" % " ".join(candidates))
 
     return exe
@@ -166,7 +166,7 @@ def run_command_win32(cmd):
     process, thread, pid, tid = win32process.CreateProcess(
         None, cmd, None, None, True, 0, None, None, si
     )
-    if process == None:
+    if process is None:
         return -1, ""
 
     # Must close the write handle in this process, or ReadFile will hang.
@@ -251,7 +251,7 @@ def filter_pages(source_path, destination_path, pages_to_keep):
 
         if not skip_page:
             match = def_re.match(line)
-            if match != None:
+            if match is not None:
                 definecmd = match.group(1)
                 macroname = match.group(2)
                 if macroname not in macros:
@@ -361,17 +361,17 @@ def check_latex_log(log_file):
         for line in open(log_file, "rb").readlines():
             if not found_error:
                 match = error_re.match(line)
-                if match != None:
+                if match is not None:
                     found_error = True
                 continue
             else:
                 match = snippet_re.match(line)
-                if match == None:
+                if match is None:
                     continue
 
                 found_error = False
                 match = data_re.search(line)
-                if match == None:
+                if match is None:
                     error(f"Unexpected data in {log_file}\n{line}")
 
                 error_pages.append(int(match.group(1)))

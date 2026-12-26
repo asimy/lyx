@@ -126,7 +126,7 @@ class fontmapping:
             fe.scaleopt = scaleopt
             fe.osfopt = osfopt
             fe.osfdef = osfdef
-            if pkg == None:
+            if pkg is None:
                 fe.package = font_name
             else:
                 fe.package = pkg
@@ -338,7 +338,7 @@ def convert_fonts(document, fm, osfoption="osf"):
         if i == -1:
             return
         mo = rpkg.search(document.preamble[i])
-        if mo == None or not mo.group(2):
+        if mo is None or not mo.group(2):
             options = []
         else:
             options = mo.group(2).replace(" ", "").split(",")
@@ -352,7 +352,7 @@ def convert_fonts(document, fm, osfoption="osf"):
                 del options[o]
                 continue
             mo = rscaleopt.search(options[o])
-            if mo == None:
+            if mo is None:
                 o += 1
                 continue
             oscale = mo.group(1)
@@ -370,20 +370,20 @@ def convert_fonts(document, fm, osfoption="osf"):
             while o < len(options):
                 opt = options[o]
                 fn = fm.getfontname(pkg, [opt])
-                if fn != None:
+                if fn is not None:
                     del options[o]
                     break
                 o += 1
                 continue
-            if fn == None:
+            if fn is None:
                 fn = fm.getfontname(pkg, [])
         else:
             fn = fm.getfontname(pkg, options)
-        if fn == None:
+        if fn is None:
             continue
         del document.preamble[i]
         fontinfo = fm.font2pkgmap[fn]
-        if fontinfo.scaletype == None:
+        if fontinfo.scaletype is None:
             fontscale = None
         else:
             fontscale = "\\font_" + fontinfo.scaletype + "_scale"
@@ -391,7 +391,7 @@ def convert_fonts(document, fm, osfoption="osf"):
         if (has_osf and fontinfo.osfdef == "false") or (
             not has_osf and fontinfo.osfdef == "true"
         ):
-            if fontinfo.osfopt == None:
+            if fontinfo.osfopt is None:
                 options.extend(osfoption)
                 continue
             osf = find_token(document.header, "\\font_osf false")
@@ -405,13 +405,13 @@ def convert_fonts(document, fm, osfoption="osf"):
         if i > 0 and document.preamble[i - 1] == "% Added by lyx2lyx":
             del document.preamble[i - 1]
             i -= 1
-        if fontscale != None:
+        if fontscale is not None:
             j = find_token(document.header, fontscale, 0)
             if j != -1:
                 val = get_value(document.header, fontscale, j)
                 vals = val.split()
                 scale = "100"
-                if oscale != None:
+                if oscale is not None:
                     scale = "%03d" % int(float(oscale) * 100)
                 document.header[j] = fontscale + " " + scale + " " + vals[1]
         ft = "\\font_" + fontinfo.fonttype
@@ -453,7 +453,7 @@ def revert_fonts(document, fm, fontmap, OnlyWithXOpts=False, WithXOpts=False):
         if i == -1:
             return True
         mo = rfontscale.search(document.header[i])
-        if mo == None:
+        if mo is None:
             continue
         ft = mo.group(1)  # 'roman', 'sans', 'typewriter', 'math'
         val = get_value(document.header, ft, i)
@@ -486,17 +486,17 @@ def revert_fonts(document, fm, fontmap, OnlyWithXOpts=False, WithXOpts=False):
                 del document.header[x]
         words[0] = '"default"'
         document.header[i] = ft + " " + " ".join(words)
-        if fontinfo.scaleopt != None:
+        if fontinfo.scaleopt is not None:
             xval = get_value(document.header, "\\font_" + fontinfo.scaletype + "_scale", 0)
             mo = rscales.search(xval)
-            if mo != None:
+            if mo is not None:
                 xval1 = mo.group(1)
                 if xval1 != "100":
                     # set correct scale option
                     fontmap[val].extend(
                         [fontinfo.scaleopt + "=" + format(float(xval1) / 100, ".2f")]
                     )
-        if fontinfo.osfopt != None:
+        if fontinfo.osfopt is not None:
             oldval = "true"
             if fontinfo.osfdef == "true":
                 oldval = "false"

@@ -224,14 +224,14 @@ def latex2ert(line, isindex):
     labelre = re.compile(r"(.*?)\\?(\\(?:[a-zA-Z]+|.))(.*)")
 
     m = labelre.match(line)
-    while m != None:
+    while m is not None:
         retval += m.group(1)
         cmd = m.group(2)
         end = m.group(3)
 
         while True:
             (arg, rest) = extract_argument(end)
-            if arg == None:
+            if arg is None:
                 break
             cmd += arg
             end = rest
@@ -307,7 +307,7 @@ def latex2lyx(data, isindex):
         # document.warning("LAST: " + document.body[-1])
         g = line
         m = mathre.match(g)
-        while m != None:
+        while m is not None:
             s = m.group(1)
             f = m.group(2).replace("\\\\", "\\")
             g = m.group(3)
@@ -1148,7 +1148,7 @@ def convert_latexcommand_index(document):
             i += 2
             continue
         m = r1.match(document.body[i + 2])
-        if m == None:
+        if m is None:
             document.warning("Unable to match: " + document.body[i + 2])
             # this can happen with empty index insets!
             linelist = [""]
@@ -1451,7 +1451,7 @@ def convert_ams_classes(document):
         if i == -1:
             return
         m = r.match(document.body[i])
-        if m == None:
+        if m is None:
             # This is an empty layout
             # document.warning("Weirdly formed \\begin_layout at line %d of body!" % i)
             i += 1
@@ -1522,7 +1522,7 @@ def convert_include(document):
         line = document.body[i]
         previewline = document.body[i + 1]
         m = r.match(line)
-        if m == None:
+        if m is None:
             document.warning("Unable to match line " + str(i) + " of body!")
             i += 1
             continue
@@ -1556,7 +1556,7 @@ def revert_include(document):
             return
         nextline = i + 1
         m = r1.match(document.body[nextline])
-        if m == None:
+        if m is None:
             document.warning(
                 "Malformed LyX document: No LatexCommand line for `"
                 + document.body[i]
@@ -1574,7 +1574,7 @@ def revert_include(document):
         else:
             previewline = ""
         m = r2.match(document.body[nextline])
-        if m == None:
+        if m is None:
             document.warning(
                 "Malformed LyX document: No filename line for `"
                 + document.body[i]
@@ -1589,7 +1589,7 @@ def revert_include(document):
         options = ""
         if cmd == "lstinputlisting":
             m = r3.match(document.body[nextline])
-            if m != None:
+            if m is not None:
                 options = m.group(1)
                 numlines = 5
                 nextline += 1
@@ -2208,7 +2208,7 @@ def revert_rotfloat(document):
         line = document.body[i]
         r = re.compile(r"\\begin_inset Float (.*)$")
         m = r.match(line)
-        if m == None:
+        if m is None:
             document.warning("Unable to match line " + str(i) + " of body!")
             i += 1
             continue
@@ -2298,7 +2298,7 @@ def revert_widesideways(document):
         line = document.body[i]
         r = re.compile(r"\\begin_inset Float (.*)$")
         m = r.match(line)
-        if m == None:
+        if m is None:
             document.warning("Unable to match line " + str(i) + " of body!")
             i += 1
             continue
@@ -2613,7 +2613,7 @@ def revert_wrapplacement(document):
             continue
         r = re.compile("placement (o|i|l|r|O|I|L|R)")
         m = r.match(document.body[j])
-        if m == None:
+        if m is None:
             document.warning("Malformed LyX document: Placement option isn't O|I|R|L!")
         else:
             document.body[j] = "placement " + m.group(1).lower()

@@ -87,7 +87,7 @@ def getopt(args, shortopts, longopts=[]):
     """
 
     opts = []
-    if type(longopts) == str:
+    if type(longopts) is str:
         longopts = [longopts]
     else:
         longopts = list(longopts)
