@@ -113,10 +113,16 @@ public:
 	bool isTagOpen(xml::StartTag const &, int maxdepth = -1) const;
 	///
 	bool isTagOpen(xml::EndTag const &, int maxdepth = -1) const;
+	/// Determines whether a tag with the given XML tag is currently open.
+	/// In particular, for font tags, it ignores the font type or XML attributes.
+	bool isTagOpen(docstring const &, int maxdepth = -1) const;
 	/// If it exists, returns a copy of closest xml::StartTag that has the given XML tag.
 	[[nodiscard]] std::optional<xml::StartTag> getStartTagByXmlTag(const docstring & xml_tag, int maxdepth = -1) const;
 	///
 	bool isTagPending(xml::StartTag const &, int maxdepth = -1) const;
+	/// Determines whether a tag with the given XML tag is currently pending.
+	/// In particular, for font tags, it ignores the font type or XML attributes.
+	bool isTagPending(docstring const &, int maxdepth = -1) const;
 	/// Is the last tag that was added to the stream a new line (CR)? This is mostly to known
 	/// whether a new line must be added. Therefore, consider that an empty stream just had a CR,
 	/// that simplifies the logic using this code.

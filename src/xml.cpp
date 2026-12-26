@@ -453,6 +453,19 @@ bool XMLStream::isTagOpen(xml::EndTag const &etag, int maxdepth) const
 }
 
 
+bool XMLStream::isTagOpen(docstring const &xml_tag, int maxdepth) const
+{
+	auto sit = tag_stack_.begin();
+	const auto sen = tag_stack_.cend();
+	for (; sit != sen && maxdepth != 0; ++sit) {
+		if ((*sit)->tag_ == xml_tag)
+			return true;
+		maxdepth -= 1;
+	}
+	return false;
+}
+
+
 std::optional<xml::StartTag> XMLStream::getStartTagByXmlTag(const docstring & xml_tag, int maxdepth) const
 {
 	auto sit = tag_stack_.begin();
@@ -472,6 +485,19 @@ bool XMLStream::isTagPending(xml::StartTag const &stag, int maxdepth) const
 	const auto sen = pending_tags_.cend();
 	for (; sit != sen && maxdepth != 0; ++sit) {
 		if (**sit == stag)
+			return true;
+		maxdepth -= 1;
+	}
+	return false;
+}
+
+
+bool XMLStream::isTagPending(docstring const & xml_tag, int maxdepth) const
+{
+	auto sit = pending_tags_.begin();
+	const auto sen = pending_tags_.cend();
+	for (; sit != sen && maxdepth != 0; ++sit) {
+		if ((*sit)->tag_ == xml_tag)
 			return true;
 		maxdepth -= 1;
 	}
@@ -879,7 +905,7 @@ bool xml::openTag(XMLStream & xs, const docstring & tag, const docstring & attr,
 		return false;
 
 	if (nestability == TagNestability::NotNestable
-			&& (xs.isTagOpen(EndTag(tag)) || xs.isTagPending(StartTag(tag))))
+			&& (xs.isTagOpen(tag) || xs.isTagPending(tag)))
 		return false;
 
 	if (tag == from_ascii("para") || tagtype == "paragraph") // Special case for <para>: always considered as a paragraph.
