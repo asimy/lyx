@@ -846,10 +846,15 @@ void closeBlockTag(XMLStream & xs, const docstring & tag)
 }
 
 
-void xml::openTag(XMLStream & xs, const docstring & tag, const docstring & attr, const std::string & tagtype)
+bool xml::openTag(XMLStream & xs, const docstring & tag, const docstring & attr, const std::string & tagtype,
+		TagNestability nestability)
 {
 	if (tag.empty() || tag == from_ascii("NONE")) // Common check to be performed elsewhere, if it was not here.
-		return;
+		return false;
+
+	if (nestability == TagNestability::NotNestable
+			&& (xs.isTagOpen(EndTag(tag)) || xs.isTagPending(StartTag(tag))))
+		return false;
 
 	if (tag == from_ascii("para") || tagtype == "paragraph") // Special case for <para>: always considered as a paragraph.
 		openParTag(xs, tag, attr);
@@ -859,27 +864,33 @@ void xml::openTag(XMLStream & xs, const docstring & tag, const docstring & attr,
 		openInlineTag(xs, tag, attr);
 	else if (tagtype == "none")
 		xs << xml::StartTag(tag, attr);
-	else
+	else {
 		xs.writeError("Unrecognised tag type '" + tagtype + "' for '" + to_utf8(tag) + (attr.empty() ? "" : " ") +
 				to_utf8(attr) + "'");
+		return false;
+	}
+	return true;
 }
 
 
-void xml::openTag(XMLStream & xs, const std::string & tag, const std::string & attr, const std::string & tagtype)
+bool xml::openTag(XMLStream & xs, const std::string & tag, const std::string & attr, const std::string & tagtype,
+		TagNestability nestability)
 {
-	xml::openTag(xs, from_utf8(tag), from_utf8(attr), tagtype);
+	return xml::openTag(xs, from_utf8(tag), from_utf8(attr), tagtype, nestability);
 }
 
 
-void xml::openTag(XMLStream & xs, const docstring & tag, const std::string & attr, const std::string & tagtype)
+bool xml::openTag(XMLStream & xs, const docstring & tag, const std::string & attr, const std::string & tagtype,
+		TagNestability nestability)
 {
-	xml::openTag(xs, tag, from_utf8(attr), tagtype);
+	return xml::openTag(xs, tag, from_utf8(attr), tagtype, nestability);
 }
 
 
-void xml::openTag(XMLStream & xs, const std::string & tag, const docstring & attr, const std::string & tagtype)
+bool xml::openTag(XMLStream & xs, const std::string & tag, const docstring & attr, const std::string & tagtype,
+		TagNestability nestability)
 {
-	xml::openTag(xs, from_utf8(tag), attr, tagtype);
+	return xml::openTag(xs, from_utf8(tag), attr, tagtype, nestability);
 }
 
 

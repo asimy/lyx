@@ -421,13 +421,25 @@ void closeTag(odocstream & os, Paragraph const & par);
 //    Content before<inlinetag>Contents of the paragraph.</inlinetag>Content after
 
 ///
-void openTag(XMLStream & xs, const docstring & tag, const docstring & attr, const std::string & tagtype);
+bool openTag(XMLStream & xs, const docstring & tag, const docstring & attr, const std::string & tagtype,
+		TagNestability nestability = TagNestability::Nestable);
 ///
-void openTag(XMLStream & xs, const std::string & tag, const std::string & attr, const std::string & tagtype);
+bool openTag(XMLStream & xs, const std::string & tag, const std::string & attr, const std::string & tagtype,
+		TagNestability nestability = TagNestability::Nestable);
 ///
-void openTag(XMLStream & xs, const docstring & tag, const std::string & attr, const std::string & tagtype);
+bool openTag(XMLStream & xs, const docstring & tag, const std::string & attr, const std::string & tagtype,
+		TagNestability nestability = TagNestability::Nestable);
+/// Opens an XML tag within the given stream `xs`. The tag will look like:
+///     <tag attr>
 ///
-void openTag(XMLStream & xs, const std::string & tag, const docstring & attr, const std::string & tagtype);
+/// The type is used to determine styling around the tag, i.e. add a new line or not. `tagtype` has no effect on the
+/// meaning of the XML file, only its presentation for further human use.
+///
+/// Nestability can prevent the tag to be open: if `tag` is not nestable, this function returns `false` and does notµ
+/// open a tag.
+bool openTag(XMLStream & xs, const std::string & tag, const docstring & attr, const std::string & tagtype,
+		TagNestability nestability = TagNestability::Nestable);
+
 ///
 void closeTag(XMLStream & xs, const docstring & tag, const std::string & tagtype);
 ///
@@ -446,7 +458,7 @@ void compTag(XMLStream & xs, const std::string & tag, const docstring & attr, co
 
 /// Comparison operators for tags. They are defined as free functions, otherwise comparison of casts does not work.
 /// For font tags, do not only compare the XML tag, but also the font type: several fonts can be using the same tag.
-/// In XHTML, <span>; in DocBook, <emphasis>.
+/// In XHTML, `<span>`; in DocBook, `<emphasis>`.
 bool operator==(xml::StartTag const & lhs, xml::StartTag const & rhs);
 bool operator==(xml::EndTag const & lhs, xml::StartTag const & rhs);
 bool operator!=(xml::EndTag const & lhs, xml::StartTag const & rhs);

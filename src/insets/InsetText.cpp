@@ -795,9 +795,13 @@ void InsetText::docbookText(XMLStream & xs, OutputParams const & rp, XHTMLOption
 
 	// Start outputting this inset.
 	// - First, wrapper around the inset and its main tag.
+	bool writeDocBookWrapperTag = true;
+	bool writeDocBookTag = true;
+	bool writeDocBookInnerTag = true;
 	if (writeOuterTag) {
 		if (!il.docbookwrappertag().empty() && il.docbookwrappertag() != "NONE" && il.docbookwrappertag() != "IGNORE")
-			xml::openTag(xs, il.docbookwrappertag(), il.docbookwrapperattr(), il.docbookwrappertagtype());
+			writeDocBookWrapperTag = xml::openTag(xs, il.docbookwrappertag(), il.docbookwrapperattr(),
+					il.docbookwrappertagtype(), il.docbookwrappertagnestability());
 
 		if (!il.docbooktag().empty() && il.docbooktag() != "NONE" && il.docbooktag() != "IGNORE") {
 			docstring attrs = docstring();
@@ -805,11 +809,13 @@ void InsetText::docbookText(XMLStream & xs, OutputParams const & rp, XHTMLOption
 				attrs += from_ascii(il.docbookattr());
 			if (il.docbooktag() == "link")
 				attrs += from_ascii(" xlink:href=\"") + text_.asString() + from_ascii("\"");
-			xml::openTag(xs, il.docbooktag(), attrs, il.docbooktagtype());
+			writeDocBookTag = xml::openTag(xs, il.docbooktag(), attrs, il.docbooktagtype(),
+					il.docbooktagnestability());
 		}
 
 		if (!il.docbookinnertag().empty() && il.docbookinnertag() != "NONE" && il.docbookinnertag() != "IGNORE")
-			xml::openTag(xs, il.docbookinnertag(), il.docbookinnerattr(), il.docbookinnertagtype());
+			writeDocBookInnerTag = xml::openTag(xs, il.docbookinnertag(), il.docbookinnerattr(),
+					il.docbookinnertagtype(), il.docbookinnertagnestability());
 	}
 
 	// - Think about the arguments before the paragraph.
@@ -824,12 +830,16 @@ void InsetText::docbookText(XMLStream & xs, OutputParams const & rp, XHTMLOption
 
 	// - Deal with the first item.
 	// TODO: in things like SciPoster, this should also check if the item tag is allowed. Hard to formalise for now...
+	bool writeDocBookItemWrapperTag = true;
+	bool writeDocBookItemTag = true;
 	if (writeOuterTag) {
 		if (!il.docbookitemwrappertag().empty() && il.docbookitemwrappertag() != "NONE" && il.docbookitemwrappertag() != "IGNORE")
-			xml::openTag(xs, il.docbookitemwrappertag(), il.docbookitemwrapperattr(), il.docbookitemwrappertagtype());
+			writeDocBookItemWrapperTag = xml::openTag(xs, il.docbookitemwrappertag(),
+					il.docbookitemwrapperattr(), il.docbookitemwrappertagtype(), il.docbookitemwrappertagnestability());
 
 		if (!il.docbookitemtag().empty() && il.docbookitemtag() != "NONE" && il.docbookitemtag() != "IGNORE")
-			xml::openTag(xs, il.docbookitemtag(), il.docbookitemattr(), il.docbookitemtagtype());
+			writeDocBookItemTag = xml::openTag(xs, il.docbookitemtag(), il.docbookitemattr(),
+					il.docbookitemtagtype(), il.docbookitemtagnestability());
 	}
 
 	// No need for labels that are generated from counters. They should be handled by the external DocBook processor.
@@ -851,19 +861,19 @@ void InsetText::docbookText(XMLStream & xs, OutputParams const & rp, XHTMLOption
 
 	// - Close the required tags.
 	if (writeOuterTag) {
-		if (!il.docbookitemtag().empty() && il.docbookitemtag() != "NONE" && il.docbookitemtag() != "IGNORE")
+		if (writeDocBookItemTag && !il.docbookitemtag().empty() && il.docbookitemtag() != "NONE" && il.docbookitemtag() != "IGNORE")
 			xml::closeTag(xs, il.docbookitemtag(), il.docbookitemtagtype());
 
-		if (!il.docbookitemwrappertag().empty() && il.docbookitemwrappertag() != "NONE" && il.docbookitemwrappertag() != "IGNORE")
+		if (writeDocBookItemWrapperTag && !il.docbookitemwrappertag().empty() && il.docbookitemwrappertag() != "NONE" && il.docbookitemwrappertag() != "IGNORE")
 			xml::closeTag(xs, il.docbookitemwrappertag(), il.docbookitemwrappertagtype());
 
-		if (!il.docbookinnertag().empty() && il.docbookinnertag() != "NONE" && il.docbookinnertag() != "IGNORE")
+		if (writeDocBookInnerTag && !il.docbookinnertag().empty() && il.docbookinnertag() != "NONE" && il.docbookinnertag() != "IGNORE")
 			xml::closeTag(xs, il.docbookinnertag(), il.docbookinnertagtype());
 
-		if (!il.docbooktag().empty() && il.docbooktag() != "NONE" && il.docbooktag() != "IGNORE")
+		if (writeDocBookTag && !il.docbooktag().empty() && il.docbooktag() != "NONE" && il.docbooktag() != "IGNORE")
 			xml::closeTag(xs, il.docbooktag(), il.docbooktagtype());
 
-		if (!il.docbookwrappertag().empty() && il.docbookwrappertag() != "NONE" && il.docbookwrappertag() != "IGNORE")
+		if (writeDocBookWrapperTag && !il.docbookwrappertag().empty() && il.docbookwrappertag() != "NONE" && il.docbookwrappertag() != "IGNORE")
 			xml::closeTag(xs, il.docbookwrappertag(), il.docbookwrappertagtype());
 	}
 }
