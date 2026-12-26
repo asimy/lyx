@@ -1797,11 +1797,11 @@ def revert_nameref(document):
             # ok, so it is in an InsetRef
             refline = find_token(document.body, "reference", stins, endins)
             if refline == -1:
-                document.warning("Can't find reference for inset at line " + stinst + "!!")
+                document.warning(f"Can't find reference for inset at line {stins}!!")
                 continue
             m = rx.match(document.body[refline])
             if not m:
-                document.warning("Can't match reference line: " + document.body[ref])
+                document.warning("Can't match reference line: " + document.body[refline])
                 continue
             foundone = True
             ref = m.group(1)
