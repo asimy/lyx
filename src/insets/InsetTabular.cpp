@@ -4418,9 +4418,7 @@ void Tabular::xmlBody(XMLStream & xs, OutputParams const & runparams, const XmlO
 	xs << xml::StartTag("tbody");
 	xs << xml::CR();
 	for (row_type r = 0; r < nrows(); ++r) {
-		std::cout << "xhtml: row " << r << std::endl;
 		if (isValidRow(r)) {
-			std::cout << "  > valid!" << std::endl;
 			xs << XMLStream::ESCAPE_NONE << from_ascii(std::string("<!-- row ") + std::to_string(r) + " -->");
 			xmlRow(xs, r, runparams, false, output_format, buffer().params().docbook_table_output);
 		}
