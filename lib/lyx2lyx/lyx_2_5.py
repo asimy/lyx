@@ -61,6 +61,14 @@ from parser_tools import (
 # Private helper functions
 
 
+def is_color_used(document, color):
+    "Tell whether the body of the document uses color in text or in boxes."
+    return any(
+        find_token(document.body, prefix + color) != -1
+        for prefix in ("\\color ", 'framecolor "', 'backgroundcolor "')
+    )
+
+
 ###############################################################################
 ###
 ### Conversion and reversion routines
@@ -1820,11 +1828,7 @@ def revert_doc_col(document, color, default_value, latexcolors, nonedefault):
         # if not it must be a custom color
         else:
             # check whether it is a color also otherwise used
-            color_used = (
-                find_token(document.body, "\\color " + value) != -1
-                or find_token(document.body, 'framecolor "' + value) != -1
-                or find_token(document.body, 'backgroundcolor "' + value) != -1
-            )
+            color_used = is_color_used(document, value)
             # find custom color definition
             j = find_token(document.header, "\\customcolor " + value, 0)
             if j != -1:
@@ -2026,11 +2030,7 @@ def revert_colortbl(document):
         gbordercol = get_value(document.header, "\\table_border_color", i)
         del document.header[i]
         # check whether it is a color also otherwise used
-        color_used = (
-            find_token(document.body, "\\color " + gbordercol) != -1
-            or find_token(document.body, 'framecolor "' + gbordercol) != -1
-            or find_token(document.body, 'backgroundcolor "' + gbordercol) != -1
-        )
+        color_used = is_color_used(document, gbordercol)
         if color_used:
             handledcolors.append(gbordercol)
         # check whether it is a known latexcolor only used here
@@ -2065,11 +2065,7 @@ def revert_colortbl(document):
         del document.header[i]
         if goddrowcol not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = (
-                find_token(document.body, "\\color " + goddrowcol) != -1
-                or find_token(document.body, 'framecolor "' + goddrowcol) != -1
-                or find_token(document.body, 'backgroundcolor "' + goddrowcol) != -1
-            )
+            color_used = is_color_used(document, goddrowcol)
             if color_used:
                 handledcolors.append(goddrowcol)
             # check whether it is a known latexcolor only used here
@@ -2102,11 +2098,7 @@ def revert_colortbl(document):
         del document.header[i]
         if gevenrowcol not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = (
-                find_token(document.body, "\\color " + gevenrowcol) != -1
-                or find_token(document.body, 'framecolor "' + gevenrowcol) != -1
-                or find_token(document.body, 'backgroundcolor "' + gevenrowcol) != -1
-            )
+            color_used = is_color_used(document, gevenrowcol)
             if color_used:
                 handledcolors.append(gevenrowcol)
             # check whether it is a known latexcolor only used here
@@ -2167,11 +2159,7 @@ def revert_colortbl(document):
 
         if bcval not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = (
-                find_token(document.body, "\\color " + bcval) != -1
-                or find_token(document.body, 'framecolor "' + bcval) != -1
-                or find_token(document.body, 'backgroundcolor "' + bcval) != -1
-            )
+            color_used = is_color_used(document, bcval)
             if color_used:
                 handledcolors.append(bcval)
             # check whether it is a known latexcolor only used here
@@ -2284,11 +2272,7 @@ def revert_colortbl(document):
         for arf in altrowfonts:
             if arf not in handledcolors:
                 # check whether it is a color also otherwise used
-                color_used = (
-                    find_token(document.body, "\\color " + arf) != -1
-                    or find_token(document.body, 'framecolor "' + arf) != -1
-                    or find_token(document.body, 'backgroundcolor "' + arf) != -1
-                )
+                color_used = is_color_used(document, arf)
                 if color_used:
                     handledcolors.append(arf)
                 # check whether it is a known latexcolor only used here
@@ -2358,11 +2342,7 @@ def revert_colortbl(document):
 
         if ccval not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = (
-                find_token(document.body, "\\color " + ccval) != -1
-                or find_token(document.body, 'framecolor "' + ccval) != -1
-                or find_token(document.body, 'backgroundcolor "' + ccval) != -1
-            )
+            color_used = is_color_used(document, ccval)
             if color_used:
                 handledcolors.append(ccval)
             # check whether it is a known latexcolor only used here
@@ -2441,11 +2421,7 @@ def revert_colortbl(document):
 
         if rcval not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = (
-                find_token(document.body, "\\color " + rcval) != -1
-                or find_token(document.body, 'framecolor "' + rcval) != -1
-                or find_token(document.body, 'backgroundcolor "' + rcval) != -1
-            )
+            color_used = is_color_used(document, rcval)
             if color_used:
                 handledcolors.append(rcval)
             # check whether it is a known latexcolor only used here
@@ -2526,11 +2502,7 @@ def revert_colortbl(document):
 
         if ccval not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = (
-                find_token(document.body, "\\color " + ccval) != -1
-                or find_token(document.body, 'framecolor "' + ccval) != -1
-                or find_token(document.body, 'backgroundcolor "' + ccval) != -1
-            )
+            color_used = is_color_used(document, ccval)
             if color_used:
                 handledcolors.append(ccval)
             # check whether it is a known latexcolor only used here
