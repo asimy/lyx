@@ -1,5 +1,4 @@
 #! /usr/bin/python3
-# -*- coding: utf-8 -*-
 # Copyright (C) 2007 Michael Gerz <michael.gerz@teststep.org>
 # Copyright (C) 2007 José Matos <jamatos@lyx.org>
 #
@@ -31,8 +30,6 @@ or simply
 to create stats only for allowed langauages in LINGUAS file
 (typically good for stable branch stats).
 """
-
-from __future__ import print_function
 
 # Modify this when you change branch (e.g. stats for stable branch: "2.5.x").
 # Note that an empty lyx_branch variable will "do the right thing" for master.
@@ -132,8 +129,7 @@ def run_msgfmt(pofile):
         ],
         stderr=subprocess.STDOUT,
     )
-    if sys.version_info[0] > 2:
-        msg = msg.decode("utf8")
+    msg = msg.decode("utf8")
     extract_number(msg, ("translated", "fuzzy", "untranslated"), prop)
     return (
         """

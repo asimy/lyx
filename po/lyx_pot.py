@@ -1,5 +1,4 @@
 #!/usr/bin/python3
-# -*- coding: utf-8 -*-
 
 # file lyx_pot.py
 # This file is part of LyX, the document processor.
@@ -16,10 +15,8 @@
 # This script will extract translatable strings from input files and write
 # to output in gettext .pot format.
 #
-from __future__ import print_function
 
 import glob, sys, os, re, getopt
-import io
 
 
 def relativePath(path, base):
@@ -47,7 +44,7 @@ def writeString(outfile, infile, basefile, lineno, string):
 
 def ui_l10n(input_files, output, base):
     """Generate pot file from lib/ui/*"""
-    output = io.open(output, "w", encoding="utf_8", newline="\n")
+    output = open(output, "w", encoding="utf_8", newline="\n")
     Submenu = re.compile(r'^[^#]*Submenu\s+"([^"]*)"', re.IGNORECASE)
     Popupmenu = re.compile(r'^[^#]*PopupMenu\s+"[^"]+"\s+"([^"]*)"', re.IGNORECASE)
     Dynamicmenu = re.compile(r'^[^#]*DynamicMenu\s+"[^"]+"\s+"([^"]*)"', re.IGNORECASE)
@@ -56,7 +53,7 @@ def ui_l10n(input_files, output, base):
     Item = re.compile(r'[^#]*Item\s+"([^"]*)"', re.IGNORECASE)
     TableInsert = re.compile(r'[^#]*TableInsert\s+"([^"]*)"', re.IGNORECASE)
     for src in input_files:
-        input = io.open(src, encoding="utf_8")
+        input = open(src, encoding="utf_8")
         for lineno, line in enumerate(input.readlines()):
             if Submenu.match(line):
                 (string,) = Submenu.match(line).groups()
@@ -148,7 +145,7 @@ def layouts_l10n(input_files, output, base, layouttranslations):
 
         # read old translations if available
         try:
-            input = io.open(output, encoding="utf_8")
+            input = open(output, encoding="utf_8")
             lang = ""
             for line in input.readlines():
                 res = Comment.search(line)
@@ -189,9 +186,9 @@ def layouts_l10n(input_files, output, base, layouttranslations):
             languages.remove("wa")
 
     if layouttranslations:
-        out = io.open(output, "w", encoding="utf_8")
+        out = open(output, "w", encoding="utf_8")
     else:
-        out = io.open(output, "w", encoding="utf_8", newline="\n")
+        out = open(output, "w", encoding="utf_8", newline="\n")
     for src in input_files:
         readingDescription = False
         readingI18nPreamble = False
@@ -204,7 +201,7 @@ def layouts_l10n(input_files, output, base, layouttranslations):
         descStartLine = -1
         descLines = []
         lineno = 0
-        for line in io.open(src, encoding="utf_8").readlines():
+        for line in open(src, encoding="utf_8").readlines():
             lineno += 1
             res = ClassDescription.search(line)
             if res != None:
@@ -547,11 +544,11 @@ def layouts_l10n(input_files, output, base, layouttranslations):
 
 def qt_l10n(input_files, output, base):
     """Generate pot file from src/frontends/qt/ui/*.ui"""
-    output = io.open(output, "w", encoding="utf_8", newline="\n")
+    output = open(output, "w", encoding="utf_8", newline="\n")
     pat = re.compile(r"\s*<string>(.*)</string>")
     prop = re.compile(r"\s*<property.*name.*=.*shortcut")
     for src in input_files:
-        input = io.open(src, encoding="utf_8")
+        input = open(src, encoding="utf_8")
         skipNextLine = False
         for lineno, line in enumerate(input.readlines()):
             # skip the line after <property name=shortcut>
@@ -579,7 +576,7 @@ def qt_l10n(input_files, output, base):
 
 def languages_l10n(input_files, output, base):
     """Generate pot file from lib/languages"""
-    out = io.open(output, "w", encoding="utf_8", newline="\n")
+    out = open(output, "w", encoding="utf_8", newline="\n")
     GuiName = re.compile(r"^[^#]*GuiName\s+(.*)", re.IGNORECASE)
     MenuString = re.compile(r"^[^#]*MenuString\S*\s+(.*\S)\s*$", re.IGNORECASE)
     Tooltip = re.compile(r"^\s*Tooltip\S*\s+(.*\S)\s*$", re.IGNORECASE)
@@ -589,7 +586,7 @@ def languages_l10n(input_files, output, base):
         descStartLine = -1
         descLines = []
         lineno = 0
-        for line in io.open(src, encoding="utf_8").readlines():
+        for line in open(src, encoding="utf_8").readlines():
             lineno += 1
             res = GuiName.search(line)
             if res != None:
@@ -617,14 +614,14 @@ def languages_l10n(input_files, output, base):
 
 def latexfonts_l10n(input_files, output, base):
     """Generate pot file from lib/latexfonts"""
-    out = io.open(output, "w", encoding="utf_8", newline="\n")
+    out = open(output, "w", encoding="utf_8", newline="\n")
     GuiName = re.compile(r"^[^#]*GuiName\s+(.*)", re.IGNORECASE)
 
     for src in input_files:
         descStartLine = -1
         descLines = []
         lineno = 0
-        for line in io.open(src, encoding="utf_8").readlines():
+        for line in open(src, encoding="utf_8").readlines():
             lineno += 1
             res = GuiName.search(line)
             if res != None:
@@ -637,7 +634,7 @@ def latexfonts_l10n(input_files, output, base):
 
 def latexcolors_l10n(input_files, output, base):
     """Generate pot file from lib/latexcolors"""
-    out = io.open(output, "w", encoding="utf_8", newline="\n")
+    out = open(output, "w", encoding="utf_8", newline="\n")
     GuiName = re.compile(r"^[^#]*GuiName\s+(.*)", re.IGNORECASE)
     CategoryName = re.compile(r"^\s*Category\s+(.*\S)\s*$", re.IGNORECASE)
 
@@ -645,7 +642,7 @@ def latexcolors_l10n(input_files, output, base):
         descStartLine = -1
         descLines = []
         lineno = 0
-        for line in io.open(src, encoding="utf_8").readlines():
+        for line in open(src, encoding="utf_8").readlines():
             lineno += 1
             res = GuiName.search(line)
             if res != None:
@@ -663,7 +660,7 @@ def latexcolors_l10n(input_files, output, base):
 
 def external_l10n(input_files, output, base):
     """Generate pot file from lib/xtemplates"""
-    output = io.open(output, "w", encoding="utf_8", newline="\n")
+    output = open(output, "w", encoding="utf_8", newline="\n")
     Template = re.compile(r"^Template\s+(.*)", re.IGNORECASE)
     GuiName = re.compile(r"\s*GuiName\s+(.*)", re.IGNORECASE)
     HelpTextStart = re.compile(r"\s*HelpText\s", re.IGNORECASE)
@@ -671,7 +668,7 @@ def external_l10n(input_files, output, base):
     HelpTextEnd = re.compile(r"\s*HelpTextEnd\s", re.IGNORECASE)
     i = -1
     for src in input_files:
-        input = io.open(src, encoding="utf_8")
+        input = open(src, encoding="utf_8")
         inHelp = False
         hadHelp = False
         prev_help_string = ""
@@ -724,13 +721,13 @@ def external_l10n(input_files, output, base):
 
 def formats_l10n(input_files, output, base):
     """Generate pot file from configure.py"""
-    output = io.open(output, "w", encoding="utf_8", newline="\n")
+    output = open(output, "w", encoding="utf_8", newline="\n")
     # \Format "shortname" "ext1, ext2..." "name" "shortcut" (quotation marks optional in each group)
     GuiName = re.compile(
         r'.*\\Format\s+(""|"[^"]+"|\S+)\s+(""|"[^"]+"|\S+)\s+(""|"[^"]+"|\S+)\s+(""|"[^"]+"|\S+)\s+.*',
         re.IGNORECASE,
     )
-    input = io.open(input_files[0], encoding="utf_8")
+    input = open(input_files[0], encoding="utf_8")
     for lineno, line in enumerate(input.readlines()):
         label = ""
         labelsc = ""
@@ -760,13 +757,13 @@ def formats_l10n(input_files, output, base):
 
 def encodings_l10n(input_files, output, base):
     """Generate pot file from lib/encodings"""
-    output = io.open(output, "w", encoding="utf_8", newline="\n")
+    output = open(output, "w", encoding="utf_8", newline="\n")
     # assuming only one encodings file
     #                 Encoding utf8      utf8    "Unicode (utf8)" UTF-8    variable inputenc
     reg = re.compile(
         r'Encoding [\w-]+\s+[\w-]+\s+"([\w \-\(\)\[\]\/^"]*)"\s+["\w-]+\s+(fixed|variable|variableunsafe)\s+\w+.*'
     )
-    input = io.open(input_files[0], encoding="utf_8")
+    input = open(input_files[0], encoding="utf_8")
     for lineno, line in enumerate(input.readlines()):
         if not line.startswith("Encoding"):
             continue
@@ -789,7 +786,7 @@ def encodings_l10n(input_files, output, base):
 
 def examples_templates_l10n(input_files, output, base):
     """Generate pot file from lib/templates and lib/examples"""
-    output = io.open(output, "w", encoding="utf_8", newline="\n")
+    output = open(output, "w", encoding="utf_8", newline="\n")
     # only record each item once
     seen = []
     for src in input_files:
@@ -829,7 +826,7 @@ def parseExamplesTemplates(file, seen, output):
 
 def tabletemplates_l10n(input_files, output, base):
     """Generate pot file from lib/tabletemplates"""
-    output = io.open(output, "w", encoding="utf_8", newline="\n")
+    output = open(output, "w", encoding="utf_8", newline="\n")
     # only record each item once
     seen = []
     for file in input_files:
@@ -898,7 +895,7 @@ if __name__ == "__main__":
         elif opt in ["-t", "--type"]:
             input_type = value
         elif opt in ["-s", "--src_file"]:
-            input_files = [f.strip() for f in io.open(value, encoding="utf_8")]
+            input_files = [f.strip() for f in open(value, encoding="utf_8")]
 
     if (
         input_type

@@ -1,5 +1,4 @@
 #! /usr/bin/python3
-# -*- coding: utf-8 -*-
 
 # file src/tex2lyx/test/runtests.py
 # This file is part of LyX, the document processor.
@@ -15,7 +14,6 @@
 # suffix, since I don't know how to transport command line arguments through
 # the autotools "make check" mechanism.
 
-from __future__ import print_function
 
 import os, string, sys, time, difflib, filecmp, subprocess, re
 

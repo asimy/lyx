@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 # This script generates hundreds of random keypresses per second,
 #  and sends them to the lyx window
 # It requires xvkbd and wmctrl
