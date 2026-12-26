@@ -18,6 +18,7 @@
 #include <deque>
 #include <memory>
 #include <optional>
+#include <set>
 
 namespace lyx {
 
@@ -52,6 +53,14 @@ class XMLStream {
 public:
 	///
 	explicit XMLStream(odocstream & os): os_(os), escape_(ESCAPE_ALL), is_last_tag_cr_(true) {}
+	/// Copies the parent's inherited and open non-nestable tags by value.
+	///
+	/// This constructor is mostly useful for DocBook output (the main goal
+	/// is to have valid files, which is not really a concern for XHTML),
+	/// when you need to create a new stream whose output will be inserted
+	/// into the main, "parent" stream. There is no link between the two
+	/// streams apart from a copy of the non-nestable tags.
+	XMLStream(odocstream & os, XMLStream const & parent);
 	///
 	odocstream & os() { return os_; }
 	///
@@ -123,6 +132,8 @@ public:
 	/// Determines whether a tag with the given XML tag is currently pending.
 	/// In particular, for font tags, it ignores the font type or XML attributes.
 	bool isTagPending(docstring const &, int maxdepth = -1) const;
+	/// Determines whether a non-nestable tag is open in a parent stream.
+	bool isNonNestableTagInherited(docstring const &) const;
 	/// Is the last tag that was added to the stream a new line (CR)? This is mostly to known
 	/// whether a new line must be added. Therefore, consider that an empty stream just had a CR,
 	/// that simplifies the logic using this code.
@@ -158,6 +169,8 @@ private:
 	TagDeque pending_tags_;
 	///
 	TagDeque tag_stack_;
+	/// Non-nestable tags inherited from parent streams.
+	std::set<docstring> inherited_non_nestable_tags_;
 	///
 	bool is_last_tag_cr_;
 };
@@ -197,21 +210,26 @@ struct EndFontTag;
 struct StartTag
 {
 	///
-	explicit StartTag(std::string const & tag) : tag_(from_ascii(tag)), keepempty_(false), tagtype_("none") {}
+	explicit StartTag(std::string const & tag, TagNestability nestability = TagNestability::Nestable)
+			: tag_(from_ascii(tag)), keepempty_(false), tagtype_("none"), nestability_(nestability) {}
 	///
-	explicit StartTag(docstring const & tag) : tag_(tag), keepempty_(false), tagtype_("none") {}
+	explicit StartTag(docstring const & tag, TagNestability nestability = TagNestability::Nestable)
+			: tag_(tag), keepempty_(false), tagtype_("none"), nestability_(nestability) {}
 	///
 	explicit StartTag(docstring const & tag, docstring const & attr,
-					  bool keepempty = false, std::string const & tagtype = "none")
-			: tag_(tag), attr_(attr), keepempty_(keepempty), tagtype_(tagtype) {}
+					  bool keepempty = false, std::string const & tagtype = "none",
+					  TagNestability nestability = TagNestability::Nestable)
+			: tag_(tag), attr_(attr), keepempty_(keepempty), tagtype_(tagtype), nestability_(nestability) {}
 	///
 	explicit StartTag(std::string const & tag, std::string const & attr,
-					  bool keepempty = false, std::string const & tagtype = "none")
-			: tag_(from_ascii(tag)), attr_(from_utf8(attr)), keepempty_(keepempty), tagtype_(tagtype) {}
+					  bool keepempty = false, std::string const & tagtype = "none",
+					  TagNestability nestability = TagNestability::Nestable)
+			: tag_(from_ascii(tag)), attr_(from_utf8(attr)), keepempty_(keepempty), tagtype_(tagtype), nestability_(nestability) {}
 	///
 	explicit StartTag(std::string const & tag, docstring const & attr,
-					  bool keepempty = false, std::string const & tagtype = "none")
-			: tag_(from_ascii(tag)), attr_(attr), keepempty_(keepempty), tagtype_(tagtype) {}
+					  bool keepempty = false, std::string const & tagtype = "none",
+					  TagNestability nestability = TagNestability::Nestable)
+			: tag_(from_ascii(tag)), attr_(attr), keepempty_(keepempty), tagtype_(tagtype), nestability_(nestability) {}
 
 	///
 	virtual ~StartTag() = default;
@@ -235,6 +253,8 @@ struct StartTag
 	bool keepempty_;
 	/// Type of tag for new-line behaviour. Either "paragraph", "inline", "block", or "none" (default).
 	std::string tagtype_;
+	/// Whether this tag can be nested within itself.
+	TagNestability nestability_ = TagNestability::Nestable;
 };
 
 
@@ -365,18 +385,18 @@ struct FontTag : public StartTag
 {
 	///
 	FontTag(docstring const & tag, FontTypes type, TagNestability nestability = TagNestability::Nestable)
-			: StartTag(tag), font_type_(type), nestability_(nestability) {}
+			: StartTag(tag, nestability), font_type_(type) {}
 	///
 	FontTag(std::string const & tag, FontTypes type, TagNestability nestability = TagNestability::Nestable)
-			: StartTag(from_utf8(tag)), font_type_(type), nestability_(nestability) {}
+			: StartTag(from_utf8(tag), nestability), font_type_(type) {}
 	///
 	FontTag(docstring const & tag, docstring const & attr, FontTypes type,
 			TagNestability nestability = TagNestability::Nestable)
-			: StartTag(tag, attr), font_type_(type), nestability_(nestability) {}
+			: StartTag(tag, attr, false, "none", nestability), font_type_(type) {}
 	///
 	FontTag(std::string const & tag, std::string const & attr, FontTypes type,
 			TagNestability nestability = TagNestability::Nestable)
-			: StartTag(from_utf8(tag), from_utf8(attr)), font_type_(type), nestability_(nestability) {}
+			: StartTag(from_utf8(tag), from_utf8(attr), false, "none", nestability), font_type_(type) {}
 	///
 	FontTag const * asFontTag() const override { return this; }
 	///
@@ -385,8 +405,6 @@ struct FontTag : public StartTag
 	docstring writeEndTag() const override { return suppressed_ ? docstring() : StartTag::writeEndTag(); }
 	///
 	FontTypes font_type_;
-	/// Whether this font tag can be nested within itself.
-	TagNestability nestability_;
 	/// Whether XMLStream suppressed this tag because it was already open.
 	bool suppressed_ = false;
 };

@@ -3776,6 +3776,7 @@ std::tuple<vector<xml::FontTag>, vector<xml::EndFontTag>> computeDocBookFontSwit
 
 std::tuple<std::vector<docstring>, std::vector<docstring>, std::vector<docstring>>
     Paragraph::simpleDocBookOnePar(Buffer const & buf,
+                                   XMLStream const & parent,
                                    OutputParams const & runparams,
                                    Font const & outerfont,
                                    pos_type initial,
@@ -3798,7 +3799,7 @@ std::tuple<std::vector<docstring>, std::vector<docstring>, std::vector<docstring
         if (getInset(i) && getInset(i)->lyxCode() == ARG_CODE) {
             const InsetArgument * arg = getInset(i)->asInsetArgument();
             if (arg->docbookargumentbeforemaintag()) {
-                auto xs_local = XMLStream(os);
+                auto xs_local = XMLStream(os, parent);
                 arg->docbook(xs_local, rp);
 
                 prependedParagraphs.push_back(os.str());
@@ -3812,8 +3813,8 @@ std::tuple<std::vector<docstring>, std::vector<docstring>, std::vector<docstring
     }
 	rp.lastid = id();
 
-    // State variables for the main loop.
-    auto xs = new XMLStream(os); // XMLStream has no copy constructor: to create a new object, the only solution
+   // State variables for the main loop.
+    auto xs = new XMLStream(os, parent); // XMLStream has no copy constructor: to create a new object, the only solution
     // is to hold a pointer to the XMLStream (xs = XMLStream(os) is not allowed once the first object is built).
 	xs->startDivision(false);
     std::vector<docstring> delayedChars; // When a font tag ends with a space, output it after the closing font tag.
@@ -3854,7 +3855,7 @@ std::tuple<std::vector<docstring>, std::vector<docstring>, std::vector<docstring
 			// that the string stream must be reset.
 			os.str(from_ascii(""));
 			delete xs;
-			xs = new XMLStream(os);
+			xs = new XMLStream(os, parent);
 			xs->startDivision(false);
 
 			// Restore the fonts for the new paragraph, so that the right tags are opened for the new entry.
@@ -3972,7 +3973,7 @@ std::tuple<std::vector<docstring>, std::vector<docstring>, std::vector<docstring
             const InsetArgument * arg = getInset(i)->asInsetArgument();
             if (arg->docbookargumentaftermaintag()) {
                 // Don't use rp, as this argument would not generate anything.
-                auto xs_local = XMLStream(os);
+                auto xs_local = XMLStream(os, parent);
                 arg->docbook(xs_local, runparams);
 
                 appendedParagraphs.push_back(os.str());

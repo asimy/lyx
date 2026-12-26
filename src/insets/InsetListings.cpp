@@ -518,7 +518,7 @@ void InsetListings::docbook(XMLStream & xs, OutputParams const & rp) const
 		xs << xml::StartTag("figure", attr);
 		xs << xml::CR();
 		xs << xml::StartTag("title");
-		xs << XMLStream::ESCAPE_NONE << getCaptionDocBook(rpNoLabel);
+		xs << XMLStream::ESCAPE_NONE << getCaptionDocBook(xs, rpNoLabel);
 		xs << xml::EndTag("title");
 		xs << xml::CR();
 	}

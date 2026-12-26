@@ -296,7 +296,7 @@ void makeBibliography(
 	std::vector<docstring> pars_prepend;
 	std::vector<docstring> pars;
 	std::vector<docstring> pars_append;
-	tie(pars_prepend, pars, pars_append) = par->simpleDocBookOnePar(buf, runparams, text.outerFont(std::distance(begin, par)), 0);
+	tie(pars_prepend, pars, pars_append) = par->simpleDocBookOnePar(buf, xs, runparams, text.outerFont(std::distance(begin, par)), 0);
 
 	for (auto & parXML : pars_prepend)
 		xs << XMLStream::ESCAPE_NONE << parXML;
@@ -460,7 +460,7 @@ void makeParagraph(
 	std::vector<docstring> pars_prepend;
 	std::vector<docstring> pars;
 	std::vector<docstring> pars_append;
-	tie(pars_prepend, pars, pars_append) = par->simpleDocBookOnePar(buf, runparams, text.outerFont(distance(begin, par)), 0, nextpar == end, special_case);
+	tie(pars_prepend, pars, pars_append) = par->simpleDocBookOnePar(buf, xs, runparams, text.outerFont(distance(begin, par)), 0, nextpar == end, special_case);
 
 	for (docstring const & parXML : pars_prepend)
 	    xs << XMLStream::ESCAPE_NONE << parXML;
@@ -517,7 +517,7 @@ void makeEnvironment(Text const &text,
         std::vector<docstring> pars;
         std::vector<docstring> pars_append;
         tie(pars_prepend, pars, pars_append) =
-				par->simpleDocBookOnePar(buf, runparams, text.outerFont(std::distance(text.paragraphs().begin(), par)),
+				par->simpleDocBookOnePar(buf, xs, runparams, text.outerFont(std::distance(text.paragraphs().begin(), par)),
 										 0, false, ignoreFonts);
 
         for (docstring const & parXML : pars_prepend)
@@ -649,7 +649,7 @@ ParagraphList::const_iterator makeListEnvironment(Text const &text,
             std::vector<docstring> pars_prepend;
             std::vector<docstring> pars;
             std::vector<docstring> pars_append;
-            tie(pars_prepend, pars, pars_append) = par->simpleDocBookOnePar(buf, runparams,
+			tie(pars_prepend, pars, pars_append) = par->simpleDocBookOnePar(buf, xs, runparams,
 			                                     text.outerFont(std::distance(text.paragraphs().begin(), par)), sep);
             for (docstring const & parXML : pars_prepend)
                 xs << XMLStream::ESCAPE_NONE << parXML;
@@ -709,7 +709,7 @@ void makeCommand(
     std::vector<docstring> pars_prepend;
     std::vector<docstring> pars;
     std::vector<docstring> pars_append;
-    tie(pars_prepend, pars, pars_append) = par->simpleDocBookOnePar(buf, runparams,text.outerFont(distance(begin, par)));
+		tie(pars_prepend, pars, pars_append) = par->simpleDocBookOnePar(buf, xs, runparams, text.outerFont(distance(begin, par)));
 
     for (docstring const & parXML : pars_prepend)
         xs << XMLStream::ESCAPE_NONE << parXML;
@@ -1008,7 +1008,7 @@ void outputDocBookInfo(
 		// Usually, makeAny only generates one paragraph at a time. However, for the specific case of lists, it might
 		// generate more than one paragraph, as indicated in the return value.
 		odocstringstream os2;
-		XMLStream xs2(os2);
+		XMLStream xs2(os2, xs);
 
 		auto rp = runparams;
 		rp.docbook_generate_info = false;

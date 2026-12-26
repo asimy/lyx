@@ -42,7 +42,7 @@ protected:
 	///
 	docstring getCaptionHTML(OutputParams const &) const;
 	///
-	docstring getCaptionDocBook(OutputParams const &) const;
+	docstring getCaptionDocBook(XMLStream const &, OutputParams const &) const;
 	///
 	virtual void setCaptionType(std::string const & type);
 	/// are our captions subcaptions?

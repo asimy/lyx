@@ -797,7 +797,7 @@ void docbookNoSubfigures(XMLStream & xs, OutputParams const & runparams, const I
 	bool hasFloat = false;
 
 	if (thisFloat) {
-		XMLStream xsFloatContent(osFloatContent);
+		XMLStream xsFloatContent(osFloatContent, xs);
 		thisFloat->InsetText::docbook(xsFloatContent, rpNoTitle);
 		hasFloat = !osFloatContent.str().empty();
 	}
@@ -807,7 +807,7 @@ void docbookNoSubfigures(XMLStream & xs, OutputParams const & runparams, const I
 	bool hasCaption = false;
 
 	if (caption != nullptr) {
-		XMLStream xsCaptionContent(osCaptionContent);
+		XMLStream xsCaptionContent(osCaptionContent, xs);
 		caption->writeCaptionAsDocBook(xsCaptionContent, rpNoLabel);
 		hasCaption = !osCaptionContent.str().empty();
 	}

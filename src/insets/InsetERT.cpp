@@ -100,7 +100,7 @@ void InsetERT::docbook(XMLStream & xs, OutputParams const & runparams) const
         std::vector<docstring> pars_prepend;
         std::vector<docstring> pars;
         std::vector<docstring> pars_append;
-        tie(pars_prepend, pars, pars_append) = par->simpleDocBookOnePar(buffer(), runparams, text().outerFont(distance(begin, par)), 0, false, true);
+        tie(pars_prepend, pars, pars_append) = par->simpleDocBookOnePar(buffer(), xs, runparams, text().outerFont(distance(begin, par)), 0, false, true);
 
         for (docstring const & parXML : pars_prepend)
             xs << XMLStream::ESCAPE_NONE << parXML;

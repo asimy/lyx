@@ -149,6 +149,22 @@ docstring CompTag::writeTag() const
 } // namespace xml
 
 
+XMLStream::XMLStream(odocstream & os, XMLStream const & parent)
+	: os_(os), escape_(ESCAPE_ALL), inherited_non_nestable_tags_(parent.inherited_non_nestable_tags_),
+	  is_last_tag_cr_(true)
+{
+	auto copyNonNestableTags = [this](TagDeque const & tags) {
+		std::for_each(
+			tags.begin(), tags.end(), [&](TagPtr const & tag) {
+				if (tag->nestability_ == xml::TagNestability::NotNestable)
+					inherited_non_nestable_tags_.insert(tag->tag_);
+			});
+	};
+	copyNonNestableTags(parent.tag_stack_);
+	copyNonNestableTags(parent.pending_tags_);
+}
+
+
 void XMLStream::writeError(std::string const &s)
 {
 	LYXERR(Debug::OUTFILE, s);
@@ -405,7 +421,8 @@ XMLStream &XMLStream::operator<<(xml::FontTag const &tag)
 		   });
 	};
 	if (tag.nestability_ == xml::TagNestability::NotNestable
-			&& (hasSameTagName(tag_stack_) || hasSameTagName(pending_tags_))) {
+			&& (hasSameTagName(tag_stack_) || hasSameTagName(pending_tags_)
+				|| isNonNestableTagInherited(tag.tag_))) {
 		xml::FontTag suppressed_tag(tag);
 		suppressed_tag.suppressed_ = true;
 		pending_tags_.push_back(makeTagPtr(suppressed_tag));
@@ -502,6 +519,12 @@ bool XMLStream::isTagPending(docstring const & xml_tag, int maxdepth) const
 		maxdepth -= 1;
 	}
 	return false;
+}
+
+
+bool XMLStream::isNonNestableTagInherited(docstring const & xml_tag) const
+{
+	return inherited_non_nestable_tags_.find(xml_tag) != inherited_non_nestable_tags_.end();
 }
 
 
@@ -853,9 +876,10 @@ void xml::closeTag(odocstream & os, Paragraph const & par)
 }
 
 
-void openInlineTag(XMLStream & xs, const docstring & tag, const docstring & attr)
+void openInlineTag(XMLStream & xs, const docstring & tag, const docstring & attr,
+			xml::TagNestability nestability)
 {
-	xs << xml::StartTag(tag, attr);
+	xs << xml::StartTag(tag, attr, false, "none", nestability);
 }
 
 
@@ -865,11 +889,12 @@ void closeInlineTag(XMLStream & xs, const docstring & tag)
 }
 
 
-void openParTag(XMLStream & xs, const docstring & tag, const docstring & attr)
+void openParTag(XMLStream & xs, const docstring & tag, const docstring & attr,
+		xml::TagNestability nestability)
 {
 	if (!xs.isLastTagCR())
 		xs << xml::CR();
-	xs << xml::StartTag(tag, attr);
+	xs << xml::StartTag(tag, attr, false, "none", nestability);
 }
 
 
@@ -880,11 +905,12 @@ void closeParTag(XMLStream & xs, const docstring & tag)
 }
 
 
-void openBlockTag(XMLStream & xs, const docstring & tag, const docstring & attr)
+void openBlockTag(XMLStream & xs, const docstring & tag, const docstring & attr,
+		xml::TagNestability nestability)
 {
 	if (!xs.isLastTagCR())
 		xs << xml::CR();
-	xs << xml::StartTag(tag, attr);
+	xs << xml::StartTag(tag, attr, false, "none", nestability);
 	xs << xml::CR();
 }
 
@@ -905,17 +931,17 @@ bool xml::openTag(XMLStream & xs, const docstring & tag, const docstring & attr,
 		return false;
 
 	if (nestability == TagNestability::NotNestable
-			&& (xs.isTagOpen(tag) || xs.isTagPending(tag)))
+			&& (xs.isTagOpen(tag) || xs.isTagPending(tag) || xs.isNonNestableTagInherited(tag)))
 		return false;
 
 	if (tag == from_ascii("para") || tagtype == "paragraph") // Special case for <para>: always considered as a paragraph.
-		openParTag(xs, tag, attr);
+		openParTag(xs, tag, attr, nestability);
 	else if (tagtype == "block")
-		openBlockTag(xs, tag, attr);
+		openBlockTag(xs, tag, attr, nestability);
 	else if (tagtype == "inline")
-		openInlineTag(xs, tag, attr);
+		openInlineTag(xs, tag, attr, nestability);
 	else if (tagtype == "none")
-		xs << xml::StartTag(tag, attr);
+		xs << xml::StartTag(tag, attr, false, "none", nestability);
 	else {
 		xs.writeError("Unrecognised tag type '" + tagtype + "' for '" + to_utf8(tag) + (attr.empty() ? "" : " ") +
 				to_utf8(attr) + "'");
