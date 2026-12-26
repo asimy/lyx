@@ -40,7 +40,7 @@ unsigned long checksum(std::ifstream & ifs)
 unsigned long checksum(unsigned char const * beg, unsigned char const * end)
 {
 	if (beg >= end) {
-		// If end - beg doesn't make sense, don't use it.
+		// If `end - beg` doesn't make sense, don't use it.
 		return crc32(0L, Z_NULL, 0);
 	}
 	return crc32(0, beg, static_cast<unsigned int>(end - beg));
