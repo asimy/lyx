@@ -866,7 +866,6 @@ def revert_nomenclature(document):
             break
         use_nomencl = 1
         j = find_end_of_inset(document.body, i + 1)
-        preview_line = ""
         symbol = ""
         description = ""
         prefix = ""
@@ -875,9 +874,7 @@ def revert_nomenclature(document):
             if match:
                 name = match.group(1)
                 value = match.group(2)
-                if name == "preview":
-                    preview_line = document.body[k]
-                elif name == "symbol":
+                if name == "symbol":
                     symbol = value.strip('"').replace('\\"', '"')
                 elif name == "description":
                     description = value.strip('"').replace('\\"', '"')
@@ -930,16 +927,13 @@ def revert_printnomenclature(document):
             )
             i += 1
             continue
-        preview_line = ""
         labelwidth = ""
         for k in range(i + 1, j):
             match = re.match(regex, document.body[k])
             if match:
                 name = match.group(1)
                 value = match.group(2)
-                if name == "preview":
-                    preview_line = document.body[k]
-                elif name == "labelwidth":
+                if name == "labelwidth":
                     labelwidth = value.strip('"').replace('\\"', '"')
             elif document.body[k].strip() != "":
                 document.warning(

@@ -1729,8 +1729,6 @@ def revert_IEEEtran(document):
 
 def convert_prettyref(document):
     "Converts prettyref references to neutral formatted refs"
-    re_ref = re.compile('^\\s*reference\\s+"(\\w+):(\\S+)"')
-    nm_ref = re.compile('^\\s*name\\s+"(\\w+):(\\S+)"')
 
     i = 0
     while True:
@@ -1751,8 +1749,6 @@ def convert_prettyref(document):
 
 def revert_refstyle(document):
     "Reverts neutral formatted refs to prettyref"
-    re_ref = re.compile('^reference\\s+"(\\w+):(\\S+)"')
-    nm_ref = re.compile('^\\s*name\\s+"(\\w+):(\\S+)"')
 
     i = 0
     while True:
@@ -1834,7 +1830,6 @@ def remove_Nameref(document):
 
 def revert_mathrsfs(document):
     r"Load mathrsfs if \mathrsfs us use in the document"
-    i = 0
     for line in document.body:
         if line.find("\\mathscr{") != -1:
             add_to_preamble(document, ["\\usepackage{mathrsfs}"])
@@ -2020,7 +2015,6 @@ def convert_rule(document):
     # if paragraphs are indented, we may have to unindent to get the
     # line to be full-width.
     indent = get_value(document.header, "\\paragraph_separation", 0)
-    have_indent = indent == "indent"
 
     while True:
         i = find_token(document.body, "\\lyxline", i)

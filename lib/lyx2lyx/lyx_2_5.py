@@ -266,7 +266,6 @@ def convert_biblatex_chicago(document):
         engine = get_value(document.header, "\\cite_engine", i)
 
     # 2. If biblatex set to chicago
-    biblatex = False
     if engine not in ["biblatex", "biblatex-natbib"]:
         return
 
@@ -413,7 +412,6 @@ def revert_nptextcite(document):
         return
 
     # 3. and APA?
-    cetype = "authoryear"
     i = find_token(document.header, "\\biblatex_citestyle", 0)
     if i == -1:
         return
@@ -690,7 +688,6 @@ def convert_index_sc(document):
                 line = document.body[k]
                 chunks = line.split(ec)
                 repl = []
-                chunks_len = len(chunks) - 1
                 for ch in chunks[:-1]:
                     repl += [ch]
                     repl += put_cmd_in_ert(ec)
@@ -732,7 +729,6 @@ def revert_index_sc(document):
                 line = document.body[k]
                 chunks = line.split(ec)
                 repl = []
-                chunks_len = len(chunks) - 1
                 for ch in chunks[:-1]:
                     repl += [ch]
                     repl += put_cmd_in_ert('"')
@@ -764,14 +760,12 @@ def revert_nomentbl(document):
         return
 
     # revert insets to ERT
-    have_nomencl = False
     i = 0
     while True:
         i = find_token(document.body, "\\begin_inset Nomenclature", i)
         if i == -1:
             break
 
-        have_nomencl = True
         j = find_end_of_inset(document.body, i)
         if j == -1:
             document.warning(
@@ -2850,7 +2844,6 @@ def revert_reflists(document):
         caps = get_bool_value(document.body, "caps", i, j, False)
         plural = get_bool_value(document.body, "plural", i, j, False)
         nolink = get_bool_value(document.body, "nolink", i, j, False)
-        options = get_quoted_value(document.body, "options", i, j)
         tupl = get_quoted_value(document.body, "tuple", i, j)
         labels = label.split(",")
         isRange = len(labels) == 2 and tupl == "range"

@@ -462,7 +462,6 @@ def revert_plainquote(document):
 
     # now the insets
     i = 0
-    j = 0
     while True:
         k = find_token(document.body, "\\begin_inset Quotes q", i)
         if k == -1:
@@ -725,7 +724,6 @@ def revert_cjkquotes(document):
     ]
 
     i = 0
-    j = 0
     while True:
         k = find_token(document.body, "\\begin_inset Quotes j", i)
         if k == -1:
@@ -779,7 +777,6 @@ def revert_cjkquotes(document):
         i = l
 
     i = 0
-    j = 0
     while True:
         k = find_token(document.body, "\\begin_inset Quotes k", i)
         if k == -1:
@@ -1288,7 +1285,6 @@ def revert_bibpackopts(document):
     else:
         engine = get_value(document.header, "\\cite_engine", i)
 
-    biblatex = False
     if engine not in ["natbib", "jurabib"]:
         return
 
@@ -1943,7 +1939,6 @@ def revert_noto(document):
     "Revert Noto font definitions to LaTeX"
 
     if find_token(document.header, "\\use_non_tex_fonts false", 0) != -1:
-        preamble = ""
         i = find_token(document.header, '\\font_roman "NotoSerif-TLF"', 0)
         if i != -1:
             add_to_preamble(document, ["\\renewcommand{\\rmdefault}{NotoSerif-TLF}"])
@@ -2043,8 +2038,6 @@ def revert_baselineskip(document):
 def revert_rotfloat(document):
     "Revert placement options for rotated floats"
     i = 0
-    j = 0
-    k = 0
     while True:
         i = find_token(document.body, "sideways true", i)
         if i == -1:

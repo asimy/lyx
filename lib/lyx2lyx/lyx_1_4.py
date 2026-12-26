@@ -1417,7 +1417,6 @@ def revert_breaks(document):
         # first line of our insets
         inset_start = i
         # last line of our insets
-        inset_end = inset_start
         # Are we at the end of a paragraph?
         paragraph_end = 1
         # start and end line numbers to delete if we convert this inset
@@ -1443,7 +1442,6 @@ def revert_breaks(document):
                 top.append(0)
                 sizes.append(size)
                 n = n + 1
-                inset_end = k
             elif document.body[k].find("\\size") != -1:
                 # store font size
                 size = document.body[k].split()[1]
@@ -1461,7 +1459,6 @@ def revert_breaks(document):
                     # vspace ERT created by convert_breaks() for top lyxline
                     top[n - 1] = 1
                     del_lines[n - 1][1] = ert_end
-                    inset_end = ert_end
                     k = ert_end
                 else:
                     paragraph_end = 0
@@ -1473,7 +1470,6 @@ def revert_breaks(document):
             ):
                 # ignore end of vspace inset
                 del_lines[n - 1][1] = k
-                inset_end = k
             elif is_nonempty_line(document.body[k]):
                 paragraph_end = 0
                 break

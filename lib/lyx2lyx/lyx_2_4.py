@@ -1007,7 +1007,6 @@ def revert_vcolumns(document):
 
             # Now parse cells
             m = i + 1
-            lines = []
             for row in range(nrows):
                 for col in range(ncols):
                     m = find_token(document.body, "<cell", m)
@@ -3578,8 +3577,6 @@ def convert_osf(document):
 def revert_osf(document):
     "Revert \\font_*_osf params"
 
-    NonTeXFonts = get_bool_value(document.header, "\\use_non_tex_fonts")
-
     i = find_token(document.header, "\\font_roman_osf", 0)
     if i == -1:
         document.warning("Malformed LyX document: Missing \\font_roman_osf.")
@@ -5246,7 +5243,6 @@ def convert_vcolumns2(document):
             nrows = int(document.body[i + 1].split('"')[3])
             ncols = int(document.body[i + 1].split('"')[5])
             m = i + 1
-            lines = []
             for row in range(nrows):
                 for col in range(ncols):
                     m = find_token(document.body, "<cell", m, j)
@@ -6393,7 +6389,6 @@ def revert_exarg2(document):
             iarg = find_token(document.body, "\\begin_inset Argument item:1", i, j)
             if iarg != -1:
                 endiarg = find_end_of_inset(document.body, iarg)
-                iargcontent = ""
                 iargbeginPlain = find_token(
                     document.body, "\\begin_layout Plain Layout", iarg, endiarg
                 )
@@ -6408,7 +6403,6 @@ def revert_exarg2(document):
             iarg2 = find_token(document.body, "\\begin_inset Argument item:2", i, j)
             if iarg2 != -1:
                 endiarg2 = find_end_of_inset(document.body, iarg2)
-                iarg2content = ""
                 iarg2beginPlain = find_token(
                     document.body, "\\begin_layout Plain Layout", iarg2, endiarg2
                 )
@@ -6486,7 +6480,6 @@ def revert_exarg2(document):
                     iarg = find_token(document.body, "\\begin_inset Argument item:1", k, m)
                     if iarg != -1:
                         endiarg = find_end_of_inset(document.body, iarg)
-                        iargcontent = ""
                         iargbeginPlain = find_token(
                             document.body, "\\begin_layout Plain Layout", iarg, endiarg
                         )
@@ -6505,7 +6498,6 @@ def revert_exarg2(document):
                     iarg2 = find_token(document.body, "\\begin_inset Argument item:2", k, m)
                     if iarg2 != -1:
                         endiarg2 = find_end_of_inset(document.body, iarg2)
-                        iarg2content = ""
                         iarg2beginPlain = find_token(
                             document.body,
                             "\\begin_layout Plain Layout",

@@ -641,7 +641,6 @@ def convert(lines, end_format):
     # Whether a style is inherited (works only for CopyStyle currently,
     # not for true inherited styles, see bug 8920
     inherited = False  # only used for 48 -> 49
-    thmstyle = b""
     thmname = b""
     thmlatexname = b""
     thmcounter = b""
@@ -698,7 +697,6 @@ def convert(lines, end_format):
                 #             to new layout tags
                 match = re_ThmStyle.match(lines[i])
                 if match:
-                    thmstyle = match.group(1)
                     oldlines.append(lines[i])
                     del lines[i]
                     continue

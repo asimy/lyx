@@ -233,17 +233,6 @@ def set_paragraph_properties(lines, prop_dict):
         "latex",
         "color",
     ]
-    prop_value = {
-        "family": "default",
-        "series": "medium",
-        "shape": "up",
-        "size": "normal",
-        "emph": "off",
-        "bar": "no",
-        "noun": "off",
-        "latex": "no_latex",
-        "color": "none",
-    }
 
     start = 0
     end = 0

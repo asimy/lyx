@@ -175,7 +175,6 @@ def extract_argument(line):
 
     bracere = re.compile(r"(\s*)(.*)")
     n = bracere.match(line)
-    whitespace = n.group(1)
     stuff = n.group(2)
     brace = stuff[:1]
     if brace != "[" and brace != "{":
@@ -571,18 +570,18 @@ def convert_tablines(document):
             for k in range(ncols):
                 m = find_token(document.body, "<cell", m)
                 if mc_info[l * ncols + k] == "0":
-                    r = set_option(document, m, "topline", row_info[l][0])
-                    r = set_option(document, m, "bottomline", row_info[l][1])
-                    r = set_option(document, m, "leftline", col_info[k][0])
-                    r = set_option(document, m, "rightline", col_info[k][1])
+                    set_option(document, m, "topline", row_info[l][0])
+                    set_option(document, m, "bottomline", row_info[l][1])
+                    set_option(document, m, "leftline", col_info[k][0])
+                    set_option(document, m, "rightline", col_info[k][1])
                 elif mc_info[l * ncols + k] == "1":
                     s = k + 1
                     while s < ncols and mc_info[l * ncols + s] == "2":
                         s = s + 1
                     if s < ncols and mc_info[l * ncols + s] != "1":
-                        r = set_option(document, m, "rightline", col_info[k][1])
+                        set_option(document, m, "rightline", col_info[k][1])
                     if k > 0 and mc_info[l * ncols + k - 1] == "0":
-                        r = set_option(document, m, "leftline", col_info[k][0])
+                        set_option(document, m, "leftline", col_info[k][0])
                 m = m + 1
         i = j + 1
 
@@ -623,7 +622,6 @@ def revert_tablines(document):
             m = m + 1
 
         m = i + 1
-        col_info = []
         for k in range(ncols):
             m = find_token(document.body, "<column", m)
             left = "true"
@@ -640,7 +638,6 @@ def revert_tablines(document):
             set_option(document, m, "rightline", right)
             m = m + 1
 
-        row_info = []
         for k in range(nrows):
             m = find_token(document.body, "<row", m)
             top = "true"
@@ -1591,7 +1588,6 @@ def revert_include(document):
             m = r3.match(document.body[nextline])
             if m is not None:
                 options = m.group(1)
-                numlines = 5
                 nextline += 1
         newline = "\\begin_inset Include \\" + cmd + "{" + fn + "}"
         if options:
@@ -2089,7 +2085,6 @@ def revert_nocite(document):
             return
 
         paramLocation = i + 2  # start of the inset's parameters
-        addedLines = 0
         document.body[i : i + 2] = [
             "\\begin_inset ERT",
             "status collapsed",

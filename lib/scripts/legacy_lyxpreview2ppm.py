@@ -548,7 +548,6 @@ def legacy_conversion_step3(latex_file, dpi, output_format, dvips_failed, skipMe
 
     # Files to process
     pdf_file = latex_file_re.sub(".pdf", latex_file)
-    ps_file = latex_file_re.sub(".ps", latex_file)
 
     # The latex file name without extension
     latex_file_root = latex_file_re.sub("", latex_file)

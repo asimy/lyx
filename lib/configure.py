@@ -232,7 +232,6 @@ def checkTeXPaths():
 
         fd, tmpfname = mkstemp(suffix=".ltx")
         if os.name == "nt":
-            encoding = sys.getfilesystemencoding()
             inpname = shortPath(tmpfname).replace("\\", "/")
         else:
             inpname = cmdOutput("cygpath -m " + tmpfname)

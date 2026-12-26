@@ -2513,7 +2513,6 @@ def revert_ModernCV_4(document):
             p = find_token(document.body, "\\begin_layout Social", p)
             if p == -1:
                 return
-            pEnd = find_end_of_layout(document.body, p)
             document.body[p] = document.body[p].replace(
                 "\\begin_layout Social", "\\begin_layout Standard"
             )
@@ -4389,12 +4388,10 @@ def convert_epigraph(document):
             i += 1
             continue
         endlay = j
-        subst = list()
         ert = find_token(document.body, "\\begin_inset ERT", i, j)
         if ert != -1:
             endInset = find_end_of_inset(document.body, ert)
             beginPlain = find_token(document.body, "\\begin_layout Plain Layout", ert)
-            endPlain = find_end_of_layout(document.body, beginPlain)
             ertcont = beginPlain + 2
             if document.body[ertcont] == "}{":
                 # strip off the <
@@ -5439,7 +5436,6 @@ def revert_forced_local_layout(document):
             document.header[i] = "\\begin_local_layout"
             document.header[j] = "\\end_local_layout"
         else:
-            l = find_end_of(document.header, k, "\\begin_local_layout", "\\end_local_layout")
             if j == -1:
                 # this should not happen
                 break

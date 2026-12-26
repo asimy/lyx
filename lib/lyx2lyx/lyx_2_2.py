@@ -777,7 +777,7 @@ def revert_dashes(document):
             value, start, end = get_containing_inset(document.body, i)
         except TypeError:
             # False means no (or malformed) containing inset
-            value, start, end = "no inset", -1, -1
+            value, end = "no inset", -1
         if (
             value.split()[0]
             in [
@@ -2263,7 +2263,7 @@ def revert_tcolorbox_8(document):
             i += 1
             continue
 
-        wasOpt = revert_Argument_to_TeX_brace(document, i, j, 1, 1, False, True, True)
+        revert_Argument_to_TeX_brace(document, i, j, 1, 1, False, True, True)
         j = find_end_of_layout(document.body, i)
         if j == -1:
             document.warning(
@@ -2425,7 +2425,6 @@ def convert_moderncv_phone(document):
         return
     i = 0
     j = 0
-    lineArg = 0
 
     phone_dict = {
         "Mobile": "mobile",
