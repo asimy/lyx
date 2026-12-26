@@ -1889,12 +1889,7 @@ def revert_timeinfo(document):
         elif argv == "short":
             result = tme.strftime(timeformats[lang][1])
         else:
-            fmt = (
-                argv.replace("HH", "%H")
-                .replace("H", "%H")
-                .replace("hh", "%I")
-                .replace("h", "%I")
-            )
+            fmt = re.sub("HH?", "%H", argv).replace("hh", "%I").replace("h", "%I")
             fmt = (
                 fmt.replace("mm", "%M")
                 .replace("m", "%M")
@@ -1909,8 +1904,8 @@ def revert_timeinfo(document):
                 .replace("a", "%p")
             )
             fmt = fmt.replace("'", "")
-            result = dte.strftime(fmt)
-        document.body[i : j + 1] = result
+            result = tme.strftime(fmt)
+        document.body[i : j + 1] = [result]
 
 
 def revert_namenoextinfo(document):
