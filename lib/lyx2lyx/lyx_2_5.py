@@ -69,6 +69,26 @@ def is_color_used(document, color):
     )
 
 
+def add_xcolor_to_preamble(document, x11, svg, dvips, tables=False):
+    "Load xcolor in the preamble, if needed, with the given sets of colors."
+    opts = []
+    if x11:
+        opts.append("x11names")
+    if svg:
+        opts.append("svgnames")
+    if dvips:
+        opts.append("dvipsnames")
+    if tables:
+        opts.append("table")
+    add_to_preamble(
+        document,
+        [
+            "\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}",
+            "\\SetKeys[xcolor]{" + ",".join(opts) + "}",
+        ],
+    )
+
+
 ###############################################################################
 ###
 ### Conversion and reversion routines
@@ -1695,15 +1715,7 @@ def revert_textcolor(document):
             i += 1
 
     if xcolor:
-        opts = []
-        if x11:
-            opts.append("x11names")
-        if svg:
-            opts.append("svgnames")
-        if dvips:
-            opts.append("dvipsnames")
-        options = "\\SetKeys[xcolor]{" + ",".join(opts) + "}"
-        add_to_preamble(document, ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}", options])
+        add_xcolor_to_preamble(document, x11, svg, dvips)
 
 
 def revert_custom_colors(document):
@@ -1931,21 +1943,15 @@ def revert_colorbox(document):
             continue
 
         bothcolors = framecolor + backcolor
-        opts = []
-        if bothcolors.find("X11:") != -1:
-            opts.append("x11names")
-        if bothcolors.find("SVG:") != -1:
-            opts.append("svgnames")
-        if bothcolors.find("DVIPS:") != -1:
-            opts.append("dvipsnames")
-        options = "\\SetKeys[xcolor]{" + ",".join(opts) + "}"
         for color in list(xcolor_names):
             if framecolor == color.lower():
                 framecolor = color.split(":")[1]
             if backcolor == color.lower():
                 backcolor = color.split(":")[1]
 
-        add_to_preamble(document, ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}", options])
+        add_xcolor_to_preamble(
+            document, "X11:" in bothcolors, "SVG:" in bothcolors, "DVIPS:" in bothcolors
+        )
         # insert the closing brace first (keeps indices 'i' and 'einset' valid)
         document.body[einset + 1 : einset + 1] = put_cmd_in_ert("}")
         # now insert the (f)color box command
@@ -2555,17 +2561,7 @@ def revert_colortbl(document):
 
     # To conclude, the preamble stuff
     if xcolor:
-        opts = []
-        if x11:
-            opts.append("x11names")
-        if svg:
-            opts.append("svgnames")
-        if dvips:
-            opts.append("dvipsnames")
-        if tables:
-            opts.append("table")
-        options = "\\SetKeys[xcolor]{" + ",".join(opts) + "}"
-        add_to_preamble(document, ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}", options])
+        add_xcolor_to_preamble(document, x11, svg, dvips, tables)
     if colortbl:
         add_to_preamble(document, ["\\usepackage{colortbl}"])
     if len(preamble) > 0:
