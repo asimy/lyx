@@ -25,6 +25,7 @@
 #
 
 import os, sys, re
+from tempfile import mkstemp
 
 
 def runCommand(cmd):
@@ -74,7 +75,8 @@ else:
     # The generated PostScript commands are extracted from epstopdf, distributed
     # with tetex.
     epsfile = outbase + '.pstex'
-    tmp = mkstemp()
+    fd, tmpfile = mkstemp(dir=os.path.dirname(epsfile) or '.')
+    tmp = os.fdopen(fd, 'wb')
     boundingboxline = re.compile(br'%%BoundingBox:\s+(\d*)\s+(\d*)\s+(\d*)\s+(\d*)')
     for line in open(epsfile, 'rb'):
         if line[:13] == b'%%BoundingBox':
@@ -90,9 +92,7 @@ gsave %d %d translate
         else:
             tmp.write(line)
     tmp.close()
-    # direct move(rename) may fail under windows
-    os.unlink(epsfile)
-    os.rename(epsfile + '.??', epsfile)
+    os.replace(tmpfile, epsfile)
 
     # Convert the ${pstex} EPS file (free of "special" text) to PDF format
     # using gs
