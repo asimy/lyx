@@ -2065,7 +2065,6 @@ def convert_hebrew_parentheses(document):
                 "Quote": ["1"],
                 "Verse": ["1"],
                 "Corollary": ["1"],
-                "Corollary": ["1"],
                 "Definition": ["1"],
                 "Definitions": ["1"],
                 "Example": ["1"],
