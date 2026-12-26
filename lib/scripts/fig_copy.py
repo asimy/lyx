@@ -35,7 +35,7 @@ if from_dir == to_dir:
 
     try:
         shutil.copy(sys.argv[1], sys.argv[2])
-    except:
+    except Exception:
         sys.exit(1)
     sys.exit(0)
 

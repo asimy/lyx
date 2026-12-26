@@ -217,7 +217,7 @@ def createDirectories():
             try:
                 os.mkdir(dir)
                 logger.debug("Create directory %s." % dir)
-            except:
+            except Exception:
                 logger.error("Failed to create directory %s." % dir)
                 sys.exit(1)
 
@@ -1665,7 +1665,7 @@ def checkConverterEntries():
             removeFiles(["mock.eps", "mock.png"])
             rc_entry = r'\converter eps        png        "%s $$i[0] $$o"	""'
             addToRC(rc_entry % cmd)
-        except:
+        except Exception:
             removeFiles(["mock.eps"])
             # needs empty record otherwise default converter will be issued
             addToRC(r'''\converter eps        png        ""	""
@@ -1691,14 +1691,14 @@ def checkConverterEntries():
                 rc_entry = r'\converter png        eps        "%s $$i[0] $$o"	""'
                 addToRC(rc_entry % cmd)
                 have_png2eps = True
-            except:
+            except Exception:
                 removeFiles(["mock.png"])
                 # needs empty record otherwise default converter will be issued
                 addToRC(r'''\converter png        eps        ""	""''')
                 logger.info(
                     "ImageMagick seems to ban conversions to EPS. Disabling direct PNG->EPS."
                 )
-        except:
+        except Exception:
             logger.info("PIL module missing. Cannot check for PNG->EPS converter.")
 
     if not have_png2eps:

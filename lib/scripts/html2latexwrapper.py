@@ -37,7 +37,7 @@ def get_encoding(from_file_name):
                 from_file.close()
                 return m.group(1).lower()
         from_file.close()
-    except:
+    except Exception:
         pass
     return ""
 

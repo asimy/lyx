@@ -50,7 +50,7 @@ if os.name == "nt":
         import win32process
         import win32security
         import winerror
-    except:
+    except Exception:
         sys.stderr.write(
             "Consider installing the PyWin extension modules "
             "if you're irritated by windows appearing briefly.\n"
@@ -376,7 +376,7 @@ def check_latex_log(log_file):
 
                 error_pages.append(int(match.group(1)))
 
-    except:
+    except (Exception, SystemExit):
         warning('check_latex_log: Unable to open "%s"' % log_file)
         warning(repr(sys.exc_info()[0]) + "," + repr(sys.exc_info()[1]))
 

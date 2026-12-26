@@ -608,7 +608,7 @@ def handle_longtable_captions(document, forward):
         numrows = get_option_value(document.body[begin_table], "rows")
         try:
             numrows = int(numrows)
-        except:
+        except Exception:
             document.warning(document.body[begin_table])
             document.warning("Unable to determine rows!")
             begin_table = end_table
@@ -1358,7 +1358,7 @@ def convert_use_amssymb(document):
     useamsmath = 0
     try:
         useamsmath = int(value)
-    except:
+    except Exception:
         document.warning("Invalid \\use_package amsmath: " + value + ". Assuming auto.")
         useamsmath = 1
     j = find_token(document.preamble, "\\usepackage{amssymb}", 0)

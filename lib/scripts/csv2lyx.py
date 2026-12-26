@@ -184,13 +184,13 @@ else:
     try:
         dialect = guesser.sniff(input_file)
         reader = csv.reader(open(infile), dialect=dialect)
-    except:
+    except Exception:
         # older versions (python < 2.5) of csv have problems (bugs)
         # that is why we try harder to get a result, this should work on most cases
         # as it assumes that the separator is a comma (the c in csv :-) )
         try:
             reader = csv.reader(open(infile), dialect=dialect, delimiter=",")
-        except:
+        except Exception:
             reader = csv.reader(open(infile), delimiter=",")
 
 # read input

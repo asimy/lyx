@@ -64,7 +64,7 @@ def read_unicodesymbols():
             ):
                 command = command + "{}"
             spec_chars.append([command, literal_char])
-        except:
+        except Exception:
             continue
         m = r.match(command)
         if m is not None:

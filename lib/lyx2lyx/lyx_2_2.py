@@ -1392,7 +1392,7 @@ def convert_origin(document):
                 relpath = os.path.relpath(absdir, abssys)
                 if relpath.find("..") == 0:
                     relpath = ""
-            except:
+            except Exception:
                 relpath = ""
         if relpath == "":
             origin = document.dir.replace("\\", "/") + "/"

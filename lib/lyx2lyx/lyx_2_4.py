@@ -738,7 +738,7 @@ def revert_paratype(document):
             try:
                 # float() can throw
                 sf_scale = float(val)
-            except:
+            except Exception:
                 document.warning("Invalid font_sf_scale value: " + val)
 
         sfoption = ""
@@ -3209,7 +3209,7 @@ def revert_babelfont(document):
         try:
             # float() can throw
             sf_scale = float(val)
-        except:
+        except Exception:
             document.warning("Invalid font_sf_scale value: " + val)
 
     j = find_token(document.header, "\\font_tt_scale", 0)
@@ -3223,7 +3223,7 @@ def revert_babelfont(document):
         try:
             # float() can throw
             tt_scale = float(val)
-        except:
+        except Exception:
             document.warning("Invalid font_tt_scale value: " + val)
 
     # set preamble stuff
@@ -3663,7 +3663,7 @@ def revert_texfontopts(document):
                     try:
                         # float() can throw
                         sf_scale = float(val)
-                    except:
+                    except Exception:
                         document.warning("Invalid font_sf_scale value: " + val)
                 preamble = "\\usepackage["
                 if osf:
@@ -4814,7 +4814,7 @@ def revert_libertinus_sftt_fonts(document):
                 try:
                     # float() can throw
                     sf_scale = float(val)
-                except:
+                except Exception:
                     document.warning("Invalid font_sf_scale value: " + val)
                 if sf_scale != "100.0":
                     add_to_preamble(
@@ -4842,7 +4842,7 @@ def revert_libertinus_sftt_fonts(document):
                 try:
                     # float() can throw
                     tt_scale = float(val)
-                except:
+                except Exception:
                     document.warning("Invalid font_tt_scale value: " + val)
                 if tt_scale != "100.0":
                     add_to_preamble(

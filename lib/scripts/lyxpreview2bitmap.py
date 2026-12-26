@@ -385,7 +385,7 @@ def main(argv):
         elif opt == "--dpi":
             try:
                 dpi = int(val)
-            except:
+            except Exception:
                 error("Cannot convert %s to an integer value" % val)
         elif opt == "--fg":
             fg_color = val

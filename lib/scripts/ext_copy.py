@@ -93,7 +93,7 @@ def copy_all(from_dir, to_dir, exts):
         shutil.copyfile(from_file, to_file)
         try:
             shutil.copymode(from_file, to_file)
-        except:
+        except Exception:
             pass
     return True
 
@@ -103,7 +103,7 @@ def create_dir(new_dir):
     if not os.path.isdir(new_dir):
         try:
             os.makedirs(new_dir)
-        except:
+        except Exception:
             error("Unable to create %s" % new_dir)
             return False
     return True

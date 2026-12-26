@@ -952,7 +952,7 @@ def revert_plural_refs(document):
             if label:
                 try:
                     (prefix, suffix) = label.split(":", 1)
-                except:
+                except Exception:
                     document.warning(
                         "No `:' separator in formatted reference at line %d!" % (i)
                     )
@@ -1007,7 +1007,7 @@ def revert_noprefix(document):
             continue
         try:
             (prefix, suffix) = label.split(":", 1)
-        except:
+        except Exception:
             document.warning("No `:' separator in formatted reference at line %d!" % (i))
             # we'll leave this as an ordinary labelonly reference
             del_token(document.body, "noprefix", i, j)

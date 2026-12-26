@@ -121,7 +121,7 @@ def usage():
 def main(argv):
     try:
         (options, args) = getopt(sys.argv[1:], "lp")
-    except:
+    except Exception:
         usage()
         abort("Unrecognized option")
 
@@ -169,7 +169,7 @@ def main(argv):
             try:
                 # first see if the routine will accept a list of lines
                 c(lines)
-            except:
+            except Exception:
                 # if not, it wants individual lines
                 for i in range(len(lines)):
                     (update, newline) = c(lines[i])

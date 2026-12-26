@@ -161,7 +161,7 @@ def legacy_extract_metrics_info(log_file):
                 tp_descent = float(match.group(2))
                 tp_ascent = float(match.group(4))
 
-    except:
+    except (Exception, SystemExit):
         # Unable to open the file, but do nothing here because
         # the calling function will act on the value of 'success'.
         warning(f'Warning in legacy_extract_metrics_info! Unable to open "{log_file}"')
@@ -211,7 +211,7 @@ def extract_resolution(log_file, dpi):
                     found_magnification = 1
                     continue
 
-    except:
+    except (Exception, SystemExit):
         warning('Warning in extract_resolution! Unable to open "%s"' % log_file)
         warning(repr(sys.exc_info()[0]) + "," + repr(sys.exc_info()[1]))
 
@@ -232,7 +232,7 @@ def legacy_latex_file(latex_file, fg_color, bg_color):
     success = 0
     try:
         f = open(latex_file, "rb")
-    except:
+    except Exception:
         # Unable to open the file, but do nothing here because
         # the calling function will act on the value of 'success'.
         warning('Warning in legacy_latex_file! Unable to open "%s"' % latex_file)

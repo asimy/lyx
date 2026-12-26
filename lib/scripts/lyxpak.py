@@ -295,7 +295,7 @@ def main(args):
             (options, argv) = getopt(args[1:], b"htzl:o:")
         else:
             (options, argv) = getopt(args[1:], "htzl:o:")
-    except:
+    except Exception:
         error(usage(ourprog))
 
     # we expect the filename to be left
@@ -394,7 +394,7 @@ def main(args):
             for file in incfiles:
                 tar.add(file)
             tar.close()
-    except:
+    except Exception:
         error('Failed to create LyX archive "%s"' % ar_name)
 
     print('LyX archive "%s" created successfully.' % ar_name)

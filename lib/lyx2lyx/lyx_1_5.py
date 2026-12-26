@@ -356,7 +356,7 @@ def convert_multiencoding(document, forward):
                         # file to fake unicode with the encoding that will later
                         # be used when writing to the file.
                         document.body[i] = orig.decode(document.encoding)
-                    except:
+                    except Exception:
                         mod_line = revert_unicode_line(
                             document, i, insets, spec_chars, encoding=encoding_stack[-1]
                         )
@@ -403,7 +403,7 @@ def read_unicodesymbols():
                 # flag1 and flag2 are preamble and other flags
                 [ucs4, command, flag1, flag2] = line.split(None, 3)
                 spec_chars[chr(eval(ucs4))] = [command, flag1, flag2]
-            except:
+            except Exception:
                 pass
     fp.close()
     return spec_chars
@@ -473,7 +473,7 @@ def revert_unicode_line(
             _ = character.encode(encoding or document.encoding)
             mod_line += character
             last_char = character
-        except:
+        except Exception:
             # Try to replace with ERT/math inset
             if character in spec_chars:
                 command = spec_chars[character][0]  # the command to replace unicode
@@ -550,7 +550,7 @@ def revert_unicode(document):
             # If all goes well the line is written here
             _ = line.encode(document.encoding)
             i += 1
-        except:
+        except Exception:
             # Error, some character(s) in the line need to be replaced
             mod_line = revert_unicode_line(document, i, insets, spec_chars)
             document.body[i : i + 1] = mod_line.split("\n")

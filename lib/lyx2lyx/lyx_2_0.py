@@ -292,7 +292,7 @@ def revert_xetex(document):
         try:
             # float() can throw
             sf_scale = float(val)
-        except:
+        except Exception:
             document.warning("Invalid font_sf_scale value: " + val)
         document.header[i] = "\\font_sf_scale 100"
 
@@ -304,7 +304,7 @@ def revert_xetex(document):
         try:
             # float() can throw
             tt_scale = float(val)
-        except:
+        except Exception:
             document.warning("Invalid font_tt_scale value: " + val)
         document.header[i] = "\\font_tt_scale 100"
 
@@ -1082,7 +1082,7 @@ def revert_multirow(document):
         try:
             numrows = int(numrows)
             numcols = int(numcols)
-        except:
+        except Exception:
             document.warning("Unable to determine rows and columns!")
             begin_table = end_table
             continue
@@ -1423,7 +1423,7 @@ def revert_lyx_version(document):
         import lyx2lyx_version
 
         version = lyx2lyx_version.version
-    except:
+    except Exception:
         pass
 
     i = 0
@@ -1968,7 +1968,7 @@ def revert_mathdots(document):
         del document.header[mathdots]
         try:
             usedots = int(val)
-        except:
+        except Exception:
             document.warning("Invalid \\use_mathdots value: " + val + ". Assuming auto.")
             # probably usedots has not been changed, but be safe.
             usedots = 1
@@ -2152,7 +2152,7 @@ def convert_bibtex_clearpage(document):
         val = get_value(document.header, "\\papersides", i)
         try:
             sides = int(val)
-        except:
+        except Exception:
             pass
         if sides != 1 and sides != 2:
             document.warning("Invalid papersides value: " + val)
@@ -2225,7 +2225,7 @@ def revert_bibtex_clearpage(document):
         val = get_value(document.header, "\\papersides", i)
         try:
             sides = int(val)
-        except:
+        except Exception:
             pass
         if sides != 1 and sides != 2:
             document.warning("Invalid papersides value: " + val)
@@ -2476,7 +2476,7 @@ def revert_multirowOffset(document):
         try:
             numrows = int(numrows)
             numcols = int(numcols)
-        except:
+        except Exception:
             document.warning("Unable to determine rows and columns!")
             begin_table = end_table
             continue
