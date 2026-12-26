@@ -1698,7 +1698,7 @@ def revert_dateinfo(document):
         #            dte = date.fromtimestamp(os.path.getmtime(document.dir))
         result = ""
         if argv == "ISO":
-            result = dte.isodate()
+            result = dte.isoformat()
         elif argv == "long":
             result = dte.strftime(dateformats[lang][0])
         elif argv == "short":
