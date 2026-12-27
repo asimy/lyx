@@ -1594,41 +1594,51 @@ def revert_utf8plain(document):
     document.inputencoding = get_value(document.header, "\\inputencoding", 0)
 
 
-def revert_beamer_alert(document):
-    "Revert beamer's \\alert inset back to ERT."
+def revert_beamer_charstyle(document, name, command):
+    "Revert the beamer inset `name' to the LaTeX command `command' in ERT."
+
+    def ert(lines):
+        return [
+            "\\begin_inset ERT",
+            "status collapsed",
+            "",
+            "\\begin_layout %s" % document.default_layout,
+            *lines,
+            "\\end_layout",
+            "",
+            "\\end_inset",
+            "",
+        ]
+
     i = 0
     while True:
-        i = find_token(document.body, "\\begin_inset CharStyle Alert", i)
+        i = find_token(document.body, "\\begin_inset CharStyle %s" % name, i)
         if i == -1:
             return
-        document.body[i] = "\\begin_inset ERT"
-        i = i + 1
-        while True:
-            if document.body[i][:13] == "\\begin_layout":
-                # Insert the \alert command
-                document.body[i + 1] = "\\alert{" + document.body[i + 1] + "}"
-                break
-            i = i + 1
+        j = find_end_of_inset(document.body, i)
+        if j == -1:
+            document.warning(f"Malformed LyX document: Could not find end of {name} inset.")
+            i += 1
+            continue
+        first = find_token(document.body, "\\begin_layout", i, j)
+        last = find_token_backwards(document.body, "\\end_layout", j)
+        if first == -1 or last < first:
+            document.warning(f"Malformed LyX document: Missing layout in {name} inset.")
+            i += 1
+            continue
+        document.body[last : j + 1] = ert(["}"])
+        document.body[i : first + 1] = ert(["", "", "\\backslash", command + "{"])
+        i += 1
 
-        i = i + 1
+
+def revert_beamer_alert(document):
+    "Revert beamer's \\alert inset back to ERT."
+    revert_beamer_charstyle(document, "Alert", "alert")
 
 
 def revert_beamer_structure(document):
     "Revert beamer's \\structure inset back to ERT."
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset CharStyle Structure", i)
-        if i == -1:
-            return
-        document.body[i] = "\\begin_inset ERT"
-        i = i + 1
-        while True:
-            if document.body[i][:13] == "\\begin_layout":
-                document.body[i + 1] = "\\structure{" + document.body[i + 1] + "}"
-                break
-            i = i + 1
-
-        i = i + 1
+    revert_beamer_charstyle(document, "Structure", "structure")
 
 
 def convert_changes(document):
