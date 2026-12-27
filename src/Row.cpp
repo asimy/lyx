@@ -148,9 +148,9 @@ pos_type Row::Element::x2pos(int &x) const
 	int bestx = 1 << 30;
 	if (!(row_flags & NoCursorBefore)) {
 		p = pos;
-		bestx = isRTL() ? full_width() : 0;
+		bestx = isRTL() ? static_cast<int>(full_width()) : 0;
 	}
-	int const afterx = isRTL() ? 0 : full_width();
+	int const afterx = isRTL() ? 0 : static_cast<int>(full_width());
 	if (!(row_flags & (NoCursorAfter | NoEndBoundary))
 	      && abs(x - afterx) < abs(x - bestx)) {
 		p = endpos;
@@ -449,7 +449,7 @@ void Row::setXRecursive(int x) const
 	for (auto const & e : elements_) {
 		if (e.type == INSETROW)
 			e.irow->setXRecursive(x);
-		x += e.full_width();
+		x += static_cast<int>(e.full_width());
 	}
 }
 
