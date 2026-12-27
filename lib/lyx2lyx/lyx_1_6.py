@@ -1737,11 +1737,21 @@ def revert_pagebreak(document):
         i = find_token(document.body, "\\pagebreak", i)
         if i == -1:
             return
-        document.body[i] = (
-            "\\begin_inset ERT\nstatus collapsed\n\n"
-            "\\begin_layout Standard\n\n\n\\backslash\n"
-            "pagebreak{}\n\\end_layout\n\n\\end_inset\n\n"
-        )
+        document.body[i : i + 1] = [
+            "\\begin_inset ERT",
+            "status collapsed",
+            "",
+            "\\begin_layout Standard",
+            "",
+            "",
+            "\\backslash",
+            "pagebreak{}",
+            "\\end_layout",
+            "",
+            "\\end_inset",
+            "",
+            "",
+        ]
         i = i + 1
 
 
@@ -1752,11 +1762,21 @@ def revert_linebreak(document):
         i = find_token(document.body, "\\linebreak", i)
         if i == -1:
             return
-        document.body[i] = (
-            "\\begin_inset ERT\nstatus collapsed\n\n"
-            "\\begin_layout Standard\n\n\n\\backslash\n"
-            "linebreak{}\n\\end_layout\n\n\\end_inset\n\n"
-        )
+        document.body[i : i + 1] = [
+            "\\begin_inset ERT",
+            "status collapsed",
+            "",
+            "\\begin_layout Standard",
+            "",
+            "",
+            "\\backslash",
+            "linebreak{}",
+            "\\end_layout",
+            "",
+            "\\end_inset",
+            "",
+            "",
+        ]
         i = i + 1
 
 
