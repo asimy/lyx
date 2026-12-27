@@ -571,11 +571,10 @@ def revert_nomencl(document):
         prefix = []
         if arg != -1:
             endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(
-                document.body, "\\begin_layout Plain Layout", arg, endarg
-            )
+            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
             if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find optarg plain Layout")
+                document.warning("Malformed LyX document: Can't find optarg layout")
+                i += 1
                 continue
             argendPlain = find_end_of_inset(document.body, argbeginPlain)
             prefix = document.body[argbeginPlain + 1 : argendPlain - 2]
@@ -593,11 +592,10 @@ def revert_nomencl(document):
         description = []
         if arg != -1:
             endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(
-                document.body, "\\begin_layout Plain Layout", arg, endarg
-            )
+            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
             if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find arg 1 plain Layout")
+                document.warning("Malformed LyX document: Can't find arg 1 layout")
+                i += 1
                 continue
             argendPlain = find_end_of_inset(document.body, argbeginPlain)
             description = document.body[argbeginPlain + 1 : argendPlain - 2]
@@ -776,11 +774,10 @@ def revert_nomentbl(document):
         prefix = []
         if arg != -1:
             endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(
-                document.body, "\\begin_layout Plain Layout", arg, endarg
-            )
+            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
             if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find optarg plain Layout")
+                document.warning("Malformed LyX document: Can't find optarg layout")
+                i += 1
                 continue
             argendPlain = find_end_of_inset(document.body, argbeginPlain)
             prefix = document.body[argbeginPlain + 1 : argendPlain - 2]
@@ -799,11 +796,10 @@ def revert_nomentbl(document):
         description = []
         if arg != -1:
             endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(
-                document.body, "\\begin_layout Plain Layout", arg, endarg
-            )
+            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
             if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find arg post:1 plain Layout")
+                document.warning("Malformed LyX document: Can't find arg post:1 layout")
+                i += 1
                 continue
             argendPlain = find_end_of_inset(document.body, argbeginPlain)
             description = document.body[argbeginPlain + 1 : argendPlain - 2]
@@ -822,11 +818,10 @@ def revert_nomentbl(document):
         unit = []
         if arg != -1:
             endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(
-                document.body, "\\begin_layout Plain Layout", arg, endarg
-            )
+            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
             if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find arg post:2 plain Layout")
+                document.warning("Malformed LyX document: Can't find arg post:2 layout")
+                i += 1
                 continue
             argendPlain = find_end_of_inset(document.body, argbeginPlain)
             unit = document.body[argbeginPlain + 1 : argendPlain - 2]
@@ -845,11 +840,10 @@ def revert_nomentbl(document):
         note = []
         if arg != -1:
             endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(
-                document.body, "\\begin_layout Plain Layout", arg, endarg
-            )
+            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
             if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find arg post:3 plain Layout")
+                document.warning("Malformed LyX document: Can't find arg post:3 layout")
+                i += 1
                 continue
             argendPlain = find_end_of_inset(document.body, argbeginPlain)
             note = document.body[argbeginPlain + 1 : argendPlain - 2]
