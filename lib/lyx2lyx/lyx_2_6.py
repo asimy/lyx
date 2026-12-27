@@ -1949,6 +1949,16 @@ def revert_parfillskip(document):
         add_to_preamble(document, preamble)
 
 
+def default_layout(document, i):
+    """Return the default layout at line i: "Plain Layout" in insets, else "Standard".
+
+    Branches are the only insets with text that use "Standard"."""
+    inset = get_containing_inset(document.body, i)
+    if inset and not inset[0].startswith("Branch"):
+        return "Plain Layout"
+    return "Standard"
+
+
 def revert_matters(document):
     """Revert \\frontmatter, \\mainmatter and \\backmatter to ERT"""
 
@@ -1972,6 +1982,7 @@ def revert_matters(document):
         beglay = lay[1]
         del document.body[i]
         ert = put_cmd_in_ert(["\\" + matter], as_paragraph=True)
+        ert[0] = "\\begin_layout %s" % default_layout(document, beglay)
         document.body[beglay : beglay] = ert
         i = beglay + len(ert)
 
@@ -1991,12 +2002,10 @@ def convert_svmatters(document):
             i = find_token(document.body, "\\begin_layout %s" % matter, i)
             if i == -1:
                 break
-            if matter == "Front Matter":
-                document.body[i : i + 1] = ["\\begin_layout Standard", "\\start_of_matter frontmatter"]
-            elif matter == "Main Matter":
-                document.body[i : i + 1] = ["\\begin_layout Standard", "\\start_of_matter mainmatter"]
-            elif matter == "Back Matter":
-                document.body[i : i + 1] = ["\\begin_layout Standard", "\\start_of_matter backmatter"]
+            document.body[i : i + 1] = [
+                "\\begin_layout %s" % default_layout(document, i),
+                "\\start_of_matter %s" % matter.lower().replace(" ", ""),
+            ]
 
 
 def revert_mathjax(document):
