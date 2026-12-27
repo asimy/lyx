@@ -1165,6 +1165,22 @@ def revert_lang_local(document):
         i += 1
 
 
+def revert_cas_keyword_separator(document):
+    "Revert SpecialChar sep of the Elsevier CAS classes to ERT"
+
+    if document.textclass not in ["cas-dc", "cas-sc"]:
+        return
+
+    i = 0
+    while True:
+        i = find_substring(document.body, "\\SpecialChar sep", i)
+        if i == -1:
+            return
+        document.body[i] = document.body[i].replace("\\SpecialChar sep", "")
+        document.body[i + 1 : i + 1] = put_cmd_in_ert("\\sep")
+        i += 1
+
+
 def revert_lp_polyglossia(document):
     """Revert language package polyglossia to auto"""
     i = find_token(document.header, "\\language_package polyglossia", 0)
@@ -2147,7 +2163,7 @@ revert = [
     [652, [revert_specialfonts]],
     [651, [revert_numeric]],
     [650, [revert_lang_local]],
-    [649, [revert_lp_polyglossia]],
+    [649, [revert_cas_keyword_separator, revert_lp_polyglossia]],
     [648, [revert_shorthands2]],
     [647, [revert_hyphen_shorthands]],
     [646, [revert_textbreaks]],
