@@ -872,7 +872,13 @@ def revert_printnomenclature(document):
         if i == -1:
             break
         use_nomencl = 1
-        j = find_end_of_inset(document.body, i + 1)
+        j = find_end_of_inset(document.body, i)
+        if j == -1:
+            document.warning(
+                "Malformed LyX document: Could not find end of printnomenclature inset."
+            )
+            i += 1
+            continue
         preview_line = ""
         labelwidth = ""
         for k in range(i + 1, j):
