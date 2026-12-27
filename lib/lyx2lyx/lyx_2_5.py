@@ -266,8 +266,8 @@ def convert_biblatex_chicago(document):
 
     i = find_token(document.header, "\\biblio_options", 0)
     bibopts = ""
-    if i == -1:
-        val = get_value(document.header, "\\biblio_options", i)
+    if i != -1:
+        bibopts = get_value(document.header, "\\biblio_options", i)
 
     cetype = "authoryear"
     if bibopts.find("authordate") == -1:
