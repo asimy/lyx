@@ -336,7 +336,7 @@ def convert_fonts(document, fm, osfoption="osf"):
         if i == -1:
             return
         mo = rpkg.search(document.preamble[i])
-        if mo == None or mo.group(2) == None:
+        if mo == None or not mo.group(2):
             options = []
         else:
             options = mo.group(2).replace(" ", "").split(",")
@@ -422,7 +422,10 @@ def convert_fonts(document, fm, osfoption="osf"):
         if haveFontOpts and fontinfo.fonttype != "math":
             fotag = "\\font_" + fontinfo.fonttype + "_opts"
             fo = find_token(document.header, fotag)
-            if fo != -1:
+            if not options:
+                if fo != -1:
+                    del document.header[fo]
+            elif fo != -1:
                 document.header[fo] = fotag + ' "' + ",".join(options) + '"'
             else:
                 # Sensible place to insert tag
