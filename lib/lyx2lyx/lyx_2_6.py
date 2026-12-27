@@ -1211,7 +1211,7 @@ def convert_use_alignedoverset(document):
         ) or del_complete_lines(document.preamble, cand):
             found = True
             break
-    document.header.insert(i + 1, "\\use_package " + pkg + " " + ("2" if found else "0"))
+    document.header.insert(i, "\\use_package " + pkg + " " + ("2" if found else "0"))
 
 
 alignedoverset_align_envs = {
@@ -1874,6 +1874,22 @@ def revert_mintedlangs(document):
         document.body[k] = "lstparams \"%s\"" % ",".join(lps_res)
 
 
+def convert_index_colors(document):
+    """Add the alpha value to the colors of the indices"""
+    i = 0
+    while True:
+        i = find_token(document.header, "\\index ", i)
+        if i == -1:
+            return
+        j = find_token(document.header, "\\end_index", i)
+        k = find_token(document.header, "\\color #", i, j)
+        if k != -1:
+            color = get_value(document.header, "\\color", k)
+            if len(color) == 7:
+                document.header[k] = "\\color #ff" + color[1:]
+        i += 1
+
+
 def revert_hex32colors(document):
     """Revert 32bit ARGB hex colors to 16bit RGB"""
     i = 0
@@ -1915,6 +1931,15 @@ def revert_hex32colors(document):
             else:
                 hex16colors.append(col)
         document.body[i] = "\\color %s" % ' '.join(hex16colors)
+
+
+def convert_parfillskip(document):
+    """Add the default value of the new parameter \\parfillskip"""
+    i = find_re(document.header, re.compile(r"\\(paragraph_indentation|defskip) "))
+    if i == -1:
+        document.warning("Malformed LyX document! Missing paragraph separation.")
+        return
+    document.header.insert(i + 1, '\\parfillskip "default" ""')
 
 
 def revert_parfillskip(document):
@@ -2150,8 +2175,8 @@ convert = [
     [652, [convert_removed_numeric]],
     [653, []],
     [654, []],
-    [655, []],
-    [656, []],
+    [655, [convert_index_colors]],
+    [656, [convert_parfillskip]],
     [657, [convert_svmatters]],
     [658, [convert_use_alignedoverset, convert_alignedoverset_body]],
     [659, []],
