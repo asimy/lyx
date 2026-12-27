@@ -2457,20 +2457,27 @@ def revert_ModernCV_2(document):
     "Reverts the Flex:Column inset of modernCV to TeX-code"
     if document.textclass == "moderncv":
         flex = 0
-        flexEnd = -1
         while True:
             flex = find_token(document.body, "\\begin_inset Flex Column", flex)
             if flex == -1:
-                return flexEnd
+                return
             flexEnd = find_end_of_inset(document.body, flex)
             wasOpt = revert_Argument_to_TeX_brace(document, flex, flexEnd, 1, 1, False, True)
-            revert_Argument_to_TeX_brace(document, flex, 0, 2, 2, False, False)
             flexEnd = find_end_of_inset(document.body, flex)
+            revert_Argument_to_TeX_brace(document, flex, flexEnd, 2, 2, False, False)
+            flexEnd = find_end_of_inset(document.body, flex)
+            beginPlain = find_token(document.body, "\\begin_layout", flex, flexEnd)
+            # A column can have several paragraphs
+            endPlain = find_token_backwards(document.body, "\\end_layout", flexEnd)
+            if beginPlain == -1 or endPlain < beginPlain:
+                document.warning("Malformed LyX document: Missing layout in Column inset.")
+                flex += 1
+                continue
+            document.body[endPlain : flexEnd + 1] = put_cmd_in_ert("}")
             if wasOpt == True:
-                document.body[flex + 0 : flex + 4] = put_cmd_in_ert("\\cvcolumn")
+                document.body[flex : beginPlain + 1] = put_cmd_in_ert("\\cvcolumn")
             else:
-                document.body[flex + 0 : flex + 4] = put_cmd_in_ert("\\cvcolumn{")
-            document.body[flexEnd + 4 : flexEnd + 7] = put_cmd_in_ert("}")
+                document.body[flex : beginPlain + 1] = put_cmd_in_ert("\\cvcolumn{")
             flex += 1
 
 
@@ -2480,22 +2487,20 @@ def revert_ModernCV_3(document):
         # revert the layouts
         revert_ModernCV(document)
         p = 0
-        # get the position of the end of the last column inset
-        LastFlexEnd = revert_ModernCV_2(document)
         while True:
             p = find_token(document.body, "\\begin_layout Columns", p)
             if p == -1:
-                return
+                break
             pEnd = find_end_of_layout(document.body, p)
             document.body[p] = document.body[p].replace(
                 "\\begin_layout Columns", "\\begin_layout Standard"
             )
-            if LastFlexEnd != -1:
+            if pEnd != -1:
+                document.body[pEnd:pEnd] = put_cmd_in_ert("\\end{cvcolumns}")
                 document.body[p + 1 : p + 1] = put_cmd_in_ert("\\begin{cvcolumns}")
-                document.body[LastFlexEnd + 24 : LastFlexEnd + 24] = put_cmd_in_ert(
-                    "\\end{cvcolumns}"
-                )
             p += 1
+        # The columns come last, because their paragraphs split the outer one
+        revert_ModernCV_2(document)
 
 
 def revert_ModernCV_4(document):
