@@ -1,5 +1,5 @@
-#LyX 2.5 created this file. For more info see https://www.lyx.org/
-\lyxformat 643
+#LyX 2.6 created this file. For more info see https://www.lyx.org/
+\lyxformat 661
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -41,6 +41,43 @@
 logicalmkup
 \end_modules
 \maintain_unincluded_children no
+\begin_local_layout
+### Inserted by lyx2lyx (legacy LyX-Code) ###
+Style LyX-Code
+	Category              MainText
+	Margin                Static
+	LatexType             Environment
+	LatexName             lyxcode
+	NextNoIndent          1
+	LeftMargin            MMM
+	RightMargin           MMM
+	TopSep                0.5
+	BottomSep             0.5
+	Align                 Left
+	AlignPossible         Block, Left, Right, Center
+	LabelType             No_Label
+	FreeSpacing           1
+	Preamble
+		\newenvironment{lyxcode}
+			{\par\begin{list}{}{
+				\setlength{\rightmargin}{\leftmargin}
+				\setlength{\listparindent}{0pt}% needed for AMS classes
+				\raggedright
+				\setlength{\itemsep}{0pt}
+				\setlength{\parsep}{0pt}
+				\normalfont\ttfamily}%
+			 \item[]}
+			{\end{list}}
+	EndPreamble
+	Font
+	  Family              Typewriter
+	EndFont
+	DocBookTag            programlisting
+	DocBookTagType        paragraph
+	DocBookAttr           language='lyx'
+End
+### End of insertion by lyx2lyx (legacy LyX-Code) ###
+\end_local_layout
 \language french
 \language_package auto
 \inputencoding utf8
@@ -85,6 +122,7 @@ logicalmkup
 \pdf_quoted_options "linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue,pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
 \papersize default
 \use_geometry false
+\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -123,7 +161,7 @@ logicalmkup
 \end_branch
 \index Index
 \shortcut idx
-\color #008000
+\color #ff008000
 \end_index
 \spellchecker_ignore french calsse
 \spellchecker_ignore french réusltat
@@ -131,6 +169,7 @@ logicalmkup
 \tocdepth 3
 \paragraph_separation indent
 \paragraph_indentation default
+\parfillskip "default" ""
 \is_math_indent 1
 \math_indentation default
 \math_numbering_side default
@@ -3590,7 +3629,7 @@ distribution
  (ce qui serait mieux pour que d'autres puisent en profiter),
  il faut effectuer quelques changements dans \SpecialChar LyX
 :
- envoyez donc une courrier à la liste de messagerie des développeurs pour ce faire.
+ envoyez donc un courrier à la liste de messagerie des développeurs pour ce faire.
 \end_layout
 
 \begin_layout Subsubsection
