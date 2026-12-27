@@ -1811,6 +1811,9 @@ def revert_CJK(document):
         "UTF8",
         "EUC-TW",
         "EUC-JP",
+        "EUC-JP-pLaTeX",
+        "JIS-pLaTeX",
+        "SJIS-pLaTeX",
     ]
     i = find_token(document.header, "\\inputencoding", 0)
     if i == -1:
