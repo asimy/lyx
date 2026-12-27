@@ -940,6 +940,15 @@ def convert_removed_numeric(document):
         if i == -1:
             break
         del document.body[i]
+        # The text before and after the switch is one piece now.
+        if (
+            0 < i < len(document.body)
+            and document.body[i - 1]
+            and document.body[i]
+            and document.body[i - 1][0] not in "\\<"
+            and document.body[i][0] not in "\\<"
+        ):
+            document.body[i - 1 : i + 1] = [document.body[i - 1] + document.body[i]]
 
 
 # RTL languages (lib/languages, "RTL true").
