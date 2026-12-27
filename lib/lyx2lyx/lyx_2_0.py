@@ -2084,9 +2084,9 @@ def revert_rule(document):
         height = get_quoted_value(document.body, "height", i, j, "1pt")
         height = latex_length(height)[1]
         # output the \rule command
-        subst = "\\rule[" + offset + "]{" + width + "}{" + height + "}"
+        subst = "\\rule" + offset + "{" + width + "}{" + height + "}"
         document.body[i : j + 1] = put_cmd_in_ert(subst)
-        i += len(subst) - (j - i)
+        i += 1
 
 
 def revert_diagram(document):
