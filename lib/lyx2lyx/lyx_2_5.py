@@ -1979,7 +1979,7 @@ def revert_colortbl(document):
     bordercolor_tex = "black"
     i = find_token(document.header, "\\table_border_color", 0)
     if i == -1:
-        gbordercol == "default"
+        gbordercol = "default"
     else:
         gbordercol = get_value(document.header, "\\table_border_color", i)
         del document.header[i]
@@ -2017,7 +2017,7 @@ def revert_colortbl(document):
     goddrowcolor_tex = ""
     i = find_token(document.header, "\\table_odd_row_color", 0)
     if i == -1:
-        goddrowcol == "default"
+        goddrowcol = "default"
     else:
         goddrowcol = get_value(document.header, "\\table_odd_row_color", i)
         del document.header[i]
@@ -2054,7 +2054,7 @@ def revert_colortbl(document):
     gevenrowcolor_tex = ""
     i = find_token(document.header, "\\table_even_row_color", 0)
     if i == -1:
-        gevenrowcol == "default"
+        gevenrowcol = "default"
     else:
         gevenrowcol = get_value(document.header, "\\table_even_row_color", i)
         del document.header[i]
@@ -2090,7 +2090,7 @@ def revert_colortbl(document):
 
     i = find_token(document.header, "\\table_alt_row_colors_start", 0)
     if i == -1:
-        galtrowstart == "1"
+        galtrowstart = "1"
     else:
         galtrowstart = get_value(document.header, "\\table_alt_row_colors_start", i)
         del document.header[i]
