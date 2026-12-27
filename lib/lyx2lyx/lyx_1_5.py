@@ -1930,14 +1930,16 @@ def revert_listings_inset(document):
         # caption?
         caption = ""
         label = ""
-        cap = find_token(document.body, "\\begin_inset Caption", i)
+        cap = find_token(document.body, "\\begin_inset Caption", i, j)
         if cap != -1:
             cap_end = find_end_of_inset(document.body, cap + 1)
             if cap_end == -1:
                 # this should not happen
                 break
             # label?
-            lbl = find_token(document.body, "\\begin_inset LatexCommand label", cap + 1)
+            lbl = find_token(
+                document.body, "\\begin_inset LatexCommand label", cap + 1, cap_end
+            )
             if lbl != -1:
                 lbl_end = find_end_of_inset(document.body, lbl + 1)
                 if lbl_end == -1:
@@ -2003,8 +2005,9 @@ def revert_listings_inset(document):
                     r"begin{lstlisting}%s" % params,
                     r"\end_layout",
                     "",
-                    r"\begin_layout %s" % document.default_layout,
                 ]
+                # The rest of the caption's paragraph lost its start
+                + ([r"\begin_layout %s" % document.default_layout] if cap != -1 else [])
                 + document.body[k : j - 1]
                 + [
                     "",
