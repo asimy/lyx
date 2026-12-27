@@ -1,5 +1,7 @@
 """Script used to generate unicode_alphanum_variants."""
 
+from __future__ import annotations
+
 import unicodedata
 
 # If True, prints the actual characters to the terminal (which thus requires
