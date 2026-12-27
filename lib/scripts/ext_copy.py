@@ -34,75 +34,76 @@ def usage(prog_name):
 def main(argv):
     progname = argv[0]
 
-    exts = [] #list of extensions for which we're checking
+    exts = []  # list of extensions for which we're checking
     use_doc_dir = False
-    targext = "LyXconv" #extension for target directory
+    targext = "LyXconv"  # extension for target directory
     opts, args = getopt.getopt(sys.argv[1:], "de:t:")
     for o, v in opts:
-      if o == "-e":
-        exts = v.split(',')
-      if o == "-t":
-        targext = v
-      if o == "-d":
-        use_doc_dir = True
+        if o == "-e":
+            exts = v.split(",")
+        if o == "-t":
+            targext = v
+        if o == "-d":
+            use_doc_dir = True
 
     # input directory
     if len(args) != 2:
-      error(usage(progname))
+        error(usage(progname))
     abs_from_file = args[0]
     if not os.path.isabs(abs_from_file):
-      error(f"{abs_from_file} is not an absolute file name.\n{usage(progname)}")
+        error(f"{abs_from_file} is not an absolute file name.\n{usage(progname)}")
     from_dir = os.path.dirname(abs_from_file)
 
     # output directory
     if use_doc_dir:
-      to_dir = os.path.dirname(args[1])
+        to_dir = os.path.dirname(args[1])
     else:
-      to_dir = args[1]
-      if targext != '.':
-        to_dir += "." + targext
-      if not os.path.isabs(to_dir):
-        error(f"{to_dir} is not an absolute file name.\n{usage(progname)}")
+        to_dir = args[1]
+        if targext != ".":
+            to_dir += "." + targext
+        if not os.path.isabs(to_dir):
+            error(f"{to_dir} is not an absolute file name.\n{usage(progname)}")
 
     if not copy_all(from_dir, to_dir, exts):
-      # some kind of failure
-      return 1
+        # some kind of failure
+        return 1
     return 0
 
 
 def copy_all(from_dir, to_dir, exts):
     "Copy all matching files in from_dir to to_dir"
     for file in os.listdir(from_dir):
-      if os.path.isdir(os.path.join(from_dir, file)):
-        copy_all(os.path.join(from_dir, file), os.path.join(to_dir, file), exts)
-        continue
-      junk, ext = os.path.splitext(os.path.basename(file))
-      ext = ext.lower()[1:] #strip the leading dot
-      # only create a directory and copy files when either
-      # exts is empty or when ext is in the exts list
-      if (exts) and (ext not in exts):
-        continue
-      if not create_dir(to_dir):
-        return False
-      from_file = os.path.join(from_dir, file)
-      to_file  = os.path.join(to_dir, file)
-      shutil.copyfile(from_file, to_file)
-      try:
-        shutil.copymode(from_file, to_file)
-      except:
-        pass
+        if os.path.isdir(os.path.join(from_dir, file)):
+            copy_all(os.path.join(from_dir, file), os.path.join(to_dir, file), exts)
+            continue
+        junk, ext = os.path.splitext(os.path.basename(file))
+        ext = ext.lower()[1:]  # strip the leading dot
+        # only create a directory and copy files when either
+        # exts is empty or when ext is in the exts list
+        if (exts) and (ext not in exts):
+            continue
+        if not create_dir(to_dir):
+            return False
+        from_file = os.path.join(from_dir, file)
+        to_file = os.path.join(to_dir, file)
+        shutil.copyfile(from_file, to_file)
+        try:
+            shutil.copymode(from_file, to_file)
+        except:
+            pass
     return True
 
 
 def create_dir(new_dir):
     "Try to create the output directory if it doesn't exist"
     if not os.path.isdir(new_dir):
-      try:
-        os.makedirs(new_dir)
-      except:
-        error("Unable to create %s" % new_dir)
-        return False
+        try:
+            os.makedirs(new_dir)
+        except:
+            error("Unable to create %s" % new_dir)
+            return False
     return True
+
 
 if __name__ == "__main__":
     main(sys.argv)

@@ -21,7 +21,7 @@ import subprocess
 # this case we revert to simply calling "python" from the path.
 PYTHON_BIN = sys.executable if sys.executable else "python"
 
-running_on_windows = (os.name == 'nt')
+running_on_windows = os.name == "nt"
 
 if running_on_windows:
     from shutil import copyfile
@@ -32,20 +32,24 @@ else:
 
 # Pre-compiled regular expressions.
 re_lyxfile = re.compile(r"\.lyx$")
-re_input = re.compile(b'^(.*)\\\\(input|include){(\\s*)(.+)(\\s*)}.*$')
-re_ertinput = re.compile(b'^(input|include)({)(\\s*)(.+)(\\s*)}.*$')
-re_package = re.compile(b'^(.*)\\\\(usepackage){(\\s*)(.+)(\\s*)}.*$')
-re_class = re.compile(b'^(\\\\)(textclass)(\\s+)(.+)\\s*$')
-re_latexclass = re.compile(b'^(.*)\\\\(DeclareLaTeXClass)\\[(\\s*)(.+)(\\s*)\\].*$')
-re_norecur = re.compile(b'^(.*)\\\\(verbatiminput|lstinputlisting|includegraphics\\[*.*\\]*){(\\s*)(.+)(\\s*)}.*$')
-re_ertnorecur = re.compile(b'^(verbatiminput|lstinputlisting|includegraphics\\[*.*\\]*)({)(\\s*)(.+)(\\s*)}.*$')
-re_filename = re.compile(b'^(\\s*)(filename)(\\s+)(.+)\\s*$')
-re_options = re.compile(b'^(\\s*)options(\\s+)(.+)\\s*$')
-re_bibfiles = re.compile(b'^(\\s*)bibfiles(\\s+)(.+)\\s*$')
+re_input = re.compile(b"^(.*)\\\\(input|include){(\\s*)(.+)(\\s*)}.*$")
+re_ertinput = re.compile(b"^(input|include)({)(\\s*)(.+)(\\s*)}.*$")
+re_package = re.compile(b"^(.*)\\\\(usepackage){(\\s*)(.+)(\\s*)}.*$")
+re_class = re.compile(b"^(\\\\)(textclass)(\\s+)(.+)\\s*$")
+re_latexclass = re.compile(b"^(.*)\\\\(DeclareLaTeXClass)\\[(\\s*)(.+)(\\s*)\\].*$")
+re_norecur = re.compile(
+    b"^(.*)\\\\(verbatiminput|lstinputlisting|includegraphics\\[*.*\\]*){(\\s*)(.+)(\\s*)}.*$"
+)
+re_ertnorecur = re.compile(
+    b"^(verbatiminput|lstinputlisting|includegraphics\\[*.*\\]*)({)(\\s*)(.+)(\\s*)}.*$"
+)
+re_filename = re.compile(b"^(\\s*)(filename)(\\s+)(.+)\\s*$")
+re_options = re.compile(b"^(\\s*)options(\\s+)(.+)\\s*$")
+re_bibfiles = re.compile(b"^(\\s*)bibfiles(\\s+)(.+)\\s*$")
 
 
 def usage(prog_name):
-    msg = '''
+    msg = """
 Usage: %s [-t] [-z] [-l path] [-o output_dir] file.lyx
 Options:
 -l: Path to lyx2lyx script
@@ -55,12 +59,12 @@ Options:
 By default, we create file.zip on Windows and file.tar.gz on *nix,
 with the file output to where file.lyx is, and we look for lyx2lyx
 in the known locations, querying LyX itself if necessary.
-'''
+"""
     return msg % prog_name
 
 
 def error(message):
-    sys.stderr.write(message + '\n')
+    sys.stderr.write(message + "\n")
     sys.exit(1)
 
 
@@ -69,12 +73,12 @@ def tostr(message):
 
 
 def gzopen(file):
-    input = open(file, 'rb')
+    input = open(file, "rb")
     magicnum = input.read(2)
     input.close()
     if magicnum == b"\x1f\x8b":
         return gzip.open(file)
-    return open(file, 'rb')
+    return open(file, "rb")
 
 
 def find_exe(candidates, extlist, path):
@@ -88,7 +92,7 @@ def find_exe(candidates, extlist, path):
 
 
 def abspath(name):
-    " Resolve symlinks and returns the absolute normalized name."
+    "Resolve symlinks and returns the absolute normalized name."
     newname = os.path.normpath(os.path.abspath(name))
     if not running_on_windows:
         newname = os.path.realpath(newname)
@@ -96,7 +100,7 @@ def abspath(name):
 
 
 def gather_files(curfile, incfiles, lyx2lyx):
-    " Recursively gather files."
+    "Recursively gather files."
     curdir = os.path.dirname(abspath(curfile))
     is_lyxfile = re_lyxfile.search(curfile)
 
@@ -123,7 +127,7 @@ def gather_files(curfile, incfiles, lyx2lyx):
         elif running_on_windows:
             # For some unknown reason, there can be a spurious '\r' in the line
             # separators, causing spurious empty lines when calling splitlines.
-            l2l_stdout = l2l_stdout.replace(b'\r\r\n', b'\r\n')
+            l2l_stdout = l2l_stdout.replace(b"\r\r\n", b"\r\n")
         lines = l2l_stdout.splitlines()
     else:
         input = gzopen(curfile)
@@ -135,7 +139,7 @@ def gather_files(curfile, incfiles, lyx2lyx):
     while i < len(lines):
         # Gather used files.
         recursive = True
-        extlist = ['']
+        extlist = [""]
         match = re_filename.match(lines[i])
         if not match:
             if maybe_in_ert:
@@ -144,13 +148,13 @@ def gather_files(curfile, incfiles, lyx2lyx):
                 match = re_input.match(lines[i])
             if not match:
                 match = re_package.match(lines[i])
-                extlist = ['.sty']
+                extlist = [".sty"]
                 if not match:
                     match = re_class.match(lines[i])
                     if match:
-                        extlist = ['.cls']
+                        extlist = [".cls"]
                         file = tostr(match.group(4).strip(b'"'))
-                        local_layout = os.path.join(curdir, file) + '.layout'
+                        local_layout = os.path.join(curdir, file) + ".layout"
                         if os.path.exists(local_layout):
                             if not abspath(local_layout) in incfiles:
                                 incfiles.append(abspath(local_layout))
@@ -168,7 +172,7 @@ def gather_files(curfile, incfiles, lyx2lyx):
                             match = re_ertnorecur.match(lines[i])
                         else:
                             match = re_norecur.match(lines[i])
-                        extlist = ['', '.eps', '.pdf', '.png', '.jpg']
+                        extlist = ["", ".eps", ".pdf", ".png", ".jpg"]
                         recursive = False
         maybe_in_ert = is_lyxfile and lines[i] == b"\\backslash"
         if match:
@@ -200,8 +204,8 @@ def gather_files(curfile, incfiles, lyx2lyx):
             if file.startswith("bibtotoc,"):
                 file = file[9:]
             ext = os.path.splitext(file)[-1]
-            if ext != '.bst':
-                file = file + '.bst'
+            if ext != ".bst":
+                file = file + ".bst"
             if not os.path.isabs(file):
                 file = os.path.join(curdir, file)
             if os.path.exists(file):
@@ -212,13 +216,13 @@ def gather_files(curfile, incfiles, lyx2lyx):
         # Gather bibtex *.bib files.
         match = re_bibfiles.match(lines[i])
         if match:
-            bibfiles = match.group(3).strip(b'"').split(b',')
+            bibfiles = match.group(3).strip(b'"').split(b",")
             j = 0
             while j < len(bibfiles):
                 file = tostr(bibfiles[j])
                 ext = os.path.splitext(file)[-1]
-                if ext != '.bib':
-                    file = file + '.bib'
+                if ext != ".bib":
+                    file = file + ".bib"
                 if not os.path.isabs(file):
                     file = os.path.join(curdir, file)
                 if os.path.exists(file):
@@ -233,7 +237,7 @@ def gather_files(curfile, incfiles, lyx2lyx):
 
 
 def find_lyx2lyx(progloc, path):
-    " Find a usable version of the lyx2lyx script. "
+    "Find a usable version of the lyx2lyx script."
     # first we will see if the script is roughly where we are
     # i.e., we will assume we are in $SOMEDIR/scripts and look
     # for $SOMEDIR/lyx2lyx/lyx2lyx.
@@ -247,18 +251,18 @@ def find_lyx2lyx(progloc, path):
         return tryit
 
     # now we will try to query LyX itself to find the path.
-    extlist = ['']
+    extlist = [""]
     if "PATHEXT" in os.environ:
         extlist = extlist + os.environ["PATHEXT"].split(os.pathsep)
     lyx_exe, full_path = find_exe(["lyxc", "lyx"], extlist, path)
     if lyx_exe is None:
-        error('Cannot find the LyX executable in the path.')
+        error("Cannot find the LyX executable in the path.")
     try:
-        cmd_stdout = subprocess.check_output([lyx_exe, '-version'], stderr=subprocess.STDOUT)
+        cmd_stdout = subprocess.check_output([lyx_exe, "-version"], stderr=subprocess.STDOUT)
     except subprocess.CalledProcessError:
-        error('Cannot query LyX about the lyx2lyx script.')
-    re_msvc = re.compile(r'^(\s*)(Host type:)(\s+)(win32)$')
-    re_sysdir = re.compile(r'^(\s*)(LyX files dir:)(\s+)(\S+)$')
+        error("Cannot query LyX about the lyx2lyx script.")
+    re_msvc = re.compile(r"^(\s*)(Host type:)(\s+)(win32)$")
+    re_sysdir = re.compile(r"^(\s*)(LyX files dir:)(\s+)(\S+)$")
     lines = cmd_stdout.splitlines()
     for line in lines:
         match = re_msvc.match(line)
@@ -266,15 +270,15 @@ def find_lyx2lyx(progloc, path):
             # The LyX executable was built with MSVC, so the
             # "LyX files dir:" line is unusable
             basedir = os.path.dirname(os.path.dirname(full_path))
-            tryit = os.path.join(basedir, 'Resources', 'lyx2lyx', 'lyx2lyx')
+            tryit = os.path.join(basedir, "Resources", "lyx2lyx", "lyx2lyx")
             break
         match = re_sysdir.match(line)
         if match:
-            tryit = os.path.join(match.group(4), 'lyx2lyx', 'lyx2lyx')
+            tryit = os.path.join(match.group(4), "lyx2lyx", "lyx2lyx")
             break
 
     if not os.access(tryit, os.X_OK):
-        error('Unable to find the lyx2lyx script.')
+        error("Unable to find the lyx2lyx script.")
     return tryit
 
 
@@ -298,7 +302,7 @@ def main(args):
     outdir = ""
     lyx2lyx = None
 
-    for (opt, param) in options:
+    for opt, param in options:
         if opt == "-h":
             print(usage(ourprog))
             sys.exit(0)
@@ -325,7 +329,7 @@ def main(args):
     input = gzopen(lyxfile)
     line = input.readline()
     input.close()
-    if not (line and line.startswith(b'#LyX')):
+    if not (line and line.startswith(b"#LyX")):
         error('File "{lyxfile}" is not a LyX document.')
 
     if makezip:
@@ -364,14 +368,14 @@ def main(args):
     # Remove the prefix common to all paths in the list
     i = 0
     while i < len(incfiles):
-        incfiles[i] = incfiles[i].replace(topdir, '', 1)
+        incfiles[i] = incfiles[i].replace(topdir, "", 1)
         i += 1
 
     # Remove duplicates and sort the list
     incfiles = list(set(incfiles))
     incfiles.sort()
 
-    if topdir != '':
+    if topdir != "":
         os.chdir(topdir)
 
     # Create the archive
@@ -408,12 +412,15 @@ if __name__ == "__main__":
         # as all other paths are extracted from the document in utf-8 format.
         from ctypes import WINFUNCTYPE, windll, POINTER, byref, c_int
         from ctypes.wintypes import LPWSTR, LPCWSTR
+
         GetCommandLineW = WINFUNCTYPE(LPWSTR)(("GetCommandLineW", windll.kernel32))
-        CommandLineToArgvW = WINFUNCTYPE(POINTER(LPWSTR), LPCWSTR, POINTER(c_int))(("CommandLineToArgvW", windll.shell32))
+        CommandLineToArgvW = WINFUNCTYPE(POINTER(LPWSTR), LPCWSTR, POINTER(c_int))(
+            ("CommandLineToArgvW", windll.shell32)
+        )
         argc = c_int(0)
         argv_unicode = CommandLineToArgvW(GetCommandLineW(), byref(argc))
         # unicode_argv[0] is the Python interpreter, so skip that.
-        argv = [argv_unicode[i].encode('utf-8') for i in range(1, argc.value)]
+        argv = [argv_unicode[i].encode("utf-8") for i in range(1, argc.value)]
         # Also skip option arguments to the Python interpreter.
         while len(argv) > 0:
             if not argv[0].startswith(b"-"):

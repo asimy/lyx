@@ -92,7 +92,7 @@ def update_tabular(document):
                 del lines[i]
 
         lines[tabular_line] = (
-            f'<LyXTabular version="1" rows="{rows-len(cont_row)}" columns="{columns}">'
+            f'<LyXTabular version="1" rows="{rows - len(cont_row)}" columns="{columns}">'
         )
         del lines[i]
         if not lines[i]:

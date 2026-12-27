@@ -669,7 +669,9 @@ singlepar_insets = [
 # print(singlepar_insets)
 
 
-def revert_language(document, lyxname, babelname="", polyglossianame="", polyglossiaopts="", babelprovide=False):
+def revert_language(
+    document, lyxname, babelname="", polyglossianame="", polyglossiaopts="", babelprovide=False
+):
     "Revert native language support"
 
     # Does the document use polyglossia?
@@ -794,7 +796,6 @@ def revert_language(document, lyxname, babelname="", polyglossianame="", polyglo
             i -= 1
             continue
 
-
         if polyglossiaopts != "":
             polyglossiaopts = "[" + polyglossiaopts + "]"
         if singlepar:
@@ -830,14 +831,14 @@ def revert_language(document, lyxname, babelname="", polyglossianame="", polyglo
         insert_document_option(document, babelname)
         # babelprovide
         if babelprovide:
-           babelprovide = "\\babelprovide[import"
-           if primary:
-               babelprovide += ", main"
-           babelprovide += "]{%s}" % babelname
-           add_to_preamble(
-            document,
-            ["\\AddToHook{package/babel/after}{%s}" % babelprovide],
-           )
+            babelprovide = "\\babelprovide[import"
+            if primary:
+                babelprovide += ", main"
+            babelprovide += "]{%s}" % babelname
+            add_to_preamble(
+                document,
+                ["\\AddToHook{package/babel/after}{%s}" % babelprovide],
+            )
         # Since user options are appended to the document options,
         # Babel will treat `babelname` as primary language.
         if not primary:

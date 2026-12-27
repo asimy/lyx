@@ -420,12 +420,12 @@ import argparse
 
 
 def error(message):
-    sys.stderr.write(message + '\n')
+    sys.stderr.write(message + "\n")
     sys.exit(1)
 
 
 def trim_bom(line):
-    " Remove byte order mark."
+    "Remove byte order mark."
     if line[0:3] == b"\357\273\277":
         return line[3:]
     else:
@@ -433,16 +433,15 @@ def trim_bom(line):
 
 
 def read(source):
-    " Read input file and strip lineendings."
-    lines = source.read().splitlines() or ['']
+    "Read input file and strip lineendings."
+    lines = source.read().splitlines() or [""]
     lines[0] = trim_bom(lines[0])
     return lines
 
 
 def write(output, lines):
-    " Write output file with native lineendings."
-    output.write(os.linesep.encode('ascii').join(lines)
-                 + os.linesep.encode('ascii'))
+    "Write output file with native lineendings."
+    output.write(os.linesep.encode("ascii").join(lines) + os.linesep.encode("ascii"))
 
 
 # Concatenates old and new in an intelligent way:
@@ -463,112 +462,158 @@ def addstring(s, l):
 
 
 def convert(lines, end_format):
-    " Convert to new format."
-    re_Comment = re.compile(b'^(\\s*)#')
-    re_Counter = re.compile(b'\\s*Counter\\s*', re.IGNORECASE)
-    re_Name = re.compile(b'\\s*Name\\s+(\\S+)\\s*', re.IGNORECASE)
-    re_UseMod = re.compile(b'^\\s*UseModule\\s+(.*)', re.IGNORECASE)
-    re_Empty = re.compile(b'^(\\s*)$')
-    re_Format = re.compile(b'^(\\s*)(Format)(\\s+)(\\S+)', re.IGNORECASE)
-    re_Preamble = re.compile(b'^(\\s*)Preamble', re.IGNORECASE)
-    re_EndPreamble = re.compile(b'^(\\s*)EndPreamble', re.IGNORECASE)
-    re_LangPreamble = re.compile(b'^(\\s*)LangPreamble', re.IGNORECASE)
-    re_EndLangPreamble = re.compile(b'^(\\s*)EndLangPreamble', re.IGNORECASE)
-    re_BabelPreamble = re.compile(b'^(\\s*)BabelPreamble', re.IGNORECASE)
-    re_EndBabelPreamble = re.compile(b'^(\\s*)EndBabelPreamble', re.IGNORECASE)
-    re_MaxCounter = re.compile(b'^(\\s*)(MaxCounter)(\\s+)(\\S+)', re.IGNORECASE)
-    re_LabelType = re.compile(b'^(\\s*)(LabelType)(\\s+)(\\S+)', re.IGNORECASE)
+    "Convert to new format."
+    re_Comment = re.compile(b"^(\\s*)#")
+    re_Counter = re.compile(b"\\s*Counter\\s*", re.IGNORECASE)
+    re_Name = re.compile(b"\\s*Name\\s+(\\S+)\\s*", re.IGNORECASE)
+    re_UseMod = re.compile(b"^\\s*UseModule\\s+(.*)", re.IGNORECASE)
+    re_Empty = re.compile(b"^(\\s*)$")
+    re_Format = re.compile(b"^(\\s*)(Format)(\\s+)(\\S+)", re.IGNORECASE)
+    re_Preamble = re.compile(b"^(\\s*)Preamble", re.IGNORECASE)
+    re_EndPreamble = re.compile(b"^(\\s*)EndPreamble", re.IGNORECASE)
+    re_LangPreamble = re.compile(b"^(\\s*)LangPreamble", re.IGNORECASE)
+    re_EndLangPreamble = re.compile(b"^(\\s*)EndLangPreamble", re.IGNORECASE)
+    re_BabelPreamble = re.compile(b"^(\\s*)BabelPreamble", re.IGNORECASE)
+    re_EndBabelPreamble = re.compile(b"^(\\s*)EndBabelPreamble", re.IGNORECASE)
+    re_MaxCounter = re.compile(b"^(\\s*)(MaxCounter)(\\s+)(\\S+)", re.IGNORECASE)
+    re_LabelType = re.compile(b"^(\\s*)(LabelType)(\\s+)(\\S+)", re.IGNORECASE)
     re_LabelString = re.compile(b'^(\\s*)(LabelString)(\\s+)(("[^"]+")|(\\S+))', re.IGNORECASE)
-    re_LabelStringAppendix = re.compile(b'^(\\s*)(LabelStringAppendix)(\\s+)(("[^"]+")|(\\S+))', re.IGNORECASE)
-    re_LatexType = re.compile(b'^(\\s*)(LatexType)(\\s+)(\\S+)', re.IGNORECASE)
-    re_Style = re.compile(b'^(\\s*)(Style)(\\s+)(\\S+)', re.IGNORECASE)
-    re_IfStyle = re.compile(b'^(\\s*)IfStyle(\\s+\\S+)', re.IGNORECASE)
-    re_CopyStyle = re.compile(b'^(\\s*)(CopyStyle)(\\s+)(\\S+)', re.IGNORECASE)
-    re_NoStyle = re.compile(b'^(\\s*)(NoStyle)(\\s+)(\\S+)', re.IGNORECASE)
-    re_End = re.compile(b'^(\\s*)(End)(\\s*)$', re.IGNORECASE)
-    re_Provides = re.compile(b'^(\\s*)Provides(\\S+)(\\s+)(\\S+)', re.IGNORECASE)
-    re_CharStyle = re.compile(b'^(\\s*)CharStyle(\\s+)(\\S+)$', re.IGNORECASE)
-    re_CiteFormat = re.compile(b'^(\\s*)(CiteFormat)(?:(\\s*)()|(\\s+)(default|authoryear|numerical))', re.IGNORECASE)
-    re_AMSMaths = re.compile(b'^\\s*Input ams(?:math|def)s.inc\\s*')
-    re_AMSMathsPlain = re.compile(b'^\\s*Input amsmaths-plain.inc\\s*')
-    re_AMSMathsSeq = re.compile(b'^\\s*Input amsmaths-seq.inc\\s*')
-    re_TocLevel = re.compile(b'^(\\s*)(TocLevel)(\\s+)(\\S+)', re.IGNORECASE)
-    re_I18nPreamble = re.compile(b'^(\\s*)I18nPreamble', re.IGNORECASE)
-    re_EndI18nPreamble = re.compile(b'^(\\s*)EndI18nPreamble', re.IGNORECASE)
-    re_Float = re.compile(b'^\\s*Float\\s*$', re.IGNORECASE)
-    re_Type = re.compile(b'\\s*Type\\s+(\\w+)', re.IGNORECASE)
-    re_Builtin = re.compile(b'^(\\s*)LaTeXBuiltin\\s+(\\w*)', re.IGNORECASE)
-    re_True = re.compile(b'^\\s*(?:true|1)\\s*$', re.IGNORECASE)
-    re_InsetLayout = re.compile(b'^\\s*InsetLayout\\s+(?:Custom|CharStyle|Element):(\\S+)\\s*$', re.IGNORECASE)
-    re_ResetsFont = re.compile(b'^(\\s*)ResetsFont(\\s+)(\\S+)$', re.IGNORECASE)
+    re_LabelStringAppendix = re.compile(
+        b'^(\\s*)(LabelStringAppendix)(\\s+)(("[^"]+")|(\\S+))', re.IGNORECASE
+    )
+    re_LatexType = re.compile(b"^(\\s*)(LatexType)(\\s+)(\\S+)", re.IGNORECASE)
+    re_Style = re.compile(b"^(\\s*)(Style)(\\s+)(\\S+)", re.IGNORECASE)
+    re_IfStyle = re.compile(b"^(\\s*)IfStyle(\\s+\\S+)", re.IGNORECASE)
+    re_CopyStyle = re.compile(b"^(\\s*)(CopyStyle)(\\s+)(\\S+)", re.IGNORECASE)
+    re_NoStyle = re.compile(b"^(\\s*)(NoStyle)(\\s+)(\\S+)", re.IGNORECASE)
+    re_End = re.compile(b"^(\\s*)(End)(\\s*)$", re.IGNORECASE)
+    re_Provides = re.compile(b"^(\\s*)Provides(\\S+)(\\s+)(\\S+)", re.IGNORECASE)
+    re_CharStyle = re.compile(b"^(\\s*)CharStyle(\\s+)(\\S+)$", re.IGNORECASE)
+    re_CiteFormat = re.compile(
+        b"^(\\s*)(CiteFormat)(?:(\\s*)()|(\\s+)(default|authoryear|numerical))", re.IGNORECASE
+    )
+    re_AMSMaths = re.compile(b"^\\s*Input ams(?:math|def)s.inc\\s*")
+    re_AMSMathsPlain = re.compile(b"^\\s*Input amsmaths-plain.inc\\s*")
+    re_AMSMathsSeq = re.compile(b"^\\s*Input amsmaths-seq.inc\\s*")
+    re_TocLevel = re.compile(b"^(\\s*)(TocLevel)(\\s+)(\\S+)", re.IGNORECASE)
+    re_I18nPreamble = re.compile(b"^(\\s*)I18nPreamble", re.IGNORECASE)
+    re_EndI18nPreamble = re.compile(b"^(\\s*)EndI18nPreamble", re.IGNORECASE)
+    re_Float = re.compile(b"^\\s*Float\\s*$", re.IGNORECASE)
+    re_Type = re.compile(b"\\s*Type\\s+(\\w+)", re.IGNORECASE)
+    re_Builtin = re.compile(b"^(\\s*)LaTeXBuiltin\\s+(\\w*)", re.IGNORECASE)
+    re_True = re.compile(b"^\\s*(?:true|1)\\s*$", re.IGNORECASE)
+    re_InsetLayout = re.compile(
+        b"^\\s*InsetLayout\\s+(?:Custom|CharStyle|Element):(\\S+)\\s*$", re.IGNORECASE
+    )
+    re_ResetsFont = re.compile(b"^(\\s*)ResetsFont(\\s+)(\\S+)$", re.IGNORECASE)
     # with quotes
-    re_QInsetLayout = re.compile(b'^\\s*InsetLayout\\s+"(?:Custom|CharStyle|Element):([^"]+)"\\s*$', re.IGNORECASE)
-    re_InsetLayout_CopyStyle = re.compile(b'^\\s*CopyStyle\\s+(?:Custom|CharStyle|Element):(\\S+)\\s*$', re.IGNORECASE)
-    re_QInsetLayout_CopyStyle = re.compile(b'^\\s*CopyStyle\\s+"(?:Custom|CharStyle|Element):([^"]+)"\\s*$', re.IGNORECASE)
-    re_NeedsFloatPkg = re.compile(b'^(\\s*)NeedsFloatPkg\\s+(\\w+)\\s*$', re.IGNORECASE)
-    re_Fill = re.compile(b'^\\s*Fill_(?:Top|Bottom).*$', re.IGNORECASE)
-    re_InsetLayout2 = re.compile(b'^\\s*InsetLayout\\s+(\\S+)\\s*$', re.IGNORECASE)
+    re_QInsetLayout = re.compile(
+        b'^\\s*InsetLayout\\s+"(?:Custom|CharStyle|Element):([^"]+)"\\s*$', re.IGNORECASE
+    )
+    re_InsetLayout_CopyStyle = re.compile(
+        b"^\\s*CopyStyle\\s+(?:Custom|CharStyle|Element):(\\S+)\\s*$", re.IGNORECASE
+    )
+    re_QInsetLayout_CopyStyle = re.compile(
+        b'^\\s*CopyStyle\\s+"(?:Custom|CharStyle|Element):([^"]+)"\\s*$', re.IGNORECASE
+    )
+    re_NeedsFloatPkg = re.compile(b"^(\\s*)NeedsFloatPkg\\s+(\\w+)\\s*$", re.IGNORECASE)
+    re_Fill = re.compile(b"^\\s*Fill_(?:Top|Bottom).*$", re.IGNORECASE)
+    re_InsetLayout2 = re.compile(b"^\\s*InsetLayout\\s+(\\S+)\\s*$", re.IGNORECASE)
     # with quotes
     re_QInsetLayout2 = re.compile(b'^\\s*InsetLayout\\s+"([^"]+)"\\s*$', re.IGNORECASE)
-    re_IsFlex = re.compile(b'\\s*LyXType.*$', re.IGNORECASE)
+    re_IsFlex = re.compile(b"\\s*LyXType.*$", re.IGNORECASE)
     re_CopyStyle2 = re.compile(b'(\\s*CopyStyle\\s+)"?([^"]+)"?\\s*$')
-    re_Separator = re.compile(b'^(?:(-*)|(\\s*))(Separator|EndOfSlide)(?:(-*)|(\\s*))$', re.IGNORECASE)
+    re_Separator = re.compile(
+        b"^(?:(-*)|(\\s*))(Separator|EndOfSlide)(?:(-*)|(\\s*))$", re.IGNORECASE
+    )
     # for categories
-    re_ExtractCategory = re.compile(b'^(#\\s*\\Declare\\w+Class(?:\\[[^]]*?\\])?){([^(]+?)\\s+\\(([^)]+?)\\)\\s*}\\s*$')
-    ConvDict = {b"article": b"Articles", b"book": b"Books", b"letter": b"Letters", b"report": b"Reports",
-                b"presentation": b"Presentations", b"curriculum vitae": b"Curricula Vitae", b"handout": b"Handouts"}
+    re_ExtractCategory = re.compile(
+        b"^(#\\s*\\Declare\\w+Class(?:\\[[^]]*?\\])?){([^(]+?)\\s+\\(([^)]+?)\\)\\s*}\\s*$"
+    )
+    ConvDict = {
+        b"article": b"Articles",
+        b"book": b"Books",
+        b"letter": b"Letters",
+        b"report": b"Reports",
+        b"presentation": b"Presentations",
+        b"curriculum vitae": b"Curricula Vitae",
+        b"handout": b"Handouts",
+    }
     # Arguments
-    re_OptArgs = re.compile(b'^(\\s*)OptionalArgs(\\s+)(\\d+)\\D*$', re.IGNORECASE)
-    re_ReqArgs = re.compile(b'^(\\s*)RequiredArgs(\\s+)(\\d+)\\D*$', re.IGNORECASE)
+    re_OptArgs = re.compile(b"^(\\s*)OptionalArgs(\\s+)(\\d+)\\D*$", re.IGNORECASE)
+    re_ReqArgs = re.compile(b"^(\\s*)RequiredArgs(\\s+)(\\d+)\\D*$", re.IGNORECASE)
 
     # Theorem styles (format 108)
-    re_ThmStyle = re.compile(b'^\\s*\\\\theoremstyle{(\\S+)}\\s*$', re.IGNORECASE)
-    re_newStarThm = re.compile(b'^\\s*\\\\newtheorem\\*{(\\S+)}{(\\S+)}\\s*$', re.IGNORECASE)
-    re_newThm = re.compile(b'^\\s*\\\\newtheorem{(\\S+)}{(\\S+)}\\s*$', re.IGNORECASE)
-    re_newThmMC = re.compile(b'^\\s*\\\\newtheorem{(\\S+)}{(\\S+)}\\[(\\S+)\\]\\s*$', re.IGNORECASE)
-    re_newThmC = re.compile(b'^\\s*\\\\newtheorem{(\\S+)}\\[(\\S+)\\]{(\\S+)}\\s*$', re.IGNORECASE)
-    re_newThmCMC = re.compile(b'^\\s*\\\\newtheorem{(\\S+)}\\[(\\S+)\\]{(\\S+)}\\[(\\S+)\\]\\s*$', re.IGNORECASE)
-    re_newThmChapArtifact = re.compile(b'^\\s*(\\\\ifx\\\\thechapter\\\\undefined|\\\\else|\\\\fi)\\s*$', re.IGNORECASE)
+    re_ThmStyle = re.compile(b"^\\s*\\\\theoremstyle{(\\S+)}\\s*$", re.IGNORECASE)
+    re_newStarThm = re.compile(b"^\\s*\\\\newtheorem\\*{(\\S+)}{(\\S+)}\\s*$", re.IGNORECASE)
+    re_newThm = re.compile(b"^\\s*\\\\newtheorem{(\\S+)}{(\\S+)}\\s*$", re.IGNORECASE)
+    re_newThmMC = re.compile(
+        b"^\\s*\\\\newtheorem{(\\S+)}{(\\S+)}\\[(\\S+)\\]\\s*$", re.IGNORECASE
+    )
+    re_newThmC = re.compile(
+        b"^\\s*\\\\newtheorem{(\\S+)}\\[(\\S+)\\]{(\\S+)}\\s*$", re.IGNORECASE
+    )
+    re_newThmCMC = re.compile(
+        b"^\\s*\\\\newtheorem{(\\S+)}\\[(\\S+)\\]{(\\S+)}\\[(\\S+)\\]\\s*$", re.IGNORECASE
+    )
+    re_newThmChapArtifact = re.compile(
+        b"^\\s*(\\\\ifx\\\\thechapter\\\\undefined|\\\\else|\\\\fi)\\s*$", re.IGNORECASE
+    )
 
     # various changes associated with changing how chapters are handled
-    re_LabelTypeIsCounter = re.compile(b'^(\\s*)LabelType(\\s*)Counter\\s*$', re.IGNORECASE)
-    re_TopEnvironment = re.compile(b'^(\\s*)LabelType(\\s+)Top_Environment\\s*$', re.IGNORECASE)
-    re_CenteredEnvironment = re.compile(b'^(\\s*)LabelType(\\s+)Centered_Top_Environment\\s*$', re.IGNORECASE)
-    re_ChapterStyle = re.compile(b'^\\s*Style\\s+Chapter\\s*$', re.IGNORECASE)
-    re_InsetLayout_CaptionLTNN = re.compile(b'^(\\s*InsetLayout\\s+)(Caption:LongTableNonumber)', re.IGNORECASE)
+    re_LabelTypeIsCounter = re.compile(b"^(\\s*)LabelType(\\s*)Counter\\s*$", re.IGNORECASE)
+    re_TopEnvironment = re.compile(b"^(\\s*)LabelType(\\s+)Top_Environment\\s*$", re.IGNORECASE)
+    re_CenteredEnvironment = re.compile(
+        b"^(\\s*)LabelType(\\s+)Centered_Top_Environment\\s*$", re.IGNORECASE
+    )
+    re_ChapterStyle = re.compile(b"^\\s*Style\\s+Chapter\\s*$", re.IGNORECASE)
+    re_InsetLayout_CaptionLTNN = re.compile(
+        b"^(\\s*InsetLayout\\s+)(Caption:LongTableNonumber)", re.IGNORECASE
+    )
     # for format 64
     re_trimLabelString = re.compile(b'^(\\s*LabelString\\s+)"\\s*(.*?)\\s*"\\s*$')
-    re_trimLabelStringAppendix  = re.compile(b'^(\\s*LabelStringAppendix\\s+)"\\s*(.*?)\\s*"\\s*$')
+    re_trimLabelStringAppendix = re.compile(
+        b'^(\\s*LabelStringAppendix\\s+)"\\s*(.*?)\\s*"\\s*$'
+    )
     re_trimEndLabelString = re.compile(b'^(\\s*EndLabelString\\s+)"\\s*(.*?)\\s*"\\s*$')
     re_trimLabelCounter = re.compile(b'^(\\s*LabelCounter\\s+)"\\s*(.*?)\\s*"\\s*$')
     # for format 100
-    re_InsetLayout100 = re.compile(b'^\\s*InsetLayout\\s+\\"?(Box|Float|Foot|Marginal|Listings|Note:Comment|Note:Greyedout|Tabular)(:\\S*)?\\"?\\s*$', re.IGNORECASE)
-    re_InheritFont = re.compile(b'^(\\s*)InheritFont(\\s+)(\\S+)$', re.IGNORECASE)
+    re_InsetLayout100 = re.compile(
+        b'^\\s*InsetLayout\\s+\\"?(Box|Float|Foot|Marginal|Listings|Note:Comment|Note:Greyedout|Tabular)(:\\S*)?\\"?\\s*$',
+        re.IGNORECASE,
+    )
+    re_InheritFont = re.compile(b"^(\\s*)InheritFont(\\s+)(\\S+)$", re.IGNORECASE)
     # counters for sectioning styles (hardcoded in 1.3)
-    counters = {b"part"          : b"\\Roman{part}",
-                b"chapter"       : b"\\arabic{chapter}",
-                b"section"       : b"\\arabic{section}",
-                b"subsection"    : b"\\arabic{section}.\\arabic{subsection}",
-                b"subsubsection" : b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}",
-                b"paragraph"     : b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}.\\arabic{paragraph}",
-                b"subparagraph"  : b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}.\\arabic{paragraph}.\\arabic{subparagraph}"}
+    counters = {
+        b"part": b"\\Roman{part}",
+        b"chapter": b"\\arabic{chapter}",
+        b"section": b"\\arabic{section}",
+        b"subsection": b"\\arabic{section}.\\arabic{subsection}",
+        b"subsubsection": b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}",
+        b"paragraph": b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}.\\arabic{paragraph}",
+        b"subparagraph": b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}.\\arabic{paragraph}.\\arabic{subparagraph}",
+    }
 
     # counters for sectioning styles in appendix (hardcoded in 1.3)
-    appendixcounters = {b"chapter"       : b"\\Alph{chapter}",
-                        b"section"       : b"\\Alph{section}",
-                        b"subsection"    : b"\\arabic{section}.\\arabic{subsection}",
-                        b"subsubsection" : b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}",
-                        b"paragraph"     : b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}.\\arabic{paragraph}",
-                        b"subparagraph"  : b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}.\\arabic{paragraph}.\\arabic{subparagraph}"}
+    appendixcounters = {
+        b"chapter": b"\\Alph{chapter}",
+        b"section": b"\\Alph{section}",
+        b"subsection": b"\\arabic{section}.\\arabic{subsection}",
+        b"subsubsection": b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}",
+        b"paragraph": b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}.\\arabic{paragraph}",
+        b"subparagraph": b"\\arabic{section}.\\arabic{subsection}.\\arabic{subsubsection}.\\arabic{paragraph}.\\arabic{subparagraph}",
+    }
 
     # Value of TocLevel for sectioning styles
-    toclevels = {b"part"          : -1,
-                 b"chapter"       : 0,
-                 b"section"       : 1,
-                 b"subsection"    : 2,
-                 b"subsubsection" : 3,
-                 b"paragraph"     : 4,
-                 b"subparagraph"  : 5}
+    toclevels = {
+        b"part": -1,
+        b"chapter": 0,
+        b"section": 1,
+        b"subsection": 2,
+        b"subsubsection": 3,
+        b"paragraph": 4,
+        b"subparagraph": 5,
+    }
 
     i = 0
     only_comment = 1
@@ -593,7 +638,7 @@ def convert(lines, end_format):
     inchapter = False
     # Whether a style is inherited (works only for CopyStyle currently,
     # not for true inherited styles, see bug 8920
-    inherited = False        # only used for 48 -> 49
+    inherited = False  # only used for 48 -> 49
     thmstyle = b""
     thmname = b""
     thmlatexname = b""
@@ -602,7 +647,7 @@ def convert(lines, end_format):
 
     while i < len(lines):
         # Skip comments and empty lines
-        if (re_Comment.match(lines[i]) or re_Empty.match(lines[i])):
+        if re_Comment.match(lines[i]) or re_Empty.match(lines[i]):
             # We need to deal with this conversion here, because it happens
             # inside the initial comment block.
             if only_comment and format == 39:
@@ -614,7 +659,7 @@ def convert(lines, end_format):
                     if lcat in ConvDict:
                         lcat = ConvDict[lcat]
                     lines[i] = lpre + b"{" + lnam + b"}"
-                    lines.insert(i+1, b"#  \\DeclareCategory{" + lcat + b"}")
+                    lines.insert(i + 1, b"#  \\DeclareCategory{" + lcat + b"}")
                     i += 1
             i += 1
             continue
@@ -632,7 +677,7 @@ def convert(lines, end_format):
                     # nothing to do
                     return format
                 else:
-                    error(f'Cannot convert file format {format} to {end_format}')
+                    error(f"Cannot convert file format {format} to {end_format}")
             else:
                 lines.insert(i, b"Format 2")
                 only_comment = 0
@@ -698,8 +743,8 @@ def convert(lines, end_format):
                 i += 1
             if thmname != b"" and thmlatexname != b"" and not thmlatexname.startswith(b"\\"):
                 # Specific definition which we cannot integrate
-                lines.insert(i+1, b"\tTheoremName \"\"")
-                lines.insert(i+1, b"\t# Bypass new theorem construction")
+                lines.insert(i + 1, b'\tTheoremName ""')
+                lines.insert(i + 1, b"\t# Bypass new theorem construction")
                 # since the new theorem definitions come after the
                 # user preamble, and those in preamble may rely
                 # on the former, shift to AtBeginDocument
@@ -709,20 +754,20 @@ def convert(lines, end_format):
                 continue
             have_thm = False
             if thmname != b"":
-                lines.insert(i+1, b"\tTheoremName %s" % thmname)
+                lines.insert(i + 1, b"\tTheoremName %s" % thmname)
                 have_thm = True
             if thmlatexname != b"":
                 if thmlatexname.startswith(b"\\protect"):
                     thmlatexname = thmlatexname[8:]
                 if thmlatexname.startswith(b"\\"):
                     thmlatexname = thmlatexname[1:]
-                lines.insert(i+1, b"\tTheoremLaTeXName %s" % thmlatexname)
+                lines.insert(i + 1, b"\tTheoremLaTeXName %s" % thmlatexname)
                 have_thm = True
             if thmcounter != b"":
-                lines.insert(i+1, b"\tTheoremCounter %s" % thmcounter)
+                lines.insert(i + 1, b"\tTheoremCounter %s" % thmcounter)
                 have_thm = True
             if thmparentcounter != b"":
-                lines.insert(i+1, b"\tTheoremParentCounter %s" % thmparentcounter)
+                lines.insert(i + 1, b"\tTheoremParentCounter %s" % thmparentcounter)
                 have_thm = True
             if have_thm:
                 if re_Preamble.match(lines[prestart]):
@@ -733,7 +778,7 @@ def convert(lines, end_format):
                     if re_EndPreamble.match(lines[j]):
                         # the preamble consisted of the theorem def only
                         # remove!
-                        del lines[prestart:j+1]
+                        del lines[prestart : j + 1]
             continue
         if re_LangPreamble.match(lines[i]):
             i += 1
@@ -803,7 +848,9 @@ def convert(lines, end_format):
                 del lines[i]
                 continue
 
-            match = re.compile(b'(\\s*LyXType\\s+)(\\w+)(\\s*Element\\s+)', re.IGNORECASE).match(lines[i])
+            match = re.compile(
+                b"(\\s*LyXType\\s+)(\\w+)(\\s*Element\\s+)", re.IGNORECASE
+            ).match(lines[i])
             if match:
                 del lines[i]
                 continue
@@ -817,19 +864,23 @@ def convert(lines, end_format):
             continue
 
         if format == 64:
-            match = re.compile(b'(\\s*Color\\s+)(\\w+)', re.IGNORECASE).match(lines[i])
+            match = re.compile(b"(\\s*Color\\s+)(\\w+)", re.IGNORECASE).match(lines[i])
             if not match:
                 i += 1
                 continue
-            col  = match.group(2)
+            col = match.group(2)
             if col == "collapsable":
                 lines[i] = match.group(1) + b"collapsible"
             i += 1
             continue
 
         if format == 63:
-            for r in (re_trimLabelString, re_trimLabelStringAppendix,\
-              re_trimEndLabelString, re_trimLabelCounter):
+            for r in (
+                re_trimLabelString,
+                re_trimLabelStringAppendix,
+                re_trimEndLabelString,
+                re_trimLabelCounter,
+            ):
                 m = r.match(lines[i])
                 if m:
                     lines[i] = m.group(1) + b'"' + m.group(2) + b'"'
@@ -847,7 +898,7 @@ def convert(lines, end_format):
                 i += 1
                 continue
             # '^(\s*InsetLayout\s+)(Caption:LongTableNonumber)'
-            lead  = match.group(1)
+            lead = match.group(1)
             lines[i] = lead + b"Caption:Unnumbered"
             i += 1
             continue
@@ -863,7 +914,7 @@ def convert(lines, end_format):
                 i += 1
                 continue
             # b'^(\\s*)IfStyle(\\s+\\S+)
-            lead  = match.group(1)
+            lead = match.group(1)
             trail = match.group(2)
             lines[i] = lead + b"ModifyStyle" + trail
             i += 1
@@ -887,7 +938,7 @@ def convert(lines, end_format):
                         separator.append(lines[i])
                         del lines[i]
                     if i == len(lines):
-                        error('Incomplete separator style.')
+                        error("Incomplete separator style.")
                     else:
                         del lines[i]
                         continue
@@ -908,26 +959,28 @@ def convert(lines, end_format):
                 style = match.group(4).lower()
                 if re_Separator.match(style):
                     if len(separator) > 0:
-                        lines[i:i+1] = separator
+                        lines[i : i + 1] = separator
                     else:
                         # FIXME: If this style was redefined in an include file,
                         # we should replace the real style and not this default.
-                        lines[i:i+1] = [b'	Category              MainText',
-                                        b'	KeepEmpty             1',
-                                        b'	Margin                Dynamic',
-                                        b'	LatexType             Paragraph',
-                                        b'	LatexName             dummy',
-                                        b'	ParIndent             MM',
-                                        b'	Align                 Block',
-                                        b'	LabelType             Static',
-                                        b'	LabelString           "--- Separate Environment ---"',
-                                        b'	LabelFont',
-                                        b'	  Family              Roman',
-                                        b'	  Series              Medium',
-                                        b'	  Size                Normal',
-                                        b'	  Color               Blue',
-                                        b'	EndFont',
-                                        b'	HTMLLabel             NONE']
+                        lines[i : i + 1] = [
+                            b"	Category              MainText",
+                            b"	KeepEmpty             1",
+                            b"	Margin                Dynamic",
+                            b"	LatexType             Paragraph",
+                            b"	LatexName             dummy",
+                            b"	ParIndent             MM",
+                            b"	Align                 Block",
+                            b"	LabelType             Static",
+                            b'	LabelString           "--- Separate Environment ---"',
+                            b"	LabelFont",
+                            b"	  Family              Roman",
+                            b"	  Series              Medium",
+                            b"	  Size                Normal",
+                            b"	  Color               Blue",
+                            b"	EndFont",
+                            b"	HTMLLabel             NONE",
+                        ]
             i += 1
             continue
 
@@ -942,7 +995,12 @@ def convert(lines, end_format):
                 continue
 
             name = match.group(1).lower()
-            if name != b"flex" and name != b"\"flex\"" and name[0:5] != b"flex:" and name [0:6] != b"\"flex:":
+            if (
+                name != b"flex"
+                and name != b'"flex"'
+                and name[0:5] != b"flex:"
+                and name[0:6] != b'"flex:'
+            ):
                 i += 1
                 continue
 
@@ -975,9 +1033,9 @@ def convert(lines, end_format):
             match = re_LabelTypeIsCounter.match(lines[i])
             if match:
                 if inchapter:
-                   lines[i] = match.group(1) + b"LabelType" + match.group(2) + b"Above"
+                    lines[i] = match.group(1) + b"LabelType" + match.group(2) + b"Above"
                 else:
-                   lines[i] = match.group(1) + b"LabelType" + match.group(2) + b"Static"
+                    lines[i] = match.group(1) + b"LabelType" + match.group(2) + b"Static"
 
             match = re_TopEnvironment.match(lines[i])
             if match:
@@ -1040,33 +1098,41 @@ def convert(lines, end_format):
             # Insert the required number of arguments at the end of the style definition
             match = re_End.match(lines[i])
             if match:
-                newarg = [b'']
+                newarg = [b""]
                 # First the optionals (this is the required order pre 2.1)
                 if opts > 0:
                     if opts == 1:
-                        newarg = [ b'%sArgument 1' % (space1),
-                                   b'%s\tLabelString\t\"Optional Layout Argument\"' % (space1),
-                                   b'%sEndArgument' % (space1)]
+                        newarg = [
+                            b"%sArgument 1" % (space1),
+                            b'%s\tLabelString\t"Optional Layout Argument"' % (space1),
+                            b"%sEndArgument" % (space1),
+                        ]
                     elif opts > 1:
                         actopt = 1
                         while actopt < (opts + 1):
-                            newarg += [ b'%sArgument %d' % (space1, actopt),
-                               b'%s\tLabelString\t\"Optional Layout Argument %d\"' % (space1, actopt),
-                               b'%sEndArgument' % (space1)]
+                            newarg += [
+                                b"%sArgument %d" % (space1, actopt),
+                                b'%s\tLabelString\t"Optional Layout Argument %d"'
+                                % (space1, actopt),
+                                b"%sEndArgument" % (space1),
+                            ]
                             actopt += 1
                 # Now the mandatories
                 if reqs > 0:
                     actopt = opts + 1
                     while actopt < opts + reqs + 1:
-                        newarg += [ b'%sArgument %d' % (space1, actopt),
-                           b'%s\tLabelString\t"Required Layout Argument %d"' % (space1, actopt - opts),
-                           b'%s\tMandatory\t1' % (space1),
-                           b'%sEndArgument' % (space1)]
+                        newarg += [
+                            b"%sArgument %d" % (space1, actopt),
+                            b'%s\tLabelString\t"Required Layout Argument %d"'
+                            % (space1, actopt - opts),
+                            b"%s\tMandatory\t1" % (space1),
+                            b"%sEndArgument" % (space1),
+                        ]
                         actopt += 1
                 # Since we replace the "End" line, re-add this line
                 if len(newarg) > 1:
-                    newarg += [b'End']
-                    lines[i:i+1] = newarg
+                    newarg += [b"End"]
+                    lines[i : i + 1] = newarg
                     i += len(newarg)
                 # Reset the counters
                 opts = 0
@@ -1107,7 +1173,7 @@ def convert(lines, end_format):
                 style = match.group(2)
 
                 if flexstyles.count(style):
-                    lines[i] = match.group(1) + b"\"Flex:" + style + b"\""
+                    lines[i] = match.group(1) + b'"Flex:' + style + b'"'
                 i += 1
                 continue
 
@@ -1127,7 +1193,7 @@ def convert(lines, end_format):
 
             if isflex:
                 flexstyles.append(name)
-                lines[i] = b"InsetLayout \"Flex:" + name + b"\""
+                lines[i] = b'InsetLayout "Flex:' + name + b'"'
 
             i += 1
             continue
@@ -1145,9 +1211,9 @@ def convert(lines, end_format):
                 space = match.group(1)
                 val = match.group(2)
                 lines[i] = space + b"UsesFloatPkg " + val
-                newval = b'true'
-                if val == b'1' or val.lower() == b'true':
-                    newval = b'false'
+                newval = b"true"
+                if val == b"1" or val.lower() == b"true":
+                    newval = b"false"
                 lines.insert(i, space + b"IsPredefined " + newval)
                 i += 1
             i += 1
@@ -1165,7 +1231,7 @@ def convert(lines, end_format):
             else:
                 match = re_QInsetLayout.match(lines[i])
                 if match:
-                    lines[i] = b"InsetLayout \"Flex:" + match.group(1) + b"\""
+                    lines[i] = b'InsetLayout "Flex:' + match.group(1) + b'"'
                 else:
                     match = re_InsetLayout_CopyStyle.match(lines[i])
                     if match:
@@ -1173,7 +1239,7 @@ def convert(lines, end_format):
                     else:
                         match = re_QInsetLayout_CopyStyle.match(lines[i])
                         if match:
-                            lines[i] = b"\tCopyStyle \"Flex:" + match.group(1) + b"\""
+                            lines[i] = b'\tCopyStyle "Flex:' + match.group(1) + b'"'
             i += 1
             continue
 
@@ -1302,8 +1368,8 @@ def convert(lines, end_format):
 
         # These just involved new features, not any changes to old ones
         if 5 <= format <= 7:
-          i += 1
-          continue
+            i += 1
+            continue
 
         if format == 4:
             # Handle conversion to long CharStyle names
@@ -1324,8 +1390,12 @@ def convert(lines, end_format):
             # x is either 0 or 1
             match = re_Provides.match(lines[i])
             if match:
-                lines[i] = b"%sProvides %s%s%s" % (match.group(1), match.group(2).lower(),
-                                                  match.group(3), match.group(4))
+                lines[i] = b"%sProvides %s%s%s" % (
+                    match.group(1),
+                    match.group(2).lower(),
+                    match.group(3),
+                    match.group(4),
+                )
             i += 1
             continue
 
@@ -1342,7 +1412,7 @@ def convert(lines, end_format):
                         caption.append(lines[i])
                         del lines[i]
                     if i == len(lines):
-                        error('Incomplete caption style.')
+                        error("Incomplete caption style.")
                     else:
                         del lines[i]
                         continue
@@ -1363,25 +1433,27 @@ def convert(lines, end_format):
                 style = match.group(4).lower()
                 if style == b"caption":
                     if len(caption) > 0:
-                        lines[i:i+1] = caption
+                        lines[i : i + 1] = caption
                     else:
                         # FIXME: This style comes from an include file, we
                         # should replace the real style and not this default.
-                        lines[i:i+1] = [b'	Margin                First_Dynamic',
-                                        b'	LatexType             Command',
-                                        b'	LatexName             caption',
-                                        b'	NeedProtect           1',
-                                        b'	LabelSep              xx',
-                                        b'	ParSkip               0.4',
-                                        b'	TopSep                0.5',
-                                        b'	Align                 Center',
-                                        b'	AlignPossible         Center',
-                                        b'	LabelType             Sensitive',
-                                        b'	LabelString           "Senseless!"',
-                                        b'	OptionalArgs          1',
-                                        b'	LabelFont',
-                                        b'	  Series              Bold',
-                                        b'	EndFont']
+                        lines[i : i + 1] = [
+                            b"	Margin                First_Dynamic",
+                            b"	LatexType             Command",
+                            b"	LatexName             caption",
+                            b"	NeedProtect           1",
+                            b"	LabelSep              xx",
+                            b"	ParSkip               0.4",
+                            b"	TopSep                0.5",
+                            b"	Align                 Center",
+                            b"	AlignPossible         Center",
+                            b"	LabelType             Sensitive",
+                            b'	LabelString           "Senseless!"',
+                            b"	OptionalArgs          1",
+                            b"	LabelFont",
+                            b"	  Series              Bold",
+                            b"	EndFont",
+                        ]
 
             i += 1
             continue
@@ -1430,7 +1502,7 @@ def convert(lines, end_format):
             labeltype_line = i
             if label[:8].lower() == b"counter_":
                 counter = label[8:].lower()
-                lines[i] = re_LabelType.sub(b'\\1\\2\\3Counter', lines[i])
+                lines[i] = re_LabelType.sub(b"\\1\\2\\3Counter", lines[i])
 
         # Remember the LabelString line
         match = re_LabelString.match(lines[i])
@@ -1470,23 +1542,28 @@ def convert(lines, end_format):
             latextype_line = -1
 
         if re_End.match(lines[i]):
-
             # Add a line "LatexType Bib_Environment" if LabelType is Bibliography
             # (or change the existing LatexType)
             if label.lower() == b"bibliography":
-                if (latextype_line < 0):
+                if latextype_line < 0:
                     lines.insert(i, b"%sLatexType Bib_Environment" % space1)
                     i += 1
                 else:
-                    lines[latextype_line] = re_LatexType.sub(b'\\1\\2\\3Bib_Environment', lines[latextype_line])
+                    lines[latextype_line] = re_LatexType.sub(
+                        b"\\1\\2\\3Bib_Environment", lines[latextype_line]
+                    )
 
             # Change "LabelType Static" to "LabelType Itemize" for itemize environments
             if latextype == b"item_environment" and label.lower() == b"static":
-                lines[labeltype_line] = re_LabelType.sub(b'\\1\\2\\3Itemize', lines[labeltype_line])
+                lines[labeltype_line] = re_LabelType.sub(
+                    b"\\1\\2\\3Itemize", lines[labeltype_line]
+                )
 
             # Change "LabelType Counter_EnumI" to "LabelType Enumerate" for enumerate environments
             if latextype == b"item_environment" and label.lower() == b"counter_enumi":
-                lines[labeltype_line] = re_LabelType.sub(b'\\1\\2\\3Enumerate', lines[labeltype_line])
+                lines[labeltype_line] = re_LabelType.sub(
+                    b"\\1\\2\\3Enumerate", lines[labeltype_line]
+                )
                 # Don't add the LabelCounter line later
                 counter = b""
 
@@ -1509,17 +1586,23 @@ def convert(lines, end_format):
                     else:
                         new_labelstring = concatenate_label(labelstring, counters[style])
                         lines[labelstring_line] = re_LabelString.sub(
-                                b'\\1\\2\\3%s' % new_labelstring.replace(b"\\", b"\\\\"),
-                                lines[labelstring_line])
+                            b"\\1\\2\\3%s" % new_labelstring.replace(b"\\", b"\\\\"),
+                            lines[labelstring_line],
+                        )
                 if style in appendixcounters:
                     if labelstringappendix_line < 0:
-                        lines.insert(i, b'%sLabelStringAppendix "%s"' % (space1, appendixcounters[style]))
+                        lines.insert(
+                            i, b'%sLabelStringAppendix "%s"' % (space1, appendixcounters[style])
+                        )
                         i += 1
                     else:
-                        new_labelstring = concatenate_label(labelstring, appendixcounters[style])
+                        new_labelstring = concatenate_label(
+                            labelstring, appendixcounters[style]
+                        )
                         lines[labelstringappendix_line] = re_LabelStringAppendix.sub(
-                                b'\\1\\2\\3%s' % new_labelstring.replace(b"\\", b"\\\\"),
-                                lines[labelstringappendix_line])
+                            b"\\1\\2\\3%s" % new_labelstring.replace(b"\\", b"\\\\"),
+                            lines[labelstringappendix_line],
+                        )
 
                 # Now we can safely add the LabelCounter line
                 lines.insert(labeltype_line + 1, b"%sLabelCounter %s" % (space1, counter))
@@ -1527,7 +1610,7 @@ def convert(lines, end_format):
 
             # Add the TocLevel setting for sectioning styles
             if toclevel == b"" and style in toclevels and maxcounter <= toclevels[style]:
-                lines.insert(i, b'%s\tTocLevel %d' % (space1, toclevels[style]))
+                lines.insert(i, b"%s\tTocLevel %d" % (space1, toclevels[style]))
                 i += 1
 
         i += 1
@@ -1547,23 +1630,31 @@ def main(argv):
     args = {"description": "Convert layout file <inputfile> to a newer format."}
     parser = argparse.ArgumentParser(**args)
 
-    parser.add_argument("-t", "--to", type=int, dest="format", default= currentFormat,
-                        help=("destination layout format, default %i (latest)") % currentFormat)
-    parser.add_argument("input_file", nargs='?', type=str, default=None,
-                        help="input file (default stdin)")
-    parser.add_argument("output_file", nargs='?', type=str, default=None,
-                        help="output file (default stdout)")
+    parser.add_argument(
+        "-t",
+        "--to",
+        type=int,
+        dest="format",
+        default=currentFormat,
+        help=("destination layout format, default %i (latest)") % currentFormat,
+    )
+    parser.add_argument(
+        "input_file", nargs="?", type=str, default=None, help="input file (default stdin)"
+    )
+    parser.add_argument(
+        "output_file", nargs="?", type=str, default=None, help="output file (default stdout)"
+    )
 
     options = parser.parse_args(argv[1:])
 
     # Open files
     if options.input_file:
-        source = open(options.input_file, 'rb')
+        source = open(options.input_file, "rb")
     else:
         source = sys.stdin.buffer
 
     if options.output_file:
-        output = open(options.output_file, 'wb')
+        output = open(options.output_file, "wb")
     else:
         output = sys.stdout.buffer
 

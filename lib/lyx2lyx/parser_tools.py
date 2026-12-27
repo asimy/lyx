@@ -275,7 +275,7 @@ def has_token(lines, token, directory=""):
     if find_token(lines, token) != -1:
         # found in main file
         return True
-    
+
     i = 0
     # Now we check child documents
     while True:
@@ -296,7 +296,7 @@ def has_token(lines, token, directory=""):
                 if has_token(clines, token, cdir):
                     return True
         i += 1
-        
+
     return False
 
 

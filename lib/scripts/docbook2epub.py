@@ -19,7 +19,7 @@ import zipfile
 
 
 def _parse_nullable_argument(arg):
-    return arg if arg != '' and arg != 'none' else None
+    return arg if arg != "" and arg != "none" else None
 
 
 class ImageRename:
@@ -35,7 +35,7 @@ class DocBookToEpub:
             args = sys.argv
 
         if len(args) != 8:
-            print(f'Exactly eight arguments are expected, only {len(args)} found: {args}.')
+            print(f"Exactly eight arguments are expected, only {len(args)} found: {args}.")
             sys.exit(1)
 
         self.own_path = sys.argv[0]
@@ -46,43 +46,43 @@ class DocBookToEpub:
         self.input = sys.argv[5]
         self.input_path = sys.argv[6]
         self.output = sys.argv[7]
-        self.script_folder = os.path.dirname(self.own_path) + '/../'
+        self.script_folder = os.path.dirname(self.own_path) + "/../"
 
-        print('Generating ePub with the following parameters:')
-        print('    own_path: %s' % self.own_path)
-        print('    java_path: %s' % self.java_path)
-        print('    saxon_path: %s' % self.saxon_path)
-        print('    xsltproc_path: %s' % self.xsltproc_path)
-        print('    xslt_path: %s' % self.xslt_path)
-        print('    input: %s' % self.input)
-        print('    input_path: %s' % self.input_path)
-        print('    output: %s' % self.output)
+        print("Generating ePub with the following parameters:")
+        print("    own_path: %s" % self.own_path)
+        print("    java_path: %s" % self.java_path)
+        print("    saxon_path: %s" % self.saxon_path)
+        print("    xsltproc_path: %s" % self.xsltproc_path)
+        print("    xslt_path: %s" % self.xslt_path)
+        print("    input: %s" % self.input)
+        print("    input_path: %s" % self.input_path)
+        print("    output: %s" % self.output)
 
         # Precompute paths that will be used later.
-        self.output_dir = tempfile.mkdtemp().replace('\\', '/')
-        self.package_opf = self.output_dir + '/OEBPS/package.opf'
-        print('Temporary output directory: %s' % self.output_dir)
+        self.output_dir = tempfile.mkdtemp().replace("\\", "/")
+        self.package_opf = self.output_dir + "/OEBPS/package.opf"
+        print("Temporary output directory: %s" % self.output_dir)
 
-        os.mkdir(self.output_dir + '/OEBPS')
-        os.mkdir(self.output_dir + '/OEBPS/images')
-        os.mkdir(self.output_dir + '/META-INF')
-        print('Created the folder structure')
+        os.mkdir(self.output_dir + "/OEBPS")
+        os.mkdir(self.output_dir + "/OEBPS/images")
+        os.mkdir(self.output_dir + "/META-INF")
+        print("Created the folder structure")
 
         if self.xslt_path is None:
-            self.xslt = self.script_folder + 'docbook/epub3/chunk.xsl'
+            self.xslt = self.script_folder + "docbook/epub3/chunk.xsl"
         else:
-            self.xslt = self.xslt_path + '/epub3/chunk.xsl'
-        print('XSLT style sheet to use:')
+            self.xslt = self.xslt_path + "/epub3/chunk.xsl"
+        print("XSLT style sheet to use:")
         print(self.xslt)
 
         if self.saxon_path is None:
-            self.saxon_path = self.script_folder + 'scripts/saxon6.5.5.jar'
+            self.saxon_path = self.script_folder + "scripts/saxon6.5.5.jar"
 
         # These will be filled during the execution of the script.
         self.renamed = None
 
     def gracefully_fail(self, reason):
-        print('docbook2epub fails: %s' % reason)
+        print("docbook2epub fails: %s" % reason)
         shutil.rmtree(self.output_dir, ignore_errors=True)
         sys.exit(1)
 
@@ -94,29 +94,39 @@ class DocBookToEpub:
             command = self.start_xslt_transformation_saxon6()
 
         if command is None:
-            self.gracefully_fail('no XSLT processor available')
+            self.gracefully_fail("no XSLT processor available")
 
-        print('Command to execute:')
+        print("Command to execute:")
         print(command)
 
         quoted_command = command
-        if os.name == 'nt':
+        if os.name == "nt":
             # On Windows, it is typical to have spaces in folder names, and that requires to wrap the whole command
             # in quotes. On Linux, this might create errors when starting the command.
             quoted_command = '"' + command + '"'
         # This could be simplified by using subprocess.run, but this requires Python 3.5.
 
         if os.system(quoted_command) != 0:
-            self.gracefully_fail('error from the XSLT processor')
+            self.gracefully_fail("error from the XSLT processor")
 
-        print('Generated ePub contents.')
+        print("Generated ePub contents.")
 
     def start_xslt_transformation_xsltproc(self):
         params = '-stringparam base.dir "' + self.output_dir + '"'
-        return '"' + self.xsltproc_path + '" ' + params + ' "' + self.xslt + '" "' + self.input + '"'
+        return (
+            '"'
+            + self.xsltproc_path
+            + '" '
+            + params
+            + ' "'
+            + self.xslt
+            + '" "'
+            + self.input
+            + '"'
+        )
 
     def start_xslt_transformation_saxon6(self):
-        params = 'base.dir=%s' % self.output_dir
+        params = "base.dir=%s" % self.output_dir
         executable = '"' + self.java_path + '" -jar "' + self.saxon_path + '"'
         return executable + ' "' + self.input + '" "' + self.xslt + '" "' + params + '"'
 
@@ -130,15 +140,17 @@ class DocBookToEpub:
         try:
             with open(self.package_opf) as f:
                 for line in f.readlines():
-                    if '<item' in line and 'media-type="image' in line:
+                    if "<item" in line and 'media-type="image' in line:
                         images.append(line.split('href="')[1].split('"')[0])
         except FileNotFoundError:
-            print('The package.opf file was not found, probably due to a DocBook error. The ePub file will be corrupt.')
+            print(
+                "The package.opf file was not found, probably due to a DocBook error. The ePub file will be corrupt."
+            )
 
         return images
 
     def get_image_changes(self):
-        epub_folder = 'images/'
+        epub_folder = "images/"
 
         changes = []
         for image in self.get_images_from_package_opf():
@@ -147,18 +159,20 @@ class DocBookToEpub:
             elif os.path.exists(self.input_path + image):
                 file_system_path = self.input_path + image
             else:
-                file_system_path = ''
+                file_system_path = ""
 
-            changes.append(ImageRename(image, file_system_path, epub_folder + os.path.basename(image)))
+            changes.append(
+                ImageRename(image, file_system_path, epub_folder + os.path.basename(image))
+            )
         return changes
 
     def change_image_paths(self, file):
         # This could be optimised, as the same operation is performed a zillion times on many files:
         # https://www.oreilly.com/library/view/python-cookbook/0596001673/ch03s15.html
-        with open(file, encoding='utf8') as f:
+        with open(file, encoding="utf8") as f:
             contents = list(f)
 
-        with open(file, 'w', encoding='utf8') as f:
+        with open(file, "w", encoding="utf8") as f:
             for line in contents:
                 for change in self.renamed:
                     line = line.replace(change.opf_path, change.epub_path)
@@ -172,27 +186,35 @@ class DocBookToEpub:
         self.renamed = self.get_image_changes()
 
         # Then, transform all paths (both OPF and XHTML files).
-        self.change_image_paths(self.output_dir + '/OEBPS/package.opf')
-        for file in glob.glob(self.output_dir + '/OEBPS/*.xhtml'):
+        self.change_image_paths(self.output_dir + "/OEBPS/package.opf")
+        for file in glob.glob(self.output_dir + "/OEBPS/*.xhtml"):
             self.change_image_paths(file)
 
         # Ensure that the destination path exists. OEBPS exists due to the DocBook-to-ePub transformation.
-        if not os.path.exists(self.output_dir + '/OEBPS/images/'):
-            os.mkdir(self.output_dir + '/OEBPS/images/')
+        if not os.path.exists(self.output_dir + "/OEBPS/images/"):
+            os.mkdir(self.output_dir + "/OEBPS/images/")
 
         # Finally, actually copy the image files.
         for change in self.renamed:
-            shutil.copyfile(change.local_path, self.output_dir + '/OEBPS/' + change.epub_path)
+            shutil.copyfile(change.local_path, self.output_dir + "/OEBPS/" + change.epub_path)
 
     def create_zip_archive(self):
-        with zipfile.ZipFile(self.output, 'w', zipfile.ZIP_DEFLATED) as zip:
+        with zipfile.ZipFile(self.output, "w", zipfile.ZIP_DEFLATED) as zip:
             # Python 3.5 brings the `recursive` argument. For older versions, this trick is required...
             # for file in glob.glob(output_dir + '/**/*', recursive=True):
-            for file in [os.path.join(dp, f) for dp, dn, filenames in os.walk(self.output_dir) for f in filenames]:
-                zip.write(file, os.path.relpath(file, self.output_dir), compress_type=zipfile.ZIP_STORED)
+            for file in [
+                os.path.join(dp, f)
+                for dp, dn, filenames in os.walk(self.output_dir)
+                for f in filenames
+            ]:
+                zip.write(
+                    file,
+                    os.path.relpath(file, self.output_dir),
+                    compress_type=zipfile.ZIP_STORED,
+                )
 
         shutil.rmtree(self.output_dir)
-        print('Generated ePub.')
+        print("Generated ePub.")
 
     def transform(self):
         self.start_xslt_transformation()
@@ -200,5 +222,5 @@ class DocBookToEpub:
         self.create_zip_archive()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     DocBookToEpub(sys.argv).transform()

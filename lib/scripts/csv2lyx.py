@@ -16,9 +16,11 @@ import csv, unicodedata
 import os, sys
 import optparse
 
+
 def error(message):
-    sys.stderr.write(message + '\n')
+    sys.stderr.write(message + "\n")
     sys.exit(1)
+
 
 header = """#csv2lyx created this file. For more info see http://www.lyx.org/
 \\lyxformat 413
@@ -120,18 +122,30 @@ If no options are given csv2lyx will try to infer the CSV type of the csvfile,
 """
 parser = optparse.OptionParser(**args)
 
-parser.set_defaults(excel ='', column_sep = '')
-parser.add_option("-e", "--excel", metavar ="CHAR",
-                  help = """CHAR corresponds to a CSV type:
+parser.set_defaults(excel="", column_sep="")
+parser.add_option(
+    "-e",
+    "--excel",
+    metavar="CHAR",
+    help="""CHAR corresponds to a CSV type:
    		       'e': Excel-generated CSV file
-   		       't': Excel-generated TAB-delimited CSV file""")
-parser.add_option("-s", "--separator", dest = "column_sep",
-                  help = """column separator
-		   		       't' means Tab""")
+   		       't': Excel-generated TAB-delimited CSV file""",
+)
+parser.add_option(
+    "-s",
+    "--separator",
+    dest="column_sep",
+    help="""column separator
+		   		       't' means Tab""",
+)
 
-group = optparse.OptionGroup(parser, "Remarks", """If your CSV file contains special characters (e. g. umlauts,
+group = optparse.OptionGroup(
+    parser,
+    "Remarks",
+    """If your CSV file contains special characters (e. g. umlauts,
    accented letters, etc.) make sure it is coded in UTF-8 (unicode).
-   Else LyX will loose some cell contents. If your CSV file was not written according to the "Common Format and MIME Type for Comma-Separated Values (CSV) Files" (http://tools.ietf.org/html/rfc4180) there may be unexpected results.""")
+   Else LyX will loose some cell contents. If your CSV file was not written according to the "Common Format and MIME Type for Comma-Separated Values (CSV) Files" (http://tools.ietf.org/html/rfc4180) there may be unexpected results.""",
+)
 parser.add_option_group(group)
 
 (options, args) = parser.parse_args()
@@ -142,51 +156,51 @@ if len(args) == 1:
     fout = sys.stdout
 elif len(args) == 2:
     infile = args[0]
-    fout = open(args[1], 'w')
+    fout = open(args[1], "w")
 else:
     parser.print_help()
     sys.exit(1)
 
 if not os.path.exists(infile):
-	error('File "%s" not found.' % infile)
+    error('File "%s" not found.' % infile)
 
-dialects = {'' : None, 'e' : 'excel', 't' : 'excel-tab'}
+dialects = {"": None, "e": "excel", "t": "excel-tab"}
 if options.excel not in dialects:
     parser.print_help()
     sys.exit(1)
 dialect = dialects[options.excel]
 
 # Set Tab, if necessary
-if options.column_sep == 't':
-	options.column_sep = "\t"
+if options.column_sep == "t":
+    options.column_sep = "\t"
 
 # when no special column separator is given, try to detect it:
-if options.column_sep and dialect :
-    reader = csv.reader(open(infile), dialect = dialect, delimiter = options.column_sep)
+if options.column_sep and dialect:
+    reader = csv.reader(open(infile), dialect=dialect, delimiter=options.column_sep)
 else:
     guesser = csv.Sniffer()
     input_file = "".join(open(infile).readlines())
     try:
         dialect = guesser.sniff(input_file)
-        reader = csv.reader(open(infile), dialect = dialect)
+        reader = csv.reader(open(infile), dialect=dialect)
     except:
         # older versions (python < 2.5) of csv have problems (bugs)
         # that is why we try harder to get a result, this should work on most cases
         # as it assumes that the separator is a comma (the c in csv :-) )
         try:
-            reader = csv.reader(open(infile), dialect = dialect, delimiter = ',')
+            reader = csv.reader(open(infile), dialect=dialect, delimiter=",")
         except:
-            reader = csv.reader(open(infile), delimiter = ',')
+            reader = csv.reader(open(infile), delimiter=",")
 
 # read input
-num_cols = 1 # max columns
+num_cols = 1  # max columns
 rows = []
 
 for row in reader:
     num_cols = max(num_cols, len(row))
     rows.append(row)
 
-num_rows = len(rows) # number of lines
+num_rows = len(rows)  # number of lines
 
 # create a LyX file
 #####################
@@ -198,22 +212,22 @@ fout.write(header % (num_rows, num_cols))
 # write table
 ####################
 for i in range(num_cols):
-	fout.write('<column alignment="left" valignment="top" width="0pt">\n')
+    fout.write('<column alignment="left" valignment="top" width="0pt">\n')
 
 for j in range(num_rows):
-    row = ['<row>']
+    row = ["<row>"]
 
     ############################
     # write contents of one line
     ############################
     for i in range(len(rows[j])):
-        row.append( cell % rows[j][i].replace('\\','\\backslash\n'))
+        row.append(cell % rows[j][i].replace("\\", "\\backslash\n"))
 
     # If row has less columns than num_cols fill with blank entries
     for i in range(len(rows[j]), num_cols):
         row.append(cell % " ")
 
-    fout.write("\n".join(row) + '\n</row>\n')
+    fout.write("\n".join(row) + "\n</row>\n")
 
 #####################
 # write last part

@@ -81,11 +81,27 @@ import lyxpreview_tools
 
 from legacy_lyxpreview2ppm import extract_resolution, legacy_conversion_step1
 
-from lyxpreview_tools import bibtex_commands, check_latex_log, copyfileobj, \
-     error, filter_pages, find_exe, find_exe_or_terminate, \
-     join_metrics_and_rename, latex_commands, latex_file_re, make_texcolor, \
-     pdflatex_commands, progress, run_command, run_latex, run_tex, \
-     warning, write_metrics_info
+from lyxpreview_tools import (
+    bibtex_commands,
+    check_latex_log,
+    copyfileobj,
+    error,
+    filter_pages,
+    find_exe,
+    find_exe_or_terminate,
+    join_metrics_and_rename,
+    latex_commands,
+    latex_file_re,
+    make_texcolor,
+    pdflatex_commands,
+    progress,
+    run_command,
+    run_latex,
+    run_tex,
+    warning,
+    write_metrics_info,
+)
+
 
 def usage(prog_name):
     msg = """
@@ -109,6 +125,7 @@ Options:
 The colors are hexadecimal strings, eg 'faf0e6'."""
     return msg % prog_name
 
+
 # Returns a list of tuples containing page number and ascent fraction
 # extracted from dvipng output.
 # Use write_metrics_info to create the .metrics file with this info
@@ -116,7 +133,7 @@ def extract_metrics_info(dvipng_stdout):
     # "\[[0-9]+" can match two kinds of numbers: page numbers from dvipng
     # and glyph numbers from mktexpk. The glyph numbers always match
     # "\[[0-9]+\]" while the page number never is followed by "\]". Thus:
-    page_re = re.compile(r"\[([0-9]+)[^]]");
+    page_re = re.compile(r"\[([0-9]+)[^]]")
     metrics_re = re.compile("depth=(-?[0-9]+) height=(-?[0-9]+)")
 
     success = 0
@@ -136,7 +153,7 @@ def extract_metrics_info(dvipng_stdout):
 
         # Calculate the 'ascent fraction'.
         descent = float(match.group(1))
-        ascent  = float(match.group(2))
+        ascent = float(match.group(2))
 
         frac = 0.5
         if ascent < 0:
@@ -162,14 +179,13 @@ def extract_metrics_info(dvipng_stdout):
 def fix_latex_file(latex_file, pdf_output):
     # python 2 does not allow to declare a string as raw byte so we double
     # the backslashes and remove the r preffix
-    def_re = re.compile(b"(\\\\newcommandx|\\\\global\\\\long\\\\def)"
-                        b"(\\\\[a-zA-Z]+)")
+    def_re = re.compile(b"(\\\\newcommandx|\\\\global\\\\long\\\\def)(\\\\[a-zA-Z]+)")
 
     tmp = tempfile.TemporaryFile()
 
     changed = False
     macros = []
-    for line in open(latex_file, 'rb').readlines():
+    for line in open(latex_file, "rb").readlines():
         if not pdf_output and line.startswith(b"\\documentclass"):
             changed = True
             line += b"\\PassOptionsToPackage{draft}{microtype}\n"
@@ -187,7 +203,7 @@ def fix_latex_file(latex_file, pdf_output):
         tmp.write(line)
 
     if changed:
-        copyfileobj(tmp, open(latex_file,"wb"), 1)
+        copyfileobj(tmp, open(latex_file, "wb"), 1)
 
     return changed
 
@@ -203,9 +219,10 @@ def convert_to_ppm_format(pngtopnm, basename):
         if p2p_status:
             error("Unable to convert %s to ppm format" % png_file)
 
-        ppm = open(ppm_file, 'w')
+        ppm = open(ppm_file, "w")
         ppm.write(p2p_stdout)
         os.remove(png_file)
+
 
 # Returns a tuple of:
 # ps_pages: list of page indexes of pages containing PS literals
@@ -228,7 +245,9 @@ def find_ps_pages(dvi_file):
     dv2dt_status, dv2dt_output = run_command(dv2dt_call)
     psliteral_re = re.compile("^special[1-4] [0-9]+ '(\"|ps:)")
     hyperref_re = re.compile("^special[1-4] [0-9]+ 'ps:.*/DEST pdfmark")
-    pdffile_re = re.compile("^special[1-4] [0-9]+ 'PSfile=.*\\.(pdf|png|jpg|jpeg|PDF|PNG|JPG|JPEG)")
+    pdffile_re = re.compile(
+        "^special[1-4] [0-9]+ 'PSfile=.*\\.(pdf|png|jpg|jpeg|PDF|PNG|JPG|JPEG)"
+    )
 
     # Parse the dtl file looking for PostScript specials and pdflatex files.
     # Pages using PostScript specials or pdflatex files are recorded in
@@ -307,9 +326,10 @@ def find_ps_pages(dvi_file):
         pages_parameter = pages_parameter.rstrip(",")
         # We've to manage the case in which the last page is closing a range
         if (not index in ps_or_pdf_pages) and (not skip) and (last != index):
-                pages_parameter += "-" + str(index)
+            pages_parameter += "-" + str(index)
 
     return (ps_pages, pdf_pages, page_index, pages_parameter)
+
 
 def main(argv):
     # Set defaults.
@@ -325,9 +345,24 @@ def main(argv):
 
     # Parse and manipulate the command line arguments.
     try:
-        (opts, args) = getopt.gnu_getopt(argv[1:], "dhv", ["bibtex=", "bg=",
-            "debug", "dpi=", "fg=", "help", "latex=", "lilypond",
-            "lilypond-book=", "png", "ppm", "verbose"])
+        (opts, args) = getopt.gnu_getopt(
+            argv[1:],
+            "dhv",
+            [
+                "bibtex=",
+                "bg=",
+                "debug",
+                "dpi=",
+                "fg=",
+                "help",
+                "latex=",
+                "lilypond",
+                "lilypond-book=",
+                "png",
+                "ppm",
+                "verbose",
+            ],
+        )
     except getopt.GetoptError as err:
         error(f"{err}\n{usage(script_name)}")
 
@@ -376,7 +411,7 @@ def main(argv):
         os.chdir(dir)
 
     if lyxpreview_tools.verbose:
-        f_out = open('verbose.txt', 'a')
+        f_out = open("verbose.txt", "a")
         sys.stdout = f_out
         sys.stderr = f_out
 
@@ -391,22 +426,21 @@ def main(argv):
     progress("Resolution (dpi): %s" % dpi)
     progress("File to process: %s" % input_path)
 
-    fg_color = bytes(fg_color, 'ascii')
+    fg_color = bytes(fg_color, "ascii")
     if bg_color != "transparent":
-        bg_color = bytes(bg_color, 'ascii')
+        bg_color = bytes(bg_color, "ascii")
 
-    fg_color_dvipng = make_texcolor(fg_color, False).decode('ascii')
+    fg_color_dvipng = make_texcolor(fg_color, False).decode("ascii")
     if bg_color == "transparent":
         bg_color_dvipng = "Transparent"
     else:
-        bg_color_dvipng = make_texcolor(bg_color, False).decode('ascii')
+        bg_color_dvipng = make_texcolor(bg_color, False).decode("ascii")
 
     # External programs used by the script.
     latex = find_exe_or_terminate(latex or latex_commands)
     bibtex = find_exe(bibtex or bibtex_commands)
     if lilypond:
-        lilypond_book = find_exe_or_terminate(lilypond_book or
-            ["lilypond-book"])
+        lilypond_book = find_exe_or_terminate(lilypond_book or ["lilypond-book"])
         if lilypond_book and latex == "latex":
             # with lilypond, we default to pdflatex rather than latex
             # as we do not want to deal with eps conversion (see #13103)
@@ -445,29 +479,33 @@ def main(argv):
 
     if pdf_output:
         progress("Using the legacy conversion method (PDF support)")
-        return legacy_conversion_step1(latex_file, dpi, output_format, fg_color,
-            bg_color, latex, pdf_output)
+        return legacy_conversion_step1(
+            latex_file, dpi, output_format, fg_color, bg_color, latex, pdf_output
+        )
 
     # This can go once dvipng becomes widespread.
     dvipng = find_exe(["dvipng"])
     if dvipng == None:
         progress("Using the legacy conversion method (dvipng not found)")
-        return legacy_conversion_step1(latex_file, dpi, output_format, fg_color,
-            bg_color, latex, pdf_output)
+        return legacy_conversion_step1(
+            latex_file, dpi, output_format, fg_color, bg_color, latex, pdf_output
+        )
 
     dv2dt = find_exe(["dv2dt"])
     if dv2dt == None:
         progress("Using the legacy conversion method (dv2dt not found)")
-        return legacy_conversion_step1(latex_file, dpi, output_format, fg_color,
-            bg_color, latex, pdf_output)
+        return legacy_conversion_step1(
+            latex_file, dpi, output_format, fg_color, bg_color, latex, pdf_output
+        )
 
     pngtopnm = ""
     if output_format == "ppm":
         pngtopnm = find_exe(["pngtopnm"])
         if pngtopnm == None:
             progress("Using the legacy conversion method (pngtopnm not found)")
-            return legacy_conversion_step1(latex_file, dpi, output_format,
-                fg_color, bg_color, latex, pdf_output)
+            return legacy_conversion_step1(
+                latex_file, dpi, output_format, fg_color, bg_color, latex, pdf_output
+            )
 
     # Compile the latex file.
     error_pages = []
@@ -485,14 +523,15 @@ def main(argv):
         # No DVI, is there a PDF?
         pdf_file = latex_file_re.sub(".pdf", latex_file)
         if os.path.isfile(pdf_file):
-            progress("%s produced a PDF output, fallback to legacy." \
-                % (os.path.basename(latex)))
+            progress(
+                "%s produced a PDF output, fallback to legacy." % (os.path.basename(latex))
+            )
             progress("Using the legacy conversion method (PDF support)")
-            return legacy_conversion_step1(latex_file, dpi, output_format,
-                fg_color, bg_color, latex, True)
+            return legacy_conversion_step1(
+                latex_file, dpi, output_format, fg_color, bg_color, latex, True
+            )
         else:
-            error("No DVI or PDF output. %s failed." \
-                % (os.path.basename(latex)))
+            error("No DVI or PDF output. %s failed." % (os.path.basename(latex)))
 
     # Look for PS literals or inclusion of pdflatex files in DVI pages
     # ps_pages: list of indexes of pages containing PS literals
@@ -504,27 +543,38 @@ def main(argv):
     # If all pages need PostScript or pdflatex, directly use the legacy method.
     if len(ps_pages) == page_count:
         progress("Using the legacy conversion method (PostScript support)")
-        return legacy_conversion_step1(latex_file, dpi, output_format, fg_color,
-            bg_color, latex, pdf_output)
+        return legacy_conversion_step1(
+            latex_file, dpi, output_format, fg_color, bg_color, latex, pdf_output
+        )
     elif len(pdf_pages) == page_count:
         progress("Using the legacy conversion method (PDF support)")
-        return legacy_conversion_step1(latex_file, dpi, output_format, fg_color,
-            bg_color, "pdflatex", True)
+        return legacy_conversion_step1(
+            latex_file, dpi, output_format, fg_color, bg_color, "pdflatex", True
+        )
 
     # Retrieve resolution
     resolution = extract_resolution(latex_log, dpi)
 
     # Run the dvi file through dvipng.
-    dvipng_call = '%s -Ttight -depth -height -D %d -fg "%s" -bg "%s" %s "%s"' \
-        % (dvipng, resolution, fg_color_dvipng, bg_color_dvipng, pages_parameter, dvi_file)
+    dvipng_call = '%s -Ttight -depth -height -D %d -fg "%s" -bg "%s" %s "%s"' % (
+        dvipng,
+        resolution,
+        fg_color_dvipng,
+        bg_color_dvipng,
+        pages_parameter,
+        dvi_file,
+    )
     dvipng_status, dvipng_stdout = run_command(dvipng_call)
 
     if dvipng_status:
-        warning("%s failed to generate images from %s... fallback to legacy method" \
-              % (os.path.basename(dvipng), dvi_file))
+        warning(
+            "%s failed to generate images from %s... fallback to legacy method"
+            % (os.path.basename(dvipng), dvi_file)
+        )
         progress("Using the legacy conversion method (dvipng failed)")
-        return legacy_conversion_step1(latex_file, dpi, output_format, fg_color,
-            bg_color, latex, pdf_output)
+        return legacy_conversion_step1(
+            latex_file, dpi, output_format, fg_color, bg_color, latex, pdf_output
+        )
 
     # Extract metrics info from dvipng_stdout.
     metrics_file = latex_file_re.sub(".metrics", latex_file)
@@ -540,16 +590,18 @@ def main(argv):
         # Pass the new LaTeX file to the legacy method
         progress("Pages %s include postscript specials" % ps_pages)
         progress("Using the legacy conversion method (PostScript support)")
-        legacy_status, legacy_metrics = legacy_conversion_step1(legacy_latex_file,
-            dpi, output_format, fg_color, bg_color, latex, pdf_output, True)
+        legacy_status, legacy_metrics = legacy_conversion_step1(
+            legacy_latex_file, dpi, output_format, fg_color, bg_color, latex, pdf_output, True
+        )
 
         # Now we need to mix metrics data from dvipng and the legacy method
         original_bitmap = latex_file_re.sub("%d." + output_format, legacy_latex_file)
         destination_bitmap = latex_file_re.sub("%d." + output_format, latex_file)
 
         # Join metrics from dvipng and legacy, and rename legacy bitmaps
-        join_metrics_and_rename(dvipng_metrics, legacy_metrics, ps_pages,
-            original_bitmap, destination_bitmap)
+        join_metrics_and_rename(
+            dvipng_metrics, legacy_metrics, ps_pages, original_bitmap, destination_bitmap
+        )
 
     # If some pages require running pdflatex pass them to legacy method
     if len(pdf_pages) > 0:
@@ -561,16 +613,18 @@ def main(argv):
         # Pass the new LaTeX file to the legacy method
         progress("Pages %s require processing with pdflatex" % pdf_pages)
         progress("Using the legacy conversion method (PDF support)")
-        legacy_status, legacy_metrics = legacy_conversion_step1(legacy_latex_file,
-            dpi, output_format, fg_color, bg_color, "pdflatex", True, True)
+        legacy_status, legacy_metrics = legacy_conversion_step1(
+            legacy_latex_file, dpi, output_format, fg_color, bg_color, "pdflatex", True, True
+        )
 
         # Now we need to mix metrics data from dvipng and the legacy method
         original_bitmap = latex_file_re.sub("%d." + output_format, legacy_latex_file)
         destination_bitmap = latex_file_re.sub("%d." + output_format, latex_file)
 
         # Join metrics from dvipng and legacy, and rename legacy bitmaps
-        join_metrics_and_rename(dvipng_metrics, legacy_metrics, pdf_pages,
-            original_bitmap, destination_bitmap)
+        join_metrics_and_rename(
+            dvipng_metrics, legacy_metrics, pdf_pages, original_bitmap, destination_bitmap
+        )
 
     # Invalidate metrics for pages that produced errors
     if len(error_pages) > 0:
@@ -591,6 +645,7 @@ def main(argv):
     write_metrics_info(dvipng_metrics, metrics_file)
 
     return (0, dvipng_metrics)
+
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv)[0])

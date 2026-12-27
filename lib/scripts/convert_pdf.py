@@ -21,8 +21,10 @@ from lyxpreview_tools import error, find_exe_or_terminate, run_command
 
 
 def usage(prog_name):
-    return "Usage: %s <ps or pdf input file> <pdf output file> <screen|ebook|printer|prepress>" \
+    return (
+        "Usage: %s <ps or pdf input file> <pdf output file> <screen|ebook|printer|prepress>"
         % prog_name
+    )
 
 
 def main(argv):
@@ -35,9 +37,11 @@ def main(argv):
         error(usage(argv[0]))
 
     gs = find_exe_or_terminate(["gswin32c", "gswin64c", "gs"])
-    gs_call = '%s -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite ' \
-              '-dCompatibilityLevel=1.4 -dPDFSETTINGS=/%s ' \
-              '-sOutputFile="%s" "%s"' % (gs, pdfsettings, output, source)
+    gs_call = (
+        "%s -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite "
+        "-dCompatibilityLevel=1.4 -dPDFSETTINGS=/%s "
+        '-sOutputFile="%s" "%s"' % (gs, pdfsettings, output, source)
+    )
 
     gs_status, gs_stdout = run_command(gs_call)
     if gs_stdout:

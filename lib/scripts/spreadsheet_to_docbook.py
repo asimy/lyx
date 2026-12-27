@@ -38,11 +38,13 @@ def process_file(contents):
     contents = contents.replace("</u>", "</emphasis>")
 
     contents = re.sub(r"<font color=\"(.*)\">", "<phrase role='color \\1'>", contents)
-    assert '<font' not in contents  # If this happens, implement something to catch these cases.
-    contents = contents.replace("</font>", "</phrase>")  # Generates invalid XML if there are still font tags left...
+    assert "<font" not in contents  # If this happens, implement something to catch these cases.
+    contents = contents.replace(
+        "</font>", "</phrase>"
+    )  # Generates invalid XML if there are still font tags left...
 
     # If the table has a caption, then the right tag is <table>. Otherwise, it's <informaltable>.
-    if '<caption>' not in contents:
+    if "<caption>" not in contents:
         contents = contents.replace("<table", "<informaltable")
         contents = contents.replace("</table>", "</informaltable>")
 
@@ -59,8 +61,11 @@ if __name__ == "__main__":
     else:
         # Read from output of ssconvert
         assert len(sys.argv) == 3  # Script name, file to process, output file.
-        proc = subprocess.Popen(["ssconvert", "--export-type=Gnumeric_html:xhtml", sys.argv[1], "fd://1"], stdout=subprocess.PIPE)
-        f = open(sys.argv[2], 'w')
+        proc = subprocess.Popen(
+            ["ssconvert", "--export-type=Gnumeric_html:xhtml", sys.argv[1], "fd://1"],
+            stdout=subprocess.PIPE,
+        )
+        f = open(sys.argv[2], "w")
         sys.stdout = f  # Redirect stdout to the output file.
         contents = proc.stdout.read()
 

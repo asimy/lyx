@@ -1,7 +1,5 @@
 #! /usr/bin/python3
 
-from __future__ import print_function
-
 # file ReplaceValues.py
 #
 # This file is part of LyX, the document processor.
@@ -18,36 +16,37 @@ import codecs
 Subst = {}  # map of desired substitutions
 prog = re.compile("")
 
+
 def createProg():
-    matchingS = u"\\b|\\b".join(Subst.keys())
-    pattern = u"".join(["(.*)(\\b", matchingS, "\\b)(.*)"])
+    matchingS = "\\b|\\b".join(Subst.keys())
+    pattern = "".join(["(.*)(\\b", matchingS, "\\b)(.*)"])
     return re.compile(pattern)
+
 
 def SubstituteDataInLine(line):
     m = prog.match(line)
     if m:
-        return "".join([SubstituteDataInLine(m.group(1)),
-                        Subst[m.group(2)],
-                        SubstituteDataInLine(m.group(3))])
+        return "".join(
+            [
+                SubstituteDataInLine(m.group(1)),
+                Subst[m.group(2)],
+                SubstituteDataInLine(m.group(3)),
+            ]
+        )
     return line
 
 
 def SubstituteDataInFile(InFile):
-    for line in codecs.open(InFile, 'r', 'UTF-8'):
+    for line in codecs.open(InFile, "r", "UTF-8"):
         print(SubstituteDataInLine(line[:-1]))
+
 
 ##########################################
 
 # ensure standard output with UTF8 encoding:
-if sys.version_info < (3,0):
-    sys.stdout = codecs.getwriter('UTF-8')(sys.stdout)
-else:
-    sys.stdout = codecs.getwriter('UTF-8')(sys.stdout.buffer)
+sys.stdout = codecs.getwriter("UTF-8")(sys.stdout.buffer)
 
-for arg in sys.argv[1:]:         # skip first arg (name of this script)
-    if sys.version_info < (3,0):
-        # support non-ASCII characters in arguments
-        arg = arg.decode(sys.stdin.encoding or 'UTF-8')
+for arg in sys.argv[1:]:  # skip first arg (name of this script)
     entry = arg.split("=", 1)
     if len(entry) == 2:
         key, val = entry

@@ -911,7 +911,7 @@ def convert_mhchem(document):
         # pre-1.5.x document
         i = find_token(document.header, "\\use_amsmath", 0)
     if i == -1:
-        document.warning("Malformed LyX document: " "Could not find amsmath or esint setting.")
+        document.warning("Malformed LyX document: Could not find amsmath or esint setting.")
         return
     document.header.insert(i + 1, "\\use_mhchem %d" % mhchem)
     # remove LyX-inserted preamble
@@ -926,7 +926,7 @@ def revert_mhchem(document):
     try:
         mhchem = int(mhchem)
     except ValueError:
-        document.warning("Malformed LyX document: " "Could not find mhchem setting.")
+        document.warning("Malformed LyX document: Could not find mhchem setting.")
         mhchem = 1  # "auto"
     # mhchem in {0: "off", 1: "auto", 2: "on"}
 

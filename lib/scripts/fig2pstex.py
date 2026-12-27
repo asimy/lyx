@@ -41,7 +41,9 @@ outbase = os.path.splitext(output)[0]
 
 # Generate the EPS file
 # Generate the PSTEX_T file
-if os.system(f'fig2dev -Lpstex {input} {outbase}.eps') != 0 or \
-  os.system(f'fig2dev -Lpstex_t -p{outbase} {input} {output}') != 0:
-  print ('fig2dev fails')
-  sys.exit(1)
+if (
+    os.system(f"fig2dev -Lpstex {input} {outbase}.eps") != 0
+    or os.system(f"fig2dev -Lpstex_t -p{outbase} {input} {output}") != 0
+):
+    print("fig2dev fails")
+    sys.exit(1)

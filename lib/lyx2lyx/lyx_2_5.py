@@ -30,12 +30,12 @@ from lyx2lyx_tools import (
     latex_length,
     lyx2latex,
     put_cmd_in_ert,
-    revert_language
+    revert_language,
 )
 
 # Uncomment only what you need to import, please (parser_tools):
-#    check_token, count_pars_in_inset, del_complete_lines, 
-#    del_value, find_complete_lines, 
+#    check_token, count_pars_in_inset, del_complete_lines,
+#    del_value, find_complete_lines,
 #    find_re, find_token_backwards, find_token_exact,
 #    find_tokens,
 #    get_option_value,
@@ -53,7 +53,7 @@ from parser_tools import (
     get_bool_value,
     get_quoted_value,
     get_value,
-    set_bool_value
+    set_bool_value,
 )
 
 ####################################################################
@@ -237,12 +237,13 @@ def convert_he_letter(document):
 chicago_local_layout = [
     "### Inserted by lyx2lyx (biblatex-chicago) ###",
     "Requires biblatex-chicago",
-    "### End of insertion by lyx2lyx (biblatex-chicago) ###" "",
+    "### End of insertion by lyx2lyx (biblatex-chicago) ###",
 ]
+
 
 def convert_biblatex_chicago(document):
     """Convert biblatex-chicago documents"""
-    
+
     chicago = document.del_local_layout(chicago_local_layout)
     if not chicago:
         chicago = document.del_from_header(["Requires biblatex-chicago"])
@@ -295,7 +296,7 @@ def revert_biblatex_chicago(document):
     # 2. Do we use biblatex-chicago?
     if engine != "biblatex-chicago":
         return
-    
+
     # 3. Reset cite engine
     document.header[i] = "\\cite_engine biblatex"
 
@@ -320,7 +321,7 @@ def revert_biblatex_chicago(document):
             if i == -1:
                 document.warning("Malformed document! Missing \\biblio_style")
             else:
-                document.header[i+1:i+1] = ["\\biblio_options authordate"]
+                document.header[i + 1 : i + 1] = ["\\biblio_options authordate"]
 
     # 6. Set local layout
     document.append_local_layout(chicago_local_layout)
@@ -403,7 +404,7 @@ def revert_nptextcite(document):
     # 2. Do we use biblatex?
     if engine != "biblatex" and engine != "biblatex-natbib":
         return
-    
+
     # 3. and APA?
     cetype = "authoryear"
     i = find_token(document.header, "\\biblatex_citestyle", 0)
@@ -479,13 +480,13 @@ def revert_nomencl_textwidth(document):
         # change set_width to "none"
         k = find_token(document.body, "set_width", i, j)
         if k != -1:
-            document.body[k] = "set_width \"none\""
+            document.body[k] = 'set_width "none"'
         tw = get_quoted_value(document.body, "width", i, j)
         # delete width
         del_token(document.body, "width", i, j)
         # Insert ERT
         res = "\\settowidth{\\nomlabelwidth}{" + tw + "}"
-        document.body[i : i] = put_cmd_in_ert([res])
+        document.body[i:i] = put_cmd_in_ert([res])
         i = j
 
 
@@ -511,37 +512,41 @@ def convert_nomencl(document):
         symbol = get_quoted_value(document.body, "symbol", i, j)
         description = get_quoted_value(document.body, "description", i, j)
 
-        newins = ["\\begin_inset Nomenclature", "status open", "", "\\begin_layout Plain Layout"]
+        newins = [
+            "\\begin_inset Nomenclature",
+            "status open",
+            "",
+            "\\begin_layout Plain Layout",
+        ]
         if prefix:
-            newins += ["\\begin_inset Argument 1",
-                       "status open",
-                       "",
-                       "\\begin_layout Plain Layout",
-                       prefix,
-                       "\\end_layout",
-                       "",
-                       "\\end_inset",
-                       ""]
+            newins += [
+                "\\begin_inset Argument 1",
+                "status open",
+                "",
+                "\\begin_layout Plain Layout",
+                prefix,
+                "\\end_layout",
+                "",
+                "\\end_inset",
+                "",
+            ]
         if literal == "true":
-            newins += put_cmd_in_ert(symbol.replace("\\\\", "\\").replace("\\\"", "\""))
+            newins += put_cmd_in_ert(symbol.replace("\\\\", "\\").replace('\\"', '"'))
         else:
-            newins += [symbol.replace("\\\"", "\"")]
+            newins += [symbol.replace('\\"', '"')]
         if description:
-            newins += ["\\begin_inset Argument post:1",
-                       "status open",
-                       "",
-                       "\\begin_layout Plain Layout"]
+            newins += [
+                "\\begin_inset Argument post:1",
+                "status open",
+                "",
+                "\\begin_layout Plain Layout",
+            ]
             if literal == "true":
-                newins += put_cmd_in_ert(description.replace("\\\\", "\\").replace("\\\"", "\""))
+                newins += put_cmd_in_ert(description.replace("\\\\", "\\").replace('\\"', '"'))
             else:
-                newins += [description.replace("\\\"", "\"")]
-            newins += ["\\end_layout",
-                       "",
-                       "\\end_inset",
-                       ""]
-        newins += ["\\end_layout",
-                   "",
-                   "\\end_inset"]
+                newins += [description.replace('\\"', '"')]
+            newins += ["\\end_layout", "", "\\end_inset", ""]
+        newins += ["\\end_layout", "", "\\end_inset"]
         document.body[i : j + 1] = newins
 
 
@@ -615,21 +620,31 @@ def revert_nomencl(document):
 
         newins = ["\\begin_inset CommandInset nomenclature", "LatexCommand nomenclature"]
         if prefix:
-            newins += ["prefix \"" + lyx2latex(document, prefix) + "\""]
+            newins += ['prefix "' + lyx2latex(document, prefix) + '"']
         if symbol:
             if literal == "true":
-                newins += ["symbol \"" + lyx2latex(document, symbol).replace("\\", "\\\\").replace("\"", "\\\"") + "\""]
+                newins += [
+                    'symbol "'
+                    + lyx2latex(document, symbol).replace("\\", "\\\\").replace('"', '\\"')
+                    + '"'
+                ]
             else:
-                newins += ["symbol \"" + lyx2latex(document, symbol).replace("\"", "\\\"") + "\""]
+                newins += ['symbol "' + lyx2latex(document, symbol).replace('"', '\\"') + '"']
         if description:
             if literal == "true":
-                newins += ["description \"" + lyx2latex(document, description).replace("\\", "\\\\").replace("\"", "\\\"") + "\""]
+                newins += [
+                    'description "'
+                    + lyx2latex(document, description).replace("\\", "\\\\").replace('"', '\\"')
+                    + '"'
+                ]
             else:
-                newins += ["description \"" + lyx2latex(document, description).replace("\"", "\\\"") + "\""]
-        newins += ["literal \"" + literal + "\""]
+                newins += [
+                    'description "' + lyx2latex(document, description).replace('"', '\\"') + '"'
+                ]
+        newins += ['literal "' + literal + '"']
 
         j = find_end_of_inset(document.body, i)
-        document.body[i : j] = newins
+        document.body[i:j] = newins
 
         i += 1
 
@@ -653,7 +668,7 @@ def convert_index_sc(document):
 
         escchars = ["!", "@", "|"]
         for ec in escchars:
-            k = i;
+            k = i
             while True:
                 j = find_end_of_inset(document.body, i)
                 k = find_substring(document.body, ec, k, j)
@@ -663,16 +678,16 @@ def convert_index_sc(document):
                 if inInset and inInset[0] == "ERT":
                     k += 1
                     continue
-                    
+
                 line = document.body[k]
                 chunks = line.split(ec)
                 repl = []
-                chunks_len = len(chunks)-1
+                chunks_len = len(chunks) - 1
                 for ch in chunks[:-1]:
                     repl += [ch]
                     repl += put_cmd_in_ert(ec)
                 repl += chunks[-1:]
-                document.body[k:k+1] = repl
+                document.body[k : k + 1] = repl
         i += 1
 
 
@@ -695,7 +710,7 @@ def revert_index_sc(document):
 
         escchars = ["!", "@", "|"]
         for ec in escchars:
-            k = i;
+            k = i
             while True:
                 j = find_end_of_inset(document.body, i)
                 k = find_substring(document.body, ec, k, j)
@@ -705,17 +720,17 @@ def revert_index_sc(document):
                 if inInset and inInset[0] == "ERT":
                     k += 1
                     continue
-                    
+
                 line = document.body[k]
                 chunks = line.split(ec)
                 repl = []
-                chunks_len = len(chunks)-1
+                chunks_len = len(chunks) - 1
                 for ch in chunks[:-1]:
                     repl += [ch]
-                    repl += put_cmd_in_ert("\"")
+                    repl += put_cmd_in_ert('"')
                     repl += [ec]
                 repl += chunks[-1:]
-                document.body[k:k+1] = repl
+                document.body[k : k + 1] = repl
                 k += len(repl)
         i += 1
 
@@ -733,12 +748,13 @@ def revert_nomentbl(document):
     del document.header[i]
 
     # store options
-    document.append_local_layout([r"### Inserted by lyx2lyx (nomencl) ###",
-                                  r"PackageOptions nomencl %s" % opts])
+    document.append_local_layout(
+        [r"### Inserted by lyx2lyx (nomencl) ###", r"PackageOptions nomencl %s" % opts]
+    )
 
     if opts.find("nomentbl") == -1:
         return
-    
+
     # revert insets to ERT
     have_nomencl = False
     i = 0
@@ -855,9 +871,17 @@ def revert_nomentbl(document):
         res = put_cmd_in_ert(["\\nomenclature"])
         if prefix:
             res += put_cmd_in_ert(["["]) + prefix + put_cmd_in_ert(["]"])
-        res += put_cmd_in_ert(["{"]) + symbol + put_cmd_in_ert(["}{"]) \
-            + description + put_cmd_in_ert(["}{"]) + unit + put_cmd_in_ert(["}{"]) \
-            + note + put_cmd_in_ert(["}"])
+        res += (
+            put_cmd_in_ert(["{"])
+            + symbol
+            + put_cmd_in_ert(["}{"])
+            + description
+            + put_cmd_in_ert(["}{"])
+            + unit
+            + put_cmd_in_ert(["}{"])
+            + note
+            + put_cmd_in_ert(["}"])
+        )
 
         j = find_end_of_inset(document.body, i)
         document.body[i : j + 1] = res
@@ -881,7 +905,7 @@ def revert_langopts(document):
 
 def revert_new_polyglossia_languages(document):
     """Emulate support for Simplified Chinese, Traditional Chinese, Japanese, Sorani Kurdish,
-       Classic, Ecclesiastic and Medieval Latin, N'ko, Odia, Punjabi, and Uyghur with polyglossia."""
+    Classic, Ecclesiastic and Medieval Latin, N'ko, Odia, Punjabi, and Uyghur with polyglossia."""
 
     # Does the document use polyglossia?
     use_polyglossia = False
@@ -926,7 +950,7 @@ def revert_new_polyglossia_languages(document):
 
     for lang in used_languages:
         revert_language(document, lang, *new_languages[lang])
- 
+
 
 def revert_new_babel_languages(document):
     """Emulate support for Amharic, Armenian, Asturian, Bengali, Church Slavonic,
@@ -1012,11 +1036,17 @@ def revert_new_babel_languages(document):
         document.body[i] = "\\lang russian"
 
     if have_oldrussian:
-        add_to_preamble(document, ["\\AddToHook{package/babel/after}{\\languageattribute{russian}{ancient}}"])
+        add_to_preamble(
+            document,
+            ["\\AddToHook{package/babel/after}{\\languageattribute{russian}{ancient}}"],
+        )
 
     # Some babel languages require special treatment with unicode engines
     if get_bool_value(document.header, "\\use_non_tex_fonts"):
-        if document.language == "hebrew" or find_token(document.body, "\\lang oldrussian", 0) != -1:
+        if (
+            document.language == "hebrew"
+            or find_token(document.body, "\\lang oldrussian", 0) != -1
+        ):
             add_to_preamble(document, ["\\PassOptionsToPackage{provide*=*}{babel}"])
 
 
@@ -1061,6 +1091,7 @@ def revert_mathml_version(document):
 
         # remove header
         del document.header[i]
+
 
 xcolor_names = [
     "DVIPS:Apricot",
@@ -1589,7 +1620,7 @@ xcolor_names = [
     "X11:Gray0",
     "X11:Green0",
     "X11:Maroon0",
-    "X11:Purple0"
+    "X11:Purple0",
 ]
 
 
@@ -1666,11 +1697,8 @@ def revert_textcolor(document):
         if dvips == True:
             opts.append("dvipsnames")
         options = "\\SetKeys[xcolor]{" + ",".join(opts) + "}"
-        add_to_preamble(
-            document,
-            ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}",
-             options]
-        )
+        add_to_preamble(document, ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}", options])
+
 
 def revert_custom_colors(document):
     "reverts custom colors to TeX code"
@@ -1689,7 +1717,9 @@ def revert_custom_colors(document):
         red = hex2ratio(colorcode[1:3])
         green = hex2ratio(colorcode[3:5])
         blue = hex2ratio(colorcode[5:7])
-        defs.append("\\definecolor{" + colorname + "}{rgb}{" + red + "," + green + "," + blue + "}")
+        defs.append(
+            "\\definecolor{" + colorname + "}{rgb}{" + red + "," + green + "," + blue + "}"
+        )
         i += 1
 
     if len(defs) == 0:
@@ -1701,7 +1731,7 @@ def revert_custom_colors(document):
         [
             "% To set the background color",
             "\\@ifundefined{definecolor}{\\usepackage{color}}{}",
-            df
+            df,
         ],
     )
     i = 0
@@ -1771,9 +1801,11 @@ def revert_doc_col(document, color, default_value, xcolor, x11, svg, dvips, none
             del document.header[i]
             return
         # check whether it is a color also otherwise used
-        color_used = find_token(document.body, "\\color " + value) != -1 \
-        or find_token(document.body, "framecolor \"" + value) != -1 \
-        or find_token(document.body, "backgroundcolor \"" + value) != -1
+        color_used = (
+            find_token(document.body, "\\color " + value) != -1
+            or find_token(document.body, 'framecolor "' + value) != -1
+            or find_token(document.body, 'backgroundcolor "' + value) != -1
+        )
         # check whether it is a known latexcolor
         if value in list(xcolor_names):
             if color_used == False and value.find(":") != -1:
@@ -1795,9 +1827,11 @@ def revert_doc_col(document, color, default_value, xcolor, x11, svg, dvips, none
                     # and delete custom color definition if not otherwise used
                     del document.header[j]
             else:
-               # custom color not found. We can only warn
-               document.warning("%s %s not found, we will set back to default!" % (color, value))
-               del document.header[i]
+                # custom color not found. We can only warn
+                document.warning(
+                    "%s %s not found, we will set back to default!" % (color, value)
+                )
+                del document.header[i]
 
 
 def revert_doc_colors(document):
@@ -1811,7 +1845,7 @@ def revert_doc_colors(document):
     revert_doc_col(document, "\\backgroundcolor", "none", xcolor, x11, svg, dvips, False)
     revert_doc_col(document, "\\notefontcolor", "lightgray", xcolor, x11, svg, dvips, True)
     revert_doc_col(document, "\\boxbgcolor", "red", xcolor, x11, svg, dvips, True)
-    
+
     # Preamble stuff if needed
     if xcolor == True:
         opts = []
@@ -1822,11 +1856,7 @@ def revert_doc_colors(document):
         if dvips == True:
             opts.append("dvipsnames")
         options = "\\SetKeys[xcolor]{" + ",".join(opts) + "}"
-        add_to_preamble(
-            document,
-            ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}",
-             options]
-        )
+        add_to_preamble(document, ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}", options])
 
 
 basic_box_colors = [
@@ -1851,7 +1881,7 @@ basic_box_colors = [
     "teal",
     "violet",
     "white",
-    "yellow"
+    "yellow",
 ]
 
 
@@ -1885,11 +1915,11 @@ def revert_colorbox(document):
         # Set params to default
         p1 = find_token(document.body, "framecolor", i, j)
         if p1 != -1:
-            document.body[p1] = "framecolor \"default\""
+            document.body[p1] = 'framecolor "default"'
         p2 = find_token(document.body, "backgroundcolor", i, j)
         if p2 != -1:
-            document.body[p2] = "backgroundcolor \"none\""
-        
+            document.body[p2] = 'backgroundcolor "none"'
+
         if "Box Boxed" not in document.body[i]:
             i += 1
             continue
@@ -1913,10 +1943,10 @@ def revert_colorbox(document):
         options = "\\SetKeys[xcolor]{" + ",".join(opts) + "}"
         for color in list(xcolor_names):
             if framecolor == color.lower():
-               framecolor = color.split(":")[1]
+                framecolor = color.split(":")[1]
             if backcolor == color.lower():
-               backcolor = color.split(":")[1]
-        
+                backcolor = color.split(":")[1]
+
         add_to_preamble(document, ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}", options])
         # insert the closing brace first (keeps indices 'i' and 'einset' valid)
         document.body[einset + 1 : einset + 1] = put_cmd_in_ert("}")
@@ -1963,9 +1993,11 @@ def revert_colortbl(document):
         gbordercol = get_value(document.header, "\\table_border_color", i)
         del document.header[i]
         # check whether it is a color also otherwise used
-        color_used = find_token(document.body, "\\color " + gbordercol) != -1 \
-        or find_token(document.body, "framecolor \"" + gbordercol) \
-        or find_token(document.body, "backgroundcolor \"" + gbordercol)
+        color_used = (
+            find_token(document.body, "\\color " + gbordercol) != -1
+            or find_token(document.body, 'framecolor "' + gbordercol)
+            or find_token(document.body, 'backgroundcolor "' + gbordercol)
+        )
         if color_used == True:
             handledcolors.append(gbordercol)
         # check whether it is a known latexcolor only used here
@@ -1987,7 +2019,7 @@ def revert_colortbl(document):
             bordercolor_tex = gbordercol
             for color in list(xcolor_names):
                 if gbordercol == color.lower():
-                   bordercolor_tex = color.split(":")[1]
+                    bordercolor_tex = color.split(":")[1]
             preamble.append("\\arrayrulecolor{%s}" % bordercolor_tex)
             colortbl = True
 
@@ -2000,9 +2032,11 @@ def revert_colortbl(document):
         del document.header[i]
         if goddrowcol not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = find_token(document.body, "\\color " + goddrowcol) != -1 \
-            or find_token(document.body, "framecolor \"" + goddrowcol) != -1 \
-            or find_token(document.body, "backgroundcolor \"" + goddrowcol) != -1
+            color_used = (
+                find_token(document.body, "\\color " + goddrowcol) != -1
+                or find_token(document.body, 'framecolor "' + goddrowcol) != -1
+                or find_token(document.body, 'backgroundcolor "' + goddrowcol) != -1
+            )
             if color_used == True:
                 handledcolors.append(goddrowcol)
             # check whether it is a known latexcolor only used here
@@ -2035,9 +2069,11 @@ def revert_colortbl(document):
         del document.header[i]
         if gevenrowcol not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = find_token(document.body, "\\color " + gevenrowcol) != -1 \
-            or find_token(document.body, "framecolor \"" + gevenrowcol) != -1 \
-            or find_token(document.body, "backgroundcolor \"" + gevenrowcol) != -1
+            color_used = (
+                find_token(document.body, "\\color " + gevenrowcol) != -1
+                or find_token(document.body, 'framecolor "' + gevenrowcol) != -1
+                or find_token(document.body, 'backgroundcolor "' + gevenrowcol) != -1
+            )
             if color_used == True:
                 handledcolors.append(gevenrowcol)
             # check whether it is a known latexcolor only used here
@@ -2068,10 +2104,11 @@ def revert_colortbl(document):
         galtrowstart = get_value(document.header, "\\table_alt_row_colors_start", i)
         del document.header[i]
 
-
     # Add preamble code
     if goddrowcolor_tex != "" or gevenrowcolor_tex != "":
-        preamble.append("\\rowcolors{%s}{%s}{%s}" % (galtrowstart, goddrowcolor_tex, gevenrowcolor_tex))
+        preamble.append(
+            "\\rowcolors{%s}{%s}{%s}" % (galtrowstart, goddrowcolor_tex, gevenrowcolor_tex)
+        )
         colortbl = True
         tables = True
 
@@ -2097,9 +2134,11 @@ def revert_colortbl(document):
 
         if bcval not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = find_token(document.body, "\\color " + bcval) != -1 \
-            or find_token(document.body, "framecolor \"" + bcval) != -1 \
-            or find_token(document.body, "backgroundcolor \"" + bcval) != -1
+            color_used = (
+                find_token(document.body, "\\color " + bcval) != -1
+                or find_token(document.body, 'framecolor "' + bcval) != -1
+                or find_token(document.body, 'backgroundcolor "' + bcval) != -1
+            )
             if color_used == True:
                 handledcolors.append(bcval)
             # check whether it is a known latexcolor only used here
@@ -2127,16 +2166,16 @@ def revert_colortbl(document):
         if endlay == False:
             document.warning("Table has no endlayout!")
             i += 1
-            continue      
+            continue
         # get LaTeX color name
         bcval_tex = bcval
         for color in list(xcolor_names):
             if bcval == color.lower():
-               bcval_tex = color.split(":")[1]
+                bcval_tex = color.split(":")[1]
         begcmd = put_cmd_in_ert("\\arrayrulecolor{%s}" % bcval_tex)
         endcmd = put_cmd_in_ert("\\arrayrulecolor{%s}" % bordercolor_tex)
-        document.body[endlay : endlay] = endcmd
-        document.body[beglay : beglay] = begcmd
+        document.body[endlay:endlay] = endcmd
+        document.body[beglay:beglay] = begcmd
         colortbl = True
 
     # rowcolors
@@ -2161,7 +2200,9 @@ def revert_colortbl(document):
             else:
                 startarc = m.group(1)
             # remove from table header
-            document.body[l] = document.body[l].replace(' startAltRowColors="' + startarc + '"', "")
+            document.body[l] = document.body[l].replace(
+                ' startAltRowColors="' + startarc + '"', ""
+            )
         j = -1
         if l != -1:
             j = find_re(document.body, re2, i, i)
@@ -2197,8 +2238,11 @@ def revert_colortbl(document):
             # nothing (left)
             break
 
-        if startarc == galtrowstart and (erc == "default" or erc == goddrowcol) \
-        and (orc == "default" or orc == gevenrowcol):
+        if (
+            startarc == galtrowstart
+            and (erc == "default" or erc == goddrowcol)
+            and (orc == "default" or orc == gevenrowcol)
+        ):
             # default or global value; nothing more to do
             i += 1
             continue
@@ -2207,9 +2251,11 @@ def revert_colortbl(document):
         for arf in altrowfonts:
             if arf not in handledcolors:
                 # check whether it is a color also otherwise used
-                color_used = find_token(document.body, "\\color " + arf) != -1 \
-                or find_token(document.body, "framecolor \"" + arf) != -1 \
-                or find_token(document.body, "backgroundcolor \"" + arf) != -1
+                color_used = (
+                    find_token(document.body, "\\color " + arf) != -1
+                    or find_token(document.body, 'framecolor "' + arf) != -1
+                    or find_token(document.body, 'backgroundcolor "' + arf) != -1
+                )
                 if color_used == True:
                     handledcolors.append(arf)
                 # check whether it is a known latexcolor only used here
@@ -2237,23 +2283,25 @@ def revert_colortbl(document):
         if endlay == False:
             document.warning("Table has not endlayout!")
             i += 1
-            continue      
+            continue
         # get LaTeX color names
         orc_tex = orc
         erc_tex = erc
         for color in list(xcolor_names):
             if orc == color.lower():
-               orc_tex = color.split(":")[1]
-            elif erc== color.lower():
-               erc_tex = color.split(":")[1]
+                orc_tex = color.split(":")[1]
+            elif erc == color.lower():
+                erc_tex = color.split(":")[1]
         if orc_tex == "default":
             orc_tex = ""
         if erc_tex == "default":
             erc_tex = ""
         begcmd = put_cmd_in_ert("\\rowcolors{%s}{%s}{%s}" % (startarc, orc_tex, erc_tex))
-        endcmd = put_cmd_in_ert("\\rowcolors{%s}{%s}{%s}" % (galtrowstart, goddrowcolor_tex, gevenrowcolor_tex))
-        document.body[endlay : endlay] = endcmd
-        document.body[beglay : beglay] = begcmd
+        endcmd = put_cmd_in_ert(
+            "\\rowcolors{%s}{%s}{%s}" % (galtrowstart, goddrowcolor_tex, gevenrowcolor_tex)
+        )
+        document.body[endlay:endlay] = endcmd
+        document.body[beglay:beglay] = begcmd
         colortbl = True
 
     # Next, we handle cellcolors in table
@@ -2277,9 +2325,11 @@ def revert_colortbl(document):
 
         if ccval not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = find_token(document.body, "\\color " + ccval) != -1 \
-            or find_token(document.body, "framecolor \"" + ccval) != -1 \
-            or find_token(document.body, "backgroundcolor \"" + ccval) != -1
+            color_used = (
+                find_token(document.body, "\\color " + ccval) != -1
+                or find_token(document.body, 'framecolor "' + ccval) != -1
+                or find_token(document.body, 'backgroundcolor "' + ccval) != -1
+            )
             if color_used == True:
                 handledcolors.append(ccval)
             # check whether it is a known latexcolor only used here
@@ -2306,9 +2356,9 @@ def revert_colortbl(document):
         ccval_tex = ccval
         for color in list(xcolor_names):
             if ccval == color.lower():
-               ccval_tex = color.split(":")[1]
+                ccval_tex = color.split(":")[1]
         cmd = put_cmd_in_ert("\\cellcolor{%s}" % ccval_tex)
-        document.body[lay+1 : lay+1] = cmd
+        document.body[lay + 1 : lay + 1] = cmd
         colortbl = True
 
     # rowcolor in tables
@@ -2334,7 +2384,9 @@ def revert_colortbl(document):
             if m:
                 clo = "[" + m.group(1) + "]"
                 # remove
-                document.body[j] = document.body[j].replace(' colorleftoverhang="' + m.group(1) + '"', "")
+                document.body[j] = document.body[j].replace(
+                    ' colorleftoverhang="' + m.group(1) + '"', ""
+                )
         # right overhang value
         cro = ""
         k = find_re(document.body, re_ro, i, i)
@@ -2345,7 +2397,9 @@ def revert_colortbl(document):
                 if clo == "":
                     clo = "[]"
                 # remove
-                document.body[j] = document.body[j].replace(' colorrightoverhang="' + m.group(1) + '"', "")
+                document.body[j] = document.body[j].replace(
+                    ' colorrightoverhang="' + m.group(1) + '"', ""
+                )
         # remove
         document.body[i] = document.body[i].replace(' color="' + rcval + '"', "")
         if rcval == "default":
@@ -2354,9 +2408,11 @@ def revert_colortbl(document):
 
         if rcval not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = find_token(document.body, "\\color " + rcval) != -1 \
-            or find_token(document.body, "framecolor \"" + rcval) != -1 \
-            or find_token(document.body, "backgroundcolor \"" + rcval) != -1
+            color_used = (
+                find_token(document.body, "\\color " + rcval) != -1
+                or find_token(document.body, 'framecolor "' + rcval) != -1
+                or find_token(document.body, 'backgroundcolor "' + rcval) != -1
+            )
             if color_used == True:
                 handledcolors.append(rcval)
             # check whether it is a known latexcolor only used here
@@ -2383,9 +2439,9 @@ def revert_colortbl(document):
         rcval_tex = rcval
         for color in list(xcolor_names):
             if rcval == color.lower():
-               rcval_tex = color.split(":")[1]
+                rcval_tex = color.split(":")[1]
         cmd = put_cmd_in_ert("\\rowcolor{%s}%s%s" % (rcval_tex, clo, cro))
-        document.body[lay+1 : lay+1] = cmd
+        document.body[lay + 1 : lay + 1] = cmd
         colortbl = True
 
     # columncolor
@@ -2415,7 +2471,9 @@ def revert_colortbl(document):
             if m:
                 clo = "[" + m.group(1) + "]"
                 # remove
-                document.body[j] = document.body[j].replace(' colorleftoverhang="' + m.group(1) + '"', "")
+                document.body[j] = document.body[j].replace(
+                    ' colorleftoverhang="' + m.group(1) + '"', ""
+                )
         # right overhang value
         cro = ""
         k = find_re(document.body, re_ro, i, i)
@@ -2426,7 +2484,9 @@ def revert_colortbl(document):
                 if clo == "":
                     clo = "[]"
                 # remove
-                document.body[j] = document.body[j].replace(' colorrightoverhang="' + m.group(1) + '"', "")
+                document.body[j] = document.body[j].replace(
+                    ' colorrightoverhang="' + m.group(1) + '"', ""
+                )
 
         if ccval == "default" or find_re(document.body, re2, i, i) != -1:
             # default or special entry; nothing more to do
@@ -2434,9 +2494,11 @@ def revert_colortbl(document):
 
         if ccval not in handledcolors:
             # check whether it is a color also otherwise used
-            color_used = find_token(document.body, "\\color " + ccval) != -1 \
-            or find_token(document.body, "framecolor \"" + ccval) != -1 \
-            or find_token(document.body, "backgroundcolor \"" + ccval) != -1
+            color_used = (
+                find_token(document.body, "\\color " + ccval) != -1
+                or find_token(document.body, 'framecolor "' + ccval) != -1
+                or find_token(document.body, 'backgroundcolor "' + ccval) != -1
+            )
             if color_used == True:
                 handledcolors.append(ccval)
             # check whether it is a known latexcolor only used here
@@ -2458,7 +2520,7 @@ def revert_colortbl(document):
         ccval_tex = ccval
         for color in list(xcolor_names):
             if ccval == color.lower():
-               ccval_tex = color.split(":")[1]
+                ccval_tex = color.split(":")[1]
         cmd = ""
         if find_substring(document.body, 'alignment="decimal"', i, i):
             decpoint = "."
@@ -2469,9 +2531,9 @@ def revert_colortbl(document):
                     decpoint = m.group(1)
             scmd = ">{\\columncolor{%s}%s%s}" % (ccval_tex, clo, cro)
             scmd2 = ">{\\columncolor{%s}[0pt][\\tabcolsep]}" % ccval_tex
-            cmd = " special=\"" + scmd + "r@{\\extracolsep{0pt}" + decpoint + "}" + scmd2 + "l\">"
+            cmd = ' special="' + scmd + "r@{\\extracolsep{0pt}" + decpoint + "}" + scmd2 + 'l">'
         else:
-            cmd = " special=\">{\\columncolor{%s}%s%s}\">" % (ccval_tex, clo, cro)
+            cmd = ' special=">{\\columncolor{%s}%s%s}">' % (ccval_tex, clo, cro)
         document.body[i] = document.body[i][:-1] + cmd
         colortbl = True
 
@@ -2491,7 +2553,11 @@ def revert_colortbl(document):
                     x11 |= "X11:" + ccval == color
                     svg |= "SVG:" + ccval == color
                     dvips |= "DVIPS:" + ccval == color
-                    xcolor |= "X11:" + ccval == color or "SVG:" + ccval == color or "DVIPS:" + ccval == color
+                    xcolor |= (
+                        "X11:" + ccval == color
+                        or "SVG:" + ccval == color
+                        or "DVIPS:" + ccval == color
+                    )
 
     # To conclude, the preamble stuff
     if xcolor == True:
@@ -2505,19 +2571,12 @@ def revert_colortbl(document):
         if tables == True:
             opts.append("table")
         options = "\\SetKeys[xcolor]{" + ",".join(opts) + "}"
-        add_to_preamble(
-            document,
-            ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}",
-             options]
-        )
+        add_to_preamble(document, ["\\@ifundefined{rangeHsb}{\\usepackage{xcolor}}{}", options])
     if colortbl == True:
-        add_to_preamble(
-            document,
-            ["\\usepackage{colortbl}"]
-        )
+        add_to_preamble(document, ["\\usepackage{colortbl}"])
     if len(preamble) > 0:
         add_to_preamble(document, preamble)
- 
+
 
 def convert_crossref_package(document):
     "Converts \\use_refstyle to \\crossref_package"
@@ -2585,10 +2644,7 @@ def revert_cleveref(document):
 
     # preamble
     if need_cleveref:
-        add_to_preamble(
-            document,
-            ["\\usepackage{cleveref}"]
-        )
+        add_to_preamble(document, ["\\usepackage{cleveref}"])
 
 
 def revert_zref(document):
@@ -2670,15 +2726,9 @@ def revert_zref(document):
 
     # preamble
     if need_zref_clever:
-        add_to_preamble(
-            document,
-            ["\\usepackage{zref-clever}"]
-        )
+        add_to_preamble(document, ["\\usepackage{zref-clever}"])
     if need_zref_vario:
-        add_to_preamble(
-            document,
-            ["\\usepackage{zref-vario}"]
-        )
+        add_to_preamble(document, ["\\usepackage{zref-vario}"])
 
 
 def convert_reflists(document):
@@ -2690,8 +2740,10 @@ def convert_reflists(document):
         i = find_token(document.body, "\\begin_inset CommandInset", i)
         if i == -1:
             break
-        if document.body[i] != "\\begin_inset CommandInset label" \
-        and document.body[i] != "\\begin_inset CommandInset ref":
+        if (
+            document.body[i] != "\\begin_inset CommandInset label"
+            and document.body[i] != "\\begin_inset CommandInset ref"
+        ):
             i += 1
             continue
         j = find_end_of_inset(document.body, i)
@@ -2726,7 +2778,9 @@ def convert_reflists(document):
                 if not m:
                     break
                 # replace comma by dot
-                document.body[k] = m.group(1) + m.group(2) + m.group(3).replace(",", ".") + m.group(4)
+                document.body[k] = (
+                    m.group(1) + m.group(2) + m.group(3).replace(",", ".") + m.group(4)
+                )
         i += 1
 
 
@@ -2858,7 +2912,7 @@ def revert_reflists(document):
             else:
                 need_varioref = True
             if isRange:
-                    cmd += "range"
+                cmd += "range"
             if nolink:
                 cmd += "*"
         elif reftype == "vpageref":
@@ -2869,22 +2923,30 @@ def revert_reflists(document):
             else:
                 need_varioref = True
             if isRange:
-                    cmd += "range"
+                cmd += "range"
             if nolink:
                 cmd += "*"
 
         if len(cmd_options) > 0:
             cmd += "[" + ", ".join(cmd_options) + "]"
-        
-        if isRange and (reftype == "vref" or reftype == "vpageref" or reftype == "cpageref" or (reftype == "formatted" and package != "prettyref")):
+
+        if isRange and (
+            reftype == "vref"
+            or reftype == "vpageref"
+            or reftype == "cpageref"
+            or (reftype == "formatted" and package != "prettyref")
+        ):
             cmd += "{" + labels[0] + "}{" + labels[1] + "}"
-        elif package == "prettyref" or (package == "refstyle" and (reftype == "ref" or reftype == "pageref" or reftype == "cpageref")):
+        elif package == "prettyref" or (
+            package == "refstyle"
+            and (reftype == "ref" or reftype == "pageref" or reftype == "cpageref")
+        ):
             cmds = []
             for l in labels:
                 cmds.append(cmd + "{" + l + "}")
             cmd = ", ".join(cmds)
         else:
-            cmd += "{" + ','.join(labels) + "}"
+            cmd += "{" + ",".join(labels) + "}"
         document.body[i : j + 1] = put_cmd_in_ert([cmd])
         i += 1
 
@@ -2913,30 +2975,15 @@ def revert_reflists(document):
 
     # preamble
     if need_zref_clever:
-        add_to_preamble(
-            document,
-            ["\\usepackage{zref-clever}"]
-        )
+        add_to_preamble(document, ["\\usepackage{zref-clever}"])
     if need_zref_vario:
-        add_to_preamble(
-            document,
-            ["\\usepackage{zref-vario}"]
-        )
+        add_to_preamble(document, ["\\usepackage{zref-vario}"])
     if need_cleveref:
-        add_to_preamble(
-            document,
-            ["\\usepackage{cleveref}"]
-        )
+        add_to_preamble(document, ["\\usepackage{cleveref}"])
     if need_varioref:
-        add_to_preamble(
-            document,
-            ["\\usepackage{varioref}"]
-        )
+        add_to_preamble(document, ["\\usepackage{varioref}"])
     if need_refstyle:
-        add_to_preamble(
-            document,
-            ["\\usepackage{refstyle}"]
-        )
+        add_to_preamble(document, ["\\usepackage{refstyle}"])
 
 
 def revert_xr(document):
@@ -2959,205 +3006,206 @@ def revert_xr(document):
         i += 1
         continue
 
+
 ack_theorem_def_old = [
-    r'### Inserted by lyx2lyx (ams extended theorems) ###',
-    r'### This requires theorems-ams-extended module to be loaded',
-    r'Style Acknowledgement',
-    r'  CopyStyle             Remark',
-    r'  LatexName             acknowledgement',
+    r"### Inserted by lyx2lyx (ams extended theorems) ###",
+    r"### This requires theorems-ams-extended module to be loaded",
+    r"Style Acknowledgement",
+    r"  CopyStyle             Remark",
+    r"  LatexName             acknowledgement",
     r'  LabelString           "Acknowledgement \thetheorem."',
-    r'  Preamble',
-    r'    \theoremstyle{remark}',
-    r'    \newtheorem{acknowledgement}[thm]{\protect\acknowledgementname}',
-    r'  EndPreamble',
-    r'  LangPreamble',
-    r'    \providecommand{\acknowledgementname}{_(Acknowledgement)}',
-    r'  EndLangPreamble',
-    r'  BabelPreamble',
-    r'    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}',
-    r'  EndBabelPreamble',
-    r'  DocBookTag            para',
+    r"  Preamble",
+    r"    \theoremstyle{remark}",
+    r"    \newtheorem{acknowledgement}[thm]{\protect\acknowledgementname}",
+    r"  EndPreamble",
+    r"  LangPreamble",
+    r"    \providecommand{\acknowledgementname}{_(Acknowledgement)}",
+    r"  EndLangPreamble",
+    r"  BabelPreamble",
+    r"    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}",
+    r"  EndBabelPreamble",
+    r"  DocBookTag            para",
     r'  DocBookAttr           role="acknowledgement"',
     r'  DocBookItemTag        ""',
-    r'End',
+    r"End",
 ]
 
 ack_theorem_def_new = [
-    r'### Inserted by lyx2lyx (ams extended theorems) ###',
-    r'### This requires theorems-ams-extended module to be loaded',
-    r'Style Acknowledgement',
-    r'  CopyStyle             Remark',
-    r'  LatexName             acknowledgement',
+    r"### Inserted by lyx2lyx (ams extended theorems) ###",
+    r"### This requires theorems-ams-extended module to be loaded",
+    r"Style Acknowledgement",
+    r"  CopyStyle             Remark",
+    r"  LatexName             acknowledgement",
     r'  LabelString           "Acknowledgement \thetheorem."',
     r'  TheoremName           "acknowledgement"',
     r'  TheoremLaTeXName      "acknowledgementname"',
     r'  TheoremCounter        "thm"',
     r'  TheoremStyle          "remark"',
-    r'  LangPreamble',
-    r'    \providecommand{\acknowledgementname}{_(Acknowledgement)}',
-    r'  EndLangPreamble',
-    r'  BabelPreamble',
-    r'    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}',
-    r'  EndBabelPreamble',
-    r'  DocBookTag            para',
+    r"  LangPreamble",
+    r"    \providecommand{\acknowledgementname}{_(Acknowledgement)}",
+    r"  EndLangPreamble",
+    r"  BabelPreamble",
+    r"    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}",
+    r"  EndBabelPreamble",
+    r"  DocBookTag            para",
     r'  DocBookAttr           role="acknowledgement"',
     r'  DocBookItemTag        ""',
-    r'End',
+    r"End",
 ]
 
 ackStar_theorem_def_old = [
-    r'### Inserted by lyx2lyx (ams extended theorems) ###',
-    r'### This requires a theorems-ams-extended-* module to be loaded',
-    r'Style Acknowledgement*',
-    r'  CopyStyle             Remark*',
-    r'  LatexName             acknowledgement*',
+    r"### Inserted by lyx2lyx (ams extended theorems) ###",
+    r"### This requires a theorems-ams-extended-* module to be loaded",
+    r"Style Acknowledgement*",
+    r"  CopyStyle             Remark*",
+    r"  LatexName             acknowledgement*",
     r'  LabelString           "Acknowledgement."',
-    r'  Preamble',
-    r'    \theoremstyle{remark}',
-    r'    \newtheorem*{acknowledgement*}{\protect\acknowledgementname}',
-    r'  EndPreamble',
-    r'  LangPreamble',
-    r'    \providecommand{\acknowledgementname}{_(Acknowledgement)}',
-    r'  EndLangPreamble',
-    r'  BabelPreamble',
-    r'    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}',
-    r'  EndBabelPreamble',
-    r'  DocBookTag            para',
+    r"  Preamble",
+    r"    \theoremstyle{remark}",
+    r"    \newtheorem*{acknowledgement*}{\protect\acknowledgementname}",
+    r"  EndPreamble",
+    r"  LangPreamble",
+    r"    \providecommand{\acknowledgementname}{_(Acknowledgement)}",
+    r"  EndLangPreamble",
+    r"  BabelPreamble",
+    r"    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}",
+    r"  EndBabelPreamble",
+    r"  DocBookTag            para",
     r'  DocBookAttr           role="acknowledgement"',
     r'  DocBookItemTag        ""',
-    r'End',
+    r"End",
 ]
 
 ackStar_theorem_def_new = [
-    r'### Inserted by lyx2lyx (ams extended theorems) ###',
-    r'### This requires a theorems-ams-extended-* module to be loaded',
-    r'Style Acknowledgement*',
-    r'  CopyStyle             Remark*',
-    r'  LatexName             acknowledgement*',
+    r"### Inserted by lyx2lyx (ams extended theorems) ###",
+    r"### This requires a theorems-ams-extended-* module to be loaded",
+    r"Style Acknowledgement*",
+    r"  CopyStyle             Remark*",
+    r"  LatexName             acknowledgement*",
     r'  LabelString           "Acknowledgement."',
     r'  TheoremName           "acknowledgement*"',
     r'  TheoremLaTeXName      "acknowledgementname"',
     r'  TheoremCounter        "none"',
     r'  TheoremStyle          "remark"',
-    r'  LangPreamble',
-    r'    \providecommand{\acknowledgementname}{_(Acknowledgement)}',
-    r'  EndLangPreamble',
-    r'  BabelPreamble',
-    r'    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}',
-    r'  EndBabelPreamble',
-    r'  DocBookTag            para',
+    r"  LangPreamble",
+    r"    \providecommand{\acknowledgementname}{_(Acknowledgement)}",
+    r"  EndLangPreamble",
+    r"  BabelPreamble",
+    r"    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}",
+    r"  EndBabelPreamble",
+    r"  DocBookTag            para",
     r'  DocBookAttr           role="acknowledgement"',
     r'  DocBookItemTag        ""',
-    r'End',
+    r"End",
 ]
 
 ack_bytype_theorem_def_old = [
-    r'### Inserted by lyx2lyx (ams extended theorems) ###',
-    r'### This requires theorems-ams-extended-bytype module to be loaded',
-    r'Counter acknowledgement',
-    r'  GuiName Acknowledgment',
-    r'End',
-    r'Style Acknowledgement',
-    r'  CopyStyle             Remark',
-    r'  LatexName             acknowledgement',
+    r"### Inserted by lyx2lyx (ams extended theorems) ###",
+    r"### This requires theorems-ams-extended-bytype module to be loaded",
+    r"Counter acknowledgement",
+    r"  GuiName Acknowledgment",
+    r"End",
+    r"Style Acknowledgement",
+    r"  CopyStyle             Remark",
+    r"  LatexName             acknowledgement",
     r'  LabelString           "Acknowledgement \theacknowledgement."',
-    r'  Preamble',
-    r'    \theoremstyle{remark}',
-    r'    \newtheorem{acknowledgement}{\protect\acknowledgementname}',
-    r'  EndPreamble',
-    r'  LangPreamble',
-    r'    \providecommand{\acknowledgementname}{_(Acknowledgement)}',
-    r'  EndLangPreamble',
-    r'  BabelPreamble',
-    r'    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}',
-    r'  EndBabelPreamble',
-    r'  DocBookTag            para',
+    r"  Preamble",
+    r"    \theoremstyle{remark}",
+    r"    \newtheorem{acknowledgement}{\protect\acknowledgementname}",
+    r"  EndPreamble",
+    r"  LangPreamble",
+    r"    \providecommand{\acknowledgementname}{_(Acknowledgement)}",
+    r"  EndLangPreamble",
+    r"  BabelPreamble",
+    r"    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}",
+    r"  EndBabelPreamble",
+    r"  DocBookTag            para",
     r'  DocBookAttr           role="acknowledgement"',
     r'  DocBookItemTag        ""',
-    r'End',
+    r"End",
 ]
 
 ack_bytype_theorem_def_new = [
-    r'### Inserted by lyx2lyx (ams extended theorems) ###',
-    r'### This requires theorems-ams-extended-bytype module to be loaded',
-    r'Counter acknowledgement',
-    r'  GuiName Acknowledgment',
-    r'End',
-    r'Style Acknowledgement',
-    r'  CopyStyle             Remark',
-    r'  LatexName             acknowledgement',
+    r"### Inserted by lyx2lyx (ams extended theorems) ###",
+    r"### This requires theorems-ams-extended-bytype module to be loaded",
+    r"Counter acknowledgement",
+    r"  GuiName Acknowledgment",
+    r"End",
+    r"Style Acknowledgement",
+    r"  CopyStyle             Remark",
+    r"  LatexName             acknowledgement",
     r'  LabelString           "Acknowledgement \theacknowledgement."',
     r'  TheoremName           "acknowledgement"',
     r'  TheoremLaTeXName      "acknowledgementname"',
     r'  TheoremStyle          "remark"',
-    r'  LangPreamble',
-    r'    \providecommand{\acknowledgementname}{_(Acknowledgement)}',
-    r'  EndLangPreamble',
-    r'  BabelPreamble',
-    r'    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}',
-    r'  EndBabelPreamble',
-    r'  DocBookTag            para',
+    r"  LangPreamble",
+    r"    \providecommand{\acknowledgementname}{_(Acknowledgement)}",
+    r"  EndLangPreamble",
+    r"  BabelPreamble",
+    r"    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}",
+    r"  EndBabelPreamble",
+    r"  DocBookTag            para",
     r'  DocBookAttr           role="acknowledgement"',
     r'  DocBookItemTag        ""',
-    r'End',
+    r"End",
 ]
 
 ack_chap_bytype_theorem_def_old = [
-    r'### Inserted by lyx2lyx (ams extended theorems) ###',
-    r'### This requires theorems-ams-extended-chap-bytype module to be loaded',
-    r'Counter acknowledgement',
-    r'  GuiName Acknowledgment',
-    r'  Within chapter',
-    r'End',
-    r'Style Acknowledgement',
-    r'  CopyStyle             Remark',
-    r'  LatexName             acknowledgement',
+    r"### Inserted by lyx2lyx (ams extended theorems) ###",
+    r"### This requires theorems-ams-extended-chap-bytype module to be loaded",
+    r"Counter acknowledgement",
+    r"  GuiName Acknowledgment",
+    r"  Within chapter",
+    r"End",
+    r"Style Acknowledgement",
+    r"  CopyStyle             Remark",
+    r"  LatexName             acknowledgement",
     r'  LabelString           "Acknowledgement \theacknowledgement."',
-    r'  Preamble',
-    r'    \theoremstyle{remark}',
-    r'    \ifx\thechapter\undefined',
-    r'      \newtheorem{acknowledgement}{\protect\acknowledgementname}',
-    r'    \else',
-    r'      \newtheorem{acknowledgement}{\protect\acknowledgementname}[chapter]',
-    r'    \fi',
-    r'  EndPreamble',
-    r'  LangPreamble',
-    r'    \providecommand{\acknowledgementname}{_(Acknowledgement)}',
-    r'  EndLangPreamble',
-    r'  BabelPreamble',
-    r'    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}',
-    r'  EndBabelPreamble',
-    r'  DocBookTag            para',
+    r"  Preamble",
+    r"    \theoremstyle{remark}",
+    r"    \ifx\thechapter\undefined",
+    r"      \newtheorem{acknowledgement}{\protect\acknowledgementname}",
+    r"    \else",
+    r"      \newtheorem{acknowledgement}{\protect\acknowledgementname}[chapter]",
+    r"    \fi",
+    r"  EndPreamble",
+    r"  LangPreamble",
+    r"    \providecommand{\acknowledgementname}{_(Acknowledgement)}",
+    r"  EndLangPreamble",
+    r"  BabelPreamble",
+    r"    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}",
+    r"  EndBabelPreamble",
+    r"  DocBookTag            para",
     r'  DocBookAttr           role="acknowledgement"',
     r'  DocBookItemTag        ""',
-    r'End',
+    r"End",
 ]
 
 ack_chap_bytype_theorem_def_new = [
-    r'### Inserted by lyx2lyx (ams extended theorems) ###',
-    r'### This requires theorems-ams-extended-chap-bytype module to be loaded',
-    r'Counter acknowledgement',
-    r'  GuiName Acknowledgment',
-    r'  Within chapter',
-    r'End',
-    r'Style Acknowledgement',
-    r'  CopyStyle             Remark',
-    r'  LatexName             acknowledgement',
+    r"### Inserted by lyx2lyx (ams extended theorems) ###",
+    r"### This requires theorems-ams-extended-chap-bytype module to be loaded",
+    r"Counter acknowledgement",
+    r"  GuiName Acknowledgment",
+    r"  Within chapter",
+    r"End",
+    r"Style Acknowledgement",
+    r"  CopyStyle             Remark",
+    r"  LatexName             acknowledgement",
     r'  LabelString           "Acknowledgement \theacknowledgement."',
     r'  TheoremName           "acknowledgement"',
     r'  TheoremLaTeXName      "acknowledgementname"',
     r'  TheoremParentCounter  "chapter"',
     r'  TheoremStyle          "remark"',
-    r'  LangPreamble',
-    r'    \providecommand{\acknowledgementname}{_(Acknowledgement)}',
-    r'  EndLangPreamble',
-    r'  BabelPreamble',
-    r'    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}',
-    r'  EndBabelPreamble',
-    r'  DocBookTag            para',
+    r"  LangPreamble",
+    r"    \providecommand{\acknowledgementname}{_(Acknowledgement)}",
+    r"  EndLangPreamble",
+    r"  BabelPreamble",
+    r"    \addto\captions$$lang{\renewcommand{\acknowledgementname}{_(Acknowledgement)}}",
+    r"  EndBabelPreamble",
+    r"  DocBookTag            para",
     r'  DocBookAttr           role="acknowledgement"',
     r'  DocBookItemTag        ""',
-    r'End',
+    r"End",
 ]
 
 
@@ -3205,6 +3253,7 @@ def revert_prettyref_l7n(document):
     if i != -1:
         document.header[i] = "\\crossref_package prettyref"
 
+
 def convert_refstyle_unsupported(document):
     """Convert previously unsupported refstyle refs (enu: and alg:) to simple ref"""
     if find_token(document.header, "\\crossref_package refstyle", 0) == -1:
@@ -3231,6 +3280,7 @@ def convert_refstyle_unsupported(document):
             document.body[k] = "LatexCommand ref"
 
         i += 1
+
 
 def revert_justification_pref(document):
     """Revert justification pref setting"""
@@ -3314,7 +3364,7 @@ convert = [
     [640, []],
     [641, [convert_justification_pref]],
     [642, []],
-    [643, [convert_refstyle_unsupported]]
+    [643, [convert_refstyle_unsupported]],
 ]
 
 

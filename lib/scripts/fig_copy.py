@@ -18,11 +18,11 @@
 import os, sys
 
 if len(sys.argv) != 3:
-    print ("Usage: fig_copy.py <from file> <to file>", file=sys.stderr)
+    print("Usage: fig_copy.py <from file> <to file>", file=sys.stderr)
     sys.exit(1)
 
 if not os.path.isfile(sys.argv[1]):
-    print ("Unable to read", sys.argv[1], file=sys.stderr)
+    print("Unable to read", sys.argv[1], file=sys.stderr)
     sys.exit(1)
 
 from_dir = os.path.split(os.path.realpath(sys.argv[1]))[0]
@@ -31,6 +31,7 @@ to_dir = os.path.split(os.path.realpath(sys.argv[2]))[0]
 # The work is trivial if "to" and "from" are in the same directory.
 if from_dir == to_dir:
     import shutil
+
     try:
         shutil.copy(sys.argv[1], sys.argv[2])
     except:
@@ -43,14 +44,14 @@ import re
 # We're looking for a line of text that defines an entry of
 # type '2' (a polyline), subtype '5' (an external picture file).
 # The line has 14 other data fields.
-patternline = re.compile(br'^\s*2\s+5(\s+[0-9.+-]+){14}\s*$')
-emptyline   = re.compile(br'^\s*$')
-commentline = re.compile(br'^\s*#.*$')
+patternline = re.compile(rb"^\s*2\s+5(\s+[0-9.+-]+){14}\s*$")
+emptyline = re.compile(rb"^\s*$")
+commentline = re.compile(rb"^\s*#.*$")
 # we allow space in path name
-figureline  = re.compile(br'^(\s*[01]\s*)(\S[\S ]*)(\s*)$')
+figureline = re.compile(rb"^(\s*[01]\s*)(\S[\S ]*)(\s*)$")
 
-input = open(sys.argv[1], 'rb')
-output = open(sys.argv[2], 'wb')
+input = open(sys.argv[1], "rb")
+output = open(sys.argv[2], "wb")
 
 # path in the fig is relative to this path
 os.chdir(from_dir)

@@ -17,7 +17,8 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 
-" Program used to convert between different versions of the lyx file format."
+"Program used to convert between different versions of the lyx file format."
+
 import argparse
 import sys
 
@@ -35,38 +36,79 @@ def main():
 
     parser = argparse.ArgumentParser(**args)
 
-    parser.set_defaults(debug=LyX.default_debug__, cjk_encoding = '')
-    parser.add_argument("-d", "--debug", type=int, dest="debug",
-                      help="level=0..2 (O_ quiet, 10_verbose) default: 2")
-    parser.add_argument("-q", "--quiet",
-                      action="store_const", const=0, dest="debug")
-    parser.add_argument("-v", "--verbose",
-                      action="store_const", const=1, dest="debug")
-    parser.add_argument("--noisy",
-                      action="store_const", const=10, dest="debug")
-    parser.add_argument("-c", "--encoding", type=str, dest="cjk_encoding",
-                      help="Files in format 413 and lower are read and"
-                           " written in the format of CJK-LyX."
-                           " If encoding is not given or 'auto' the encoding"
-                           " is determined from the locale.")
-    parser.add_argument("-e", "--err", type=str, dest="error",
-                      help= "File name of the error file else goes to stderr.")
-    parser.add_argument("-o", "--output", type=str, dest="output",
-                      help= "Name of the output file else goes to stdout.")
-    parser.add_argument("-t", "--to", type=str, dest= "end_format",
-                      help= "Destination file format, default <latest>.")
-    parser.add_argument("-V", "--final_version", type=str, dest= "final_version",
-                      help= "Destination version, default <latest>.")
-    parser.add_argument("-l", "--list", action="store_true",
-                      help = "List all available formats and supported versions.")
-    parser.add_argument("-n", "--try-hard", action="store_true",
-                      help = "Try hard (ignore any conversion errors).")
-    parser.add_argument("-s", "--systemlyxdir", type=str, dest= "systemlyxdir",
-                      help= "LyX system directory for conversion from"
-                            " version 489 or older.")
-    parser.add_argument('--version', action='version', version="""lyx2lyx, version %s
-                        Copyright (C) 2011 The LyX Team, José Matos and Dekel Tsur""" % LyX.version__)
-    parser.add_argument("input", nargs='?', type=str, default=None)
+    parser.set_defaults(debug=LyX.default_debug__, cjk_encoding="")
+    parser.add_argument(
+        "-d",
+        "--debug",
+        type=int,
+        dest="debug",
+        help="level=0..2 (O_ quiet, 10_verbose) default: 2",
+    )
+    parser.add_argument("-q", "--quiet", action="store_const", const=0, dest="debug")
+    parser.add_argument("-v", "--verbose", action="store_const", const=1, dest="debug")
+    parser.add_argument("--noisy", action="store_const", const=10, dest="debug")
+    parser.add_argument(
+        "-c",
+        "--encoding",
+        type=str,
+        dest="cjk_encoding",
+        help="Files in format 413 and lower are read and"
+        " written in the format of CJK-LyX."
+        " If encoding is not given or 'auto' the encoding"
+        " is determined from the locale.",
+    )
+    parser.add_argument(
+        "-e",
+        "--err",
+        type=str,
+        dest="error",
+        help="File name of the error file else goes to stderr.",
+    )
+    parser.add_argument(
+        "-o",
+        "--output",
+        type=str,
+        dest="output",
+        help="Name of the output file else goes to stdout.",
+    )
+    parser.add_argument(
+        "-t",
+        "--to",
+        type=str,
+        dest="end_format",
+        help="Destination file format, default <latest>.",
+    )
+    parser.add_argument(
+        "-V",
+        "--final_version",
+        type=str,
+        dest="final_version",
+        help="Destination version, default <latest>.",
+    )
+    parser.add_argument(
+        "-l",
+        "--list",
+        action="store_true",
+        help="List all available formats and supported versions.",
+    )
+    parser.add_argument(
+        "-n", "--try-hard", action="store_true", help="Try hard (ignore any conversion errors)."
+    )
+    parser.add_argument(
+        "-s",
+        "--systemlyxdir",
+        type=str,
+        dest="systemlyxdir",
+        help="LyX system directory for conversion from version 489 or older.",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version="""lyx2lyx, version %s
+                        Copyright (C) 2011 The LyX Team, José Matos and Dekel Tsur"""
+        % LyX.version__,
+    )
+    parser.add_argument("input", nargs="?", type=str, default=None)
 
     options = parser.parse_args()
 
@@ -81,6 +123,7 @@ def main():
     doc.write()
 
     sys.exit(doc.status)
+
 
 if __name__ == "__main__":
     main()

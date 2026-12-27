@@ -922,7 +922,7 @@ stmaryrd_commands = [
     "Longarrownot",
     "Mapsto",
     "mapsfrom",
-    "Mapsfrom" "Longmapsto",
+    "MapsfromLongmapsto",
     "longmapsfrom",
     "Longmapsfrom",
 ]
@@ -2975,7 +2975,7 @@ def convert_corollary_args(document):
                                     "\\begin_layout Plain Layout",
                                     "\\begin_inset ERT",
                                     "",
-                                    "status open" "",
+                                    "status open",
                                     "\\begin_layout Plain Layout",
                                     document.body[ertcontfirstline],
                                 ]
@@ -3007,7 +3007,7 @@ def convert_corollary_args(document):
                                         "\\begin_layout Plain Layout",
                                         "\\begin_inset ERT",
                                         "",
-                                        "status open" "",
+                                        "status open",
                                         "\\begin_layout Plain Layout",
                                         document.body[ertcontfirstline][tok + 2 : -1],
                                     ]
@@ -3782,7 +3782,7 @@ def convert_beamerblocks(document):
                                                 "\\begin_layout Plain Layout",
                                                 "\\begin_inset ERT",
                                                 "",
-                                                "status open" "",
+                                                "status open",
                                                 "\\begin_layout Plain Layout",
                                                 document.body[ertcontdivline][tok + 2 :],
                                             ]
@@ -3802,7 +3802,7 @@ def convert_beamerblocks(document):
                                                 "\\begin_layout Plain Layout",
                                                 "\\begin_inset ERT",
                                                 "",
-                                                "status open" "",
+                                                "status open",
                                                 "\\begin_layout Plain Layout",
                                                 document.body[ertcontdivline][tok + 2 :],
                                             ]
@@ -3873,7 +3873,7 @@ def convert_beamerblocks(document):
                                                     "\\begin_layout Plain Layout",
                                                     "\\begin_inset ERT",
                                                     "",
-                                                    "status open" "",
+                                                    "status open",
                                                     "\\begin_layout Plain Layout",
                                                     document.body[ertcontdivlinetwo][
                                                         tokk + 1 :
@@ -3986,7 +3986,7 @@ def convert_beamerblocks(document):
                                                 "\\begin_layout Plain Layout",
                                                 "\\begin_inset ERT",
                                                 "",
-                                                "status open" "",
+                                                "status open",
                                                 "\\begin_layout Plain Layout",
                                                 document.body[ertcontdivline][tok + 2 :],
                                             ]
@@ -4010,7 +4010,7 @@ def convert_beamerblocks(document):
                                                 "\\begin_layout Plain Layout",
                                                 "\\begin_inset ERT",
                                                 "",
-                                                "status open" "",
+                                                "status open",
                                                 "\\begin_layout Plain Layout",
                                                 document.body[ertcontdivline][tok + 2 :],
                                             ]
@@ -4085,7 +4085,7 @@ def convert_beamerblocks(document):
                                                             "\\begin_layout Plain Layout",
                                                             "\\begin_inset ERT",
                                                             "",
-                                                            "status open" "",
+                                                            "status open",
                                                             "\\begin_layout Plain Layout",
                                                             document.body[ertcontdivlinetwo][
                                                                 tokk + 1 :

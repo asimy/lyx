@@ -33,16 +33,14 @@ def main(argv):
     # input file
     abs_from_file = argv[1]
     if not os.path.isabs(abs_from_file):
-        error("%s is no absolute file name.\n%s"\
-              % abs_from_file, usage(argv[0]))
+        error("%s is no absolute file name.\n%s" % abs_from_file, usage(argv[0]))
     from_dir, rel_from_file = os.path.split(abs_from_file)
     from_base, from_ext = os.path.splitext(rel_from_file)
 
     # output file
     abs_to_file = argv[2]
     if not os.path.isabs(abs_to_file):
-        error("%s is no absolute file name.\n%s"\
-              % abs_to_file, usage(argv[0]))
+        error("%s is no absolute file name.\n%s" % abs_to_file, usage(argv[0]))
     to_dir, rel_to_file = os.path.split(abs_to_file)
 
     # latex file name
@@ -54,10 +52,10 @@ def main(argv):
     latex_base = latex_base.encode()
 
     # Read the input file and write the output file
-    if(not os.path.isfile(abs_from_file)):
-         error("%s is not a valid file.\n" % abs_from_file)
-    from_file = open(abs_from_file, 'rb')
-    to_file = open(abs_to_file, 'wb')
+    if not os.path.isfile(abs_from_file):
+        error("%s is not a valid file.\n" % abs_from_file)
+    from_file = open(abs_from_file, "rb")
+    to_file = open(abs_to_file, "wb")
     lines = from_file.readlines()
     for line in lines:
         to_file.write(line.replace(from_base, latex_base))

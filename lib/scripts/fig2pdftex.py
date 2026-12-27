@@ -29,9 +29,9 @@ from tempfile import mkstemp
 
 
 def runCommand(cmd):
-    ''' Utility function:
-        run a command, quit if fails
-    '''
+    """Utility function:
+    run a command, quit if fails
+    """
     if os.system(cmd) != 0:
         print("Command '%s' fails." % cmd)
         sys.exit(1)
@@ -53,42 +53,45 @@ outbase = os.path.splitext(output)[0]
 # Ascertain whether fig2dev is "modern enough".
 # If it is, then the help info will mention "pdftex_t" as one of the
 # available outputs.
-fout = os.popen('fig2dev -h')
+fout = os.popen("fig2dev -h")
 help_msg = fout.read()
 fout.close()
 
 
-if 'pdftex_t' in help_msg:
+if "pdftex_t" in help_msg:
     # Modern versions of xfig can output the image without "special" text as
     # a PDF file ${base}.pdf and place the text in a LaTeX file
     # ${base}.pdftex_t for typesetting by pdflatex itself.
-    runCommand(f'fig2dev -Lpdftex -p1 {input} {outbase}.pdf')
-    runCommand(f'fig2dev -Lpdftex_t -p{outbase} {input} {output}')
+    runCommand(f"fig2dev -Lpdftex -p1 {input} {outbase}.pdf")
+    runCommand(f"fig2dev -Lpdftex_t -p{outbase} {input} {output}")
 else:
     # Older versions of xfig cannot do this, so we emulate the behaviour using
     # pstex and pstex_t output.
-    runCommand(f'fig2dev -Lpstex {input} {outbase}.pstex')
-    runCommand(f'fig2dev -Lpstex_t -p {outbase} {input} {output}')
+    runCommand(f"fig2dev -Lpstex {input} {outbase}.pstex")
+    runCommand(f"fig2dev -Lpstex_t -p {outbase} {input} {output}")
 
     # manipulates the Bounding Box info to enable gs to produce
     # the appropriate PDF file from an EPS one.
     # The generated PostScript commands are extracted from epstopdf, distributed
     # with tetex.
-    epsfile = outbase + '.pstex'
-    fd, tmpfile = mkstemp(dir=os.path.dirname(epsfile) or '.')
-    tmp = os.fdopen(fd, 'wb')
-    boundingboxline = re.compile(br'%%BoundingBox:\s+(\d*)\s+(\d*)\s+(\d*)\s+(\d*)')
-    for line in open(epsfile, 'rb'):
-        if line[:13] == b'%%BoundingBox':
+    epsfile = outbase + ".pstex"
+    fd, tmpfile = mkstemp(dir=os.path.dirname(epsfile) or ".")
+    tmp = os.fdopen(fd, "wb")
+    boundingboxline = re.compile(rb"%%BoundingBox:\s+(\d*)\s+(\d*)\s+(\d*)\s+(\d*)")
+    for line in open(epsfile, "rb"):
+        if line[:13] == b"%%BoundingBox":
             (llx, lly, urx, ury) = list(map(int, boundingboxline.search(line).groups()))
             width = urx - llx
             height = ury - lly
-            xoffset = - llx
-            yoffset = - lly
-            tmp.write(b'''%%%%BoundingBox: 0 0 %d %d
+            xoffset = -llx
+            yoffset = -lly
+            tmp.write(
+                b"""%%%%BoundingBox: 0 0 %d %d
 << /PageSize  [%d %d] >> setpagedevice
 gsave %d %d translate
-''' % (width, height, width, height, xoffset, yoffset))
+"""
+                % (width, height, width, height, xoffset, yoffset)
+            )
         else:
             tmp.write(line)
     tmp.close()
@@ -96,6 +99,8 @@ gsave %d %d translate
 
     # Convert the ${pstex} EPS file (free of "special" text) to PDF format
     # using gs
-    runCommand('gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -sOutputFile=%s.pdf %s.pstex'\
-      % (outbase, outbase))
+    runCommand(
+        "gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -sOutputFile=%s.pdf %s.pstex"
+        % (outbase, outbase)
+    )
     os.unlink(epsfile)

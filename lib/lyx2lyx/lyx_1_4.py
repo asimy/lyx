@@ -1718,7 +1718,7 @@ def revert_breaks(document):
                 [
                     "% Commands inserted by lyx2lyx for lyxlines",
                     "\\providecommand{\\lyxline}[1]{",
-                    "  {#1 \\vspace{1ex} \\hrule width \\columnwidth \\vspace{1ex}}" "}",
+                    "  {#1 \\vspace{1ex} \\hrule width \\columnwidth \\vspace{1ex}}}",
                 ],
             )
         elif insets[0] == "newpage":

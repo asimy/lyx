@@ -399,7 +399,7 @@ def convert_parbreak(document):
         lay = get_containing_layout(document.body, i)
         if lay == False:
             document.warning(
-                "Malformed LyX document: " "Can't convert separator inset at line %d" % i
+                "Malformed LyX document: Can't convert separator inset at line %d" % i
             )
             i += 1
             continue
@@ -674,12 +674,12 @@ def revert_question_env(document):
         if starred:
             add_to_preamble(
                 document,
-                "\\theoremstyle{plain}\n" "\\newtheorem*{question*}{\\protect\\questionname}",
+                "\\theoremstyle{plain}\n\\newtheorem*{question*}{\\protect\\questionname}",
             )
         else:
             add_to_preamble(
                 document,
-                "\\theoremstyle{plain}\n" "\\newtheorem{question}{\\protect\\questionname}",
+                "\\theoremstyle{plain}\n\\newtheorem{question}{\\protect\\questionname}",
             )
 
         i = j
@@ -725,7 +725,7 @@ def convert_dashes(document):
         try:
             layout, start, end, j = get_containing_layout(document.body, i)
         except TypeError:  # no (or malformed) containing layout
-            document.warning("Malformed LyX document: " "Can't find layout at line %d" % i)
+            document.warning("Malformed LyX document: Can't find layout at line %d" % i)
             continue
         if layout == "LyX-Code":
             i = end

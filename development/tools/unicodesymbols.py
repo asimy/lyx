@@ -1,5 +1,4 @@
 #! /usr/bin/python3
-# -*- coding: utf-8 -*-
 
 # file unicodesymbols.py
 # This file is part of LyX, the document processor.
@@ -12,24 +11,25 @@
 # This script reads a unicode symbol file and completes it in the given range
 
 
-from __future__ import print_function
-import os, re, string, sys, unicodedata
-import io
+import sys
+import unicodedata
 
 
 def usage(prog_name):
-    return ("Usage: %s start stop inputfile outputfile\n" % prog_name +
-            "or     %s start stop <inputfile >outputfile" % prog_name)
+    return (
+        "Usage: %s start stop inputfile outputfile\n" % prog_name
+        + "or     %s start stop <inputfile >outputfile" % prog_name
+    )
 
 
 def error(message):
-    sys.stderr.write(message + '\n')
+    sys.stderr.write(message + "\n")
     sys.exit(1)
 
 
 def trim_eol(line):
-    " Remove end of line char(s)."
-    if line[-1:] == '\n':
+    "Remove end of line char(s)."
+    if line[-1:] == "\n":
         return line[:-1]
     else:
         # file with no EOL in last line
@@ -37,7 +37,7 @@ def trim_eol(line):
 
 
 def read(input):
-    " Read input file and strip lineendings."
+    "Read input file and strip lineendings."
     lines = list()
     while 1:
         line = input.readline()
@@ -56,9 +56,9 @@ def read(input):
 
 
 def write(output, lines):
-    " Write output file."
+    "Write output file."
     for line in lines:
-        output.write(line[1] + '\n')
+        output.write(line[1] + "\n")
 
 
 def complete(lines, start, stop):
@@ -66,23 +66,24 @@ def complete(lines, start, stop):
     for i in range(start, stop):
         # This catches both comments (lines[l][0] == -1) and code points less than i
         while l < len(lines) and lines[l][0] < i:
-#            print(lines[l])
+            #            print(lines[l])
             l = l + 1
             continue
         if l >= len(lines) or lines[l][0] != i:
-            if sys.version_info[0] < 3:
-                c = unichr(i)
-            else:
-                c = chr(i)
+            c = chr(i)
             name = unicodedata.name(c, "")
             if name != "":
                 if unicodedata.combining(c):
                     combining = "combining"
                 else:
                     combining = ""
-                line = [i, '#0x%04x ""                         "" "%s" "" "" # %s' % (i, combining, name)]
+                line = [
+                    i,
+                    '#0x%04x ""                         "" "%s" "" "" # %s'
+                    % (i, combining, name),
+                ]
                 lines.insert(l, line)
-#                print(lines[l])
+                #                print(lines[l])
                 l = l + 1
 
 
@@ -93,8 +94,8 @@ def main(argv):
         input = sys.stdin
         output = sys.stdout
     elif len(argv) == 5:
-        input = io.open(argv[3], 'r', encoding='utf_8')
-        output = io.open(argv[4], 'w', encoding='utf_8')
+        input = open(argv[3], "r", encoding="utf_8")
+        output = open(argv[4], "w", encoding="utf_8")
     else:
         error(usage(argv[0]))
     if argv[1][:2] == "0x":

@@ -131,7 +131,7 @@ def revert_ibranches(document):
         selected = get_bool_value(document.header, "\\selected", i + 1, i + 2)
         if selected is None:
             document.warning(
-                "Malformed LyX document: No selection indicator " "for branch %s." % branch
+                "Malformed LyX document: No selection indicator for branch %s." % branch
             )
             selected = True
         # the value tells us whether the branch is selected
@@ -414,7 +414,7 @@ def revert_quotes(document):
 iopart_local_layout = [
     "### Inserted by lyx2lyx (stdlayouts) ###",
     "Input stdlayouts.inc",
-    "### End of insertion by lyx2lyx (stdlayouts) ###" "",
+    "### End of insertion by lyx2lyx (stdlayouts) ###",
 ]
 
 
@@ -1599,7 +1599,7 @@ def revert_multibib(document):
                 "\\begin_layout Plain Layout",
                 "",
                 "\\backslash",
-                "begin{btUnit}" "\\end_layout",
+                "begin{btUnit}\\end_layout",
                 "",
                 "\\end_inset",
                 "",
@@ -1618,7 +1618,7 @@ def revert_multibib(document):
                 "",
                 "",
                 "\\backslash",
-                "begin{btUnit}" "\\end_layout",
+                "begin{btUnit}\\end_layout",
                 "",
                 "\\end_inset",
                 "",
@@ -1641,7 +1641,7 @@ def revert_multibib(document):
             "",
             "",
             "\\backslash",
-            "end{btUnit}" "\\end_layout",
+            "end{btUnit}\\end_layout",
             "",
             "\\end_inset",
             "",
@@ -1706,7 +1706,7 @@ def revert_chapterbib(document):
                 "",
                 "",
                 "\\backslash",
-                "newrefsection" "\\end_layout",
+                "newrefsection\\end_layout",
                 "",
                 "\\end_inset",
                 "",
@@ -1751,7 +1751,7 @@ def revert_chapterbib(document):
                 "",
                 "",
                 "\\backslash",
-                "begin{btUnit}" "\\end_layout",
+                "begin{btUnit}\\end_layout",
                 "",
                 "\\end_inset",
                 "",
@@ -1768,7 +1768,7 @@ def revert_chapterbib(document):
                 "",
                 "",
                 "\\backslash",
-                "end{btUnit}" "\\end_layout",
+                "end{btUnit}\\end_layout",
                 "",
                 "\\end_inset",
                 "",
@@ -1842,11 +1842,11 @@ def convert_dashligatures(document):
             try:
                 layoutname, start, end, j = get_containing_layout(lines, i)
             except TypeError:  # no (or malformed) containing layout
-                document.warning("Malformed LyX document: " "Can't find layout at line %d" % i)
+                document.warning("Malformed LyX document: Can't find layout at line %d" % i)
                 continue
             if not layoutname:
                 document.warning(
-                    "Malformed LyX document: " "Missing layout name on line %d" % start
+                    "Malformed LyX document: Missing layout name on line %d" % start
                 )
             if layoutname == "LyX-Code":
                 i = end
@@ -1923,7 +1923,7 @@ def revert_dashligatures(document):
         try:
             layoutname, start, end, j = get_containing_layout(document.body, i)
         except TypeError:  # no (or malformed) containing layout
-            document.warning("Malformed LyX document: " "Can't find layout at body line %d" % i)
+            document.warning("Malformed LyX document: Can't find layout at body line %d" % i)
             continue
         if layoutname == "LyX-Code":
             i = end
@@ -2019,7 +2019,7 @@ def revert_baselineskip(document):
             end = find_end_of_inset(document.body, i)
             if end == -1:
                 document.warning(
-                    "Malformed LyX document: " "Can't find end of VSpace inset at line %d." % i
+                    "Malformed LyX document: Can't find end of VSpace inset at line %d." % i
                 )
                 continue
             # read out the value

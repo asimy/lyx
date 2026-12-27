@@ -1,5 +1,4 @@
 #! /usr/bin/python3
-# -*- coding: utf-8 -*-
 
 # file updatedocs.py
 # This file is part of LyX, the document processor.
@@ -13,7 +12,11 @@
 # The old files are backuped with extension ".old"
 
 
-import os, re, string, sys, subprocess, shutil
+import os
+import shutil
+import subprocess
+import sys
+
 from gen_lfuns import main as genlfuns
 
 
@@ -22,7 +25,7 @@ def convertdir(docdir, prefix, lyx2lyx, lyx, systemlyxdir):
     os.chdir(docdir)
     for i in os.listdir("."):
         if os.path.isdir(i):
-            if i != 'attic':
+            if i != "attic":
                 subdir = os.path.join(docdir, i)
                 subprefix = os.path.join(prefix, i)
                 convertdir(subdir, subprefix, lyx2lyx, lyx, systemlyxdir)
@@ -32,15 +35,15 @@ def convertdir(docdir, prefix, lyx2lyx, lyx, systemlyxdir):
             continue
         old = i + ".old"
         shutil.copy(i, old)
-        if sys.executable and sys.executable != '':
-            cmd = [sys.executable, lyx2lyx, old, '-s', systemlyxdir, '-o', i]
+        if sys.executable and sys.executable != "":
+            cmd = [sys.executable, lyx2lyx, old, "-s", systemlyxdir, "-o", i]
         else:
             # assume that python is in the path
-            cmd = [lyx2lyx, old, '-s', systemlyxdir, '-o', i]
-        sys.stderr.write('Converting %s\n' % os.path.join(prefix, i))
+            cmd = [lyx2lyx, old, "-s", systemlyxdir, "-o", i]
+        sys.stderr.write("Converting %s\n" % os.path.join(prefix, i))
         subprocess.call(cmd)
-        if lyx != '':
-            cmd = [lyx, '-f', '-x', 'command-sequence buffer-write force; lyx-quit', i]
+        if lyx != "":
+            cmd = [lyx, "-f", "-x", "command-sequence buffer-write force; lyx-quit", i]
             subprocess.call(cmd)
     os.chdir(olddir)
 
@@ -63,14 +66,21 @@ def main(argv):
     lyx2lyx = os.path.abspath(os.path.join(toolsdir, "../../lib/lyx2lyx/lyx2lyx"))
     systemlyxdir = os.path.abspath(os.path.join(toolsdir, "../../lib"))
     if len(argv) > 1:
-        sys.stderr.write('Warning: Converting with LyX is experimental. Check the results carefully.\n')
+        sys.stderr.write(
+            "Warning: Converting with LyX is experimental. Check the results carefully.\n"
+        )
         lyx = os.path.abspath(argv[1])
     else:
-        lyx = ''
-    docpaths = ['../../lib/doc', '../../lib/examples', '../../lib/templates', '../../development/MacOSX/ReadMe']
+        lyx = ""
+    docpaths = [
+        "../../lib/doc",
+        "../../lib/examples",
+        "../../lib/templates",
+        "../../development/MacOSX/ReadMe",
+    ]
     for docpath in docpaths:
         docdir = os.path.abspath(os.path.join(toolsdir, docpath))
-        convertdir(docdir, '', lyx2lyx, lyx, systemlyxdir)
+        convertdir(docdir, "", lyx2lyx, lyx, systemlyxdir)
 
     return 0
 

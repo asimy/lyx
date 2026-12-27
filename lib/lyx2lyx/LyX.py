@@ -115,7 +115,12 @@ format_relation = [
 if not format_relation[-1][1]:
     step, mode = format_relation[-1][0], "convert"
     convert = getattr(__import__("lyx_" + step), mode)
-    format_relation[-1] = (step, [conv[0] for conv in convert], format_relation[-1][2], format_relation[-1][3])
+    format_relation[-1] = (
+        step,
+        [conv[0] for conv in convert],
+        format_relation[-1][2],
+        format_relation[-1][3],
+    )
 #                                                                  #
 ####################################################################
 
@@ -301,7 +306,7 @@ class LyX_base:
                 # set the layout format for that version
                 self.end_layoutformat = version[3]
                 break
-        
+
         self.final_version = final_version
         self.warning("Final version: %s" % self.final_version, 10)
         self.warning("Final format: %d" % self.end_format, 10)
@@ -676,8 +681,7 @@ class LyX_base:
         "Convert from current (self.format) to self.end_format."
         if self.format == self.end_format:
             self.warning(
-                "No conversion needed: Target format %s "
-                "same as current format!" % self.format,
+                "No conversion needed: Target format %s same as current format!" % self.format,
                 default_debug__,
             )
             return
@@ -686,7 +690,7 @@ class LyX_base:
         self.warning("conversion chain: " + str(conversion_chain), 3)
 
         if mode == "revert":
-             self.check_local_layouts()
+            self.check_local_layouts()
 
         for step in conversion_chain:
             steps = getattr(__import__("lyx_" + step), mode)
@@ -694,8 +698,7 @@ class LyX_base:
             self.warning(f"Convertion step: {step} - {mode}", default_debug__ + 1)
             if not steps:
                 self.error(
-                    "The conversion to an older "
-                    "format (%s) is not implemented." % self.format
+                    "The conversion to an older format (%s) is not implemented." % self.format
                 )
 
             multi_conv = len(steps) != 1
@@ -857,12 +860,14 @@ class LyX_base:
                 if result:
                     llf = int(result.group(1))
                     if llf > self.end_layoutformat:
-                        self.warning("A local layout in this document uses a higher layout format (%i) "
-                                     "than is supported in the target version (%i). "
-                                     "The output of the generated file might not work!" % (llf, self.end_layoutformat))
+                        self.warning(
+                            "A local layout in this document uses a higher layout format (%i) "
+                            "than is supported in the target version (%i). "
+                            "The output of the generated file might not work!"
+                            % (llf, self.end_layoutformat)
+                        )
                     break
             i += 1
-
 
     def del_from_header(self, lines):
         "Delete `lines` from the document header, return success."

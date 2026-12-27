@@ -2180,7 +2180,9 @@ def convert_hebrew_parentheses(document):
                 # In these arguments, parentheses must not be changed
                 i = find_end_of_inset(document.body, i)
                 if i == -1:
-                    document.warning("Malformed LyX document: Could not find end of Argument inset.")
+                    document.warning(
+                        "Malformed LyX document: Could not find end of Argument inset."
+                    )
                     return
                 i += 1
                 continue
@@ -2194,7 +2196,9 @@ def convert_hebrew_parentheses(document):
                 # In these insets, parentheses must not be changed
                 i = find_end_of_inset(document.body, i)
                 if i == -1:
-                    document.warning("Malformed LyX document: Could not find end of %s inset." % inset)
+                    document.warning(
+                        "Malformed LyX document: Could not find end of %s inset." % inset
+                    )
                     return
                 continue
         elif line.startswith("\\end_inset"):

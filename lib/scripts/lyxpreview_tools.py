@@ -31,10 +31,10 @@ latex_file_re = re.compile(r"\.tex$")
 
 # PATH and PATHEXT environment variables
 path = os.environ["PATH"].split(os.pathsep)
-extlist = ['']
+extlist = [""]
 if "PATHEXT" in os.environ:
     extlist += os.environ["PATHEXT"].split(os.pathsep)
-extlist.append('.py')
+extlist.append(".py")
 
 use_win32_modules = 0
 if os.name == "nt":
@@ -49,8 +49,10 @@ if os.name == "nt":
         import win32security
         import winerror
     except:
-        sys.stderr.write("Consider installing the PyWin extension modules " \
-                         "if you're irritated by windows appearing briefly.\n")
+        sys.stderr.write(
+            "Consider installing the PyWin extension modules "
+            "if you're irritated by windows appearing briefly.\n"
+        )
         use_win32_modules = 0
 
 
@@ -75,9 +77,9 @@ def make_texcolor(hexcolor, graphics):
     if not hexcolor_re.match(hexcolor):
         error("Cannot convert color '%s'" % hexcolor)
 
-    red   = float(int(hexcolor[0:2], 16)) / 255.0
+    red = float(int(hexcolor[0:2], 16)) / 255.0
     green = float(int(hexcolor[2:4], 16)) / 255.0
-    blue  = float(int(hexcolor[4:6], 16)) / 255.0
+    blue = float(int(hexcolor[4:6], 16)) / 255.0
 
     if graphics:
         return b"%f,%f,%f" % (red, green, blue)
@@ -98,9 +100,8 @@ def find_exe(candidates):
                     # have found it). Return just the basename to avoid
                     # problems when the path to the executable contains
                     # spaces.
-                    if full_path.lower().endswith('.py'):
-                        return command.replace(prog, '"%s" "%s"'
-                            % (sys.executable, full_path))
+                    if full_path.lower().endswith(".py"):
+                        return command.replace(prog, '"%s" "%s"' % (sys.executable, full_path))
                     return command
 
     return None
@@ -115,17 +116,30 @@ def find_exe_or_terminate(candidates):
 
 
 def run_command_popen(cmd, stderr2stdout):
-    if os.name == 'nt':
+    if os.name == "nt":
         unix = False
     else:
         unix = True
     if stderr2stdout:
-        pipe = subprocess.Popen(cmd, shell=unix, close_fds=unix, stdin=subprocess.PIPE, \
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+        pipe = subprocess.Popen(
+            cmd,
+            shell=unix,
+            close_fds=unix,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            universal_newlines=True,
+        )
         cmd_stdout = pipe.communicate()[0]
     else:
-        pipe = subprocess.Popen(cmd, shell=unix, close_fds=unix, stdin=subprocess.PIPE, \
-            stdout=subprocess.PIPE, universal_newlines=True)
+        pipe = subprocess.Popen(
+            cmd,
+            shell=unix,
+            close_fds=unix,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            universal_newlines=True,
+        )
         (cmd_stdout, cmd_stderr) = pipe.communicate()
         if cmd_stderr:
             sys.stderr.write(cmd_stderr)
@@ -143,14 +157,13 @@ def run_command_win32(cmd):
     stdout_r, stdout_w = win32pipe.CreatePipe(sa, 0)
 
     si = win32process.STARTUPINFO()
-    si.dwFlags = (win32process.STARTF_USESTDHANDLES
-                  | win32process.STARTF_USESHOWWINDOW)
+    si.dwFlags = win32process.STARTF_USESTDHANDLES | win32process.STARTF_USESHOWWINDOW
     si.wShowWindow = win32con.SW_HIDE
     si.hStdOutput = stdout_w
 
-    process, thread, pid, tid = \
-             win32process.CreateProcess(None, cmd, None, None, True,
-                                        0, None, None, si)
+    process, thread, pid, tid = win32process.CreateProcess(
+        None, cmd, None, None, True, 0, None, None, si
+    )
     if process == None:
         return -1, ""
 
@@ -187,7 +200,7 @@ def run_command_win32(cmd):
     return 0, data
 
 
-def run_command(cmd, stderr2stdout = True):
+def run_command(cmd, stderr2stdout=True):
     progress("Running %s" % cmd)
     if use_win32_modules:
         return run_command_win32(cmd)
@@ -195,7 +208,7 @@ def run_command(cmd, stderr2stdout = True):
         return run_command_popen(cmd, stderr2stdout)
 
 
-def copyfileobj(fsrc, fdst, rewind=0, length=16*1024):
+def copyfileobj(fsrc, fdst, rewind=0, length=16 * 1024):
     """copy data from file-like object fsrc to file-like object fdst"""
     if rewind:
         fsrc.flush()
@@ -209,7 +222,7 @@ def copyfileobj(fsrc, fdst, rewind=0, length=16*1024):
 
 
 def write_metrics_info(metrics_info, metrics_file):
-    metrics = open(metrics_file, 'w')
+    metrics = open(metrics_file, "w")
     for metric in metrics_info:
         metrics.write("Snippet %s %f\n" % metric)
     metrics.close()
@@ -218,7 +231,9 @@ def write_metrics_info(metrics_info, metrics_file):
 # Reads a .tex files and create an identical file but only with
 # pages whose index is in pages_to_keep
 def filter_pages(source_path, destination_path, pages_to_keep):
-    def_re = re.compile(b"(\\\\newcommandx|\\\\renewcommandx|\\\\global\\\\long\\\\def)(\\[a-zA-Z]+)(.+)")
+    def_re = re.compile(
+        b"(\\\\newcommandx|\\\\renewcommandx|\\\\global\\\\long\\\\def)(\\[a-zA-Z]+)(.+)"
+    )
     source_file = open(source_path, "rb")
     destination_file = open(destination_path, "wb")
 
@@ -250,22 +265,29 @@ def filter_pages(source_path, destination_path, pages_to_keep):
     destination_file.close()
     source_file.close()
 
+
 # Joins two metrics list, that is a list of tuple (page_index, metric)
 # new_page_indexes contains the original page number of the pages in new_metrics
 # e.g. new_page_indexes[3] == 14 means that the 4th item in new_metrics is the 15th in the original counting
 # original_bitmap and destination_bitmap are file name models used to rename the new files
 # e.g. image_new%d.png and image_%d.png
-def join_metrics_and_rename(original_metrics, new_metrics, new_page_indexes, original_bitmap, destination_bitmap):
+def join_metrics_and_rename(
+    original_metrics, new_metrics, new_page_indexes, original_bitmap, destination_bitmap
+):
     legacy_index = 0
-    for (index, metric) in new_metrics:
+    for index, metric in new_metrics:
         # If the file exists we rename it
         if os.path.isfile(original_bitmap % (index)):
-            os.rename(original_bitmap % (index), destination_bitmap % new_page_indexes[index-1])
+            os.rename(
+                original_bitmap % (index), destination_bitmap % new_page_indexes[index - 1]
+            )
 
         # Extract the original page index
-        index = new_page_indexes[index-1]
+        index = new_page_indexes[index - 1]
         # Goes through the array until the end is reached or the correct index is found
-        while legacy_index < len(original_metrics) and original_metrics[legacy_index][0] < index:
+        while (
+            legacy_index < len(original_metrics) and original_metrics[legacy_index][0] < index
+        ):
             legacy_index += 1
 
         # Add or update the metric for this page
@@ -275,7 +297,7 @@ def join_metrics_and_rename(original_metrics, new_metrics, new_page_indexes, ori
             original_metrics.insert(legacy_index, (index, metric))
 
 
-def run_latex(latex, latex_file, bibtex = None):
+def run_latex(latex, latex_file, bibtex=None):
     # Run latex
     latex_status, latex_stdout = run_tex(latex, latex_file)
 
@@ -293,8 +315,9 @@ def run_latex(latex, latex_file, bibtex = None):
         latex_status, latex_stdout = run_tex(latex, latex_file)
     # Rerun latex if necessary
     progress("Checking if a latex rerun is necessary")
-    if string_in_file("Warning: (Citation|Reference)", log_file) or \
-       string_in_file("Warning: Temporary extra page", log_file):
+    if string_in_file("Warning: (Citation|Reference)", log_file) or string_in_file(
+        "Warning: Temporary extra page", log_file
+    ):
         latex_status, latex_stdout = run_tex(latex, latex_file)
 
     return latex_status, latex_stdout
@@ -305,8 +328,7 @@ def run_tex(tex, tex_file):
 
     tex_status, tex_stdout = run_command(tex_call)
     if tex_status:
-        progress("Warning: %s had problems compiling %s" \
-            % (os.path.basename(tex), tex_file))
+        progress("Warning: %s had problems compiling %s" % (os.path.basename(tex), tex_file))
     return tex_status, tex_stdout
 
 
@@ -314,7 +336,7 @@ def string_in_file(string, infile):
     if not os.path.isfile(infile):
         return False
     string_re = re.compile(string.encode())
-    f = open(infile, 'rb')
+    f = open(infile, "rb")
     for line in f.readlines():
         if string_re.search(line):
             f.close()
@@ -334,7 +356,7 @@ def check_latex_log(log_file):
     error_pages = []
 
     try:
-        for line in open(log_file, 'rb').readlines():
+        for line in open(log_file, "rb").readlines():
             if not found_error:
                 match = error_re.match(line)
                 if match != None:
@@ -354,6 +376,6 @@ def check_latex_log(log_file):
 
     except:
         warning('check_latex_log: Unable to open "%s"' % log_file)
-        warning(repr(sys.exc_info()[0]) + ',' + repr(sys.exc_info()[1]))
+        warning(repr(sys.exc_info()[0]) + "," + repr(sys.exc_info()[1]))
 
     return error_pages

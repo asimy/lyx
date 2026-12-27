@@ -31,13 +31,14 @@ or simply
 to create stats only for allowed langauages in LINGUAS file
 (typically good for stable branch stats).
 """
+
 from __future__ import print_function
 
 # Modify this when you change branch (e.g. stats for stable branch: "2.5.x").
 # Note that an empty lyx_branch variable will "do the right thing" for master.
-lyx_branch=""
+lyx_branch = ""
 # these po-files will be skipped:
-ommitted = ('en.po')
+ommitted = "en.po"
 
 import os
 import sys
@@ -47,8 +48,10 @@ from subprocess import Popen, PIPE
 
 # Reset the locale
 import locale
-locale.setlocale(locale.LC_ALL, 'C')
-os.environ['LC_ALL'] = 'C'
+
+locale.setlocale(locale.LC_ALL, "C")
+os.environ["LC_ALL"] = "C"
+
 
 def extract_number(line, issues, prop):
     """
@@ -73,22 +76,22 @@ def extract_number(line, issues, prop):
 
 
 def read_pofile(pofile):
-    """ Read the header of the pofile and return it as a dictionary"""
+    """Read the header of the pofile and return it as a dictionary"""
     header = {}
     read_header = False
-    for line in codecs.open(pofile, encoding='utf8'):
+    for line in codecs.open(pofile, encoding="utf8"):
         line = line[:-1]
-        if line[:5] == 'msgid':
+        if line[:5] == "msgid":
             if read_header:
                 break
             read_header = True
             continue
 
-        if not line or line[0] == '#' or line == 'msgstr ""' or not read_header:
+        if not line or line[0] == "#" or line == 'msgstr ""' or not read_header:
             continue
 
         line = line.strip('"')
-        args = line.split(': ')
+        args = line.split(": ")
         if len(args) == 1:
             continue
         header[args[0]] = args[1].strip()[:-2]
@@ -97,38 +100,48 @@ def read_pofile(pofile):
 
 
 def run_msgfmt(pofile):
-    """ pofile is the name of the po file.
- The function runs msgfmt on it and returns corresponding php code.
-"""
-    if not pofile.endswith('.po'):
+    """pofile is the name of the po file.
+    The function runs msgfmt on it and returns corresponding php code.
+    """
+    if not pofile.endswith(".po"):
         print("%s is not a po file" % pofile, file=sys.stderr)
         sys.exit(1)
 
     dirname = os.path.dirname(pofile)
-    gmofile = pofile.replace('.po', '.gmo')
+    gmofile = pofile.replace(".po", ".gmo")
 
     header = read_pofile(pofile)
-    charset= header['Content-Type'].split('charset=')[1]
+    charset = header["Content-Type"].split("charset=")[1]
 
     # po file properties
     prop = {}
     prop["langcode"] = os.path.basename(pofile)[:-3]
-    prop["date"] = header['PO-Revision-Date'].split()[0]
-    prop["email"] = header['Last-Translator'].split('<')[1][:-1]
+    prop["date"] = header["PO-Revision-Date"].split()[0]
+    prop["email"] = header["Last-Translator"].split("<")[1][:-1]
     prop["email"] = prop["email"].replace("@", " () ")
     prop["email"] = prop["email"].replace(".", " ! ")
-    prop["translator"] = header['Last-Translator'].split('<')[0].strip()
+    prop["translator"] = header["Last-Translator"].split("<")[0].strip()
 
-    msg = subprocess.check_output(["msgfmt", "--statistics",
-            "-o", gmofile, # FIXME: do we really want a gmofile as side-effect?
-            pofile], stderr=subprocess.STDOUT)
+    msg = subprocess.check_output(
+        [
+            "msgfmt",
+            "--statistics",
+            "-o",
+            gmofile,  # FIXME: do we really want a gmofile as side-effect?
+            pofile,
+        ],
+        stderr=subprocess.STDOUT,
+    )
     if sys.version_info[0] > 2:
-        msg = msg.decode('utf8')
-    extract_number(msg, ('translated', 'fuzzy', 'untranslated'), prop)
-    return """
+        msg = msg.decode("utf8")
+    extract_number(msg, ("translated", "fuzzy", "untranslated"), prop)
+    return (
+        """
 array ( 'langcode' => '%(langcode)s', "date" => "%(date)s",
 "msg_tr" => %(translated)d, "msg_fu" => %(fuzzy)d, "msg_nt" => %(untranslated)d,
-"translator" => "%(translator)s", "email" => "%(email)s")""" % prop
+"translator" => "%(translator)s", "email" => "%(email)s")"""
+        % prop
+    )
 
 
 if __name__ == "__main__":
@@ -137,8 +150,8 @@ if __name__ == "__main__":
     else:
         branch_tag = "master"
 
-
-    print("""<?php
+    print(
+        """<?php
 // The current version
 $lyx_version = "%s";
 // The branch tag which will be used for git URL pointing to proper .po file
@@ -146,6 +159,10 @@ $branch_tag = "%s";
 
 // The data itself
 $podata = array (%s
-)?>""" % (sys.argv[1], branch_tag, 
-          ",".join([run_msgfmt(po) for po in sys.argv[2:] 
-                                   if po not in ommitted])))
+)?>"""
+        % (
+            sys.argv[1],
+            branch_tag,
+            ",".join([run_msgfmt(po) for po in sys.argv[2:] if po not in ommitted]),
+        )
+    )

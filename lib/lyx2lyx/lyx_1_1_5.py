@@ -246,7 +246,7 @@ def update_latexdel(document):
             i = i + 1
 
             ref, label = latexdel_getargs(document, i)
-            lines[i - 1] = f"{lines[i-1][:-1]}[{label}]{{{ref}}}"
+            lines[i - 1] = f"{lines[i - 1][:-1]}[{label}]{{{ref}}}"
 
         i = i + 1
 
