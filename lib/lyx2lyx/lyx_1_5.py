@@ -1356,34 +1356,12 @@ def revert_accent(document):
     # Replace accented characters with InsetLaTeXAccent
     # Do not convert characters that can be represented in the chosen
     # encoding.
-    encoding_stack = [
-        get_encoding(document.language, document.inputencoding, 248, document.cjk_encoding)
-    ]
-    lang_re = re.compile(r"^\\lang\s(\S+)")
+    encoding = get_encoding(
+        document.language, document.inputencoding, 248, document.cjk_encoding
+    )
 
     i = 0
     while i < len(document.body):
-        if (
-            document.inputencoding == "auto" or document.inputencoding == "default"
-        ) and document.cjk_encoding != "":
-            # Track the encoding of the current line
-            result = lang_re.match(document.body[i])
-            if result:
-                language = result.group(1)
-                if language == "default":
-                    encoding_stack[-1] = document.encoding
-                else:
-                    from lyx2lyx_lang import lang
-
-                    encoding_stack[-1] = lang[language][3]
-                continue
-            elif find_token(document.body, "\\begin_layout", i, i + 1) == i:
-                encoding_stack.append(encoding_stack[-1])
-                continue
-            elif find_token(document.body, "\\end_layout", i, i + 1) == i:
-                del encoding_stack[-1]
-                continue
-
         for j in range(len(document.body[i])):
             # dotless i and dotless j are both in special_accent_map and can
             # occur as an accented character, so we need to test that the
@@ -1394,7 +1372,7 @@ def revert_accent(document):
             ):
                 accent = document.body[i][j]
                 try:
-                    _ = accent.encode(encoding_stack[-1])
+                    _ = accent.encode(encoding)
                 except UnicodeEncodeError:
                     # Insert the rest of the line as new line
                     if j < len(document.body[i]) - 1:
@@ -1413,7 +1391,7 @@ def revert_accent(document):
                     accented_char = inverse_accented_map[accented_char]
                 accent = document.body[i][j]
                 try:
-                    _ = normalize("NFC", accented_char + accent).encode(encoding_stack[-1])
+                    _ = normalize("NFC", accented_char + accent).encode(encoding)
                 except UnicodeEncodeError:
                     # Insert the rest of the line as new line
                     if j < len(document.body[i]) - 1:
