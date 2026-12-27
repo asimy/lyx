@@ -17,6 +17,10 @@ LyX runs without a graphical interface and needs neither a display nor LaTeX:
 
     compare_with_lyx.py --lyx BUILD/bin/lyx2.6 lib/doc lib/examples
 
+A document whose layout file (document class) LyX does not have is not compared:
+LyX would replace the class with an empty one, and everything that follows would
+be about that. It is listed under LAYOUT NOT AVAILABLE instead.
+
 The documents are copied before they are used. Each argument that is a
 directory is copied as a whole, so that included files and local layouts are
 found.
@@ -64,8 +68,13 @@ COMPLAINT = re.compile(
 )
 # These messages are about the installation, not about the document.
 HARMLESS = re.compile(
-    r"Document class not found|is not a recognised index processor|installation"
+    r"Document class not found|Module not available|is not a recognised index processor|installation"
 )
+
+# How LyX says that it does not have a layout file or a module.
+NO_CLASS = re.compile(r"The layout file:\n(.+)\ncould not be found")
+NO_MODULE = re.compile(r"The module (.+) has been requested by\n.*has not been found")
+NO_LAYOUT = re.compile(r"Layout `(.+)' was not found")
 
 
 def make_userdir(sysdir, userdir):
@@ -95,6 +104,8 @@ def run(command, timeout):
             stderr=subprocess.STDOUT,
             timeout=timeout,
             check=False,
+            # The messages are searched, so they must not be translated.
+            env=dict(os.environ, LC_ALL="C.UTF-8", LANGUAGE="en"),
         )
     except subprocess.TimeoutExpired:
         return "timeout", ""
@@ -196,6 +207,15 @@ def lyx_writes(lyx, sysdir, userdir, source, target, timeout):
     return (status if os.path.exists(target) else status or "no file"), output
 
 
+def lacks_class(name, output):
+    "Return the class of a document if LyX said that it does not have it."
+    with open(name, encoding="utf-8", errors="surrogateescape") as document:
+        textclass = re.search(r"^\\textclass (.+)$", document.read(), re.MULTILINE)
+    if textclass and textclass.group(1).strip('"') in NO_CLASS.findall(output):
+        return textclass.group(1).strip('"')
+    return None
+
+
 def forget_origin(name):
     """Remove the place where a document comes from.
 
@@ -221,13 +241,22 @@ def check(name, args, userdir):
     status, output = lyx_writes(
         args.lyx, args.sysdir, userdir, name, name + ".from-lyx", args.timeout
     )
+    if status != 0:
+        return f"LyX failed ({status})", [], []
+    missing = lacks_class(name, output)
+    if missing:
+        return "no layout", [], [missing]
     complaints = [
         re.sub(r" \[around line .*", "", line)
         for line in output.splitlines()
-        if COMPLAINT.search(line) and not HARMLESS.search(line)
+        if COMPLAINT.search(line) and not HARMLESS.search(line) and not NO_LAYOUT.search(line)
     ]
-    if status != 0:
-        return f"LyX failed ({status})", [], []
+    modules = sorted(set(NO_MODULE.findall(output)))
+    complaints += [f"The module {module} is not available" for module in modules]
+    styles = sorted(set(NO_LAYOUT.findall(output)))
+    if styles:
+        reason = "probably from the missing modules" if modules else "though the class is there"
+        complaints.append(f"Unknown paragraph styles, {reason}: {', '.join(styles)}")
     old_header, old_body = read_document(name)
     new_header, new_body = read_document(name + ".from-lyx")
     differences = list(compare_headers(old_header, new_header))
@@ -289,6 +318,7 @@ def main():
 
     # Convert everything before LyX starts: a document can include others.
     failures = {}
+    had_class = set()  # the documents whose class the LyX before has
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
         for name in names:
             forget_origin(name)
@@ -298,13 +328,14 @@ def main():
             make_userdir(before_sysdir, before_userdir)
             before = [os.path.abspath(args.before), before_sysdir, before_userdir]
             jobs = pool.map(
-                lambda name: lyx_writes(*before, name, name + ".before", args.timeout)[0], names
+                lambda name: lyx_writes(*before, name, name + ".before", args.timeout), names
             )
-            for name, status in zip(names, list(jobs)):
-                if status == 0:
-                    os.replace(name + ".before", name)
-                else:
+            for name, (status, output) in zip(names, list(jobs)):
+                if status != 0:
                     failures[name] = f"the LyX before failed ({status})"
+                elif not lacks_class(name, output):
+                    os.replace(name + ".before", name)
+                    had_class.add(name)
             names = [name for name in names if name not in failures]
         for name in names:
             forget_origin(name)
@@ -317,6 +348,7 @@ def main():
         good = [name for name in names if name not in failures]
         results = list(pool.map(lambda name: check(name, args, userdir), good))
 
+    unavailable = collections.defaultdict(list)
     kinds, complaints = collections.defaultdict(list), collections.defaultdict(list)
     count = collections.Counter()
     for name, (status, differences, messages) in zip(good, results):
@@ -325,6 +357,10 @@ def main():
             status = "same"
         if status.startswith("LyX failed"):
             failures[name] = status
+        elif status == "no layout":
+            count[status] += 1
+            unavailable[messages[0], name in had_class].append(short[name])
+            continue
         else:
             count[status] += 1
         for kind, details in reported:
@@ -334,8 +370,13 @@ def main():
 
     print(
         f"{len(short)} documents: {count['same']} the same, {count['different']} different, "
-        f"{len(failures)} failed"
+        f"{count['no layout']} without their layout, {len(failures)} failed"
     )
+    for (textclass, before), where in sorted(unavailable.items()):
+        print(f"\nLAYOUT NOT AVAILABLE: {textclass} ({len(where)} documents, not compared)")
+        if before:
+            print("    The LyX before has it: should lyx2lyx convert it?")
+        print("\n".join("    " + name for name in where))
     for name, failure in failures.items():
         print(f"\nFAILED {short[name]}\n    {failure}")
     for message, where in sorted(complaints.items(), key=lambda item: -len(item[1])):
@@ -351,7 +392,7 @@ def main():
 
     if not args.workdir:
         shutil.rmtree(workdir)
-    return 1 if failures or complaints or kinds else 0
+    return 1 if failures or unavailable or complaints or kinds else 0
 
 
 if __name__ == "__main__":
