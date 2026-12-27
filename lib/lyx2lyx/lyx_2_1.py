@@ -5383,8 +5383,12 @@ def revert_mbox_fbox(document):
             document.warning("Malformed LyX document: Can't find end of box inset")
             i += 1
             continue
-        BeginLayout = find_token(document.body, "\\begin_layout Plain Layout", j)
-        EndLayout = find_end_of_layout(document.body, BeginLayout)
+        BeginLayout = find_token(document.body, "\\begin_layout", j, k)
+        EndLayout = find_token_backwards(document.body, "\\end_layout", k)
+        if BeginLayout == -1 or EndLayout < BeginLayout:
+            document.warning("Malformed LyX document: Missing layout in box inset")
+            i += 1
+            continue
         # replace if width is ""
         if width == '""':
             document.body[EndLayout : k + 1] = put_cmd_in_ert("}")
