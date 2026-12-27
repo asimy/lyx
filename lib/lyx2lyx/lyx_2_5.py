@@ -1986,8 +1986,8 @@ def revert_colortbl(document):
         # check whether it is a color also otherwise used
         color_used = (
             find_token(document.body, "\\color " + gbordercol) != -1
-            or find_token(document.body, 'framecolor "' + gbordercol)
-            or find_token(document.body, 'backgroundcolor "' + gbordercol)
+            or find_token(document.body, 'framecolor "' + gbordercol) != -1
+            or find_token(document.body, 'backgroundcolor "' + gbordercol) != -1
         )
         if color_used == True:
             handledcolors.append(gbordercol)
