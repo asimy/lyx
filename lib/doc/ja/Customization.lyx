@@ -1,5 +1,5 @@
-#LyX 2.6 created this file. For more info see https://www.lyx.org/
-\lyxformat 661
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties false
@@ -33,41 +33,6 @@ ruby
 \maintain_unincluded_children no
 \begin_local_layout
 Format 57
-### Inserted by lyx2lyx (legacy LyX-Code) ###
-Style LyX-Code
-	Category              MainText
-	Margin                Static
-	LatexType             Environment
-	LatexName             lyxcode
-	NextNoIndent          1
-	LeftMargin            MMM
-	RightMargin           MMM
-	TopSep                0.5
-	BottomSep             0.5
-	Align                 Left
-	AlignPossible         Block, Left, Right, Center
-	LabelType             No_Label
-	FreeSpacing           1
-	Preamble
-		\newenvironment{lyxcode}
-			{\par\begin{list}{}{
-				\setlength{\rightmargin}{\leftmargin}
-				\setlength{\listparindent}{0pt}% needed for AMS classes
-				\raggedright
-				\setlength{\itemsep}{0pt}
-				\setlength{\parsep}{0pt}
-				\normalfont\ttfamily}%
-			 \item[]}
-			{\end{list}}
-	EndPreamble
-	Font
-	  Family              Typewriter
-	EndFont
-	DocBookTag            programlisting
-	DocBookTagType        paragraph
-	DocBookAttr           language='lyx'
-End
-### End of insertion by lyx2lyx (legacy LyX-Code) ###
 InsetLayout Flex:MenuItem
 LyxType               charstyle
 LabelString           menu
@@ -164,7 +129,6 @@ End
 \pdf_quoted_options "driverfallback=dvipdfmx, linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue,pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
 \papersize default
 \use_geometry false
-\use_package aligned-overset 0
 \use_package amsmath 1
 \use_package amssymb 1
 \use_package cancel 1
@@ -203,13 +167,12 @@ End
 \end_branch
 \index 索引
 \shortcut idx
-\color #ff008000
+\color #008000
 \end_index
 \secnumdepth 3
 \tocdepth 3
 \paragraph_separation indent
 \paragraph_indentation default
-\parfillskip "default" ""
 \is_math_indent 1
 \math_indentation default
 \math_numbering_side default
@@ -10791,6 +10754,16 @@ boldsymbol
 \end_inset
 
 ・\SpecialChar ldots
+）あるいは特定の文法（
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+newtheorem:thm
+\end_layout
+
+\end_inset
+
 ）です．機能一覧については，
 
 \begin_inset CommandInset ref
@@ -11056,9 +11029,7 @@ tuple "list"
 
 \end_inset
 
-を参照してください．
-\lang japanese
-「
+を参照してください．「
 \begin_inset Flex Code
 status collapsed
 
@@ -19260,6 +19231,9 @@ revert_ling_xrefs
 \end_inset
 
 メソッドを参照してください）．
+\end_layout
+
+\begin_layout Description
 \begin_inset Flex Code
 status collapsed
 
@@ -29663,7 +29637,84 @@ nolink "false"
 
 \end_inset
 
-節を参照のこと．
+節を参照のこと．既定値は「
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+block
+\end_layout
+
+\end_inset
+
+」です．
+\end_layout
+
+\begin_layout Description
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+DocBookTagNestability
+\end_layout
+
+\end_inset
+
+ [
+\emph on
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\emph on
+true
+\end_layout
+
+\end_inset
+
+
+\emph default
+,
+ 
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+false
+\end_layout
+
+\end_inset
+
+] タグが入れ子にできるかどうかを示します．既定値は
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+true
+\end_layout
+
+\end_inset
+
+，
+すなわち入れ子可です．これ以外では，
+\SpecialChar LyX
+はこのXMLタグをXMLタグに入れることを許可しません．現実的なユースケースを挙げましょう．ある
+\family typewriter
+InsetFlex
+\family default
+がインライン
+\family typewriter
+<code>
+\family default
+タグを生成するとします．DocBookは多くのタグを中に入れることを認めますが，
+
+\family typewriter
+<code>
+\family default
+は入れられません．よって，
+これは入れ子不可とマークします．
 \end_layout
 
 \begin_layout Subsection
