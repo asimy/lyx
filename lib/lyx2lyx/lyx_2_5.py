@@ -314,7 +314,7 @@ def revert_biblatex_chicago(document):
         i = find_token(document.header, "\\biblio_options", 0)
         if i != -1:
             bibopts = get_value(document.header, "\\biblio_options", i)
-            if bibopts.find("authordate") != -1:
+            if bibopts.find("authordate") == -1:
                 document.header[i] = "\\biblio_options %s" % bibopts + ", authordate"
         else:
             i = find_token(document.header, "\\biblio_style", 0)
