@@ -203,13 +203,15 @@ def revert_spaces(document):
         i = find_re(document.body, regexp, i)
         if i == -1:
             break
-        space = regexp.match(document.body[i]).group(3)
-        prepend = regexp.match(document.body[i]).group(1)
+        match = regexp.match(document.body[i])
+        space = match.group(3)
+        prepend = match.group(1)
+        append = document.body[i][match.end() :]
         if space == "~":
-            document.body[i] = regexp.sub(prepend + "\\SpecialChar ~", document.body[i])
+            document.body[i] = prepend + "\\SpecialChar ~" + append
             i = i + 1
         else:
-            document.body[i] = regexp.sub(prepend, document.body[i])
+            document.body[i] = prepend + append
             document.body[i + 1 : i + 1] = ""
             if space == "\\space":
                 space = "\\ "
