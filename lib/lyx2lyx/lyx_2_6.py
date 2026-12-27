@@ -1046,8 +1046,13 @@ def revert_numeric(document):
             i += 1
             continue
         # Skip inset parameter lines (e.g. CommandInset's reference/name/key), not real text.
+        # LyX does not mark numbers in verbatim insets either.
         inset = get_containing_inset(document.body, i)
-        if inset and find_token(document.body, "\\begin_layout", inset[1], i) == -1:
+        if inset and (
+            inset[0].split()[0] in ("ERT", "listings")
+            or inset[0] == "Flex URL"
+            or find_token(document.body, "\\begin_layout", inset[1], i) == -1
+        ):
             at_word_start = False
             i += 1
             continue
@@ -1103,6 +1108,9 @@ def revert_numeric(document):
                 newlines.append(seg)
             if b in match_ends:
                 newlines.append("\\numeric off")
+        # LyX does not write the end of a font at the end of a paragraph.
+        if newlines[-1] == "\\numeric off" and document.body[j + 1] == "\\end_layout":
+            del newlines[-1]
         document.body[i:j + 1] = newlines
         i += len(newlines)
 
