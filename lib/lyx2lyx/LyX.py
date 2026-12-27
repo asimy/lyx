@@ -208,7 +208,9 @@ def get_language_encoding(language, default=None):
     from lyx2lyx_lang import lang
 
     if language in lang:
-        return lang[language][3]
+        encoding = lang[language][3]
+        # python does not know the name that LyX uses for Thai
+        return "tis-620" if encoding == "tis620-0" else encoding
     return default or lang["default"][3]
 
 
