@@ -427,9 +427,25 @@ def revert_unicode_latex(document, text, spec_chars, replacement_character="???"
     return result
 
 
+def revert_unicode_name(document, name):
+    """Replace the characters of a name that can not be written using the
+    document encoding by their number, so that different names stay different."""
+    result = ""
+    for character in name:
+        try:
+            _ = character.encode(document.encoding)
+            result += character
+        except UnicodeEncodeError:
+            result += "u%04X" % ord(character)
+    return result
+
+
 def revert_unicode_line(
     document, i, insets, spec_chars, replacement_character="???", encoding=""
 ):
+    if document.body[i].startswith("\\begin_inset Branch"):
+        return revert_unicode_name(document, document.body[i])
+
     # The arguments of a command can not hold an inset
     if document.body[i].startswith("\\begin_inset LatexCommand"):
         return revert_unicode_latex(
@@ -539,6 +555,10 @@ def revert_unicode(document):
             mod_line = revert_unicode_line(document, i, insets, spec_chars)
             document.body[i : i + 1] = mod_line.split("\n")
             i += len(mod_line.split("\n"))
+
+    for i, line in enumerate(document.header):
+        if line.startswith("\\branch "):
+            document.header[i] = revert_unicode_name(document, line)
 
     for i, line in enumerate(document.preamble):
         document.preamble[i] = revert_unicode_latex(document, line, spec_chars)
