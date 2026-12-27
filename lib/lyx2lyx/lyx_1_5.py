@@ -1664,6 +1664,10 @@ def revert_language_name(document):
         i = find_token(document.header, "\\language", 0)
         document.header[i] = "\\language %s" % document.language
 
+    for i, line in enumerate(document.body):
+        if line.startswith("\\lang ") and line[6:].strip() in lang:
+            document.body[i] = "\\lang %s" % lang[line[6:].strip()]
+
 
 #
 #  \textclass cv -> \textclass simplecv
