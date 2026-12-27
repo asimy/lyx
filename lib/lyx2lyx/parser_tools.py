@@ -679,7 +679,7 @@ def get_containing_inset(lines, i):
         if stins == -1:
             return False
         endins = find_end_of_inset(lines, stins)
-        if endins > j:
+        if endins > i:
             break
         j = stins - 1
 
