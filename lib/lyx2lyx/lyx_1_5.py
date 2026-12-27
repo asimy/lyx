@@ -357,7 +357,12 @@ def convert_multiencoding(document, forward):
                         # be used when writing to the file.
                         document.body[i] = orig.decode(document.encoding)
                     except:
-                        mod_line = revert_unicode_line(document, i, insets, spec_chars)
+                        mod_line = revert_unicode_line(
+                            document, i, insets, spec_chars, encoding=encoding_stack[-1]
+                        )
+                        # The rest of the line needs the fake unicode, too
+                        orig = mod_line.encode(encoding_stack[-1])
+                        mod_line = orig.decode(document.encoding, "replace")
                         document.body[i : i + 1] = mod_line.split("\n")
                         i += len(mod_line.split("\n")) - 1
             i += 1
@@ -404,13 +409,14 @@ def read_unicodesymbols():
     return spec_chars
 
 
-def revert_unicode_latex(document, text, spec_chars, replacement_character="???"):
-    """Replace the characters that can not be written using the document
-    encoding, in text that LyX passes on to LaTeX as it is."""
+def revert_unicode_latex(document, text, spec_chars, replacement_character="???", encoding=""):
+    """Replace the characters that can not be written using encoding, by
+    default the one of the document, in text that LyX passes on to LaTeX
+    as it is."""
     result = ""
     for character in text:
         try:
-            _ = character.encode(document.encoding)
+            _ = character.encode(encoding or document.encoding)
             result += character
         except UnicodeEncodeError:
             command, flag1, flag2 = spec_chars.get(character, ["", "", ""])
@@ -421,10 +427,14 @@ def revert_unicode_latex(document, text, spec_chars, replacement_character="???"
     return result
 
 
-def revert_unicode_line(document, i, insets, spec_chars, replacement_character="???"):
+def revert_unicode_line(
+    document, i, insets, spec_chars, replacement_character="???", encoding=""
+):
     # The arguments of a command can not hold an inset
     if document.body[i].startswith("\\begin_inset LatexCommand"):
-        return revert_unicode_latex(document, document.body[i], spec_chars)
+        return revert_unicode_latex(
+            document, document.body[i], spec_chars, replacement_character, encoding
+        )
 
     # Define strings to start and end ERT and math insets
     ert_intro = (
@@ -444,7 +454,7 @@ def revert_unicode_line(document, i, insets, spec_chars, replacement_character="
     for character in line:
         try:
             # Try to write the character
-            _ = character.encode(document.encoding)
+            _ = character.encode(encoding or document.encoding)
             mod_line += character
             last_char = character
         except:
