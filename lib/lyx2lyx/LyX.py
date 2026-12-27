@@ -202,6 +202,16 @@ def trim_eol_binary(line):
         return line[:-1]
 
 
+def get_language_encoding(language, default=None):
+    """Returns the encoding of a language in the formats before unicode.
+    A language that LyX did not have then gets the encoding given by default."""
+    from lyx2lyx_lang import lang
+
+    if language in lang:
+        return lang[language][3]
+    return default or lang["default"][3]
+
+
 def get_encoding(language, inputencoding, format, cjk_encoding):
     "Returns enconding of the lyx file"
     if format > 248:
@@ -214,10 +224,9 @@ def get_encoding(language, inputencoding, format, cjk_encoding):
         return locale.getpreferredencoding()
     elif cjk_encoding:
         return cjk_encoding
-    from lyx2lyx_lang import lang
 
     if inputencoding == "auto" or inputencoding == "default":
-        return lang[language][3]
+        return get_language_encoding(language)
     if inputencoding == "":
         return "latin1"
     if inputencoding == "utf8x":

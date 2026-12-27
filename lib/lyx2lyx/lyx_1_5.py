@@ -23,7 +23,7 @@ import re
 import sys
 import unicodedata
 
-from LyX import get_encoding
+from LyX import get_encoding, get_language_encoding
 from lyx2lyx_tools import insert_document_option
 from parser_tools import (
     find_beginning_of,
@@ -311,19 +311,16 @@ def convert_multiencoding(document, forward):
                     )
                     encoding_stack[-1] = document.encoding
                 else:
-                    from lyx2lyx_lang import lang
-
+                    encoding = get_language_encoding(language, document.encoding)
                     document.warning(
-                        f"Setting encoding from {encoding_stack[-1]} to {lang[language][3]}.",
+                        f"Setting encoding from {encoding_stack[-1]} to {encoding}.",
                         3,
                     )
-                    encoding_stack[-1] = lang[language][3]
+                    encoding_stack[-1] = encoding
             elif find_token(document.body, "\\begin_layout", i, i + 1) == i:
                 document.warning("Adding nested encoding %s." % encoding_stack[-1], 3)
                 if len(insets) > 0 and insets[-1] in inset_types:
-                    from lyx2lyx_lang import lang
-
-                    encoding_stack.append(lang[document.language][3])
+                    encoding_stack.append(get_language_encoding(document.language))
                 else:
                     encoding_stack.append(encoding_stack[-1])
             elif find_token(document.body, "\\end_layout", i, i + 1) == i:
