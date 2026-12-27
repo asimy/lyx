@@ -707,10 +707,21 @@ docstring xml::trimLeft(docstring const & str)
 }
 
 
+namespace {
+docstring encodeCodePointAsString(const char_type c) {
+	std::ostringstream oss;
+	oss << "_u" << std::hex << std::nouppercase << c << "_";
+	return from_ascii(oss.str());
+}
+}
+
+
 docstring xml::cleanID(docstring const & orig)
 {
 	// The standard xml:id only allows letters, digits, '-' and '.' in a name.
 	// This routine replaces illegal characters by '-' or '.' and adds a number for uniqueness if need be.
+	// This is not very nice if the user uses many non-ASCII characters in their text, say they are writing in Japanese
+	// or Arabic, as the IDs will just be hyphens.
 
 	// Use a cache of already mangled names: the alterations may merge several IDs as one. This ensures that the IDs
 	// are not mixed up in the document.
@@ -730,29 +741,31 @@ docstring xml::cleanID(docstring const & orig)
 	auto it = orig.cbegin();
 	const auto end = orig.cend();
 
-	// Make sure it starts with a letter.
+	// Make sure it starts with an ASCII letter.
 	if (!isAlphaASCII(*it))
 		content += 'x';
 
 	// Parse the ID character by character and change what needs to.
-	bool mangle = false; // Indicates whether the ID had to be changed, i.e. if ID no more ensured to be unique.
+	// For legibility, special cases for punctuation (becomes dots) and spaces (becomes hyphens). Other special
+	// characters are encoded as "_u" with their code point. The result is large if the document doesn't use much ASCII
+	// (say, it's written in Japanese)
 	for (; it != end; ++it) {
 		const char_type c = *it;
 		if (isAlphaASCII(c) || isDigitASCII(c) || c == '-' || c == '.' || c == '_') {
 			content += c;
 		} else if (c == ':' || c == ',' || c == ';' || c == '!') {
-			mangle = true;
 			content += '.';
-		} else { // Other invalid characters, such as ' '.
-			mangle = true;
+		} else if (c == ' ') {
 			content += '-';
+		} else {
+			content += encodeCodePointAsString(c);
 		}
 	}
 
 	// If there had to be a change, check if ID unicity is still guaranteed.
 	// This avoids having a clash if satisfying XML requirements for ID makes two IDs identical, like "a:b" and "a!b",
 	// as both of them would be transformed as "a.b". With this procedure, one will become "a.b" and the other "a.b-1".
-	if (mangle && mangledNames.find(content) != mangledNames.end()) {
+	if (mangledNames.find(content) != mangledNames.end()) {
 		if (tMangleID > 0)
 			content += "-" + convert<docstring>(tMangleID);
 		tMangleID += 1;
