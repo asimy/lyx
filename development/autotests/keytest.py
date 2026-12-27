@@ -310,7 +310,7 @@ def lyx_status_retry(pid):
         print(f"I/O error({e.errno}): {e.strerror}")
         return "dead"
     except Exception as e:
-        print(f"Unexpected error ({e.strerror}): {sys.exc_info()[0]}")
+        print(f"Unexpected error ({e}): {type(e)}")
         return "dead"
     print("This should not happen")
     return status
