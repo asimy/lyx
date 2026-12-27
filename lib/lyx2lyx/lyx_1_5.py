@@ -404,7 +404,28 @@ def read_unicodesymbols():
     return spec_chars
 
 
+def revert_unicode_latex(document, text, spec_chars, replacement_character="???"):
+    """Replace the characters that can not be written using the document
+    encoding, in text that LyX passes on to LaTeX as it is."""
+    result = ""
+    for character in text:
+        try:
+            _ = character.encode(document.encoding)
+            result += character
+        except UnicodeEncodeError:
+            command, flag1, flag2 = spec_chars.get(character, ["", "", ""])
+            if command and "combining" not in flag1 + flag2:
+                result += "{" + command.replace("\\\\", "\\") + "}"
+            else:
+                result += replacement_character
+    return result
+
+
 def revert_unicode_line(document, i, insets, spec_chars, replacement_character="???"):
+    # The arguments of a command can not hold an inset
+    if document.body[i].startswith("\\begin_inset LatexCommand"):
+        return revert_unicode_latex(document, document.body[i], spec_chars)
+
     # Define strings to start and end ERT and math insets
     ert_intro = (
         "\n\n\\begin_inset ERT\nstatus collapsed\n\\begin_layout %s" % document.default_layout
