@@ -149,6 +149,7 @@ logicalmkup
 \docbook_mathml_version 0
 \author -2024109662 "Guillaume Munch-Maccagnoni"
 \author -712698321 "Jürgen Spitzmüller"
+\author 1075283030 "Thibaut Cuvelier"
 \end_header
 
 \begin_body
@@ -10818,6 +10819,8 @@ SubMenu
 \end_inset
 
 <string>
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -11794,6 +11797,8 @@ status collapsed
 
 \change_inserted -2024109662 1788393939
 newtheorem:thm
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -17626,6 +17631,8 @@ status collapsed
 
 \backslash
 newtheorem
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -17641,6 +17648,8 @@ status collapsed
 
 \backslash
 newtheorem
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -17658,6 +17667,8 @@ Provides newtheorem:
 theoremname
 \emph default
  1
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -17673,6 +17684,8 @@ status collapsed
 
 \emph on
 theoremname
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -33105,7 +33118,11 @@ DocBookTagType
 status collapsed
 
 \begin_layout Plain Layout
-block,
+
+\emph on
+block
+\emph default
+,
  paragraph,
  inline
 \end_layout
@@ -33129,6 +33146,93 @@ nolink "false"
 \end_inset
 
  for the details.
+
+\change_inserted 1075283030 1798330776
+ The default is 
+\begin_inset Quotes eld
+\end_inset
+
+
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 1075283030 1798330776
+block
+\end_layout
+
+\end_inset
+
+
+\begin_inset Quotes erd
+\end_inset
+
+.
+\change_unchanged
+
+\end_layout
+
+\begin_layout Description
+
+\change_inserted 1075283030 1798330861
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 1075283030 1798330725
+DocBookTagNestability
+\end_layout
+
+\end_inset
+
+ [
+\begin_inset Flex Code
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 1075283030 1798330728
+
+\emph on
+true
+\emph default
+,
+ false
+\end_layout
+
+\end_inset
+
+] Whether the tag is nestable.
+ The default is 
+\family typewriter
+true
+\family default
+,
+ i.e.
+ nestability.
+ Otherwise,
+ LyX will not allow this XML tag within itself.
+ A practical use case:
+ suppose that a given 
+\family typewriter
+InsetFlex
+\family default
+ generates an inline 
+\family typewriter
+<code>
+\family default
+ tag;
+ DocBook allows many tags to appear inside,
+ except 
+\family typewriter
+<code>
+\family default
+,
+ which is thus marked as not nestable.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
