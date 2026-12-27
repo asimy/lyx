@@ -95,7 +95,7 @@ def main(argv):
         shell=unix,
         close_fds=unix,
     )
-    (dv2dt_stdin, dv2dt_stdout, dv2dt_stderr) = (
+    dv2dt_stdin, dv2dt_stdout, dv2dt_stderr = (
         dv2dt_pipe.stdin,
         dv2dt_pipe.stdout,
         dv2dt_pipe.stderr,
@@ -115,10 +115,8 @@ def main(argv):
         error("Failed to manipulate the dtl file")
 
     # Convert this .dtl file back to .dvi format.
-    dt2dv_call = 'dt2dv -si "%s"' % outfile
-    dt2dv_stdin = os.popen(dt2dv_call, "w")
-    dt2dv_stdin.write(dtl_data)
-    dt2dv_stdin.close()
+    with os.popen(f'dt2dv -si "{outfile}"', "w") as dt2dv_stdin:
+        dt2dv_stdin.write(dtl_data)
 
 
 if __name__ == "__main__":
