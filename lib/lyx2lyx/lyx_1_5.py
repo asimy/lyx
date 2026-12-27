@@ -530,6 +530,9 @@ def revert_unicode(document):
             document.body[i : i + 1] = mod_line.split("\n")
             i += len(mod_line.split("\n"))
 
+    for i, line in enumerate(document.preamble):
+        document.preamble[i] = revert_unicode_latex(document, line, spec_chars)
+
 
 def revert_cs_label(document):
     "Remove status flag of charstyle label."
