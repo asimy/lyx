@@ -1202,8 +1202,7 @@ void Server::callback(string const & msg)
 
 			FuncRequest fr(lyxaction.lookupFunc(cmd), from_utf8(arg));
 			fr.setOrigin(FuncRequest::LYXSERVER);
-			DispatchResult dr;
-			theApp()->dispatch(fr, dr);
+			DispatchResult const & dr = theApp()->dispatch(fr);
 			string const rval = to_utf8(dr.message());
 
 			// all commands produce an INFO or ERROR message
