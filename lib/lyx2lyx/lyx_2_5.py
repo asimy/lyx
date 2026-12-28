@@ -1965,6 +1965,45 @@ def revert_colorbox(document):
         i += 13
 
 
+def colored_column(attributes, color, left, right):
+    """Return the LaTeX declaration of a colored table column, as LyX writes it."""
+
+    colcolor = r"\columncolor{%s}%s%s" % (color, left, right)
+    align = attributes.get("alignment")
+    point = r"@{\extracolsep{0pt}%s}" % attributes.get("decimal_point", ".")
+    ragged = {
+        "left": r"\raggedright",
+        "right": r"\raggedleft",
+        "center": r"\centering",
+        "decimal": r"\raggedleft",
+    }.get(align, "")
+
+    width = re.match(r"([\d.]+)(.+)", attributes.get("width", ""))
+    if width and float(width.group(1)) != 0:
+        valign = {"middle": "m", "bottom": "b"}.get(attributes.get("valignment"), "p")
+        value = float(width.group(1))
+        if align == "decimal":
+            # The parts before and after the decimal separator have half the width
+            half = latex_length("%g%s" % (value / 2, width.group(2)))[1]
+            decl = "%s{%s}" % (valign, half)
+            return ">{" + colcolor + ragged + "}" + decl + point + decl
+        length = latex_length(width.group(0))[1]
+        return ">{%s%s}%s{%s}" % (colcolor, ragged, valign, length)
+
+    if attributes.get("varwidth") == "true":
+        if ragged and align != "decimal":
+            ragged += r"\arraybackslash"
+        else:
+            ragged = ""
+        return ">{%s%s}X" % (colcolor, ragged)
+
+    if align == "decimal":
+        # The part after the decimal separator is a LaTeX column of its own
+        second = r">{\columncolor{%s}[0pt]%s}l" % (color, right or r"[\tabcolsep]")
+        return ">{" + colcolor + "}r" + point + second
+    return ">{%s}%s" % (colcolor, {"left": "l", "right": "r"}.get(align, "c"))
+
+
 def revert_colortbl(document):
     """Revert colortbl features to TeX code."""
 
@@ -2446,7 +2485,6 @@ def revert_colortbl(document):
     i = 0
     re1 = re.compile(r"^<column .*color=\"([^\"]+)\".*$", re.IGNORECASE)
     re2 = re.compile(r"^<column .*special=\"([^\"]+)\".*$", re.IGNORECASE)
-    re3 = re.compile(r"^<column .*decimal_point=\"([^\"]+)\".*$", re.IGNORECASE)
     re_lo = re.compile(r"^<column .*colorleftoverhang=\"([^\"]+)\".*$", re.IGNORECASE)
     re_ro = re.compile(r"^<column .*colorrightoverhang=\"([^\"]+)\".*$", re.IGNORECASE)
     while True:
@@ -2463,7 +2501,7 @@ def revert_colortbl(document):
         document.body[i] = document.body[i].replace(' color="' + ccval + '"', "")
         # left overhang value
         clo = ""
-        j = find_re(document.body, re_lo, i, i)
+        j = find_re(document.body, re_lo, i, i + 1)
         if j != -1:
             m = re_lo.match(document.body[j])
             if m:
@@ -2474,19 +2512,19 @@ def revert_colortbl(document):
                 )
         # right overhang value
         cro = ""
-        k = find_re(document.body, re_ro, i, i)
+        k = find_re(document.body, re_ro, i, i + 1)
         if k != -1:
             m = re_ro.match(document.body[k])
             if m:
                 cro = "[" + m.group(1) + "]"
                 if clo == "":
-                    clo = "[]"
+                    clo = r"[\tabcolsep]"
                 # remove
-                document.body[j] = document.body[j].replace(
+                document.body[k] = document.body[k].replace(
                     ' colorrightoverhang="' + m.group(1) + '"', ""
                 )
 
-        if ccval == "default" or find_re(document.body, re2, i, i) != -1:
+        if ccval == "default" or find_re(document.body, re2, i, i + 1) != -1:
             # default or special entry; nothing more to do
             continue
 
@@ -2519,20 +2557,10 @@ def revert_colortbl(document):
         for color in list(xcolor_names):
             if ccval == color.lower():
                 ccval_tex = color.split(":")[1]
-        cmd = ""
-        if find_substring(document.body, 'alignment="decimal"', i, i):
-            decpoint = "."
-            dp = find_re(document.body, re2, i, i)
-            if dp != -1:
-                m = re2.match(document.body[dp])
-                if m:
-                    decpoint = m.group(1)
-            scmd = ">{\\columncolor{%s}%s%s}" % (ccval_tex, clo, cro)
-            scmd2 = ">{\\columncolor{%s}[0pt][\\tabcolsep]}" % ccval_tex
-            cmd = ' special="' + scmd + "r@{\\extracolsep{0pt}" + decpoint + "}" + scmd2 + 'l">'
-        else:
-            cmd = ' special=">{\\columncolor{%s}%s%s}">' % (ccval_tex, clo, cro)
-        document.body[i] = document.body[i][:-1] + cmd
+        # In 2.4 this is the whole declaration of the column
+        attributes = dict(re.findall(r'(\w+)="([^"]*)"', document.body[i]))
+        special = colored_column(attributes, ccval_tex, clo, cro)
+        document.body[i] = document.body[i][:-1] + ' special="%s">' % special
         colortbl = True
 
     # and finally, href colors
