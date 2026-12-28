@@ -39,14 +39,14 @@ from lyx2lyx_tools import (
     latex_length,
     put_cmd_in_ert,
     insert_document_option,
-    remove_document_option
+    remove_document_option,
 )
 
 # Uncomment only what you need to import, please (parser_tools):
 #    check_token,
 #    count_pars_in_inset,
 #    del_value,
-#    find_complete_lines, 
+#    find_complete_lines,
 #    find_end_of,
 #    find_tokens,
 #    get_option_value,
@@ -68,11 +68,12 @@ from parser_tools import (
     get_containing_inset,
     get_containing_layout,
     get_quoted_value,
-    get_value
+    get_value,
 )
 
 ####################################################################
 # Private helper functions
+
 
 # Provide, on reversion, preamble definitions for elements that
 # are supported via CrossrefNeedDef
@@ -133,55 +134,75 @@ def revert_xref_defs(document, prfx, form, counter, alias):
         br_left = form_nr.split("#", 1)[0]
     if not form_nr.endswith("##"):
         br_right = form_nr.split("##")[-1]
-        
+
     if "prettyref" in package:
-        pr_def = ["\\newrefformat{" + prfx + "}{" + form_sg + "~" + br_left + "\\ref{#1}" + br_right + "}"]
+        pr_def = [
+            "\\newrefformat{"
+            + prfx
+            + "}{"
+            + form_sg
+            + "~"
+            + br_left
+            + "\\ref{#1}"
+            + br_right
+            + "}"
+        ]
     elif package == "refstyle":
-        pr_def = ["\\newref{" + prfx + "}{",
-                  "name = {" + form_sg.lower() + "~},",
-                  "names = {" + form_pl.lower() + "~},",
-                  "Name = {" + form_sg + "~},",
-                  "Names = {" + form_pl + "~},",
-                  "refcmd = {" + br_left + "\\ref{#1}" + br_right + "}",
-                  "}"]
+        pr_def = [
+            "\\newref{" + prfx + "}{",
+            "name = {" + form_sg.lower() + "~},",
+            "names = {" + form_pl.lower() + "~},",
+            "Name = {" + form_sg + "~},",
+            "Names = {" + form_pl + "~},",
+            "refcmd = {" + br_left + "\\ref{#1}" + br_right + "}",
+            "}",
+        ]
     elif package == "cleveref":
-        pr_def = ["\\usepackage{cleveref}",
-                  "\\crefname{" + counter + "}{" + form_sg.lower() + "}{" + form_pl.lower() + "}",
-                  "\\Crefname{" + counter + "}{" + form_sg + "}{" + form_pl + "}",
-                  "\\creflabelformat{" + counter + "}{\\textup{" + br_left + "#2#1#3" + br_right + "}}"]
+        pr_def = [
+            "\\usepackage{cleveref}",
+            "\\crefname{" + counter + "}{" + form_sg.lower() + "}{" + form_pl.lower() + "}",
+            "\\Crefname{" + counter + "}{" + form_sg + "}{" + form_pl + "}",
+            "\\creflabelformat{"
+            + counter
+            + "}{\\textup{"
+            + br_left
+            + "#2#1#3"
+            + br_right
+            + "}}",
+        ]
         for al in alias:
             if not "=" in al:
                 continue
-            pr_xdef += ["\\AddToHook{" +  al.split("=")[0] + "/begin}{%",
-                       "\\crefalias{" + al.split("=")[1] + "}{" + counter + "}",
-                       "}"]
+            pr_xdef += [
+                "\\AddToHook{" + al.split("=")[0] + "/begin}{%",
+                "\\crefalias{" + al.split("=")[1] + "}{" + counter + "}",
+                "}",
+            ]
     elif package == "zref":
-        pr_def = ["\\usepackage{zref-clever}",
-                  "\\zcRefTypeSetup{" + counter + "}{",
-                  "Name-sg = " + form_sg + " ,",
-                  "name-sg = " + form_sg.lower() + " ,",
-                  "Name-pl = " + form_pl + " ,",
-                  "name-pl = " + form_pl.lower() + " ,",
-                  "refbounds-first-sg = {," + br_left + "," + br_right + ",} ,",
-                  "refbounds = {," + br_left + ",,," + br_right + ",} ,",
-                  "}"]
+        pr_def = [
+            "\\usepackage{zref-clever}",
+            "\\zcRefTypeSetup{" + counter + "}{",
+            "Name-sg = " + form_sg + " ,",
+            "name-sg = " + form_sg.lower() + " ,",
+            "Name-pl = " + form_pl + " ,",
+            "name-pl = " + form_pl.lower() + " ,",
+            "refbounds-first-sg = {," + br_left + "," + br_right + ",} ,",
+            "refbounds = {," + br_left + ",,," + br_right + ",} ,",
+            "}",
+        ]
         for al in alias:
             if not "=" in al:
                 continue
-            pr_xdef += ["\\AddToHook{" +  al.split("=")[0] + "/begin}{%",
-                       "\\zcsetup{countertype={" + al.split("=")[1] + "}{" + counter + "}}",
-                       "}"]
-    
+            pr_xdef += [
+                "\\AddToHook{" + al.split("=")[0] + "/begin}{%",
+                "\\zcsetup{countertype={" + al.split("=")[1] + "}{" + counter + "}}",
+                "}",
+            ]
+
     if len(pr_def) > 0:
-        add_to_preamble(
-                document,
-                pr_def
-            )
+        add_to_preamble(document, pr_def)
     if len(pr_xdef) > 0:
-        add_to_preamble(
-                document,
-                pr_xdef
-            )
+        add_to_preamble(document, pr_xdef)
 
 
 def split_respecting_groups(s):
@@ -196,21 +217,21 @@ def split_respecting_groups(s):
     current = []
 
     for char in s:
-        if char == '{':
+        if char == "{":
             depth += 1
             current.append(char)
-        elif char == '}':
+        elif char == "}":
             depth -= 1
             current.append(char)
-        elif char == ',' and depth == 0:
-            items.append(''.join(current).strip())
+        elif char == "," and depth == 0:
+            items.append("".join(current).strip())
             current = []
         else:
             current.append(char)
 
     # add the last item
     if current:
-        items.append(''.join(current).strip())
+        items.append("".join(current).strip())
 
     return items
 
@@ -229,7 +250,13 @@ def revert_ling_xrefs(document):
         return
 
     # examples
-    revert_xref_defs(document, "lex", "Example|Examples (##)", "covex", ["env/covsubexamples=enumi", "env/covexamples=equation"])
+    revert_xref_defs(
+        document,
+        "lex",
+        "Example|Examples (##)",
+        "covex",
+        ["env/covsubexamples=enumi", "env/covexamples=equation"],
+    )
     # tableaux
     revert_xref_defs(document, "tbl", "Tableau|Tableaux ##", "tableau", [""])
 
@@ -254,7 +281,9 @@ def convert_refname(document):
         i += 1
 
     # Same for InsetMathRef where this was an optional argument
-    regexp = re.compile(r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[\w+\])(.*)")
+    regexp = re.compile(
+        r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[\w+\])(.*)"
+    )
     i = 0
     while True:
         i = find_token(document.body, "\\begin_inset Formula", i)
@@ -283,13 +312,21 @@ def revert_mathref(document):
     else:
         package = get_value(document.header, "\\crossref_package", i)
 
-    regexp = re.compile(r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[|\{)(.*)")
+    regexp = re.compile(
+        r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[|\{)(.*)"
+    )
     # \cmd[opt]{arg}[opt]
-    reg_opt1 = re.compile(r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[[^\]]+\])(\{[^\}]+\})(\[[^\]]+\])(.*)")
+    reg_opt1 = re.compile(
+        r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[[^\]]+\])(\{[^\}]+\})(\[[^\]]+\])(.*)"
+    )
     # \cmd[opt]{arg}
-    reg_opt2 = re.compile(r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[[^\]]\])(\{[^\}]+\})(.*)")
+    reg_opt2 = re.compile(
+        r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[[^\]]\])(\{[^\}]+\})(.*)"
+    )
     # \cmd{arg}[opt]
-    reg_opt3 = re.compile(r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\{[^\}]+\})(\[[^\]]+\])(.*)")
+    reg_opt3 = re.compile(
+        r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\{[^\}]+\})(\[[^\]]+\])(.*)"
+    )
     need_zref_clever = False
     need_zref_vario = False
     need_cleveref = False
@@ -309,7 +346,7 @@ def revert_mathref(document):
         if k == -1:
             i = j
             continue
-        
+
         pretext = ""
         posttext = ""
         cmd = ""
@@ -356,8 +393,11 @@ def revert_mathref(document):
                             posttext = m.group(4)
 
             arguments = arg[1:-1].split(",")
-            
-            use_nolink = "nolink" in features and find_token(document.header, "\\use_hyperref true", 0) != -1
+
+            use_nolink = (
+                "nolink" in features
+                and find_token(document.header, "\\use_hyperref true", 0) != -1
+            )
 
             # labelonly
             if cmd == "labelonly":
@@ -374,15 +414,28 @@ def revert_mathref(document):
                 continue
 
             use_range = False
-            if len(arguments) == 2 and (cmd == "vref" or cmd == "vpageref") and package != "zref":
+            if (
+                len(arguments) == 2
+                and (cmd == "vref" or cmd == "vpageref")
+                and package != "zref"
+            ):
                 use_range = True
             elif len(arguments) != 2 or "range" not in features:
                 use_range = False
-            elif cmd == "vref" or cmd == "vpageref" or cmd == "cpageref" or (cmd == "formatted" and  "prettyref" not in package):
+            elif (
+                cmd == "vref"
+                or cmd == "vpageref"
+                or cmd == "cpageref"
+                or (cmd == "formatted" and "prettyref" not in package)
+            ):
                 use_range = True
-            
+
             if cmd == "vref" or cmd == "vpageref":
-                if not use_range and "nolink" not in features and (package != "zref" or ("caps" not in features and opt == "")):
+                if (
+                    not use_range
+                    and "nolink" not in features
+                    and (package != "zref" or ("caps" not in features and opt == ""))
+                ):
                     document.body[k] = pretext + cmd + arg + posttext
                     continue
                 if package == "zref":
@@ -509,7 +562,11 @@ def revert_mathref(document):
                     cmd = "prettyref"
                 # refstyle
                 if package == "refstyle":
-                    if len(arguments) == 1 and not "plural" in features and not "caps" in features:
+                    if (
+                        len(arguments) == 1
+                        and not "plural" in features
+                        and not "caps" in features
+                    ):
                         document.body[k] = pretext + cmd + arg + posttext
                         continue
                     need_refstyle = True
@@ -558,7 +615,7 @@ def revert_mathref(document):
                     if "caps" in features:
                         realopt.append("S")
                     if use_range:
-                        realopt.append("range") 
+                        realopt.append("range")
                     if use_nolink:
                         cmd += "*"
                     realopt = list(filter(None, realopt))
@@ -588,30 +645,15 @@ def revert_mathref(document):
 
     # preamble
     if need_zref_clever:
-        add_to_preamble(
-            document,
-            ["\\usepackage{zref-clever}"]
-        )
+        add_to_preamble(document, ["\\usepackage{zref-clever}"])
     if need_zref_vario:
-        add_to_preamble(
-            document,
-            ["\\usepackage{zref-vario}"]
-        )
+        add_to_preamble(document, ["\\usepackage{zref-vario}"])
     if need_cleveref:
-        add_to_preamble(
-            document,
-            ["\\usepackage{cleveref}"]
-        )
+        add_to_preamble(document, ["\\usepackage{cleveref}"])
     if need_varioref:
-        add_to_preamble(
-            document,
-            ["\\usepackage{varioref}"]
-        )
+        add_to_preamble(document, ["\\usepackage{varioref}"])
     if need_refstyle:
-        add_to_preamble(
-            document,
-            ["\\usepackage{refstyle}"]
-        )
+        add_to_preamble(document, ["\\usepackage{refstyle}"])
 
 
 def revert_contextual_breaks(document):
@@ -638,7 +680,7 @@ def revert_contextual_breaks(document):
         if endlay == False:
             document.warning("Cannot find endlayout!")
             i += 1
-            continue    
+            continue
         # check whether this is Frame
         if lay[0] == "Frame":
             document.body[i : j + 1] = put_cmd_in_ert("\\framebreak{}")
@@ -649,9 +691,9 @@ def revert_contextual_breaks(document):
         if inInset and inInset[0] == "Flex Multiple Columns":
             endInset = find_end_of_inset(document.body, inInset[1])
             if endInset == -1:
-                 document.warning("Can't find end of multicol inset at line %d!!" % (inInset))
-                 i += 1
-                 continue
+                document.warning("Can't find end of multicol inset at line %d!!" % (inInset))
+                i += 1
+                continue
             document.body[i : j + 1] = put_cmd_in_ert("\\columnbreak{}")
             i += 1
             continue
@@ -687,9 +729,12 @@ def convert_textbreaks(document):
         i = find_token(document.body, "\\begin_inset Newpage", i)
         if i == -1:
             break
-        document.body[i] = document.body[i].replace("\\begin_inset Newpage", "\\begin_inset Textbreak")
+        document.body[i] = document.body[i].replace(
+            "\\begin_inset Newpage", "\\begin_inset Textbreak"
+        )
         i += 1
         continue
+
 
 def revert_textbreaks(document):
     "Revert Inset Textbreak to Inset Newpage"
@@ -699,7 +744,9 @@ def revert_textbreaks(document):
         i = find_token(document.body, "\\begin_inset Textbreak", i)
         if i == -1:
             break
-        document.body[i] = document.body[i].replace("\\begin_inset Textbreak", "\\begin_inset Newpage")
+        document.body[i] = document.body[i].replace(
+            "\\begin_inset Textbreak", "\\begin_inset Newpage"
+        )
         i += 1
         continue
 
@@ -725,9 +772,9 @@ def revert_hyphen_shorthands(document):
         "oldrussian",
         "russian",
         "slovak",
-        "ukrainian"
+        "ukrainian",
     ]
-    
+
     langs_extrasofthyphen = [
         "afrikaans",
         "austrian",
@@ -746,7 +793,7 @@ def revert_hyphen_shorthands(document):
         "portuguese",
         "russian",
         "slovak",
-        "ukrainian"
+        "ukrainian",
     ]
 
     i = 0
@@ -762,10 +809,10 @@ def revert_hyphen_shorthands(document):
             tokenend = len("\\lang ")
             lang = line[tokenend:].strip()
         if lang == "finnish":
-            cmd = put_cmd_in_ert("\"-")
+            cmd = put_cmd_in_ert('"-')
             document.body[i + 1 : i + 1] = cmd
         if lang in langs_breakabledash:
-            cmd = put_cmd_in_ert("\"=")
+            cmd = put_cmd_in_ert('"=')
             document.body[i + 1 : i + 1] = cmd
         i += 1
         continue
@@ -783,7 +830,7 @@ def revert_hyphen_shorthands(document):
             tokenend = len("\\lang ")
             lang = line[tokenend:].strip()
         if lang in langs_extrasofthyphen:
-            cmd = put_cmd_in_ert("\"-")
+            cmd = put_cmd_in_ert('"-')
             document.body[i + 1 : i + 1] = cmd
         i += 1
         continue
@@ -797,13 +844,7 @@ def revert_shorthands2(document):
         document.warning("Malformed LyX document! No \\language header found!")
         return
 
-    langs_cyrillicdash = [
-        "belarusian",
-        "georgian",
-        "mongolian",
-        "russian",
-        "ukrainian"
-    ]
+    langs_cyrillicdash = ["belarusian", "georgian", "mongolian", "russian", "ukrainian"]
 
     langs_gendermark = [
         "austrian",
@@ -811,20 +852,12 @@ def revert_shorthands2(document):
         "german",
         "ngerman",
         "german-ch",
-        "german-ch-old"
-    ]
-    
-    langs_thinspacebreakpoint = [
-        "belarusian",
-        "georgian",
-        "mongolian"
+        "german-ch-old",
     ]
 
-    langs_splithyphen = [
-        "czech",
-        "polish",
-        "slovak"
-    ]
+    langs_thinspacebreakpoint = ["belarusian", "georgian", "mongolian"]
+
+    langs_splithyphen = ["czech", "polish", "slovak"]
 
     i = 0
     while True:
@@ -839,7 +872,7 @@ def revert_shorthands2(document):
             tokenend = len("\\lang ")
             lang = line[tokenend:].strip()
         if lang in langs_gendermark:
-            cmd = put_cmd_in_ert("\"x")
+            cmd = put_cmd_in_ert('"x')
             document.body[i + 1 : i + 1] = cmd
         i += 1
         continue
@@ -858,7 +891,7 @@ def revert_shorthands2(document):
             lang = line[tokenend:].strip()
         # abbrvdot and gendermark are featured by the same langs (german)
         if lang in langs_gendermark:
-            cmd = put_cmd_in_ert("\".")
+            cmd = put_cmd_in_ert('".')
             document.body[i + 1 : i + 1] = cmd
         i += 1
         continue
@@ -876,7 +909,7 @@ def revert_shorthands2(document):
             tokenend = len("\\lang ")
             lang = line[tokenend:].strip()
         if lang in langs_thinspacebreakpoint:
-            cmd = put_cmd_in_ert("\",")
+            cmd = put_cmd_in_ert('",')
             document.body[i + 1 : i + 1] = cmd
         i += 1
         continue
@@ -894,7 +927,7 @@ def revert_shorthands2(document):
             tokenend = len("\\lang ")
             lang = line[tokenend:].strip()
         if lang in langs_splithyphen:
-            cmd = put_cmd_in_ert("\"=")
+            cmd = put_cmd_in_ert('"=')
             document.body[i + 1 : i + 1] = cmd
         i += 1
         continue
@@ -904,15 +937,19 @@ def revert_shorthands2(document):
         i = find_substring(document.body, "\\SpecialChar cyrillicdash", i)
         if i == -1:
             break
-        repl = " \"---"
+        repl = ' "---'
         if "\\SpecialChar cyrillicdash_normal" in document.body[i]:
             document.body[i] = document.body[i].replace("\\SpecialChar cyrillicdash_normal", "")
         elif "\\SpecialChar cyrillicdash_compound" in document.body[i]:
-            document.body[i] = document.body[i].replace("\\SpecialChar cyrillicdash_compound", "")
-            repl = "\"--~"
+            document.body[i] = document.body[i].replace(
+                "\\SpecialChar cyrillicdash_compound", ""
+            )
+            repl = '"--~'
         elif "\\SpecialChar cyrillicdash_quotative" in document.body[i]:
-            document.body[i] = document.body[i].replace("\\SpecialChar cyrillicdash_quotative", "")
-            repl = "\"--*"
+            document.body[i] = document.body[i].replace(
+                "\\SpecialChar cyrillicdash_quotative", ""
+            )
+            repl = '"--*'
         lang = mainlang
         l = find_token_backwards(document.body, "\\lang", i)
         if l > 0:
@@ -957,6 +994,7 @@ rtl_languages_numeric = (
     "uyghur",
 )
 
+
 def _numeric_run_re():
     """Build (and cache) the regex used by revert_numeric().
 
@@ -970,18 +1008,17 @@ def _numeric_run_re():
     filtered out by the caller, as isRTLNumberRun requires one."""
     if not _numeric_run_re.cache:
         cs_chars = "".join(
-            chr(cp) for cp in range(sys.maxunicode + 1)
+            chr(cp)
+            for cp in range(sys.maxunicode + 1)
             if unicodedata.bidirectional(chr(cp)) == "CS"
         )
         et_chars = "".join(
-            chr(cp) for cp in range(sys.maxunicode + 1)
+            chr(cp)
+            for cp in range(sys.maxunicode + 1)
             if unicodedata.bidirectional(chr(cp)) == "ET"
         )
         _numeric_run_re.cache["re"] = re.compile(
-            "(?:[0-9+*/-]"
-            "|(?<=[0-9])[" + cs_chars + "](?=[0-9])"
-            "|(?<=[0-9])[" + et_chars + "]"
-            ")+"
+            "(?:[0-9+*/-]|(?<=[0-9])[" + cs_chars + "](?=[0-9])|(?<=[0-9])[" + et_chars + "])+"
         )
     return _numeric_run_re.cache["re"]
 
@@ -995,23 +1032,62 @@ _numeric_run_re.cache = {}
 # inset, one of these lines doesn't end a word for the leading-sign
 # check below.
 _numeric_font_attrs = (
-    "\\family ", "\\series ", "\\shape ", "\\size ", "\\emph ",
-    "\\nospellcheck ", "\\bar ", "\\strikeout ", "\\xout ",
-    "\\uuline ", "\\uwave ", "\\noun ", "\\color ",
+    "\\family ",
+    "\\series ",
+    "\\shape ",
+    "\\size ",
+    "\\emph ",
+    "\\nospellcheck ",
+    "\\bar ",
+    "\\strikeout ",
+    "\\xout ",
+    "\\uuline ",
+    "\\uwave ",
+    "\\noun ",
+    "\\color ",
 )
 
 
 # What LyX passes to LaTeX as it is (PassThru in lib/layouts), by document class
 # or module: insets and styles, and the arguments of other insets and styles.
 _beamer_overlay_styles = (
-    "AlertBlock", "Block", "Corollary", "Definition", "Definitions", "Example",
-    "ExampleBlock", "Examples", "Fact", "FrameSubtitle", "FrameTitle", "Lemma",
-    "NoteItem", "Only", "Part", "Proof", "Quotation", "Quote", "Section", "Section*",
-    "Subsection", "Subsection*", "Subsubsection", "Subsubsection*", "Theorem",
-    "Uncover", "Verse",
-    "Flex Alert", "Flex Alternative", "Flex Beamer Note", "Flex Bold",
-    "Flex Emphasize", "Flex Invisible", "Flex Only", "Flex Structure",
-    "Flex Uncover", "Flex Visible",
+    "AlertBlock",
+    "Block",
+    "Corollary",
+    "Definition",
+    "Definitions",
+    "Example",
+    "ExampleBlock",
+    "Examples",
+    "Fact",
+    "FrameSubtitle",
+    "FrameTitle",
+    "Lemma",
+    "NoteItem",
+    "Only",
+    "Part",
+    "Proof",
+    "Quotation",
+    "Quote",
+    "Section",
+    "Section*",
+    "Subsection",
+    "Subsection*",
+    "Subsubsection",
+    "Subsubsection*",
+    "Theorem",
+    "Uncover",
+    "Verse",
+    "Flex Alert",
+    "Flex Alternative",
+    "Flex Beamer Note",
+    "Flex Bold",
+    "Flex Emphasize",
+    "Flex Invisible",
+    "Flex Only",
+    "Flex Structure",
+    "Flex Uncover",
+    "Flex Visible",
 )
 _revtex_styles = ("Affiliation (alternate)", "Author Email", "Author URL")
 
@@ -1022,9 +1098,7 @@ _pass_thru = (
         (),
         {
             **dict.fromkeys(_beamer_overlay_styles, ("1",)),
-            **dict.fromkeys(
-                ("AgainFrame", "FragileFrame", "Frame", "PlainFrame"), ("1", "2")
-            ),
+            **dict.fromkeys(("AgainFrame", "FragileFrame", "Frame", "PlainFrame"), ("1", "2")),
             "Description": ("1", "item:1"),
             "Enumerate": ("1", "item:2"),
             "Itemize": ("1", "item:2"),
@@ -1043,9 +1117,19 @@ _pass_thru = (
     (
         ("chess",),
         (
-            "Arrow", "BoardCentered", "ChessBoard", "HideMoves", "HighLight",
-            "KnightMove", "Mainline", "SubVariation", "SubVariation2",
-            "SubVariation3", "SubVariation4", "SubVariation5", "Variation",
+            "Arrow",
+            "BoardCentered",
+            "ChessBoard",
+            "HideMoves",
+            "HighLight",
+            "KnightMove",
+            "Mainline",
+            "SubVariation",
+            "SubVariation2",
+            "SubVariation3",
+            "SubVariation4",
+            "SubVariation5",
+            "Variation",
         ),
         {},
     ),
@@ -1056,8 +1140,13 @@ _pass_thru = (
         ("Picture",),
         dict.fromkeys(
             (
-                "BulletedItem", "Item", "LangFooter", "LangHeader", "Language",
-                "LastLanguage", "MotherTongue",
+                "BulletedItem",
+                "Item",
+                "LangFooter",
+                "LangHeader",
+                "Language",
+                "LastLanguage",
+                "MotherTongue",
             ),
             ("1",),
         ),
@@ -1087,7 +1176,9 @@ _pass_thru = (
     (
         ("knitr", "noweb", "sweave"),
         (
-            "Flex Chunk", "Flex S/R expression", "Flex Sweave Input File",
+            "Flex Chunk",
+            "Flex S/R expression",
+            "Flex Sweave Input File",
             "Flex Sweave Options",
         ),
         {},
@@ -1098,7 +1189,8 @@ _pass_thru = (
         (),
         dict.fromkeys(
             (
-                "Numbered Example (multiline)", "Numbered Examples (consecutive)",
+                "Numbered Example (multiline)",
+                "Numbered Examples (consecutive)",
                 "Subexample",
             ),
             ("1",),
@@ -1108,18 +1200,28 @@ _pass_thru = (
     (
         ("pdfcomment",),
         (
-            "Define Avatar", "Define PDF-Comment List Style",
-            "Define PDF-Comment Style", "Set PDF-Comment List Style",
+            "Define Avatar",
+            "Define PDF-Comment List Style",
+            "Define PDF-Comment Style",
+            "Set PDF-Comment List Style",
         ),
         {},
     ),
     (
         ("pdfform",),
         (
-            "Begin PDF Form", "Check Box Style", "Combo Box Style", "End PDF Form",
-            "List Box Style", "PDF Link Setup", "Popdown Box Style",
-            "Push Button Style", "Radio Box Style", "Reset Button Style",
-            "Submit Button Style", "Text Field Style",
+            "Begin PDF Form",
+            "Check Box Style",
+            "Combo Box Style",
+            "End PDF Form",
+            "List Box Style",
+            "PDF Link Setup",
+            "Popdown Box Style",
+            "Push Button Style",
+            "Radio Box Style",
+            "Reset Button Style",
+            "Submit Button Style",
+            "Text Field Style",
         ),
         {},
     ),
@@ -1159,7 +1261,7 @@ def _is_pass_thru(document, i, pass_thru):
         return True
     if not name.startswith("Argument "):
         return False
-    argument = name[len("Argument "):]
+    argument = name[len("Argument ") :]
     if argument == "listpreamble:1":
         return True
     # An argument belongs to the style or to the inset around it, and is
@@ -1197,7 +1299,7 @@ def revert_numeric(document):
             i += 1
             continue
         if line.startswith("\\lang "):
-            lang = line[len("\\lang "):].strip().split(" ")[0]
+            lang = line[len("\\lang ") :].strip().split(" ")[0]
             rtl = lang in rtl_languages_numeric
             i += 1
             continue
@@ -1216,34 +1318,38 @@ def revert_numeric(document):
         # Skip inset parameter lines (e.g. CommandInset's reference/name/key), not real text.
         # LyX does not mark numbers in PassThru text either.
         inset = get_containing_inset(document.body, i)
-        if (
-            inset and find_token(document.body, "\\begin_layout", inset[1], i) == -1
-        ) or (rtl and _is_pass_thru(document, i, pass_thru)):
+        if (inset and find_token(document.body, "\\begin_layout", inset[1], i) == -1) or (
+            rtl and _is_pass_thru(document, i, pass_thru)
+        ):
             at_word_start = False
             i += 1
             continue
         # Merge consecutive plain-content lines: a bare newline
         # between them is just a soft line-wrap, not a boundary.
         j = i
-        while (j + 1 < len(document.body) and document.body[j + 1]
-               and document.body[j + 1][0] not in "\\<"):
+        while (
+            j + 1 < len(document.body)
+            and document.body[j + 1]
+            and document.body[j + 1][0] not in "\\<"
+        ):
             j += 1
-        merged = "".join(document.body[i:j + 1])
+        merged = "".join(document.body[i : j + 1])
 
         matches = []
         if rtl:
             for m in _numeric_run_re().finditer(merged):
                 text = m.group()
-                first_digit = next(
-                    (k for k, c in enumerate(text) if c in "0123456789"), None)
+                first_digit = next((k for k, c in enumerate(text) if c in "0123456789"), None)
                 if first_digit is None:
                     continue
                 start = m.start() + first_digit
                 if first_digit > 0:
                     sign_pos = start - 1
                     sign_at_word_start = (
-                        merged[sign_pos - 1] in "\u0020\u2028\u2029" if sign_pos > 0
-                        else at_word_start)
+                        merged[sign_pos - 1] in "\u0020\u2028\u2029"
+                        if sign_pos > 0
+                        else at_word_start
+                    )
                     if merged[sign_pos] in "+-" and sign_at_word_start:
                         start = sign_pos
                 matches.append((start, m.end()))
@@ -1262,9 +1368,7 @@ def revert_numeric(document):
             line_bounds.append(pos)
         match_starts = {a for a, _ in matches}
         match_ends = {b for _, b in matches}
-        cuts = sorted(
-            {0, len(merged)} | set(line_bounds) | match_starts | match_ends
-        )
+        cuts = sorted({0, len(merged)} | set(line_bounds) | match_starts | match_ends)
         newlines = []
         for a, b in zip(cuts, cuts[1:]):
             if a in match_starts:
@@ -1277,8 +1381,9 @@ def revert_numeric(document):
         # LyX does not write the end of a font at the end of a paragraph.
         if newlines[-1] == "\\numeric off" and document.body[j + 1] == "\\end_layout":
             del newlines[-1]
-        document.body[i:j + 1] = newlines
+        document.body[i : j + 1] = newlines
         i += len(newlines)
+
 
 def revert_lang_local(document):
     """Revert local language switches.
@@ -1398,8 +1503,14 @@ def convert_use_alignedoverset(document):
 
 
 alignedoverset_align_envs = {
-    "align", "alignat", "xalignat", "xxalignat", "flalign",
-    "aligned", "alignedat", "split",
+    "align",
+    "alignat",
+    "xalignat",
+    "xxalignat",
+    "flalign",
+    "aligned",
+    "alignedat",
+    "split",
 }
 
 
@@ -1591,8 +1702,7 @@ def convert_alignedoverset_body(document):
         j = find_end_of_inset(document.body, i)
         if j == -1:
             document.warning(
-                "Malformed LyX document: Can't find end of Formula inset at line "
-                + str(i)
+                "Malformed LyX document: Can't find end of Formula inset at line " + str(i)
             )
             i += 1
             continue
@@ -1623,8 +1733,7 @@ def revert_alignedoverset_body(document):
         j = find_end_of_inset(document.body, i)
         if j == -1:
             document.warning(
-                "Malformed LyX document: Can't find end of Formula inset at line "
-                + str(i)
+                "Malformed LyX document: Can't find end of Formula inset at line " + str(i)
             )
             i += 1
             continue
@@ -1666,53 +1775,53 @@ def revert_specialfonts(document):
         return
 
     script_dict = {
-        "amharic" : "Ethiopic",
-        "ancientgreek" : "Greek",
-        "arabic_arabtex" : "Arabic",
-        "arabic_arabi" : "Arabic",
-        "armenian" : "Armenian",
-        "azerbaijani" : "Cyrillic",
-        "belarusian" : "Cyrillic",
-        "bengali" : "Bengali",
-        "bulgarian" : "Cyrillic",
-        "chinese-simplified" : "CJK",
-        "chinese-traditional" : "CJK",
-        "churchslavonik" : "Cyrillic",
-        "coptic" : "Coptic",
-        "divehi" : "Thaana",
-        "farsi" : "Arabic",
-        "georgian" : "Georgian",
-        "greek" : "Greek",
-        "polutonikogreek" : "Greek",
-        "hebrew" : "Hebrew",
-        "hindi" : "Devanagari",
-        "japanese" : "CJK",
-        "japanese-cjk" : "CJK",
-        "kannada" : "Kannada",
-        "kazakh" : "Cyrillic",
-        "khmer" : "Khmer",
-        "korean" : "CJK",
-        "sorani" : "Arabic",
-        "lao" : "Lao",
-        "macedonian" : "Cyrillic",
-        "malayalam" : "Malayalam",
-        "marathi" : "Devanagari",
-        "mongolian" : "Cyrillic",
-        "nko" : "N'ko",
-        "odia" : "Odia",
-        "oldrussian" : "Cyrillic",
-        "punjabi" : "Gurmukhi",
-        "russian" : "Cyrillic",
-        "sanskrit" : "Devanagari",
-        "serbian" : "Cyrillic",
-        "syriac" : "Syriac",
-        "tamil" : "Tamil",
-        "telugu" : "Telugu",
-        "thai" : "Thai",
-        "tibetan" : "Tibetan",
-        "ukrainian" : "Cyrillic",
-        "urdu" : "Arabic",
-        "uyghur" : "Arabic"
+        "amharic": "Ethiopic",
+        "ancientgreek": "Greek",
+        "arabic_arabtex": "Arabic",
+        "arabic_arabi": "Arabic",
+        "armenian": "Armenian",
+        "azerbaijani": "Cyrillic",
+        "belarusian": "Cyrillic",
+        "bengali": "Bengali",
+        "bulgarian": "Cyrillic",
+        "chinese-simplified": "CJK",
+        "chinese-traditional": "CJK",
+        "churchslavonik": "Cyrillic",
+        "coptic": "Coptic",
+        "divehi": "Thaana",
+        "farsi": "Arabic",
+        "georgian": "Georgian",
+        "greek": "Greek",
+        "polutonikogreek": "Greek",
+        "hebrew": "Hebrew",
+        "hindi": "Devanagari",
+        "japanese": "CJK",
+        "japanese-cjk": "CJK",
+        "kannada": "Kannada",
+        "kazakh": "Cyrillic",
+        "khmer": "Khmer",
+        "korean": "CJK",
+        "sorani": "Arabic",
+        "lao": "Lao",
+        "macedonian": "Cyrillic",
+        "malayalam": "Malayalam",
+        "marathi": "Devanagari",
+        "mongolian": "Cyrillic",
+        "nko": "N'ko",
+        "odia": "Odia",
+        "oldrussian": "Cyrillic",
+        "punjabi": "Gurmukhi",
+        "russian": "Cyrillic",
+        "sanskrit": "Devanagari",
+        "serbian": "Cyrillic",
+        "syriac": "Syriac",
+        "tamil": "Tamil",
+        "telugu": "Telugu",
+        "thai": "Thai",
+        "tibetan": "Tibetan",
+        "ukrainian": "Cyrillic",
+        "urdu": "Arabic",
+        "uyghur": "Arabic",
     }
 
     # Does the document use polyglossia?
@@ -1856,7 +1965,7 @@ def revert_specialfonts(document):
         # remove header
         del document.header[i]
         i = find_token(document.header, "\\font_typewriter_special_scale", i)
-    
+
     # Add preamble code
     cmd = ""
     for rmkey, rmval in rmfonts.items():
@@ -1937,101 +2046,101 @@ def revert_mintedlangs(document):
         return
 
     ml_dict = {
-        "Ant" : "xlr",
-        "{[2005]Ada}" : "ada2005",
-        "{[95]Ada}" : "ada95",
-        "{[literate-agda]Agda}" : "literate-agda",
-        "{[ambienttalk/2]AmbientTalk}" : "ambienttalk/2",
-        "{[antlr-actionscript]ANTLR}" : "antlr-actionscript",
-        "{[antlr-cpp]ANTLR}" : "antlr-cpp",
-        "{[antlr-csharp]ANTLR}" : "antlr-csharp",
-        "{[antlr-java]ANTLR}" : "antlr-java",
-        "{[antlr-objc]ANTLR}" : "antlr-objc",
-        "{[antlr-perl]ANTLR}" : "antlr-perl",
-        "{[antlr-python]ANTLR}" : "antlr-python",
-        "{[antlr-ruby]ANTLR}" : "antlr-ruby",
-        "{[gnu]Awk}" : "gawk",
-        "{[Visual]Basic}" : "visualbasic",
-        "{[Objective]C}" : "objectivec",
-        "{[Sharp]C}" : "csharp",
-        "{[Objective]Caml}" : "ocaml",
-        "Caml" : "ocaml",
-        "{[html+cheetah]Cheetah}" : "html+cheetah",
-        "{[javascript+cheetah]Cheetah}" : "javascript+cheetah",
-        "{[xml+cheetah]Cheetah}" : "xml+cheetah",
-        "{Comal 80}" : "comal80",
-        "{command.com}" : "winbatch",
-        "{[literate-cryptol]Cryptol}" : "literate-cryptol",
-        "{[css+django]Django}" : "css+django",
-        "{[html+django]Django}" : "html+django",
-        "{[sql+jinja]Django}" : "sql+jinja",
-        "{[javascript+django]Django}" : "javascript+django",
-        "{[xml+django]Django}" : "xml+django",
-        "{[yaml+jinja]Django}" : "yaml+jinja",
-        "{[html+evoque]Evoque}" : "html+evoque",
-        "{[xml+evoque]Evoque}" : "xml+evoque",
-        "{[css+genshitext]genshitext}" : "css+genshitext",
-        "{[html+genshitext]genshitext}" : "html+genshitext",
-        "{[js+genshi]genshitext}" : "js+genshitext",
-        "{[html+handlebars]handlebars}" : "html+handlebars",
-        "inform" : "inform6",
-        "{[inform7]inform}" : "inform7",
-        "{[AspectJ]Java}" : "aspectj",
-        "{[json5]JSON}" : "json5",
-        "{[jsonld]JSON}" : "jsonld",
-        "{[jsonnet]JSON}" : "jsonnet",
-        "{[css+lasso]lasso}" : "css+lasso",
-        "{[html+lasso]lasso}" : "html+lasso",
-        "{[xml+lasso]lasso}" : "xml+lasso",
-        "{[javascript+lasso]lasso}" : "javascript+lasso",
-        "{[css+mako]mako}" : "css+mako",
-        "{[html+mako]mako}" : "html+mako",
-        "{[javascript+mako]mako}" : "javascript+mako",
-        "{[xml+mako]mako}" : "xml+mako",
-        "{Modula-2}" : "modula2",
-        "{[mozpercentpreproc]mozhashpreproc}" : "mozpercentpreproc",
-        "{[css+mozpreproc]mozhashpreproc}" : "css+mozpreproc",
-        "{[javascript+mozpreproc]mozhashpreproc}" : "javascript+mozpreproc",
-        "{[xul+mozpreproc]mozhashpreproc}" : "xul+mozpreproc",
-        "{[css+myghty]myghty}" : "css+myghty",
-        "{[html+myghty]myghty}" : "html+myghty",
-        "{[javascript+myghty]myghty}" : "javascript+myghty",
-        "{[xml+myghty]myghty}" : "xml+myghty",
-        "{[html+ng2]ng2}" : "html+ng2",
-        "{[perl6]Perl}" : "perl6",
-        "{[html+php]PHP}" : "html+php",
-        "{[javascript+php]PHP}" : "javascript+php",
-        "{[xml+php]PHP}" : "xml+php",
-        "{[postgres-explain]postgresql}" : "postgres-explain",
-        "{[visualprolog]Prolog}" : "visualprolog",
-        "{[visualprologgrammar]Prolog}" : "visualprologgrammar",
-        "{[2]Python}" : "python2",
-        "{[3]Python}" : "python3",
-        "{[ragel-c]Ragel}" : "ragel-c",
-        "{[ragel-cpp]Ragel}" : "ragel-cpp",
-        "{[ragel-d]Ragel}" : "ragel-d",
-        "{[ragel-em]Ragel}" : "ragel-em",
-        "{[ragel-java]Ragel}" : "ragel-java",
-        "{[ragel-objc]Ragel}" : "ragel-objc",
-        "{[ragel-ruby]Ragel}" : "ragel-ruby",
-        "{[css+ruby]Ruby}" : "css+ruby",
-        "{[html+ruby]Ruby}" : "html+ruby",
-        "{[javascript+ruby]Ruby}" : "javascript+ruby",
-        "{[xml+ruby]Ruby}" : "xml+ruby",
-        "{[css+smarty]smarty}" : "css+smarty",
-        "{[html+smarty]smarty}" : "html+smarty",
-        "{[javascript+smarty]smarty}" : "javascript+smarty",
-        "{[xml+smarty]smarty}" : "xml+smarty",
-        "{[PLUS]S}" : "splus",
-        "{[html+twig]twig}" : "html+twig",
-        "{[LaTeX]TeX}" : "latex",
-        "{[css+ul4]ul4}" : "css+ul4",
-        "{[html+ul4]ul4}" : "html+ul4",
-        "{[js+ul4]ul4}" : "js+ul4",
-        "{[py+ul4]ul4}" : "py+ul4",
-        "{[xml+ul4]ul4}" : "xml+ul4",
-        "{[html+velocity]velocity}" : "html+velocity",
-        "{[xml+velocity]velocity}" : "xml+velocity",
+        "Ant": "xlr",
+        "{[2005]Ada}": "ada2005",
+        "{[95]Ada}": "ada95",
+        "{[literate-agda]Agda}": "literate-agda",
+        "{[ambienttalk/2]AmbientTalk}": "ambienttalk/2",
+        "{[antlr-actionscript]ANTLR}": "antlr-actionscript",
+        "{[antlr-cpp]ANTLR}": "antlr-cpp",
+        "{[antlr-csharp]ANTLR}": "antlr-csharp",
+        "{[antlr-java]ANTLR}": "antlr-java",
+        "{[antlr-objc]ANTLR}": "antlr-objc",
+        "{[antlr-perl]ANTLR}": "antlr-perl",
+        "{[antlr-python]ANTLR}": "antlr-python",
+        "{[antlr-ruby]ANTLR}": "antlr-ruby",
+        "{[gnu]Awk}": "gawk",
+        "{[Visual]Basic}": "visualbasic",
+        "{[Objective]C}": "objectivec",
+        "{[Sharp]C}": "csharp",
+        "{[Objective]Caml}": "ocaml",
+        "Caml": "ocaml",
+        "{[html+cheetah]Cheetah}": "html+cheetah",
+        "{[javascript+cheetah]Cheetah}": "javascript+cheetah",
+        "{[xml+cheetah]Cheetah}": "xml+cheetah",
+        "{Comal 80}": "comal80",
+        "{command.com}": "winbatch",
+        "{[literate-cryptol]Cryptol}": "literate-cryptol",
+        "{[css+django]Django}": "css+django",
+        "{[html+django]Django}": "html+django",
+        "{[sql+jinja]Django}": "sql+jinja",
+        "{[javascript+django]Django}": "javascript+django",
+        "{[xml+django]Django}": "xml+django",
+        "{[yaml+jinja]Django}": "yaml+jinja",
+        "{[html+evoque]Evoque}": "html+evoque",
+        "{[xml+evoque]Evoque}": "xml+evoque",
+        "{[css+genshitext]genshitext}": "css+genshitext",
+        "{[html+genshitext]genshitext}": "html+genshitext",
+        "{[js+genshi]genshitext}": "js+genshitext",
+        "{[html+handlebars]handlebars}": "html+handlebars",
+        "inform": "inform6",
+        "{[inform7]inform}": "inform7",
+        "{[AspectJ]Java}": "aspectj",
+        "{[json5]JSON}": "json5",
+        "{[jsonld]JSON}": "jsonld",
+        "{[jsonnet]JSON}": "jsonnet",
+        "{[css+lasso]lasso}": "css+lasso",
+        "{[html+lasso]lasso}": "html+lasso",
+        "{[xml+lasso]lasso}": "xml+lasso",
+        "{[javascript+lasso]lasso}": "javascript+lasso",
+        "{[css+mako]mako}": "css+mako",
+        "{[html+mako]mako}": "html+mako",
+        "{[javascript+mako]mako}": "javascript+mako",
+        "{[xml+mako]mako}": "xml+mako",
+        "{Modula-2}": "modula2",
+        "{[mozpercentpreproc]mozhashpreproc}": "mozpercentpreproc",
+        "{[css+mozpreproc]mozhashpreproc}": "css+mozpreproc",
+        "{[javascript+mozpreproc]mozhashpreproc}": "javascript+mozpreproc",
+        "{[xul+mozpreproc]mozhashpreproc}": "xul+mozpreproc",
+        "{[css+myghty]myghty}": "css+myghty",
+        "{[html+myghty]myghty}": "html+myghty",
+        "{[javascript+myghty]myghty}": "javascript+myghty",
+        "{[xml+myghty]myghty}": "xml+myghty",
+        "{[html+ng2]ng2}": "html+ng2",
+        "{[perl6]Perl}": "perl6",
+        "{[html+php]PHP}": "html+php",
+        "{[javascript+php]PHP}": "javascript+php",
+        "{[xml+php]PHP}": "xml+php",
+        "{[postgres-explain]postgresql}": "postgres-explain",
+        "{[visualprolog]Prolog}": "visualprolog",
+        "{[visualprologgrammar]Prolog}": "visualprologgrammar",
+        "{[2]Python}": "python2",
+        "{[3]Python}": "python3",
+        "{[ragel-c]Ragel}": "ragel-c",
+        "{[ragel-cpp]Ragel}": "ragel-cpp",
+        "{[ragel-d]Ragel}": "ragel-d",
+        "{[ragel-em]Ragel}": "ragel-em",
+        "{[ragel-java]Ragel}": "ragel-java",
+        "{[ragel-objc]Ragel}": "ragel-objc",
+        "{[ragel-ruby]Ragel}": "ragel-ruby",
+        "{[css+ruby]Ruby}": "css+ruby",
+        "{[html+ruby]Ruby}": "html+ruby",
+        "{[javascript+ruby]Ruby}": "javascript+ruby",
+        "{[xml+ruby]Ruby}": "xml+ruby",
+        "{[css+smarty]smarty}": "css+smarty",
+        "{[html+smarty]smarty}": "html+smarty",
+        "{[javascript+smarty]smarty}": "javascript+smarty",
+        "{[xml+smarty]smarty}": "xml+smarty",
+        "{[PLUS]S}": "splus",
+        "{[html+twig]twig}": "html+twig",
+        "{[LaTeX]TeX}": "latex",
+        "{[css+ul4]ul4}": "css+ul4",
+        "{[html+ul4]ul4}": "html+ul4",
+        "{[js+ul4]ul4}": "js+ul4",
+        "{[py+ul4]ul4}": "py+ul4",
+        "{[xml+ul4]ul4}": "xml+ul4",
+        "{[html+velocity]velocity}": "html+velocity",
+        "{[xml+velocity]velocity}": "xml+velocity",
     }
 
     i = 0
@@ -2054,7 +2163,7 @@ def revert_mintedlangs(document):
                 if l[9:] in ml_dict:
                     l = l.replace(l[9:], ml_dict[l[9:]])
             lps_res.append(l)
-        document.body[k] = "lstparams \"%s\"" % ",".join(lps_res)
+        document.body[k] = 'lstparams "%s"' % ",".join(lps_res)
 
 
 def convert_index_colors(document):
@@ -2083,7 +2192,7 @@ def revert_hex32colors(document):
         cn = get_quoted_value(document.header, "\\color", i, i + 1)
 
         hex32colors = []
-        hex16colors  = []
+        hex16colors = []
         hex32colors = cn.split()
         for col in hex32colors:
             if col.startswith("#"):
@@ -2093,7 +2202,7 @@ def revert_hex32colors(document):
                     hex16colors.append(col)
             else:
                 hex16colors.append(col)
-        document.header[i] = "\\color %s" % ' '.join(hex16colors)
+        document.header[i] = "\\color %s" % " ".join(hex16colors)
 
     i = 0
     while True:
@@ -2103,7 +2212,7 @@ def revert_hex32colors(document):
         cn = get_quoted_value(document.body, "\\color", i, i + 1)
 
         hex32colors = []
-        hex16colors  = []
+        hex16colors = []
         hex32colors = cn.split()
         for col in hex32colors:
             if col.startswith("#"):
@@ -2113,7 +2222,7 @@ def revert_hex32colors(document):
                     hex16colors.append(col)
             else:
                 hex16colors.append(col)
-        document.body[i] = "\\color %s" % ' '.join(hex16colors)
+        document.body[i] = "\\color %s" % " ".join(hex16colors)
 
 
 def convert_parfillskip(document):
@@ -2132,13 +2241,15 @@ def revert_parfillskip(document):
         return
 
     # We need to use this regex since split() does not handle quote protection
-    parfillskip = [p for p in re.split("( |\\\".*?\\\"|'.*?')", document.header[i]) if p.strip()]
+    parfillskip = [
+        p for p in re.split("( |\\\".*?\\\"|'.*?')", document.header[i]) if p.strip()
+    ]
     if len(parfillskip) == 0:
         return
 
     pfs_type = parfillskip[1].strip('"')
     pfs_value = parfillskip[2].strip('"')
-    
+
     del document.header[i]
 
     if pfs_type == "default":
@@ -2177,31 +2288,28 @@ def revert_matters(document):
             break
         matter = get_value(document.body, "\\start_of_matter", i)
         if matter == "":
-            del document.body[i] 
+            del document.body[i]
             break
-        
+
         # Add ERT
         lay = get_containing_layout(document.body, i)
         if lay == False:
             document.warning("Matter has no layout!")
             i += 1
             continue
-          
+
         beglay = lay[1]
         del document.body[i]
         ert = put_cmd_in_ert(["\\" + matter], as_paragraph=True)
         ert[0] = "\\begin_layout %s" % default_layout(document, beglay)
-        document.body[beglay : beglay] = ert
+        document.body[beglay:beglay] = ert
         i = beglay + len(ert)
 
 
 def convert_svmatters(document):
     """Convert \\frontmatter, \\mainmatter and \\backmatter style of SV class"""
 
-    if not document.textclass in [
-        "svmono",
-        "svmult"
-    ]:
+    if not document.textclass in ["svmono", "svmult"]:
         return
 
     for matter in ["Front Matter", "Main Matter", "Back Matter"]:
@@ -2221,7 +2329,7 @@ def revert_mathjax(document):
     i = find_token(document.header, "\\html_math_output", 0)
     if i == -1:
         return
-    
+
     if get_value(document.header, "\\html_math_output", i) == "5":
         document.header[i] = "\\html_math_output 0"
 
@@ -2229,39 +2337,39 @@ def revert_mathjax(document):
 lyxcode_local_layout = [
     "### Inserted by lyx2lyx (legacy LyX-Code) ###",
     "Style LyX-Code",
-	"	Category              MainText",
-	"	Margin                Static",
-	"	LatexType             Environment",
-	"	LatexName             lyxcode",
-	"	NextNoIndent          1",
-	"	LeftMargin            MMM",
-	"	RightMargin           MMM",
-	"	TopSep                0.5",
-	"	BottomSep             0.5",
-	"	Align                 Left",
-	"	AlignPossible         Block, Left, Right, Center",
-	"	LabelType             No_Label",
-	"	FreeSpacing           1",
-	"	Preamble",
-	"		\\newenvironment{lyxcode}",
-	"			{\\par\\begin{list}{}{",
-	"				\\setlength{\\rightmargin}{\\leftmargin}",
-	"				\\setlength{\\listparindent}{0pt}% needed for AMS classes",
-	"				\\raggedright",
-	"				\\setlength{\\itemsep}{0pt}",
-	"				\\setlength{\\parsep}{0pt}",
-	"				\\normalfont\\ttfamily}%",
-	"			 \\item[]}",
-	"			{\\end{list}}",
-	"	EndPreamble",
-	"	Font",
-	"	  Family              Typewriter",
-	"	EndFont",
-	"	DocBookTag            programlisting",
-	"	DocBookTagType        paragraph",
-	"	DocBookAttr           language='lyx'",
+    "	Category              MainText",
+    "	Margin                Static",
+    "	LatexType             Environment",
+    "	LatexName             lyxcode",
+    "	NextNoIndent          1",
+    "	LeftMargin            MMM",
+    "	RightMargin           MMM",
+    "	TopSep                0.5",
+    "	BottomSep             0.5",
+    "	Align                 Left",
+    "	AlignPossible         Block, Left, Right, Center",
+    "	LabelType             No_Label",
+    "	FreeSpacing           1",
+    "	Preamble",
+    "		\\newenvironment{lyxcode}",
+    "			{\\par\\begin{list}{}{",
+    "				\\setlength{\\rightmargin}{\\leftmargin}",
+    "				\\setlength{\\listparindent}{0pt}% needed for AMS classes",
+    "				\\raggedright",
+    "				\\setlength{\\itemsep}{0pt}",
+    "				\\setlength{\\parsep}{0pt}",
+    "				\\normalfont\\ttfamily}%",
+    "			 \\item[]}",
+    "			{\\end{list}}",
+    "	EndPreamble",
+    "	Font",
+    "	  Family              Typewriter",
+    "	EndFont",
+    "	DocBookTag            programlisting",
+    "	DocBookTagType        paragraph",
+    "	DocBookAttr           language='lyx'",
     "End",
-    "### End of insertion by lyx2lyx (legacy LyX-Code) ###"
+    "### End of insertion by lyx2lyx (legacy LyX-Code) ###",
 ]
 
 
@@ -2320,10 +2428,8 @@ def revert_semiverbatim(document):
 def convert_uplatex(document):
     """Convert platex documents to uplatex ones"""
     # standard japanese text styles
-    standard_classes = [
-        "jarticle", "jreport", "jbook", "tarticle", "treport", "tbook"
-    ]
-    jsclasses = [ "jsarticle", "jsreport", "jsbook" ]
+    standard_classes = ["jarticle", "jreport", "jbook", "tarticle", "treport", "tbook"]
+    jsclasses = ["jsarticle", "jsreport", "jsbook"]
     if document.textclass in standard_classes:
         document.textclass = "u" + document.textclass
     elif document.textclass in jsclasses:
@@ -2332,14 +2438,13 @@ def convert_uplatex(document):
 
 def revert_uplatex(document):
     """Revert uplatex documents to platex ones"""
-    standard_classes = [
-        "ujarticle", "ujreport", "ujbook", "utarticle", "utreport", "utbook"
-    ]
-    jsclasses = [ "jsarticle", "jsreport", "jsbook" ]
+    standard_classes = ["ujarticle", "ujreport", "ujbook", "utarticle", "utreport", "utbook"]
+    jsclasses = ["jsarticle", "jsreport", "jsbook"]
     if document.textclass in standard_classes:
         document.textclass = document.textclass.removeprefix("u")
     elif document.textclass in jsclasses:
         remove_document_option(document, "uplatex")
+
 
 ##
 # Conversion hub
@@ -2364,7 +2469,7 @@ convert = [
     [658, [convert_use_alignedoverset, convert_alignedoverset_body]],
     [659, []],
     [660, [convert_lyxcode]],
-    [661, [convert_uplatex]]
+    [661, [convert_uplatex]],
 ]
 
 
@@ -2386,7 +2491,7 @@ revert = [
     [646, [revert_textbreaks]],
     [645, [revert_contextual_breaks]],
     [644, [revert_mathref]],
-    [643, [revert_ling_xrefs]]
+    [643, [revert_ling_xrefs]],
 ]
 
 

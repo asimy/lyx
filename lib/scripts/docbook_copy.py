@@ -77,9 +77,10 @@ class DocBookCopier:
         # This issue must be fixed by LilyPond, as any change in this part would make the XML
         # file invalid.
         # Bug report: https://gitlab.com/lilypond/lilypond/-/issues/6204
-        with open(self.in_file, encoding="utf-8") as f, open(
-            self.in_lily_file, "w", encoding="utf-8"
-        ) as f_lily:
+        with (
+            open(self.in_file, encoding="utf-8") as f,
+            open(self.in_lily_file, "w", encoding="utf-8") as f_lily,
+        ):
             for line in f:
                 if "language='lilypond'" in line:
                     line = re.sub(
