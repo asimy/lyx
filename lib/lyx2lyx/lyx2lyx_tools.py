@@ -239,7 +239,7 @@ def lyx2latex(document, lines):
     "Convert some LyX stuff into corresponding LaTeX stuff, as best we can."
 
     content = ""
-    ert_end = 0
+    ert_end = -1
     note_end = -1
     hspace = ""
 
