@@ -78,7 +78,28 @@ FontInfo RowPainter::labelFont(bool end) const
 	if ((end ? row_.end_margin_sel : row_.begin_margin_sel)
 	    || pi_.selected)
 		f.setPaintColor(Color_selectiontext);
+	else if (f.color() == Color_none && invertTextColor(f))
+		// default color on a light background in dark mode
+		f.setPaintColor(Color_foreground_inverted);
 	return f;
+}
+
+
+bool RowPainter::invertTextColor(FontInfo const & f) const
+{
+	if (!theApp() || !theApp()->isInDarkMode())
+		return false;
+
+	ColorCode const cc = pi_.backgroundColor(&pi_.base.bv->buffer().inset());
+	ARGBColor const bg = argbFromHexName(lcolor.get32bitHexName("background", true));
+	// default text color on a light background
+	if (f.color() == Color_none
+	    && theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(cc, true)), bg))
+		return true;
+	// dark custom color on the default (dark) background
+	return cc == Color_background
+		&& lcolor.isStaticColor(f.color())
+		&& !theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(f.color())), bg);
 }
 
 
@@ -285,20 +306,7 @@ void RowPainter::paintStringAndSel(Row::Element const & e) const
 	// all the text selected?
 	bool const all_sel = isElementSelected(row_, e) || pi_.selected;
 
-	bool invert = false;
-	if (theApp() && theApp()->isInDarkMode()) {
-		ColorCode cc = pi_.backgroundColor(&pi_.base.bv->buffer().inset());
-		if (e.font.fontInfo().color() == Color_none
-		    && theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(cc, true)),
-					      argbFromHexName(lcolor.get32bitHexName("background", true))))
-			invert = true;
-		else if (cc == Color_background
-			 && lcolor.isStaticColor(e.font.fontInfo().color())
-			 && !theApp()->isLightColor(argbFromHexName(lcolor.get32bitHexName(e.font.fontInfo().color())),
-						    argbFromHexName(lcolor.get32bitHexName("background", true))))
-			invert = true;
-	}
-
+	bool const invert = invertTextColor(e.font.fontInfo());
 	Painter::Direction const dir = e.isRTL() ? Painter::RtL : Painter::LtR;
 	if (e.type == Row::PREEDIT) {
 		// the case of the preedit element

@@ -61,6 +61,9 @@ private:
 
 	/// return the label font for this row (end label when \c end is true)
 	FontInfo labelFont(bool end) const;
+	/// shall the color of text in font \c f be adapted to the background
+	/// (only relevant in dark mode)?
+	bool invertTextColor(FontInfo const & f) const;
 
 	///
 	void paintLabel() const;
