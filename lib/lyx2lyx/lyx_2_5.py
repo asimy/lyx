@@ -204,8 +204,10 @@ def revert_url_escapes2(document):
             bs = find_token(document.body, "\\backslash", i, j)
             if bs == -1:
                 break
-            document.body[bs] = "\\backslash\\backslash"
-            i = bs + 1
+            # Write it as LyX does, with an empty line in between
+            document.body[bs : bs + 1] = [r"\backslash", "", r"\backslash"]
+            i = bs + 3
+            j += 2
 
 
 def revert_glue_parskip(document):
