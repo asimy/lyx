@@ -137,8 +137,11 @@ void InsetMathBig::normalize(NormalStream & os) const
 
 void InsetMathBig::mathmlize(MathMLStream & ms) const
 {
+	docstring const xmlesc = delim_[0] == '\\'
+		? convertDelimToXMLEscape(delim_.substr(1))
+		: delim_;
 	ms << MTagInline("mo", "fence='true' stretchy='true' symmetric='true'")
-	   << convertDelimToXMLEscape(delim_)
+	   << xmlesc
 	   << ETagInline("mo");
 }
 
@@ -152,8 +155,11 @@ void InsetMathBig::htmlize(HtmlStream & os) const
 	case 4: case 5: name = "biggg"; break;
 	default: name  = "big"; break;
 	}
+	docstring const xmlesc = delim_[0] == '\\'
+		? convertDelimToXMLEscape(delim_.substr(1))
+		: delim_;
 	os << MTag("span", "class='" + name + "symbol'")
-	   << convertDelimToXMLEscape(delim_)
+	   << xmlesc
 	   << ETag("span");
 }
 
