@@ -2884,26 +2884,24 @@ def revert_reflists(document):
                 if caps:
                     cmd_options.append("S")
             elif package == "refstyle":
-                need_refstyle = True
-                prefix = ""
-                nlabels = []
-                for l in labels:
-                    if l.find(":") != -1:
-                        ll = l.split(":")
-                        if len(ll) > 1:
-                            prefix = ll[0]
-                            nlabels.append(ll[1])
-                        else:
-                            nlabels.append(ll[0])
-                labels = nlabels
-                if caps:
-                    prefix = prefix[0].title() + prefix[1:]
-                cmd = "\\" + prefix
-                if isRange:
-                    cmd += "range"
-                cmd += "ref"
-                if plural:
-                    cmd_options.append("s")
+                # refstyle needs one prefix that is valid in a command name
+                prefixes = {l.partition(":")[0] if ":" in l else "" for l in labels}
+                prefix = prefixes.pop()
+                if prefixes or not (prefix.isascii() and prefix.isalpha()):
+                    # Refer to each label by itself
+                    reftype = "ref"
+                    cmd = r"\ref"
+                else:
+                    need_refstyle = True
+                    labels = [l.partition(":")[2] for l in labels]
+                    if caps:
+                        prefix = prefix[0].title() + prefix[1:]
+                    cmd = "\\" + prefix
+                    if isRange:
+                        cmd += "range"
+                    cmd += "ref"
+                    if plural:
+                        cmd_options.append("s")
         elif reftype == "vref":
             if package == "zref":
                 need_zref_vario = True
