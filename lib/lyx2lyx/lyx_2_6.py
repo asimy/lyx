@@ -1007,6 +1007,179 @@ _numeric_font_attrs = (
 )
 
 
+# What LyX passes to LaTeX as it is (PassThru in lib/layouts), by document class
+# or module: insets and styles, and the arguments of other insets and styles.
+_beamer_overlay_styles = (
+    "AlertBlock", "Block", "Corollary", "Definition", "Definitions", "Example",
+    "ExampleBlock", "Examples", "Fact", "FrameSubtitle", "FrameTitle", "Lemma",
+    "NoteItem", "Only", "Part", "Proof", "Quotation", "Quote", "Section", "Section*",
+    "Subsection", "Subsection*", "Subsubsection", "Subsubsection*", "Theorem",
+    "Uncover", "Verse",
+    "Flex Alert", "Flex Alternative", "Flex Beamer Note", "Flex Bold",
+    "Flex Emphasize", "Flex Invisible", "Flex Only", "Flex Structure",
+    "Flex Uncover", "Flex Visible",
+)
+_revtex_styles = ("Affiliation (alternate)", "Author Email", "Author URL")
+
+_pass_thru = (
+    # Classes
+    (
+        ("article-beamer", "beamer", "beamerposter", "scrarticle-beamer"),
+        (),
+        {
+            **dict.fromkeys(_beamer_overlay_styles, ("1",)),
+            **dict.fromkeys(
+                ("AgainFrame", "FragileFrame", "Frame", "PlainFrame"), ("1", "2")
+            ),
+            "Description": ("1", "item:1"),
+            "Enumerate": ("1", "item:2"),
+            "Itemize": ("1", "item:2"),
+            "Overprint": ("item:1",),
+        },
+    ),
+    (("aastex", "aastex6", "aastex62", "aastex63"), (), {"Altaffilation": ("1",)}),
+    (("acmart",), ("CCS Description", "CCSXML"), {}),
+    (
+        ("acmsiggraph", "acmsiggraph-0-92"),
+        (),
+        dict.fromkeys(("Flex CRcat", "Flex ShortCite", "Flex Thanks"), ("1", "2", "3")),
+    ),
+    (("agutex",), (), {"Author affiliation": ("1",)}),
+    (("cas-dc", "cas-sc"), (), {"Enumerate": ("1",), "Float table": ("1",)}),
+    (
+        ("chess",),
+        (
+            "Arrow", "BoardCentered", "ChessBoard", "HideMoves", "HighLight",
+            "KnightMove", "Mainline", "SubVariation", "SubVariation2",
+            "SubVariation3", "SubVariation4", "SubVariation5", "Variation",
+        ),
+        {},
+    ),
+    (("elsart",), ("Author Email", "Author URL"), {}),
+    (("europasscv",), ("Picture",), {}),
+    (
+        ("europecv",),
+        ("Picture",),
+        dict.fromkeys(
+            (
+                "BulletedItem", "Item", "LangFooter", "LangHeader", "Language",
+                "LastLanguage", "MotherTongue",
+            ),
+            ("1",),
+        ),
+    ),
+    (("ijmpc", "ijmpd"), (), {"RomanList": ("1",)}),
+    (
+        ("jlreq-article", "jlreq-book", "jlreq-report"),
+        ("Flex Warichu*", "JLReq Setup"),
+        {},
+    ),
+    (
+        ("jss",),
+        ("Code", "Code Input", "Code Output", "Flex Code Chunk", "Flex E-mail"),
+        {},
+    ),
+    (("moderncv",), ("Photo",), {"Flex Column": ("1",)}),
+    (("revtex4",), _revtex_styles, {}),
+    (("revtex4-1", "revtex4-2"), _revtex_styles + ("Flex Float Link",), {}),
+    # Modules
+    (("bicaption",), ("Caption setup",), {}),
+    (
+        ("chessboard",),
+        ("Flex Mainline", "Flex Variation"),
+        {"Flex ChessBoard": ("1",), "NewChessGame": ("1",)},
+    ),
+    (("hpstatement",), ("Flex H-P number", "Flex H-P statement"), {}),
+    (
+        ("knitr", "noweb", "sweave"),
+        (
+            "Flex Chunk", "Flex S/R expression", "Flex Sweave Input File",
+            "Flex Sweave Options",
+        ),
+        {},
+    ),
+    (("lilypond",), ("Flex LilyPond",), {}),
+    (
+        ("linguistics",),
+        (),
+        dict.fromkeys(
+            (
+                "Numbered Example (multiline)", "Numbered Examples (consecutive)",
+                "Subexample",
+            ),
+            ("1",),
+        ),
+    ),
+    (("multicol",), (), {"Flex Multiple Columns": ("1",)}),
+    (
+        ("pdfcomment",),
+        (
+            "Define Avatar", "Define PDF-Comment List Style",
+            "Define PDF-Comment Style", "Set PDF-Comment List Style",
+        ),
+        {},
+    ),
+    (
+        ("pdfform",),
+        (
+            "Begin PDF Form", "Check Box Style", "Combo Box Style", "End PDF Form",
+            "List Box Style", "PDF Link Setup", "Popdown Box Style",
+            "Push Button Style", "Radio Box Style", "Reset Button Style",
+            "Submit Button Style", "Text Field Style",
+        ),
+        {},
+    ),
+    (("tcolorbox",), ("Color Box Setup", "New Color Box Type"), {}),
+)
+
+
+def _get_pass_thru(document):
+    """Return what is PassThru in the class and the modules of the document.
+
+    These are the names of insets and styles, and a dictionary with the
+    arguments of other insets and styles."""
+    names = {"ERT", "listings", "Flex URL", "Verbatim", "Verbatim*"}
+    arguments = {}
+    used = {document.textclass, *document.get_module_list()}
+    for where, new_names, new_arguments in _pass_thru:
+        if used.intersection(where):
+            names.update(new_names)
+            for name, args in new_arguments.items():
+                arguments[name] = arguments.get(name, ()) + args
+    return names, arguments
+
+
+def _is_pass_thru(document, i, pass_thru):
+    """Tell if line i is in a PassThru inset, argument or style.
+
+    pass_thru is the result of _get_pass_thru()."""
+    names, arguments = pass_thru
+    layout = get_containing_layout(document.body, i)
+    if layout and layout[0] in names:
+        return True
+    inset = get_containing_inset(document.body, i)
+    if not inset:
+        return False
+    name = inset[0]
+    if name in names:
+        return True
+    if not name.startswith("Argument "):
+        return False
+    argument = name[len("Argument "):]
+    if argument == "listpreamble:1":
+        return True
+    # An argument belongs to the style or to the inset around it, and is
+    # PassThru as they are.
+    before = inset[1] - 1
+    for parent in (
+        get_containing_layout(document.body, before),
+        get_containing_inset(document.body, before),
+    ):
+        if parent and (parent[0] in names or argument in arguments.get(parent[0], ())):
+            return True
+    return False
+
+
 def revert_numeric(document):
     """Reintroduce \\numeric on/off markers around RTL numeral runs.
 
@@ -1018,6 +1191,7 @@ def revert_numeric(document):
     matching, since Paragraph::write() soft-wraps long runs
     (column > 500) with a bare newline that isn't a real boundary."""
     default_rtl = get_value(document.header, "\\language") in rtl_languages_numeric
+    pass_thru = _get_pass_thru(document)
     rtl = default_rtl
     at_word_start = True
     i = 0
@@ -1046,13 +1220,11 @@ def revert_numeric(document):
             i += 1
             continue
         # Skip inset parameter lines (e.g. CommandInset's reference/name/key), not real text.
-        # LyX does not mark numbers in verbatim insets either.
+        # LyX does not mark numbers in PassThru text either.
         inset = get_containing_inset(document.body, i)
-        if inset and (
-            inset[0].split()[0] in ("ERT", "listings")
-            or inset[0] == "Flex URL"
-            or find_token(document.body, "\\begin_layout", inset[1], i) == -1
-        ):
+        if (
+            inset and find_token(document.body, "\\begin_layout", inset[1], i) == -1
+        ) or (rtl and _is_pass_thru(document, i, pass_thru)):
             at_word_start = False
             i += 1
             continue
