@@ -710,7 +710,7 @@ docstring xml::trimLeft(docstring const & str)
 namespace {
 docstring encodeCodePointAsString(const char_type c) {
 	std::ostringstream oss;
-	oss << "_u" << std::hex << std::nouppercase << c << "_";
+	oss << "_u" << std::hex << std::nouppercase << static_cast<uint32_t>(c) << "_";
 	return from_ascii(oss.str());
 }
 }
