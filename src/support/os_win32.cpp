@@ -426,30 +426,6 @@ void windows_style_tex_paths(bool use_windows_paths)
 }
 
 
-// Given a folder ID, returns the folder name (in unix-style format).
-// Eg CSIDL_PERSONAL -> "C:/Documents and Settings/USERNAME/My Documents"
-string GetFolderPath::operator()(folder_id _id) const
-{
-	int id;
-	switch (_id) {
-	case PERSONAL:
-		id = CSIDL_PERSONAL;
-		break;
-	case APPDATA:
-		id = CSIDL_APPDATA;
-		break;
-	default:
-		LASSERT(false, return string());
-	}
-
-	char folder_path[MAX_PATH];
-	HRESULT const result = SHGetFolderPathA(nullptr, id, nullptr,
-						   SHGFP_TYPE_CURRENT,
-						   folder_path);
-	return (result == 0) ? os::internal_path(to_utf8(from_filesystem8bit(folder_path))) : string();
-}
-
-
 bool canAutoOpenFile(string const & ext, auto_open_mode const mode)
 {
 	if (ext.empty())

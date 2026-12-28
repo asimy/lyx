@@ -39,7 +39,7 @@
 #error USE_FOO_PACKAGING must be defined for FOO = WINDOWS, MACOSX, HAIKU or POSIX.
 #endif
 
-#if defined (USE_MACOSX_PACKAGING)
+#if defined (USE_MACOSX_PACKAGING) || defined (USE_WINDOWS_PACKAGING)
 # include "support/qstring_helpers.h"
 # include <QDir>
 # include <QDesktopServices>
@@ -416,11 +416,7 @@ FileName findLyxBinary(FileName const & abs_binary)
 // but the default is fixed for a given OS.
 FileName const get_document_dir(FileName const & home_dir)
 {
-#if defined (USE_WINDOWS_PACKAGING)
-	(void)home_dir; // Silence warning about unused variable.
-	os::GetFolderPath win32_folder_path;
-	return FileName(win32_folder_path(os::GetFolderPath::PERSONAL));
-#elif defined (USE_MACOSX_PACKAGING)
+#if defined (USE_MACOSX_PACKAGING) || defined (USE_WINDOWS_PACKAGING)
 	(void)home_dir; // Silence warning about unused variable.
 	return FileName(fromqstr(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation)));
 #else // Posix-like.
@@ -679,9 +675,9 @@ FileName const get_default_user_support_dir(FileName const & home_dir)
 {
 #if defined (USE_WINDOWS_PACKAGING)
 	(void)home_dir; // Silence warning about unused variable.
-
-	os::GetFolderPath win32_folder_path;
-	return FileName(addPath(win32_folder_path(os::GetFolderPath::APPDATA), PACKAGE));
+	// For Windows, GenericDataLocation corresponds to user/AppData/Local, while AppDataLocation corresponds to
+	// user/AppData/Roaming (which is what LyX uses). Otherwise, the same code as MacOS.
+	return FileName(addPath(fromqstr(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)), PACKAGE));
 
 #elif defined (USE_MACOSX_PACKAGING)
 	(void)home_dir; // Silence warning about unused variable.

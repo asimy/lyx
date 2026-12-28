@@ -53,27 +53,4 @@
 #undef IN // used in Length::UNIT enum
 #endif
 
-namespace lyx {
-namespace support {
-namespace os {
-
-class GetFolderPath {
-public:
-	enum folder_id {
-		/// CSIDL_PERSONAL
-		PERSONAL,
-		/// CSIDL_APPDATA
-		APPDATA
-	};
-
-	/** Wrapper for SHGetFolderPathA, returning
-	 *  the path associated with @c id in utf8 encoding.
-	 */
-	std::string operator()(folder_id id) const;
-};
-
-} // namespace os
-} // namespace support
-} // namespace lyx
-
 #endif // OS_WIN32_H
