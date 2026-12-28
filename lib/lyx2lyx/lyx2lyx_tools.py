@@ -242,6 +242,22 @@ def lyx2latex(document, lines):
     ert_end = -1
     note_end = -1
     hspace = ""
+    underbar = False
+    # Font settings without a conversion below
+    unsupported_attributes = (
+        r"\series medium",
+        r"\shape up",
+        r"\size ",
+        r"\emph off",
+        r"\nospellcheck ",
+        r"\bar no",
+        r"\strikeout ",
+        r"\xout ",
+        r"\uuline ",
+        r"\uwave ",
+        r"\noun off",
+        r"\color ",
+    )
 
     for curline in range(len(lines)):
         line = lines[curline]
@@ -258,7 +274,9 @@ def lyx2latex(document, lines):
             ert_end = find_end_of_inset(lines, curline + 1)
             continue
         elif line.startswith("\\begin_inset Formula"):
-            line = line[20:]
+            # Formulas are LaTeX code already
+            ert_end = find_end_of_inset(lines, curline)
+            line = line[20:].lstrip()
         elif line.startswith("\\begin_inset Quotes"):
             # For now, we do a very basic reversion. Someone who understands
             # quotes is welcome to fix it up.
@@ -304,9 +322,13 @@ def lyx2latex(document, lines):
             or line.startswith("\\lang")
             or line.strip() == "status collapsed"
             or line.strip() == "status open"
+            or line.startswith(unsupported_attributes)
+            or (line.startswith(r"\bar default") and not underbar)
         ):
             # skip all that stuff
             continue
+        elif line.startswith(r"\bar "):
+            underbar = line.startswith(r"\bar under")
 
         # this needs to be added to the preamble because of cases like
         # \textmu, \textbackslash, etc.
