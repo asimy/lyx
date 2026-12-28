@@ -130,7 +130,7 @@ public:
 	 *  Used also when expanding "~/" or contracting to "~/". (filetools.cpp)
 	 *  Used in emergencyWrite (BufferList.cpp) as one possible location
 	 *  for the dump.
-	 *  This may be empty (e. g. when run under a CGI environment)
+	 *  This may be empty (e.g. when run under a CGI environment)
 	 */
 	static FileName const & get_home_dir();
 

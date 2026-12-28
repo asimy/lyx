@@ -79,28 +79,27 @@ Package const & package()
 
 namespace {
 
-FileName const abs_path_from_binary_name(string const & exe);
-
+FileName abs_path_from_binary_name(string const & exe);
 
 bool inBuildDir(FileName const & abs_binary, FileName &, FileName &);
 
 FileName findLyxBinary(FileName const & abs_binary);
 
-FileName const get_document_dir(FileName const & home_dir);
+FileName get_document_dir(FileName const & home_dir);
 
-FileName const get_locale_dir(FileName const & system_support_dir);
+FileName get_locale_dir(FileName const & system_support_dir);
 
-FileName const get_system_support_dir(FileName const & abs_binary,
+FileName get_system_support_dir(FileName const & abs_binary,
 				    string const & command_line_system_support_dir);
 
-FileName const get_default_user_support_dir(FileName const & home_dir);
+FileName get_default_user_support_dir(FileName const & home_dir);
 
 bool userSupportDir(FileName const & default_user_support_dir,
 		     string const & command_line_user_support_dir, FileName & result);
 
 string const & with_version_suffix();
 
-string const fix_dir_name(string const & name);
+string fix_dir_name(string const & name);
 
 } // namespace
 
@@ -226,7 +225,7 @@ namespace {
 
 // These next functions contain the stuff that is substituted at
 // configuration-time.
-FileName const hardcoded_localedir()
+FileName hardcoded_localedir()
 {
 	// FIXME UNICODE
 	// The build system needs to make sure that this is in utf8 encoding.
@@ -234,7 +233,7 @@ FileName const hardcoded_localedir()
 }
 
 
-FileName const hardcoded_system_support_dir()
+FileName hardcoded_system_support_dir()
 {
 	// FIXME UNICODE
 	// The build system needs to make sure that this is in utf8 encoding.
@@ -268,7 +267,7 @@ bool check_command_line_dir(string const & dir,
 			    string const & file,
 			    string const & command_line_switch);
 
-FileName const extract_env_var_dir(string const & env_var);
+FileName extract_env_var_dir(string const & env_var);
 
 bool check_env_var_dir(FileName const & dir,
 		       string const & env_var);
@@ -277,9 +276,9 @@ bool check_env_var_dir(FileName const & dir,
 		       string const & file,
 		       string const & env_var);
 
-string const relative_locale_dir();
+string relative_locale_dir();
 
-string const relative_system_support_dir();
+string relative_system_support_dir();
 
 
 /**
@@ -287,7 +286,7 @@ string const relative_system_support_dir();
  * comes from user input (commandline or environment).
  * \p name is encoded in utf8.
  */
-string const fix_dir_name(string const & name)
+string fix_dir_name(string const & name)
 {
 	return rtrim(os::internal_path(name), "/");
 }
@@ -414,7 +413,7 @@ FileName findLyxBinary(FileName const & abs_binary)
 
 // Specification of document_dir_ may be reset by LyXRC,
 // but the default is fixed for a given OS.
-FileName const get_document_dir(FileName const & home_dir)
+FileName get_document_dir(FileName const & home_dir)
 {
 #if defined (USE_MACOSX_PACKAGING) || defined (USE_WINDOWS_PACKAGING)
 	(void)home_dir; // Silence warning about unused variable.
@@ -428,7 +427,7 @@ FileName const get_document_dir(FileName const & home_dir)
 
 // Several sources are probed to ascertain the locale directory.
 // The only requirement is that the result is indeed a directory.
-FileName const get_locale_dir(FileName const & system_support_dir)
+FileName get_locale_dir(FileName const & system_support_dir)
 {
 	// 1. Use the "LYX_LOCALEDIR" environment variable.
 	FileName const path_env = extract_env_var_dir("LYX_LOCALEDIR");
@@ -454,7 +453,7 @@ FileName const get_locale_dir(FileName const & system_support_dir)
 
 
 // Extracts the absolute path from the foo of "-sysdir foo" or "-userdir foo"
-FileName const abs_path_from_command_line(string const & command_line)
+FileName abs_path_from_command_line(string const & command_line)
 {
 	if (command_line.empty())
 		return FileName();
@@ -465,7 +464,7 @@ FileName const abs_path_from_command_line(string const & command_line)
 
 
 // Does the grunt work for abs_path_from_binary_name()
-FileName const get_binary_path(string const & exe)
+FileName get_binary_path(string const & exe)
 {
 #if defined (USE_WINDOWS_PACKAGING)
 	// The executable may have been invoked either with or
@@ -490,7 +489,7 @@ FileName const get_binary_path(string const & exe)
 	// can be found on the PATH.
 	string const exe_name = onlyFileName(exe_path);
 	if (exe_name != exe_path)
-		return FileName();
+		return {};
 
 	vector<string> const path = getEnvPath("PATH");
 	vector<string>::const_iterator it = path.begin();
@@ -505,12 +504,12 @@ FileName const get_binary_path(string const & exe)
 	}
 
 	// Didn't find anything.
-	return FileName();
+	return {};
 }
 
 
 // Extracts the absolute path to the binary name received as argv[0].
-FileName const abs_path_from_binary_name(string const & exe)
+FileName abs_path_from_binary_name(string const & exe)
 {
 	FileName const abs_binary = get_binary_path(exe);
 	if (abs_binary.empty()) {
@@ -527,7 +526,7 @@ FileName const abs_path_from_binary_name(string const & exe)
 // A plethora of directories is searched to ascertain the system
 // lyxdir which is defined as the first directory to contain
 // "chkconfig.ltx".
-FileName const
+FileName
 get_system_support_dir(FileName const & abs_binary,
 		  string const & command_line_system_support_dir)
 {
@@ -671,7 +670,7 @@ bool userSupportDir(FileName const & default_user_support_dir,
 
 // $HOME/.lyx on POSIX but on Win32 it will be something like
 // "C:/Documents and Settings/USERNAME/Application Data/LyX"
-FileName const get_default_user_support_dir(FileName const & home_dir)
+FileName get_default_user_support_dir(FileName const & home_dir)
 {
 #if defined (USE_WINDOWS_PACKAGING)
 	(void)home_dir; // Silence warning about unused variable.
@@ -712,7 +711,7 @@ bool check_command_line_dir(string const & dir,
 
 
 // The environment variable @c env_var expands to a (single) file path.
-FileName const extract_env_var_dir(string const & env_var)
+FileName extract_env_var_dir(string const & env_var)
 {
 	string const dir = fix_dir_name(getEnv(env_var));
 	return dir.empty() ? FileName() : makeAbsPath(dir);
@@ -764,7 +763,7 @@ bool check_env_var_dir(FileName const & dir,
 
 
 // The locale directory relative to the LyX system directory.
-string const relative_locale_dir()
+string relative_locale_dir()
 {
 #if defined (USE_WINDOWS_PACKAGING) || defined (USE_MACOSX_PACKAGING)
 	return "locale/";
@@ -775,7 +774,7 @@ string const relative_locale_dir()
 
 
 // The system lyxdir is relative to the directory containing the LyX binary.
-string const relative_system_support_dir()
+string relative_system_support_dir()
 {
 	string result;
 
