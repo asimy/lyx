@@ -298,7 +298,8 @@ def latex2lyx(data, isindex):
     data = data.replace("\\\\", "\\")
 
     # Math:
-    mathre = re.compile(r"^(.*?)(\$.*?\$)(.*)")
+    # An escaped dollar sign does not start or end a formula
+    mathre = re.compile(r"^(.*?)(?<!\\)(\$.*?(?<!\\)\$)(.*)")
     lines = data.split("\n")
     for line in lines:
         # document.warning("LINE: " + line)
