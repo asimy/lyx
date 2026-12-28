@@ -710,6 +710,8 @@ docstring xml::trimLeft(docstring const & str)
 namespace {
 docstring encodeCodePointAsString(const char_type c) {
 	std::ostringstream oss;
+	// Use an explicit cast to also support platforms where char_type is wchar_t. (See docstring.h.)
+	// ReSharper disable once CppRedundantCastExpression
 	oss << "_u" << std::hex << std::nouppercase << static_cast<uint32_t>(c) << "_";
 	return from_ascii(oss.str());
 }
