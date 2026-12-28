@@ -97,7 +97,7 @@ static string const python_call(string const & binary, bool verbose = false)
 	// CMakeLists.txt (find_package for PythonInterp and Python3),
 	// INSTALL and pyproject.toml (ruff target-version).
 	// Bump all at once.
-	if((major < 3) || (major == 3 && minor < 8))
+	if((major < 3) || (major == 3 && minor < 10))
 		return string();
 
 	if (verbose)

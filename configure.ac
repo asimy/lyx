@@ -40,7 +40,7 @@ for file in config/install-sh ; do
 done
 
 # Find a suitable python interpreter
-AM_PATH_PYTHON([3.8.0])
+AM_PATH_PYTHON([3.10.0])
 
 # Tools for creating libraries (note that we do not use libtool)
 AM_PROG_AR
