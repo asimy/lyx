@@ -564,6 +564,10 @@ def convert_nomencl(document):
 def revert_nomencl(document):
     """Revert nomencl inset to InsetCommand."""
 
+    def quote(value):
+        # Quote the parameters of command insets as LyX does
+        return value.replace("\\", r"\\").replace('"', r"\"")
+
     i = 0
     while True:
         i = find_token(document.body, "\\begin_inset Nomenclature", i)
@@ -623,33 +627,26 @@ def revert_nomencl(document):
         beginPlain = find_token(document.body, "\\begin_layout Plain Layout", i)
         endPlain = find_end_of_layout(document.body, beginPlain)
         symbol = document.body[beginPlain + 1 : endPlain]
-        literal = "false"
-        if "\\begin_inset ERT" in symbol or "\\begin_inset ERT" in description:
+        # LyX 2.4 escapes the text of entries that are not literal by itself. This only
+        # works for plain text, so everything else becomes literal LaTeX code.
+        if all(
+            not line.startswith("\\") or line == r"\backslash" for line in symbol + description
+        ):
+            literal = "false"
+            symbol = "".join(symbol).replace(r"\backslash", "\\")
+            description = "".join(description).replace(r"\backslash", "\\")
+        else:
             literal = "true"
+            symbol = lyx2latex(document, symbol)
+            description = lyx2latex(document, description)
 
         newins = ["\\begin_inset CommandInset nomenclature", "LatexCommand nomenclature"]
         if prefix:
-            newins += ['prefix "' + lyx2latex(document, prefix) + '"']
+            newins += ['prefix "' + quote(lyx2latex(document, prefix)) + '"']
         if symbol:
-            if literal == "true":
-                newins += [
-                    'symbol "'
-                    + lyx2latex(document, symbol).replace("\\", "\\\\").replace('"', '\\"')
-                    + '"'
-                ]
-            else:
-                newins += ['symbol "' + lyx2latex(document, symbol).replace('"', '\\"') + '"']
+            newins += ['symbol "' + quote(symbol) + '"']
         if description:
-            if literal == "true":
-                newins += [
-                    'description "'
-                    + lyx2latex(document, description).replace("\\", "\\\\").replace('"', '\\"')
-                    + '"'
-                ]
-            else:
-                newins += [
-                    'description "' + lyx2latex(document, description).replace('"', '\\"') + '"'
-                ]
+            newins += ['description "' + quote(description) + '"']
         newins += ['literal "' + literal + '"']
 
         j = find_end_of_inset(document.body, i)
