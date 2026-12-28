@@ -498,6 +498,14 @@ def revert_nomencl_textwidth(document):
 def convert_nomencl(document):
     """Convert nomencl inset to collapsible."""
 
+    def unquote(value):
+        # Undo the quoting of the parameters of command insets
+        return value.replace(r"\\", "\\").replace(r"\"", '"')
+
+    def text_lines(value):
+        # In text a backslash has a line of its own
+        return value.replace("\\", "\n\\backslash\n").split("\n")
+
     i = 0
     while True:
         i = find_token(document.body, "\\begin_inset CommandInset nomenclature", i)
@@ -513,9 +521,9 @@ def convert_nomencl(document):
             continue
 
         literal = get_quoted_value(document.body, "literal", i, j)
-        prefix = get_quoted_value(document.body, "prefix", i, j)
-        symbol = get_quoted_value(document.body, "symbol", i, j)
-        description = get_quoted_value(document.body, "description", i, j)
+        prefix = unquote(get_quoted_value(document.body, "prefix", i, j))
+        symbol = unquote(get_quoted_value(document.body, "symbol", i, j))
+        description = unquote(get_quoted_value(document.body, "description", i, j))
 
         newins = [
             "\\begin_inset Nomenclature",
@@ -529,16 +537,14 @@ def convert_nomencl(document):
                 "status open",
                 "",
                 "\\begin_layout Plain Layout",
-                prefix,
-                "\\end_layout",
-                "",
-                "\\end_inset",
-                "",
             ]
+            # The prefix is always LaTeX code
+            newins += put_cmd_in_ert(prefix) if "\\" in prefix else [prefix]
+            newins += ["\\end_layout", "", "\\end_inset", ""]
         if literal == "true":
-            newins += put_cmd_in_ert(symbol.replace("\\\\", "\\").replace('\\"', '"'))
+            newins += put_cmd_in_ert(symbol)
         else:
-            newins += [symbol.replace('\\"', '"')]
+            newins += text_lines(symbol)
         if description:
             newins += [
                 "\\begin_inset Argument post:1",
@@ -547,9 +553,9 @@ def convert_nomencl(document):
                 "\\begin_layout Plain Layout",
             ]
             if literal == "true":
-                newins += put_cmd_in_ert(description.replace("\\\\", "\\").replace('\\"', '"'))
+                newins += put_cmd_in_ert(description)
             else:
-                newins += [description.replace('\\"', '"')]
+                newins += text_lines(description)
             newins += ["\\end_layout", "", "\\end_inset", ""]
         newins += ["\\end_layout", "", "\\end_inset"]
         document.body[i : j + 1] = newins
