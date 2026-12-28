@@ -2238,8 +2238,8 @@ def revert_colortbl(document):
 
         if (
             startarc == galtrowstart
-            and (erc == "default" or erc == goddrowcol)
-            and (orc == "default" or orc == gevenrowcol)
+            and (orc == "default" or orc == goddrowcol)
+            and (erc == "default" or erc == gevenrowcol)
         ):
             # default or global value; nothing more to do
             i += 1
