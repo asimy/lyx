@@ -24,7 +24,7 @@ namespace lyx { typedef wchar_t char_type; }
 
 #include <cstdint>
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1600)
+#if defined(_MSC_VER)
 namespace lyx { typedef uint32_t char_type; }
 #include "support/numpunct_lyx_char_type.h" // implementation for our char_type needed
 #else

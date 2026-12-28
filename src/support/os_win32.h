@@ -84,7 +84,7 @@ public:
 	/** Wrapper for SHGetFolderPathA, returning
 	 *  the path associated with @c id in utf8 encoding.
 	 */
-	std::string const operator()(folder_id id) const;
+	std::string operator()(folder_id id) const;
 private:
 	typedef HRESULT (__stdcall * function_pointer)(HWND, int, HANDLE, DWORD, LPCSTR);
 

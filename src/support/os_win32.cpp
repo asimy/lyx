@@ -63,14 +63,6 @@
 #include <stdio.h>
 #endif
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1900)
-#else
-extern "C" {
-extern void __wgetmainargs(int * argc, wchar_t *** argv, wchar_t *** envp,
-			   int expand_wildcards, int * new_mode);
-}
-#endif
-
 using namespace std;
 
 namespace lyx {
@@ -166,15 +158,13 @@ void init(int argc, char ** argv[])
 	 * lyx is invoked as a parameter of hidecmd.exe.
 	 */
 
-
 	// Remove PYTHONPATH from the environment as it may point to an
 	// external python installation and cause reconfigure failures.
 	unsetEnv("PYTHONPATH");
 
-
 #if defined(_MSC_VER) && (_MSC_VER >= 1900)
 	// Removing an argument from argv leads to an assertion on Windows
-	// when compiling with MSVC 2015 in debug mode (see bug #10440).
+	// when compiling with MSVC 2015+ in debug mode (see bug #10440).
 	// To avoid this we make a copy of the array of pointers.
 	char ** newargv = (char **) malloc((argc + 1) * sizeof(char *));
 	if (newargv) {
@@ -187,14 +177,9 @@ void init(int argc, char ** argv[])
 	}
 #endif
 
-
 	// Get the wide program arguments array
-#if defined(_MSC_VER) && (_MSC_VER >= 1900)
+#ifdef _MSC_VER
 	argv_ = CommandLineToArgvW(GetCommandLineW(), &argc_);
-#else
-	wchar_t ** envp = 0;
-	int newmode = 0;
-	__wgetmainargs(&argc_, &argv_, &envp, -1, &newmode);
 #endif
 	LATTEST(argc == argc_);
 
@@ -294,7 +279,7 @@ string external_path(string const & p)
 }
 
 
-static QString const get_long_path(QString const & short_path)
+static QString get_long_path(QString const & short_path)
 {
 	// GetLongPathNameW needs the path in utf16 encoding.
 	vector<wchar_t> long_path(MAX_PATH);
@@ -312,13 +297,13 @@ static QString const get_long_path(QString const & short_path)
 }
 
 
-static QString const get_short_path(QString const & long_path, file_access how)
+static QString get_short_path(QString const & long_path, file_access how)
 {
 	// CreateFileW and GetShortPathNameW need the path in utf16 encoding.
 	if (how == CREATE) {
 		HANDLE h = CreateFileW((wchar_t *) long_path.utf16(),
-				GENERIC_WRITE, 0, NULL, CREATE_NEW,
-				FILE_ATTRIBUTE_NORMAL, NULL);
+				GENERIC_WRITE, 0, nullptr, CREATE_NEW,
+				FILE_ATTRIBUTE_NORMAL, nullptr);
 		if (h == INVALID_HANDLE_VALUE
 		    && GetLastError() != ERROR_FILE_EXISTS)
 			return long_path;
@@ -442,8 +427,8 @@ void windows_style_tex_paths(bool use_windows_paths)
 
 
 GetFolderPath::GetFolderPath()
-	: folder_module_(0),
-	  folder_path_func_(0)
+	: folder_module_(nullptr),
+	  folder_path_func_(nullptr)
 {
 	folder_module_ = LoadLibrary("shfolder.dll");
 	if (!folder_module_) {
@@ -452,7 +437,7 @@ GetFolderPath::GetFolderPath()
 	}
 
 	folder_path_func_ = reinterpret_cast<function_pointer>(::GetProcAddress(folder_module_, "SHGetFolderPathA"));
-	if (folder_path_func_ == 0) {
+	if (folder_path_func_ == nullptr) {
 		throw ExceptionMessage(ErrorException, _("System function not found"),
 			_("Unable to find SHGetFolderPathA in shfolder.dll\n"
 			  "Don't know how to proceed. Sorry."));
@@ -469,11 +454,9 @@ GetFolderPath::~GetFolderPath()
 
 // Given a folder ID, returns the folder name (in unix-style format).
 // Eg CSIDL_PERSONAL -> "C:/Documents and Settings/USERNAME/My Documents"
-string const GetFolderPath::operator()(folder_id _id) const
+string GetFolderPath::operator()(folder_id _id) const
 {
-	char folder_path[MAX_PATH];
-
-	int id = 0;
+	int id;
 	switch (_id) {
 	case PERSONAL:
 		id = CSIDL_PERSONAL;
@@ -484,7 +467,9 @@ string const GetFolderPath::operator()(folder_id _id) const
 	default:
 		LASSERT(false, return string());
 	}
-	HRESULT const result = (folder_path_func_)(0, id, 0,
+
+	char folder_path[MAX_PATH];
+	HRESULT const result = (folder_path_func_)(nullptr, id, nullptr,
 						   SHGFP_TYPE_CURRENT,
 						   folder_path);
 	return (result == 0) ? os::internal_path(to_utf8(from_filesystem8bit(folder_path))) : string();
@@ -533,9 +518,9 @@ bool autoOpenFile(string const & filename, auto_open_mode const mode,
 
 	// reference: http://msdn.microsoft.com/en-us/library/bb762153.aspx
 	wchar_t const * action = (mode == VIEW) ? L"open" : L"edit";
-	bool success = reinterpret_cast<intptr_t>(ShellExecuteW(NULL, action,
+	bool success = reinterpret_cast<intptr_t>(ShellExecuteW(nullptr, action,
 			reinterpret_cast<wchar_t const *>(wname.utf16()),
-			NULL, NULL, 1)) > 32;
+			nullptr, nullptr, 1)) > 32;
 
 	if (!path.empty() && !lyxrc.texinputs_prefix.empty()) {
 		setEnv("TEXINPUTS", oldtexinputs);
@@ -552,8 +537,8 @@ string real_path(string const & path)
 	// See http://msdn.microsoft.com/en-us/library/aa366789(VS.85).aspx
 	QString const qpath = get_long_path(toqstr(path));
 	HANDLE hpath = CreateFileW((wchar_t *) qpath.utf16(), GENERIC_READ,
-				FILE_SHARE_READ, NULL, OPEN_EXISTING,
-				FILE_FLAG_BACKUP_SEMANTICS, NULL);
+				FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+				FILE_FLAG_BACKUP_SEMANTICS, nullptr);
 
 	if (hpath == INVALID_HANDLE_VALUE) {
 		// The file cannot be accessed.
@@ -562,7 +547,7 @@ string real_path(string const & path)
 
 	TCHAR realpath[MAX_PATH + 1];
 
-	DWORD size = GetFinalPathNameByHandle(hpath, realpath, MAX_PATH, VOLUME_NAME_NT);
+	const DWORD size = GetFinalPathNameByHandle(hpath, realpath, MAX_PATH, VOLUME_NAME_NT);
 	if (size > MAX_PATH) {
 		CloseHandle(hpath);
 		return path;

@@ -18,17 +18,6 @@
 // always include <math.h> (also with MSVC), to avoid compiler specific side effects
 #include <math.h>
 
-#ifdef _MSC_VER
-/// Replacement for C99 round()
-inline double round(double x)
-{
-	if (x < 0)
-		return ceil(x - 0.5);
-	else
-		return floor(x + 0.5);
-}
-#endif
-
 namespace lyx {
 namespace support {
 

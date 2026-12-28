@@ -3249,7 +3249,7 @@ void GuiApplication::commitData(QSessionManager & sm)
 	 ** an OSes own session handling (application restoration).
 	 **/
 	#ifdef QT_NO_SESSIONMANAGER
-		#ifndef _MSC_VER
+		#ifndef !defined(_MSC_VER) || (_MSC_VER >= 1938 && _MSVC_LANG >= 202302L)
 			#warning Qt is compiled without session manager
 		#else
 			#pragma message("warning: Qt is compiled without session manager")

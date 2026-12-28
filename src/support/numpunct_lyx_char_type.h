@@ -19,6 +19,8 @@
 namespace std
 {
 
+	// Implementation in docstream.cpp.
+	// Specialisation required for MSVC.
 	template<>
 	class numpunct<lyx::char_type> : public numpunct<char>
 	{

@@ -25,7 +25,7 @@ using namespace std;
 using lyx::ucs4_codeset;
 
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1600)
+#ifdef _MSC_VER
 std::locale::id numpunct<lyx::char_type>::id;
 
 namespace std {
@@ -44,7 +44,7 @@ string_type numpunct<lyx::char_type>::falsename() const
 
 } // namespace std
 
-#endif // _MSC_VER >= 1600
+#endif // _MSC_VER
 
 
 namespace {

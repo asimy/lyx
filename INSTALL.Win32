@@ -2,10 +2,11 @@ Compiling LyX 2.4 for Win32 and creating Windows installer
 ==========================================================
 
 It's recommended to compile LyX using Microsoft Visual C++ 2017 and CMake.
+The minimum supported version of the Microsoft Visual C++ compiler is 2015.
 
 
 Compiling with Microsoft Visual C++ (MSVC)
-===================================
+==========================================
 
 	The easiest way to install LyX with MSVC is to follow this Wiki page:
 	
@@ -18,7 +19,7 @@ Compiling with Microsoft Visual C++ (MSVC)
 	The following instructions assume the LyX source code is in C:\LyX\repo
 	You can also use another directory if you prefer.
 	For repository cloning and version control you can use Git https://git-scm.com/download/win
-	or the Team Explorer in Visual Studio 2019
+	or the Team Explorer in Visual Studio 2019.
 
 1	Install MSVC 2019
 
@@ -188,19 +189,19 @@ Debugging
 Creating a patch file containing a bugfix
 =========================================
 
-	If you managed to fix a bug but dont have the rights to push your commits, you will want to create a patch file
+	If you managed to fix a bug but don't have the rights to push your commits, you will want to create a patch file
 	and share it with other developers. To do so you will have to do following:
 
 	- Make sure you are working on the newest versions, pull from git before you start bugfixing.
 
-	- After fixing a bug create a commit (it will be on your local repo and not on server), choose an approproate description, 
+	- After fixing a bug create a commit (it will be on your local repo and not on server), choose an appropriate description,
 	  e.g. the ticket nr. if there is a bugreport for it
 
 	- Use this command in git bash:
 	git format-patch -1 HEAD
 	it will create a patch file in your repository folder, this is what you share.
 
-	Another usefull command is
+	Another useful command is
 	git diff --cached > file.diff
 	which will create a .diff file of staged changes. There is no option for the description with it though.
 
@@ -217,7 +218,7 @@ Compiling with GCC with MinGW64 + MSYS2 Environment using autotools
 ===================================================================
 1	Install MSYS2, MINGW64, Qt5+
 	https://wiki.qt.io/MSYS2
-2	Install bc (Bench calculater), which autotools uses for some reason to compile LyX
+2	Install bc (Bench calculator), which autotools uses for some reason to compile LyX
 	pacman -S bc
 3	Run the standard autotools install (Adapt paths and arguments accordingly)
 	./autogen.sh
@@ -252,4 +253,3 @@ Cross-Compiling on unix with MXE using autotools
 	ln -s /usr/lib/mxe/usr/x86_64-w64-mingw32.shared/bin/*.dll .
 	ln -s /usr/lib/mxe/usr/x86_64-w64-mingw32.shared/qt5/bin/*.dll .
 	wine64 lyx.exe
-

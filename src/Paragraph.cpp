@@ -75,8 +75,6 @@ using namespace lyx::support;
 // (old?) macOS clang and msvc < 2015 do not support C++11 thread_local
 #if defined(__APPLE__)
 #define THREAD_LOCAL_STATIC static __thread
-#elif defined(_MSC_VER) && (_MSC_VER < 1900)
-#define THREAD_LOCAL_STATIC static __declspec(thread)
 #else
 #define THREAD_LOCAL_STATIC thread_local static
 #endif
