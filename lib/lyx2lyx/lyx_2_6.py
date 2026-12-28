@@ -658,18 +658,13 @@ def revert_contextual_breaks(document):
         else:
             # try layout
             handled = False
-            k = i - 1
+            k = i
             while True:
-                kInit = k
-                poss_frame = -1
-                last_poss_frame = -1
                 # check for the nearest frame
-                for frame in ["Frame", "PlainFrame", "FragileFrame"]:
-                    poss_frame = find_token_backwards(document.body, "\\begin_layout %s" % frame, kInit)
-                    if poss_frame != -1:
-                        if poss_frame > last_poss_frame:
-                            k = poss_frame
-                            last_poss_frame = poss_frame
+                k = max(
+                    find_token_backwards(document.body, r"\begin_layout %s" % frame, k - 1)
+                    for frame in ["Frame", "PlainFrame", "FragileFrame"]
+                )
                 if k == -1:
                     break
                 l = find_end_of_sequence(document.body, k)
@@ -679,10 +674,9 @@ def revert_contextual_breaks(document):
                     i += 1
                     handled = True
                     break
-                k -= 1
-                continue
             if not handled:
-                del document.body[beglay - 1 : endlay + 1]
+                # contextual breaks have no effect elsewhere
+                del document.body[i : j + 1]
 
 
 def convert_textbreaks(document):
