@@ -426,32 +426,6 @@ void windows_style_tex_paths(bool use_windows_paths)
 }
 
 
-GetFolderPath::GetFolderPath()
-	: folder_module_(nullptr),
-	  folder_path_func_(nullptr)
-{
-	folder_module_ = LoadLibrary("shfolder.dll");
-	if (!folder_module_) {
-		throw ExceptionMessage(ErrorException, _("System file not found"),
-			_("Unable to load shfolder.dll\nPlease install."));
-	}
-
-	folder_path_func_ = reinterpret_cast<function_pointer>(::GetProcAddress(folder_module_, "SHGetFolderPathA"));
-	if (folder_path_func_ == nullptr) {
-		throw ExceptionMessage(ErrorException, _("System function not found"),
-			_("Unable to find SHGetFolderPathA in shfolder.dll\n"
-			  "Don't know how to proceed. Sorry."));
-	}
-}
-
-
-GetFolderPath::~GetFolderPath()
-{
-	if (folder_module_)
-		FreeLibrary(folder_module_);
-}
-
-
 // Given a folder ID, returns the folder name (in unix-style format).
 // Eg CSIDL_PERSONAL -> "C:/Documents and Settings/USERNAME/My Documents"
 string GetFolderPath::operator()(folder_id _id) const
@@ -469,7 +443,7 @@ string GetFolderPath::operator()(folder_id _id) const
 	}
 
 	char folder_path[MAX_PATH];
-	HRESULT const result = (folder_path_func_)(nullptr, id, nullptr,
+	HRESULT const result = SHGetFolderPathA(nullptr, id, nullptr,
 						   SHGFP_TYPE_CURRENT,
 						   folder_path);
 	return (result == 0) ? os::internal_path(to_utf8(from_filesystem8bit(folder_path))) : string();

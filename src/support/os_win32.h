@@ -57,18 +57,6 @@ namespace lyx {
 namespace support {
 namespace os {
 
-/** Win98 and earlier don't have SHGetFolderPath in shell32.dll.
- *  Microsoft recommend that we load shfolder.dll at run time and
- *  access the function through that.
- *
- *  shfolder.dll is loaded dynamically in the constructor. If loading
- *  fails or if the .dll is found not to contain SHGetFolderPathA then
- *  the program exits immediately. Otherwise, the .dll is unloaded in
- *  the destructor
- *
- *  The class makes SHGetFolderPath available through its function operator.
- *  It will work on all versions of Windows >= Win95.
- */
 class GetFolderPath {
 public:
 	enum folder_id {
@@ -78,18 +66,10 @@ public:
 		APPDATA
 	};
 
-	GetFolderPath();
-	~GetFolderPath();
-
 	/** Wrapper for SHGetFolderPathA, returning
 	 *  the path associated with @c id in utf8 encoding.
 	 */
 	std::string operator()(folder_id id) const;
-private:
-	typedef HRESULT (__stdcall * function_pointer)(HWND, int, HANDLE, DWORD, LPCSTR);
-
-	HMODULE folder_module_;
-	function_pointer folder_path_func_;
 };
 
 } // namespace os
