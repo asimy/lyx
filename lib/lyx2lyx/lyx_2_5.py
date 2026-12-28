@@ -99,8 +99,12 @@ def convert_url_escapes(document):
                 i = j
                 break
             if document.body[surl - 1] == "\\backslash":
+                # The matching line moves up, so surl is now the next line
                 del document.body[surl - 1]
-            i = surl
+                j -= 1
+                i = surl
+            else:
+                i = surl + 1
 
 
 def revert_url_escapes(document):
