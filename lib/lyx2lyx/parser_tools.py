@@ -298,7 +298,8 @@ def has_token(lines, token, directory="", visited=None):
         real_fn = os.path.realpath(fn)
         if fn.endswith(".lyx") and os.path.isfile(fn) and real_fn not in visited:
             visited.add(real_fn)
-            with open(fn) as f:
+            # Old documents use other encodings, but the tokens are always ASCII
+            with open(fn, encoding="utf8", errors="replace") as f:
                 clines = [line.rstrip() for line in f]
                 cdir = os.path.dirname(fn)
                 if has_token(clines, token, cdir, visited):
