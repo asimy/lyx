@@ -1879,7 +1879,7 @@ def revert_specialfonts(document):
             opts.append("Script=" + rmkey)
         elif rmkey in list(script_dict.keys()):
             opts.append("Script=" + script_dict[rmkey])
-        if rmkey in rmfonts_osf.keys():
+        if rmfonts_osf.get(rmkey) == "true":
             opts.append("Numbers=OldStyle")
         if rmkey in rmfonts_opts.keys():
             opts.append(rmfonts_opts[rmkey])
@@ -1900,12 +1900,12 @@ def revert_specialfonts(document):
             opts.append("Script=" + sfkey)
         elif sfkey in list(script_dict.keys()):
             opts.append("Script=" + script_dict[sfkey])
-        if sfkey in sffonts_osf.keys():
-            opts.append("Numbers=OldStyle")
-        if sfkey in sffonts_scale.keys():
+        if sffonts_osf.get(sfkey) == "true":
             opts.append("Numbers=OldStyle")
         if sfkey in sffonts_opts.keys():
-            opts.append("Scale=" + sffonts_opts[sfkey])
+            opts.append(sffonts_opts[sfkey])
+        if sffonts_scale.get(sfkey, "100") != "100":
+            opts.append("Scale=%g" % (float(sffonts_scale[sfkey]) / 100))
         if len(opts) > 0:
             cmd += "[" + ",".join(opts) + "]"
         cmd += "{" + sfval + "}\n"
@@ -1923,12 +1923,12 @@ def revert_specialfonts(document):
             opts.append("Script=" + ttkey)
         elif ttkey in list(script_dict.keys()):
             opts.append("Script=" + script_dict[ttkey])
-        if ttkey in ttfonts_osf.keys():
-            opts.append("Numbers=OldStyle")
-        if ttkey in ttfonts_scale.keys():
+        if ttfonts_osf.get(ttkey) == "true":
             opts.append("Numbers=OldStyle")
         if ttkey in ttfonts_opts.keys():
-            opts.append("Scale=" + ttfonts_opts[ttkey])
+            opts.append(ttfonts_opts[ttkey])
+        if ttfonts_scale.get(ttkey, "100") != "100":
+            opts.append("Scale=%g" % (float(ttfonts_scale[ttkey]) / 100))
         if len(opts) > 0:
             cmd += "[" + ",".join(opts) + "]"
         cmd += "{" + ttval + "}\n"
