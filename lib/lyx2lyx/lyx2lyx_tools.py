@@ -235,6 +235,24 @@ def get_ert(lines, i, verbatim=False):
     return ret
 
 
+# LaTeX code of the special characters: name before LyX 2.2, name since LyX 2.2 and code.
+# The code must not need a package or a definition that LyX would load for the inset.
+special_chars = [
+    (r"\-", "softhyphen", r"\-"),
+    (r"\textcompwordmark{}", "ligaturebreak", r"\textcompwordmark{}"),
+    (r"\@.", "endofsentence", r"\@."),
+    (r"\ldots{}", "ldots", r"\ldots{}"),
+    (r"\menuseparator", "menuseparator", r"\,\ensuremath{\triangleright}\,\allowbreak{}"),
+    (r"\slash{}", "breakableslash", r"\slash{}"),
+    (r"\nobreakdash-", "nobreakdash", r"\mbox{-}"),
+    (r"\LyX", "LyX", "LyX"),
+    (r"\TeX", "TeX", r"\TeX{}"),
+    (r"\LaTeX2e", "LaTeX2e", r"\LaTeXe{}"),
+    (r"\LaTeX", "LaTeX", r"\LaTeX{}"),  # must be after LaTeX2e
+    ("", "allowbreak", r"\hspace{0pt}"),  # new in LyX 2.3
+]
+
+
 def lyx2latex(document, lines):
     "Convert some LyX stuff into corresponding LaTeX stuff, as best we can."
 
@@ -377,6 +395,10 @@ def lyx2latex(document, lines):
             line = line.replace(r"\family typewriter", r"\ttfamily{}").replace(
                 r"\family roman", r"\rmfamily{}"
             )
+            for old_name, name, code in special_chars:
+                line = line.replace(rf"\SpecialChar {name}", code)
+                if old_name:
+                    line = line.replace(rf"\SpecialChar {old_name}", code)
             line = line.replace(r"\InsetSpace ", r"").replace(r"\SpecialChar ", r"")
         content += line
     return content
