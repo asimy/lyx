@@ -44,7 +44,7 @@ find_tokens(lines, tokens[, start[, end[, ignorews]]]):
 find_tokens_exact(lines, token[, start[, end]]):
   As find_tokens, but with ignorews True.
 
-has_token(lines, token[, directory]):
+has_token(lines, token[, directory[, visited]]):
   Returns True if the token exists in lines, else False.
   The method also queries child documents.
   The param directory holds the path in case of relative
@@ -260,8 +260,8 @@ def find_tokens_exact(lines, tokens, start=0, end=0):
     return find_tokens(lines, tokens, start, end, True)
 
 
-def has_token(lines, token, directory=""):
-    """has_tokens(lines, token[, directory]) -> bool
+def has_token(lines, token, directory="", visited=None):
+    """has_token(lines, token[, directory[, visited]]) -> bool
 
     Checks whether one of the lines starts with token,
     returns True if so, otherwise False.
@@ -270,11 +270,17 @@ def has_token(lines, token, directory=""):
     The function also checks in child documents.
     To this end, directory should be passed to determine
     the child files in case of relative paths.
-    You can use document.dir for this purpose."""
+    You can use document.dir for this purpose.
+
+    The set visited holds the child documents already checked,
+    since documents can include each other."""
 
     if find_token(lines, token) != -1:
         # found in main file
         return True
+
+    if visited is None:
+        visited = set()
 
     i = 0
     # Now we check child documents
@@ -289,11 +295,13 @@ def has_token(lines, token, directory=""):
         fn = get_quoted_value(lines, "filename", i, j)
         if directory:
             fn = os.path.join(directory, fn)
-        if fn.endswith(".lyx") and os.path.isfile(fn):
+        real_fn = os.path.realpath(fn)
+        if fn.endswith(".lyx") and os.path.isfile(fn) and real_fn not in visited:
+            visited.add(real_fn)
             with open(fn) as f:
                 clines = [line.rstrip() for line in f]
                 cdir = os.path.dirname(fn)
-                if has_token(clines, token, cdir):
+                if has_token(clines, token, cdir, visited):
                     return True
         i += 1
 
