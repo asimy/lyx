@@ -2203,7 +2203,7 @@ def revert_colortbl(document):
             )
         j = -1
         if l != -1:
-            j = find_re(document.body, re2, i, i)
+            j = find_re(document.body, re2, i, i + 1)
         else:
             j = find_re(document.body, re2, i)
         if j != -1:
@@ -2219,7 +2219,7 @@ def revert_colortbl(document):
             document.body[j] = document.body[j].replace(' oddRowsColor="' + orc + '"', "")
         k = -1
         if l != -1:
-            k = find_re(document.body, re3, i, i)
+            k = find_re(document.body, re3, i, i + 1)
         else:
             k = find_re(document.body, re3, i)
         if k != -1:
@@ -2376,7 +2376,7 @@ def revert_colortbl(document):
         rcval = m.group(1)
         # left overhang value
         clo = ""
-        j = find_re(document.body, re_lo, i, i)
+        j = find_re(document.body, re_lo, i, i + 1)
         if j != -1:
             m = re_lo.match(document.body[j])
             if m:
@@ -2387,15 +2387,15 @@ def revert_colortbl(document):
                 )
         # right overhang value
         cro = ""
-        k = find_re(document.body, re_ro, i, i)
+        k = find_re(document.body, re_ro, i, i + 1)
         if k != -1:
             m = re_ro.match(document.body[k])
             if m:
                 cro = "[" + m.group(1) + "]"
                 if clo == "":
-                    clo = "[]"
+                    clo = r"[\tabcolsep]"
                 # remove
-                document.body[j] = document.body[j].replace(
+                document.body[k] = document.body[k].replace(
                     ' colorrightoverhang="' + m.group(1) + '"', ""
                 )
         # remove
