@@ -4600,7 +4600,7 @@ string const BufferParams::loadFonts(LaTeXFeatures & features) const
 				os << "\\babelfont[";
 				if (!is_used_lang)
 					os << "*";
-				os << lowercase(sfont.first) << "]{rm}";
+				os << lowercase(sfont.first) << "]{sf}";
 			} else {
 				os << "\\newfontfamily\\" << lowercase(sfont.first) << "fontsf";
 				if (is_used_lang) {
@@ -4631,7 +4631,7 @@ string const BufferParams::loadFonts(LaTeXFeatures & features) const
 				os << "\\babelfont[";
 				if (!is_used_lang)
 					os << "*";
-				os << lowercase(sfont.first) << "]{rm}";
+				os << lowercase(sfont.first) << "]{tt}";
 			} else {
 				os << "\\newfontfamily\\" << lowercase(sfont.first) << "fonttt";
 				if (is_used_lang) {
