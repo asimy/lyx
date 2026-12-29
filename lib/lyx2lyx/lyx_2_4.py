@@ -391,6 +391,9 @@ def convert_fonts(document, fm, osfoption="osf"):
         if has_osf and fontinfo.osfopt is None:
             # LyX has no old style figures for this font
             continue
+        if scale != 100 and fontinfo.scaletype is None:
+            # LyX has no scale for roman fonts
+            continue
         if rest and not rest.startswith("%"):
             # Keep the other commands of this line
             document.preamble[i] = rest
