@@ -97,7 +97,7 @@ def convert_dateinset(document):
             )
             continue
         if get_value(document.body, "template", i, j) == "Date":
-            document.body[i : j + 1] = put_cmd_in_ert("\\today ")
+            document.body[i : j + 1] = put_cmd_in_ert("\\today{}")
         i = j  # skip inset
 
 
