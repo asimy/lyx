@@ -68,6 +68,10 @@ latex_length(slen):
   (bool, length), where the bool tells us if it was a percentage, and
   the length is the LaTeX representation.
 
+len2value(slen):
+  Return the value of a length without its unit, or 1.0 if there is
+  no number.
+
 convert_info_insets(document, type, func):
   Applies func to the argument of all info insets matching certain types
   type : the type to match. This can be a regular expression.
@@ -411,6 +415,15 @@ def lyx2verbatim(document, lines):
     content = re.sub(r"\\(?!backslash)", r"\n\\backslash\n", content)
 
     return content
+
+
+def len2value(slen):
+    "Return the value of the length slen, without its unit, as a number."
+    result = re.search("([+-]?[0-9.]+)", slen)
+    if result:
+        return float(result.group(1))
+    # No number means 1.0
+    return 1.0
 
 
 def latex_length(slen):

@@ -27,7 +27,8 @@ from LyX import get_encoding, get_language_encoding
 from lyx2lyx_tools import insert_document_option
 from parser_tools import (
     find_beginning_of,
-    find_end_of,
+    find_end_of_inset,
+    find_end_of_layout,
     find_nonempty_line,
     find_re,
     find_token,
@@ -39,16 +40,6 @@ from parser_tools import (
 
 ####################################################################
 # Private helper functions
-
-
-def find_end_of_inset(lines, i):
-    "Find end of inset, where lines[i] is included."
-    return find_end_of(lines, i, "\\begin_inset", "\\end_inset")
-
-
-def find_end_of_layout(lines, i):
-    "Find end of layout, where lines[i] is included."
-    return find_end_of(lines, i, "\\begin_layout", "\\end_layout")
 
 
 def find_beginning_of_layout(lines, i):

@@ -22,8 +22,9 @@ import re
 
 from parser_tools import (
     check_token,
-    find_beginning_of,
+    find_beginning_of_inset,
     find_end_of,
+    find_end_of_inset,
     find_nonempty_line,
     find_re,
     find_token,
@@ -70,16 +71,6 @@ def get_next_paragraph(lines, i, format):
             return i
         i = find_end_of_inset(lines, i)
     return -1
-
-
-def find_beginning_of_inset(lines, i):
-    "Find beginning of inset, where lines[i] is included."
-    return find_beginning_of(lines, i, "\\begin_inset", "\\end_inset")
-
-
-def find_end_of_inset(lines, i):
-    r"Finds the matching \end_inset"
-    return find_end_of(lines, i, "\\begin_inset", "\\end_inset")
 
 
 def find_end_of_tabular(lines, i):

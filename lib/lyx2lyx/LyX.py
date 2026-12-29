@@ -53,11 +53,6 @@ default_debug__ = 2
 # Private helper functions
 
 
-def find_end_of_inset(lines, i):
-    "Find beginning of inset, where lines[i] is included."
-    return find_end_of(lines, i, "\\begin_inset", "\\end_inset")
-
-
 def minor_versions(major, last_minor_version):
     """Generate minor versions, using major as prefix and minor
     versions from 0 until last_minor_version, plus the generic version.

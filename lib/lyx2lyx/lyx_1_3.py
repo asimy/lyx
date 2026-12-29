@@ -20,15 +20,10 @@
 
 import re
 
-from parser_tools import find_end_of, find_token, find_token_exact, get_value
+from parser_tools import find_end_of_inset, find_token, find_token_exact, get_value
 
 ####################################################################
 # Private helper functions
-
-
-def find_end_of_inset(lines, i):
-    r"Finds the matching \end_inset"
-    return find_end_of(lines, i, "\\begin_inset", "\\end_inset")
 
 
 def del_token(lines, token, start, end):

@@ -19,7 +19,8 @@
 
 import re
 
-from parser_tools import find_end_of, find_token, find_tokens, get_value
+from lyx2lyx_tools import len2value
+from parser_tools import find_end_of, find_end_of_inset, find_token, find_tokens, get_value
 from unicode_symbols import unicode_reps
 
 ####################################################################
@@ -39,11 +40,6 @@ def get_value_string(lines, token, start, end=0, trim=False, default=""):
     if trim:
         return val[1:-1]
     return val
-
-
-def find_end_of_inset(lines, i):
-    "Find end of inset, where lines[i] is included."
-    return find_end_of(lines, i, "\\begin_inset", "\\end_inset")
 
 
 # WARNING!
@@ -116,15 +112,6 @@ def convert_len(len):
             break
 
     return len
-
-
-# Return the value of len without the unit in numerical form.
-def len2value(len):
-    result = re.search("([+-]?[0-9.]+)", len)
-    if result:
-        return float(result.group(1))
-    # No number means 1.0
-    return 1.0
 
 
 # Unfortunately, this doesn't really work, since Standard isn't always default.

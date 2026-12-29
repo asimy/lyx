@@ -23,11 +23,13 @@ import os.path
 import re
 from os import F_OK, access
 
+from lyx2lyx_tools import len2value
 from lyx_0_12 import update_latexaccents
 from parser_tools import (
     check_token,
-    find_beginning_of,
+    find_beginning_of_inset,
     find_end_of,
+    find_end_of_inset,
     find_re,
     find_token,
     find_token_exact,
@@ -67,11 +69,6 @@ def get_paragraph(lines, i, format):
     return -1
 
 
-def find_beginning_of_inset(lines, i):
-    "Find beginning of inset, where lines[i] is included."
-    return find_beginning_of(lines, i, "\\begin_inset", "\\end_inset")
-
-
 def get_next_paragraph(lines, i, format):
     "Finds the paragraph after the paragraph that contains line i."
 
@@ -93,11 +90,6 @@ def get_next_paragraph(lines, i, format):
             return i
         i = find_end_of_inset(lines, i)
     return -1
-
-
-def find_end_of_inset(lines, i):
-    r"Finds the matching \end_inset"
-    return find_end_of(lines, i, "\\begin_inset", "\\end_inset")
 
 
 def del_token(lines, token, start, end):
@@ -1760,15 +1752,6 @@ def convert_ertlen(body, i, len, special, format, default_layout):
     Return the (maybe incremented) line index i
     Convert backslashes and insert the converted length into body."""
     return convert_ertbackslash(body, i, convert_len(len, special), format, default_layout)
-
-
-def len2value(len):
-    "Return the value of len without the unit in numerical form."
-    result = re.search("([+-]?[0-9.]+)", len)
-    if result:
-        return float(result.group(1))
-    # No number means 1.0
-    return 1.0
 
 
 def insert_ert(body, i, status, text, format, default_layout):
