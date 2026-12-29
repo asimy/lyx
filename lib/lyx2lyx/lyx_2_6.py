@@ -497,14 +497,14 @@ def revert_mathref(document):
             if len(arguments) > 1 and package == "zref":
                 if cmd == "ref" or cmd == "pageref":
                     need_zref_clever = True
+                    realopt = opt[1:-1].split(",")
+                    if cmd == "pageref":
+                        realopt += ["noname", "page"]
+                    elif "caps" in features:
+                        realopt.append("noname")
                     cmd = "zcref"
                     if use_nolink:
                         cmd += "*"
-                    realopt = opt[1:-1].split(",")
-                    if "caps" in features:
-                        realopt.append("noname")
-                        if cmd == "pageref":
-                            realopt.append("page")
                     realopt = list(filter(None, realopt))
                     if len(realopt) > 0:
                         cmd += "[" + ",".join(realopt) + "]"
