@@ -145,6 +145,9 @@ What's new
 
 - Keep the code that follows a font package in the same preamble line.
 
+- Read the scale of font packages in the preamble correctly. A scale given by
+  a macro does not stop the update any more.
+
 - Do not write empty font options, which prevented saving the document for LyX
   2.3 and older.
 
