@@ -2569,12 +2569,12 @@ def convert_lineno(document):
     "Replace user-preamble code with native lineno support."
     use_lineno = 0
     options = ""
-    i = find_token(document.preamble, "\\linenumbers", 1)
+    i = find_re(document.preamble, re.compile(r"\\linenumbers\s*$"), 1)
     if i > 0:
-        usepkg = re.match(r"\\usepackage(.*){lineno}", document.preamble[i - 1])
+        usepkg = re.match(r"\\usepackage(\[[^]]*\])?{lineno}\s*$", document.preamble[i - 1])
         if usepkg:
             use_lineno = 1
-            options = usepkg.group(1).strip("[]")
+            options = (usepkg.group(1) or "").strip("[]")
             del document.preamble[i - 1 : i + 1]
             if i > 1:
                 del_token(document.preamble, "% Added by lyx2lyx", i - 2, i - 1)
