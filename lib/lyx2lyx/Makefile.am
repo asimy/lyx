@@ -11,7 +11,6 @@ dist_lyx2lyx_PYTHON = \
 	lyx2lyx \
 	lyx2lyx_version.py \
 	lyx2lyx_lang.py \
-	generate_encoding_info.py \
 	parser_tools.py \
 	lyx2lyx_tools.py \
 	unicode_symbols.py \
