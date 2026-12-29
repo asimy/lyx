@@ -383,6 +383,11 @@ def convert_fonts(document, fm, osfoption="osf"):
             fn = fm.getfontname(pkg, options)
         if fn is None:
             continue
+        try:
+            scale = round(float(oscale) * 100)
+        except ValueError:
+            # The scale is a macro, so leave the package in the preamble
+            continue
         if rest and not rest.startswith("%"):
             # Keep the other commands of this line
             document.preamble[i] = rest
@@ -416,10 +421,7 @@ def convert_fonts(document, fm, osfoption="osf"):
             if j != -1:
                 val = get_value(document.header, fontscale, j)
                 vals = val.split()
-                scale = "100"
-                if oscale is not None:
-                    scale = "%03d" % int(float(oscale) * 100)
-                document.header[j] = fontscale + " " + scale + " " + vals[1]
+                document.header[j] = f"{fontscale} {scale:03d} {vals[1]}"
         ft = "\\font_" + fontinfo.fonttype
         j = find_token(document.header, ft, 0)
         if j != -1:
