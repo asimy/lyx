@@ -4009,7 +4009,7 @@ def convert_pagesizes(document):
     i = find_token(document.header, "\\use_geometry false", 0)
     if i != -1:
         # Maintain use of geometry
-        document.header[1] = "\\use_geometry true"
+        document.header[i] = "\\use_geometry true"
 
 
 def revert_komafontsizes(document):
