@@ -6138,6 +6138,9 @@ def convert_cov_options(document):
                 i += 1
                 continue
             k = find_token(document.body, "\\begin_inset Argument item:1", i, j)
+            # Skip the arguments of paragraphs inside an inset of the example
+            while k != -1 and get_containing_layout(document.body, k)[1] != i:
+                k = find_token(document.body, "\\begin_inset Argument item:1", k + 1, j)
             if k != -1:
                 document.body[k] = "\\begin_inset Argument item:2"
             i += 1
