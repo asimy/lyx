@@ -1296,10 +1296,12 @@ pos_type GuiInputMethod::initializePositions(Cursor * cur)
 			// the second conditions below are to guarantee they are not the
 			// continued lines of the virtual_boundary case
 			real_boundary = d->buffer_view_->cursor().boundary()
-					&& !d->rows_[cur_row_idx - 1].back().isPreedit()
+					&& (d->rows_[cur_row_idx - 1].empty()
+					    || !d->rows_[cur_row_idx - 1].back().isPreedit())
 					&& !has_room_to_insert;
 			virtual_boundary = d->buffer_view_->cursor().boundary()
-					&& !d->rows_[cur_row_idx - 1].back().isPreedit()
+					&& (d->rows_[cur_row_idx - 1].empty()
+					    || !d->rows_[cur_row_idx - 1].back().isPreedit())
 					&& has_room_to_insert;
 		} else {
 			real_boundary = d->buffer_view_->cursor().boundary()
@@ -1505,10 +1507,11 @@ GuiInputMethod::PreeditElement GuiInputMethod::getCaretInfo()
 
 	// the second row exists and begins with the preedit
 	if (d->cur_row_idx_ + 1 < (pos_type)d->rows_size_ &&
+	        !d->rows_[d->cur_row_idx_ + 1].empty() &&
 	        d->rows_[d->cur_row_idx_ + 1].begin()->isPreedit()) {
 
 		for (pos_type i = d->cur_row_idx_+1; i < (pos_type)d->rows_size_; i++) {
-			if (d->rows_[i].front().isPreedit()) {
+			if (!d->rows_[i].empty() && d->rows_[i].front().isPreedit()) {
 				// accumulate element lengths to get the row length except for
 				// the last row; used to judge break time
 				int row_length = 0;
