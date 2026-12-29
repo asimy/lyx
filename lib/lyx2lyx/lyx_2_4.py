@@ -396,6 +396,14 @@ def convert_fonts(document, fm, osfoption="osf"):
         if scale != 100 and fontinfo.scaletype is None:
             # LyX has no scale for roman fonts
             continue
+        # Until format 580 all the fonts share one setting
+        osf = has_osf != (fontinfo.osfdef == "true")
+        shared_osf = find_token(document.header, "\\font_osf ")
+        if shared_osf != -1 and fontinfo.osfopt is not None:
+            if osf != str2bool(get_value(document.header, "\\font_osf", shared_osf)):
+                # This would change the other fonts. The package is converted
+                # later, when each font has its own setting
+                continue
         if rest and not rest.startswith("%"):
             # Keep the other commands of this line
             document.preamble[i] = rest
@@ -406,17 +414,11 @@ def convert_fonts(document, fm, osfoption="osf"):
         else:
             fontscale = "\\font_" + fontinfo.scaletype + "_scale"
             fontinfo.scaleval = oscale
-        if (has_osf and fontinfo.osfdef == "false") or (
-            not has_osf and fontinfo.osfdef == "true"
-        ):
-            osf = find_token(document.header, "\\font_osf false")
-            osftag = "\\font_osf"
-            if osf == -1 and fontinfo.fonttype != "math":
-                # Try with newer format
-                osftag = "\\font_" + fontinfo.fonttype + "_osf"
-                osf = find_token(document.header, osftag + " false")
-            if osf != -1:
-                document.header[osf] = osftag + " true"
+        if fontinfo.osfopt is not None:
+            osftag = "\\font_" + fontinfo.fonttype + "_osf"
+            j = find_token(document.header, osftag + " ")
+            if j != -1:
+                document.header[j] = osftag + (" true" if osf else " false")
         if i > 0 and document.preamble[i - 1] == "% Added by lyx2lyx":
             del document.preamble[i - 1]
             i -= 1
