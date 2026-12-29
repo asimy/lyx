@@ -46,7 +46,6 @@ from parser_tools import (
     get_option_value,
     get_quoted_value,
     get_value,
-    is_in_inset,
 )
 
 ####################################################################
@@ -2222,8 +2221,9 @@ def convert_hebrew_parentheses(document):
         skip_insets.append("Flex Chunk")
     if "multicol" in document.get_module_list():
         skip_insets_arguments.update({"Flex Multiple Columns": ["1"]})
+    # Whether each of the open structures is a layout, the innermost one last
+    in_layout = []
     i = 0
-    inset_is_arg = False
     while i < len(document.body):
         line = document.body[i]
         if line.startswith("\\lang "):
@@ -2231,13 +2231,17 @@ def convert_hebrew_parentheses(document):
             lang = line[tokenend:].strip()
             current_languages[-1] = lang
         elif line.startswith("\\begin_layout "):
-            current_languages.append(current_languages[-1])
+            # A paragraph starts in the language of the document, also in an inset
+            current_languages.append(document.language)
             tokenend = len("\\begin_layout ")
             layout = line[tokenend:].strip()
             current_layouts.append(layout)
+            in_layout.append(True)
         elif line.startswith("\\end_layout"):
-            current_languages.pop()
-            current_layouts.pop()
+            if current_layouts:
+                current_languages.pop()
+                current_layouts.pop()
+                in_layout.pop()
         elif line.startswith("\\begin_inset Argument "):
             tokenend = len("\\begin_inset Argument ")
             Argument = line[tokenend:].strip()
@@ -2259,12 +2263,13 @@ def convert_hebrew_parentheses(document):
                     return
                 i += 1
                 continue
-            else:
-                inset_is_arg = True
+            current_insets.append("Argument " + Argument)
+            in_layout.append(False)
         elif line.startswith("\\begin_inset "):
             tokenend = len("\\begin_inset ")
             inset = line[tokenend:].strip()
             current_insets.append(inset)
+            in_layout.append(False)
             if inset in skip_insets:
                 # In these insets, parentheses must not be changed
                 i = find_end_of_inset(document.body, i)
@@ -2275,11 +2280,16 @@ def convert_hebrew_parentheses(document):
                     return
                 continue
         elif line.startswith("\\end_inset"):
-            if inset_is_arg:
-                inset_is_arg = is_in_inset(document.body, i, "\\begin_inset Argument")[0] != -1
-            else:
+            if current_insets:
                 current_insets.pop()
-        elif current_languages[-1] == "hebrew" and not line.startswith("\\"):
+                in_layout.pop()
+        elif (
+            in_layout
+            and in_layout[-1]
+            and current_languages[-1] == "hebrew"
+            and not line.startswith("\\")
+        ):
+            # The other lines are parameters of an inset or a formula
             document.body[i] = line.replace("(", "\x00").replace(")", "(").replace("\x00", ")")
         i += 1
 
