@@ -2179,16 +2179,9 @@ def convert_mathnumberingname(document):
         document.header[i] = "\\math_numbering_side left"
         return
     # check if the document uses the class option "reqno"
-    k = find_token(document.header, "\\options")
-    if "reqno" in document.header[k]:
+    if is_document_option(document, "reqno"):
         document.header[i] = "\\math_numbering_side right"
-        # delete the found option
-        document.header[k] = document.header[k].replace(",reqno", "")
-        document.header[k] = document.header[k].replace(", reqno", "")
-        document.header[k] = document.header[k].replace("reqno,", "")
-        if "reqno" in document.header[k]:
-            # then we have reqno as the only option
-            del document.header[k]
+        remove_document_option(document, "reqno")
     else:
         document.header[i] = "\\math_numbering_side default"
 
