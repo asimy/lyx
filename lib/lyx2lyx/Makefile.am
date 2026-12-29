@@ -2,7 +2,7 @@ include $(top_srcdir)/config/common.am
 
 CLEANFILES = *.pyc *.pyo
 
-EXTRA_DIST = lyx2lyx_version.py.in test_parser_tools.py CMakeLists.txt
+EXTRA_DIST = lyx2lyx_version.py.in CMakeLists.txt
 
 CHMOD = chmod
 
@@ -36,8 +36,7 @@ dist_lyx2lyx_PYTHON = \
 	lyx_2_3.py \
 	lyx_2_4.py \
 	lyx_2_5.py \
-	lyx_2_6.py \
-	test_parser_tools.py
+	lyx_2_6.py
 
 install-data-hook:
 	$(CHMOD) 755 $(DESTDIR)$(lyx2lyxdir)/lyx2lyx
@@ -45,7 +44,8 @@ install-data-hook:
 alltests: check alltests-recursive
 
 alltests-recursive:
-	@$(PYTHON) "$(srcdir)/test_parser_tools.py"; \
+	@$(PYTHON) "$(top_srcdir)/development/lyx2lyx/test_parser_tools.py" && \
+	$(PYTHON) "$(top_srcdir)/development/lyx2lyx/test_lyx2lyx_tools.py"; \
 	if test $$? -eq 0; then \
 		echo -e "=====================\nlyx2lyx tests passed.\n====================="; \
 	else \

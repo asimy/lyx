@@ -14,6 +14,8 @@ EXTRA_DIST = coding/Rules coding/Recommendations \
 	lyxserver lyx.spec.in lyx.spec \
 	LyX-Mac-binary-release.sh \
 	LyX-Mac-frameworks-template.plist \
+lyx2lyx/test_lyx2lyx_tools.py \
+lyx2lyx/test_parser_tools.py \
 tools/gen_lfuns.py \
 tools/generate_symbols_images.lyx \
 tools/generate_symbols_images.py \

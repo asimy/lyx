@@ -17,8 +17,13 @@
 
 "This modules tests the auxiliary functions for lyx2lyx."
 
+import os
+import sys
 import unittest
 
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../lib/lyx2lyx")
+)
 from lyx2lyx_tools import latex_length, put_cmd_in_ert
 
 

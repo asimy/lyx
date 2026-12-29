@@ -16,7 +16,13 @@ endif()
 
 set(_testname "lyx2lyx/parser_tools")
 add_test(NAME ${_testname}
-  COMMAND ${LYX_PYTHON_EXECUTABLE} "${TOP_SRC_DIR}/lib/lyx2lyx/test_parser_tools.py"
+  COMMAND ${LYX_PYTHON_EXECUTABLE} "${TOP_SRC_DIR}/development/lyx2lyx/test_parser_tools.py"
+  )
+settestlabel(${_testname} "lyx2lyx")
+
+set(_testname "lyx2lyx/lyx2lyx_tools")
+add_test(NAME ${_testname}
+  COMMAND ${LYX_PYTHON_EXECUTABLE} "${TOP_SRC_DIR}/development/lyx2lyx/test_lyx2lyx_tools.py"
   )
 settestlabel(${_testname} "lyx2lyx")
 

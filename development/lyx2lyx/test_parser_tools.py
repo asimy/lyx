@@ -17,8 +17,13 @@
 
 "This modules tests the functions used to help parse lines."
 
+import os
+import sys
 import unittest
 
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../lib/lyx2lyx")
+)
 from parser_tools import (
     check_token,
     del_complete_lines,

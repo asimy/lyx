@@ -463,7 +463,7 @@ def get_value(lines, token, start=0, end=0, default="", delete=False):
         return default
     # TODO: establish desired behaviour, eventually change to
     #  return lines.pop(i)[len(token):].strip() # or default
-    # see test_parser_tools.py
+    # see development/lyx2lyx/test_parser_tools.py
     l = lines[i].split(None, 1)
     if delete:
         del lines[i]
