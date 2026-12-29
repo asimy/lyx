@@ -2098,7 +2098,8 @@ def convert_hebrew_parentheses(document):
     current_languages = [document.language]
     current_layouts = []
     current_insets = []
-    # pass thru argument insets
+    # pass thru argument insets. The arguments of a pass thru layout are pass thru
+    # as well, but the text of such a layout is in the language of the document.
     skip_layouts_arguments = {}
     skip_insets_arguments = {}
     # pass thru insets
@@ -2144,7 +2145,7 @@ def convert_hebrew_parentheses(document):
                 "Examples": ["1"],
                 "Fact": ["1"],
                 "Lemma": ["1"],
-                "proof": ["1"],
+                "Proof": ["1"],
                 "Theorem": ["1"],
                 "NoteItem": ["1"],
             }
@@ -2164,7 +2165,20 @@ def convert_hebrew_parentheses(document):
             }
         )
     elif document.textclass == "europecv":
-        skip_layouts_arguments.update({"Picture": ["1"], "Item": ["1"], "MotherTongue": ["1"]})
+        skip_layouts_arguments.update(
+            {
+                "Picture": ["1"],
+                "Item": ["1"],
+                "BulletedItem": ["1"],
+                "MotherTongue": ["1"],
+                "Language": ["1"],
+                "LastLanguage": ["1"],
+            }
+        )
+    elif document.textclass == "europasscv":
+        skip_layouts_arguments.update({"Picture": ["1"]})
+    elif document.textclass == "acmart":
+        skip_layouts_arguments.update({"CCS Description": ["1"]})
     elif document.textclass in ["acmsiggraph", "acmsiggraph-0-92"]:
         skip_insets_arguments.update({"Flex CRcat": ["1", "2", "3"]})
     elif document.textclass in ["aastex", "aastex6", "aastex62"]:
@@ -2174,7 +2188,7 @@ def convert_hebrew_parentheses(document):
             }
         )
     elif document.textclass == "jss":
-        skip_insets.append("Flex Code Chunk")
+        skip_insets.extend(["Flex Code Chunk", "Flex E-mail"])
     elif document.textclass == "moderncv":
         skip_layouts_arguments.update(
             {
@@ -2188,11 +2202,20 @@ def convert_hebrew_parentheses(document):
         skip_layouts_arguments.update({"RomanList": ["1"]})
     elif document.textclass in ["jlreq-book", "jlreq-report", "jlreq-article"]:
         skip_insets.append("Flex Warichu*")
+    elif document.textclass in ["revtex4", "revtex4-1", "revtex4-2"]:
+        skip_insets.append("Flex Float Link")
+        skip_layouts_arguments.update(
+            {
+                "Affiliation (alternate)": ["1"],
+                "Author Email": ["1"],
+                "Author URL": ["1"],
+            }
+        )
     # pathru insets per module
     if "hpstatement" in document.get_module_list():
-        skip_insets.append("Flex H-P number")
+        skip_insets.extend(["Flex H-P number", "Flex H-P statement"])
     if "tcolorbox" in document.get_module_list():
-        skip_layouts_arguments.update({"New Color Box Type": ["3"]})
+        skip_layouts_arguments.update({"New Color Box Type": ["1", "2", "3", "4"]})
     if "sweave" in document.get_module_list():
         skip_insets.extend(
             [
@@ -2213,7 +2236,7 @@ def convert_hebrew_parentheses(document):
             }
         )
     if "chessboard" in document.get_module_list():
-        skip_insets.append("Flex Mainline")
+        skip_insets.extend(["Flex Mainline", "Flex Variation"])
         skip_layouts_arguments.update({"NewChessGame": ["1"]})
         skip_insets_arguments.update({"Flex ChessBoard": ["1"]})
     if "lilypond" in document.get_module_list():
@@ -2222,6 +2245,32 @@ def convert_hebrew_parentheses(document):
         skip_insets.append("Flex Chunk")
     if "multicol" in document.get_module_list():
         skip_insets_arguments.update({"Flex Multiple Columns": ["1"]})
+    if "bicaption" in document.get_module_list():
+        skip_layouts_arguments.update({"Caption setup": ["1"]})
+    if "pdfcomment" in document.get_module_list():
+        skip_layouts_arguments.update(
+            {
+                "Define Avatar": ["1"],
+                "Define PDF-Comment Style": ["1"],
+                "Define PDF-Comment List Style": ["1"],
+            }
+        )
+    if "pdfform" in document.get_module_list():
+        skip_layouts_arguments.update(
+            {
+                "Begin PDF Form": ["1"],
+                "PDF Link Setup": ["1"],
+                "Text Field Style": ["1"],
+                "Submit Button Style": ["1"],
+                "Reset Button Style": ["1"],
+                "Push Button Style": ["1"],
+                "Check Box Style": ["1"],
+                "Radio Box Style": ["1"],
+                "List Box Style": ["1"],
+                "Combo Box Style": ["1"],
+                "Popdown Box Style": ["1"],
+            }
+        )
     # Whether each of the open structures is a layout, the innermost one last
     in_layout = []
     i = 0
