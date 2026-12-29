@@ -5425,7 +5425,11 @@ def convert_vcolumns2(document):
                 r"    {\@finalstrut\@arstrutbox\end{varwidth}}",
             ],
         )
-        del_complete_lines(document.preamble, ["% Added by lyx2lyx", r"\usepackage{varwidth}"])
+        # Columns and cells that still have the type V need the package
+        if find_re(document.body, re.compile(r'<(column|cell) .*special="[^"]*V\{')) == -1:
+            del_complete_lines(
+                document.preamble, ["% Added by lyx2lyx", r"\usepackage{varwidth}"]
+            )
 
 
 frontispiece_def = [
