@@ -2133,8 +2133,8 @@ def convert_allowbreak(document):
     lines = document.body
     i = find_complete_lines(lines, allowbreak_emulation, 2)
     while i != -1:
-        lines[i - 1 : i + 4] = [lines[i - 1] + r"\SpecialChar allowbreak"]
-        i = find_complete_lines(lines, allowbreak_emulation, i + 3)
+        lines[i : i + 4] = [r"\SpecialChar allowbreak"]
+        i = find_complete_lines(lines, allowbreak_emulation, i + 1)
 
 
 def revert_allowbreak(document):
