@@ -4660,10 +4660,11 @@ def revert_changebars(document):
 
     val = get_value(document.header, "\\change_bars", i)
 
+    # Adding the module moves the other lines of the header
+    del document.header[i]
+
     if val == "true":
         document.add_module("changebars")
-
-    del document.header[i]
 
 
 def convert_postpone_fragile(document):
