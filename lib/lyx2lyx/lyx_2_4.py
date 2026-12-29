@@ -1075,6 +1075,7 @@ def revert_vcolumns(document):
                 alignment = get_option_value(document.body[m], "alignment")
                 special = get_option_value(document.body[m], "special")
                 col_info.append([width, varwidth, alignment, special, m])
+                m += 1
 
             # Now parse cells
             m = i + 1
