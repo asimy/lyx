@@ -25,7 +25,6 @@ from os import F_OK, access
 
 from lyx2lyx_old_tools import (
     add_to_preamble,
-    del_token,
     find_beginning_of_inset,
     get_layout,
     len2value,
@@ -33,6 +32,7 @@ from lyx2lyx_old_tools import (
 from lyx_0_12 import update_latexaccents
 from parser_tools import (
     check_token,
+    del_token,
     find_end_of,
     find_end_of_inset,
     find_re,
@@ -1800,7 +1800,8 @@ def convert_frameless_box(document):
                         params[key] = value
                 else:
                     params[key] = value
-                j = del_token(document.body, key, i, j)
+                if del_token(document.body, key, i, j):
+                    j -= 1
         i = i + 1
 
         # Convert to minipage or ERT?

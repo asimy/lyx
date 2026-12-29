@@ -17,14 +17,14 @@
 """
 Functions shared by the converters of LyX 1.6 and older.
 
-Do not use them in newer converters. add_to_preamble and del_token behave
-differently from the functions with the same name in lyx2lyx_tools and
-parser_tools, and get_layout reads the format of LyX 1.3 and older.
+Do not use them in newer converters. add_to_preamble behaves differently
+from the function with the same name in lyx2lyx_tools, and get_layout reads
+the format of LyX 1.3 and older.
 """
 
 import re
 
-from parser_tools import find_beginning_of, find_token, find_token_exact
+from parser_tools import find_beginning_of, find_token
 
 
 def add_to_preamble(document, text):
@@ -35,22 +35,6 @@ def add_to_preamble(document, text):
         return
 
     document.preamble.extend(text)
-
-
-def del_token(lines, token, start, end):
-    """del_token(lines, token, start, end) -> int
-
-    Find the lower line in lines where token is the first element and
-    delete that line.
-
-    Returns the number of lines remaining."""
-
-    k = find_token_exact(lines, token, start, end)
-    if k == -1:
-        return end
-    else:
-        del lines[k]
-        return end - 1
 
 
 def find_beginning_of_inset(lines, i):

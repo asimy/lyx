@@ -20,8 +20,7 @@
 
 import re
 
-from lyx2lyx_old_tools import del_token
-from parser_tools import find_end_of_inset, find_token, find_token_exact, get_value
+from parser_tools import del_token, find_end_of_inset, find_token, find_token_exact, get_value
 
 
 def change_insetgraphics(document):
@@ -37,16 +36,19 @@ def change_insetgraphics(document):
         lines[i] = "\\begin_inset Graphics"
 
         if get_value(lines, "display", i, j) == "default":
-            j = del_token(lines, "display", i, j)
+            if del_token(lines, "display", i, j):
+                j -= 1
         if get_value(lines, "rotateOrigin", i, j) == "leftBaseline":
-            j = del_token(lines, "rotateOrigin", i, j)
+            if del_token(lines, "rotateOrigin", i, j):
+                j -= 1
 
         k = find_token_exact(lines, "rotate", i, j)
         if k != -1:
             del lines[k]
             j = j - 1
         else:
-            j = del_token(lines, "rotateAngle", i, j)
+            if del_token(lines, "rotateAngle", i, j):
+                j -= 1
 
         k = find_token_exact(lines, "size_type", i, j)
         if k == -1:
@@ -56,16 +58,23 @@ def change_insetgraphics(document):
             del lines[k]
             j = j - 1
             if size_type in ["0", "original"]:
-                j = del_token(lines, "width", i, j)
-                j = del_token(lines, "height", i, j)
-                j = del_token(lines, "scale", i, j)
+                if del_token(lines, "width", i, j):
+                    j -= 1
+                if del_token(lines, "height", i, j):
+                    j -= 1
+                if del_token(lines, "scale", i, j):
+                    j -= 1
             elif size_type in ["2", "scale"]:
-                j = del_token(lines, "width", i, j)
-                j = del_token(lines, "height", i, j)
+                if del_token(lines, "width", i, j):
+                    j -= 1
+                if del_token(lines, "height", i, j):
+                    j -= 1
                 if get_value(lines, "scale", i, j) == "100":
-                    j = del_token(lines, "scale", i, j)
+                    if del_token(lines, "scale", i, j):
+                        j -= 1
             else:
-                j = del_token(lines, "scale", i, j)
+                if del_token(lines, "scale", i, j):
+                    j -= 1
 
         k = find_token_exact(lines, "lyxsize_type", i, j)
         if k == -1:
@@ -74,13 +83,16 @@ def change_insetgraphics(document):
             lyxsize_type = lines[k].split()[1]
             del lines[k]
             j = j - 1
-            j = del_token(lines, "lyxwidth", i, j)
-            j = del_token(lines, "lyxheight", i, j)
+            if del_token(lines, "lyxwidth", i, j):
+                j -= 1
+            if del_token(lines, "lyxheight", i, j):
+                j -= 1
             if (
                 lyxsize_type not in ["2", "scale"]
                 or get_value(lines, "lyxscale", i, j) == "100"
             ):
-                j = del_token(lines, "lyxscale", i, j)
+                if del_token(lines, "lyxscale", i, j):
+                    j -= 1
 
         i = i + 1
 
