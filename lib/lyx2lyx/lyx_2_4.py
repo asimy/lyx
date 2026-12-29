@@ -6768,6 +6768,20 @@ def revert_formatted_refs(document):
         del document.header[i]
 
 
+def convert_box_fcolor(document):
+    """Use the new default for the frame color of boxes"""
+    i = 0
+    while True:
+        i = find_token(document.body, "\\begin_inset Box Boxed", i + 1)
+        if i == -1:
+            break
+        # The parameters of the box are before its text
+        j = find_token(document.body, "\\begin_layout", i)
+        k = find_token(document.body, 'framecolor "black"', i, j)
+        if k != -1:
+            document.body[k] = 'framecolor "default"'
+
+
 def revert_box_fcolor(document):
     i = 0
     while True:
@@ -6883,7 +6897,7 @@ convert = [
     [617, [convert_cov_options]],
     [618, []],
     [619, []],
-    [620, []],
+    [620, [convert_box_fcolor]],
 ]
 
 
