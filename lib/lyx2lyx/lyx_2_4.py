@@ -5366,6 +5366,21 @@ def convert_vcolumns2(document):
                         if ertins and ertins[0] == "ERT":
                             del document.body[ertins[1] : ertins[2] + 1]
 
+                        # Convert \\endgraf first, since the search for newlines stops at it
+                        while multirow:
+                            endcell = find_token(document.body, "</cell>", begcell)
+                            nl = find_token(document.body, "endgraf{}", begcell, endcell)
+                            if nl == -1 or document.body[nl - 1] != "\\backslash":
+                                break
+                            ertins = get_containing_inset(document.body, nl)
+                            if not ertins or ertins[0] != "ERT":
+                                break
+                            document.body[ertins[1] : ertins[2] + 1] = [
+                                "\\end_layout",
+                                "",
+                                "\\begin_layout Plain Layout",
+                            ]
+
                         # Convert ERT newlines (as cellvarwidth detection relies on that)
                         while True:
                             endcell = find_token(document.body, "</cell>", begcell)
@@ -5392,20 +5407,6 @@ def convert_vcolumns2(document):
                                     "\\begin_inset Newline linebreak",
                                     "",
                                     "\\end_inset",
-                                ]
-
-                        # And \\endgraf
-                        if multirow == True:
-                            endcell = find_token(document.body, "</cell>", begcell)
-                            nl = find_token(document.body, "endgraf{}", begcell, endcell)
-                            if nl == -1 or document.body[nl - 1] != "\\backslash":
-                                break
-                            ertins = get_containing_inset(document.body, nl)
-                            if ertins and ertins[0] == "ERT":
-                                document.body[ertins[1] : ertins[2] + 1] = [
-                                    "\\end_layout",
-                                    "",
-                                    "\\begin_layout Plain Layout",
                                 ]
                     m += 1
                 if m == -1:
