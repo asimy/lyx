@@ -3905,6 +3905,10 @@ def convert_NotoRegulars(document):
         if roman == "NotoSerif-TLF":
             romanfont[1] = '"NotoSerifRegular"'
             document.header[i] = " ".join(romanfont)
+            # LyX 2.3 ignored the old style figures for this font
+            j = find_token(document.header, "\\font_roman_osf true", 0)
+            if j != -1:
+                document.header[j] = "\\font_roman_osf false"
 
     i = find_token(document.header, "\\font_sans", 0)
     if i == -1:
