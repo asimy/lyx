@@ -25,9 +25,10 @@ there is no old one. lyx2lyx writes the others.
 
 The first document comes from the last stable version of LyX. It must stay the
 same until the change of the format that it shows, except for new settings that
-most documents get. A feature whose format changes twice before a release can
-have a second example, for the second change. Its first document comes from a
-LyX built from the commit before that change.
+most documents get. If a second step changes it, there are two cases. The second
+change needs the first, because the format of a feature changed again before the
+release: say so in SEVERAL_STEPS. Or it does not, and the document shows two
+features: make an example for each.
 
 Without arguments the program runs the tests. To add an example, make its first
 document and let the program write the others. With --lyx LyX reads and saves
@@ -63,13 +64,20 @@ sys.path.insert(0, LYX2LYX_DIR)
 import LyX
 from compare_with_lyx import forget_origin, lyx_writes, make_userdir
 
-# The format of these features changed again before the LyX release.
+# Examples that more than one step changes, with the functions that do it. The
+# later function must need what the earlier one does: the test checks this.
 SEVERAL_STEPS = {
-    "2.3/math-numbers-left",
-    "2.3/quotes-french",
-    "2.4/fonts-ibm-plex-semibold",
-    "2.4/paper-size-memoir",
-    "2.5/cross-reference-package",
+    # LyX 2.3 first called the setting \math_number_before.
+    "2.3/math-numbers-left": ["convert_mathnumberpos", "convert_mathnumberingname"],
+    # The French quotes of LyX 2.2 are now the Swiss ones.
+    "2.3/quotes-french": ["convert_quotestyle", "convert_frenchquotes"],
+    # LyX first set the font, then also its semibold series.
+    "2.4/fonts-ibm-plex-semibold": ["convert_latexFonts", "convert_Semibolds"],
+    # A reference that refstyle does not support exists only after refstyle is set.
+    "2.5/cross-reference-package": [
+        "convert_crossref_package",
+        "convert_refstyle_unsupported",
+    ],
 }
 
 
@@ -145,10 +153,23 @@ class TestExamples(unittest.TestCase):
     def test_one_step(self):
         "An old document stays the same until the change of the format that it shows."
         for version in sorted({name.split("/")[0] for name in find_examples()}):
-            for name, steps in steps_that_change(version).items():
-                if name not in SEVERAL_STEPS:
-                    with self.subTest(name):
-                        self.assertLessEqual(len(steps), 1, f"formats {steps} change it")
+            for name, changed in changes_of_version(version).items():
+                functions = [function for _, function in changed]
+                with self.subTest(name):
+                    if name not in SEVERAL_STEPS:
+                        steps = {step for step, _ in changed}
+                        self.assertLessEqual(len(steps), 1, f"{functions} change it")
+                        continue
+                    self.assertEqual(functions, SEVERAL_STEPS[name])
+                    for i, key in enumerate(changed):
+                        if i > 0:
+                            alone = changes(name, skip=functions[:i])
+                            self.assertNotEqual(
+                                alone.get(key),
+                                changed[key],
+                                f"{key[1]} does not need {functions[:i]}: "
+                                "make an example for each",
+                            )
 
     def test_update_to_latest(self):
         "Every document can be converted to the latest format."
@@ -194,7 +215,6 @@ def update(name):
     old, new, reverted = (path(name, state) for state in ("old", "new", "reverted"))
     old_format, new_format = last_formats(name.split("/")[0])
     if os.path.exists(old):
-        old_format = get_format(old)
         convert(old, new_format, new)
     lines, _ = convert(new, old_format, reverted)
     if os.path.exists(old) and lines == read(old):
@@ -212,9 +232,10 @@ def content(document):
 
 
 @contextlib.contextmanager
-def watch(tables, changed):
+def watch(tables, changed, skip=()):
     """Call changed(step, function, before, after) for each function that
-    changes a document, while tables, such as lyx_2_6.convert, are in use."""
+    changes a document, while tables, such as lyx_2_6.convert, are in use.
+    The functions whose name is in skip are not called."""
 
     def watched(step, function):
         def call(document):
@@ -229,7 +250,7 @@ def watch(tables, changed):
     saved = [(functions, functions[:]) for table in tables for _, functions in table]
     for table in tables:
         for step, functions in table:
-            functions[:] = [watched(step, function) for function in functions]
+            functions[:] = [watched(step, f) for f in functions if f.__name__ not in skip]
     try:
         yield
     finally:
@@ -257,28 +278,41 @@ def missing(version):
     return list(unused)
 
 
-def steps_that_change(version):
-    """Return the steps of a version that change each old document.
+def changes(name, skip=()):
+    """Return what each function changes in the old document of an example.
+
+    The keys are the step and the name of the function. The functions in skip
+    are not used.
+    """
+    found = {}
+
+    def changed(step, function, before, after):
+        lines = [(Counter(b), Counter(a)) for b, a in zip(before, after)]
+        found[step, function.__name__] = repr(
+            [(sorted(b - a), sorted(a - b)) for b, a in lines]
+        )
+
+    table = converter(name.split("/")[0]).convert
+    with watch([table], changed, skip):
+        convert(path(name, "old"), get_format(path(name, "new")))
+    return found
+
+
+def changes_of_version(version):
+    """Return the changes in each old document of a version.
 
     A step that adds a new setting to the header does this in every document,
     so a change that most of the documents have in common does not count.
     """
-    changes = {}
-    for name in find_examples():
-        if name.startswith(version + "/") and os.path.exists(path(name, "old")):
-            found = changes[name] = set()
-
-            def changed(step, function, before, after, found=found):
-                lines = zip(map(Counter, before), map(Counter, after))
-                change = [(sorted(b - a), sorted(a - b)) for b, a in lines]
-                found.add((step, repr(change)))
-
-            with watch([converter(version).convert], changed):
-                convert(path(name, "old"), get_format(path(name, "new")))
-    count = Counter(change for found in changes.values() for change in found)
+    found = {
+        name: changes(name)
+        for name in find_examples()
+        if name.startswith(version + "/") and os.path.exists(path(name, "old"))
+    }
+    count = Counter(change for changed in found.values() for change in changed.items())
     return {
-        name: sorted({c[0] for c in found if count[c] <= len(changes) / 2})
-        for name, found in changes.items()
+        name: {key: c for key, c in changed.items() if count[key, c] <= len(found) / 2}
+        for name, changed in found.items()
     }
 
 
