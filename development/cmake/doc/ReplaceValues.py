@@ -9,9 +9,9 @@
 #
 # Syntax: ReplaceValues.py [<var1>=<Subst1> [<var2>=<Subst> ...]] <Inputfile> [<Inputfile> ...]
 
-import sys
-import re
 import codecs
+import re
+import sys
 
 Subst = {}  # map of desired substitutions
 prog = re.compile("")
