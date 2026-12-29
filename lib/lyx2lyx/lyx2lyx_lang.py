@@ -51,6 +51,7 @@ lang = {
     "kazakh": ["kazakh", "Kazakh", "false", "pt154", "kk_KZ", ""],
     "latvian": ["latvian", "Latvian", "false", "iso8859-13", "lv_LV", ""],
     "lithuanian": ["lithuanian", "Lithuanian", "false", "iso8859-13", "lt_LT", ""],
+    "lsorbian": ["lsorbian", "Lsorbian", "false", "iso8859-2", "", ""],  # up to LyX 1.3
     "magyar": ["magyar", "Magyar", "false", "iso8859-2", "hu_HU", ""],
     "naustrian": [
         "naustrian",
@@ -84,5 +85,6 @@ lang = {
     "thai": ["thai", "Thai", "false", "tis620-0", "th_TH", "\\usepackage{thswitch}"],
     "turkish": ["turkish", "Turkish", "false", "iso8859-9", "tr_TR", ""],
     "ukrainian": ["ukrainian", "Ukrainian", "false", "koi8-u", "uk_UA", ""],
+    "usorbian": ["usorbian", "Usorbian", "false", "iso8859-2", "", ""],  # up to LyX 1.3
     "welsh": ["welsh", "Welsh", "false", "iso8859-1", "cy_GB", ""],
 }
