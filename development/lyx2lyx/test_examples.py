@@ -1,0 +1,240 @@
+#! /usr/bin/python3
+
+# file test_examples.py
+# This file is part of LyX, the document processor.
+# Licence details can be found in the file COPYING.
+#
+# Full author contact details are available in file CREDITS
+
+"""Test the conversions and reversions of lyx2lyx with minimal documents.
+
+The directory examples has a directory for each LyX version, with small
+documents that show one change of the file format each:
+
+    NAME.old.lyx       the document before the change
+    NAME.new.lyx       the same document after the change
+    NAME.reverted.lyx  what remains when NAME.new.lyx is converted back
+
+The old document must convert to the new one. The new document must revert to
+the reverted one or, if that file does not exist, to the old one. Something
+that is new in LyX has no old document. The formats are read from the files.
+
+LyX itself wrote the first document of each example: the last LyX before the
+change wrote the old one, or the LyX with the feature wrote the new one if
+there is no old one. lyx2lyx writes the others.
+
+Without arguments the program runs the tests. To add an example, make its first
+document and let the program write the others. With --lyx LyX reads and saves
+the first document before that, so you can also write it by hand:
+
+    test_examples.py --update 2.6/NAME --lyx BUILD25/bin/lyx2.5 --sysdir LYX25/lib
+
+Check all the documents before you commit them. If you do this with an example
+that exists, git shows what LyX or lyx2lyx now write in another way. To let LyX
+read and save the new documents too, use compare_with_lyx.py.
+
+The program can also list the functions that no example exercises:
+
+    test_examples.py --missing 2.6
+"""
+
+import argparse
+import contextlib
+import glob
+import io
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LYX2LYX_DIR = os.path.join(HERE, "..", "..", "lib", "lyx2lyx")
+EXAMPLES = os.path.join(HERE, "examples")
+
+sys.path.insert(0, LYX2LYX_DIR)
+import LyX
+from compare_with_lyx import forget_origin, lyx_writes, make_userdir
+
+
+def find_examples(name="*"):
+    "Return the examples, as VERSION/NAME, whose name matches a pattern."
+    files = glob.glob(os.path.join(EXAMPLES, "*", "*.lyx"))
+    names = {os.path.relpath(f, EXAMPLES).rsplit(".", 2)[0].replace(os.sep, "/") for f in files}
+    if name != "*":
+        names &= {name}
+    return sorted(names)
+
+
+def path(name, state):
+    return os.path.join(EXAMPLES, *name.split("/")) + f".{state}.lyx"
+
+
+def read(filename):
+    "Return the lines of a document, without the first: it names the LyX version."
+    with open(filename, encoding="utf8") as f:
+        return f.read().splitlines()[1:]
+
+
+def get_format(filename):
+    for line in read(filename):
+        if line.startswith(r"\lyxformat "):
+            return int(line.split()[1])
+    raise ValueError(f"{filename} has no format")
+
+
+def convert(filename, end_format, output=None):
+    """Convert a document to end_format and return its lines and the messages."""
+    # lyx2lyx looks for the file unicodesymbols relative to its own path
+    argv, sys.argv = sys.argv, [os.path.join(LYX2LYX_DIR, "lyx2lyx")]
+    messages = io.StringIO()
+    with tempfile.TemporaryDirectory() as tmpdir, contextlib.redirect_stderr(messages):
+        output = output or os.path.join(tmpdir, "output.lyx")
+        try:
+            document = LyX.File(
+                end_format=str(end_format),
+                input=filename,
+                output=output,
+                systemlyxdir=os.path.join(LYX2LYX_DIR, ".."),
+            )
+            document.convert()
+            document.write()
+            document.input.close()
+            document.output.close()
+        finally:
+            sys.argv = argv
+        return read(output), messages.getvalue()
+
+
+class TestExamples(unittest.TestCase):
+    maxDiff = None
+
+    def check(self, source, expected):
+        lines, messages = convert(source, get_format(expected))
+        self.assertEqual(read(expected), lines)
+        self.assertNotIn("Malformed", messages)
+
+    def test_convert(self):
+        for name in find_examples():
+            if os.path.exists(path(name, "old")):
+                with self.subTest(name):
+                    self.check(path(name, "old"), path(name, "new"))
+
+    def test_revert(self):
+        for name in find_examples():
+            with self.subTest(name):
+                state = "reverted" if os.path.exists(path(name, "reverted")) else "old"
+                self.check(path(name, "new"), path(name, state))
+
+    def test_update_to_latest(self):
+        "Every document can be converted to the latest format."
+        for name in find_examples():
+            for state in ("old", "new", "reverted"):
+                if os.path.exists(path(name, state)):
+                    with self.subTest(name, state=state):
+                        _, messages = convert(path(name, state), LyX.get_end_format())
+                        self.assertNotIn("Malformed", messages)
+
+
+def let_lyx_save(name, lyx, sysdir):
+    "Let LyX read and save the first document of an example."
+    old, new = path(name, "old"), path(name, "new")
+    first = old if os.path.exists(old) else new
+    with tempfile.TemporaryDirectory() as tmpdir:
+        document, saved = (
+            os.path.join(tmpdir, "document.lyx"),
+            os.path.join(tmpdir, "saved.lyx"),
+        )
+        shutil.copy(first, document)
+        forget_origin(document)
+        userdir = os.path.join(tmpdir, "userdir")
+        make_userdir(sysdir, userdir)
+        status, output = lyx_writes(lyx, sysdir, userdir, document, saved, timeout=120)
+        if status != 0:
+            sys.exit(f"LyX cannot save {first}:\n{output}")
+        if get_format(saved) != get_format(first):
+            sys.exit(f"{first} does not have the format of this LyX")
+        forget_origin(saved)
+        shutil.copy(saved, first)
+
+
+def last_formats(version):
+    "Return the last format of the previous version and of this version."
+    formats = [rel[1][-1] for rel in LyX.format_relation]
+    i = next(i for i, rel in enumerate(LyX.format_relation) if version == rel[2][0])
+    return formats[i - 1], formats[i]
+
+
+def update(name):
+    "Write the documents of an example that lyx2lyx can create."
+    old, new, reverted = (path(name, state) for state in ("old", "new", "reverted"))
+    old_format, new_format = last_formats(name.split("/")[0])
+    if os.path.exists(old):
+        convert(old, new_format, new)
+    lines, _ = convert(new, old_format, reverted)
+    if os.path.exists(old) and lines == read(old):
+        os.remove(reverted)
+
+
+def missing(version):
+    "Return the functions of a version that change no example."
+    module = __import__("lyx_" + version.replace(".", "_"))
+    unused = {}
+
+    def watch(function):
+        def watched(document):
+            before = [
+                document.textclass,
+                *map(list, (document.header, document.preamble, document.body)),
+            ]
+            function(document)
+            if before != [
+                document.textclass,
+                document.header,
+                document.preamble,
+                document.body,
+            ]:
+                unused.pop(function.__name__, None)
+
+        return watched
+
+    for table in (module.convert, module.revert):
+        for _, functions in table:
+            unused.update((function.__name__, None) for function in functions)
+            functions[:] = [watch(function) for function in functions]
+    for name in find_examples():
+        if name.startswith(version + "/"):
+            if os.path.exists(path(name, "old")):
+                convert(path(name, "old"), get_format(path(name, "new")))
+            state = "reverted" if os.path.exists(path(name, "reverted")) else "old"
+            convert(path(name, "new"), get_format(path(name, state)))
+    return list(unused)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--update", metavar="VERSION/NAME", nargs="+", help="write the results")
+    group.add_argument("--missing", metavar="VERSION", help="list functions without example")
+    parser.add_argument("--lyx", help="the LyX that saves the first document, with --update")
+    parser.add_argument("--sysdir", help="the lib directory of this LyX")
+    args = parser.parse_args()
+    if bool(args.lyx) != bool(args.sysdir) or args.lyx and not args.update:
+        parser.error("--lyx and --sysdir need each other and --update")
+    if args.update:
+        for name in args.update:
+            if not find_examples(name):
+                parser.error(f"there is no example {name}")
+            if args.lyx:
+                let_lyx_save(name, os.path.abspath(args.lyx), os.path.abspath(args.sysdir))
+            update(name)
+    elif args.missing:
+        print("\n".join(missing(args.missing)))
+    else:
+        unittest.main(argv=sys.argv[:1])
+
+
+if __name__ == "__main__":
+    main()
