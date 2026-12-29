@@ -1,0 +1,195 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\begin_modules
+linguistics
+\end_modules
+\maintain_unincluded_children no
+\begin_local_layout
+### Inserted by lyx2lyx (deprecated ling glosses) ###
+InsetLayout Flex:Tri-Glosse
+  LyXType               custom
+  LabelString           "Tri-Gloss (old version)"
+  MenuString            "Tri-Gloss (old version)"
+  LatexType             environment
+  LatexName             lingglosss
+  Decoration            minimalistic
+  LabelFont
+    Size                Small
+  EndFont
+  MultiPar              true
+  CustomPars            false
+  ForcePlain            true
+  ParbreakIsNewline     true
+  FreeSpacing           true
+  InToc                 true
+  Requires              covington
+  Preamble
+          \def\glosstr{}
+          \@ifundefined{lingglosss}{%
+          \newenvironment{lingglosss}[2][]{
+              \def\glosstr{\glt #1}%
+              \glll #2}
+          {\glosstr\glend}}{}
+  EndPreamble
+  ResetsFont            true
+  Argument 1
+          Decoration    conglomerate
+          LabelString   "Translation"
+          MenuString    "Glosse Translation|s"
+          Tooltip       "Add a translation for the glosse"
+  EndArgument
+End
+### Inserted by lyx2lyx (deprecated ling glosses) ###
+InsetLayout Flex:Glosse
+  LyXType               custom
+  LabelString           "Gloss (old version)"
+  MenuString            "Gloss (old version)"
+  LatexType             environment
+  LatexName             linggloss
+  Decoration            minimalistic
+  LabelFont
+    Size                Small
+  EndFont
+  MultiPar              true
+  CustomPars            false
+  ForcePlain            true
+  ParbreakIsNewline     true
+  FreeSpacing           true
+  Requires              covington
+  Preamble
+          \def\glosstr{}
+          \@ifundefined{linggloss}{%
+          \newenvironment{linggloss}[2][]{
+             \def\glosstr{\glt #1}%
+             \gll #2}
+          {\glosstr\glend}}{}
+  EndPreamble
+  InToc                 true
+  ResetsFont            true
+  Argument 1
+          Decoration    conglomerate
+          LabelString   "Translation"
+          MenuString    "Glosse Translation|s"
+          Tooltip       "Add a translation for the glosse"
+  EndArgument
+End
+\end_local_layout
+\language english
+\language_package default
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_roman_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\change_bars false
+\postpone_fragile_content false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\begin_inset Flex Glosse
+status collapsed
+
+\begin_layout Plain Layout
+Das ist ein Satz
+\begin_inset Newline newline
+\end_inset
+
+This is a sentence
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Flex Tri-Glosse
+status collapsed
+
+\begin_layout Plain Layout
+Das ist ein Satz
+\begin_inset Newline newline
+\end_inset
+
+this is a sentence
+\begin_inset Newline newline
+\end_inset
+
+This is a sentence
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document
