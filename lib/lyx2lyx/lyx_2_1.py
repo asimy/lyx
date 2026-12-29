@@ -1361,6 +1361,10 @@ def convert_use_amssymb(document):
     except Exception:
         document.warning("Invalid \\use_package amsmath: " + value + ". Assuming auto.")
         useamsmath = 1
+    if useamsmath == 0:
+        # LyX 2.0 and older loaded amssymb for the symbols that need it even if
+        # the AMS packages were switched off.
+        useamsmath = 1
     j = find_token(document.preamble, "\\usepackage{amssymb}", 0)
     if j == -1:
         document.header.insert(i + 1, "\\use_package amssymb %d" % useamsmath)
