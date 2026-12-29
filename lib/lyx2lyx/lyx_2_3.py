@@ -66,7 +66,7 @@ from parser_tools import (
 def convert_microtype(document):
     "Add microtype settings."
     i = find_token(document.header, "\\font_tt_scale")
-    j = find_token(document.preamble, "\\usepackage{microtype}")
+    j = find_re(document.preamble, re.compile(r"\\usepackage{microtype}\s*$"))
     if j == -1:
         document.header.insert(i + 1, "\\use_microtype false")
     else:
