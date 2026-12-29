@@ -6119,7 +6119,7 @@ def convert_empty_macro(document):
         if cmd[-3:] != "}{}" and cmd[-3:] != "]{}":
             i += 1
             continue
-        newstr = cmd[:-2] + "{\\{\\}}"
+        newstr = cmd[:-2] + "{{}}"
         document.body[i + 1] = newstr
         i += 1
 
