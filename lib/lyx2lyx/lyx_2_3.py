@@ -19,12 +19,14 @@
 
 import re
 
+from LyX import get_language_encoding
 from lyx2lyx_tools import (
     add_to_preamble,
     insert_document_option,
     insert_to_preamble,
     is_document_option,
     latex_length,
+    licr_table,
     put_cmd_in_ert,
     remove_document_option,
     revert_font_attrs,
@@ -1419,9 +1421,35 @@ def revert_qualicites(document):
 command_insets = ["bibitem", "citation", "href", "index_print", "nomenclature"]
 
 
+def latexify_uncodable(document, value):
+    """Replace the characters that the encoding of the document does not have
+    by LaTeX commands, in the value of an inset parameter"""
+
+    if get_bool_value(document.header, "\\use_non_tex_fonts"):
+        return value
+    encoding = get_value(document.header, "\\inputencoding")
+    if encoding in ("auto", "default"):
+        encoding = get_language_encoding(document.language, "utf8")
+    result = ""
+    for char in value:
+        try:
+            char.encode(encoding)
+        except UnicodeEncodeError:
+            # Backslashes and quotes are escaped in the parameters
+            command = licr_table.get(ord(char), char)
+            char = command.replace("\\", r"\\").replace('"', r"\"")
+        except LookupError:
+            # Python does not know the encoding
+            return value
+        result += char
+    return result
+
+
 def convert_literalparam(document):
     "Add param literal"
 
+    # LyX 2.2 wrote LaTeX commands for the uncodable characters of these
+    latexified = {"bibitem": ["label"], "nomenclature": ["symbol", "description"]}
     pos = len("\\begin_inset CommandInset ")
     i = 0
     while True:
@@ -1439,6 +1467,10 @@ def convert_literalparam(document):
             )
             i += 1
             continue
+        for param in latexified.get(inset, []):
+            k = find_token(document.body, param + " ", i, j)
+            if k != -1:
+                document.body[k] = latexify_uncodable(document, document.body[k])
         while i < j and document.body[i].strip() != "":
             i += 1
         # href is already fully latexified. Here we can switch off literal.
