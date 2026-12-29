@@ -312,20 +312,10 @@ def revert_mathref(document):
     else:
         package = get_value(document.header, "\\crossref_package", i)
 
+    # \cmd[opt]{arg}[features], the last one in the line
     regexp = re.compile(
-        r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[|\{)(.*)"
-    )
-    # \cmd[opt]{arg}[opt]
-    reg_opt1 = re.compile(
-        r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[[^\]]+\])(\{[^\}]+\})(\[[^\]]+\])(.*)"
-    )
-    # \cmd[opt]{arg}
-    reg_opt2 = re.compile(
-        r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\[[^\]]\])(\{[^\}]+\})(.*)"
-    )
-    # \cmd{arg}[opt]
-    reg_opt3 = re.compile(
-        r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)(\{[^\}]+\})(\[[^\]]+\])(.*)"
+        r"(.*\\)(ref|pageref|cpageref|vref|vpageref|formatted|prettyref|eqref|nameref|labelonly)"
+        r"(\[[^\]]+\])?(\{[^\}]+\})(\[[^\]]+\])?(.*)"
     )
     need_zref_clever = False
     need_zref_vario = False
@@ -342,57 +332,23 @@ def revert_mathref(document):
             document.warning("Can't find end of inset at line %d of body!" % i)
             i += 1
             continue
-        k = find_re(document.body, regexp, i, j)
-        if k == -1:
-            i = j
-            continue
-
-        pretext = ""
-        posttext = ""
-        cmd = ""
-        opt = ""
-        arg = ""
-        features = []
-        l = i
-        while True:
-            m = reg_opt1.match(document.body[k])
-            if m:
-                pretext = m.group(1)
-                cmd = m.group(2)
-                opt = m.group(3)
-                arg = m.group(4)
-                features = m.group(5)[1:-1].split(",")
-                posttext = m.group(6)
-            else:
-                m = reg_opt2.match(document.body[k])
-                if m:
-                    pretext = m.group(1)
-                    cmd = m.group(2)
-                    opt = m.group(3)
-                    arg = m.group(4)
-                    posttext = m.group(5)
-                else:
-                    m = reg_opt3.match(document.body[k])
-                    if m:
-                        pretext = m.group(1)
-                        cmd = m.group(2)
-                        arg = m.group(3)
-                        features = m.group(4)[1:-1].split(",")
-                        posttext = m.group(5)
-                    else:
-                        l += 1
-                        k = find_re(document.body, regexp, l, j)
-                        if k == -1 or l == j:
-                            i = j
-                            break
-                        m = regexp.match(document.body[k])
-                        if m:
-                            pretext = m.group(1)
-                            cmd = m.group(2)
-                            arg = m.group(3)
-                            posttext = m.group(4)
-
+        # Read each line from right to left, so that the new code is not read again
+        k = i
+        end = len(document.body[k])
+        while k < j:
+            m = regexp.match(document.body[k][:end])
+            if not m:
+                k += 1
+                end = len(document.body[k])
+                continue
+            pretext, cmd, opt, arg, features, posttext = m.groups(default="")
+            posttext += document.body[k][end:]
+            end = len(pretext)
             arguments = arg[1:-1].split(",")
+            if len(arguments) == 1 and not opt and not features:
+                # LyX 2.5 has this too
+                continue
+            features = features[1:-1].split(",")
 
             use_nolink = (
                 "nolink" in features
