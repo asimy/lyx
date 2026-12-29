@@ -27,7 +27,9 @@
 #
 
 
-import os, sys, re, subprocess
+import os
+import subprocess
+import sys
 
 
 def runCommand(cmd):

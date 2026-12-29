@@ -12,7 +12,9 @@
 # file with a name containing specific keywords (year and author by default).
 # If found, it returns the path(s), separated by \n.
 
-import os, sys, subprocess
+import os
+import subprocess
+import sys
 
 
 def message(message):

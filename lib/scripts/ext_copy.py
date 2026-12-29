@@ -22,7 +22,11 @@
 # If the -d option is given then the document directory /path/to/ will be used
 # to copy the files no subdirectory will be created/used.
 
-import getopt, os, shutil, sys
+import getopt
+import os
+import shutil
+import sys
+
 from lyxpreview_tools import error
 
 

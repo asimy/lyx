@@ -24,7 +24,8 @@
 #   the real eps file will be overwritten by a tex file named file.eps.
 #
 
-import os, sys
+import os
+import sys
 
 # We expect two args, the names of the input and output files.
 if len(sys.argv) != 3:

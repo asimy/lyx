@@ -25,7 +25,7 @@
 #
 # Please report any problems on the devel list.
 
-import sys, os
+import sys
 
 
 class secbib:

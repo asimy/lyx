@@ -75,12 +75,16 @@
 # paramter is pdflatex we have to fallback to legacy route (step 2).
 
 
-import getopt, glob, os, re, shutil, sys, tempfile
+import getopt
+import glob
+import os
+import re
+import shutil
+import sys
+import tempfile
 
 import lyxpreview_tools
-
 from legacy_lyxpreview2ppm import extract_resolution, legacy_conversion_step1
-
 from lyxpreview_tools import (
     bibtex_commands,
     check_latex_log,
@@ -301,7 +305,7 @@ def find_ps_pages(dvi_file):
         # Use page ranges, as a list of pages could exceed command line
         # maximum length (especially under Win32)
         for index in range(1, page_index + 1):
-            if (not index in ps_or_pdf_pages) and skip:
+            if (index not in ps_or_pdf_pages) and skip:
                 # We were skipping pages but current page shouldn't be skipped.
                 # Add this page to -pp, it could stay alone or become the
                 # start of a range.
@@ -325,7 +329,7 @@ def find_ps_pages(dvi_file):
         # Remove the trailing separator
         pages_parameter = pages_parameter.rstrip(",")
         # We've to manage the case in which the last page is closing a range
-        if (not index in ps_or_pdf_pages) and (not skip) and (last != index):
+        if (index not in ps_or_pdf_pages) and (not skip) and (last != index):
             pages_parameter += "-" + str(index)
 
     return (ps_pages, pdf_pages, page_index, pages_parameter)

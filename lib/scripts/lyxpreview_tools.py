@@ -14,8 +14,10 @@
 
 # Requires python 2.4 or later (subprocess module).
 
-import os, re, subprocess, sys, tempfile
-
+import os
+import re
+import subprocess
+import sys
 
 # Control the output to stdout
 debug = False
@@ -252,7 +254,7 @@ def filter_pages(source_path, destination_path, pages_to_keep):
             if match != None:
                 definecmd = match.group(1)
                 macroname = match.group(2)
-                if not macroname in macros:
+                if macroname not in macros:
                     macros.append(macroname)
                     if definecmd == b"\\renewcommandx":
                         line = line.replace(definecmd, b"\\newcommandx")

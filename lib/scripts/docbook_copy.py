@@ -16,11 +16,11 @@
 # /!\ The original file may be modified by this script!
 
 
-import subprocess
 import os
 import os.path
 import re
 import shutil
+import subprocess
 import sys
 
 

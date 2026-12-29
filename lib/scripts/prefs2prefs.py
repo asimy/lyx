@@ -16,9 +16,10 @@
 #
 # The format of the existing files was format 0, as of 2.0.alpha6.
 
-import os, re, string, sys
+import os
+import re
+import sys
 from getopt import getopt
-import io
 
 ###########################################################
 # Utility functions, borrowed from layout2layout.py

@@ -36,9 +36,9 @@ import unicodedata
 #    str2bool
 from lyx2lyx_tools import (
     add_to_preamble,
+    insert_document_option,
     latex_length,
     put_cmd_in_ert,
-    insert_document_option,
     remove_document_option,
 )
 
@@ -63,12 +63,12 @@ from parser_tools import (
     find_token,
     find_token_backwards,
     find_token_exact,
-    has_token,
     get_bool_value,
     get_containing_inset,
     get_containing_layout,
     get_quoted_value,
     get_value,
+    has_token,
 )
 
 ####################################################################
@@ -110,7 +110,7 @@ def revert_xref_defs(document, prfx, form, counter, alias):
             continue
 
         label = get_quoted_value(document.body, "reference", i, j)
-        if not ":" in label:
+        if ":" not in label:
             i += 1
             continue
 
@@ -171,7 +171,7 @@ def revert_xref_defs(document, prfx, form, counter, alias):
             + "}}",
         ]
         for al in alias:
-            if not "=" in al:
+            if "=" not in al:
                 continue
             pr_xdef += [
                 "\\AddToHook{" + al.split("=")[0] + "/begin}{%",
@@ -191,7 +191,7 @@ def revert_xref_defs(document, prfx, form, counter, alias):
             "}",
         ]
         for al in alias:
-            if not "=" in al:
+            if "=" not in al:
                 continue
             pr_xdef += [
                 "\\AddToHook{" + al.split("=")[0] + "/begin}{%",
@@ -246,7 +246,7 @@ def split_respecting_groups(s):
 def revert_ling_xrefs(document):
     """Revert xref defs of linguistics module"""
 
-    if not "linguistics" in document.get_module_list():
+    if "linguistics" not in document.get_module_list():
         return
 
     # examples
@@ -564,8 +564,8 @@ def revert_mathref(document):
                 if package == "refstyle":
                     if (
                         len(arguments) == 1
-                        and not "plural" in features
-                        and not "caps" in features
+                        and "plural" not in features
+                        and "caps" not in features
                     ):
                         document.body[k] = pretext + cmd + arg + posttext
                         continue
@@ -590,7 +590,7 @@ def revert_mathref(document):
                     continue
                 # cleveref
                 if package == "cleveref":
-                    if len(arguments) == 1 and not "caps" in features:
+                    if len(arguments) == 1 and "caps" not in features:
                         document.body[k] = pretext + cmd + arg + posttext
                         continue
                     need_cleveref = True
@@ -606,7 +606,7 @@ def revert_mathref(document):
                     continue
                 # zref
                 if package == "zref":
-                    if len(arguments) == 1 and not "caps" in features:
+                    if len(arguments) == 1 and "caps" not in features:
                         document.body[k] = pretext + cmd + arg + posttext
                         continue
                     need_zref_clever = True
@@ -2309,7 +2309,7 @@ def revert_matters(document):
 def convert_svmatters(document):
     """Convert \\frontmatter, \\mainmatter and \\backmatter style of SV class"""
 
-    if not document.textclass in ["svmono", "svmult"]:
+    if document.textclass not in ["svmono", "svmult"]:
         return
 
     for matter in ["Front Matter", "Main Matter", "Back Matter"]:

@@ -1,8 +1,8 @@
 #!/usr/bin/python3
 
-from subprocess import Popen, PIPE
-from sys import argv, stderr, exit
 import shutil
+from subprocess import PIPE, Popen
+from sys import argv, exit, stderr
 
 if len(argv) != 3:
     stderr.write("Usage: %s <src_file> <dst_file>\n" % argv[0])

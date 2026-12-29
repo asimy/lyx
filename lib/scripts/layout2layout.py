@@ -415,8 +415,10 @@ currentFormat = 120
 # layout files to the new format.
 
 
-import os, re, sys
 import argparse
+import os
+import re
+import sys
 
 
 def error(message):

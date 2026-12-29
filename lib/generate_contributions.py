@@ -21,7 +21,8 @@ $ python generate_contributions.py \
 where the arguments are the pathnames of the generated files.
 """
 
-import codecs, sys, textwrap
+import sys
+import textwrap
 
 
 def xml_escape(s):

@@ -13,9 +13,12 @@
 # a gzip compressed tar archive on *nix. This can be controlled by command
 # line options, however.
 
-import gzip, os, re, sys
-from io import BytesIO
+import gzip
+import os
+import re
 import subprocess
+import sys
+from io import BytesIO
 
 # The path to the current python executable. sys.executable may fail, so in
 # this case we revert to simply calling "python" from the path.
@@ -26,6 +29,7 @@ running_on_windows = os.name == "nt"
 if running_on_windows:
     from shutil import copyfile
     from tempfile import NamedTemporaryFile
+
     from lyxwin_getopt import getopt
 else:
     from getopt import getopt
@@ -156,7 +160,7 @@ def gather_files(curfile, incfiles, lyx2lyx):
                         file = tostr(match.group(4).strip(b'"'))
                         local_layout = os.path.join(curdir, file) + ".layout"
                         if os.path.exists(local_layout):
-                            if not abspath(local_layout) in incfiles:
+                            if abspath(local_layout) not in incfiles:
                                 incfiles.append(abspath(local_layout))
                                 f = gzopen(local_layout)
                                 l = f.readlines()
@@ -186,7 +190,7 @@ def gather_files(curfile, incfiles, lyx2lyx):
                         file = file + ext
                         file_exists = True
                         break
-            if file_exists and not abspath(file) in incfiles:
+            if file_exists and abspath(file) not in incfiles:
                 incfiles.append(abspath(file))
                 if recursive:
                     gather_files(file, incfiles, lyx2lyx)
@@ -410,8 +414,8 @@ if __name__ == "__main__":
         # become a, β may become ß, and so on. However, this is a problem only
         # if the full path of the LyX document contains an unencodable character
         # as all other paths are extracted from the document in utf-8 format.
-        from ctypes import WINFUNCTYPE, windll, POINTER, byref, c_int
-        from ctypes.wintypes import LPWSTR, LPCWSTR
+        from ctypes import POINTER, WINFUNCTYPE, byref, c_int, windll
+        from ctypes.wintypes import LPCWSTR, LPWSTR
 
         GetCommandLineW = WINFUNCTYPE(LPWSTR)(("GetCommandLineW", windll.kernel32))
         CommandLineToArgvW = WINFUNCTYPE(POINTER(LPWSTR), LPCWSTR, POINTER(c_int))(

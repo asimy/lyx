@@ -77,7 +77,12 @@
 # If possible, the script will use pdftocairo instead of gs,
 # as it's much faster and gives better results.
 
-import glob, os, re, subprocess, sys, tempfile
+import glob
+import os
+import re
+import subprocess
+import sys
+import tempfile
 
 from lyxpreview_tools import (
     check_latex_log,

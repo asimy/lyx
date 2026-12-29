@@ -14,7 +14,9 @@
 # replacement in ~/.lyx/scripts
 
 # converts an image $2 (format $1) to $4 (format $3)
-import os, re, sys
+import os
+import re
+import sys
 
 # We may need some extra options only supported by recent convert versions
 re_version = re.compile(r"^Version:.*ImageMagick\s*(\d*)\.(\d*)\.(\d*).*$")

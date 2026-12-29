@@ -12,9 +12,10 @@
 # The original csv2lyx was witten by Antonio Gulino <antonio.gulino@tin.it>
 # in Perl for LyX 1.x and modified for LyX table format 276 by the author.
 #
-import csv, unicodedata
-import os, sys
+import csv
 import optparse
+import os
+import sys
 
 
 def error(message):

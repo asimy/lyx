@@ -15,7 +15,8 @@
 # picture files that are stored as relative paths are replaced
 # with the absolute path.
 
-import os, sys
+import os
+import sys
 
 if len(sys.argv) != 3:
     print("Usage: fig_copy.py <from file> <to file>", file=sys.stderr)

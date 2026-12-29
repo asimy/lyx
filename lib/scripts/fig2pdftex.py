@@ -24,7 +24,9 @@
 #   the real pdf file will be overwritten by a tex file named file.pdf.
 #
 
-import os, sys, re
+import os
+import re
+import sys
 from tempfile import mkstemp
 
 

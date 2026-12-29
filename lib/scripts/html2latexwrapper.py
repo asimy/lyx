@@ -13,7 +13,8 @@
 # and add a \usepackage{inputenc} line if needed.
 
 
-import os, string, sys, re
+import re
+import sys
 
 from lyxpreview_tools import error, run_command
 

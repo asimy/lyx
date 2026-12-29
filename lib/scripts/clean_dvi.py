@@ -26,7 +26,10 @@ It requires dv2dt and dt2dv from the DTL dviware package
 http://www.ctan.org/tex-archive/dviware/dtl/
 """
 
-import os, re, subprocess, sys
+import os
+import re
+import subprocess
+import sys
 
 
 def usage(prog_name):

@@ -16,8 +16,8 @@ and output to to file specified by sys.argv[2]
 """
 
 import re
-import sys
 import subprocess
+import sys
 
 
 def process_file(contents):

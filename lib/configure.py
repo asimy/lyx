@@ -7,7 +7,15 @@
 # \author Bo Peng
 # Full author contact details are available in file CREDITS.
 
-import glob, logging, os, errno, re, shutil, subprocess, sys, stat
+import errno
+import glob
+import logging
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
 
 # set up logging
 logging.basicConfig(
@@ -102,7 +110,7 @@ def cmdOutput(cmd, asynchronous=False):
 def shortPath(path):
     """On Windows, return the short version of "path" if possible"""
     if os.name == "nt":
-        from ctypes import windll, create_unicode_buffer
+        from ctypes import create_unicode_buffer, windll
 
         GetShortPathName = windll.kernel32.GetShortPathNameW
         shortlen = GetShortPathName(path, 0, 0)
@@ -2103,7 +2111,7 @@ def checkOtherEntries():
 def _checkForClassExtension(x):
     """if the extension for a latex class is not
     provided, add .cls to the classname"""
-    if not "." in x:
+    if "." not in x:
         return x.strip() + ".cls"
     else:
         return x.strip()

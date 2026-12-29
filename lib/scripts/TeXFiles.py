@@ -33,7 +33,9 @@
 # relies on python and kpsewhich (no shell command is used).
 #
 
-import os, sys, re
+import os
+import re
+import sys
 
 cls_stylefile = "clsFiles.lst"
 sty_stylefile = "styFiles.lst"

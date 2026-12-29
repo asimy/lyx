@@ -16,7 +16,8 @@
 # replaced by <latex name> without extension.
 
 
-import os, string, sys
+import os
+import sys
 
 from lyxpreview_tools import error
 
