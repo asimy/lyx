@@ -24,11 +24,11 @@ import re
 from os import F_OK, access
 
 from lyx2lyx_old_tools import (
-    add_to_preamble,
     find_beginning_of_inset,
     get_layout,
     len2value,
 )
+from lyx2lyx_tools import add_to_preamble
 from lyx_0_12 import update_latexaccents
 from parser_tools import (
     check_token,

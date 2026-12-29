@@ -17,24 +17,13 @@
 """
 Functions shared by the converters of LyX 1.6 and older.
 
-Do not use them in newer converters. add_to_preamble behaves differently
-from the function with the same name in lyx2lyx_tools, and get_layout reads
-the format of LyX 1.3 and older.
+Do not use them in newer converters. get_layout reads the format of
+LyX 1.3 and older.
 """
 
 import re
 
-from parser_tools import find_beginning_of, find_token
-
-
-def add_to_preamble(document, text):
-    """Add text to the preamble if it is not already there.
-    Only the first line is checked!"""
-
-    if find_token(document.preamble, text[0], 0) != -1:
-        return
-
-    document.preamble.extend(text)
+from parser_tools import find_beginning_of
 
 
 def find_beginning_of_inset(lines, i):

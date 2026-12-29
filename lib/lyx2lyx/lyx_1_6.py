@@ -19,7 +19,8 @@
 
 import re
 
-from lyx2lyx_old_tools import add_to_preamble, len2value
+from lyx2lyx_old_tools import len2value
+from lyx2lyx_tools import add_to_preamble
 from parser_tools import find_end_of, find_end_of_inset, find_token, find_tokens, get_value
 from unicode_symbols import unicode_reps
 
