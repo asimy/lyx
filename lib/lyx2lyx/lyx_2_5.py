@@ -1950,7 +1950,7 @@ def revert_colorbox(document):
                 backcolor = color.split(":")[1]
 
         add_xcolor_to_preamble(
-            document, "X11:" in bothcolors, "SVG:" in bothcolors, "DVIPS:" in bothcolors
+            document, "x11:" in bothcolors, "svg:" in bothcolors, "dvips:" in bothcolors
         )
         # insert the closing brace first (keeps indices 'i' and 'einset' valid)
         document.body[einset + 1 : einset + 1] = put_cmd_in_ert("}")
