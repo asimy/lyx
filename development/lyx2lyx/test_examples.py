@@ -23,6 +23,10 @@ LyX itself wrote the first document of each example: the last LyX before the
 change wrote the old one, or the LyX with the feature wrote the new one if
 there is no old one. lyx2lyx writes the others.
 
+The first document comes from the last stable version of LyX. It must stay the
+same until the change of the format that it shows, except for new settings that
+most documents get.
+
 Without arguments the program runs the tests. To add an example, make its first
 document and let the program write the others. With --lyx LyX reads and saves
 the first document before that, so you can also write it by hand:
@@ -47,6 +51,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LYX2LYX_DIR = os.path.join(HERE, "..", "..", "lib", "lyx2lyx")
@@ -55,6 +60,15 @@ EXAMPLES = os.path.join(HERE, "examples")
 sys.path.insert(0, LYX2LYX_DIR)
 import LyX
 from compare_with_lyx import forget_origin, lyx_writes, make_userdir
+
+# The format of these features changed again before the LyX release.
+SEVERAL_STEPS = {
+    "2.3/math-numbers-left",
+    "2.3/quotes-french",
+    "2.4/fonts-ibm-plex-semibold",
+    "2.4/paper-size-memoir",
+    "2.5/cross-reference-package",
+}
 
 
 def find_examples(name="*"):
@@ -126,6 +140,14 @@ class TestExamples(unittest.TestCase):
                 state = "reverted" if os.path.exists(path(name, "reverted")) else "old"
                 self.check(path(name, "new"), path(name, state))
 
+    def test_one_step(self):
+        "An old document stays the same until the change of the format that it shows."
+        for version in sorted({name.split("/")[0] for name in find_examples()}):
+            for name, steps in steps_that_change(version).items():
+                if name not in SEVERAL_STEPS:
+                    with self.subTest(name):
+                        self.assertLessEqual(len(steps), 1, f"formats {steps} change it")
+
     def test_update_to_latest(self):
         "Every document can be converted to the latest format."
         for name in find_examples():
@@ -176,39 +198,85 @@ def update(name):
         os.remove(reverted)
 
 
+def content(document):
+    "Return a copy of the parts of a document that a conversion can change."
+    return [
+        [document.textclass],
+        list(document.header),
+        list(document.preamble),
+        list(document.body),
+    ]
+
+
+@contextlib.contextmanager
+def watch(tables, changed):
+    """Call changed(step, function, before, after) for each function that
+    changes a document, while tables, such as lyx_2_6.convert, are in use."""
+
+    def watched(step, function):
+        def call(document):
+            before = content(document)
+            function(document)
+            after = content(document)
+            if before != after:
+                changed(step, function, before, after)
+
+        return call
+
+    saved = [(functions, functions[:]) for table in tables for _, functions in table]
+    for table in tables:
+        for step, functions in table:
+            functions[:] = [watched(step, function) for function in functions]
+    try:
+        yield
+    finally:
+        for functions, originals in saved:
+            functions[:] = originals
+
+
+def converter(version):
+    "Return the module of lyx2lyx for a version, such as lyx_2_6."
+    return __import__("lyx_" + version.replace(".", "_"))
+
+
 def missing(version):
     "Return the functions of a version that change no example."
-    module = __import__("lyx_" + version.replace(".", "_"))
-    unused = {}
-
-    def watch(function):
-        def watched(document):
-            before = [
-                document.textclass,
-                *map(list, (document.header, document.preamble, document.body)),
-            ]
-            function(document)
-            if before != [
-                document.textclass,
-                document.header,
-                document.preamble,
-                document.body,
-            ]:
-                unused.pop(function.__name__, None)
-
-        return watched
-
-    for table in (module.convert, module.revert):
-        for _, functions in table:
-            unused.update((function.__name__, None) for function in functions)
-            functions[:] = [watch(function) for function in functions]
-    for name in find_examples():
-        if name.startswith(version + "/"):
-            if os.path.exists(path(name, "old")):
-                convert(path(name, "old"), get_format(path(name, "new")))
-            state = "reverted" if os.path.exists(path(name, "reverted")) else "old"
-            convert(path(name, "new"), get_format(path(name, state)))
+    module = converter(version)
+    tables = (module.convert, module.revert)
+    unused = {f.__name__: None for table in tables for _, functions in table for f in functions}
+    with watch(tables, lambda step, function, *_: unused.pop(function.__name__, None)):
+        for name in find_examples():
+            if name.startswith(version + "/"):
+                if os.path.exists(path(name, "old")):
+                    convert(path(name, "old"), get_format(path(name, "new")))
+                state = "reverted" if os.path.exists(path(name, "reverted")) else "old"
+                convert(path(name, "new"), get_format(path(name, state)))
     return list(unused)
+
+
+def steps_that_change(version):
+    """Return the steps of a version that change each old document.
+
+    A step that adds a new setting to the header does this in every document,
+    so a change that most of the documents have in common does not count.
+    """
+    changes = {}
+    for name in find_examples():
+        if name.startswith(version + "/") and os.path.exists(path(name, "old")):
+            found = changes[name] = set()
+
+            def changed(step, function, before, after, found=found):
+                lines = zip(map(Counter, before), map(Counter, after))
+                change = [(sorted(b - a), sorted(a - b)) for b, a in lines]
+                found.add((step, repr(change)))
+
+            with watch([converter(version).convert], changed):
+                convert(path(name, "old"), get_format(path(name, "new")))
+    count = Counter(change for found in changes.values() for change in found)
+    return {
+        name: sorted({c[0] for c in found if count[c] <= len(changes) / 2})
+        for name, found in changes.items()
+    }
 
 
 def main():
