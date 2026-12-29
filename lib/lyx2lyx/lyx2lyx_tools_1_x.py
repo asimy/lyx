@@ -17,8 +17,10 @@
 """
 Functions shared by the converters of LyX 1.6 and older.
 
-Do not use them in newer converters. get_layout reads the format of
-LyX 1.3 and older.
+Do not use them in newer converters.
+
+Each function says for which versions of the LyX format it works, and which
+converters use it: "LyX 1.4" stands for lyx_1_4.py.
 """
 
 import re
@@ -27,12 +29,21 @@ from parser_tools import find_beginning_of
 
 
 def find_beginning_of_inset(lines, i):
-    "Find beginning of inset, where lines[i] is included."
+    r"""Find beginning of inset, where lines[i] is included.
+
+    Works for: all versions with \begin_inset and \end_inset.
+    Used by: LyX 1.2 and 1.4."""
     return find_beginning_of(lines, i, "\\begin_inset", "\\end_inset")
 
 
 def get_layout(line, default_layout):
-    "Get layout, if empty return the default layout."
+    r"""Get layout, if empty return the default layout.
+
+    Only the first word is returned: "Right" for "\begin_layout Right Address".
+
+    Works for: all versions, with \layout (up to LyX 1.3) and \begin_layout (since
+    LyX 1.4), if the name of the layout has no spaces.
+    Used by: LyX 1.1.5, 1.2 and 1.4."""
     tokens = line.split()
     if len(tokens) > 1:
         return tokens[1]
@@ -40,7 +51,10 @@ def get_layout(line, default_layout):
 
 
 def len2value(slen):
-    "Return the value of the length slen, without its unit, as a number."
+    """Return the value of the length slen, without its unit, as a number.
+
+    Works for: all versions, it does not depend on the format.
+    Used by: LyX 1.4 and 1.6."""
     result = re.search("([+-]?[0-9.]+)", slen)
     if result:
         return float(result.group(1))
