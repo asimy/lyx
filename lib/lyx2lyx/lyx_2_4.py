@@ -607,8 +607,63 @@ def revert_AdobeFonts(document):
             add_preamble_fonts(document, fontmap)
 
 
+def join_frontmatter(document):
+    """Move the other paragraphs of the frontmatter behind the title paragraphs"""
+
+    # The title styles of elsarticle
+    titles = [
+        "Title",
+        "Title footnote",
+        "Author",
+        "Author footnote",
+        "Corresponding author",
+        "Address",
+        "Email",
+        "Abstract",
+        "Keywords",
+    ]
+    i = find_token_exact(document.body, "\\begin_layout BeginFrontmatter")
+    end = find_token_exact(document.body, "\\begin_layout EndFrontmatter", i + 1)
+    if i == -1 or end == -1:
+        return
+    start = find_end_of_layout(document.body, i) + 1
+
+    # Each part is a paragraph with the lines and nested paragraphs that follow
+    parts = []
+    i = start
+    while i < end:
+        j = i
+        if document.body[i].startswith("\\begin_layout"):
+            parts.append((get_value(document.body, "\\begin_layout", i) in titles, []))
+            j = find_end_of_layout(document.body, i)
+        elif document.body[i].startswith("\\begin_deeper"):
+            j = find_end_of(document.body, i, "\\begin_deeper", "\\end_deeper")
+        elif not parts:
+            start = i + 1
+        if j == -1 or j >= end:
+            document.warning("Malformed LyX document: Can't find end of frontmatter part.")
+            return
+        if parts:
+            parts[-1][1].extend(document.body[i : j + 1])
+        i = j + 1
+
+    is_title = [part[0] for part in parts]
+    if True not in is_title:
+        return
+    first = is_title.index(True)
+    # sort() keeps the order of the paragraphs of the same kind
+    ordered = parts[:first] + sorted(parts[first:], key=lambda part: not part[0])
+    if ordered != parts:
+        document.warning(
+            "Moved paragraphs that are not part of the title to the end of the frontmatter."
+        )
+        document.body[start:end] = [line for part in ordered for line in part[1]]
+
+
 def removeFrontMatterStyles(document):
     """Remove styles Begin/EndFrontmatter"""
+
+    join_frontmatter(document)
 
     layouts = ["BeginFrontmatter", "EndFrontmatter"]
     tokenend = len("\\begin_layout ")
@@ -627,6 +682,8 @@ def removeFrontMatterStyles(document):
         while document.body[j + 1].strip() == "":
             j += 1
         document.body[i : j + 1] = []
+        # The next paragraph is now at i
+        i -= 1
 
 
 def addFrontMatterStyles(document):
