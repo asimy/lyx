@@ -23,11 +23,16 @@ import os.path
 import re
 from os import F_OK, access
 
-from lyx2lyx_tools import len2value
+from lyx2lyx_old_tools import (
+    add_to_preamble,
+    del_token,
+    find_beginning_of_inset,
+    get_layout,
+    len2value,
+)
 from lyx_0_12 import update_latexaccents
 from parser_tools import (
     check_token,
-    find_beginning_of_inset,
     find_end_of,
     find_end_of_inset,
     find_re,
@@ -42,14 +47,6 @@ from parser_tools import (
 
 ####################################################################
 # Private helper functions
-
-
-def get_layout(line, default_layout):
-    "Get layout, if empty return the default layout."
-    tokens = line.split()
-    if len(tokens) > 1:
-        return tokens[1]
-    return default_layout
 
 
 def get_paragraph(lines, i, format):
@@ -90,22 +87,6 @@ def get_next_paragraph(lines, i, format):
             return i
         i = find_end_of_inset(lines, i)
     return -1
-
-
-def del_token(lines, token, start, end):
-    """del_token(lines, token, start, end) -> int
-
-    Find the lower line in lines where token is the first element and
-    delete that line.
-
-    Returns the number of lines remaining."""
-
-    k = find_token_exact(lines, token, start, end)
-    if k == -1:
-        return end
-    else:
-        del lines[k]
-        return end - 1
 
 
 # End of helper functions
@@ -1772,16 +1753,6 @@ def insert_ert(body, i, status, text, format, default_layout):
     body[i:i] = ["", "\\end_inset", ""]
     i = i + 3
     return i
-
-
-def add_to_preamble(document, text):
-    """Add text to the preamble if it is not already there.
-    Only the first line is checked!"""
-
-    if find_token(document.preamble, text[0], 0) != -1:
-        return
-
-    document.preamble.extend(text)
 
 
 def convert_frameless_box(document):

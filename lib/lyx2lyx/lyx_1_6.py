@@ -19,7 +19,7 @@
 
 import re
 
-from lyx2lyx_tools import len2value
+from lyx2lyx_old_tools import add_to_preamble, len2value
 from parser_tools import find_end_of, find_end_of_inset, find_token, find_tokens, get_value
 from unicode_symbols import unicode_reps
 
@@ -75,16 +75,6 @@ def put_cmd_in_ert(string):
         + "\n\\end_layout\n\\end_inset"
     )
     return string
-
-
-def add_to_preamble(document, text):
-    """Add text to the preamble if it is not already there.
-    Only the first line is checked!"""
-
-    if find_token(document.preamble, text[0], 0) != -1:
-        return
-
-    document.preamble.extend(text)
 
 
 def insert_to_preamble(index, document, text):

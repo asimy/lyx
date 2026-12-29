@@ -19,21 +19,8 @@
 
 import re
 
+from lyx2lyx_old_tools import get_layout
 from parser_tools import find_re, find_token, find_token_backwards
-
-####################################################################
-# Private helper functions
-
-
-def get_layout(line, default_layout):
-    "Get the line layout, beware of the empty layout."
-    tokens = line.split()
-    if len(tokens) > 1:
-        return tokens[1]
-    return default_layout
-
-
-####################################################################
 
 math_env = ["\\[", "\\begin{eqnarray*}", "\\begin{eqnarray}", "\\begin{equation}"]
 

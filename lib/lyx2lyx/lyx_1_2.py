@@ -20,9 +20,9 @@
 
 import re
 
+from lyx2lyx_old_tools import find_beginning_of_inset, get_layout
 from parser_tools import (
     check_token,
-    find_beginning_of_inset,
     find_end_of,
     find_end_of_inset,
     find_nonempty_line,
@@ -37,14 +37,6 @@ from parser_tools import (
 
 ####################################################################
 # Private helper functions
-
-
-def get_layout(line, default_layout):
-    "Get layout, if empty return the default layout."
-    tokens = line.split()
-    if len(tokens) > 1:
-        return tokens[1]
-    return default_layout
 
 
 def get_paragraph(lines, i, format):

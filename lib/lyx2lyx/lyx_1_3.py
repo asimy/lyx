@@ -20,30 +20,8 @@
 
 import re
 
+from lyx2lyx_old_tools import del_token
 from parser_tools import find_end_of_inset, find_token, find_token_exact, get_value
-
-####################################################################
-# Private helper functions
-
-
-def del_token(lines, token, start, end):
-    """del_token(lines, token, start, end) -> int
-
-    Find the lower line in lines where token is the first element and
-    delete that line.
-
-    Returns the number of lines remaining."""
-
-    k = find_token_exact(lines, token, start, end)
-    if k == -1:
-        return end
-    else:
-        del lines[k]
-        return end - 1
-
-
-# End of helper functions
-####################################################################
 
 
 def change_insetgraphics(document):

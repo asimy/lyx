@@ -13,6 +13,7 @@ dist_lyx2lyx_PYTHON = \
 	lyx2lyx_lang.py \
 	parser_tools.py \
 	lyx2lyx_tools.py \
+	lyx2lyx_old_tools.py \
 	unicode_symbols.py \
 	LyX.py \
 	lyx_0_06.py \
