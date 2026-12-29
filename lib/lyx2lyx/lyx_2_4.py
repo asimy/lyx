@@ -5853,15 +5853,15 @@ ack_layouts_new = {
 ack_layouts_old = {
     "aa": "Acknowledgement",
     "aapaper": "Acknowledgement",
-    "aastex": "Acknowledgement",
-    "aastex62": "Acknowledgement",
+    "aastex": "Acknowledgements",
+    "aastex62": "Acknowledgements",
     "achemso": "Acknowledgement",
-    "acmart": "Acknowledgements",
+    "acmart": "Acknowledgments",
     "AEA": "Acknowledgement",
     "apa": "Acknowledgements",
     "copernicus": "Acknowledgements",
     "egs": "Acknowledgements",  # + Acknowledgement
-    "elsart": "Acknowledegment",
+    "elsart": "Acknowledgement",
     "isprs": "Acknowledgements",
     "iucr": "Acknowledgements",
     "kluwer": "Acknowledgements",
@@ -5880,23 +5880,23 @@ def convert_acknowledgment(document):
     if document.textclass not in list(ack_layouts_old.keys()):
         return
 
-    i = 0
-    while True:
-        i = find_token(
-            document.body, "\\begin_layout " + ack_layouts_old[document.textclass], i
-        )
-        if i == -1:
-            break
-        document.body[i] = "\\begin_layout " + ack_layouts_new[document.textclass]
-    if document.textclass != "egs":
-        return
-    # egs has two styles
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_layout Acknowledgement", i)
-        if i == -1:
-            break
-        document.body[i] = "\\begin_layout Acknowledgment"
+    new = ack_layouts_new[document.textclass]
+    styles = {"Acknowledgement": new, "Acknowledgements": new}
+    if document.textclass == "egs":
+        # egs has two styles
+        styles["Acknowledgement"] = "Acknowledgment"
+    if any(mod.startswith("theorems-ams-extended") for mod in document.get_module_list()):
+        # Here this is a theorem, see convert_ack_theorems()
+        del styles["Acknowledgement"]
+
+    for old in styles:
+        i = 0
+        while True:
+            i = find_token_exact(document.body, "\\begin_layout " + old, i)
+            if i == -1:
+                break
+            document.body[i] = "\\begin_layout " + styles[old]
+            i += 1
 
 
 def revert_acknowledgment(document):
@@ -5912,6 +5912,7 @@ def revert_acknowledgment(document):
         if i == -1:
             break
         document.body[i] = "\\begin_layout " + ack_layouts_old[document.textclass]
+        i += 1
     if document.textclass != "egs":
         return
     # egs has two styles
