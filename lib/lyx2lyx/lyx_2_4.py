@@ -4542,7 +4542,7 @@ def convert_totalheight(document):
             i += 1
             continue
 
-        rx = re.compile(r"\s*special\s*(\S+)$")
+        rx = re.compile(r"\s*special\s+(\S.*)$")
         k = find_re(document.body, rx, i, j)
         special = ""
         newheight = ""
@@ -4552,8 +4552,8 @@ def convert_totalheight(document):
                 special = m.group(1)
             mspecial = special.split(",")
             for spc in mspecial:
-                if spc[:12] == "totalheight=":
-                    newheight = spc.split("=")[1]
+                if spc.strip().startswith("totalheight="):
+                    newheight = spc.split("=")[1].strip()
                     mspecial.remove(spc)
                     break
             if len(mspecial) > 0:
@@ -4573,8 +4573,9 @@ def convert_totalheight(document):
                     val = str(float(val) / 100)
                     unit = relative_heights[unit]
                 if k != -1:
+                    val += unit
                     if special != "":
-                        val = val + unit + "," + special
+                        val += "," + special
                     document.body[k] = "\tspecial " + "height=" + val
                 else:
                     document.body.insert(kk + 1, "\tspecial height=" + val + unit)
