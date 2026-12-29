@@ -16,6 +16,7 @@ EXTRA_DIST = coding/Rules coding/Recommendations \
 	LyX-Mac-frameworks-template.plist \
 lyx2lyx/compare_lyx2lyx.py \
 lyx2lyx/compare_with_lyx.py \
+lyx2lyx/examples \
 lyx2lyx/test_conversions.py \
 lyx2lyx/test_examples.py \
 lyx2lyx/test_lyx2lyx_tools.py \
