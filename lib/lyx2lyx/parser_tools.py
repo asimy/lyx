@@ -682,17 +682,22 @@ def get_containing_inset(lines, i):
     on which the inset begins, plus the starting and ending line.
     Returns False on any kind of error or if it isn't in an inset.
     """
-    j = i
-    while True:
-        stins = find_token_backwards(lines, "\\begin_inset", j)
-        if stins == -1:
-            return False
-        endins = find_end_of_inset(lines, stins)
-        if endins > i:
-            break
-        j = stins - 1
+    # Go back to the first inset that is still open at line i. The insets that
+    # end before line i are counted, so that their beginnings are skipped.
+    closed = 0
+    for stins in range(i, -1, -1):
+        line = lines[stins]
+        if line.startswith(r"\end_inset"):
+            closed += 1
+        elif line.startswith(r"\begin_inset"):
+            if closed == 0:
+                break
+            closed -= 1
+    else:
+        return False
 
-    if endins < i:
+    endins = find_end_of_inset(lines, stins)
+    if endins == -1:
         return False
 
     inset = get_value(lines, "\\begin_inset", stins)
