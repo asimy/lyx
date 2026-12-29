@@ -184,8 +184,6 @@ private:
 	int shiftFromCaretToSegmentHead();
 	/// get caret index in preedit elements
 	PreeditElement setCaretPreeditElement();
-	///
-	PreeditElement getCaretInfo();
 	/// Pick up next segment from the turnout if there is a match and return
 	/// the next segment position to be filled
 	/// If the second argument is given, it is merged before filling the segment

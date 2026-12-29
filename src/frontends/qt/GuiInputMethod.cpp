@@ -84,8 +84,6 @@ struct GuiInputMethod::Private
 	pos_type caret_pos_;
 	/// position of the caret within the preedit string
 	pos_type caret_rel_pos_;
-	/// the row index and pos of the caret
-	PreeditElement caret_row_;
 	/// caret index and pos in preedit elements
 	PreeditElement caret_elem_;
 
@@ -94,8 +92,7 @@ struct GuiInputMethod::Private
 
 	std::vector<Point> elems_coords_;
 
-	bool real_boundary_    = false;
-	bool virtual_boundary_ = false;
+	bool boundary_    = false;
 	bool initial_tf_entry_ = false;
 
 	Point init_point_;
@@ -256,8 +253,8 @@ void GuiInputMethod::inputMethodEvent(QInputMethodEvent* ev)
 	d->cur_row_idx_ = initializePositions(d->cur_);
 	// initialize virtual caret to the anchor (real cursor) position
 	d->init_point_ =
-		initializeCaretCoords(d->cur_row_idx_ + d->real_boundary_,
-				      d->real_boundary_ && !d->im_state_.composing_mode_);
+		initializeCaretCoords(d->cur_row_idx_ + d->boundary_,
+				      d->boundary_ && !d->im_state_.composing_mode_);
 	setElemsCoordinates(d->init_point_.x, d->init_point_.y);
 
 	// Push preedit texts into row elements, which can shift the anchor
@@ -1237,8 +1234,7 @@ pos_type GuiInputMethod::initializePositions(Cursor * cur)
 {
 	// the function sets the following variables:
 	//     d->cur_pos_ = the starting pos of preedits
-	//     d->real_boundary_ = if the starting point is boundary
-	//     d->virtual_boundary_ = if the preedits hit the boundary
+	//     d->boundary_ = if the starting point is boundary
 	// and returns the row index of the starting point of preedits
 
 	d->pm_ptr_ = resetParagraphMetrics(cur);
@@ -1261,17 +1257,15 @@ pos_type GuiInputMethod::initializePositions(Cursor * cur)
 	// boundary check
 	//
 	// the real cursor is on boundary
-	bool & real_boundary    = d->real_boundary_;
-	// the real cursor is followed by virtual chars on boundary
-	bool & virtual_boundary = d->virtual_boundary_;
-	// cursor is after real boundary
-	bool post_real_boundary = false;
+	bool & boundary    = d->boundary_;
+	// cursor is after boundary
+	bool post_boundary = false;
 
 	// NOTE:
 	// preedits added on boundary goes to the beginning of the next line
-	//         -> real_boundary = true   virtual_boundary = false
+	//         -> boundary = true
 	// preedits added on boundary is appended to the same line
-	//         -> real_boundary = false  virtual_boundary = true
+	//         -> boundary = false
 
 	// width of first-row preedit string in the case of virtual boundary
 	int orphan_width = 0;
@@ -1293,41 +1287,33 @@ pos_type GuiInputMethod::initializePositions(Cursor * cur)
 
 	if (!d->cur_->reverseDirectionNeeded()) {
 		if (cur_row_idx > 0) {
-			// the second conditions below are to guarantee they are not the
-			// continued lines of the virtual_boundary case
-			real_boundary = d->buffer_view_->cursor().boundary()
+			// the second condition below is to guarantee it is not the
+			// continued line of the virtual boundary case
+			boundary = d->buffer_view_->cursor().boundary()
 					&& (d->rows_[cur_row_idx - 1].empty()
 					    || !d->rows_[cur_row_idx - 1].back().isPreedit())
 					&& !has_room_to_insert;
-			virtual_boundary = d->buffer_view_->cursor().boundary()
-					&& (d->rows_[cur_row_idx - 1].empty()
-					    || !d->rows_[cur_row_idx - 1].back().isPreedit())
-					&& has_room_to_insert;
 		} else {
-			real_boundary = d->buffer_view_->cursor().boundary()
+			boundary = d->buffer_view_->cursor().boundary()
 					&& !has_room_to_insert;
-			virtual_boundary = d->buffer_view_->cursor().boundary()
-					&& has_room_to_insert;
 		}
 	}
 	// cursor is at the head of the next row after boundary
-	post_real_boundary =
+	post_boundary =
 	        cur_row_idx + 1 < (pos_type)d->rows_size_ ?
 	            d->cur_pos_ == d->rows_[cur_row_idx+1].pos() &&
 	            !has_room_to_insert : false;
 
 	// Preedit string and the caret starts from the new line when either
-	// real_boundary or post_real_boundary is true, so set the cursor row there.
-	// As far as caret position is concerned, real_boundary and
-	// post_real_boundary can be treated interchangeably, so merge them into
-	// real_boundary, i.e. d->real_boundary_.
-	real_boundary |= post_real_boundary;
+	// boundary or post_boundary is true, so set the cursor row there.
+	// As far as caret position is concerned, boundary and
+	// post_boundary can be treated interchangeably, so merge them into
+	// boundary, i.e. d->boundary_.
+	boundary |= post_boundary;
 
 	LYXERR(Debug::KEY, "========== BEGIN: initializePositions ==========");
 	LYXERR(Debug::KEY, "cur_row_idx   = " << cur_row_idx <<
-	        "\treal_boundary    = " << real_boundary);
-	LYXERR(Debug::KEY, "                " <<
-	        "\tvirtual_boundary = " << virtual_boundary);
+	        "\tboundary    = " << boundary);
 	LYXERR(Debug::KEY, "preedit_end_row_idx_ = " << d->preedit_end_row_idx_);
 	LYXERR(Debug::KEY, "max width     = " <<
 	       d->buffer_view_->textMetrics(cur->innerText()).maxWidth()
@@ -1456,89 +1442,6 @@ pos_type GuiInputMethod::getCaretPos(size_type preedit_length)
 	return d->cur_->top().pos() + preedit_length;
 }
 
-
-GuiInputMethod::PreeditElement GuiInputMethod::getCaretInfo()
-{
-	PreeditElement caret_row{};
-
-	// math text doesn't break
-	if (d->cur_->inMathed()) {
-
-		caret_row.index = d->cur_row_idx_;
-		caret_row.pos = d->cur_pos_;
-
-		return caret_row;
-	}
-
-	// row index of the preedit's second row in a paragraph (rows)
-	const pos_type second_row_idx =
-	        d->cur_row_idx_ + 1 + d->real_boundary_ - d->virtual_boundary_;
-	LASSERT(d->cur_row_idx_ < (pos_type)d->rows_size_ &&
-	        d->cur_row_idx_ >= 0, return {});
-
-	// accumulate the length of preedit elements within d->rows_[d->cur_row_idx_]
-	// the length of str is used since preedits has zero widths (pos == endpos)
-	// second_row_pos is only useful when preedit string goes over two rows
-
-	// character position of the start of the second row
-	pos_type second_row_pos;
-	// row index as is visual on screen (+1 to d->cur_row_idx_ on boundary)
-	pos_type const & visual_row_idx_ = d->cur_row_idx_ + d->real_boundary_;
-	// first row as is visual on screen
-	Row & first_row = d->rows_[visual_row_idx_];
-	Row::const_iterator begin =
-	        first_row.findElement(d->cur_pos_, false);
-	second_row_pos = d->cur_pos_;
-	for (Row::const_iterator eit = begin;
-	     eit < d->rows_[visual_row_idx_].end(); ++eit)
-		second_row_pos += eit->str.length();
-
-	// when d->real_boundary_ is true, cursor position is at the beginning of the
-	// new line, while the caret on screen stays at the end of one line above
-	// below is the starting point to calculate caret_row.pos
-	caret_row.pos = (d->real_boundary_ && !d->im_state_.composing_mode_) ?
-	            d->cur_pos_ : second_row_pos;
-	LASSERT(caret_row.pos >= 0, return {});
-
-	// if the preedit caret is on the second row or later, count the second row
-	caret_row.index = (d->caret_pos_ >= second_row_pos ?
-	            second_row_idx + d->virtual_boundary_ :
-	                       d->cur_row_idx_ + d->real_boundary_);
-
-	// the second row exists and begins with the preedit
-	if (d->cur_row_idx_ + 1 < (pos_type)d->rows_size_ &&
-	        !d->rows_[d->cur_row_idx_ + 1].empty() &&
-	        d->rows_[d->cur_row_idx_ + 1].begin()->isPreedit()) {
-
-		for (pos_type i = d->cur_row_idx_+1; i < (pos_type)d->rows_size_; i++) {
-			if (!d->rows_[i].empty() && d->rows_[i].front().isPreedit()) {
-				// accumulate element lengths to get the row length except for
-				// the last row; used to judge break time
-				int row_length = 0;
-				for (const Row::Element & elm : d->rows_[i])
-					row_length += elm.str.length();
-				if (d->caret_pos_ <= caret_row.pos + row_length)
-					break;
-				caret_row.pos += row_length;
-				++caret_row.index;
-			}
-		}
-	} else
-		caret_row.pos = d->cur_pos_;
-
-	LYXERR(Debug::KEY, "============= BEGIN: getCaretInfo ===============");
-	LYXERR(Debug::KEY, "*d->cur_pos_ptr   = " << d->cur_pos_);
-	LYXERR(Debug::KEY, "second_row_pos    = " << second_row_pos);
-	LYXERR(Debug::KEY, "d->caret_pos_     = " << std::dec << d->caret_pos_ <<
-	        "\tcaret_row.index   = " << std::dec << caret_row.index);
-	LYXERR(Debug::KEY, "caret_row.pos_    = " << std::dec << caret_row.pos <<
-	        "\td->cur_row_idx_   = " << std::dec << d->cur_row_idx_);
-	LYXERR(Debug::KEY, "d->real_boundary_     = " << d->real_boundary_ <<
-	        "\td->virtual_boundary_  = " << d->virtual_boundary_);
-	LYXERR(Debug::KEY, "=============== END: getCaretInfo ===============");
-
-	return caret_row;
-}
 
 // Get the text before and after the cursor, only those representable as
 // a string, which is used to report back to the input method
