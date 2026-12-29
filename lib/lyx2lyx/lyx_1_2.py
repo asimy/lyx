@@ -20,7 +20,7 @@
 
 import re
 
-from lyx2lyx_old_tools import find_beginning_of_inset, get_layout
+from lyx2lyx_tools_1_x import find_beginning_of_inset, get_layout
 from parser_tools import (
     check_token,
     find_end_of,

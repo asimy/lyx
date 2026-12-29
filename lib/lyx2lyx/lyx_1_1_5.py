@@ -19,7 +19,7 @@
 
 import re
 
-from lyx2lyx_old_tools import get_layout
+from lyx2lyx_tools_1_x import get_layout
 from parser_tools import find_re, find_token, find_token_backwards
 
 math_env = ["\\[", "\\begin{eqnarray*}", "\\begin{eqnarray}", "\\begin{equation}"]
