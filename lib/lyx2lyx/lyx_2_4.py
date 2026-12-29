@@ -23,6 +23,7 @@ from datetime import date, datetime, time
 from lyx2lyx_tools import (
     add_to_preamble,
     insert_to_preamble,
+    latex_length,
     lyx2latex,
     put_cmd_in_ert,
     revert_flex_inset,
@@ -4799,7 +4800,7 @@ def convert_parskip(document):
     if val == "smallskip" or val == "medskip" or val == "bigskip":
         skipval = "\\" + val + "amount"
     else:
-        skipval = val
+        skipval = latex_length(val)[1]
 
     add_to_preamble(
         document,
