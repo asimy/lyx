@@ -5448,8 +5448,7 @@ def convert_koma_frontispiece(document):
     if document.textclass[:3] != "scr":
         return
 
-    if document.del_local_layout(frontispiece_def):
-        document.add_module("ruby")
+    document.del_local_layout(frontispiece_def)
 
 
 def revert_koma_frontispiece(document):
