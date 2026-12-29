@@ -45,7 +45,8 @@ alltests: check alltests-recursive
 
 alltests-recursive:
 	@$(PYTHON) "$(top_srcdir)/development/lyx2lyx/test_parser_tools.py" && \
-	$(PYTHON) "$(top_srcdir)/development/lyx2lyx/test_lyx2lyx_tools.py"; \
+	$(PYTHON) "$(top_srcdir)/development/lyx2lyx/test_lyx2lyx_tools.py" && \
+	$(PYTHON) "$(top_srcdir)/development/lyx2lyx/test_conversions.py"; \
 	if test $$? -eq 0; then \
 		echo -e "=====================\nlyx2lyx tests passed.\n====================="; \
 	else \
