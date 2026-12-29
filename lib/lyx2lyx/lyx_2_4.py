@@ -324,7 +324,8 @@ def createFontMapping(fontlist):
 
 def convert_fonts(document, fm, osfoption="osf"):
     """Handle font definition (LaTeX preamble -> native)"""
-    rpkg = re.compile(r"^\\usepackage(\[([^\]]*)\])?\{([^\}]+)\}")
+    # The optional argument after the package name is the date of the package
+    rpkg = re.compile(r"^\\usepackage(\[([^\]]*)\])?\{([^\}]+)\}(\s*\[[^\]]*\])?")
     rscaleopt = re.compile(r"^scaled?=(.*)")
 
     # Check whether we go beyond font option feature introduction
@@ -341,6 +342,7 @@ def convert_fonts(document, fm, osfoption="osf"):
         else:
             options = mo.group(2).replace(" ", "").split(",")
         pkg = mo.group(3)
+        rest = document.preamble[i][mo.end() :].strip()
         o = 0
         oscale = 1
         has_osf = False
@@ -379,7 +381,11 @@ def convert_fonts(document, fm, osfoption="osf"):
             fn = fm.getfontname(pkg, options)
         if fn == None:
             continue
-        del document.preamble[i]
+        if rest and not rest.startswith("%"):
+            # Keep the other commands of this line
+            document.preamble[i] = rest
+        else:
+            del document.preamble[i]
         fontinfo = fm.font2pkgmap[fn]
         if fontinfo.scaletype == None:
             fontscale = None
