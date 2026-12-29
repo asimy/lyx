@@ -1089,7 +1089,10 @@ def revert_vcolumns(document):
                     begcell = m
                     endcell = find_token(document.body, "</cell>", begcell)
                     vcand = False
-                    if (
+                    if find_token(document.body, "begin{cellvarwidth}", begcell, endcell) != -1:
+                        # revert_vcolumns2 has already put this cell in a box
+                        pass
+                    elif (
                         find_token(document.body, "\\begin_inset Newline", begcell, endcell)
                         != -1
                     ):
