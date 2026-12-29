@@ -9,7 +9,7 @@
 # - utbook
 # - utreport
 
-Format 120
+Format 121
 InsetLayout Flex:Rensuji
 	LyxType				custom
 	LatexType			Command

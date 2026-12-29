@@ -2,7 +2,7 @@
 # Author : Martin vermeer <martin.vermeer@tkk.fi>
 # Custom Inset layouts definition
 
-Format 120
+Format 121
 
 # Error fallback:
 InsetLayout "Flex:Custom"

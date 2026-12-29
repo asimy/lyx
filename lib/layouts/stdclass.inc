@@ -7,7 +7,7 @@
 # ``standard'' layouts, like article and friends.
 
 
-Format 120
+Format 121
 Columns                 1
 Sides                   1
 SecNumDepth             2

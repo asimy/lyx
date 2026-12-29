@@ -6,7 +6,7 @@
 # ftp://ftp.agu.org/journals/latex/journals
 
 
-Format 120
+Format 121
 Input stdclass.inc
 
 SecNumDepth             4

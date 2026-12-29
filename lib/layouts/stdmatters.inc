@@ -5,7 +5,7 @@
 # a book-like document.
 
 
-Format 120
+Format 121
 
 Matter frontmatter
 	GuiName "Front Matter"

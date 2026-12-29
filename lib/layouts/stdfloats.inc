@@ -4,7 +4,7 @@
 # in most LyX layouts.
 
 
-Format 120
+Format 121
 
 Input stdfloatnames.inc
 

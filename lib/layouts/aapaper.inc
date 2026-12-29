@@ -5,7 +5,7 @@
 # Author: Peter Sütterlin <pit@uni-sw.gwdg.de>
 
 
-Format 120
+Format 121
 Style Subtitle
 	Margin                Static
 	LatexType             Command

@@ -1,7 +1,7 @@
 # Sets the order of the main theorem environments
 # Author: Richard Kimberly Heck
 
-Format 120
+Format 121
 
 #Get the order right
 Style Theorem

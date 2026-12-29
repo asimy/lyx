@@ -6,7 +6,7 @@
 # Note that this file is included in sweave.module,
 # knitr.module and noweb.module.
 
-Format 120
+Format 121
 
 Counter chunk
 	GuiName "Knitr Chunk"

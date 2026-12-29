@@ -20,7 +20,7 @@
 # - Claim
 # - Case (by inclusion)
 
-Format 120
+Format 121
 
 OutlinerName thm "Definitions & Theorems"
 

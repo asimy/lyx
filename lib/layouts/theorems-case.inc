@@ -6,7 +6,7 @@
 # Define Case as an enumeration environment
 # with its own counters
 
-Format 120
+Format 121
 
 Counter casei
 	GuiName "Case (Level 1)" 

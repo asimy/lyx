@@ -13,7 +13,7 @@
 #     - add support for \onlinecite{}
 
 
-Format 120
+Format 121
 
 Input stdclass.inc
 Input numrevtex.inc
