@@ -24,15 +24,12 @@ import re
 from os import F_OK, access
 
 from lyx2lyx_tools import add_to_preamble
-from lyx2lyx_tools_1_x import (
-    find_beginning_of_inset,
-    get_layout,
-    len2value,
-)
+from lyx2lyx_tools_1_x import get_layout, len2value
 from lyx_0_12 import update_latexaccents
 from parser_tools import (
     check_token,
     del_token,
+    find_beginning_of_inset,
     find_end_of,
     find_end_of_inset,
     find_re,

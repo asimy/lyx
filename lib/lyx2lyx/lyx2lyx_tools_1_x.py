@@ -25,16 +25,6 @@ converters use it: "LyX 1.4" stands for lyx_1_4.py.
 
 import re
 
-from parser_tools import find_beginning_of
-
-
-def find_beginning_of_inset(lines, i):
-    r"""Find beginning of inset, where lines[i] is included.
-
-    Works for: all versions with \begin_inset and \end_inset.
-    Used by: LyX 1.2 and 1.4."""
-    return find_beginning_of(lines, i, "\\begin_inset", "\\end_inset")
-
 
 def get_layout(line, default_layout):
     r"""Get layout, if empty return the default layout.

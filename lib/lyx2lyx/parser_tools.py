@@ -117,6 +117,9 @@ find_end_of(lines, i, start_token, end_token):
     ec = find_end_of(document.body, bc,  "<cell", "</cell")
   Now, assuming no -1s, bc-ec wrap the next cell.
 
+find_beginning_of_inset(lines, i):
+  Specialization of find_beginning_of for insets.
+
 find_end_of_inset(lines, i):
   Specialization of find_end_of for insets.
 
@@ -640,6 +643,11 @@ def find_nonempty_line(lines, start=0, end=0):
         if lines[i].strip():
             return i
     return -1
+
+
+def find_beginning_of_inset(lines, i):
+    "Find beginning of inset, where lines[i] is included."
+    return find_beginning_of(lines, i, "\\begin_inset", "\\end_inset")
 
 
 def find_end_of_inset(lines, i):

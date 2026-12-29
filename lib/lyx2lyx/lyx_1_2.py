@@ -20,9 +20,10 @@
 
 import re
 
-from lyx2lyx_tools_1_x import find_beginning_of_inset, get_layout
+from lyx2lyx_tools_1_x import get_layout
 from parser_tools import (
     check_token,
+    find_beginning_of_inset,
     find_end_of,
     find_end_of_inset,
     find_nonempty_line,
