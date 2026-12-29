@@ -4638,17 +4638,16 @@ def convert_totalheight(document):
 def convert_changebars(document):
     "Converts the changebars module to native solution"
 
-    if "changebars" not in document.get_module_list():
-        return
+    change_bars = "changebars" in document.get_module_list()
+    document.del_module("changebars")
 
     i = find_token(document.header, "\\output_changes", 0)
     if i == -1:
-        document.warning("Malformed LyX document! Missing \\output_changes header.")
-        document.del_module("changebars")
+        if change_bars:
+            document.warning("Malformed LyX document! Missing \\output_changes header.")
         return
 
-    document.header.insert(i, "\\change_bars true")
-    document.del_module("changebars")
+    document.header.insert(i, "\\change_bars " + ("true" if change_bars else "false"))
 
 
 def revert_changebars(document):
