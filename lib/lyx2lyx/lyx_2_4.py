@@ -2602,7 +2602,7 @@ def convert_aaencoding(document):
     if not val:
         document.warning("Malformed LyX Document! Missing '\\inputencoding' header.")
         return
-    if val == "auto-legacy" or val == "latin9":
+    if val in ("auto-legacy", "auto-legacy-plain", "iso8859-15"):
         document.header[i] = "\\use_default_options false"
         k = find_token(document.header, "\\options")
         if k == -1:
