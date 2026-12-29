@@ -849,6 +849,17 @@ def convert_crimson(document):
         osf = False
     else:
         return
+    if get_bool_value(document.header, "\\use_non_tex_fonts"):
+        # The font of the header would not be used
+        return
+    sans = get_value(document.header, "\\font_sans").split()
+    if (
+        sans
+        and sans[0].strip('"').startswith("biolinum")
+        and get_bool_value(document.header, "\\font_osf", default=osf) != osf
+    ):
+        # This would change the old style figures of the sans serif font
+        return
     del document.preamble[i]
     if i and document.preamble[i - 1] == "% Added by lyx2lyx":
         del document.preamble[i - 1]
