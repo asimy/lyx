@@ -25,7 +25,9 @@ there is no old one. lyx2lyx writes the others.
 
 The first document comes from the last stable version of LyX. It must stay the
 same until the change of the format that it shows, except for new settings that
-most documents get.
+most documents get. A feature whose format changes twice before a release can
+have a second example, for the second change. Its first document comes from a
+LyX built from the commit before that change.
 
 Without arguments the program runs the tests. To add an example, make its first
 document and let the program write the others. With --lyx LyX reads and saves
@@ -192,6 +194,7 @@ def update(name):
     old, new, reverted = (path(name, state) for state in ("old", "new", "reverted"))
     old_format, new_format = last_formats(name.split("/")[0])
     if os.path.exists(old):
+        old_format = get_format(old)
         convert(old, new_format, new)
     lines, _ = convert(new, old_format, reverted)
     if os.path.exists(old) and lines == read(old):
