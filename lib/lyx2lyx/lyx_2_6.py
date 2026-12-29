@@ -1245,18 +1245,30 @@ def _get_pass_thru(document):
     return names, arguments
 
 
-def _is_pass_thru(document, i, pass_thru):
-    """Tell if line i is in a PassThru inset, argument or style.
+def _token_and_name(line):
+    r"Split a line that begins an inset or a layout, such as \begin_inset Note Note."
+    token, _, name = line.partition(" ")
+    return token, name.strip()
 
-    pass_thru is the result of _get_pass_thru()."""
+
+def _is_pass_thru(around, pass_thru):
+    """Tell if text is in a PassThru inset, argument or style.
+
+    around lists the insets and layouts around the text, the innermost last, as
+    (token, name). pass_thru is the result of _get_pass_thru()."""
+
+    def innermost(token, end):
+        "Return the index of the innermost inset or layout in around[:end], or -1."
+        return next((k for k in range(end - 1, -1, -1) if around[k][0] == token), -1)
+
     names, arguments = pass_thru
-    layout = get_containing_layout(document.body, i)
-    if layout and layout[0] in names:
+    layout = innermost(r"\begin_layout", len(around))
+    if layout != -1 and around[layout][1] in names:
         return True
-    inset = get_containing_inset(document.body, i)
-    if not inset:
+    inset = innermost(r"\begin_inset", len(around))
+    if inset == -1:
         return False
-    name = inset[0]
+    name = around[inset][1]
     if name in names:
         return True
     if not name.startswith("Argument "):
@@ -1266,13 +1278,11 @@ def _is_pass_thru(document, i, pass_thru):
         return True
     # An argument belongs to the style or to the inset around it, and is
     # PassThru as they are.
-    before = inset[1] - 1
-    for parent in (
-        get_containing_layout(document.body, before),
-        get_containing_inset(document.body, before),
-    ):
-        if parent and (parent[0] in names or argument in arguments.get(parent[0], ())):
-            return True
+    for parent in (innermost(r"\begin_layout", inset), innermost(r"\begin_inset", inset)):
+        if parent != -1:
+            name = around[parent][1]
+            if name in names or argument in arguments.get(name, ()):
+                return True
     return False
 
 
@@ -1290,10 +1300,14 @@ def revert_numeric(document):
     pass_thru = _get_pass_thru(document)
     rtl = default_rtl
     at_word_start = True
+    # The insets and layouts around line i. Searching them for each line of text
+    # would take most of the time of the conversion.
+    around = []
     i = 0
     while i < len(document.body):
         line = document.body[i]
         if line.startswith("\\begin_layout"):
+            around.append(_token_and_name(line))
             rtl = default_rtl
             at_word_start = True
             i += 1
@@ -1312,14 +1326,17 @@ def revert_numeric(document):
             at_word_start = True
             continue
         if not line or line[0] in "\\<":
+            if line.startswith(r"\begin_inset"):
+                around.append(_token_and_name(line))
+            elif line.startswith((r"\end_inset", r"\end_layout")) and around:
+                around.pop()
             at_word_start = False
             i += 1
             continue
         # Skip inset parameter lines (e.g. CommandInset's reference/name/key), not real text.
         # LyX does not mark numbers in PassThru text either.
-        inset = get_containing_inset(document.body, i)
-        if (inset and find_token(document.body, "\\begin_layout", inset[1], i) == -1) or (
-            rtl and _is_pass_thru(document, i, pass_thru)
+        if (around and around[-1][0] == r"\begin_inset") or (
+            rtl and _is_pass_thru(around, pass_thru)
         ):
             at_word_start = False
             i += 1
