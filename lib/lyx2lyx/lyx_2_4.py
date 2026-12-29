@@ -254,9 +254,10 @@ def createFontMapping(fontlist):
                 "sf",
                 "noto-sans",
                 "scaled",
+                "osf",
             )
             fm.expandFontMapping(
-                ["NotoMonoRegular,regular"], "typewriter", "tt", "noto-mono", "scaled"
+                ["NotoMonoRegular,regular"], "typewriter", "tt", "noto-mono", "scaled", "osf"
             )
         elif font == "Cantarell":
             fm.expandFontMapping(
@@ -388,12 +389,15 @@ def convert_fonts(document, fm, osfoption="osf"):
         except ValueError:
             # The scale is a macro, so leave the package in the preamble
             continue
+        fontinfo = fm.font2pkgmap[fn]
+        if has_osf and fontinfo.osfopt is None:
+            # LyX has no old style figures for this font
+            continue
         if rest and not rest.startswith("%"):
             # Keep the other commands of this line
             document.preamble[i] = rest
         else:
             del document.preamble[i]
-        fontinfo = fm.font2pkgmap[fn]
         if fontinfo.scaletype is None:
             fontscale = None
         else:
@@ -402,9 +406,6 @@ def convert_fonts(document, fm, osfoption="osf"):
         if (has_osf and fontinfo.osfdef == "false") or (
             not has_osf and fontinfo.osfdef == "true"
         ):
-            if fontinfo.osfopt is None:
-                options.extend(osfoption)
-                continue
             osf = find_token(document.header, "\\font_osf false")
             osftag = "\\font_osf"
             if osf == -1 and fontinfo.fonttype != "math":
