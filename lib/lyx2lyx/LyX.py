@@ -73,8 +73,8 @@ def minor_versions(major, last_minor_version):
 format_re = re.compile(r"(\d)[\.,]?(\d\d)")
 fileformat = re.compile(r"\\lyxformat\s*(\S*)")
 layoutformat = re.compile(r"Format\s*(\S*)")
-original_version = re.compile(b".*?LyX ([\\d.]*)")
-original_tex2lyx_version = re.compile(b".*?tex2lyx ([\\d.]*)")
+original_version = re.compile(r".*?LyX ([\d.]*)")
+original_tex2lyx_version = re.compile(r".*?tex2lyx ([\d.]*)")
 
 ##
 # file format information:
@@ -352,12 +352,11 @@ class LyX_base:
         self.body parts, from self.input."""
 
         # First pass: Read header to determine file encoding
-        # If we are running under python3 then all strings are binary in this
-        # pass. In some cases we need to convert binary to unicode in order to
-        # use our parser tools. Since we do not know the true encoding yet we
-        # use latin1. This works since a) the parts we are interested in are
-        # pure ASCII (subset of latin1) and b) in contrast to pure ascii or
-        # utf8, one can decode any 8byte string using latin1.
+        # We read bytes, but our parser tools need text. Since we do not know
+        # the true encoding yet we use latin1. This works since a) the parts
+        # we are interested in are pure ASCII (subset of latin1) and b) in
+        # contrast to pure ascii or utf8, one can decode any 8byte string using
+        # latin1, and encode the text to get the same bytes again.
         first_line = True
         while True:
             line = self.input.readline()
@@ -398,7 +397,7 @@ class LyX_base:
                             "for the best."
                         )
 
-                    self.preamble.append(line)
+                    self.preamble.append(decoded)
 
             if decoded == "\\end_preamble":
                 continue
@@ -413,24 +412,19 @@ class LyX_base:
                 "\\begin_body",
                 "\\begin_deeper",
             ):
-                self.body.append(line)
+                self.body.append(line.decode("latin1"))
                 break
 
-            self.header.append(line)
+            self.header.append(line.decode("latin1"))
 
-        i = find_token(self.header, b"\\textclass", 0)
+        i = find_token(self.header, "\\textclass", 0)
         if i == -1:
             self.warning("Malformed LyX file: Missing '\\textclass'.")
-            i = find_token(self.header, b"\\lyxformat", 0) + 1
-            self.header[i:i] = [b"\\textclass article"]
+            i = find_token(self.header, "\\lyxformat", 0) + 1
+            self.header[i:i] = ["\\textclass article"]
 
-        self.textclass = get_value(self.header, b"\\textclass", 0, default=b"")
-        self.language = get_value(self.header, b"\\language", 0, default=b"english").decode(
-            "ascii"
-        )
-        self.inputencoding = get_value(
-            self.header, b"\\inputencoding", 0, default=b"auto"
-        ).decode("ascii")
+        self.language = get_value(self.header, "\\language", 0, default="english")
+        self.inputencoding = get_value(self.header, "\\inputencoding", 0, default="auto")
         self.format = self.read_format()
         self.initial_format = self.format
         self.encoding = get_encoding(
@@ -439,15 +433,11 @@ class LyX_base:
         self.initial_version = self.read_version()
 
         # Second pass over header and preamble, now we know the file encoding
-        # Do not forget the textclass (Debian bug #700828)
-        self.textclass = self.textclass.decode(self.encoding)
+        for lines in (self.header, self.preamble, self.body):
+            lines[:] = [line.encode("latin1").decode(self.encoding) for line in lines]
+        # The textclass can have other characters than ASCII (Debian bug #700828)
+        self.textclass = get_value(self.header, "\\textclass", 0)
         self.backend = get_backend(self.textclass)
-        for i in range(len(self.header)):
-            self.header[i] = self.header[i].decode(self.encoding)
-        for i in range(len(self.preamble)):
-            self.preamble[i] = self.preamble[i].decode(self.encoding)
-        for i in range(len(self.body)):
-            self.body[i] = self.body[i].decode(self.encoding)
 
         # Read document body
         while True:
@@ -541,10 +531,10 @@ class LyX_base:
         file, returns the most likely value, or None otherwise."""
 
         for line in self.header:
-            if line[0:1] != b"#":
+            if line[0:1] != "#":
                 return None
 
-            line = line.replace(b"fix", b".")
+            line = line.replace("fix", ".")
             # need to test original_tex2lyx_version first because tex2lyx
             # writes "#LyX file created by tex2lyx 2.2"
             result = original_tex2lyx_version.match(line)
@@ -552,14 +542,14 @@ class LyX_base:
                 result = original_version.match(line)
                 if result:
                     # Special know cases: reLyX and KLyX
-                    if line.find(b"reLyX") != -1 or line.find(b"KLyX") != -1:
+                    if line.find("reLyX") != -1 or line.find("KLyX") != -1:
                         return "0.12"
             if result:
                 res = result.group(1)
                 if not res:
                     self.warning(line)
                 # self.warning("Version %s" % result.group(1))
-                return res.decode("ascii")
+                return res
         self.warning(str(self.header[:2]))
         return None
 
@@ -591,7 +581,7 @@ class LyX_base:
     def read_format(self):
         "Read from the header the fileformat of the present LyX file."
         for line in self.header:
-            result = fileformat.match(line.decode("ascii"))
+            result = fileformat.match(line)
             if result:
                 return self.lyxformat(result.group(1))
         else:
