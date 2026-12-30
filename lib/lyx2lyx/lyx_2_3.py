@@ -1412,9 +1412,10 @@ def revert_qualicites(document):
                 res += "{" + kk + "}"
             document.body[i : j + 1] = put_cmd_in_ert([res])
         else:
-            # just remove the params
-            del document.body[posttexts]
-            del document.body[pretexts]
+            # just remove the params, the last line first
+            for n in sorted((pres, posts), reverse=True):
+                if n != -1:
+                    del document.body[n]
             i += 1
 
 
