@@ -58,10 +58,37 @@ from parser_tools import (
 
 TYPE_CHECKING = False
 if TYPE_CHECKING:
+    from collections.abc import Iterator
+
     from LyX import LyX_base
 
 ####################################################################
 # Private helper functions
+
+
+def find_info_insets(
+    document: LyX_base, types: list[str]
+) -> Iterator[tuple[int, int, int, int, str]]:
+    """
+    Find the info insets of the given types, one after the other.
+
+    Yield the first and the last line of the inset, the lines with its type and its
+    argument, and the value of the argument. The inset can be changed or replaced
+    before the next one is searched.
+    """
+    i = 0
+    while True:
+        i = find_token(document.body, "\\begin_inset Info", i + 1)
+        if i == -1:
+            return
+        j = find_end_of_inset(document.body, i + 1)
+        if j == -1:
+            document.warning("Malformed LyX document: Could not find end of Info inset.")
+            continue
+        tp = find_token(document.body, "type", i, j)
+        if get_quoted_value(document.body, "type", tp) in types:
+            arg = find_token(document.body, "arg", i, j)
+            yield i, j, tp, arg, get_quoted_value(document.body, "arg", arg)
 
 
 def add_preamble_fonts(document: LyX_base, fontmap: dict[str, list[str]]) -> None:
@@ -1322,21 +1349,7 @@ def convert_vcsinfo(document: LyX_base) -> None:
         "vcs-time": "time",
         "vcs-date": "date",
     }
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Info", i + 1)
-        if i == -1:
-            return
-        j = find_end_of_inset(document.body, i + 1)
-        if j == -1:
-            document.warning("Malformed LyX document: Could not find end of Info inset.")
-            continue
-        tp = find_token(document.body, "type", i, j)
-        tpv = get_quoted_value(document.body, "type", tp)
-        if tpv != "buffer":
-            continue
-        arg = find_token(document.body, "arg", i, j)
-        argv = get_quoted_value(document.body, "arg", arg)
+    for _, _, tp, arg, argv in find_info_insets(document, ["buffer"]):
         if argv not in list(types.keys()):
             continue
         document.body[tp] = 'type "vcs"'
@@ -1347,21 +1360,7 @@ def revert_vcsinfo(document: LyX_base) -> None:
     """Merge vcs Info inset to buffer Info inset."""
 
     args = ["revision", "tree-revision", "author", "time", "date"]
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Info", i + 1)
-        if i == -1:
-            return
-        j = find_end_of_inset(document.body, i + 1)
-        if j == -1:
-            document.warning("Malformed LyX document: Could not find end of Info inset.")
-            continue
-        tp = find_token(document.body, "type", i, j)
-        tpv = get_quoted_value(document.body, "type", tp)
-        if tpv != "vcs":
-            continue
-        arg = find_token(document.body, "arg", i, j)
-        argv = get_quoted_value(document.body, "arg", arg)
+    for _, _, tp, arg, argv in find_info_insets(document, ["vcs"]):
         if argv not in args:
             document.warning("Malformed Info inset. Invalid vcs arg.")
             continue
@@ -1372,21 +1371,7 @@ def revert_vcsinfo(document: LyX_base) -> None:
 def revert_vcsinfo_rev_abbrev(document: LyX_base) -> None:
     "Convert abbreviated revisions to regular revisions."
 
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Info", i + 1)
-        if i == -1:
-            return
-        j = find_end_of_inset(document.body, i + 1)
-        if j == -1:
-            document.warning("Malformed LyX document: Could not find end of Info inset.")
-            continue
-        tp = find_token(document.body, "type", i, j)
-        tpv = get_quoted_value(document.body, "type", tp)
-        if tpv != "vcs":
-            continue
-        arg = find_token(document.body, "arg", i, j)
-        argv = get_quoted_value(document.body, "arg", arg)
+    for _, _, _, arg, argv in find_info_insets(document, ["vcs"]):
         if argv == "revision-abbrev":
             document.body[arg] = 'arg "revision"'
 
@@ -1849,21 +1834,8 @@ def revert_dateinfo(document: LyX_base) -> None:
         document.warning("Malformed LyX document! No \\language header found!")
         return
 
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Info", i + 1)
-        if i == -1:
-            return
-        j = find_end_of_inset(document.body, i + 1)
-        if j == -1:
-            document.warning("Malformed LyX document: Could not find end of Info inset.")
-            continue
-        tp = find_token(document.body, "type", i, j)
+    for i, j, tp, _, argv in find_info_insets(document, types):
         tpv = get_quoted_value(document.body, "type", tp)
-        if tpv not in types:
-            continue
-        arg = find_token(document.body, "arg", i, j)
-        argv = get_quoted_value(document.body, "arg", arg)
         isodate = ""
         dte = date.today()
         if tpv == "fixdate":
@@ -2019,21 +1991,8 @@ def revert_timeinfo(document: LyX_base) -> None:
         return
     lang = get_value(document.header, "\\language", i)
 
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Info", i + 1)
-        if i == -1:
-            return
-        j = find_end_of_inset(document.body, i + 1)
-        if j == -1:
-            document.warning("Malformed LyX document: Could not find end of Info inset.")
-            continue
-        tp = find_token(document.body, "type", i, j)
+    for i, j, tp, _, argv in find_info_insets(document, types):
         tpv = get_quoted_value(document.body, "type", tp)
-        if tpv not in types:
-            continue
-        arg = find_token(document.body, "arg", i, j)
-        argv = get_quoted_value(document.body, "arg", arg)
         isotime = ""
         dtme = datetime.now()
         tme = dtme.time()
@@ -2068,21 +2027,7 @@ def revert_timeinfo(document: LyX_base) -> None:
 def revert_namenoextinfo(document: LyX_base) -> None:
     """Merge buffer Info inset type name-noext to name."""
 
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Info", i + 1)
-        if i == -1:
-            return
-        j = find_end_of_inset(document.body, i + 1)
-        if j == -1:
-            document.warning("Malformed LyX document: Could not find end of Info inset.")
-            continue
-        tp = find_token(document.body, "type", i, j)
-        tpv = get_quoted_value(document.body, "type", tp)
-        if tpv != "buffer":
-            continue
-        arg = find_token(document.body, "arg", i, j)
-        argv = get_quoted_value(document.body, "arg", arg)
+    for _, _, _, arg, argv in find_info_insets(document, ["buffer"]):
         if argv != "name-noext":
             continue
         document.body[arg] = 'arg "name"'
@@ -2091,21 +2036,7 @@ def revert_namenoextinfo(document: LyX_base) -> None:
 def revert_l7ninfo(document: LyX_base) -> None:
     """Revert l7n Info inset to text."""
 
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Info", i + 1)
-        if i == -1:
-            return
-        j = find_end_of_inset(document.body, i + 1)
-        if j == -1:
-            document.warning("Malformed LyX document: Could not find end of Info inset.")
-            continue
-        tp = find_token(document.body, "type", i, j)
-        tpv = get_quoted_value(document.body, "type", tp)
-        if tpv != "l7n":
-            continue
-        arg = find_token(document.body, "arg", i, j)
-        argv = get_quoted_value(document.body, "arg", arg)
+    for i, j, _, _, argv in find_info_insets(document, ["l7n"]):
         # remove trailing colons, menu accelerator (|...) and qt accelerator (&), while keeping literal " & "
         argv = (
             argv.rstrip(":")
@@ -2152,21 +2083,7 @@ def revert_listpargs(document: LyX_base) -> None:
 def revert_lformatinfo(document: LyX_base) -> None:
     """Revert layout format Info inset to text."""
 
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Info", i + 1)
-        if i == -1:
-            return
-        j = find_end_of_inset(document.body, i + 1)
-        if j == -1:
-            document.warning("Malformed LyX document: Could not find end of Info inset.")
-            continue
-        tp = find_token(document.body, "type", i, j)
-        tpv = get_quoted_value(document.body, "type", tp)
-        if tpv != "lyxinfo":
-            continue
-        arg = find_token(document.body, "arg", i, j)
-        argv = get_quoted_value(document.body, "arg", arg)
+    for i, j, _, _, argv in find_info_insets(document, ["lyxinfo"]):
         if argv != "layoutformat":
             continue
         # hardcoded for now
