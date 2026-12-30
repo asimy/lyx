@@ -23,8 +23,10 @@ from datetime import date, datetime, time
 from lyx2lyx_tools import (
     add_to_preamble,
     insert_to_preamble,
+    join_paragraphs,
     latex_length,
     lyx2latex,
+    pop_argument,
     put_cmd_in_ert,
     revert_flex_inset,
     revert_language,
@@ -2829,97 +2831,17 @@ def revert_linggloss(document):
                 document.warning("Malformed LyX document: Can't find end of Gloss inset")
                 continue
 
-            arg = find_token(document.body, "\\begin_inset Argument 1", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            optargcontent = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find optarg plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                optargcontent = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            arg = find_token(document.body, "\\begin_inset Argument post:1", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            marg1content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find arg 1 plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                marg1content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            arg = find_token(document.body, "\\begin_inset Argument post:2", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            marg2content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find arg 2 plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                marg2content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            arg = find_token(document.body, "\\begin_inset Argument post:3", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            marg3content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find arg 3 plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                marg3content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
+            optargcontent = pop_argument(document, "1", i)
+            marg1content = pop_argument(document, "post:1", i)
+            marg2content = pop_argument(document, "post:2", i)
+            marg3content = pop_argument(document, "post:3", i)
 
             cmd = "\\digloss"
             if glosse == "\\begin_inset Flex Interlinear Gloss (3 Lines)":
                 cmd = "\\trigloss"
+
+            # LyX ignores paragraph breaks in a gloss
+            join_paragraphs(document, i)
 
             beginPlain = find_token(document.body, "\\begin_layout Plain Layout", i)
             endInset = find_end_of_inset(document.body, i)
@@ -6274,163 +6196,20 @@ def revert_linggloss2(document):
                 # nothing to do
                 continue
 
-            arg = find_token(document.body, "\\begin_inset Argument 1", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            optargcontent = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find optarg plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                optargcontent = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            arg = find_token(document.body, "\\begin_inset Argument post:1", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            marg1content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find arg 1 plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                marg1content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            arg = find_token(document.body, "\\begin_inset Argument post:2", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            marg2content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find arg 2 plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                marg2content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            arg = find_token(document.body, "\\begin_inset Argument post:3", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            marg3content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find arg 3 plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                marg3content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            arg = find_token(document.body, "\\begin_inset Argument post:4", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            marg4content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find arg 4 plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                marg4content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            arg = find_token(document.body, "\\begin_inset Argument post:5", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            marg5content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find arg 5 plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                marg5content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            arg = find_token(document.body, "\\begin_inset Argument post:6", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            marg6content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find arg 6 plain Layout")
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                marg6content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
+            optargcontent = pop_argument(document, "1", i)
+            marg1content = pop_argument(document, "post:1", i)
+            marg2content = pop_argument(document, "post:2", i)
+            marg3content = pop_argument(document, "post:3", i)
+            marg4content = pop_argument(document, "post:4", i)
+            marg5content = pop_argument(document, "post:5", i)
+            marg6content = pop_argument(document, "post:6", i)
 
             cmd = "\\digloss"
             if glosse == "\\begin_inset Flex Interlinear Gloss (3 Lines)":
                 cmd = "\\trigloss"
+
+            # LyX ignores paragraph breaks in a gloss
+            join_paragraphs(document, i)
 
             beginPlain = find_token(document.body, "\\begin_layout Plain Layout", i)
             endInset = find_end_of_inset(document.body, i)

@@ -68,6 +68,13 @@ latex_length(slen):
   (bool, length), where the bool tells us if it was a percentage, and
   the length is the LaTeX representation.
 
+pop_argument(document, name, i):
+  Removes the argument "name" (e.g. "post:1") from the inset that begins
+  at line i and returns its content.
+
+join_paragraphs(document, i[, separator]):
+  Joins the paragraphs of the inset that begins at line i.
+
 convert_info_insets(document, type, func):
   Applies func to the argument of all info insets matching certain types
   type : the type to match. This can be a regular expression.
@@ -94,6 +101,7 @@ import re
 from parser_tools import (
     find_end_of_inset,
     find_token,
+    find_token_backwards,
     get_bool_value,
     get_containing_inset,
     get_containing_layout,
@@ -511,6 +519,109 @@ def length_in_bp(document, length):
         document.warning("Unknown length unit: " + unit + ".")
         return value
     return "%g" % (float(value) * scales[unit])
+
+
+def pop_argument(document, name, i):
+    """
+    Remove the argument `name` (e.g. "1" or "post:2") from the inset that begins
+    on line i and return its content, an empty list if there is no such argument.
+
+    A paragraph with nothing but the argument (and spaces) is removed too, unless it is
+    the only one of the inset. The arguments of nested insets are left alone.
+    This moves the end of the inset, so search it again afterwards.
+    """
+    lines = document.body
+    end = find_end_of_inset(lines, i)
+    depth = 0
+    paragraphs = 0
+    arg = -1
+    for k in range(i + 1, end):
+        if lines[k].startswith("\\begin_inset"):
+            if arg == -1 and depth == 0 and lines[k].split()[1:] == ["Argument", name]:
+                arg = k
+            depth += 1
+        elif lines[k].startswith("\\end_inset"):
+            depth -= 1
+        elif depth == 0 and lines[k].startswith("\\begin_layout"):
+            paragraphs += 1
+    if arg == -1:
+        return []
+
+    endarg = find_end_of_inset(lines, arg)
+    begin = find_token(lines, "\\begin_layout", arg, endarg)
+    if begin == -1:
+        document.warning(f"Malformed LyX document: Can't find layout of Argument {name}")
+        return []
+    content = lines[begin + 1 : find_token_backwards(lines, "\\end_layout", endarg)]
+
+    after = endarg + 1
+    while not lines[after].strip():
+        after += 1
+    if (
+        paragraphs > 1
+        and lines[arg - 1].startswith("\\begin_layout")
+        and lines[after] == "\\end_layout"
+    ):
+        del lines[arg - 1 : after + 1]
+    else:
+        del lines[arg : endarg + 1]
+    return content
+
+
+def join_paragraphs(document, i, separator=""):
+    """
+    Join the paragraphs of the inset that begins on line i, with `separator`
+    between them. The paragraphs of nested insets are left alone.
+    This moves the end of the inset, so search it again afterwards.
+    """
+    # The settings of the font end with the paragraph
+    defaults = {
+        "\\family": "default",
+        "\\series": "default",
+        "\\shape": "default",
+        "\\size": "default",
+        "\\emph": "default",
+        "\\noun": "default",
+        "\\numeric": "off",
+        "\\nospellcheck": "off",
+        "\\bar": "default",
+        "\\strikeout": "default",
+        "\\xout": "default",
+        "\\uuline": "default",
+        "\\uwave": "default",
+        "\\color": "inherit",
+        "\\lang": document.language,
+    }
+    lines = document.body
+    depth = 0
+    changed = set()
+    k = i + 1
+    while depth >= 0 and k < len(lines):
+        line = lines[k]
+        k += 1
+        if line.startswith("\\begin_inset"):
+            depth += 1
+        elif line.startswith("\\end_inset"):
+            depth -= 1
+        elif depth > 0:
+            continue
+        elif line == "\\end_layout":
+            following = k
+            while lines[following] == "":
+                following += 1
+            if lines[following].startswith("\\begin_layout"):
+                joint = [f"{font} {defaults[font]}" for font in sorted(changed)]
+                if separator:
+                    joint.append(separator)
+                lines[k - 1 : following + 1] = joint
+                k += len(joint) - 1
+            changed = set()
+        elif line.split(" ")[0] in defaults:
+            font, value = line.split(" ", 1)
+            if value == defaults[font]:
+                changed.discard(font)
+            else:
+                changed.add(font)
 
 
 def revert_flex_inset(document, name, LaTeXname):
