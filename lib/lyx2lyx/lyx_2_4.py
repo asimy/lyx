@@ -5656,7 +5656,7 @@ def convert_hyper_other(document):
             break
         j = find_end_of_inset(document.body, i)
         if j == -1:
-            document.warning("Cannot find end of inset at line " << str(i))
+            document.warning("Cannot find end of inset at line " + str(i))
             i += 1
             continue
         k = find_token(document.body, 'type "', i, j)
@@ -5684,7 +5684,7 @@ def revert_hyper_other(document):
             break
         j = find_end_of_inset(document.body, i)
         if j == -1:
-            document.warning("Cannot find end of inset at line " << str(i))
+            document.warning("Cannot find end of inset at line " + str(i))
             i += 1
             continue
         k = find_token(document.body, 'type "other"', i, j)
