@@ -1543,6 +1543,16 @@ xcolor_names = [
     "X11:Purple0",
 ]
 
+# From the names in LyX documents (e.g. "x11:blue1") to those above
+latex_colors = {name.lower(): name for name in xcolor_names}
+
+
+def latex_color_name(color: str) -> str:
+    "Return the name of a color of xcolor in LaTeX. Other colors keep their name."
+    if color in latex_colors:
+        return latex_colors[color].split(":")[1]
+    return color
+
 
 def revert_textcolor(document: LyX_base) -> None:
     "revert new \\textcolor colors to TeX code"
@@ -1863,11 +1873,8 @@ def revert_colorbox(document: LyX_base) -> None:
             continue
 
         bothcolors = framecolor + backcolor
-        for color in list(xcolor_names):
-            if framecolor == color.lower():
-                framecolor = color.split(":")[1]
-            if backcolor == color.lower():
-                backcolor = color.split(":")[1]
+        framecolor = latex_color_name(framecolor)
+        backcolor = latex_color_name(backcolor)
 
         add_xcolor_to_preamble(
             document, "x11:" in bothcolors, "svg:" in bothcolors, "dvips:" in bothcolors
@@ -1935,13 +1942,21 @@ def revert_colortbl(document: LyX_base) -> None:
 
     # save some variables
     handledcolors = []
-    xcolor = False
+    # The sets of xcolor to load: X11, SVG or DVIPS
+    colorsets = set()
     colortbl = False
-    x11 = False
-    svg = False
-    dvips = False
     tables = False
     preamble = []
+
+    def handle_color(color: str) -> None:
+        "Register the set of a color that is only used in tables."
+        if color in handledcolors:
+            return
+        # Colors that are also otherwise used, and custom colors, will be
+        # reverted later on
+        if color in latex_colors and not is_color_used(document, color):
+            colorsets.add(latex_colors[color].split(":")[0])
+        handledcolors.append(color)
 
     # Start with the global settings
     gbordercol = ""
@@ -1955,30 +1970,11 @@ def revert_colortbl(document: LyX_base) -> None:
     else:
         gbordercol = get_value(document.header, "\\table_border_color", i)
         del document.header[i]
-        # check whether it is a color also otherwise used
-        color_used = is_color_used(document, gbordercol)
-        if color_used:
-            handledcolors.append(gbordercol)
-        # check whether it is a known latexcolor only used here
-        for color in list(xcolor_names):
-            if gbordercol == color.lower():
-                if not color_used and color.find(":") != -1:
-                    xcolor = True
-                    x11 = color.find("X11:") != -1
-                    svg = color.find("SVG:") != -1
-                    dvips = color.find("DVIPS:") != -1
-        # if not there is nothing more to do (customcolors will
-        # be reverted later on)
-        else:
-            # No need to check again for this later
-            handledcolors.append(gbordercol)
+        handle_color(gbordercol)
 
         # Add preamble code
         if gbordercol != "default":
-            bordercolor_tex = gbordercol
-            for color in list(xcolor_names):
-                if gbordercol == color.lower():
-                    bordercolor_tex = color.split(":")[1]
+            bordercolor_tex = latex_color_name(gbordercol)
             preamble.append("\\arrayrulecolor{%s}" % bordercolor_tex)
             colortbl = True
 
@@ -1989,31 +1985,11 @@ def revert_colortbl(document: LyX_base) -> None:
     else:
         goddrowcol = get_value(document.header, "\\table_odd_row_color", i)
         del document.header[i]
-        if goddrowcol not in handledcolors:
-            # check whether it is a color also otherwise used
-            color_used = is_color_used(document, goddrowcol)
-            if color_used:
-                handledcolors.append(goddrowcol)
-            # check whether it is a known latexcolor only used here
-            for color in list(xcolor_names):
-                if goddrowcol == color.lower():
-                    if not color_used and color.find(":") != -1:
-                        xcolor = True
-                        x11 |= color.find("X11:") != -1
-                        svg |= color.find("SVG:") != -1
-                        dvips |= color.find("DVIPS:") != -1
-            # if not there is nothing more to do (customcolors will
-            # be reverted later on)
-            else:
-                # No need to check again for this later
-                handledcolors.append(goddrowcol)
+        handle_color(goddrowcol)
 
         # get LaTeX color name
         if goddrowcol != "default":
-            goddrowcolor_tex = goddrowcol
-            for color in list(xcolor_names):
-                if goddrowcol == color.lower():
-                    goddrowcolor_tex = color.split(":")[1]
+            goddrowcolor_tex = latex_color_name(goddrowcol)
 
     gevenrowcolor_tex = ""
     i = find_token(document.header, "\\table_even_row_color", 0)
@@ -2022,31 +1998,11 @@ def revert_colortbl(document: LyX_base) -> None:
     else:
         gevenrowcol = get_value(document.header, "\\table_even_row_color", i)
         del document.header[i]
-        if gevenrowcol not in handledcolors:
-            # check whether it is a color also otherwise used
-            color_used = is_color_used(document, gevenrowcol)
-            if color_used:
-                handledcolors.append(gevenrowcol)
-            # check whether it is a known latexcolor only used here
-            for color in list(xcolor_names):
-                if gevenrowcol == color.lower():
-                    if not color_used and color.find(":") != -1:
-                        xcolor = True
-                        x11 |= color.find("X11:") != -1
-                        svg |= color.find("SVG:") != -1
-                        dvips |= color.find("DVIPS:") != -1
-            # if not there is nothing more to do (customcolors will
-            # be reverted later on)
-            else:
-                # No need to check again for this later
-                handledcolors.append(gevenrowcol)
+        handle_color(gevenrowcol)
 
         # get LaTeX color name
         if gevenrowcol != "default":
-            gevenrowcolor_tex = gevenrowcol
-            for color in list(xcolor_names):
-                if gevenrowcol == color.lower():
-                    gevenrowcolor_tex = color.split(":")[1]
+            gevenrowcolor_tex = latex_color_name(gevenrowcol)
 
     i = find_token(document.header, "\\table_alt_row_colors_start", 0)
     if i == -1:
@@ -2083,24 +2039,7 @@ def revert_colortbl(document: LyX_base) -> None:
             # default or global value; nothing more to do
             continue
 
-        if bcval not in handledcolors:
-            # check whether it is a color also otherwise used
-            color_used = is_color_used(document, bcval)
-            if color_used:
-                handledcolors.append(bcval)
-            # check whether it is a known latexcolor only used here
-            for color in list(xcolor_names):
-                if bcval == color.lower():
-                    if not color_used and color.find(":") != -1:
-                        xcolor = True
-                        x11 |= color.find("X11:") != -1
-                        svg |= color.find("SVG:") != -1
-                        dvips |= color.find("DVIPS:") != -1
-            # if not there is nothing more to do
-            # (customcolors will be reverted later on)
-            else:
-                # No need to check again for this later
-                handledcolors.append(bcval)
+        handle_color(bcval)
 
         # Add ERT
         lay = get_containing_layout(document.body, i)
@@ -2115,10 +2054,7 @@ def revert_colortbl(document: LyX_base) -> None:
             i += 1
             continue
         # get LaTeX color name
-        bcval_tex = bcval
-        for color in list(xcolor_names):
-            if bcval == color.lower():
-                bcval_tex = color.split(":")[1]
+        bcval_tex = latex_color_name(bcval)
         begcmd = put_cmd_in_ert("\\arrayrulecolor{%s}" % bcval_tex)
         endcmd = put_cmd_in_ert("\\arrayrulecolor{%s}" % bordercolor_tex)
         document.body[endlay:endlay] = endcmd
@@ -2196,24 +2132,7 @@ def revert_colortbl(document: LyX_base) -> None:
 
         altrowfonts = [erc, orc]
         for arf in altrowfonts:
-            if arf not in handledcolors:
-                # check whether it is a color also otherwise used
-                color_used = is_color_used(document, arf)
-                if color_used:
-                    handledcolors.append(arf)
-                # check whether it is a known latexcolor only used here
-                for color in list(xcolor_names):
-                    if arf == color.lower():
-                        if not color_used and color.find(":") != -1:
-                            xcolor = True
-                            x11 |= color.find("X11:") != -1
-                            svg |= color.find("SVG:") != -1
-                            dvips |= color.find("DVIPS:") != -1
-                # if not there is nothing more to do
-                # (customcolors will be reverted later on)
-                else:
-                    # No need to check again for this later
-                    handledcolors.append(arf)
+            handle_color(arf)
 
         # Add ERT
         lay = get_containing_layout(document.body, i)
@@ -2228,13 +2147,9 @@ def revert_colortbl(document: LyX_base) -> None:
             i += 1
             continue
         # get LaTeX color names
-        orc_tex = orc
-        erc_tex = erc
-        for color in list(xcolor_names):
-            if orc == color.lower():
-                orc_tex = color.split(":")[1]
-            elif erc == color.lower():
-                erc_tex = color.split(":")[1]
+        # FIXME: The name for the even rows is wrong if both have the same color
+        orc_tex = latex_color_name(orc)
+        erc_tex = latex_color_name(erc) if erc != orc else erc
         if orc_tex == "default":
             orc_tex = ""
         if erc_tex == "default":
@@ -2266,24 +2181,7 @@ def revert_colortbl(document: LyX_base) -> None:
             # default; nothing more to do
             continue
 
-        if ccval not in handledcolors:
-            # check whether it is a color also otherwise used
-            color_used = is_color_used(document, ccval)
-            if color_used:
-                handledcolors.append(ccval)
-            # check whether it is a known latexcolor only used here
-            for color in list(xcolor_names):
-                if ccval == color.lower():
-                    if not color_used and color.find(":") != -1:
-                        xcolor = True
-                        x11 |= color.find("X11:") != -1
-                        svg |= color.find("SVG:") != -1
-                        dvips |= color.find("DVIPS:") != -1
-            # if not there is nothing more to do
-            # (customcolors will be reverted later on)
-            else:
-                # No need to check again for this later
-                handledcolors.append(ccval)
+        handle_color(ccval)
 
         # Add ERT
         lay = find_token(document.body, "\\begin_layout Plain Layout", i)
@@ -2292,10 +2190,7 @@ def revert_colortbl(document: LyX_base) -> None:
             i += 1
             continue
         # get LaTeX color name
-        ccval_tex = ccval
-        for color in list(xcolor_names):
-            if ccval == color.lower():
-                ccval_tex = color.split(":")[1]
+        ccval_tex = latex_color_name(ccval)
         cmd = put_cmd_in_ert("\\cellcolor{%s}" % ccval_tex)
         document.body[lay + 1 : lay + 1] = cmd
         colortbl = True
@@ -2345,24 +2240,7 @@ def revert_colortbl(document: LyX_base) -> None:
             # default; nothing more to do
             continue
 
-        if rcval not in handledcolors:
-            # check whether it is a color also otherwise used
-            color_used = is_color_used(document, rcval)
-            if color_used:
-                handledcolors.append(rcval)
-            # check whether it is a known latexcolor only used here
-            for color in list(xcolor_names):
-                if rcval == color.lower():
-                    if not color_used and color.find(":") != -1:
-                        xcolor = True
-                        x11 |= color.find("X11:") != -1
-                        svg |= color.find("SVG:") != -1
-                        dvips |= color.find("DVIPS:") != -1
-            # if not there is nothing more to do
-            # (customcolors will be reverted later on)
-            else:
-                # No need to check again for this later
-                handledcolors.append(rcval)
+        handle_color(rcval)
 
         # Add ERT
         lay = find_token(document.body, "\\begin_layout Plain Layout", i)
@@ -2371,10 +2249,7 @@ def revert_colortbl(document: LyX_base) -> None:
             i += 1
             continue
         # get LaTeX color name
-        rcval_tex = rcval
-        for color in list(xcolor_names):
-            if rcval == color.lower():
-                rcval_tex = color.split(":")[1]
+        rcval_tex = latex_color_name(rcval)
         cmd = put_cmd_in_ert("\\rowcolor{%s}%s%s" % (rcval_tex, clo, cro))
         document.body[lay + 1 : lay + 1] = cmd
         colortbl = True
@@ -2426,31 +2301,11 @@ def revert_colortbl(document: LyX_base) -> None:
             # default or special entry; nothing more to do
             continue
 
-        if ccval not in handledcolors:
-            # check whether it is a color also otherwise used
-            color_used = is_color_used(document, ccval)
-            if color_used:
-                handledcolors.append(ccval)
-            # check whether it is a known latexcolor only used here
-            for color in list(xcolor_names):
-                if ccval == color.lower():
-                    if not color_used and color.find(":") != -1:
-                        xcolor = True
-                        x11 |= color.find("X11:") != -1
-                        svg |= color.find("SVG:") != -1
-                        dvips |= color.find("DVIPS:") != -1
-            # if not there is nothing more to do
-            # (customcolors will be reverted later on)
-            else:
-                # No need to check again for this later
-                handledcolors.append(ccval)
+        handle_color(ccval)
 
         # Add value to special header
         # get LaTeX color name
-        ccval_tex = ccval
-        for color in list(xcolor_names):
-            if ccval == color.lower():
-                ccval_tex = color.split(":")[1]
+        ccval_tex = latex_color_name(ccval)
         # In 2.4 this is the whole declaration of the column
         attributes = dict(re.findall(r'(\w+)="([^"]*)"', document.body[i]))
         special = colored_column(attributes, ccval_tex, clo, cro)
@@ -2469,19 +2324,15 @@ def revert_colortbl(document: LyX_base) -> None:
             ccval = m.group(1)
             if ccval not in handledcolors:
                 # check whether it is a known latexcolor only used here
-                for color in list(xcolor_names):
-                    x11 |= "X11:" + ccval == color
-                    svg |= "SVG:" + ccval == color
-                    dvips |= "DVIPS:" + ccval == color
-                    xcolor |= (
-                        "X11:" + ccval == color
-                        or "SVG:" + ccval == color
-                        or "DVIPS:" + ccval == color
-                    )
+                for colorset in ("X11", "SVG", "DVIPS"):
+                    if f"{colorset}:{ccval}" in xcolor_names:
+                        colorsets.add(colorset)
 
     # To conclude, the preamble stuff
-    if xcolor:
-        add_xcolor_to_preamble(document, x11, svg, dvips, tables)
+    if colorsets:
+        add_xcolor_to_preamble(
+            document, "X11" in colorsets, "SVG" in colorsets, "DVIPS" in colorsets, tables
+        )
     if colortbl:
         add_to_preamble(document, ["\\usepackage{colortbl}"])
     if len(preamble) > 0:
