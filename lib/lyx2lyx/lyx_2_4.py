@@ -74,14 +74,14 @@ def createkey(pkg, options):
 
 class fontinfo:
     def __init__(self):
-        self.fontname = None  # key into font2pkgmap
-        self.fonttype = None  # roman,sans,typewriter,math
+        self.fontname = ""  # key into font2pkgmap
+        self.fonttype = ""  # roman,sans,typewriter,math
         self.scaletype = None  # None,sf,tt
         self.scaleopt = None  # None, 'scaled', 'scale'
         self.scaleval = 1
-        self.package = None
+        self.package = ""
         self.options = []
-        self.pkgkey = None  # key into pkg2fontmap
+        self.pkgkey = ""  # key into pkg2fontmap
         self.osfopt = None  # None, string
         self.osfdef = "false"  # "false" or "true"
 
@@ -345,7 +345,9 @@ def convert_fonts(document, fm, osfoption="osf"):
         if i == -1:
             return
         mo = rpkg.search(document.preamble[i])
-        if mo is None or not mo.group(2):
+        if mo is None:
+            continue
+        if not mo.group(2):
             options = []
         else:
             options = mo.group(2).replace(" ", "").split(",")
@@ -510,7 +512,7 @@ def revert_fonts(document, fm, fontmap, OnlyWithXOpts=False, WithXOpts=False):
                 del document.header[x]
         words[0] = '"default"'
         document.header[i] = ft + " " + " ".join(words)
-        if fontinfo.scaleopt is not None:
+        if fontinfo.scaletype is not None and fontinfo.scaleopt is not None:
             xval = get_value(document.header, "\\font_" + fontinfo.scaletype + "_scale", 0)
             mo = rscales.search(xval)
             if mo is not None:
@@ -1084,7 +1086,7 @@ def revert_vcolumns(document):
                 varwidth = get_option_value(document.body[m], "varwidth")
                 alignment = get_option_value(document.body[m], "alignment")
                 special = get_option_value(document.body[m], "special")
-                col_info.append([width, varwidth, alignment, special, m])
+                col_info.append((width, varwidth, alignment, special, m))
                 m += 1
 
             # Now parse cells
@@ -5009,7 +5011,7 @@ def revert_vcolumns2(document):
                 alignment = get_option_value(document.body[m], "alignment")
                 valignment = get_option_value(document.body[m], "valignment")
                 special = get_option_value(document.body[m], "special")
-                col_info.append([width, varwidth, alignment, valignment, special, m])
+                col_info.append((width, varwidth, alignment, valignment, special, m))
                 m += 1
 
             # Now parse cells
@@ -5229,10 +5231,9 @@ def convert_vcolumns2(document):
                     vcand = False
                     cvw = find_token(document.body, "begin{cellvarwidth}", begcell, endcell)
                     if cvw != -1:
-                        vcand = (
-                            document.body[cvw - 1] == "\\backslash"
-                            and get_containing_inset(document.body, cvw)[0] == "ERT"
-                        )
+                        inset = get_containing_inset(document.body, cvw)
+                        if inset and inset[0] == "ERT":
+                            vcand = document.body[cvw - 1] == "\\backslash"
                     if vcand:
                         # Remove ERTs with cellvarwidth env
                         ecvw = find_token(document.body, "end{cellvarwidth}", begcell, endcell)
@@ -6029,7 +6030,10 @@ def convert_cov_options(document):
                 continue
             k = find_token(document.body, "\\begin_inset Argument item:1", i, j)
             # Skip the arguments of paragraphs inside an inset of the example
-            while k != -1 and get_containing_layout(document.body, k)[1] != i:
+            while k != -1:
+                parent = get_containing_layout(document.body, k)
+                if parent and parent[1] == i:
+                    break
                 k = find_token(document.body, "\\begin_inset Argument item:1", k + 1, j)
             if k != -1:
                 document.body[k] = "\\begin_inset Argument item:2"
@@ -6171,7 +6175,8 @@ def revert_exarg2(document):
             arg = find_token(document.body, "\\begin_inset Argument " + name, arg + 1, end)
             if arg == -1:
                 return -1
-            if get_containing_layout(document.body, arg)[0] == style:
+            parent = get_containing_layout(document.body, arg)
+            if parent and parent[0] == style:
                 return arg
 
     layouts = ["Numbered Example", "Subexample"]
@@ -6211,13 +6216,11 @@ def revert_exarg2(document):
                     continue
 
             arg = find_token(document.body, "\\begin_inset Argument 1", i, l)
-            if (
-                arg != -1
-                and layouttype
-                != "\\begin_layout " + get_containing_layout(document.body, arg)[0]
-            ):
-                # this is not our argument!
-                arg = -1
+            if arg != -1:
+                parent = get_containing_layout(document.body, arg)
+                if not parent or layouttype != "\\begin_layout " + parent[0]:
+                    # this is not our argument!
+                    arg = -1
             if subexpl or arg == -1:
                 iarg = find_own_argument("item:1", i, l)
                 if iarg == -1:
