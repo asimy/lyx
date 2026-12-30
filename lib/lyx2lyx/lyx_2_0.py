@@ -932,12 +932,14 @@ def revert_mhchem(document):
 
     if mhchem == 1:  # "auto"
         i = 0
-        while i != 1 and mhchem == 1:
+        while True:
             i = find_token(document.body, "\\begin_inset Formula", i)
+            if i == -1:
+                break
             j = find_end_of_inset(document.body, i)
             if j == -1:
                 break
-            if (True for line in document.body[i:j] if r"\ce{" in line or r"\cf{" in line):
+            if any(r"\ce{" in line or r"\cf{" in line for line in document.body[i:j]):
                 mhchem = 2
                 break
             i += 1
