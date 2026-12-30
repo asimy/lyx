@@ -35,7 +35,6 @@ from lyx2lyx_tools import (
     revert_flex_inset,
     revert_language,
     str2bool,
-    wrap_bibtex_in_note,
 )
 from parser_tools import (
     count_pars_in_inset,
@@ -1221,6 +1220,23 @@ def revert_vcolumns(document: LyX_base) -> None:
             add_to_preamble(document, ["\\usepackage{varwidth}"])
 
 
+def add_bibencoding(document: LyX_base, encoding: str) -> None:
+    """Add the encoding of the bibliography files to the biblatex options"""
+    biblio_options = ""
+    h = find_token(document.header, "\\biblio_options", 0)
+    if h != -1:
+        biblio_options = get_value(document.header, "\\biblio_options", h)
+        if "bibencoding" not in biblio_options:
+            document.header[h] += ",bibencoding=%s" % encoding
+    else:
+        bs = find_token(document.header, "\\biblatex_bibstyle", 0)
+        if bs == -1:
+            # this should not happen
+            document.warning("Malformed LyX document! No \\biblatex_bibstyle header found!")
+        else:
+            document.header[bs - 1 : bs - 1] = ["\\biblio_options bibencoding=" + encoding]
+
+
 def revert_bibencoding(document: LyX_base) -> None:
     """Revert bibliography encoding"""
 
@@ -1312,23 +1328,7 @@ def revert_bibencoding(document: LyX_base) -> None:
         # Re-find inset end line
         j = find_end_of_inset(document.body, i)
         if biblatex:
-            biblio_options = ""
-            h = find_token(document.header, "\\biblio_options", 0)
-            if h != -1:
-                biblio_options = get_value(document.header, "\\biblio_options", h)
-                if "bibencoding" not in biblio_options:
-                    document.header[h] += ",bibencoding=%s" % encodings[encoding]
-            else:
-                bs = find_token(document.header, "\\biblatex_bibstyle", 0)
-                if bs == -1:
-                    # this should not happen
-                    document.warning(
-                        "Malformed LyX document! No \\biblatex_bibstyle header found!"
-                    )
-                else:
-                    document.header[bs - 1 : bs - 1] = [
-                        "\\biblio_options bibencoding=" + encodings[encoding]
-                    ]
+            add_bibencoding(document, encodings[encoding])
         elif encoding in other_encodings:
             document.warning(f"The bibliography encoding {encoding} is not kept")
         else:
@@ -2388,93 +2388,49 @@ def revert_tablestyle(document: LyX_base) -> None:
 
 
 def revert_bibfileencodings(document: LyX_base) -> None:
-    """Revert individual Biblatex bibliography encodings"""
+    """Revert individual Biblatex bibliography encodings
 
-    # Get cite engine
+    LyX 2.3 writes \\addbibresource by itself and only knows one encoding for all
+    the files, so this is all that can be kept."""
+
     engine = get_header_value(document, r"\cite_engine", "basic")
-
-    # Check if biblatex
     biblatex = engine in ["biblatex", "biblatex-natbib"]
 
-    # Map lyx to latex encoding names
-    encodings = {
-        "utf8": "utf8",
-        "utf8x": "utf8x",
-        "armscii8": "armscii8",
-        "iso8859-1": "latin1",
-        "iso8859-2": "latin2",
-        "iso8859-3": "latin3",
-        "iso8859-4": "latin4",
-        "iso8859-5": "iso88595",
-        "iso8859-6": "8859-6",
-        "iso8859-7": "iso-8859-7",
-        "iso8859-8": "8859-8",
-        "iso8859-9": "latin5",
-        "iso8859-13": "latin7",
-        "iso8859-15": "latin9",
-        "iso8859-16": "latin10",
-        "applemac": "applemac",
-        "cp437": "cp437",
-        "cp437de": "cp437de",
-        "cp850": "cp850",
-        "cp852": "cp852",
-        "cp855": "cp855",
-        "cp858": "cp858",
-        "cp862": "cp862",
-        "cp865": "cp865",
-        "cp866": "cp866",
-        "cp1250": "cp1250",
-        "cp1251": "cp1251",
-        "cp1252": "cp1252",
-        "cp1255": "cp1255",
-        "cp1256": "cp1256",
-        "cp1257": "cp1257",
-        "koi8-r": "koi8-r",
-        "koi8-u": "koi8-u",
-        "pt154": "pt154",
-        "utf8-platex": "utf8",
-        "ascii": "ascii",
-    }
-
+    individual = False
+    encodings = set()
     i = 0
     while True:
-        i = find_token(document.body, "\\begin_inset CommandInset bibtex", i + 1)
+        i = find_token(document.body, r"\begin_inset CommandInset bibtex", i + 1)
         if i == -1:
             break
         j = find_end_of_inset(document.body, i)
         if j == -1:
             document.warning("Can't find end of bibtex inset at line %d!!" % (i))
             continue
-        encodings = get_quoted_value(document.body, "file_encodings", i, j)
-        if not encodings:
-            i = j
-            continue
+        # The encoding of the files that do not have their own
+        general = get_quoted_value(document.body, "encoding", i, j, "default")
         bibfiles = get_quoted_value(document.body, "bibfiles", i, j).split(",")
-        opts = get_quoted_value(document.body, "biblatexopts", i, j)
-        if len(bibfiles) == 0:
-            document.warning("Bibtex inset at line %d does not have a bibfile!" % (i))
-        # remove encoding line
-        k = find_token(document.body, "file_encodings", i, j)
-        if k != -1:
-            del document.body[k]
-        # Re-find inset end line
-        j = find_end_of_inset(document.body, i)
-        if biblatex:
-            enclist = encodings.split("\t")
-            encmap = dict()
-            for pp in enclist:
-                ppp = pp.split(" ", 1)
-                encmap[ppp[0]] = ppp[1]
-            for bib in bibfiles:
-                pr = "\\addbibresource"
-                if bib in encmap.keys():
-                    pr += "[bibencoding=" + encmap[bib] + "]"
-                pr += "{" + bib + "}"
-                add_to_preamble(document, [pr])
-            # Insert ERT \\printbibliography and wrap bibtex inset to a Note
-            j = wrap_bibtex_in_note(document, i, j, "printbibliography", opts)
+        file_encodings = get_quoted_value(document.body, "file_encodings", i, j, delete=True)
+        encmap = {}
+        for entry in file_encodings.split("\t"):
+            bib, _, encoding = entry.partition(" ")
+            if encoding and encoding != "general":
+                encmap[bib] = encoding
+                individual = True
+        for bib in bibfiles:
+            encoding = encmap.get(bib, general)
+            # Both names mean the encoding of the document
+            encodings.add("auto" if encoding == "default" else encoding)
 
-        i = j
+    if not biblatex or not individual:
+        return
+    if len(encodings) == 1:
+        add_bibencoding(document, encodings.pop())
+    else:
+        document.warning(
+            "LyX 2.3 needs the same encoding for all bibliography files, but they have: "
+            + ", ".join(sorted(encodings))
+        )
 
 
 def revert_cmidruletrimming(document: LyX_base) -> None:
