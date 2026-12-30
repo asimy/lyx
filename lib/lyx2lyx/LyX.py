@@ -19,6 +19,8 @@
 
 "The LyX module has all the rules related with different lyx file formats."
 
+from __future__ import annotations
+
 import codecs
 import gzip
 import io
@@ -35,6 +37,11 @@ from parser_tools import (
     find_token,
     get_value,
 )
+
+TYPE_CHECKING = False
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from typing import TextIO
 
 try:
     import lyx2lyx_version
@@ -53,7 +60,7 @@ default_debug__ = 2
 # Private helper functions
 
 
-def minor_versions(major, last_minor_version):
+def minor_versions(major: str, last_minor_version: int) -> list[str]:
     """Generate minor versions, using major as prefix and minor
     versions from 0 until last_minor_version, plus the generic version.
 
@@ -79,7 +86,7 @@ original_tex2lyx_version = re.compile(r".*?tex2lyx ([\d.]*)")
 ##
 # file format information:
 #  file, supported formats, stable release versions, layout format
-format_relation = [
+format_relation: list[tuple[str, Sequence[int], list[str], int]] = [
     ("0_06", [200], minor_versions("0.6", 4), 0),
     ("0_08", [210], minor_versions("0.8", 6) + ["0.7"], 0),
     ("0_10", [210], minor_versions("0.10", 7) + ["0.9"], 0),
@@ -120,7 +127,7 @@ if not format_relation[-1][1]:
 ####################################################################
 
 
-def formats_list():
+def formats_list() -> list[int]:
     "Returns a list with supported file formats."
     formats = []
     for version in format_relation:
@@ -130,7 +137,7 @@ def formats_list():
     return formats
 
 
-def format_info():
+def format_info() -> str:
     "Returns a list with the supported file formats."
     template = """
 %s\tstable format:       %s
@@ -157,7 +164,7 @@ def format_info():
     return out + "\n"
 
 
-def get_end_format():
+def get_end_format() -> int:
     "Returns the more recent file format available."
     # this check will fail only when we have a new version
     # and there is no format change yet.
@@ -166,7 +173,7 @@ def get_end_format():
     return format_relation[-2][1][-1]
 
 
-def get_backend(textclass):
+def get_backend(textclass: str) -> str:
     "For _textclass_ returns its backend."
     if textclass == "linuxdoc" or textclass == "manpage":
         return "linuxdoc"
@@ -175,7 +182,7 @@ def get_backend(textclass):
     return "latex"
 
 
-def trim_eol(line):
+def trim_eol(line: str) -> str:
     "Remove end of line char(s)."
     if line[-1] != "\n" and line[-1] != "\r":
         # May happen for the last line of a document
@@ -186,7 +193,7 @@ def trim_eol(line):
         return line[:-1]
 
 
-def trim_eol_binary(line):
+def trim_eol_binary(line: bytes) -> bytes:
     "Remove end of line char(s)."
     if line[-1] != 10 and line[-1] != 13:
         # May happen for the last line of a document
@@ -197,7 +204,7 @@ def trim_eol_binary(line):
         return line[:-1]
 
 
-def get_language_encoding(language, default=None):
+def get_language_encoding(language: str, default: str | None = None) -> str:
     """Returns the encoding of a language in the formats before unicode.
     A language that LyX did not have then gets the encoding given by default."""
     from lyx2lyx_lang import lang
@@ -209,7 +216,7 @@ def get_language_encoding(language, default=None):
     return default or lang["default"][3]
 
 
-def get_encoding(language, inputencoding, format, cjk_encoding):
+def get_encoding(language: str, inputencoding: str, format: int, cjk_encoding: str) -> str:
     "Returns enconding of the lyx file"
     if format > 248:
         return "utf8"
@@ -242,19 +249,19 @@ class LyX_base:
 
     def __init__(
         self,
-        end_format="",
-        end_layoutformat=0,
-        input="",
-        output="",
-        error="",
-        debug=default_debug__,
-        try_hard=False,
-        cjk_encoding="",
-        final_version="",
-        systemlyxdir="",
-        language="english",
-        encoding="auto",
-    ):
+        end_format: str | None = "",
+        end_layoutformat: int = 0,
+        input: str | None = "",
+        output: str | None = "",
+        error: str | None = "",
+        debug: int = default_debug__,
+        try_hard: bool = False,
+        cjk_encoding: str = "",
+        final_version: str | None = "",
+        systemlyxdir: str | None = "",
+        language: str = "english",
+        encoding: str = "auto",
+    ) -> None:
         """Arguments:
         end_format: final format that the file should be converted, as text.
         input: the name of the input source, if empty resort to standard input.
@@ -262,9 +269,12 @@ class LyX_base:
         error: the name of the error file, if empty use the standard error.
         debug: debug level, O means no debug, as its value increases be more verbose.
         """
+        self.input: io.BufferedIOBase
         self.choose_input(input)
+        self.output: TextIO  # from choose_output()
         self.output_name = output
 
+        self.err: TextIO
         if error:
             self.err = open(error, "w")
         else:
@@ -325,21 +335,21 @@ class LyX_base:
         # layout of the text class. LyX will parse it as default layout.
         # FIXME: Read the layout file and use the real default layout
         self.default_layout = ""
-        self.header = []
-        self.preamble = []
-        self.body = []
+        self.header: list[str] = []
+        self.preamble: list[str] = []
+        self.body: list[str] = []
         self.status = 0
         self.encoding = encoding
         self.language = language
         self.systemlyxdir = systemlyxdir
 
-    def warning(self, message, debug_level=default_debug__):
+    def warning(self, message: str, debug_level: int = default_debug__) -> None:
         """Emits warning to self.error, if the debug_level is less
         than the self.debug."""
         if debug_level <= self.debug:
             self.err.write("lyx2lyx warning: " + message + "\n")
 
-    def error(self, message):
+    def error(self, message: str) -> None:
         "Emits a warning and exits if not in try_hard mode."
         self.warning(message)
         if not self.try_hard:
@@ -348,7 +358,7 @@ class LyX_base:
 
         self.status = 2
 
-    def read(self):
+    def read(self) -> None:
         """Reads a file into the self.header and
         self.body parts, from self.input."""
 
@@ -447,7 +457,7 @@ class LyX_base:
                 break
             self.body.append(trim_eol(line))
 
-    def write(self):
+    def write(self) -> None:
         "Writes the LyX file to self.output."
         self.choose_output(self.output_name)
         self.set_version()
@@ -467,7 +477,7 @@ class LyX_base:
         for line in header + [""] + self.body:
             self.output.write(line + "\n")
 
-    def choose_output(self, output):
+    def choose_output(self, output: str | None) -> None:
         """Choose output streams dealing transparently with
         compressed files."""
 
@@ -491,7 +501,7 @@ class LyX_base:
             else:
                 self.output = open(sys.stdout.fileno(), "w", encoding=self.encoding)
 
-    def choose_input(self, input):
+    def choose_input(self, input: str | None) -> None:
         """Choose input stream, dealing transparently with
         compressed files."""
 
@@ -511,7 +521,7 @@ class LyX_base:
             self.input = os.fdopen(sys.stdin.fileno(), "rb")
             self.compressed = False
 
-    def lyxformat(self, format):
+    def lyxformat(self, format: str) -> int:
         "Returns the file format representation, an integer."
         result = format_re.match(format)
         if result:
@@ -528,7 +538,7 @@ class LyX_base:
 
         return number
 
-    def read_version(self):
+    def read_version(self) -> str | None:
         """Searchs for clues of the LyX version used to write the
         file, returns the most likely value, or None otherwise."""
 
@@ -555,7 +565,7 @@ class LyX_base:
         self.warning(str(self.header[:2]))
         return None
 
-    def set_version(self):
+    def set_version(self) -> None:
         "Set the header with the version used."
 
         initial_comment = " ".join(
@@ -580,7 +590,7 @@ class LyX_base:
         if self.header[1][0] == "#":
             del self.header[1]
 
-    def read_format(self):
+    def read_format(self) -> int:
         "Read from the header the fileformat of the present LyX file."
         for line in self.header:
             result = fileformat.match(line)
@@ -590,7 +600,7 @@ class LyX_base:
         self.error("Invalid LyX File: Missing format.")
         sys.exit(1)  # impossible to go on, even in try_hard mode
 
-    def set_format(self):
+    def set_format(self) -> None:
         "Set the file format of the file, in the header."
         if self.format <= 217:
             format = str(float(self.format) / 100)
@@ -599,12 +609,12 @@ class LyX_base:
         i = find_token(self.header, "\\lyxformat", 0)
         self.header[i] = "\\lyxformat %s" % format
 
-    def set_textclass(self):
+    def set_textclass(self) -> None:
         i = find_token(self.header, "\\textclass", 0)
         self.header[i] = "\\textclass %s" % self.textclass
 
     # Note that the module will be added at the END of the extant ones
-    def add_module(self, module):
+    def add_module(self, module: str) -> None:
         "Append module to the modules list."
         i = find_token(self.header, "\\begin_modules", 0)
         if i == -1:
@@ -625,7 +635,7 @@ class LyX_base:
             return
         self.header.insert(j, module)
 
-    def del_module(self, module):
+    def del_module(self, module: str) -> bool:
         "Delete `module` from module list, return success."
         modlist = self.get_module_list()
         if module not in modlist:
@@ -633,7 +643,7 @@ class LyX_base:
         self.set_module_list([line for line in modlist if line != module])
         return True
 
-    def get_module_list(self):
+    def get_module_list(self) -> list[str]:
         "Return list of modules."
         i = find_token(self.header, "\\begin_modules", 0)
         if i == -1:
@@ -641,7 +651,7 @@ class LyX_base:
         j = find_token(self.header, "\\end_modules", i)
         return self.header[i + 1 : j]
 
-    def set_module_list(self, mlist):
+    def set_module_list(self, mlist: list[str]) -> None:
         i = find_token(self.header, "\\begin_modules", 0)
         if i == -1:
             # No modules yet included
@@ -660,7 +670,7 @@ class LyX_base:
             mlist = ["\\begin_modules"] + mlist + ["\\end_modules"]
         self.header[i:j] = mlist
 
-    def set_parameter(self, param, value):
+    def set_parameter(self, param: str, value: object) -> None:
         "Set the value of the header parameter."
         i = find_token(self.header, "\\" + param, 0)
         if i == -1:
@@ -668,14 +678,14 @@ class LyX_base:
             return
         self.header[i] = f"\\{param} {str(value)}"
 
-    def is_default_layout(self, layout):
+    def is_default_layout(self, layout: str) -> int:
         "Check whether a layout is the default layout of this class."
         # FIXME: Check against the real text class default layout
         if layout == "Standard" or layout == self.default_layout:
             return 1
         return 0
 
-    def convert(self):
+    def convert(self) -> None:
         "Convert from current (self.format) to self.end_format."
         if self.format == self.end_format:
             self.warning(
@@ -729,7 +739,7 @@ class LyX_base:
                 if self.end_format == self.format:
                     return
 
-    def chain(self):
+    def chain(self) -> tuple[str, list[str]]:
         """This is where all the decisions related with the
         conversion are taken.  It returns a list of modules needed to
         convert the LyX file from self.format to self.end_format"""
@@ -796,7 +806,7 @@ class LyX_base:
         self.warning(f"Convertion mode: {mode}\tsteps{steps}", 10)
         return mode, steps
 
-    def append_local_layout(self, new_layout):
+    def append_local_layout(self, new_layout: str | list[str]) -> None:
         "Append `new_layout` to the local layouts."
         # new_layout may be a string or a list of strings (lines)
         if isinstance(new_layout, str):
@@ -824,7 +834,7 @@ class LyX_base:
 
         self.header[i + 1 : i + 1] = new_layout
 
-    def del_local_layout(self, layout_def):
+    def del_local_layout(self, layout_def: list[str]) -> bool:
         "Delete `layout_def` from local layouts, return success."
         i = find_complete_lines(self.header, layout_def)
         if i == -1:
@@ -839,7 +849,7 @@ class LyX_base:
         self.header[i:j] = []
         return True
 
-    def check_local_layouts(self):
+    def check_local_layouts(self) -> None:
         "Check whether local layout formats are supported in final version."
         i = 0
         while True:
@@ -865,7 +875,7 @@ class LyX_base:
                     break
             i += 1
 
-    def del_from_header(self, lines):
+    def del_from_header(self, lines: list[str]) -> bool:
         "Delete `lines` from the document header, return success."
         i = find_complete_lines(self.header, lines)
         if i == -1:
@@ -943,17 +953,17 @@ class File(LyX_base):
 
     def __init__(
         self,
-        end_format="",
-        end_layoutformat=0,
-        input="",
-        output="",
-        error="",
-        debug=default_debug__,
-        try_hard=False,
-        cjk_encoding="",
-        final_version="",
-        systemlyxdir="",
-    ):
+        end_format: str | None = "",
+        end_layoutformat: int = 0,
+        input: str | None = "",
+        output: str | None = "",
+        error: str | None = "",
+        debug: int = default_debug__,
+        try_hard: bool = False,
+        cjk_encoding: str = "",
+        final_version: str | None = "",
+        systemlyxdir: str | None = "",
+    ) -> None:
         LyX_base.__init__(
             self,
             end_format,

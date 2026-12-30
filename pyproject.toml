@@ -31,7 +31,14 @@ python-version = "3.10"
 # The modules of lyx2lyx import each other by name
 root = ["lib/lyx2lyx"]
 
+[tool.ty.analysis]
+# Made from lyx2lyx_version.py.in when LyX is built
+allowed-unresolved-imports = ["lyx2lyx_version"]
+
 [tool.ty.src]
 # Only the files with type annotations. Add the other converters of
 # lyx2lyx when they are annotated.
-include = ["lib/lyx2lyx/parser_tools.py"]
+include = [
+    "lib/lyx2lyx/LyX.py",
+    "lib/lyx2lyx/parser_tools.py",
+]
