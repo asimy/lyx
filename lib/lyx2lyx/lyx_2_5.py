@@ -653,8 +653,8 @@ def revert_nomencl(document: LyX_base) -> None:
         i += 1
 
 
-def convert_index_sc(document: LyX_base) -> None:
-    """Convert index special characters to ERT."""
+def replace_index_chars(document: LyX_base, replacements: dict[str, list[str]]) -> None:
+    """Replace characters outside ERT in index insets by the given lines."""
 
     i = 0
     while True:
@@ -670,12 +670,11 @@ def convert_index_sc(document: LyX_base) -> None:
             i += 1
             continue
 
-        escchars = ["!", "@", "|"]
-        for ec in escchars:
+        for char, replacement in replacements.items():
             k = i
             while True:
                 j = find_end_of_inset(document.body, i)
-                k = find_substring(document.body, ec, k, j)
+                k = find_substring(document.body, char, k, j)
                 if k == -1:
                     break
                 inInset = get_containing_inset(document.body, k)
@@ -684,57 +683,24 @@ def convert_index_sc(document: LyX_base) -> None:
                     continue
 
                 line = document.body[k]
-                chunks = line.split(ec)
+                chunks = line.split(char)
                 repl = []
                 for ch in chunks[:-1]:
-                    repl += [ch]
-                    repl += put_cmd_in_ert(ec)
-                repl += chunks[-1:]
-                document.body[k : k + 1] = repl
-        i += 1
-
-
-def revert_index_sc(document: LyX_base) -> None:
-    """Escape index special characters."""
-
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Index", i)
-        if i == -1:
-            return
-
-        j = find_end_of_inset(document.body, i)
-        if j == -1:
-            document.warning(
-                "Malformed LyX document: Can't find end of index inset at line %d" % i
-            )
-            i += 1
-            continue
-
-        escchars = ["!", "@", "|"]
-        for ec in escchars:
-            k = i
-            while True:
-                j = find_end_of_inset(document.body, i)
-                k = find_substring(document.body, ec, k, j)
-                if k == -1:
-                    break
-                inInset = get_containing_inset(document.body, k)
-                if inInset and inInset[0] == "ERT":
-                    k += 1
-                    continue
-
-                line = document.body[k]
-                chunks = line.split(ec)
-                repl = []
-                for ch in chunks[:-1]:
-                    repl += [ch]
-                    repl += put_cmd_in_ert('"')
-                    repl += [ec]
+                    repl += [ch] + replacement
                 repl += chunks[-1:]
                 document.body[k : k + 1] = repl
                 k += len(repl)
         i += 1
+
+
+def convert_index_sc(document: LyX_base) -> None:
+    """Convert index special characters to ERT."""
+    replace_index_chars(document, {char: put_cmd_in_ert(char) for char in "!@|"})
+
+
+def revert_index_sc(document: LyX_base) -> None:
+    """Escape index special characters."""
+    replace_index_chars(document, {char: put_cmd_in_ert('"') + [char] for char in "!@|"})
 
 
 def revert_nomentbl(document: LyX_base) -> None:
