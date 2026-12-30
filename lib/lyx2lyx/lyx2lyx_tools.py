@@ -75,6 +75,13 @@ pop_argument(document, name, i):
 join_paragraphs(document, i[, separator]):
   Joins the paragraphs of the inset that begins at line i.
 
+get_header_value(document, token[, default]):
+  Returns the value of a header that each document must have. If it is
+  missing, warns and returns the default.
+
+uses_polyglossia(document):
+  Tells whether the languages are set with polyglossia, and not with babel.
+
 convert_info_insets(document, type, func):
   Applies func to the argument of all info insets matching certain types
   type : the type to match. This can be a regular expression.
@@ -782,6 +789,22 @@ def convert_info_insets(document: LyX_base, type: str, func: Callable[[str], str
         i += 3
 
 
+def get_header_value(document: LyX_base, token: str, default: str = "") -> str:
+    "Return the value of the header `token`, or warn and return `default` if it is missing."
+    i = find_token(document.header, token)
+    if i == -1:
+        document.warning(f"Malformed document! Missing {token}")
+        return default
+    return get_value(document.header, token, i)
+
+
+def uses_polyglossia(document: LyX_base) -> bool:
+    "Tell whether the languages are set with polyglossia, and not with babel."
+    if not get_bool_value(document.header, r"\use_non_tex_fonts"):
+        return False
+    return get_header_value(document, r"\language_package") in ("default", "auto")
+
+
 def insert_document_option(document: LyX_base, option: str) -> None:
     "Insert _option_ as a document option."
 
@@ -844,16 +867,7 @@ def revert_language(
 ) -> None:
     "Revert native language support"
 
-    # Does the document use polyglossia?
-    use_polyglossia = False
-    if get_bool_value(document.header, "\\use_non_tex_fonts"):
-        i = find_token(document.header, "\\language_package")
-        if i == -1:
-            document.warning("Malformed document! Missing \\language_package")
-        else:
-            pack = get_value(document.header, "\\language_package", i)
-            if pack in ("default", "auto"):
-                use_polyglossia = True
+    use_polyglossia = uses_polyglossia(document)
 
     # Do we use this language with polyglossia?
     with_polyglossia = use_polyglossia and polyglossianame != ""

@@ -24,6 +24,7 @@ from datetime import date, datetime, time
 
 from lyx2lyx_tools import (
     add_to_preamble,
+    get_header_value,
     insert_to_preamble,
     join_paragraphs,
     latex_length,
@@ -1195,17 +1196,10 @@ def revert_bibencoding(document: LyX_base) -> None:
     """Revert bibliography encoding"""
 
     # Get cite engine
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     # Check if biblatex
-    biblatex = False
-    if engine in ["biblatex", "biblatex-natbib"]:
-        biblatex = True
+    biblatex = engine in ["biblatex", "biblatex-natbib"]
 
     # Map lyx to latex encoding names
     encodings = {
@@ -2478,17 +2472,10 @@ def revert_bibfileencodings(document: LyX_base) -> None:
     """Revert individual Biblatex bibliography encodings"""
 
     # Get cite engine
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     # Check if biblatex
-    biblatex = False
-    if engine in ["biblatex", "biblatex-natbib"]:
-        biblatex = True
+    biblatex = engine in ["biblatex", "biblatex-natbib"]
 
     # Map lyx to latex encoding names
     encodings = {
@@ -3999,12 +3986,7 @@ def revert_dupqualicites(document: LyX_base) -> None:
     # we need to revert those with multiple uses of the same key.
 
     # Get cite engine
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     if engine not in ["biblatex", "biblatex-natbib"]:
         return

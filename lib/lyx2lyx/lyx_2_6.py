@@ -39,6 +39,7 @@ import unicodedata
 #    str2bool
 from lyx2lyx_tools import (
     add_to_preamble,
+    get_header_value,
     insert_document_option,
     latex_length,
     put_cmd_in_ert,
@@ -98,12 +99,7 @@ def revert_xref_defs(
     document: LyX_base, prfx: str, form: str, counter: str, alias: list[str]
 ) -> None:
     """Revert supported xref defs to preamble code"""
-    package = "refstyle"
-    i = find_token(document.header, "\\crossref_package", 0)
-    if i == -1:
-        document.warning("Missing \\crossref_package header!")
-    else:
-        package = get_value(document.header, "\\crossref_package", i)
+    package = get_header_value(document, r"\crossref_package", "refstyle")
 
     have_ref = False
     i = 0
@@ -318,12 +314,7 @@ def convert_refname(document: LyX_base) -> None:
 def revert_mathref(document: LyX_base) -> None:
     "Revert advanced formatted refs to LaTeX"
 
-    package = "refstyle"
-    i = find_token(document.header, "\\crossref_package", 0)
-    if i == -1:
-        document.warning("Missing \\crossref_package header!")
-    else:
-        package = get_value(document.header, "\\crossref_package", i)
+    package = get_header_value(document, r"\crossref_package", "refstyle")
 
     # \cmd[opt]{arg}[features], the last one in the line
     regexp = re.compile(
@@ -1721,14 +1712,8 @@ def revert_specialfonts(document: LyX_base) -> None:
     }
 
     # Does the document use polyglossia?
-    use_polyglossia = False
-    i = find_token(document.header, "\\language_package")
-    if i == -1:
-        document.warning("Malformed document! Missing \\language_package")
-    else:
-        pack = get_value(document.header, "\\language_package", i)
-        if pack in ("default", "auto", "polyglossia"):
-            use_polyglossia = True
+    package = get_header_value(document, r"\language_package")
+    use_polyglossia = package in ("default", "auto", "polyglossia")
 
     # Add preamble code
     cmd = ""

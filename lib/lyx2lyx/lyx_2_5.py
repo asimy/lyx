@@ -29,12 +29,14 @@ import re
 #    str2bool
 from lyx2lyx_tools import (
     add_to_preamble,
+    get_header_value,
     hex2ratio,
     latex_length,
     lyx2latex,
     pop_argument,
     put_cmd_in_ert,
     revert_language,
+    uses_polyglossia,
 )
 
 # Uncomment only what you need to import, please (parser_tools):
@@ -295,17 +297,13 @@ def convert_biblatex_chicago(document: LyX_base) -> None:
         return
 
     # 1. Get cite engine
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     # 2. If biblatex set to chicago
     if engine not in ["biblatex", "biblatex-natbib"]:
         return
 
+    i = find_token(document.header, r"\cite_engine")
     document.header[i] = "\\cite_engine biblatex-chicago"
 
     i = find_token(document.header, "\\biblio_options", 0)
@@ -329,18 +327,14 @@ def revert_biblatex_chicago(document: LyX_base) -> None:
     """Revert biblatex-chicago to ERT where necessary"""
 
     # 1. Get cite engine
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     # 2. Do we use biblatex-chicago?
     if engine != "biblatex-chicago":
         return
 
     # 3. Reset cite engine
+    i = find_token(document.header, r"\cite_engine")
     document.header[i] = "\\cite_engine biblatex"
 
     # 4. Set cite type
@@ -437,12 +431,7 @@ def revert_nptextcite(document: LyX_base) -> None:
     """Revert \\nptextcite and MLA's autocite variants to ERT"""
 
     # 1. Get cite engine
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     # 2. Do we use biblatex?
     if engine != "biblatex" and engine != "biblatex-natbib":
@@ -787,18 +776,7 @@ def revert_new_polyglossia_languages(document: LyX_base) -> None:
     """Emulate support for Simplified Chinese, Traditional Chinese, Japanese, Sorani Kurdish,
     Classic, Ecclesiastic and Medieval Latin, N'ko, Odia, Punjabi, and Uyghur with polyglossia."""
 
-    # Does the document use polyglossia?
-    use_polyglossia = False
-    if get_bool_value(document.header, "\\use_non_tex_fonts"):
-        i = find_token(document.header, "\\language_package")
-        if i == -1:
-            document.warning("Malformed document! Missing \\language_package")
-        else:
-            pack = get_value(document.header, "\\language_package", i)
-            if pack in ("default", "auto"):
-                use_polyglossia = True
-
-    if not use_polyglossia:
+    if not uses_polyglossia(document):
         return
 
     #    lyxname:    (babelname, polyglossianame, polyglossiaopts)
@@ -839,18 +817,7 @@ def revert_new_babel_languages(document: LyX_base) -> None:
     Punjabi, Russian (Petrine orthography), Sanskrit, Syriac, Tamil, Telugu, Tibetan,
     Urdu, and Uyghur with babel."""
 
-    # Does the document use polyglossia?
-    use_polyglossia = False
-    if get_bool_value(document.header, "\\use_non_tex_fonts"):
-        i = find_token(document.header, "\\language_package")
-        if i == -1:
-            document.warning("Malformed document! Missing \\language_package")
-        else:
-            pack = get_value(document.header, "\\language_package", i)
-            if pack in ("default", "auto"):
-                use_polyglossia = True
-
-    if use_polyglossia:
+    if uses_polyglossia(document):
         return
 
     #    lyxname:    (babelname, polyglossianame, polyglossiaopts, babelprovide)
@@ -2514,12 +2481,7 @@ def convert_reflists(document: LyX_base) -> None:
 def revert_reflists(document: LyX_base) -> None:
     "Reverts crossref lists and ranges to ERT"
 
-    package = "refstyle"
-    i = find_token(document.header, "\\crossref_package", 0)
-    if i == -1:
-        document.warning("Missing \\crossref_package header!")
-    else:
-        package = get_value(document.header, "\\crossref_package", i)
+    package = get_header_value(document, r"\crossref_package", "refstyle")
 
     # Check and revert insets
     need_zref_clever = False

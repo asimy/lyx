@@ -24,6 +24,7 @@ import re
 from LyX import LyX_base, get_language_encoding
 from lyx2lyx_tools import (
     add_to_preamble,
+    get_header_value,
     insert_document_option,
     insert_to_preamble,
     is_document_option,
@@ -649,12 +650,7 @@ def revert_dynamicquotes(document: LyX_base) -> None:
         del document.header[i]
 
     # Get global style
-    style = "english"
-    i = find_token(document.header, "\\quotes_style", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\quotes_style")
-    else:
-        style = get_value(document.header, "\\quotes_style", i)
+    style = get_header_value(document, r"\quotes_style", "english")
 
     s = "e"
     if style == "english":
@@ -1037,17 +1033,13 @@ def revert_biblatex(document: LyX_base) -> None:
     #
 
     # 1. Get cite engine
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     # 2. Store biblatex state and revert to natbib
     biblatex = False
     if engine in ["biblatex", "biblatex-natbib"]:
         biblatex = True
+        i = find_token(document.header, r"\cite_engine")
         document.header[i] = "\\cite_engine natbib"
 
     # 3. Store and remove new document headers
@@ -1293,12 +1285,7 @@ def revert_citekeyonly(document: LyX_base) -> None:
 def revert_bibpackopts(document: LyX_base) -> None:
     "Revert support for natbib/jurabib package options"
 
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     if engine not in ["natbib", "jurabib"]:
         return
@@ -1341,12 +1328,7 @@ def revert_qualicites(document: LyX_base) -> None:
     }
 
     # Get cite engine
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     biblatex = engine in ["biblatex", "biblatex-natbib"]
 
@@ -1506,17 +1488,10 @@ def revert_multibib(document: LyX_base) -> None:
     "Revert multibib support"
 
     # 1. Get cite engine
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     # 2. Do we use biblatex?
-    biblatex = False
-    if engine in ["biblatex", "biblatex-natbib"]:
-        biblatex = True
+    biblatex = engine in ["biblatex", "biblatex-natbib"]
 
     # 3. Store and remove multibib document header
     multibib = ""
@@ -1700,17 +1675,10 @@ def revert_chapterbib(document: LyX_base) -> None:
     "Revert chapterbib support"
 
     # 1. Get cite engine
-    engine = "basic"
-    i = find_token(document.header, "\\cite_engine", 0)
-    if i == -1:
-        document.warning("Malformed document! Missing \\cite_engine")
-    else:
-        engine = get_value(document.header, "\\cite_engine", i)
+    engine = get_header_value(document, r"\cite_engine", "basic")
 
     # 2. Do we use biblatex?
-    biblatex = False
-    if engine in ["biblatex", "biblatex-natbib"]:
-        biblatex = True
+    biblatex = engine in ["biblatex", "biblatex-natbib"]
 
     # 3. Store multibib document header value
     multibib = ""
