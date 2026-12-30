@@ -409,9 +409,7 @@ def revert_splitindex(document):
             return
         if useindices:
             line = document.header[i]
-            l = re.compile(r"\\index (.*)$")
-            m = l.match(line)
-            iname = m.group(1)
+            iname = line[len("\\index ") :]
             ishortcut = get_value(document.header, "\\shortcut", i, k)
             if ishortcut != "":
                 preamble.append("\\newindex[" + iname + "]{" + ishortcut + "}")
@@ -423,13 +421,12 @@ def revert_splitindex(document):
     # these need to have the argument removed
     i = 0
     while True:
-        i = find_token(document.body, "\\begin_inset Index", i)
+        # The space leaves out the insets IndexMacro
+        i = find_token(document.body, "\\begin_inset Index ", i)
         if i == -1:
             break
         line = document.body[i]
-        l = re.compile(r"\\begin_inset Index (.*)$")
-        m = l.match(line)
-        itype = m.group(1)
+        itype = line[len("\\begin_inset Index ") :]
         if itype == "idx" or useindices == "false":
             document.body[i] = "\\begin_inset Index"
         else:
@@ -727,9 +724,7 @@ def revert_percent_vspace_lengths(document):
             break
         # only revert if a custom length was set and if
         # it used a percent length
-        r = re.compile(r"\\begin_inset VSpace (.*)$")
-        m = r.match(document.body[i])
-        length = m.group(1)
+        length = document.body[i][len("\\begin_inset VSpace ") :]
         if length in ("defskip", "smallskip", "medskip", "bigskip", "vfill"):
             i += 1
             continue
