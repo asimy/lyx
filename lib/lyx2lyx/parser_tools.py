@@ -771,7 +771,7 @@ def count_pars_in_inset(lines, i):
     Counts the paragraphs within this inset
     """
     ins = get_containing_inset(lines, i)
-    if ins == -1:
+    if not ins:
         return -1
     pars = 0
     for j in range(ins[1], ins[2]):
