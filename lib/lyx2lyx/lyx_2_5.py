@@ -2039,9 +2039,8 @@ def revert_colortbl(document: LyX_base) -> None:
             i += 1
             continue
         # get LaTeX color names
-        # FIXME: The name for the even rows is wrong if both have the same color
         orc_tex = latex_color_name(orc)
-        erc_tex = latex_color_name(erc) if erc != orc else erc
+        erc_tex = latex_color_name(erc)
         if orc_tex == "default":
             orc_tex = ""
         if erc_tex == "default":
