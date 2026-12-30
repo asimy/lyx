@@ -5428,8 +5428,10 @@ def revert_index_macros(document):
                                     document.body[iimpl + 1 : xiim]
                                     + document.body[xiime + 1 : iimple]
                                 )
+                                if xxicont and not xxicont[0]:
+                                    del xxicont[0]
                                 # construct the latex sequence
-                                icont = xicont + put_cmd_in_ert("@") + xxicont[1:]
+                                icont = xicont + put_cmd_in_ert("@") + xxicont
                 if len(subentry) > 0:
                     if icont[0] == "\\begin_layout Plain Layout":
                         subentry2 = icont[1:]
