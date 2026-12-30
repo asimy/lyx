@@ -173,12 +173,20 @@ count_pars_in_inset(lines, i):
 
 """
 
+from __future__ import annotations
+
 import os
 import re
 
+TYPE_CHECKING = False
+if TYPE_CHECKING:
+    from typing import Literal, TypeVar
+
+    T = TypeVar("T")
+
 
 # Utilities for one line
-def check_token(line, token):
+def check_token(line: str, token: str) -> bool:
     """check_token(line, token) -> bool
 
     Return True if token is present in line and is the first element
@@ -189,7 +197,7 @@ def check_token(line, token):
     return line.startswith(token)
 
 
-def is_nonempty_line(line):
+def is_nonempty_line(line: str) -> bool:
     """is_nonempty_line(line) -> bool
 
     Return False if line is either empty or it has only whitespaces,
@@ -198,7 +206,9 @@ def is_nonempty_line(line):
 
 
 # Utilities for a list of lines
-def find_token(lines, token, start=0, end=0, ignorews=False):
+def find_token(
+    lines: list[str], token: str, start: int = 0, end: int = 0, ignorews: bool = False
+) -> int:
     """find_token(lines, token, start[[, end], ignorews]) -> int
 
     Return the lowest line where token is found, and is the first
@@ -229,11 +239,13 @@ def find_token(lines, token, start=0, end=0, ignorews=False):
     return -1
 
 
-def find_token_exact(lines, token, start=0, end=0):
+def find_token_exact(lines: list[str], token: str, start: int = 0, end: int = 0) -> int:
     return find_token(lines, token, start, end, True)
 
 
-def find_tokens(lines, tokens, start=0, end=0, ignorews=False):
+def find_tokens(
+    lines: list[str], tokens: list[str], start: int = 0, end: int = 0, ignorews: bool = False
+) -> int:
     """find_tokens(lines, tokens, start[[, end], ignorews]) -> int
 
     Return the lowest line where one token in tokens is found, and is
@@ -259,11 +271,13 @@ def find_tokens(lines, tokens, start=0, end=0, ignorews=False):
     return -1
 
 
-def find_tokens_exact(lines, tokens, start=0, end=0):
+def find_tokens_exact(lines: list[str], tokens: list[str], start: int = 0, end: int = 0) -> int:
     return find_tokens(lines, tokens, start, end, True)
 
 
-def has_token(lines, token, directory="", visited=None):
+def has_token(
+    lines: list[str], token: str, directory: str = "", visited: set[str] | None = None
+) -> bool:
     """has_token(lines, token[, directory[, visited]]) -> bool
 
     Checks whether one of the lines starts with token,
@@ -312,7 +326,7 @@ def has_token(lines, token, directory="", visited=None):
     return False
 
 
-def find_substring(lines, sub, start=0, end=0):
+def find_substring(lines: list[str], sub: str, start: int = 0, end: int = 0) -> int:
     """find_substring(lines, sub[, start[, end]]) -> int
 
     Return the lowest line number `i` in [start, end] where
@@ -328,7 +342,7 @@ def find_substring(lines, sub, start=0, end=0):
     return -1
 
 
-def find_re(lines, rexp, start=0, end=0):
+def find_re(lines: list[str], rexp: re.Pattern[str], start: int = 0, end: int = 0) -> int:
     """find_re(lines, rexp[, start[, end]]) -> int
 
     Return the lowest line number `i` in [start, end] where the regular
@@ -346,7 +360,7 @@ def find_re(lines, rexp, start=0, end=0):
     return -1
 
 
-def find_token_backwards(lines, token, start):
+def find_token_backwards(lines: list[str], token: str, start: int) -> int:
     """find_token_backwards(lines, token, start) -> int
 
     Return the highest line where token is found, and is the first
@@ -359,7 +373,7 @@ def find_token_backwards(lines, token, start):
     return -1
 
 
-def find_tokens_backwards(lines, tokens, start):
+def find_tokens_backwards(lines: list[str], tokens: list[str], start: int) -> int:
     """find_tokens_backwards(lines, token, start) -> int
 
     Return the highest line where token is found, and is the first
@@ -374,7 +388,9 @@ def find_tokens_backwards(lines, tokens, start):
     return -1
 
 
-def find_complete_lines(lines, sublines, start=0, end=0):
+def find_complete_lines(
+    lines: list[str], sublines: list[str], start: int = 0, end: int = 0
+) -> int:
     """Find first occurence of sequence `sublines` in list `lines`.
     Return index of first line or -1 on failure.
 
@@ -420,7 +436,7 @@ def find_complete_lines(lines, sublines, start=0, end=0):
         return -1
 
 
-def find_across_lines(lines, sub, start=0, end=0):
+def find_across_lines(lines: list[str], sub: str, start: int = 0, end: int = 0) -> int:
     sublines = sub.splitlines()
     if len(sublines) > 2:
         # at least 3 lines: the middle one(s) are complete -> use index search
@@ -450,7 +466,14 @@ def find_across_lines(lines, sub, start=0, end=0):
     return -1
 
 
-def get_value(lines, token, start=0, end=0, default="", delete=False):
+def get_value(
+    lines: list[str],
+    token: str,
+    start: int = 0,
+    end: int = 0,
+    default: str = "",
+    delete: bool = False,
+) -> str:
     """Find `token` in `lines` and return part of line that follows it.
 
     Find the next line that looks like:
@@ -475,7 +498,14 @@ def get_value(lines, token, start=0, end=0, default="", delete=False):
     return default
 
 
-def get_quoted_value(lines, token, start=0, end=0, default="", delete=False):
+def get_quoted_value(
+    lines: list[str],
+    token: str,
+    start: int = 0,
+    end: int = 0,
+    default: str = "",
+    delete: bool = False,
+) -> str:
     """get_quoted_value(lines, token, start[[, end], default]) -> string
 
     Find the next line that looks like:
@@ -502,7 +532,14 @@ def get_quoted_value(lines, token, start=0, end=0, default="", delete=False):
 bool_values = {"true": True, "1": True, "false": False, "0": False}
 
 
-def get_bool_value(lines, token, start=0, end=0, default=None, delete=False):
+def get_bool_value(
+    lines: list[str],
+    token: str,
+    start: int = 0,
+    end: int = 0,
+    default: bool | None = None,
+    delete: bool = False,
+) -> bool | None:
     """get_bool_value(lines, token, start[[, end], default]) -> string
 
     Find the next line that looks like:
@@ -515,7 +552,9 @@ def get_bool_value(lines, token, start=0, end=0, default=None, delete=False):
     return bool_values.get(val, default)
 
 
-def set_bool_value(lines, token, value, start=0, end=0):
+def set_bool_value(
+    lines: list[str], token: str, value: bool, start: int = 0, end: int = 0
+) -> bool | None:
     """Find `token` in `lines` and set to bool(`value`).
 
     Return previous value. Raise `ValueError` if `token` is not in lines.
@@ -537,7 +576,7 @@ def set_bool_value(lines, token, value, start=0, end=0):
     return oldvalue
 
 
-def get_option_value(line, option):
+def get_option_value(line: str, option: str) -> str:
     rx = re.compile(option + r'\s*=\s*"([^"]+)"')
     m = rx.search(line)
     if not m:
@@ -545,7 +584,7 @@ def get_option_value(line, option):
     return m.group(1)
 
 
-def set_option_value(line, option, value):
+def set_option_value(line: str, option: str, value: str) -> str:
     rx = re.compile("(" + option + r'\s*=\s*")[^"]+"')
     m = rx.search(line)
     if not m:
@@ -553,7 +592,7 @@ def set_option_value(line, option, value):
     return re.sub(rx, r"\g<1>" + value + '"', line)
 
 
-def del_token(lines, token, start=0, end=0):
+def del_token(lines: list[str], token: str, start: int = 0, end: int = 0) -> bool:
     """del_token(lines, token, start, end) -> int
 
     Find the first line in lines where token is the first element
@@ -567,7 +606,9 @@ def del_token(lines, token, start=0, end=0):
     return True
 
 
-def del_complete_lines(lines, sublines, start=0, end=0):
+def del_complete_lines(
+    lines: list[str], sublines: list[str], start: int = 0, end: int = 0
+) -> bool:
     """Delete first occurence of `sublines` in list `lines`.
 
     Efficient deletion of a sub-list in a list. Works for any values.
@@ -588,7 +629,9 @@ def del_complete_lines(lines, sublines, start=0, end=0):
     return True
 
 
-def del_value(lines, token, start=0, end=0, default=None):
+def del_value(
+    lines: list[str], token: str, start: int = 0, end: int = 0, default: str | None = None
+) -> str | None:
     """
     Find the next line that looks like:
       token followed by other stuff
@@ -603,7 +646,7 @@ def del_value(lines, token, start=0, end=0, default=None):
     return lines.pop(i)[len(token) :].strip()
 
 
-def find_beginning_of(lines, i, start_token, end_token):
+def find_beginning_of(lines: list[str], i: int, start_token: str, end_token: str) -> int:
     count = 1
     while i > 0:
         i = find_tokens_backwards(lines, [start_token, end_token], i - 1)
@@ -618,7 +661,7 @@ def find_beginning_of(lines, i, start_token, end_token):
     return -1
 
 
-def find_end_of(lines, i, start_token, end_token):
+def find_end_of(lines: list[str], i: int, start_token: str, end_token: str) -> int:
     count = 1
     n = len(lines)
     while i < n:
@@ -634,7 +677,7 @@ def find_end_of(lines, i, start_token, end_token):
     return -1
 
 
-def find_nonempty_line(lines, start=0, end=0):
+def find_nonempty_line(lines: list[str], start: int = 0, end: int = 0) -> int:
     if end == 0:
         end = len(lines)
     for i in range(start, end):
@@ -643,22 +686,24 @@ def find_nonempty_line(lines, start=0, end=0):
     return -1
 
 
-def find_beginning_of_inset(lines, i):
+def find_beginning_of_inset(lines: list[str], i: int) -> int:
     "Find beginning of inset, where lines[i] is included."
     return find_beginning_of(lines, i, "\\begin_inset", "\\end_inset")
 
 
-def find_end_of_inset(lines, i):
+def find_end_of_inset(lines: list[str], i: int) -> int:
     "Find end of inset, where lines[i] is included."
     return find_end_of(lines, i, "\\begin_inset", "\\end_inset")
 
 
-def find_end_of_layout(lines, i):
+def find_end_of_layout(lines: list[str], i: int) -> int:
     "Find end of layout, where lines[i] is included."
     return find_end_of(lines, i, "\\begin_layout", "\\end_layout")
 
 
-def is_in_inset(lines, i, inset, default=(-1, -1)):
+def is_in_inset(
+    lines: list[str], i: int, inset: str, default: tuple[int, int] | T = (-1, -1)
+) -> tuple[int, int] | T:
     """
     Check if line i is in an inset of the given type.
     If so, return starting and ending lines, otherwise `default`.
@@ -681,7 +726,7 @@ def is_in_inset(lines, i, inset, default=(-1, -1)):
     return (start, end)
 
 
-def get_containing_inset(lines, i):
+def get_containing_inset(lines: list[str], i: int) -> tuple[str, int, int] | Literal[False]:
     """
     Finds out what kind of inset line i is within. Returns a
     list containing (i) what follows \\begin_inset on the line
@@ -713,7 +758,9 @@ def get_containing_inset(lines, i):
     return (inset, stins, endins)
 
 
-def get_containing_layout(lines, i):
+def get_containing_layout(
+    lines: list[str], i: int
+) -> tuple[str, int, int, int] | Literal[False]:
     """
     Find out what kind of layout line `i` is within.
     Return a tuple
@@ -764,7 +811,7 @@ def get_containing_layout(lines, i):
     return (layoutname, stlay, endlay, stpar)
 
 
-def count_pars_in_inset(lines, i):
+def count_pars_in_inset(lines: list[str], i: int) -> int:
     """
     Counts the paragraphs within this inset
     """
@@ -781,7 +828,7 @@ def count_pars_in_inset(lines, i):
     return pars
 
 
-def find_end_of_sequence(lines, i):
+def find_end_of_sequence(lines: list[str], i: int) -> int:
     """
     Returns the end of a sequence of identical layouts.
     """
