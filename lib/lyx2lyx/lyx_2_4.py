@@ -321,6 +321,9 @@ def createFontMapping(fontlist):
             )
         elif font == "libertinus":
             fm.expandFontMapping(["libertinus,serif"], "roman", None, "libertinus", None, "osf")
+        elif font == "libertinus-full":
+            fm.expandFontMapping(["libertinus"], "roman", None, "libertinus", None, "osf")
+        elif font == "libertinusmath":
             fm.expandFontMapping(
                 ["libertinusmath"], "math", None, "libertinust1math", None, None
             )
@@ -392,6 +395,9 @@ def convert_fonts(document, fm, osfoption="osf"):
             # The scale is a macro, so leave the package in the preamble
             continue
         fontinfo = fm.font2pkgmap[fn]
+        if fontinfo.fonttype == "math" and options:
+            # LyX has no options for math fonts
+            continue
         if has_osf and fontinfo.osfopt is None:
             # LyX has no old style figures for this font
             continue
@@ -4687,12 +4693,23 @@ def revert_line_vspaces(document):
         document.body[i : end + 1] = subst
 
 
+def libertinus_rm_mapping(document):
+    """
+    Map the Libertinus serif font. LyX loads the package without the option
+    "serif", and so with all its fonts, if no other sans or typewriter font is set.
+    """
+    fonts = [get_value(document.header, f"\\font_{tp}") for tp in ("sans", "typewriter")]
+    if all(font.startswith('"default"') for font in fonts):
+        return createFontMapping(["libertinus-full"])
+    return createFontMapping(["libertinus"])
+
+
 def convert_libertinus_rm_fonts(document):
     """Handle Libertinus serif fonts definition to LaTeX"""
 
     if not get_bool_value(document.header, "\\use_non_tex_fonts"):
-        fm = createFontMapping(["Libertinus"])
-        convert_fonts(document, fm)
+        convert_fonts(document, libertinus_rm_mapping(document))
+        convert_fonts(document, createFontMapping(["libertinusmath"]))
 
 
 def revert_libertinus_rm_fonts(document):
@@ -4700,9 +4717,9 @@ def revert_libertinus_rm_fonts(document):
 
     if not get_bool_value(document.header, "\\use_non_tex_fonts"):
         fontmap = dict()
-        fm = createFontMapping(["libertinus"])
-        if revert_fonts(document, fm, fontmap):
-            add_preamble_fonts(document, fontmap)
+        revert_fonts(document, libertinus_rm_mapping(document), fontmap, WithXOpts=True)
+        revert_fonts(document, createFontMapping(["libertinusmath"]), fontmap)
+        add_preamble_fonts(document, fontmap)
 
 
 def revert_libertinus_sftt_fonts(document):
