@@ -25,3 +25,13 @@ select = ["E", "F", "I"]
 # line-too-long (E501)
 # ambiguous-variable-name (E741): Ambiguous variable name: `l`
 ignore = ["E501", "E741"]
+
+[tool.ty.environment]
+python-version = "3.10"
+# The modules of lyx2lyx import each other by name
+root = ["lib/lyx2lyx"]
+
+[tool.ty.src]
+# Only the files with type annotations. Add the other converters of
+# lyx2lyx when they are annotated.
+include = ["lib/lyx2lyx/parser_tools.py"]
