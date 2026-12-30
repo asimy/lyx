@@ -401,7 +401,7 @@ def revert_quotes(document):
         hebrew = False
         parent = get_containing_layout(document.body, k)
         ql = find_token_backwards(document.body, "\\lang", k)
-        if ql == -1 or ql < parent[1]:
+        if ql == -1 or not parent or ql < parent[1]:
             hebrew = document.language == "hebrew"
         elif document.body[ql] == "\\lang hebrew":
             hebrew = True
@@ -740,7 +740,7 @@ def revert_cjkquotes(document):
         cjk = False
         parent = get_containing_layout(document.body, k)
         ql = find_token_backwards(document.body, "\\lang", k)
-        if ql == -1 or ql < parent[1]:
+        if ql == -1 or not parent or ql < parent[1]:
             cjk = document.language in cjk_langs
         elif document.body[ql].split()[1] in cjk_langs:
             cjk = True
@@ -793,7 +793,7 @@ def revert_cjkquotes(document):
         cjk = False
         parent = get_containing_layout(document.body, k)
         ql = find_token_backwards(document.body, "\\lang", k)
-        if ql == -1 or ql < parent[1]:
+        if ql == -1 or not parent or ql < parent[1]:
             cjk = document.language in cjk_langs
         elif document.body[ql].split()[1] in cjk_langs:
             cjk = True
@@ -1737,6 +1737,10 @@ def revert_chapterbib(document):
                 i += 1
                 continue
             parent = get_containing_layout(document.body, i)
+            if not parent:
+                document.warning("Malformed LyX document: Can't find layout at line %d" % i)
+                i += 1
+                continue
             parbeg = parent[1]
 
             # Insert ERT \\newrefsection before inset
@@ -1782,6 +1786,10 @@ def revert_chapterbib(document):
                 i += 1
                 continue
             parent = get_containing_layout(document.body, i)
+            if not parent:
+                document.warning("Malformed LyX document: Can't find layout at line %d" % i)
+                i += 1
+                continue
             parbeg = parent[1]
             parend = parent[2]
 
@@ -1865,10 +1873,8 @@ def convert_dashligatures(document):
             if line.startswith("\\labelwidthstring"):
                 continue
             # do not touch hyphens in some insets (cf. lyx_2_2.convert_dashes):
-            try:
-                inset_type, start, end = get_containing_inset(lines, i)
-            except TypeError:  # no containing inset
-                inset_type, start, end = "no inset", -1, -1
+            inset = get_containing_inset(lines, i)
+            inset_type, start, end = inset if inset else ("no inset", -1, -1)
             if (
                 inset_type.split()[0]
                 in [
@@ -1885,11 +1891,11 @@ def convert_dashligatures(document):
             ):
                 i = end
                 continue
-            try:
-                layoutname, start, end, j = get_containing_layout(lines, i)
-            except TypeError:  # no (or malformed) containing layout
+            layout = get_containing_layout(lines, i)
+            if not layout:
                 document.warning("Malformed LyX document: Can't find layout at line %d" % i)
                 continue
+            layoutname, start, end, j = layout
             if not layoutname:
                 document.warning(
                     "Malformed LyX document: Missing layout name on line %d" % start
@@ -1946,10 +1952,8 @@ def revert_dashligatures(document):
         if line.startswith("\\labelwidthstring"):
             continue
         # do not touch hyphens in some insets (cf. lyx_2_2.convert_dashes):
-        try:
-            inset_type, start, end = get_containing_inset(document.body, i)
-        except TypeError:  # no containing inset
-            inset_type, start, end = "no inset", -1, -1
+        inset = get_containing_inset(document.body, i)
+        inset_type, start, end = inset if inset else ("no inset", -1, -1)
         if (
             inset_type.split()[0]
             in [
@@ -1966,11 +1970,11 @@ def revert_dashligatures(document):
         ):
             i = end
             continue
-        try:
-            layoutname, start, end, j = get_containing_layout(document.body, i)
-        except TypeError:  # no (or malformed) containing layout
+        layout = get_containing_layout(document.body, i)
+        if not layout:
             document.warning("Malformed LyX document: Can't find layout at body line %d" % i)
             continue
+        layoutname, start, end, j = layout
         if layoutname == "LyX-Code":
             i = end
             continue
