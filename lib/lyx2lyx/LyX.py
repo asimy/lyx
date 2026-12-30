@@ -242,13 +242,13 @@ class LyX_base:
 
     def __init__(
         self,
-        end_format=0,
+        end_format="",
         end_layoutformat=0,
         input="",
         output="",
         error="",
         debug=default_debug__,
-        try_hard=0,
+        try_hard=False,
         cjk_encoding="",
         final_version="",
         systemlyxdir="",
@@ -256,14 +256,14 @@ class LyX_base:
         encoding="auto",
     ):
         """Arguments:
-        end_format: final format that the file should be converted. (integer)
+        end_format: final format that the file should be converted, as text.
         input: the name of the input source, if empty resort to standard input.
         output: the name of the output file, if empty use the standard output.
         error: the name of the error file, if empty use the standard error.
         debug: debug level, O means no debug, as its value increases be more verbose.
         """
         self.choose_input(input)
-        self.output = output
+        self.output_name = output
 
         if error:
             self.err = open(error, "w")
@@ -298,6 +298,7 @@ class LyX_base:
                     break
             else:
                 self.error("%s: Version not supported." % final_version)
+                sys.exit(1)  # impossible to go on, even in try_hard mode
         else:
             self.end_format = get_end_format()
 
@@ -313,7 +314,7 @@ class LyX_base:
                 self.end_layoutformat = version[3]
                 break
 
-        self.final_version = final_version
+        self.final_version = final_version or ""
         self.warning("Final version: %s" % self.final_version, 10)
         self.warning("Final format: %d" % self.end_format, 10)
         self.warning("Final layout format: %d" % self.end_layoutformat, 10)
@@ -448,7 +449,7 @@ class LyX_base:
 
     def write(self):
         "Writes the LyX file to self.output."
-        self.choose_output(self.output)
+        self.choose_output(self.output_name)
         self.set_version()
         self.set_format()
         self.set_textclass()
@@ -514,17 +515,18 @@ class LyX_base:
         "Returns the file format representation, an integer."
         result = format_re.match(format)
         if result:
-            format = int(result.group(1) + result.group(2))
+            number = int(result.group(1) + result.group(2))
         elif format == "2":
-            format = 200
+            number = 200
         else:
-            self.error(str(format) + ": " + "Invalid LyX file.")
+            self.error(format + ": " + "Invalid LyX file.")
+            sys.exit(1)  # impossible to go on, even in try_hard mode
 
-        if format in formats_list():
-            return format
+        if number not in formats_list():
+            self.error(str(number) + ": " + "Format not supported.")
+            sys.exit(1)
 
-        self.error(str(format) + ": " + "Format not supported.")
-        return None
+        return number
 
     def read_version(self):
         """Searchs for clues of the LyX version used to write the
@@ -584,9 +586,9 @@ class LyX_base:
             result = fileformat.match(line)
             if result:
                 return self.lyxformat(result.group(1))
-        else:
-            self.error("Invalid LyX File: Missing format.")
-        return None
+
+        self.error("Invalid LyX File: Missing format.")
+        sys.exit(1)  # impossible to go on, even in try_hard mode
 
     def set_format(self):
         "Set the file format of the file, in the header."
@@ -788,7 +790,7 @@ class LyX_base:
                     steps.append(step[0])
                     last_step = step
 
-            if last_step[1][-1] == self.end_format:
+            if last_step and last_step[1][-1] == self.end_format:
                 steps.pop()
 
         self.warning(f"Convertion mode: {mode}\tsteps{steps}", 10)
@@ -797,10 +799,8 @@ class LyX_base:
     def append_local_layout(self, new_layout):
         "Append `new_layout` to the local layouts."
         # new_layout may be a string or a list of strings (lines)
-        try:
+        if isinstance(new_layout, str):
             new_layout = new_layout.splitlines()
-        except AttributeError:
-            pass
         i = find_token(self.header, "\\begin_local_layout", 0)
         if i == -1:
             k = find_token(self.header, "\\language", 0)
@@ -943,13 +943,13 @@ class File(LyX_base):
 
     def __init__(
         self,
-        end_format=0,
+        end_format="",
         end_layoutformat=0,
         input="",
         output="",
         error="",
         debug=default_debug__,
-        try_hard=0,
+        try_hard=False,
         cjk_encoding="",
         final_version="",
         systemlyxdir="",
