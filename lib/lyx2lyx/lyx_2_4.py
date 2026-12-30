@@ -2963,240 +2963,73 @@ def revert_drs(document):
         "\\begin_inset Flex NegDRS",
         "\\begin_inset Flex SDRS",
     ]
-    for drs in drses:
-        i = 0
-        while True:
-            i = find_token(document.body, drs, i + 1)
-            if i == -1:
-                break
-            j = find_end_of_inset(document.body, i)
-            if j == -1:
-                document.warning("Malformed LyX document: Can't find end of DRS inset")
-                continue
+    # Go backwards, so that a DRS inside another one is converted first
+    for i in range(len(document.body) - 1, -1, -1):
+        drs = document.body[i]
+        if drs not in drses:
+            continue
+        j = find_end_of_inset(document.body, i)
+        if j == -1:
+            document.warning("Malformed LyX document: Can't find end of DRS inset")
+            continue
 
-            # Check for arguments
-            arg = find_token(document.body, "\\begin_inset Argument 1", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            prearg1content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning(
-                        "Malformed LyX document: Can't find Argument 1 plain Layout"
-                    )
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                prearg1content = document.body[argbeginPlain + 1 : argendPlain - 2]
+        prearg1content = pop_argument(document, "1", i)
+        prearg2content = pop_argument(document, "2", i)
+        postarg1content = pop_argument(document, "post:1", i)
+        postarg2content = pop_argument(document, "post:2", i)
+        postarg3content = pop_argument(document, "post:3", i)
+        postarg4content = pop_argument(document, "post:4", i)
 
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
+        # The respective LaTeX command
+        cmd = "\\drs"
+        if drs == "\\begin_inset Flex DRS*":
+            cmd = "\\drs*"
+        elif drs == "\\begin_inset Flex IfThen-DRS":
+            cmd = "\\ifdrs"
+        elif drs == "\\begin_inset Flex Cond-DRS":
+            cmd = "\\condrs"
+        elif drs == "\\begin_inset Flex QDRS":
+            cmd = "\\qdrs"
+        elif drs == "\\begin_inset Flex NegDRS":
+            cmd = "\\negdrs"
+        elif drs == "\\begin_inset Flex SDRS":
+            cmd = "\\sdrs"
 
-            # re-find inset end
-            j = find_end_of_inset(document.body, i)
-            if j == -1:
-                document.warning("Malformed LyX document: Can't find end of DRS inset")
-                continue
+        # A new paragraph in the inset is only a new line in the LaTeX code
+        join_paragraphs(document, i, " ")
 
-            arg = find_token(document.body, "\\begin_inset Argument 2", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            prearg2content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning(
-                        "Malformed LyX document: Can't find Argument 2 plain Layout"
-                    )
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                prearg2content = document.body[argbeginPlain + 1 : argendPlain - 2]
+        beginPlain = find_token(document.body, "\\begin_layout Plain Layout", i)
+        endInset = find_end_of_inset(document.body, i)
+        endPlain = find_token_backwards(document.body, "\\end_layout", endInset)
+        precontent = put_cmd_in_ert(cmd)
+        precontent += put_cmd_in_ert("{") + prearg1content + put_cmd_in_ert("}")
+        if drs == "\\begin_inset Flex SDRS":
+            precontent += put_cmd_in_ert("{") + prearg2content + put_cmd_in_ert("}")
+        precontent += put_cmd_in_ert("{")
 
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
+        postcontent = []
+        if cmd == "\\qdrs" or cmd == "\\condrs" or cmd == "\\ifdrs":
+            postcontent = (
+                put_cmd_in_ert("}{")
+                + postarg1content
+                + put_cmd_in_ert("}{")
+                + postarg2content
+                + put_cmd_in_ert("}")
+            )
+            if cmd == "\\condrs" or cmd == "\\qdrs":
+                postcontent += put_cmd_in_ert("{") + postarg3content + put_cmd_in_ert("}")
+            if cmd == "\\qdrs":
+                postcontent += put_cmd_in_ert("{") + postarg4content + put_cmd_in_ert("}")
+        else:
+            postcontent = put_cmd_in_ert("}")
 
-            # re-find inset end
-            j = find_end_of_inset(document.body, i)
-            if j == -1:
-                document.warning("Malformed LyX document: Can't find end of DRS inset")
-                continue
-
-            arg = find_token(document.body, "\\begin_inset Argument post:1", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            postarg1content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning(
-                        "Malformed LyX document: Can't find Argument post:1 plain Layout"
-                    )
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                postarg1content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            # re-find inset end
-            j = find_end_of_inset(document.body, i)
-            if j == -1:
-                document.warning("Malformed LyX document: Can't find end of DRS inset")
-                continue
-
-            arg = find_token(document.body, "\\begin_inset Argument post:2", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            postarg2content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning(
-                        "Malformed LyX document: Can't find Argument post:2 plain Layout"
-                    )
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                postarg2content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            # re-find inset end
-            j = find_end_of_inset(document.body, i)
-            if j == -1:
-                document.warning("Malformed LyX document: Can't find end of DRS inset")
-                continue
-
-            arg = find_token(document.body, "\\begin_inset Argument post:3", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            postarg3content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning(
-                        "Malformed LyX document: Can't find Argument post:3 plain Layout"
-                    )
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                postarg3content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            # re-find inset end
-            j = find_end_of_inset(document.body, i)
-            if j == -1:
-                document.warning("Malformed LyX document: Can't find end of DRS inset")
-                continue
-
-            arg = find_token(document.body, "\\begin_inset Argument post:4", i, j)
-            endarg = find_end_of_inset(document.body, arg)
-            postarg4content = []
-            if arg != -1:
-                argbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", arg, endarg
-                )
-                if argbeginPlain == -1:
-                    document.warning(
-                        "Malformed LyX document: Can't find Argument post:4 plain Layout"
-                    )
-                    continue
-                argendPlain = find_end_of_inset(document.body, argbeginPlain)
-                postarg4content = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-                # remove Arg insets and paragraph, if it only contains this inset
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
-
-            # The respective LaTeX command
-            cmd = "\\drs"
-            if drs == "\\begin_inset Flex DRS*":
-                cmd = "\\drs*"
-            elif drs == "\\begin_inset Flex IfThen-DRS":
-                cmd = "\\ifdrs"
-            elif drs == "\\begin_inset Flex Cond-DRS":
-                cmd = "\\condrs"
-            elif drs == "\\begin_inset Flex QDRS":
-                cmd = "\\qdrs"
-            elif drs == "\\begin_inset Flex NegDRS":
-                cmd = "\\negdrs"
-            elif drs == "\\begin_inset Flex SDRS":
-                cmd = "\\sdrs"
-
-            beginPlain = find_token(document.body, "\\begin_layout Plain Layout", i)
-            endInset = find_end_of_inset(document.body, i)
-            endPlain = find_token_backwards(document.body, "\\end_layout", endInset)
-            precontent = put_cmd_in_ert(cmd)
-            precontent += put_cmd_in_ert("{") + prearg1content + put_cmd_in_ert("}")
-            if drs == "\\begin_inset Flex SDRS":
-                precontent += put_cmd_in_ert("{") + prearg2content + put_cmd_in_ert("}")
-            precontent += put_cmd_in_ert("{")
-
-            postcontent = []
-            if cmd == "\\qdrs" or cmd == "\\condrs" or cmd == "\\ifdrs":
-                postcontent = (
-                    put_cmd_in_ert("}{")
-                    + postarg1content
-                    + put_cmd_in_ert("}{")
-                    + postarg2content
-                    + put_cmd_in_ert("}")
-                )
-                if cmd == "\\condrs" or cmd == "\\qdrs":
-                    postcontent += put_cmd_in_ert("{") + postarg3content + put_cmd_in_ert("}")
-                if cmd == "\\qdrs":
-                    postcontent += put_cmd_in_ert("{") + postarg4content + put_cmd_in_ert("}")
-            else:
-                postcontent = put_cmd_in_ert("}")
-
-            document.body[endPlain : endInset + 1] = postcontent
-            document.body[beginPlain + 1 : beginPlain] = precontent
-            del document.body[i : beginPlain + 1]
-            if not cov_req:
-                document.append_local_layout("Provides covington 1")
-                add_to_preamble(document, ["\\usepackage{drs,covington}"])
-                cov_req = True
-            i = beginPlain
+        document.body[endPlain : endInset + 1] = postcontent
+        document.body[beginPlain + 1 : beginPlain] = precontent
+        del document.body[i : beginPlain + 1]
+        if not cov_req:
+            document.append_local_layout("Provides covington 1")
+            add_to_preamble(document, ["\\usepackage{drs,covington}"])
+            cov_req = True
 
 
 def revert_babelfont(document):
