@@ -931,6 +931,9 @@ def revert_new_babel_languages(document):
     have_oldrussian = False
     if document.language == "oldrussian":
         document.language = "russian"
+        i = find_token(document.header, "\\language oldrussian", 0)
+        if i != -1:
+            document.header[i] = "\\language russian"
         have_oldrussian = True
 
     i = 0
