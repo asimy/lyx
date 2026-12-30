@@ -196,7 +196,7 @@ def convert_separator(document):
             break
 
         lay = get_containing_layout(document.body, i)
-        if lay and lay[0] == "Plain Layout":
+        if not lay or lay[0] == "Plain Layout":
             i = i + 1
             continue
 
@@ -700,11 +700,9 @@ def convert_dashes(document):
         if line.startswith("\\labelwidthstring"):
             continue
         # Do not touch hyphens in some insets:
-        try:
-            value, start, end = get_containing_inset(document.body, i)
-        except TypeError:
-            # False means no (or malformed) containing inset
-            value, start, end = "no inset", -1, -1
+        inset = get_containing_inset(document.body, i)
+        # False means no (or malformed) containing inset
+        value, start, end = inset if inset else ("no inset", -1, -1)
         # We must not replace anything in insets that store LaTeX contents in .lyx files
         # (math and command insets without overridden read() and write() methods.
         # Filtering out IPA and ERT makes Text::readParToken() more simple,
@@ -721,11 +719,11 @@ def convert_dashes(document):
         ] or value in ["Flex Code", "Flex URL"]:
             i = end
             continue
-        try:
-            layout, start, end, j = get_containing_layout(document.body, i)
-        except TypeError:  # no (or malformed) containing layout
+        containing = get_containing_layout(document.body, i)
+        if not containing:
             document.warning("Malformed LyX document: Can't find layout at line %d" % i)
             continue
+        layout, start, end, j = containing
         if layout == "LyX-Code":
             i = end
             continue
@@ -773,11 +771,9 @@ def revert_dashes(document):
         if line.startswith("\\labelwidthstring"):
             continue
         # do not touch hyphens in some insets (cf. convert_dashes):
-        try:
-            value, start, end = get_containing_inset(document.body, i)
-        except TypeError:
-            # False means no (or malformed) containing inset
-            value, end = "no inset", -1
+        inset = get_containing_inset(document.body, i)
+        # False means no (or malformed) containing inset
+        value, start, end = inset if inset else ("no inset", -1, -1)
         if (
             value.split()[0]
             in [
