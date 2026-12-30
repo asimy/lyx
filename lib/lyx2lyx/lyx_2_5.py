@@ -1083,11 +1083,14 @@ def convert_mathml_version(document):
 
     Leave XHTML alone, as the default value is still probably what the user wants (MathML Core)."""
 
+    # LyX writes this header after the other DocBook headers
     i = find_token(document.header, "\\docbook", 0)
     if i == -1:
         document.header.insert(-1, "\\docbook_mathml_version 0")
-    else:
-        document.header.insert(i + 1, "\\docbook_mathml_version 0")
+        return
+    while document.header[i].startswith("\\docbook"):
+        i += 1
+    document.header.insert(i, "\\docbook_mathml_version 0")
 
 
 def revert_mathml_version(document):
@@ -1780,29 +1783,49 @@ def revert_custom_colors(document):
 def convert_doc_colors(document):
     "Converts background, main font, shaded box and greyedout colors to new format"
 
-    i = find_token(document.header, "\\fontcolor", 0)
-    if i != -1:
-        value = get_value(document.header, "\\fontcolor", i)
-        document.header[i] = "\\customcolor lyxfontcolor " + value[1:]
-        document.header.insert(i + 1, "\\fontcolor lyxfontcolor")
+    # The colors and their defaults, in the order in which LyX writes them
+    defaults = [
+        ("backgroundcolor", "none"),
+        ("fontcolor", "none"),
+        ("notefontcolor", "lightgray"),
+        ("boxbgcolor", "red"),
+    ]
+    custom_colors = []
+    colors = []
+    for color, default in defaults:
+        i = find_token(document.header, "\\" + color, 0)
+        if i == -1:
+            colors.append(f"\\{color} {default}")
+        else:
+            value = get_value(document.header, "\\" + color, i)
+            del document.header[i]
+            custom_colors.append(f"\\customcolor lyx{color} {value[1:]}")
+            colors.append(f"\\{color} lyx{color}")
 
-    i = find_token(document.header, "\\backgroundcolor", 0)
-    if i != -1:
-        value = get_value(document.header, "\\backgroundcolor", i)
-        document.header[i] = "\\customcolor lyxbackgroundcolor " + value[1:]
-        document.header.insert(i + 1, "\\backgroundcolor lyxbackgroundcolor")
+    # LyX sorts the custom colors, and writes all this before the branches,
+    # the indices and the page margins
+    i = find_re(
+        document.header,
+        re.compile(
+            r"\\(branch|index|spellchecker_ignore|paperwidth|paperheight|leftmargin"
+            r"|topmargin|rightmargin|bottommargin|headheight|headsep|footskip|columnsep"
+            r"|secnumdepth) "
+        ),
+        0,
+    )
+    document.header[i:i] = sorted(custom_colors) + colors
 
-    i = find_token(document.header, "\\notefontcolor", 0)
-    if i != -1:
-        value = get_value(document.header, "\\notefontcolor", i)
-        document.header[i] = "\\customcolor lyxnotefontcolor " + value[1:]
-        document.header.insert(i + 1, "\\notefontcolor lyxnotefontcolor")
+
+def convert_table_colors(document):
+    "Adds the default colors of the tables, as LyX does"
 
     i = find_token(document.header, "\\boxbgcolor", 0)
-    if i != -1:
-        value = get_value(document.header, "\\boxbgcolor", i)
-        document.header[i] = "\\customcolor lyxboxbgcolor " + value[1:]
-        document.header.insert(i + 1, "\\boxbgcolor lyxboxbgcolor")
+    document.header[i + 1 : i + 1] = [
+        "\\table_border_color default",
+        "\\table_odd_row_color default",
+        "\\table_even_row_color default",
+        "\\table_alt_row_colors_start 1",
+    ]
 
 
 def read_latexcolors():
@@ -3342,7 +3365,7 @@ convert = [
     [631, [convert_mathml_version]],
     [632, []],
     [633, [convert_doc_colors]],
-    [634, []],
+    [634, [convert_table_colors]],
     [635, [convert_crossref_package]],
     [636, []],
     [637, [convert_reflists]],
