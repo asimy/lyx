@@ -34,6 +34,7 @@ from lyx2lyx_tools import (
     revert_flex_inset,
     revert_language,
     str2bool,
+    wrap_bibtex_in_note,
 )
 from parser_tools import (
     count_pars_in_inset,
@@ -2553,35 +2554,7 @@ def revert_bibfileencodings(document: LyX_base) -> None:
                 pr += "{" + bib + "}"
                 add_to_preamble(document, [pr])
             # Insert ERT \\printbibliography and wrap bibtex inset to a Note
-            pcmd = "printbibliography"
-            if opts:
-                pcmd += "[" + opts + "]"
-            repl = [
-                "\\begin_inset ERT",
-                "status open",
-                "",
-                "\\begin_layout Plain Layout",
-                "",
-                "",
-                "\\backslash",
-                pcmd,
-                "\\end_layout",
-                "",
-                "\\end_inset",
-                "",
-                "",
-                "\\end_layout",
-                "",
-                "\\begin_layout Standard",
-                "\\begin_inset Note Note",
-                "status open",
-                "",
-                "\\begin_layout Plain Layout",
-            ]
-            repl += document.body[i : j + 1]
-            repl += ["", "\\end_layout", "", "\\end_inset", "", ""]
-            document.body[i : j + 1] = repl
-            j += 27
+            j = wrap_bibtex_in_note(document, i, j, "printbibliography", opts)
 
         i = j
 

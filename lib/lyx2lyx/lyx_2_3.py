@@ -35,6 +35,7 @@ from lyx2lyx_tools import (
     revert_citation,
     revert_font_attrs,
     revert_language,
+    wrap_bibtex_in_note,
 )
 
 # Uncomment only what you need to import, please.
@@ -1104,35 +1105,7 @@ def revert_biblatex(document: LyX_base) -> None:
         j = find_end_of_inset(document.body, i)
         # Insert ERT \\printbibliography and wrap bibtex inset to a Note
         if biblatex:
-            pcmd = "printbibliography"
-            if opts:
-                pcmd += "[" + opts + "]"
-            repl = [
-                "\\begin_inset ERT",
-                "status open",
-                "",
-                "\\begin_layout Plain Layout",
-                "",
-                "",
-                "\\backslash",
-                pcmd,
-                "\\end_layout",
-                "",
-                "\\end_inset",
-                "",
-                "",
-                "\\end_layout",
-                "",
-                "\\begin_layout Standard",
-                "\\begin_inset Note Note",
-                "status open",
-                "",
-                "\\begin_layout Plain Layout",
-            ]
-            repl += document.body[i : j + 1]
-            repl += ["", "\\end_layout", "", "\\end_inset", "", ""]
-            document.body[i : j + 1] = repl
-            j += 27
+            j = wrap_bibtex_in_note(document, i, j, "printbibliography", opts)
 
         i = j + 1
 
@@ -1527,35 +1500,7 @@ def revert_multibib(document: LyX_base) -> None:
             if k != -1:
                 document.body[k] = 'btprint "btPrintCited"'
             # Insert ERT \\bibbysection and wrap bibtex inset to a Note
-            pcmd = "bibbysection"
-            if opts:
-                pcmd += "[" + opts + "]"
-            repl = [
-                "\\begin_inset ERT",
-                "status open",
-                "",
-                "\\begin_layout Plain Layout",
-                "",
-                "",
-                "\\backslash",
-                pcmd,
-                "\\end_layout",
-                "",
-                "\\end_inset",
-                "",
-                "",
-                "\\end_layout",
-                "",
-                "\\begin_layout Standard",
-                "\\begin_inset Note Note",
-                "status open",
-                "",
-                "\\begin_layout Plain Layout",
-            ]
-            repl += document.body[i : j + 1]
-            repl += ["", "\\end_layout", "", "\\end_inset", "", ""]
-            document.body[i : j + 1] = repl
-            j += 27
+            j = wrap_bibtex_in_note(document, i, j, "bibbysection", opts)
 
             i = j + 1
         return
@@ -1613,48 +1558,18 @@ def revert_multibib(document: LyX_base) -> None:
             ]
             i += 21
         else:
-            document.body[i - 1 : i - 1] = [
-                "\\begin_layout Standard",
-                "\\begin_inset ERT",
-                "status open",
-                "",
-                "\\begin_layout Plain Layout",
-                "",
-                "",
-                "\\backslash",
-                "begin{btUnit}",
-                "\\end_layout",
-                "",
-                "\\end_inset",
-                "",
-                "",
-                "\\end_layout",
-                "",
-            ]
+            document.body[i - 1 : i - 1] = put_cmd_in_ert(
+                r"\begin{btUnit}", is_open=True, as_paragraph=True
+            )
             i += 16
         btunit = True
         i += 1
 
     if btunit:
         i = find_token(document.body, "\\end_body", i)
-        document.body[i - 1 : i - 1] = [
-            "\\begin_layout Standard",
-            "\\begin_inset ERT",
-            "status open",
-            "",
-            "\\begin_layout Plain Layout",
-            "",
-            "",
-            "\\backslash",
-            "end{btUnit}",
-            "\\end_layout",
-            "",
-            "\\end_inset",
-            "",
-            "",
-            "\\end_layout",
-            "",
-        ]
+        document.body[i - 1 : i - 1] = put_cmd_in_ert(
+            r"\end{btUnit}", is_open=True, as_paragraph=True
+        )
 
 
 def revert_chapterbib(document: LyX_base) -> None:
@@ -1700,24 +1615,7 @@ def revert_chapterbib(document: LyX_base) -> None:
             parbeg = parent[1]
 
             # Insert ERT \\newrefsection before inset
-            beg = [
-                "\\begin_layout Standard",
-                "\\begin_inset ERT",
-                "status open",
-                "",
-                "\\begin_layout Plain Layout",
-                "",
-                "",
-                "\\backslash",
-                "newrefsection",
-                "\\end_layout",
-                "",
-                "\\end_inset",
-                "",
-                "",
-                "\\end_layout",
-                "",
-            ]
+            beg = put_cmd_in_ert(r"\newrefsection", is_open=True, as_paragraph=True)
             document.body[parbeg - 1 : parbeg - 1] = beg
             j += len(beg)
             i = j + 1
@@ -1750,42 +1648,8 @@ def revert_chapterbib(document: LyX_base) -> None:
             parend = parent[2]
 
             # Insert wrap inset into \\begin{btUnit}...\\end{btUnit}
-            beg = [
-                "\\begin_layout Standard",
-                "\\begin_inset ERT",
-                "status open",
-                "",
-                "\\begin_layout Plain Layout",
-                "",
-                "",
-                "\\backslash",
-                "begin{btUnit}",
-                "\\end_layout",
-                "",
-                "\\end_inset",
-                "",
-                "",
-                "\\end_layout",
-                "",
-            ]
-            end = [
-                "\\begin_layout Standard",
-                "\\begin_inset ERT",
-                "status open",
-                "",
-                "\\begin_layout Plain Layout",
-                "",
-                "",
-                "\\backslash",
-                "end{btUnit}",
-                "\\end_layout",
-                "",
-                "\\end_inset",
-                "",
-                "",
-                "\\end_layout",
-                "",
-            ]
+            beg = put_cmd_in_ert(r"\begin{btUnit}", is_open=True, as_paragraph=True)
+            end = put_cmd_in_ert(r"\end{btUnit}", is_open=True, as_paragraph=True)
             document.body[parend + 1 : parend + 1] = end
             document.body[parbeg - 1 : parbeg - 1] = beg
             j += len(beg) + len(end)

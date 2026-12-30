@@ -100,6 +100,10 @@ remove_document_option(document, option):
 revert_citation(document, i, j, command):
   Replaces the citation inset from line i to line j with "command" in ERT.
 
+wrap_bibtex_in_note(document, i, j, command, options):
+  Puts the bibtex inset from line i to line j into a note, after "command"
+  of biblatex in ERT. Returns the line where to go on.
+
 revert_language(document, lyxname, babelname="", polyglossianame=""):
   Reverts native language support to ERT
   If babelname or polyglossianame is empty, it is assumed
@@ -826,6 +830,41 @@ def revert_citation(document: LyX_base, i: int, j: int, command: str) -> None:
         res += "[]"
     res += "{" + key + "}"
     document.body[i : j + 1] = put_cmd_in_ert([res])
+
+
+def wrap_bibtex_in_note(document: LyX_base, i: int, j: int, command: str, options: str) -> int:
+    """
+    Put the bibtex inset from line i to line j into a note, after the `command` of
+    biblatex that prints the bibliography in ERT.
+
+    Return the line where to go on.
+    """
+    if options:
+        command += "[" + options + "]"
+    document.body[j + 1 : j + 1] = ["", r"\end_layout", "", r"\end_inset", "", ""]
+    document.body[i:i] = [
+        r"\begin_inset ERT",
+        "status open",
+        "",
+        r"\begin_layout Plain Layout",
+        "",
+        "",
+        r"\backslash",
+        command,
+        r"\end_layout",
+        "",
+        r"\end_inset",
+        "",
+        "",
+        r"\end_layout",
+        "",
+        r"\begin_layout Standard",
+        r"\begin_inset Note Note",
+        "status open",
+        "",
+        r"\begin_layout Plain Layout",
+    ]
+    return j + 27
 
 
 def insert_document_option(document: LyX_base, option: str) -> None:
