@@ -6081,6 +6081,17 @@ def revert_exarg2(document):
 
     cov_req = False
 
+    def find_own_argument(name, start, end):
+        """Find an argument of the paragraphs in the style of this example,
+        and not one of a list or box inside them"""
+        arg = start
+        while True:
+            arg = find_token(document.body, "\\begin_inset Argument " + name, arg + 1, end)
+            if arg == -1:
+                return -1
+            if get_containing_layout(document.body, arg)[0] == style:
+                return arg
+
     layouts = ["Numbered Example", "Subexample"]
 
     for layout in layouts:
@@ -6093,6 +6104,7 @@ def revert_exarg2(document):
             if j == -1:
                 document.warning("Malformed LyX document: Can't find end of example layout")
                 continue
+            style = get_value(document.body, "\\begin_layout", i)
             consecex = document.body[i] == "\\begin_layout Numbered Examples (consecutive)"
             subexpl = document.body[i] == "\\begin_layout Subexample"
             singleex = document.body[i] == "\\begin_layout Numbered Examples (multiline)"
@@ -6125,13 +6137,13 @@ def revert_exarg2(document):
                 # this is not our argument!
                 arg = -1
             if subexpl or arg == -1:
-                iarg = find_token(document.body, "\\begin_inset Argument item:1", i, l)
+                iarg = find_own_argument("item:1", i, l)
                 if iarg == -1:
                     continue
 
+            optargcontent = ""
             if arg != -1:
                 endarg = find_end_of_inset(document.body, arg)
-                optargcontent = ""
                 argbeginPlain = find_token(
                     document.body, "\\begin_layout Plain Layout", arg, endarg
                 )
@@ -6144,9 +6156,10 @@ def revert_exarg2(document):
                 )
                 # This is a verbatim argument
                 optargcontent = re.sub(r"textbackslash{}", r"", optargcontent)
+                optargcontent = "[" + optargcontent + "]"
 
             itemarg = ""
-            iarg = find_token(document.body, "\\begin_inset Argument item:1", i, j)
+            iarg = find_own_argument("item:1", i, j)
             if iarg != -1:
                 endiarg = find_end_of_inset(document.body, iarg)
                 iargbeginPlain = find_token(
@@ -6160,7 +6173,7 @@ def revert_exarg2(document):
                     "<" + lyx2latex(document, document.body[iargbeginPlain:iargendPlain]) + ">"
                 )
 
-            iarg2 = find_token(document.body, "\\begin_inset Argument item:2", i, j)
+            iarg2 = find_own_argument("item:2", i, j)
             if iarg2 != -1:
                 endiarg2 = find_end_of_inset(document.body, iarg2)
                 iarg2beginPlain = find_token(
@@ -6189,7 +6202,7 @@ def revert_exarg2(document):
                 else:
                     del document.body[arg : endarg + 1]
             if iarg != -1:
-                iarg = find_token(document.body, "\\begin_inset Argument item:1", i, j)
+                iarg = find_own_argument("item:1", i, j)
                 if iarg == -1:
                     document.warning("Unable to re-find item:1 Argument")
                 else:
@@ -6202,7 +6215,7 @@ def revert_exarg2(document):
                     else:
                         del document.body[iarg : endiarg + 1]
             if iarg2 != -1:
-                iarg2 = find_token(document.body, "\\begin_inset Argument item:2", i, j)
+                iarg2 = find_own_argument("item:2", i, j)
                 if iarg2 == -1:
                     document.warning("Unable to re-find item:2 Argument")
                 else:
@@ -6221,7 +6234,7 @@ def revert_exarg2(document):
             elif subexpl:
                 envname = "subexamples"
 
-            cmd = put_cmd_in_ert("\\begin{" + envname + "}[" + optargcontent + "]")
+            cmd = put_cmd_in_ert("\\begin{" + envname + "}" + optargcontent)
 
             # re-find end of layout
             j = find_end_of_layout(document.body, i)
@@ -6237,7 +6250,7 @@ def revert_exarg2(document):
                 if not singleex:
                     subitemarg = ""
                     m = find_end_of_layout(document.body, k)
-                    iarg = find_token(document.body, "\\begin_inset Argument item:1", k, m)
+                    iarg = find_own_argument("item:1", k, m)
                     if iarg != -1:
                         endiarg = find_end_of_inset(document.body, iarg)
                         iargbeginPlain = find_token(
@@ -6255,7 +6268,7 @@ def revert_exarg2(document):
                             + ">"
                         )
 
-                    iarg2 = find_token(document.body, "\\begin_inset Argument item:2", k, m)
+                    iarg2 = find_own_argument("item:2", k, m)
                     if iarg2 != -1:
                         endiarg2 = find_end_of_inset(document.body, iarg2)
                         iarg2beginPlain = find_token(
@@ -6278,12 +6291,9 @@ def revert_exarg2(document):
 
                     if subitemarg == "":
                         subitemarg = " "
-                    document.body[k : k + 1] = ["\\begin_layout Standard"] + put_cmd_in_ert(
-                        "\\item" + subitemarg
-                    )
                     # Refind and remove arg insets
                     if iarg != -1:
-                        iarg = find_token(document.body, "\\begin_inset Argument item:1", k, m)
+                        iarg = find_own_argument("item:1", k, m)
                         if iarg == -1:
                             document.warning("Unable to re-find item:1 Argument")
                         else:
@@ -6296,7 +6306,7 @@ def revert_exarg2(document):
                             else:
                                 del document.body[iarg : endiarg + 1]
                     if iarg2 != -1:
-                        iarg2 = find_token(document.body, "\\begin_inset Argument item:2", k, m)
+                        iarg2 = find_own_argument("item:2", k, m)
                         if iarg2 == -1:
                             document.warning("Unable to re-find item:2 Argument")
                         else:
@@ -6308,6 +6318,9 @@ def revert_exarg2(document):
                                 del document.body[iarg2 - 1 : endiarg2 + 4]
                             else:
                                 del document.body[iarg2 : endiarg2 + 1]
+                    document.body[k : k + 1] = ["\\begin_layout Standard"] + put_cmd_in_ert(
+                        "\\item" + subitemarg
+                    )
                 else:
                     document.body[k : k + 1] = ["\\begin_layout Standard"]
                 l = find_end_of_layout(document.body, k)
