@@ -1382,6 +1382,69 @@ def revert_vcsinfo_rev_abbrev(document):
             document.body[arg] = 'arg "revision"'
 
 
+def format_like_qt(fmt, fields):
+    """
+    Write a date or time in a format of Qt, which LyX uses for custom formats.
+
+    `fields` has the text for each field of the format, e.g. "d", "dd" and "MMMM".
+    Text in single quotes is not changed, and two single quotes stand for one.
+    """
+    names = "|".join(sorted(fields, key=len, reverse=True))
+    # Qt accepts text without a closing quote at the end of the format
+    token = re.compile(rf"''|'(?P<text>(?:[^']|'')*)(?:'|$)|{names}")
+
+    def replace(mo):
+        if mo.group("text") is not None:
+            return mo.group("text").replace("''", "'")
+        return "'" if mo.group() == "''" else fields[mo.group()]
+
+    return token.sub(replace, fmt)
+
+
+def date_fields(dte):
+    """The fields of a date in the formats of Qt"""
+    return {
+        "d": str(dte.day),
+        "dd": dte.strftime("%d"),
+        "ddd": dte.strftime("%a"),
+        "dddd": dte.strftime("%A"),
+        "M": str(dte.month),
+        "MM": dte.strftime("%m"),
+        "MMM": dte.strftime("%b"),
+        "MMMM": dte.strftime("%B"),
+        "yy": dte.strftime("%y"),
+        "yyyy": f"{dte.year:04}",
+    }
+
+
+def time_fields(tme, fmt):
+    """The fields of a time in the formats of Qt"""
+    # With AM or PM in the format, "h" has 12 hours
+    unquoted = re.sub("'[^']*('|$)", "", fmt)
+    hour = tme.hour
+    if "a" in unquoted.lower():
+        hour = hour % 12 or 12
+    ampm = tme.strftime("%p")
+    milliseconds = f"{tme.microsecond // 1000:03}"
+    fields = {
+        "h": str(hour),
+        "hh": f"{hour:02}",
+        "H": str(tme.hour),
+        "HH": tme.strftime("%H"),
+        "m": str(tme.minute),
+        "mm": tme.strftime("%M"),
+        "s": str(tme.second),
+        "ss": tme.strftime("%S"),
+        "z": milliseconds.rstrip("0") or "0",
+        "zzz": milliseconds,
+        "t": tme.strftime("%Z"),
+    }
+    fields["A"] = fields["AP"] = ampm.upper()
+    fields["a"] = fields["ap"] = ampm.lower()
+    fields["Ap"] = fields["aP"] = ampm
+    return fields
+
+
 def revert_dateinfo(document):
     """Revert date info insets to static text."""
 
@@ -1820,17 +1883,7 @@ def revert_dateinfo(document):
         elif argv == "locshort":
             result = dte.strftime(dateformats[lang][4])
         else:
-            fmt = (
-                argv.replace("MMMM", "%b")
-                .replace("MMM", "%b")
-                .replace("MM", "%m")
-                .replace("M", "%m")
-            )
-            fmt = fmt.replace("yyyy", "%Y").replace("yy", "%y")
-            fmt = fmt.replace("dddd", "%A").replace("ddd", "%a").replace("dd", "%d")
-            fmt = re.sub("[^'%]d", "%d", fmt)
-            fmt = fmt.replace("'", "")
-            result = dte.strftime(fmt)
+            result = format_like_qt(argv, date_fields(dte))
         document.body[i : j + 1] = [result]
 
 
@@ -1999,22 +2052,7 @@ def revert_timeinfo(document):
         elif argv == "short":
             result = tme.strftime(timeformats[lang][1])
         else:
-            fmt = re.sub("HH?", "%H", argv).replace("hh", "%I").replace("h", "%I")
-            fmt = (
-                fmt.replace("mm", "%M")
-                .replace("m", "%M")
-                .replace("ss", "%S")
-                .replace("s", "%S")
-            )
-            fmt = fmt.replace("zzz", "%f").replace("z", "%f").replace("t", "%Z")
-            fmt = (
-                fmt.replace("AP", "%p")
-                .replace("ap", "%p")
-                .replace("A", "%p")
-                .replace("a", "%p")
-            )
-            fmt = fmt.replace("'", "")
-            result = tme.strftime(fmt)
+            result = format_like_qt(argv, time_fields(tme, argv))
         document.body[i : j + 1] = [result]
 
 
