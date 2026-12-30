@@ -647,7 +647,7 @@ def revert_contextual_breaks(document):
         if inInset and inInset[0] == "Flex Multiple Columns":
             endInset = find_end_of_inset(document.body, inInset[1])
             if endInset == -1:
-                document.warning("Can't find end of multicol inset at line %d!!" % (inInset))
+                document.warning("Can't find end of multicol inset at line %d!!" % inInset[1])
                 i += 1
                 continue
             document.body[i : j + 1] = put_cmd_in_ert("\\columnbreak{}")
