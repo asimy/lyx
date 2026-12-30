@@ -875,6 +875,9 @@ def revert_language(
             continue
 
         parent = get_containing_layout(document.body, i)
+        if not parent:
+            document.warning("Malformed LyX document: Language change outside of a layout.")
+            continue
         i_e = parent[2]  # end line no,
         # print(i, texname, parent, document.body[i+1], file=sys.stderr)
 
@@ -943,7 +946,8 @@ def revert_language(
         if not singlepar and parent[0] == "Plain Layout":
             # environment not allowed in some insets
             container = get_containing_inset(document.body, i)
-            singlepar = container[0] in singlepar_insets
+            if container:
+                singlepar = container[0] in singlepar_insets
 
         # Delete empty language switches:
         if not "".join(document.body[i + 1 : i_e]):
@@ -986,13 +990,13 @@ def revert_language(
         insert_document_option(document, babelname)
         # babelprovide
         if babelprovide:
-            babelprovide = "\\babelprovide[import"
+            provide = "\\babelprovide[import"
             if primary:
-                babelprovide += ", main"
-            babelprovide += "]{%s}" % babelname
+                provide += ", main"
+            provide += "]{%s}" % babelname
             add_to_preamble(
                 document,
-                ["\\AddToHook{package/babel/after}{%s}" % babelprovide],
+                ["\\AddToHook{package/babel/after}{%s}" % provide],
             )
         # Since user options are appended to the document options,
         # Babel will treat `babelname` as primary language.
