@@ -51,6 +51,7 @@ from parser_tools import (
     get_option_value,
     get_quoted_value,
     get_value,
+    split_quoted,
 )
 
 TYPE_CHECKING = False
@@ -517,8 +518,7 @@ def revert_fonts(
                 return False
 
             if x != -1:
-                # We need to use this regex since split() does not handle quote protection
-                xopts = re.findall(r'[^"\s]\S*|".+?"', document.header[x])
+                xopts = split_quoted(document.header[x])
                 opts = xopts[1].strip('"').split(",")
                 fontmap[val].extend(opts)
                 del document.header[x]
@@ -3138,8 +3138,7 @@ def revert_babelfont(document: LyX_base) -> None:
     if j == -1:
         document.warning("Malformed LyX document: Missing \\font_roman.")
     else:
-        # We need to use this regex since split() does not handle quote protection
-        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[j])
+        romanfont = split_quoted(document.header[j])
         roman = romanfont[2].strip('"')
         romanfont[2] = '"default"'
         document.header[j] = " ".join(romanfont)
@@ -3148,8 +3147,7 @@ def revert_babelfont(document: LyX_base) -> None:
     if j == -1:
         document.warning("Malformed LyX document: Missing \\font_sans.")
     else:
-        # We need to use this regex since split() does not handle quote protection
-        sansfont = re.findall(r'[^"\s]\S*|".+?"', document.header[j])
+        sansfont = split_quoted(document.header[j])
         sans = sansfont[2].strip('"')
         sansfont[2] = '"default"'
         document.header[j] = " ".join(sansfont)
@@ -3158,8 +3156,7 @@ def revert_babelfont(document: LyX_base) -> None:
     if j == -1:
         document.warning("Malformed LyX document: Missing \\font_typewriter.")
     else:
-        # We need to use this regex since split() does not handle quote protection
-        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[j])
+        ttfont = split_quoted(document.header[j])
         typew = ttfont[2].strip('"')
         ttfont[2] = '"default"'
         document.header[j] = " ".join(ttfont)
@@ -3239,8 +3236,7 @@ def revert_minionpro(document: LyX_base) -> None:
     if x == -1:
         return
 
-    # We need to use this regex since split() does not handle quote protection
-    romanopts = re.findall(r'[^"\s]\S*|".+?"', document.header[x])
+    romanopts = split_quoted(document.header[x])
     opts = romanopts[1].strip('"')
 
     i = find_token(document.header, "\\font_roman", 0)
@@ -3248,8 +3244,7 @@ def revert_minionpro(document: LyX_base) -> None:
         document.warning("Malformed LyX document: Missing \\font_roman.")
         return
     else:
-        # We need to use this regex since split() does not handle quote protection
-        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        romanfont = split_quoted(document.header[i])
         roman = romanfont[1].strip('"')
         if roman != "minionpro":
             return
@@ -3280,16 +3275,14 @@ def revert_font_opts(document: LyX_base) -> None:
     regexp = re.compile(r"(\\font_roman_opts)")
     i = find_re(document.header, regexp, 0)
     if i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        romanopts = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        romanopts = split_quoted(document.header[i])
         opts = romanopts[1].strip('"')
         del document.header[i]
         if NonTeXFonts:
             regexp = re.compile(r"(\\font_roman)")
             i = find_re(document.header, regexp, 0)
             if i != -1:
-                # We need to use this regex since split() does not handle quote protection
-                romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+                romanfont = split_quoted(document.header[i])
                 font = romanfont[2].strip('"')
                 romanfont[2] = '"default"'
                 document.header[i] = " ".join(romanfont)
@@ -3310,8 +3303,7 @@ def revert_font_opts(document: LyX_base) -> None:
     i = find_re(document.header, regexp, 0)
     if i != -1:
         scaleval = 100
-        # We need to use this regex since split() does not handle quote protection
-        sfopts = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        sfopts = split_quoted(document.header[i])
         opts = sfopts[1].strip('"')
         del document.header[i]
         if NonTeXFonts:
@@ -3322,8 +3314,7 @@ def revert_font_opts(document: LyX_base) -> None:
             regexp = re.compile(r"(\\font_sans)")
             i = find_re(document.header, regexp, 0)
             if i != -1:
-                # We need to use this regex since split() does not handle quote protection
-                sffont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+                sffont = split_quoted(document.header[i])
                 font = sffont[2].strip('"')
                 sffont[2] = '"default"'
                 document.header[i] = " ".join(sffont)
@@ -3348,8 +3339,7 @@ def revert_font_opts(document: LyX_base) -> None:
     i = find_re(document.header, regexp, 0)
     if i != -1:
         scaleval = 100
-        # We need to use this regex since split() does not handle quote protection
-        ttopts = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        ttopts = split_quoted(document.header[i])
         opts = ttopts[1].strip('"')
         del document.header[i]
         if NonTeXFonts:
@@ -3360,8 +3350,7 @@ def revert_font_opts(document: LyX_base) -> None:
             regexp = re.compile(r"(\\font_typewriter)")
             i = find_re(document.header, regexp, 0)
             if i != -1:
-                # We need to use this regex since split() does not handle quote protection
-                ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+                ttfont = split_quoted(document.header[i])
                 font = ttfont[2].strip('"')
                 ttfont[2] = '"default"'
                 document.header[i] = " ".join(ttfont)
@@ -3400,8 +3389,7 @@ def revert_plainNotoFonts_xopts(document: LyX_base) -> None:
 
     opts = ""
     if x != -1:
-        # We need to use this regex since split() does not handle quote protection
-        romanopts = re.findall(r'[^"\s]\S*|".+?"', document.header[x])
+        romanopts = split_quoted(document.header[x])
         opts = romanopts[1].strip('"')
     if osf:
         if opts != "":
@@ -3412,8 +3400,7 @@ def revert_plainNotoFonts_xopts(document: LyX_base) -> None:
     if i == -1:
         return
 
-    # We need to use this regex since split() does not handle quote protection
-    romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+    romanfont = split_quoted(document.header[i])
     roman = romanfont[1].strip('"')
     if roman != "NotoSerif-TLF":
         return
@@ -3422,8 +3409,7 @@ def revert_plainNotoFonts_xopts(document: LyX_base) -> None:
     if j == -1:
         return
 
-    # We need to use this regex since split() does not handle quote protection
-    sffont = re.findall(r'[^"\s]\S*|".+?"', document.header[j])
+    sffont = split_quoted(document.header[j])
     sf = sffont[1].strip('"')
     if sf != "default":
         return
@@ -3432,8 +3418,7 @@ def revert_plainNotoFonts_xopts(document: LyX_base) -> None:
     if j == -1:
         return
 
-    # We need to use this regex since split() does not handle quote protection
-    ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[j])
+    ttfont = split_quoted(document.header[j])
     tt = ttfont[1].strip('"')
     if tt != "default":
         return
@@ -3522,8 +3507,7 @@ def convert_osf(document: LyX_base) -> None:
         if x == -1:
             document.warning("Malformed LyX document: Missing \\font_sans.")
         else:
-            # We need to use this regex since split() does not handle quote protection
-            sffont = re.findall(r'[^"\s]\S*|".+?"', document.header[x])
+            sffont = split_quoted(document.header[x])
             sf = sffont[1].strip('"')
             if sf in osfsf:
                 document.header.insert(i, "\\font_sans_osf true")
@@ -3534,8 +3518,7 @@ def convert_osf(document: LyX_base) -> None:
         if x == -1:
             document.warning("Malformed LyX document: Missing \\font_typewriter.")
         else:
-            # We need to use this regex since split() does not handle quote protection
-            ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[x])
+            ttfont = split_quoted(document.header[x])
             tt = ttfont[1].strip('"')
             if tt in osftt:
                 document.header.insert(i + 1, "\\font_typewriter_osf true")
@@ -3604,15 +3587,13 @@ def revert_texfontopts(document: LyX_base) -> None:
     regexp = re.compile(r"(\\font_sans_opts)")
     x = find_re(document.header, regexp, 0)
     if x != -1:
-        # We need to use this regex since split() does not handle quote protection
-        sfopts = re.findall(r'[^"\s]\S*|".+?"', document.header[x])
+        sfopts = split_quoted(document.header[x])
         opts = sfopts[1].strip('"')
         i = find_token(document.header, "\\font_sans", 0)
         if i == -1:
             document.warning("Malformed LyX document: Missing \\font_sans.")
         else:
-            # We need to use this regex since split() does not handle quote protection
-            sffont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+            sffont = split_quoted(document.header[i])
             sans = sffont[1].strip('"')
             if sans == "biolinum":
                 sf_scale = 100.0
@@ -3651,8 +3632,7 @@ def revert_texfontopts(document: LyX_base) -> None:
     if x == -1:
         return
 
-    # We need to use this regex since split() does not handle quote protection
-    romanopts = re.findall(r'[^"\s]\S*|".+?"', document.header[x])
+    romanopts = split_quoted(document.header[x])
     opts = romanopts[1].strip('"')
 
     i = find_token(document.header, "\\font_roman", 0)
@@ -3660,8 +3640,7 @@ def revert_texfontopts(document: LyX_base) -> None:
         document.warning("Malformed LyX document: Missing \\font_roman.")
         return
     else:
-        # We need to use this regex since split() does not handle quote protection
-        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        romanfont = split_quoted(document.header[i])
         roman = romanfont[1].strip('"')
         if roman not in rmfonts:
             return
@@ -3770,8 +3749,7 @@ def convert_Semibolds(document: LyX_base) -> None:
     if i == -1:
         document.warning("Malformed LyX document: Missing \\font_roman.")
     else:
-        # We need to use this regex since split() does not handle quote protection
-        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        romanfont = split_quoted(document.header[i])
         roman = romanfont[1].strip('"')
         if roman == "IBMPlexSerifSemibold":
             romanfont[1] = '"IBMPlexSerif"'
@@ -3788,8 +3766,7 @@ def convert_Semibolds(document: LyX_base) -> None:
                     else:
                         document.header.insert(fo, '\\font_roman_opts "semibold"')
                 else:
-                    # We need to use this regex since split() does not handle quote protection
-                    romanopts = re.findall(r'[^"\s]\S*|".+?"', document.header[x])
+                    romanopts = split_quoted(document.header[x])
                     document.header[x] = (
                         '\\font_roman_opts "semibold, ' + romanopts[1].strip('"') + '"'
                     )
@@ -3798,8 +3775,7 @@ def convert_Semibolds(document: LyX_base) -> None:
     if i == -1:
         document.warning("Malformed LyX document: Missing \\font_sans.")
     else:
-        # We need to use this regex since split() does not handle quote protection
-        sffont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        sffont = split_quoted(document.header[i])
         sf = sffont[1].strip('"')
         if sf == "IBMPlexSansSemibold":
             sffont[1] = '"IBMPlexSans"'
@@ -3816,8 +3792,7 @@ def convert_Semibolds(document: LyX_base) -> None:
                     else:
                         document.header.insert(fo, '\\font_sans_opts "semibold"')
                 else:
-                    # We need to use this regex since split() does not handle quote protection
-                    sfopts = re.findall(r'[^"\s]\S*|".+?"', document.header[x])
+                    sfopts = split_quoted(document.header[x])
                     document.header[x] = (
                         '\\font_sans_opts "semibold, ' + sfopts[1].strip('"') + '"'
                     )
@@ -3826,8 +3801,7 @@ def convert_Semibolds(document: LyX_base) -> None:
     if i == -1:
         document.warning("Malformed LyX document: Missing \\font_typewriter.")
     else:
-        # We need to use this regex since split() does not handle quote protection
-        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        ttfont = split_quoted(document.header[i])
         tt = ttfont[1].strip('"')
         if tt == "IBMPlexMonoSemibold":
             ttfont[1] = '"IBMPlexMono"'
@@ -3844,8 +3818,7 @@ def convert_Semibolds(document: LyX_base) -> None:
                     else:
                         document.header.insert(fo, '\\font_typewriter_opts "semibold"')
                 else:
-                    # We need to use this regex since split() does not handle quote protection
-                    ttopts = re.findall(r'[^"\s]\S*|".+?"', document.header[x])
+                    ttopts = split_quoted(document.header[x])
                     document.header[x] = (
                         '\\font_typewriter_opts "semibold, ' + ttopts[1].strip('"') + '"'
                     )
@@ -3858,8 +3831,7 @@ def convert_NotoRegulars(document: LyX_base) -> None:
     if i == -1:
         document.warning("Malformed LyX document: Missing \\font_roman.")
     else:
-        # We need to use this regex since split() does not handle quote protection
-        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        romanfont = split_quoted(document.header[i])
         roman = romanfont[1].strip('"')
         if roman == "NotoSerif-TLF":
             romanfont[1] = '"NotoSerifRegular"'
@@ -3873,8 +3845,7 @@ def convert_NotoRegulars(document: LyX_base) -> None:
     if i == -1:
         document.warning("Malformed LyX document: Missing \\font_sans.")
     else:
-        # We need to use this regex since split() does not handle quote protection
-        sffont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        sffont = split_quoted(document.header[i])
         sf = sffont[1].strip('"')
         if sf == "NotoSans-TLF":
             sffont[1] = '"NotoSansRegular"'
@@ -3884,8 +3855,7 @@ def convert_NotoRegulars(document: LyX_base) -> None:
     if i == -1:
         document.warning("Malformed LyX document: Missing \\font_typewriter.")
     else:
-        # We need to use this regex since split() does not handle quote protection
-        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        ttfont = split_quoted(document.header[i])
         tt = ttfont[1].strip('"')
         if tt == "NotoMono-TLF":
             ttfont[1] = '"NotoMonoRegular"'

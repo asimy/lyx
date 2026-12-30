@@ -72,6 +72,7 @@ from parser_tools import (
     get_quoted_value,
     get_value,
     has_token,
+    split_quoted,
 )
 
 TYPE_CHECKING = False
@@ -1818,8 +1819,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     rmfonts = {}
     i = find_token(document.header, "\\font_roman_special ", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        romanfont = split_quoted(document.header[i])
         scope = romanfont[1].strip('"')
         roman = romanfont[2].strip('"')
         rmfonts[scope] = roman
@@ -1830,8 +1830,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     sffonts = {}
     i = find_token(document.header, "\\font_sans_special ", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        sansfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        sansfont = split_quoted(document.header[i])
         scope = sansfont[1].strip('"')
         sans = sansfont[2].strip('"')
         sffonts[scope] = sans
@@ -1842,8 +1841,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     ttfonts = {}
     i = find_token(document.header, "\\font_typewriter_special ", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        ttfont = split_quoted(document.header[i])
         scope = ttfont[1].strip('"')
         tt = ttfont[2].strip('"')
         ttfonts[scope] = tt
@@ -1854,8 +1852,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     rmfonts_osf = {}
     i = find_token(document.header, "\\font_roman_special_osf", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        romanfont = split_quoted(document.header[i])
         scope = romanfont[1].strip('"')
         value = romanfont[2].strip('"')
         rmfonts_osf[scope] = value
@@ -1866,8 +1863,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     sffonts_osf = {}
     i = find_token(document.header, "\\font_sans_special_osf", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        sansfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        sansfont = split_quoted(document.header[i])
         scope = sansfont[1].strip('"')
         value = sansfont[2].strip('"')
         sffonts_osf[scope] = value
@@ -1878,8 +1874,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     ttfonts_osf = {}
     i = find_token(document.header, "\\font_typewriter_special_osf", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        ttfont = split_quoted(document.header[i])
         scope = ttfont[1].strip('"')
         value = ttfont[2].strip('"')
         ttfonts_osf[scope] = value
@@ -1890,8 +1885,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     rmfonts_opts = {}
     i = find_token(document.header, "\\font_roman_special_opts", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        romanfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        romanfont = split_quoted(document.header[i])
         scope = romanfont[1].strip('"')
         value = romanfont[2].strip('"')
         rmfonts_opts[scope] = value
@@ -1902,8 +1896,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     sffonts_opts = {}
     i = find_token(document.header, "\\font_sans_special_opts", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        sansfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        sansfont = split_quoted(document.header[i])
         scope = sansfont[1].strip('"')
         value = sansfont[2].strip('"')
         sffonts_opts[scope] = value
@@ -1914,8 +1907,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     ttfonts_opts = {}
     i = find_token(document.header, "\\font_typewriter_special_opts", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        ttfont = split_quoted(document.header[i])
         scope = ttfont[1].strip('"')
         value = ttfont[2].strip('"')
         ttfonts_opts[scope] = value
@@ -1926,8 +1918,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     sffonts_scale = {}
     i = find_token(document.header, "\\font_sans_special_scale", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        sansfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        sansfont = split_quoted(document.header[i])
         scope = sansfont[1].strip('"')
         value = sansfont[2].strip('"')
         sffonts_scale[scope] = value
@@ -1938,8 +1929,7 @@ def revert_specialfonts(document: LyX_base) -> None:
     ttfonts_scale = {}
     i = find_token(document.header, "\\font_typewriter_special_scale", 0)
     while i != -1:
-        # We need to use this regex since split() does not handle quote protection
-        ttfont = re.findall(r'[^"\s]\S*|".+?"', document.header[i])
+        ttfont = split_quoted(document.header[i])
         scope = ttfont[1].strip('"')
         value = ttfont[2].strip('"')
         ttfonts_scale[scope] = value

@@ -39,6 +39,7 @@ from parser_tools import (
     is_nonempty_line,
     re,
     set_bool_value,
+    split_quoted,
 )
 
 lines = r"""
@@ -107,6 +108,15 @@ class TestParserTools(unittest.TestCase):
         self.assertEqual(is_nonempty_line(lines[0]), False)
         self.assertEqual(is_nonempty_line(lines[1]), True)
         self.assertEqual(is_nonempty_line(" " * 5), False)
+
+    def test_split_quoted(self):
+        self.assertEqual(
+            split_quoted(r'\font_roman "default" "Noto Serif"'),
+            [r"\font_roman", '"default"', '"Noto Serif"'],
+        )
+        self.assertEqual(
+            split_quoted(r"\font_sf_scale 100 95"), [r"\font_sf_scale", "100", "95"]
+        )
 
     def test_find_token(self):
         self.assertEqual(find_token(lines, "\\emph", 0), 7)

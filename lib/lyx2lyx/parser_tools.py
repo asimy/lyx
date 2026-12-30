@@ -168,6 +168,10 @@ check_token(line, token):
 is_nonempty_line(line):
   Does line contain something besides whitespace?
 
+split_quoted(line):
+  Splits line into words like line.split(), but keeps text in double
+  quotes together. The quotes are kept too.
+
 count_pars_in_inset(lines, i):
   Counts the paragraphs inside an inset.
 
@@ -195,6 +199,16 @@ def check_token(line: str, token: str) -> bool:
     Deprecated. Use line.startswith(token).
     """
     return line.startswith(token)
+
+
+def split_quoted(line: str) -> list[str]:
+    """Split `line` at spaces, but not at those inside double quotes.
+
+    The words keep their quotes, so that they can be joined again:
+      split_quoted('\\font_roman "default" "Noto Serif"')
+    returns ['\\font_roman', '"default"', '"Noto Serif"'].
+    """
+    return re.findall(r'[^"\s]\S*|".+?"', line)
 
 
 def is_nonempty_line(line: str) -> bool:
