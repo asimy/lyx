@@ -512,7 +512,7 @@ def length_in_bp(document, length):
     m = rx.match(length)
     if not m:
         document.warning("Invalid length value: " + length + ".")
-        return 0
+        return "0"
     value = m.group(1)
     unit = m.group(2)
     if unit not in scales.keys():
