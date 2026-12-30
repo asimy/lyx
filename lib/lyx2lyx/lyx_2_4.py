@@ -2827,6 +2827,19 @@ def revert_linggloss(document: LyX_base) -> None:
             i = beginPlain
 
 
+def remove_argument(document: LyX_base, arg: int) -> None:
+    """Remove the argument inset that begins at line arg, and also its paragraph
+    if it only contains this inset"""
+    endarg = find_end_of_inset(document.body, arg)
+    if (
+        document.body[arg - 1] == "\\begin_layout Plain Layout"
+        and find_end_of_layout(document.body, arg - 1) == endarg + 3
+    ):
+        del document.body[arg - 1 : endarg + 4]
+    else:
+        del document.body[arg : endarg + 1]
+
+
 def revert_subexarg(document: LyX_base) -> None:
     "Revert linguistic subexamples with argument to ERT"
 
@@ -2867,13 +2880,7 @@ def revert_subexarg(document: LyX_base) -> None:
         optargcontent = lyx2latex(document, document.body[argbeginPlain + 1 : argendPlain - 2])
 
         # remove Arg insets and paragraph, if it only contains this inset
-        if (
-            document.body[arg - 1] == "\\begin_layout Plain Layout"
-            and find_end_of_layout(document.body, arg - 1) == endarg + 3
-        ):
-            del document.body[arg - 1 : endarg + 4]
-        else:
-            del document.body[arg : endarg + 1]
+        remove_argument(document, arg)
 
         cmd = put_cmd_in_ert("\\begin{subexamples}[" + optargcontent + "]")
 
@@ -6019,6 +6026,24 @@ def revert_exarg2(document: LyX_base) -> None:
             if parent and parent[0] == style:
                 return arg
 
+    def item_argument_to_latex(arg: int) -> str | None:
+        """Return the content of the argument that begins at line arg"""
+        endarg = find_end_of_inset(document.body, arg)
+        beginPlain = find_token(document.body, r"\begin_layout Plain Layout", arg, endarg)
+        if beginPlain == -1:
+            document.warning("Malformed LyX document: Can't find optarg plain Layout")
+            return None
+        endPlain = find_end_of_inset(document.body, beginPlain)
+        return lyx2latex(document, document.body[beginPlain:endPlain])
+
+    def remove_own_argument(name: str, start: int, end: int) -> None:
+        """Remove an argument found before, whose position may have changed"""
+        arg = find_own_argument(name, start, end)
+        if arg == -1:
+            document.warning(f"Unable to re-find {name} Argument")
+        else:
+            remove_argument(document, arg)
+
     layouts = ["Numbered Example", "Subexample"]
 
     for layout in layouts:
@@ -6086,72 +6111,28 @@ def revert_exarg2(document: LyX_base) -> None:
             itemarg = ""
             iarg = find_own_argument("item:1", i, j)
             if iarg != -1:
-                endiarg = find_end_of_inset(document.body, iarg)
-                iargbeginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", iarg, endiarg
-                )
-                if iargbeginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find optarg plain Layout")
+                content = item_argument_to_latex(iarg)
+                if content is None:
                     continue
-                iargendPlain = find_end_of_inset(document.body, iargbeginPlain)
-                itemarg = (
-                    "<" + lyx2latex(document, document.body[iargbeginPlain:iargendPlain]) + ">"
-                )
+                itemarg = "<" + content + ">"
 
             iarg2 = find_own_argument("item:2", i, j)
             if iarg2 != -1:
-                endiarg2 = find_end_of_inset(document.body, iarg2)
-                iarg2beginPlain = find_token(
-                    document.body, "\\begin_layout Plain Layout", iarg2, endiarg2
-                )
-                if iarg2beginPlain == -1:
-                    document.warning("Malformed LyX document: Can't find optarg plain Layout")
+                content = item_argument_to_latex(iarg2)
+                if content is None:
                     continue
-                iarg2endPlain = find_end_of_inset(document.body, iarg2beginPlain)
-                itemarg += (
-                    "["
-                    + lyx2latex(document, document.body[iarg2beginPlain:iarg2endPlain])
-                    + "]"
-                )
+                itemarg += "[" + content + "]"
 
             if itemarg == "":
                 itemarg = " "
 
             # remove Arg insets and paragraph, if it only contains this inset
             if arg != -1:
-                if (
-                    document.body[arg - 1] == "\\begin_layout Plain Layout"
-                    and find_end_of_layout(document.body, arg - 1) == endarg + 3
-                ):
-                    del document.body[arg - 1 : endarg + 4]
-                else:
-                    del document.body[arg : endarg + 1]
+                remove_argument(document, arg)
             if iarg != -1:
-                iarg = find_own_argument("item:1", i, j)
-                if iarg == -1:
-                    document.warning("Unable to re-find item:1 Argument")
-                else:
-                    endiarg = find_end_of_inset(document.body, iarg)
-                    if (
-                        document.body[iarg - 1] == "\\begin_layout Plain Layout"
-                        and find_end_of_layout(document.body, iarg - 1) == endiarg + 3
-                    ):
-                        del document.body[iarg - 1 : endiarg + 4]
-                    else:
-                        del document.body[iarg : endiarg + 1]
+                remove_own_argument("item:1", i, j)
             if iarg2 != -1:
-                iarg2 = find_own_argument("item:2", i, j)
-                if iarg2 == -1:
-                    document.warning("Unable to re-find item:2 Argument")
-                else:
-                    endiarg2 = find_end_of_inset(document.body, iarg2)
-                    if (
-                        document.body[iarg2 - 1] == "\\begin_layout Plain Layout"
-                        and find_end_of_layout(document.body, iarg2 - 1) == endiarg2 + 3
-                    ):
-                        del document.body[iarg2 - 1 : endiarg2 + 4]
-                    else:
-                        del document.body[iarg2 : endiarg2 + 1]
+                remove_own_argument("item:2", i, j)
 
             envname = "example"
             if consecex:
@@ -6177,72 +6158,25 @@ def revert_exarg2(document: LyX_base) -> None:
                     m = find_end_of_layout(document.body, k)
                     iarg = find_own_argument("item:1", k, m)
                     if iarg != -1:
-                        endiarg = find_end_of_inset(document.body, iarg)
-                        iargbeginPlain = find_token(
-                            document.body, "\\begin_layout Plain Layout", iarg, endiarg
-                        )
-                        if iargbeginPlain == -1:
-                            document.warning(
-                                "Malformed LyX document: Can't find optarg plain Layout"
-                            )
+                        content = item_argument_to_latex(iarg)
+                        if content is None:
                             continue
-                        iargendPlain = find_end_of_inset(document.body, iargbeginPlain)
-                        subitemarg = (
-                            "<"
-                            + lyx2latex(document, document.body[iargbeginPlain:iargendPlain])
-                            + ">"
-                        )
+                        subitemarg = "<" + content + ">"
 
                     iarg2 = find_own_argument("item:2", k, m)
                     if iarg2 != -1:
-                        endiarg2 = find_end_of_inset(document.body, iarg2)
-                        iarg2beginPlain = find_token(
-                            document.body,
-                            "\\begin_layout Plain Layout",
-                            iarg2,
-                            endiarg2,
-                        )
-                        if iarg2beginPlain == -1:
-                            document.warning(
-                                "Malformed LyX document: Can't find optarg plain Layout"
-                            )
+                        content = item_argument_to_latex(iarg2)
+                        if content is None:
                             continue
-                        iarg2endPlain = find_end_of_inset(document.body, iarg2beginPlain)
-                        subitemarg += (
-                            "["
-                            + lyx2latex(document, document.body[iarg2beginPlain:iarg2endPlain])
-                            + "]"
-                        )
+                        subitemarg += "[" + content + "]"
 
                     if subitemarg == "":
                         subitemarg = " "
                     # Refind and remove arg insets
                     if iarg != -1:
-                        iarg = find_own_argument("item:1", k, m)
-                        if iarg == -1:
-                            document.warning("Unable to re-find item:1 Argument")
-                        else:
-                            endiarg = find_end_of_inset(document.body, iarg)
-                            if (
-                                document.body[iarg - 1] == "\\begin_layout Plain Layout"
-                                and find_end_of_layout(document.body, iarg - 1) == endiarg + 3
-                            ):
-                                del document.body[iarg - 1 : endiarg + 4]
-                            else:
-                                del document.body[iarg : endiarg + 1]
+                        remove_own_argument("item:1", k, m)
                     if iarg2 != -1:
-                        iarg2 = find_own_argument("item:2", k, m)
-                        if iarg2 == -1:
-                            document.warning("Unable to re-find item:2 Argument")
-                        else:
-                            endiarg2 = find_end_of_inset(document.body, iarg2)
-                            if (
-                                document.body[iarg2 - 1] == "\\begin_layout Plain Layout"
-                                and find_end_of_layout(document.body, iarg2 - 1) == endiarg2 + 3
-                            ):
-                                del document.body[iarg2 - 1 : endiarg2 + 4]
-                            else:
-                                del document.body[iarg2 : endiarg2 + 1]
+                        remove_own_argument("item:2", k, m)
                     document.body[k : k + 1] = ["\\begin_layout Standard"] + put_cmd_in_ert(
                         "\\item" + subitemarg
                     )
