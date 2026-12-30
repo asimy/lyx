@@ -3171,8 +3171,9 @@ def revert_font_opts(document: LyX_base) -> None:
         # The roman fonts have no scale
         i = find_token(document.header, scale) if scale else -1
         if i != -1:
-            # FIXME: This is wrong if the scale is 100 or more
-            opts += "Scale=0." + get_value(document.header, scale, i).split()[1] + ","
+            percent = get_value(document.header, scale, i).split()[1]
+            if percent != "100":
+                opts += "Scale=%g," % (float(percent) / 100)
         i = find_token(document.header, rf"\font_{family}")
         if i == -1:
             continue
