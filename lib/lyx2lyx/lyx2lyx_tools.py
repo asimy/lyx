@@ -97,6 +97,9 @@ insert_document_option(document, option):
 remove_document_option(document, option):
   Remove _option_ as a document option.
 
+revert_citation(document, i, j, command):
+  Replaces the citation inset from line i to line j with "command" in ERT.
+
 revert_language(document, lyxname, babelname="", polyglossianame=""):
   Reverts native language support to ERT
   If babelname or polyglossianame is empty, it is assumed
@@ -114,6 +117,7 @@ from parser_tools import (
     get_bool_value,
     get_containing_inset,
     get_containing_layout,
+    get_quoted_value,
     get_value,
 )
 from unicode_symbols import unicode_reps
@@ -803,6 +807,25 @@ def uses_polyglossia(document: LyX_base) -> bool:
     if not get_bool_value(document.header, r"\use_non_tex_fonts"):
         return False
     return get_header_value(document, r"\language_package") in ("default", "auto")
+
+
+def revert_citation(document: LyX_base, i: int, j: int, command: str) -> None:
+    "Replace the citation inset from line i to line j with the LaTeX `command` in ERT."
+    pre = get_quoted_value(document.body, "before", i, j)
+    post = get_quoted_value(document.body, "after", i, j)
+    key = get_quoted_value(document.body, "key", i, j)
+    if not key:
+        document.warning("Citation inset at line %d does not have a key!" % (i))
+        key = "???"
+    res = "\\" + command
+    if pre:
+        res += "[" + pre + "]"
+    if post:
+        res += "[" + post + "]"
+    elif pre:
+        res += "[]"
+    res += "{" + key + "}"
+    document.body[i : j + 1] = put_cmd_in_ert([res])
 
 
 def insert_document_option(document: LyX_base, option: str) -> None:

@@ -32,6 +32,7 @@ from lyx2lyx_tools import (
     licr_table,
     put_cmd_in_ert,
     remove_document_option,
+    revert_citation,
     revert_font_attrs,
     revert_language,
 )
@@ -1217,23 +1218,8 @@ def revert_biblatex(document: LyX_base) -> None:
             i = j + 1
             continue
         cmd = get_value(document.body, "LatexCommand", k)
-        if biblatex and cmd in list(new_citations.keys()):
-            pre = get_quoted_value(document.body, "before", i, j)
-            post = get_quoted_value(document.body, "after", i, j)
-            key = get_quoted_value(document.body, "key", i, j)
-            if not key:
-                document.warning("Citation inset at line %d does not have a key!" % (i))
-                key = "???"
-            # Replace known new commands with ERT
-            res = "\\" + new_citations[cmd]
-            if pre:
-                res += "[" + pre + "]"
-            if post:
-                res += "[" + post + "]"
-            elif pre:
-                res += "[]"
-            res += "{" + key + "}"
-            document.body[i : j + 1] = put_cmd_in_ert([res])
+        if biblatex and cmd in new_citations:
+            revert_citation(document, i, j, new_citations[cmd])
         elif cmd not in old_citations:
             # Reset unknown commands to cite. This is what LyX does as well
             # (but LyX 2.2 would break on unknown commands)

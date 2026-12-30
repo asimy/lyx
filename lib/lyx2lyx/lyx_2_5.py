@@ -35,6 +35,7 @@ from lyx2lyx_tools import (
     lyx2latex,
     pop_argument,
     put_cmd_in_ert,
+    revert_citation,
     revert_language,
     uses_polyglossia,
 )
@@ -323,6 +324,30 @@ def convert_biblatex_chicago(document: LyX_base) -> None:
         document.header[i] = "\\cite_engine_type %s" % cetype
 
 
+def revert_citations(document: LyX_base, new_citations: dict[str, str]) -> None:
+    """Revert the citation commands in `new_citations` to their LaTeX command in ERT."""
+
+    i = 0
+    while True:
+        i = find_token(document.body, "\\begin_inset CommandInset citation", i)
+        if i == -1:
+            break
+        j = find_end_of_inset(document.body, i)
+        if j == -1:
+            document.warning("Can't find end of citation inset at line %d!!" % (i))
+            i += 1
+            continue
+        k = find_token(document.body, "LatexCommand", i, j)
+        if k == -1:
+            document.warning("Can't find LatexCommand for citation inset at line %d!" % (i))
+            i = j + 1
+            continue
+        cmd = get_value(document.body, "LatexCommand", k)
+        if cmd in new_citations:
+            revert_citation(document, i, j, new_citations[cmd])
+        i = j + 1
+
+
 def revert_biblatex_chicago(document: LyX_base) -> None:
     """Revert biblatex-chicago to ERT where necessary"""
 
@@ -391,40 +416,7 @@ def revert_biblatex_chicago(document: LyX_base) -> None:
             "surnamecite": "surnamecite",
         }
 
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset CommandInset citation", i)
-        if i == -1:
-            break
-        j = find_end_of_inset(document.body, i)
-        if j == -1:
-            document.warning("Can't find end of citation inset at line %d!!" % (i))
-            i += 1
-            continue
-        k = find_token(document.body, "LatexCommand", i, j)
-        if k == -1:
-            document.warning("Can't find LatexCommand for citation inset at line %d!" % (i))
-            i = j + 1
-            continue
-        cmd = get_value(document.body, "LatexCommand", k)
-        if cmd in list(new_citations.keys()):
-            pre = get_quoted_value(document.body, "before", i, j)
-            post = get_quoted_value(document.body, "after", i, j)
-            key = get_quoted_value(document.body, "key", i, j)
-            if not key:
-                document.warning("Citation inset at line %d does not have a key!" % (i))
-                key = "???"
-            # Replace known new commands with ERT
-            res = "\\" + new_citations[cmd]
-            if pre:
-                res += "[" + pre + "]"
-            if post:
-                res += "[" + post + "]"
-            elif pre:
-                res += "[]"
-            res += "{" + key + "}"
-            document.body[i : j + 1] = put_cmd_in_ert([res])
-        i = j + 1
+    revert_citations(document, new_citations)
 
 
 def revert_nptextcite(document: LyX_base) -> None:
@@ -450,40 +442,7 @@ def revert_nptextcite(document: LyX_base) -> None:
         "mlaautocite*": "autocite*",
         "Mlaautocite*": "Autocite*",
     }
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset CommandInset citation", i)
-        if i == -1:
-            break
-        j = find_end_of_inset(document.body, i)
-        if j == -1:
-            document.warning("Can't find end of citation inset at line %d!!" % (i))
-            i += 1
-            continue
-        k = find_token(document.body, "LatexCommand", i, j)
-        if k == -1:
-            document.warning("Can't find LatexCommand for citation inset at line %d!" % (i))
-            i = j + 1
-            continue
-        cmd = get_value(document.body, "LatexCommand", k)
-        if cmd in list(new_citations.keys()):
-            pre = get_quoted_value(document.body, "before", i, j)
-            post = get_quoted_value(document.body, "after", i, j)
-            key = get_quoted_value(document.body, "key", i, j)
-            if not key:
-                document.warning("Citation inset at line %d does not have a key!" % (i))
-                key = "???"
-            # Replace known new commands with ERT
-            res = "\\" + new_citations[cmd]
-            if pre:
-                res += "[" + pre + "]"
-            if post:
-                res += "[" + post + "]"
-            elif pre:
-                res += "[]"
-            res += "{" + key + "}"
-            document.body[i : j + 1] = put_cmd_in_ert([res])
-        i = j + 1
+    revert_citations(document, new_citations)
 
 
 def revert_nomencl_textwidth(document: LyX_base) -> None:
