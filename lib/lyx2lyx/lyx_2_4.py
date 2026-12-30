@@ -5861,6 +5861,30 @@ def convert_empty_macro(document: LyX_base) -> None:
         i += 1
 
 
+def rename_gloss_arguments(document: LyX_base, lines: int, names: dict[str, str]) -> None:
+    """Rename arguments of the glosses with this number of lines, in the given order"""
+
+    i = 0
+    while True:
+        i = find_token(
+            document.body, rf"\begin_inset Flex Interlinear Gloss ({lines} Lines)", i
+        )
+        if i == -1:
+            return
+        j = find_end_of_inset(document.body, i)
+        if j == -1:
+            document.warning(
+                "Malformed LyX document: Can't find end of gloss inset at line %d" % i
+            )
+            i += 1
+            continue
+        for old, new in names.items():
+            k = find_token(document.body, rf"\begin_inset Argument {old}", i, j)
+            if k != -1:
+                document.body[k] = rf"\begin_inset Argument {new}"
+        i += 1
+
+
 def convert_cov_options(document: LyX_base) -> None:
     """Update examples item argument structure"""
 
@@ -5893,48 +5917,10 @@ def convert_cov_options(document: LyX_base) -> None:
                 document.body[k] = "\\begin_inset Argument item:2"
             i += 1
     # Shift gloss arguments
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Flex Interlinear Gloss (2 Lines)", i)
-        if i == -1:
-            break
-        j = find_end_of_inset(document.body, i)
-        if j == -1:
-            document.warning(
-                "Malformed LyX document: Can't find end of gloss inset at line %d" % i
-            )
-            i += 1
-            continue
-        k = find_token(document.body, "\\begin_inset Argument post:2", i, j)
-        if k != -1:
-            document.body[k] = "\\begin_inset Argument post:4"
-        k = find_token(document.body, "\\begin_inset Argument post:1", i, j)
-        if k != -1:
-            document.body[k] = "\\begin_inset Argument post:2"
-        i += 1
-
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Flex Interlinear Gloss (3 Lines)", i)
-        if i == -1:
-            break
-        j = find_end_of_inset(document.body, i)
-        if j == -1:
-            document.warning(
-                "Malformed LyX document: Can't find end of gloss inset at line %d" % i
-            )
-            i += 1
-            continue
-        k = find_token(document.body, "\\begin_inset Argument post:3", i, j)
-        if k != -1:
-            document.body[k] = "\\begin_inset Argument post:6"
-        k = find_token(document.body, "\\begin_inset Argument post:2", i, j)
-        if k != -1:
-            document.body[k] = "\\begin_inset Argument post:4"
-        k = find_token(document.body, "\\begin_inset Argument post:1", i, j)
-        if k != -1:
-            document.body[k] = "\\begin_inset Argument post:2"
-        i += 1
+    rename_gloss_arguments(document, 2, {"post:2": "post:4", "post:1": "post:2"})
+    rename_gloss_arguments(
+        document, 3, {"post:3": "post:6", "post:2": "post:4", "post:1": "post:2"}
+    )
 
 
 def revert_linggloss2(document: LyX_base) -> None:
@@ -6307,48 +6293,10 @@ def revert_cov_options(document: LyX_base) -> None:
                 document.body[k] = "\\begin_inset Argument item:1"
             i += 1
     # Shift gloss arguments
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Flex Interlinear Gloss (2 Lines)", i)
-        if i == -1:
-            break
-        j = find_end_of_inset(document.body, i)
-        if j == -1:
-            document.warning(
-                "Malformed LyX document: Can't find end of gloss inset at line %d" % i
-            )
-            i += 1
-            continue
-        k = find_token(document.body, "\\begin_inset Argument post:2", i, j)
-        if k != -1:
-            document.body[k] = "\\begin_inset Argument post:1"
-        k = find_token(document.body, "\\begin_inset Argument post:4", i, j)
-        if k != -1:
-            document.body[k] = "\\begin_inset Argument post:2"
-        i += 1
-
-    i = 0
-    while True:
-        i = find_token(document.body, "\\begin_inset Flex Interlinear Gloss (3 Lines)", i)
-        if i == -1:
-            break
-        j = find_end_of_inset(document.body, i)
-        if j == -1:
-            document.warning(
-                "Malformed LyX document: Can't find end of gloss inset at line %d" % i
-            )
-            i += 1
-            continue
-        k = find_token(document.body, "\\begin_inset Argument post:2", i, j)
-        if k != -1:
-            document.body[k] = "\\begin_inset Argument post:1"
-        k = find_token(document.body, "\\begin_inset Argument post:4", i, j)
-        if k != -1:
-            document.body[k] = "\\begin_inset Argument post:2"
-        k = find_token(document.body, "\\begin_inset Argument post:6", i, j)
-        if k != -1:
-            document.body[k] = "\\begin_inset Argument post:3"
-        i += 1
+    rename_gloss_arguments(document, 2, {"post:2": "post:1", "post:4": "post:2"})
+    rename_gloss_arguments(
+        document, 3, {"post:2": "post:1", "post:4": "post:2", "post:6": "post:3"}
+    )
 
 
 def revert_expreambles(document: LyX_base) -> None:
