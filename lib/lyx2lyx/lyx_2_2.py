@@ -2003,8 +2003,8 @@ def revert_tcolorbox_2(document: LyX_base) -> None:
         flex += 1
 
 
-def revert_tcolorbox_3(document: LyX_base) -> None:
-    "Reverts the Flex:Custom_Color_Box_1 inset of tcolorbox to TeX-code"
+def revert_custom_color_box(document: LyX_base, number: int, environment: str) -> None:
+    "Reverts the Flex:Custom_Color_Box inset with this number to TeX-code"
 
     i = find_token(document.header, "tcolorbox", 0)
     if i == -1:
@@ -2012,13 +2012,15 @@ def revert_tcolorbox_3(document: LyX_base) -> None:
 
     flex = 0
     while True:
-        flex = find_token(document.body, "\\begin_inset Flex Custom Color Box 1", flex)
+        flex = find_token(document.body, rf"\begin_inset Flex Custom Color Box {number}", flex)
         if flex == -1:
             return
 
         flexEnd = find_end_of_inset(document.body, flex)
         if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Custom Color Box 1 found.")
+            document.warning(
+                f"Malformed LyX document! No end of Flex Custom Color Box {number} found."
+            )
             flex += 1
             continue
 
@@ -2029,11 +2031,18 @@ def revert_tcolorbox_3(document: LyX_base) -> None:
             flex += 1
             continue
         revert_Argument_to_TeX_brace(document, flex, flexEnd, 2, 2, True, False, False)
+        flexEnd = find_end_of_inset(document.body, flex)
+        if flexEnd == -1:
+            document.warning(
+                f"Malformed LyX document! No end of Flex Custom Color Box {number} found."
+            )
+            flex += 1
+            continue
 
         bp = find_token(document.body, "\\begin_layout Plain Layout", flex)
         if bp == -1:
             document.warning(
-                "Malformed LyX document! No plain layout in Custom Color Box 1 found."
+                f"Malformed LyX document! No plain layout in Custom Color Box {number} found."
             )
             flex += 1
             continue
@@ -2044,219 +2053,34 @@ def revert_tcolorbox_3(document: LyX_base) -> None:
             flex += 1
             continue
 
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Custom Color Box 1 found.")
-            flex += 1
-            continue
-
-        document.body[ep : flexEnd + 1] = put_cmd_in_ert("{}\\end{cBoxA}")
-        document.body[flex : bp + 1] = put_cmd_in_ert("\\begin{cBoxA}")
+        document.body[ep : flexEnd + 1] = put_cmd_in_ert(r"{}\end{" + environment + "}")
+        document.body[flex : bp + 1] = put_cmd_in_ert(r"\begin{" + environment + "}")
         flex += 1
+
+
+def revert_tcolorbox_3(document: LyX_base) -> None:
+    "Reverts the Flex:Custom_Color_Box_1 inset of tcolorbox to TeX-code"
+    revert_custom_color_box(document, 1, "cBoxA")
 
 
 def revert_tcolorbox_4(document: LyX_base) -> None:
     "Reverts the Flex:Custom_Color_Box_2 inset of tcolorbox to TeX-code"
-
-    i = find_token(document.header, "tcolorbox", 0)
-    if i == -1:
-        return
-
-    flex = 0
-    while True:
-        flex = find_token(document.body, "\\begin_inset Flex Custom Color Box 2", flex)
-        if flex == -1:
-            return
-
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Custom Color Box 2 found.")
-            flex += 1
-            continue
-
-        revert_Argument_to_TeX_brace(document, flex, flexEnd, 1, 1, True, True, False)
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Subtitle found.")
-            flex += 1
-            continue
-        revert_Argument_to_TeX_brace(document, flex, flexEnd, 2, 2, True, False, False)
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Custom Color Box 2 found.")
-            flex += 1
-            continue
-
-        bp = find_token(document.body, "\\begin_layout Plain Layout", flex)
-        if bp == -1:
-            document.warning(
-                "Malformed LyX document! No plain layout in Custom Color Box 2 found."
-            )
-            flex += 1
-            continue
-
-        ep = find_end_of_layout(document.body, bp)
-        if ep == -1:
-            document.warning("Malformed LyX document! No end of layout found.")
-            flex += 1
-            continue
-
-        document.body[ep : flexEnd + 1] = put_cmd_in_ert("{}\\end{cBoxB}")
-        document.body[flex : bp + 1] = put_cmd_in_ert("\\begin{cBoxB}")
-        flex += 1
+    revert_custom_color_box(document, 2, "cBoxB")
 
 
 def revert_tcolorbox_5(document: LyX_base) -> None:
     "Reverts the Flex:Custom_Color_Box_3 inset of tcolorbox to TeX-code"
-
-    i = find_token(document.header, "tcolorbox", 0)
-    if i == -1:
-        return
-
-    flex = 0
-    while True:
-        flex = find_token(document.body, "\\begin_inset Flex Custom Color Box 3", flex)
-        if flex == -1:
-            return
-
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Custom Color Box 3 found.")
-            flex += 1
-            continue
-
-        revert_Argument_to_TeX_brace(document, flex, flexEnd, 1, 1, True, True, False)
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Subtitle found.")
-            flex += 1
-            continue
-        revert_Argument_to_TeX_brace(document, flex, flexEnd, 2, 2, True, False, False)
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Custom Color Box 3 found.")
-            flex += 1
-            continue
-
-        bp = find_token(document.body, "\\begin_layout Plain Layout", flex)
-        if bp == -1:
-            document.warning(
-                "Malformed LyX document! No plain layout in Custom Color Box 3 found."
-            )
-            flex += 1
-            continue
-
-        ep = find_end_of_layout(document.body, bp)
-        if ep == -1:
-            document.warning("Malformed LyX document! No end of layout found.")
-            flex += 1
-            continue
-
-        document.body[ep : flexEnd + 1] = put_cmd_in_ert("{}\\end{cBoxC}")
-        document.body[flex : bp + 1] = put_cmd_in_ert("\\begin{cBoxC}")
-        flex += 1
+    revert_custom_color_box(document, 3, "cBoxC")
 
 
 def revert_tcolorbox_6(document: LyX_base) -> None:
     "Reverts the Flex:Custom_Color_Box_4 inset of tcolorbox to TeX-code"
-
-    i = find_token(document.header, "tcolorbox", 0)
-    if i == -1:
-        return
-
-    flex = 0
-    while True:
-        flex = find_token(document.body, "\\begin_inset Flex Custom Color Box 4", flex)
-        if flex == -1:
-            return
-
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Custom Color Box 4 found.")
-            flex += 1
-            continue
-
-        revert_Argument_to_TeX_brace(document, flex, flexEnd, 1, 1, True, True, False)
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Subtitle found.")
-            flex += 1
-            continue
-        revert_Argument_to_TeX_brace(document, flex, flexEnd, 2, 2, True, False, False)
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Custom Color Box 4 found.")
-            flex += 1
-            continue
-
-        bp = find_token(document.body, "\\begin_layout Plain Layout", flex)
-        if bp == -1:
-            document.warning(
-                "Malformed LyX document! No plain layout in Custom Color Box 4 found."
-            )
-            flex += 1
-            continue
-
-        ep = find_end_of_layout(document.body, bp)
-        if ep == -1:
-            document.warning("Malformed LyX document! No end of layout found.")
-            flex += 1
-            continue
-
-        document.body[ep : flexEnd + 1] = put_cmd_in_ert("{}\\end{cBoxD}")
-        document.body[flex : bp + 1] = put_cmd_in_ert("\\begin{cBoxD}")
-        flex += 1
+    revert_custom_color_box(document, 4, "cBoxD")
 
 
 def revert_tcolorbox_7(document: LyX_base) -> None:
     "Reverts the Flex:Custom_Color_Box_5 inset of tcolorbox to TeX-code"
-
-    i = find_token(document.header, "tcolorbox", 0)
-    if i == -1:
-        return
-
-    flex = 0
-    while True:
-        flex = find_token(document.body, "\\begin_inset Flex Custom Color Box 5", flex)
-        if flex == -1:
-            return
-
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Custom Color Box 5 found.")
-            flex += 1
-            continue
-
-        revert_Argument_to_TeX_brace(document, flex, flexEnd, 1, 1, True, True, False)
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Subtitle found.")
-            flex += 1
-            continue
-        revert_Argument_to_TeX_brace(document, flex, flexEnd, 2, 2, True, False, False)
-        flexEnd = find_end_of_inset(document.body, flex)
-        if flexEnd == -1:
-            document.warning("Malformed LyX document! No end of Flex Custom Color Box 5 found.")
-            flex += 1
-            continue
-
-        bp = find_token(document.body, "\\begin_layout Plain Layout", flex)
-        if bp == -1:
-            document.warning(
-                "Malformed LyX document! No plain layout in Custom Color Box 5 found."
-            )
-            flex += 1
-            continue
-
-        ep = find_end_of_layout(document.body, bp)
-        if ep == -1:
-            document.warning("Malformed LyX document! No end of layout found.")
-            flex += 1
-            continue
-
-        document.body[ep : flexEnd + 1] = put_cmd_in_ert("{}\\end{cBoxE}")
-        document.body[flex : bp + 1] = put_cmd_in_ert("\\begin{cBoxE}")
-        flex += 1
+    revert_custom_color_box(document, 5, "cBoxE")
 
 
 def revert_tcolorbox_8(document: LyX_base) -> None:
