@@ -2289,23 +2289,8 @@ def revert_bibtex_clearpage(document):
         j = lay
 
 
-def check_passthru(document):
-    tc = document.textclass
-    ok = tc == "literate-article" or tc == "literate-book" or tc == "literate-report"
-    if not ok:
-        mods = document.get_module_list()
-        for mod in mods:
-            if mod == "sweave" or mod == "noweb":
-                ok = True
-                break
-    return ok
-
-
 def convert_passthru(document):
     "http://www.mail-archive.com/lyx-devel@lists.lyx.org/msg161298.html"
-    if not check_passthru:
-        return
-
     rx = re.compile("\\\\begin_layout \\s*(\\w+)")
     beg = 0
     for lay in ["Chunk", "Scrap"]:
@@ -2368,8 +2353,6 @@ def convert_passthru(document):
 
 def revert_passthru(document):
     "http://www.mail-archive.com/lyx-devel@lists.lyx.org/msg161298.html"
-    if not check_passthru:
-        return
     rx = re.compile("\\\\begin_layout \\s*(\\w+)")
     beg = 0
     for lay in ["Chunk", "Scrap"]:
