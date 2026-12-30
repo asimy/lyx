@@ -511,7 +511,7 @@ def get_bool_value(lines, token, start=0, end=0, default=None, delete=False):
     Return True if <bool_value> is 1 or "true", False if <bool_value>
     is 0 or "false", else `default`.
     """
-    val = get_quoted_value(lines, token, start, end, default, delete)
+    val = get_quoted_value(lines, token, start, end, "", delete)
     return bool_values.get(val, default)
 
 
@@ -538,8 +538,7 @@ def set_bool_value(lines, token, value, start=0, end=0):
 
 
 def get_option_value(line, option):
-    rx = option + r'\s*=\s*"([^"]+)"'
-    rx = re.compile(rx)
+    rx = re.compile(option + r'\s*=\s*"([^"]+)"')
     m = rx.search(line)
     if not m:
         return ""
@@ -547,8 +546,7 @@ def get_option_value(line, option):
 
 
 def set_option_value(line, option, value):
-    rx = "(" + option + r'\s*=\s*")[^"]+"'
-    rx = re.compile(rx)
+    rx = re.compile("(" + option + r'\s*=\s*")[^"]+"')
     m = rx.search(line)
     if not m:
         return line
