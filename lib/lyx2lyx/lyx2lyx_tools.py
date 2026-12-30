@@ -82,6 +82,10 @@ get_header_value(document, token[, default]):
 uses_polyglossia(document):
   Tells whether the languages are set with polyglossia, and not with babel.
 
+reset_font_changes(lines, start, end):
+  Returns the lines that reset the font settings changed between two lines,
+  e.g. ["\\emph default"].
+
 convert_info_insets(document, type, func):
   Applies func to the argument of all info insets matching certain types
   type : the type to match. This can be a regular expression.
@@ -649,6 +653,28 @@ def join_paragraphs(document: LyX_base, i: int, separator: str = "") -> None:
                 changed.add(font)
 
 
+def reset_font_changes(lines: list[str], start: int, end: int) -> list[str]:
+    "Return the lines that reset the font settings changed between two lines."
+    changes = {
+        r"\emph on": r"\emph default",
+        r"\noun on": r"\noun default",
+        r"\series": r"\series default",
+        r"\family": r"\family default",
+        r"\shape": r"\shape default",
+        r"\color": r"\color inherit",
+        r"\size": r"\size default",
+        r"\bar under": r"\bar default",
+        r"\uuline on": r"\uuline default",
+        r"\uwave on": r"\uwave default",
+        r"\strikeout on": r"\strikeout default",
+    }
+    return [
+        reset
+        for change, reset in changes.items()
+        if find_token(lines, change, start, end) != -1
+    ]
+
+
 def revert_flex_inset(document: LyX_base, name: str, LaTeXname: str) -> None:
     "Convert flex insets to TeX code"
     lines = document.body
@@ -665,39 +691,7 @@ def revert_flex_inset(document: LyX_base, name: str, LaTeXname: str) -> None:
         # remove the \end_inset
         lines[z - 2 : z + 1] = put_cmd_in_ert("}")
         # we need to reset character layouts if necessary
-        j = find_token(lines, "\\emph on", i, z)
-        k = find_token(lines, "\\noun on", i, z)
-        l = find_token(lines, "\\series", i, z)
-        m = find_token(lines, "\\family", i, z)
-        n = find_token(lines, "\\shape", i, z)
-        o = find_token(lines, "\\color", i, z)
-        p = find_token(lines, "\\size", i, z)
-        q = find_token(lines, "\\bar under", i, z)
-        r = find_token(lines, "\\uuline on", i, z)
-        s = find_token(lines, "\\uwave on", i, z)
-        t = find_token(lines, "\\strikeout on", i, z)
-        if j != -1:
-            lines.insert(z - 2, "\\emph default")
-        if k != -1:
-            lines.insert(z - 2, "\\noun default")
-        if l != -1:
-            lines.insert(z - 2, "\\series default")
-        if m != -1:
-            lines.insert(z - 2, "\\family default")
-        if n != -1:
-            lines.insert(z - 2, "\\shape default")
-        if o != -1:
-            lines.insert(z - 2, "\\color inherit")
-        if p != -1:
-            lines.insert(z - 2, "\\size default")
-        if q != -1:
-            lines.insert(z - 2, "\\bar default")
-        if r != -1:
-            lines.insert(z - 2, "\\uuline default")
-        if s != -1:
-            lines.insert(z - 2, "\\uwave default")
-        if t != -1:
-            lines.insert(z - 2, "\\strikeout default")
+        lines[z - 2 : z - 2] = reversed(reset_font_changes(lines, i, z))
         lines[i : i + 4] = put_cmd_in_ert(LaTeXname + "{")
         i += 1
 
