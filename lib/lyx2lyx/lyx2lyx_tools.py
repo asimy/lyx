@@ -96,6 +96,8 @@ revert_language(document, lyxname, babelname="", polyglossianame=""):
   this language package is not supported for the given language.
 """
 
+from __future__ import annotations
+
 import re
 
 from parser_tools import (
@@ -109,11 +111,17 @@ from parser_tools import (
 )
 from unicode_symbols import unicode_reps
 
+TYPE_CHECKING = False
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from LyX import LyX_base
+
 
 # This will accept either a list of lines or a single line.
 # It is bad practice to pass something with embedded newlines,
 # though we will handle that.
-def add_to_preamble(document, text):
+def add_to_preamble(document: LyX_base, text: str | list[str]) -> None:
     "Add text to the preamble if it is not already there."
 
     if not isinstance(text, list):
@@ -147,7 +155,7 @@ def add_to_preamble(document, text):
 
 # Note that text can be either a list of lines or a single line.
 # It should really be a list.
-def insert_to_preamble(document, text, index=0):
+def insert_to_preamble(document: LyX_base, text: str | list[str], index: int = 0) -> None:
     """Insert text to the preamble at a given line"""
 
     if not isinstance(text, list):
@@ -165,7 +173,9 @@ def insert_to_preamble(document, text, index=0):
 licr_table = {ord(ch): cmd for cmd, ch in unicode_reps[::-1]}
 
 
-def put_cmd_in_ert(cmd, is_open=False, as_paragraph=False):
+def put_cmd_in_ert(
+    cmd: str | list[str], is_open: bool = False, as_paragraph: bool = False
+) -> list[str]:
     """
     Return ERT inset wrapping `cmd` as a list of strings.
 
@@ -209,7 +219,7 @@ def put_cmd_in_ert(cmd, is_open=False, as_paragraph=False):
     return paragraph
 
 
-def get_ert(lines, i, verbatim=False):
+def get_ert(lines: list[str], i: int, verbatim: bool = False) -> str:
     "Convert an ERT inset into LaTeX."
     if not lines[i].startswith("\\begin_inset ERT"):
         return ""
@@ -261,7 +271,7 @@ special_chars = [
 ]
 
 
-def lyx2latex(document, lines):
+def lyx2latex(document: LyX_base, lines: list[str]) -> str:
     "Convert some LyX stuff into corresponding LaTeX stuff, as best we can."
 
     content = ""
@@ -412,7 +422,7 @@ def lyx2latex(document, lines):
     return content
 
 
-def lyx2verbatim(document, lines):
+def lyx2verbatim(document: LyX_base, lines: list[str]) -> str:
     "Convert some LyX stuff into corresponding verbatim stuff, as best we can."
 
     content = lyx2latex(document, lines)
@@ -421,7 +431,7 @@ def lyx2verbatim(document, lines):
     return content
 
 
-def latex_length(slen):
+def latex_length(slen: str) -> tuple[bool, str]:
     """
     Convert lengths to their LaTeX representation. Returns (bool, length),
     where the bool tells us if it was a percentage, and the length is the
@@ -481,7 +491,7 @@ def latex_length(slen):
     return (percent, slen)
 
 
-def length_in_bp(document, length):
+def length_in_bp(document: LyX_base, length: str) -> str:
     "Convert a length in LyX format to its value in bp units"
 
     em_width = 10.0 / 72.27  # assume 10pt font size
@@ -521,7 +531,7 @@ def length_in_bp(document, length):
     return "%g" % (float(value) * scales[unit])
 
 
-def pop_argument(document, name, i):
+def pop_argument(document: LyX_base, name: str, i: int) -> list[str]:
     """
     Remove the argument `name` (e.g. "1" or "post:2") from the inset that begins
     on line i and return its content, an empty list if there is no such argument.
@@ -568,7 +578,7 @@ def pop_argument(document, name, i):
     return content
 
 
-def join_paragraphs(document, i, separator=""):
+def join_paragraphs(document: LyX_base, i: int, separator: str = "") -> None:
     """
     Join the paragraphs of the inset that begins on line i, with `separator`
     between them. The paragraphs of nested insets are left alone.
@@ -594,7 +604,7 @@ def join_paragraphs(document, i, separator=""):
     }
     lines = document.body
     depth = 0
-    changed = set()
+    changed: set[str] = set()
     k = i + 1
     while depth >= 0 and k < len(lines):
         line = lines[k]
@@ -624,7 +634,7 @@ def join_paragraphs(document, i, separator=""):
                 changed.add(font)
 
 
-def revert_flex_inset(document, name, LaTeXname):
+def revert_flex_inset(document: LyX_base, name: str, LaTeXname: str) -> None:
     "Convert flex insets to TeX code"
     lines = document.body
     i = 0
@@ -677,7 +687,7 @@ def revert_flex_inset(document, name, LaTeXname):
         i += 1
 
 
-def revert_font_attrs(lines, name, LaTeXname):
+def revert_font_attrs(lines: list[str], name: str, LaTeXname: str) -> bool:
     "Reverts font changes to TeX code"
     i = 0
     changed = False
@@ -709,7 +719,7 @@ def revert_font_attrs(lines, name, LaTeXname):
     return changed
 
 
-def revert_layout_command(lines, name, LaTeXname):
+def revert_layout_command(lines: list[str], name: str, LaTeXname: str) -> None:
     "Reverts a command from a layout to TeX code"
     i = 0
     while True:
@@ -737,7 +747,7 @@ def revert_layout_command(lines, name, LaTeXname):
         i += 1
 
 
-def hex2ratio(s):
+def hex2ratio(s: str) -> str:
     "Converts an RRGGBB-type hexadecimal string to a float in [0.0,1.0]"
     try:
         val = int(s, 16)
@@ -748,13 +758,13 @@ def hex2ratio(s):
     return str(val / 256.0)
 
 
-def str2bool(s):
+def str2bool(s: str) -> bool:
     "'true' goes to True, case-insensitively, and we strip whitespace."
     s = s.strip().lower()
     return s == "true"
 
 
-def convert_info_insets(document, type, func):
+def convert_info_insets(document: LyX_base, type: str, func: Callable[[str], str]) -> None:
     "Convert info insets matching type using func."
     i = 0
     type_re = re.compile(r'^type\s+"(%s)"$' % type)
@@ -772,7 +782,7 @@ def convert_info_insets(document, type, func):
         i += 3
 
 
-def insert_document_option(document, option):
+def insert_document_option(document: LyX_base, option: str) -> None:
     "Insert _option_ as a document option."
 
     # Find \options in the header
@@ -787,7 +797,7 @@ def insert_document_option(document, option):
         document.header[i] += ",%s" % option
 
 
-def remove_document_option(document, option):
+def remove_document_option(document: LyX_base, option: str) -> None:
     """Remove _option_ as a document option."""
 
     i = find_token(document.header, "\\options")
@@ -803,7 +813,7 @@ def remove_document_option(document, option):
         del document.header[i]
 
 
-def is_document_option(document, option):
+def is_document_option(document: LyX_base, option: str) -> bool:
     "Find if _option_ is a document option"
 
     options = get_value(document.header, "\\options")
@@ -825,8 +835,13 @@ singlepar_insets = [
 
 
 def revert_language(
-    document, lyxname, babelname="", polyglossianame="", polyglossiaopts="", babelprovide=False
-):
+    document: LyX_base,
+    lyxname: str,
+    babelname: str = "",
+    polyglossianame: str = "",
+    polyglossiaopts: str = "",
+    babelprovide: bool = False,
+) -> None:
     "Revert native language support"
 
     # Does the document use polyglossia?
