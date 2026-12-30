@@ -20,11 +20,23 @@ docstring-code-format = true
 docstring-code-line-length = "dynamic"
 
 [tool.ruff.lint]
-select = ["E", "F", "I"]
+select = ["ANN", "E", "F", "I"]
 # Ignore warnings:
 # line-too-long (E501)
 # ambiguous-variable-name (E741): Ambiguous variable name: `l`
 ignore = ["E501", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# Files without type annotations. A new file is checked if it is not here.
+"development/**" = ["ANN"]
+"lib/configure.py" = ["ANN"]
+"lib/generate_contributions.py" = ["ANN"]
+"lib/lyx2lyx/lyx2lyx_tools_1_x.py" = ["ANN"]
+"lib/lyx2lyx/lyx_[01]_*.py" = ["ANN"]
+"lib/lyx2lyx/unicode_symbols.py" = ["ANN"]
+"lib/scripts/**" = ["ANN"]
+"po/**" = ["ANN"]
+"src/**" = ["ANN"]
 
 [tool.ty.environment]
 python-version = "3.10"
@@ -36,8 +48,8 @@ root = ["lib/lyx2lyx"]
 allowed-unresolved-imports = ["lyx2lyx_version"]
 
 [tool.ty.src]
-# Only the files with type annotations. Add the other converters of
-# lyx2lyx when they are annotated.
+# Only the files with type annotations. Add the converter of a new version
+# of LyX here.
 include = [
     "lib/lyx2lyx/LyX.py",
     "lib/lyx2lyx/lyx2lyx_tools.py",
