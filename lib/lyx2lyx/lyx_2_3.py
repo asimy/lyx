@@ -1364,8 +1364,8 @@ def revert_qualicites(document):
             # nothing to do.
             i = j + 1
             continue
-        pretexts = get_quoted_value(document.body, "pretextlist", pres)
-        posttexts = get_quoted_value(document.body, "posttextlist", posts)
+        pretexts = get_quoted_value(document.body, "pretextlist", i, j)
+        posttexts = get_quoted_value(document.body, "posttextlist", i, j)
         k = find_token(document.body, "LatexCommand", i, j)
         if k == -1:
             document.warning("Can't find LatexCommand for citation inset at line %d!" % (i))
@@ -1383,13 +1383,13 @@ def revert_qualicites(document):
             prelist = pretexts.split("\t")
             premap = dict()
             for pp in prelist:
-                ppp = pp.split(" ", 1)
-                premap[ppp[0]] = ppp[1]
+                citekey, _, text = pp.partition(" ")
+                premap[citekey] = text
             postlist = posttexts.split("\t")
             postmap = dict()
             for pp in postlist:
-                ppp = pp.split(" ", 1)
-                postmap[ppp[0]] = ppp[1]
+                citekey, _, text = pp.partition(" ")
+                postmap[citekey] = text
             # Replace known new commands with ERT
             if "(" in pre or ")" in pre:
                 pre = "{" + pre + "}"
