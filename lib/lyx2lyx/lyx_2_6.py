@@ -1749,6 +1749,21 @@ def revert_use_alignedoverset(document: LyX_base) -> None:
         add_to_preamble(document, ["\\usepackage{" + pkg + "}"])
 
 
+def pop_special_fonts(header: list[str], token: str) -> dict[str, str]:
+    """
+    Remove the lines that begin with `token` from the header and return their
+    values. The keys are the languages or scripts that the values are for.
+    """
+    values = {}
+    i = find_token(header, token)
+    while i != -1:
+        words = split_quoted(header[i])
+        values[words[1].strip('"')] = words[2].strip('"')
+        del header[i]
+        i = find_token(header, token, i)
+    return values
+
+
 def revert_specialfonts(document: LyX_base) -> None:
     """Revert language-/script-specific fonts to preamble code"""
 
@@ -1816,196 +1831,45 @@ def revert_specialfonts(document: LyX_base) -> None:
         if pack in ("default", "auto", "polyglossia"):
             use_polyglossia = True
 
-    rmfonts = {}
-    i = find_token(document.header, "\\font_roman_special ", 0)
-    while i != -1:
-        romanfont = split_quoted(document.header[i])
-        scope = romanfont[1].strip('"')
-        roman = romanfont[2].strip('"')
-        rmfonts[scope] = roman
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_roman_special ", i)
-
-    sffonts = {}
-    i = find_token(document.header, "\\font_sans_special ", 0)
-    while i != -1:
-        sansfont = split_quoted(document.header[i])
-        scope = sansfont[1].strip('"')
-        sans = sansfont[2].strip('"')
-        sffonts[scope] = sans
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_sans_special ", i)
-
-    ttfonts = {}
-    i = find_token(document.header, "\\font_typewriter_special ", 0)
-    while i != -1:
-        ttfont = split_quoted(document.header[i])
-        scope = ttfont[1].strip('"')
-        tt = ttfont[2].strip('"')
-        ttfonts[scope] = tt
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_typewriter_special ", i)
-
-    rmfonts_osf = {}
-    i = find_token(document.header, "\\font_roman_special_osf", 0)
-    while i != -1:
-        romanfont = split_quoted(document.header[i])
-        scope = romanfont[1].strip('"')
-        value = romanfont[2].strip('"')
-        rmfonts_osf[scope] = value
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_roman_special_osf", i)
-
-    sffonts_osf = {}
-    i = find_token(document.header, "\\font_sans_special_osf", 0)
-    while i != -1:
-        sansfont = split_quoted(document.header[i])
-        scope = sansfont[1].strip('"')
-        value = sansfont[2].strip('"')
-        sffonts_osf[scope] = value
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_sans_special_osf", i)
-
-    ttfonts_osf = {}
-    i = find_token(document.header, "\\font_typewriter_special_osf", 0)
-    while i != -1:
-        ttfont = split_quoted(document.header[i])
-        scope = ttfont[1].strip('"')
-        value = ttfont[2].strip('"')
-        ttfonts_osf[scope] = value
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_typewriter_special_osf", i)
-
-    rmfonts_opts = {}
-    i = find_token(document.header, "\\font_roman_special_opts", 0)
-    while i != -1:
-        romanfont = split_quoted(document.header[i])
-        scope = romanfont[1].strip('"')
-        value = romanfont[2].strip('"')
-        rmfonts_opts[scope] = value
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_roman_special_opts", i)
-
-    sffonts_opts = {}
-    i = find_token(document.header, "\\font_sans_special_opts", 0)
-    while i != -1:
-        sansfont = split_quoted(document.header[i])
-        scope = sansfont[1].strip('"')
-        value = sansfont[2].strip('"')
-        sffonts_opts[scope] = value
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_sans_special_opts", i)
-
-    ttfonts_opts = {}
-    i = find_token(document.header, "\\font_typewriter_special_opts", 0)
-    while i != -1:
-        ttfont = split_quoted(document.header[i])
-        scope = ttfont[1].strip('"')
-        value = ttfont[2].strip('"')
-        ttfonts_opts[scope] = value
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_typewriter_special_opts", i)
-
-    sffonts_scale = {}
-    i = find_token(document.header, "\\font_sans_special_scale", 0)
-    while i != -1:
-        sansfont = split_quoted(document.header[i])
-        scope = sansfont[1].strip('"')
-        value = sansfont[2].strip('"')
-        sffonts_scale[scope] = value
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_sans_special_scale", i)
-
-    ttfonts_scale = {}
-    i = find_token(document.header, "\\font_typewriter_special_scale", 0)
-    while i != -1:
-        ttfont = split_quoted(document.header[i])
-        scope = ttfont[1].strip('"')
-        value = ttfont[2].strip('"')
-        ttfonts_scale[scope] = value
-        # remove header
-        del document.header[i]
-        i = find_token(document.header, "\\font_typewriter_special_scale", i)
-
     # Add preamble code
     cmd = ""
-    for rmkey, rmval in rmfonts.items():
-        is_script = rmkey.istitle() or rmkey.isupper()
-        if use_polyglossia:
-            cmd += "\\newfontfamily\\" + rmkey.lower() + "font"
-        else:
-            cmd += "\\babelfont["
-            if is_script:
-                cmd += "*"
-            cmd += rmkey.lower() + "]{rm}"
-        opts = []
-        if is_script and rmkey != "Latin":
-            opts.append("Script=" + rmkey)
-        elif rmkey in list(script_dict.keys()):
-            opts.append("Script=" + script_dict[rmkey])
-        if rmfonts_osf.get(rmkey) == "true":
-            opts.append("Numbers=OldStyle")
-        if rmkey in rmfonts_opts.keys():
-            opts.append(rmfonts_opts[rmkey])
-        if len(opts) > 0:
-            cmd += "[" + ",".join(opts) + "]"
-        cmd += "{" + rmval + "}\n"
-    for sfkey, sfval in sffonts.items():
-        is_script = sfkey.istitle() or sfkey.isupper()
-        if use_polyglossia:
-            cmd += "\\newfontfamily\\" + sfkey.lower() + "fontsf"
-        else:
-            cmd += "\\babelfont["
-            if is_script:
-                cmd += "*"
-            cmd += sfkey.lower() + "]{sf}"
-        opts = []
-        if is_script and sfkey != "Latin":
-            opts.append("Script=" + sfkey)
-        elif sfkey in list(script_dict.keys()):
-            opts.append("Script=" + script_dict[sfkey])
-        if sffonts_osf.get(sfkey) == "true":
-            opts.append("Numbers=OldStyle")
-        if sfkey in sffonts_opts.keys():
-            opts.append(sffonts_opts[sfkey])
-        if sffonts_scale.get(sfkey, "100") != "100":
-            opts.append("Scale=%g" % (float(sffonts_scale[sfkey]) / 100))
-        if len(opts) > 0:
-            cmd += "[" + ",".join(opts) + "]"
-        cmd += "{" + sfval + "}\n"
-    for ttkey, ttval in ttfonts.items():
-        is_script = ttkey.istitle() or ttkey.isupper()
-        if use_polyglossia:
-            cmd += "\\newfontfamily\\" + ttkey.lower() + "fonttt"
-        else:
-            cmd += "\\babelfont["
-            if is_script:
-                cmd += "*"
-            cmd += ttkey.lower() + "]{tt}"
-        opts = []
-        if is_script and ttkey != "Latin":
-            opts.append("Script=" + ttkey)
-        elif ttkey in list(script_dict.keys()):
-            opts.append("Script=" + script_dict[ttkey])
-        if ttfonts_osf.get(ttkey) == "true":
-            opts.append("Numbers=OldStyle")
-        if ttkey in ttfonts_opts.keys():
-            opts.append(ttfonts_opts[ttkey])
-        if ttfonts_scale.get(ttkey, "100") != "100":
-            opts.append("Scale=%g" % (float(ttfonts_scale[ttkey]) / 100))
-        if len(opts) > 0:
-            cmd += "[" + ",".join(opts) + "]"
-        cmd += "{" + ttval + "}\n"
+    for family, fontfamily, babelfamily in (
+        ("roman", "font", "rm"),
+        ("sans", "fontsf", "sf"),
+        ("typewriter", "fonttt", "tt"),
+    ):
+        # The space keeps the headers for the options apart
+        fonts = pop_special_fonts(document.header, rf"\font_{family}_special ")
+        osf = pop_special_fonts(document.header, rf"\font_{family}_special_osf")
+        font_opts = pop_special_fonts(document.header, rf"\font_{family}_special_opts")
+        # The roman fonts are not scaled
+        scales = {}
+        if family != "roman":
+            scales = pop_special_fonts(document.header, rf"\font_{family}_special_scale")
+
+        for scope, font in fonts.items():
+            is_script = scope.istitle() or scope.isupper()
+            if use_polyglossia:
+                cmd += "\\newfontfamily\\" + scope.lower() + fontfamily
+            else:
+                cmd += "\\babelfont["
+                if is_script:
+                    cmd += "*"
+                cmd += scope.lower() + "]{" + babelfamily + "}"
+            opts = []
+            if is_script and scope != "Latin":
+                opts.append("Script=" + scope)
+            elif scope in script_dict:
+                opts.append("Script=" + script_dict[scope])
+            if osf.get(scope) == "true":
+                opts.append("Numbers=OldStyle")
+            if scope in font_opts:
+                opts.append(font_opts[scope])
+            if scales.get(scope, "100") != "100":
+                opts.append("Scale=%g" % (float(scales[scope]) / 100))
+            if len(opts) > 0:
+                cmd += "[" + ",".join(opts) + "]"
+            cmd += "{" + font + "}\n"
 
     add_to_preamble(document, ["\\AddToHook{package/fontspec/after}{%s}" % cmd])
 
