@@ -30,6 +30,7 @@ from lyx2lyx_tools import (
     hex2ratio,
     latex_length,
     lyx2latex,
+    pop_argument,
     put_cmd_in_ert,
     revert_language,
 )
@@ -610,47 +611,8 @@ def revert_nomencl(document):
             i += 1
             continue
 
-        arg = find_token(document.body, "\\begin_inset Argument 1", i, j)
-        prefix = []
-        if arg != -1:
-            endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
-            if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find optarg layout")
-                i += 1
-                continue
-            argendPlain = find_end_of_inset(document.body, argbeginPlain)
-            prefix = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-            # remove Arg insets and paragraph, if it only contains this inset
-            if (
-                document.body[arg - 1] == "\\begin_layout Plain Layout"
-                and find_end_of_layout(document.body, arg - 1) == endarg + 3
-            ):
-                del document.body[arg - 1 : endarg + 4]
-            else:
-                del document.body[arg : endarg + 1]
-
-        arg = find_token(document.body, "\\begin_inset Argument post:1", i, j)
-        description = []
-        if arg != -1:
-            endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
-            if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find arg 1 layout")
-                i += 1
-                continue
-            argendPlain = find_end_of_inset(document.body, argbeginPlain)
-            description = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-            # remove Arg insets and paragraph, if it only contains this inset
-            if (
-                document.body[arg - 1] == "\\begin_layout Plain Layout"
-                and find_end_of_layout(document.body, arg - 1) == endarg + 3
-            ):
-                del document.body[arg - 1 : endarg + 4]
-            else:
-                del document.body[arg : endarg + 1]
+        prefix = pop_argument(document, "1", i)
+        description = pop_argument(document, "post:1", i)
 
         beginPlain = find_token(document.body, "\\begin_layout Plain Layout", i)
         endPlain = find_end_of_layout(document.body, beginPlain)
@@ -802,92 +764,10 @@ def revert_nomentbl(document):
             i += 1
             continue
 
-        arg = find_token(document.body, "\\begin_inset Argument 1", i, j)
-        prefix = []
-        if arg != -1:
-            endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
-            if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find optarg layout")
-                i += 1
-                continue
-            argendPlain = find_end_of_inset(document.body, argbeginPlain)
-            prefix = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-            # remove Arg insets and paragraph, if it only contains this inset
-            if (
-                document.body[arg - 1] == "\\begin_layout Plain Layout"
-                and find_end_of_layout(document.body, arg - 1) == endarg + 3
-            ):
-                del document.body[arg - 1 : endarg + 4]
-            else:
-                del document.body[arg : endarg + 1]
-
-        j = find_end_of_inset(document.body, i)
-        arg = find_token(document.body, "\\begin_inset Argument post:1", i, j)
-        description = []
-        if arg != -1:
-            endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
-            if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find arg post:1 layout")
-                i += 1
-                continue
-            argendPlain = find_end_of_inset(document.body, argbeginPlain)
-            description = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-            # remove Arg insets and paragraph, if it only contains this inset
-            if (
-                document.body[arg - 1] == "\\begin_layout Plain Layout"
-                and find_end_of_layout(document.body, arg - 1) == endarg + 3
-            ):
-                del document.body[arg - 1 : endarg + 4]
-            else:
-                del document.body[arg : endarg + 1]
-
-        j = find_end_of_inset(document.body, i)
-        arg = find_token(document.body, "\\begin_inset Argument post:2", i, j)
-        unit = []
-        if arg != -1:
-            endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
-            if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find arg post:2 layout")
-                i += 1
-                continue
-            argendPlain = find_end_of_inset(document.body, argbeginPlain)
-            unit = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-            # remove Arg insets and paragraph, if it only contains this inset
-            if (
-                document.body[arg - 1] == "\\begin_layout Plain Layout"
-                and find_end_of_layout(document.body, arg - 1) == endarg + 3
-            ):
-                del document.body[arg - 1 : endarg + 4]
-            else:
-                del document.body[arg : endarg + 1]
-
-        j = find_end_of_inset(document.body, i)
-        arg = find_token(document.body, "\\begin_inset Argument post:3", i, j)
-        note = []
-        if arg != -1:
-            endarg = find_end_of_inset(document.body, arg)
-            argbeginPlain = find_token(document.body, "\\begin_layout ", arg, endarg)
-            if argbeginPlain == -1:
-                document.warning("Malformed LyX document: Can't find arg post:3 layout")
-                i += 1
-                continue
-            argendPlain = find_end_of_inset(document.body, argbeginPlain)
-            note = document.body[argbeginPlain + 1 : argendPlain - 2]
-
-            # remove Arg insets and paragraph, if it only contains this inset
-            if (
-                document.body[arg - 1] == "\\begin_layout Plain Layout"
-                and find_end_of_layout(document.body, arg - 1) == endarg + 3
-            ):
-                del document.body[arg - 1 : endarg + 4]
-            else:
-                del document.body[arg : endarg + 1]
+        prefix = pop_argument(document, "1", i)
+        description = pop_argument(document, "post:1", i)
+        unit = pop_argument(document, "post:2", i)
+        note = pop_argument(document, "post:3", i)
 
         beginPlain = find_token(document.body, "\\begin_layout Plain Layout", i)
         endPlain = find_end_of_layout(document.body, beginPlain)
