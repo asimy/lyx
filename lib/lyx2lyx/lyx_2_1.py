@@ -1570,9 +1570,7 @@ def revert_ipadeco(document):
             i += 1
             continue
         line = document.body[i]
-        rx = re.compile(r"\\begin_inset IPADeco (.*)$")
-        m = rx.match(line)
-        decotype = m.group(1)
+        decotype = line[len("\\begin_inset IPADeco ") :]
         if decotype != "toptiebar" and decotype != "bottomtiebar":
             document.warning("Invalid IPADeco type: " + decotype)
             i = end
@@ -2902,6 +2900,10 @@ def convert_againframe_args(document):
         if i == -1:
             break
         parent = get_containing_layout(document.body, i)
+        if not parent:
+            document.warning("Malformed LyX document: Can't find layout at line %d" % i)
+            i += 1
+            continue
         if parent[1] != i:
             document.warning("Wrong parent layout!")
         j = parent[2]
@@ -2939,6 +2941,10 @@ def convert_corollary_args(document):
             if i == -1:
                 break
             parent = get_containing_layout(document.body, i)
+            if not parent:
+                document.warning("Malformed LyX document: Can't find layout at line %d" % i)
+                i += 1
+                continue
             if parent[1] != i:
                 document.warning("Wrong parent layout!")
             j = parent[2]
@@ -3068,6 +3074,10 @@ def convert_quote_args(document):
             if i == -1:
                 break
             parent = get_containing_layout(document.body, i)
+            if not parent:
+                document.warning("Malformed LyX document: Can't find layout at line %d" % i)
+                i += 1
+                continue
             if parent[1] != i:
                 document.warning("Wrong parent layout!")
             j = parent[2]
