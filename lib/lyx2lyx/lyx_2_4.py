@@ -3156,104 +3156,33 @@ def revert_font_opts(document: LyX_base) -> None:
     NonTeXFonts = get_bool_value(document.header, "\\use_non_tex_fonts")
     Babel = get_value(document.header, "\\language_package") == "babel"
 
-    # 1. Roman
-    regexp = re.compile(r"(\\font_roman_opts)")
-    i = find_re(document.header, regexp, 0)
-    if i != -1:
-        romanopts = split_quoted(document.header[i])
-        opts = romanopts[1].strip('"')
+    for family, scale, babelfamily, command in (
+        ("roman", "", "rm", "setmainfont"),
+        ("sans", r"\font_sf_scale", "sf", "setsansfont"),
+        ("typewriter", r"\font_tt_scale", "tt", "setmonofont"),
+    ):
+        i = find_token(document.header, rf"\font_{family}_opts")
+        if i == -1:
+            continue
+        opts = split_quoted(document.header[i])[1].strip('"') + ","
         del document.header[i]
-        if NonTeXFonts:
-            regexp = re.compile(r"(\\font_roman)")
-            i = find_re(document.header, regexp, 0)
-            if i != -1:
-                romanfont = split_quoted(document.header[i])
-                font = romanfont[2].strip('"')
-                romanfont[2] = '"default"'
-                document.header[i] = " ".join(romanfont)
-                if font != "default":
-                    if Babel:
-                        preamble = "\\babelfont{rm}["
-                    else:
-                        preamble = "\\setmainfont["
-                    preamble += opts
-                    preamble += ","
-                    preamble += "Mapping=tex-text]{"
-                    preamble += font
-                    preamble += "}"
-                    add_to_preamble(document, [preamble])
-
-    # 2. Sans
-    regexp = re.compile(r"(\\font_sans_opts)")
-    i = find_re(document.header, regexp, 0)
-    if i != -1:
-        scaleval = 100
-        sfopts = split_quoted(document.header[i])
-        opts = sfopts[1].strip('"')
-        del document.header[i]
-        if NonTeXFonts:
-            regexp = re.compile(r"(\\font_sf_scale)")
-            i = find_re(document.header, regexp, 0)
-            if i != -1:
-                scaleval = get_value(document.header, "\\font_sf_scale", i).split()[1]
-            regexp = re.compile(r"(\\font_sans)")
-            i = find_re(document.header, regexp, 0)
-            if i != -1:
-                sffont = split_quoted(document.header[i])
-                font = sffont[2].strip('"')
-                sffont[2] = '"default"'
-                document.header[i] = " ".join(sffont)
-                if font != "default":
-                    if Babel:
-                        preamble = "\\babelfont{sf}["
-                    else:
-                        preamble = "\\setsansfont["
-                    preamble += opts
-                    preamble += ","
-                    if scaleval != 100:
-                        preamble += "Scale=0."
-                        preamble += scaleval
-                        preamble += ","
-                    preamble += "Mapping=tex-text]{"
-                    preamble += font
-                    preamble += "}"
-                    add_to_preamble(document, [preamble])
-
-    # 3. Typewriter
-    regexp = re.compile(r"(\\font_typewriter_opts)")
-    i = find_re(document.header, regexp, 0)
-    if i != -1:
-        scaleval = 100
-        ttopts = split_quoted(document.header[i])
-        opts = ttopts[1].strip('"')
-        del document.header[i]
-        if NonTeXFonts:
-            regexp = re.compile(r"(\\font_tt_scale)")
-            i = find_re(document.header, regexp, 0)
-            if i != -1:
-                scaleval = get_value(document.header, "\\font_tt_scale", i).split()[1]
-            regexp = re.compile(r"(\\font_typewriter)")
-            i = find_re(document.header, regexp, 0)
-            if i != -1:
-                ttfont = split_quoted(document.header[i])
-                font = ttfont[2].strip('"')
-                ttfont[2] = '"default"'
-                document.header[i] = " ".join(ttfont)
-                if font != "default":
-                    if Babel:
-                        preamble = "\\babelfont{tt}["
-                    else:
-                        preamble = "\\setmonofont["
-                    preamble += opts
-                    preamble += ","
-                    if scaleval != 100:
-                        preamble += "Scale=0."
-                        preamble += scaleval
-                        preamble += ","
-                    preamble += "Mapping=tex-text]{"
-                    preamble += font
-                    preamble += "}"
-                    add_to_preamble(document, [preamble])
+        if not NonTeXFonts:
+            continue
+        # The roman fonts have no scale
+        i = find_token(document.header, scale) if scale else -1
+        if i != -1:
+            # FIXME: This is wrong if the scale is 100 or more
+            opts += "Scale=0." + get_value(document.header, scale, i).split()[1] + ","
+        i = find_token(document.header, rf"\font_{family}")
+        if i == -1:
+            continue
+        words = split_quoted(document.header[i])
+        font = words[2].strip('"')
+        words[2] = '"default"'
+        document.header[i] = " ".join(words)
+        if font != "default":
+            start = rf"\babelfont{{{babelfamily}}}" if Babel else rf"\{command}"
+            add_to_preamble(document, [f"{start}[{opts}Mapping=tex-text]{{{font}}}"])
 
 
 def revert_plainNotoFonts_xopts(document: LyX_base) -> None:
@@ -3630,83 +3559,34 @@ def convert_Semibolds(document: LyX_base) -> None:
 
     NonTeXFonts = get_bool_value(document.header, "\\use_non_tex_fonts")
 
-    i = find_token(document.header, "\\font_roman", 0)
-    if i == -1:
-        document.warning("Malformed LyX document: Missing \\font_roman.")
-    else:
-        romanfont = split_quoted(document.header[i])
-        roman = romanfont[1].strip('"')
-        if roman == "IBMPlexSerifSemibold":
-            romanfont[1] = '"IBMPlexSerif"'
-            document.header[i] = " ".join(romanfont)
+    for family, plexfont, scale in (
+        ("roman", "IBMPlexSerif", r"\font_sf_scale"),
+        ("sans", "IBMPlexSans", r"\font_sf_scale"),
+        ("typewriter", "IBMPlexMono", r"\font_tt_scale"),
+    ):
+        i = find_token(document.header, rf"\font_{family}")
+        if i == -1:
+            document.warning(rf"Malformed LyX document: Missing \font_{family}.")
+            continue
+        words = split_quoted(document.header[i])
+        if words[1].strip('"') != plexfont + "Semibold":
+            continue
+        words[1] = f'"{plexfont}"'
+        document.header[i] = " ".join(words)
+        if NonTeXFonts is not False:
+            continue
 
-            if NonTeXFonts is False:
-                regexp = re.compile(r"(\\font_roman_opts)")
-                x = find_re(document.header, regexp, 0)
-                if x == -1:
-                    # Sensible place to insert tag
-                    fo = find_token(document.header, "\\font_sf_scale")
-                    if fo == -1:
-                        document.warning("Malformed LyX document! Missing \\font_sf_scale")
-                    else:
-                        document.header.insert(fo, '\\font_roman_opts "semibold"')
-                else:
-                    romanopts = split_quoted(document.header[x])
-                    document.header[x] = (
-                        '\\font_roman_opts "semibold, ' + romanopts[1].strip('"') + '"'
-                    )
-
-    i = find_token(document.header, "\\font_sans", 0)
-    if i == -1:
-        document.warning("Malformed LyX document: Missing \\font_sans.")
-    else:
-        sffont = split_quoted(document.header[i])
-        sf = sffont[1].strip('"')
-        if sf == "IBMPlexSansSemibold":
-            sffont[1] = '"IBMPlexSans"'
-            document.header[i] = " ".join(sffont)
-
-            if NonTeXFonts is False:
-                regexp = re.compile(r"(\\font_sans_opts)")
-                x = find_re(document.header, regexp, 0)
-                if x == -1:
-                    # Sensible place to insert tag
-                    fo = find_token(document.header, "\\font_sf_scale")
-                    if fo == -1:
-                        document.warning("Malformed LyX document! Missing \\font_sf_scale")
-                    else:
-                        document.header.insert(fo, '\\font_sans_opts "semibold"')
-                else:
-                    sfopts = split_quoted(document.header[x])
-                    document.header[x] = (
-                        '\\font_sans_opts "semibold, ' + sfopts[1].strip('"') + '"'
-                    )
-
-    i = find_token(document.header, "\\font_typewriter", 0)
-    if i == -1:
-        document.warning("Malformed LyX document: Missing \\font_typewriter.")
-    else:
-        ttfont = split_quoted(document.header[i])
-        tt = ttfont[1].strip('"')
-        if tt == "IBMPlexMonoSemibold":
-            ttfont[1] = '"IBMPlexMono"'
-            document.header[i] = " ".join(ttfont)
-
-            if NonTeXFonts is False:
-                regexp = re.compile(r"(\\font_typewriter_opts)")
-                x = find_re(document.header, regexp, 0)
-                if x == -1:
-                    # Sensible place to insert tag
-                    fo = find_token(document.header, "\\font_tt_scale")
-                    if fo == -1:
-                        document.warning("Malformed LyX document! Missing \\font_tt_scale")
-                    else:
-                        document.header.insert(fo, '\\font_typewriter_opts "semibold"')
-                else:
-                    ttopts = split_quoted(document.header[x])
-                    document.header[x] = (
-                        '\\font_typewriter_opts "semibold, ' + ttopts[1].strip('"') + '"'
-                    )
+        x = find_token(document.header, rf"\font_{family}_opts")
+        if x != -1:
+            opts = split_quoted(document.header[x])[1].strip('"')
+            document.header[x] = f'\\font_{family}_opts "semibold, {opts}"'
+            continue
+        # Sensible place to insert tag
+        fo = find_token(document.header, scale)
+        if fo == -1:
+            document.warning(f"Malformed LyX document! Missing {scale}")
+        else:
+            document.header.insert(fo, f'\\font_{family}_opts "semibold"')
 
 
 def convert_NotoRegulars(document: LyX_base) -> None:
