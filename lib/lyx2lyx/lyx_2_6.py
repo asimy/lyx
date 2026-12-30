@@ -720,6 +720,30 @@ def revert_textbreaks(document: LyX_base) -> None:
         continue
 
 
+def revert_special_char(document: LyX_base, name: str, shorthands: dict[str, str]) -> None:
+    """
+    Revert the special character `name` to the babel shorthand of its language.
+
+    `shorthands` has the shorthand for each language that supports the character.
+    In other languages the character is removed.
+    """
+    mainlang = get_value(document.header, "\\language")
+    char = r"\SpecialChar " + name
+    i = 0
+    while True:
+        i = find_substring(document.body, char, i)
+        if i == -1:
+            return
+        document.body[i] = document.body[i].replace(char, "")
+        lang = mainlang
+        l = find_token_backwards(document.body, "\\lang", i)
+        if l > 0:
+            lang = document.body[l][len(r"\lang ") :].strip()
+        if lang in shorthands:
+            document.body[i + 1 : i + 1] = put_cmd_in_ert(shorthands[lang])
+        i += 1
+
+
 def revert_hyphen_shorthands(document: LyX_base) -> None:
     "Revert SpecialChar breakabledash and SpecialChar extrasofthyphen to ERT"
 
@@ -765,44 +789,10 @@ def revert_hyphen_shorthands(document: LyX_base) -> None:
         "ukrainian",
     ]
 
-    i = 0
-    while True:
-        i = find_substring(document.body, "\\SpecialChar breakabledash", i)
-        if i == -1:
-            break
-        document.body[i] = document.body[i].replace("\\SpecialChar breakabledash", "")
-        lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i)
-        if l > 0:
-            line = document.body[l]
-            tokenend = len("\\lang ")
-            lang = line[tokenend:].strip()
-        if lang == "finnish":
-            cmd = put_cmd_in_ert('"-')
-            document.body[i + 1 : i + 1] = cmd
-        if lang in langs_breakabledash:
-            cmd = put_cmd_in_ert('"=')
-            document.body[i + 1 : i + 1] = cmd
-        i += 1
-        continue
-
-    i = 0
-    while True:
-        i = find_substring(document.body, "\\SpecialChar extrasofthyphen", i)
-        if i == -1:
-            break
-        document.body[i] = document.body[i].replace("\\SpecialChar extrasofthyphen", "")
-        lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i)
-        if l > 0:
-            line = document.body[l]
-            tokenend = len("\\lang ")
-            lang = line[tokenend:].strip()
-        if lang in langs_extrasofthyphen:
-            cmd = put_cmd_in_ert('"-')
-            document.body[i + 1 : i + 1] = cmd
-        i += 1
-        continue
+    dashes = dict.fromkeys(langs_breakabledash, '"=')
+    dashes["finnish"] = '"-'
+    revert_special_char(document, "breakabledash", dashes)
+    revert_special_char(document, "extrasofthyphen", dict.fromkeys(langs_extrasofthyphen, '"-'))
 
 
 def revert_shorthands2(document: LyX_base) -> None:
@@ -828,108 +818,17 @@ def revert_shorthands2(document: LyX_base) -> None:
 
     langs_splithyphen = ["czech", "polish", "slovak"]
 
-    i = 0
-    while True:
-        i = find_substring(document.body, "\\SpecialChar gendermark", i)
-        if i == -1:
-            break
-        document.body[i] = document.body[i].replace("\\SpecialChar gendermark", "")
-        lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i)
-        if l > 0:
-            line = document.body[l]
-            tokenend = len("\\lang ")
-            lang = line[tokenend:].strip()
-        if lang in langs_gendermark:
-            cmd = put_cmd_in_ert('"x')
-            document.body[i + 1 : i + 1] = cmd
-        i += 1
-        continue
-
-    i = 0
-    while True:
-        i = find_substring(document.body, "\\SpecialChar abbrvdot", i)
-        if i == -1:
-            break
-        document.body[i] = document.body[i].replace("\\SpecialChar abbrvdot", "")
-        lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i)
-        if l > 0:
-            line = document.body[l]
-            tokenend = len("\\lang ")
-            lang = line[tokenend:].strip()
+    for name, shorthand, langs in (
+        ("gendermark", '"x', langs_gendermark),
         # abbrvdot and gendermark are featured by the same langs (german)
-        if lang in langs_gendermark:
-            cmd = put_cmd_in_ert('".')
-            document.body[i + 1 : i + 1] = cmd
-        i += 1
-        continue
-
-    i = 0
-    while True:
-        i = find_substring(document.body, "\\SpecialChar thinspacebreakpoint", i)
-        if i == -1:
-            break
-        document.body[i] = document.body[i].replace("\\SpecialChar thinspacebreakpoint", "")
-        lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i)
-        if l > 0:
-            line = document.body[l]
-            tokenend = len("\\lang ")
-            lang = line[tokenend:].strip()
-        if lang in langs_thinspacebreakpoint:
-            cmd = put_cmd_in_ert('",')
-            document.body[i + 1 : i + 1] = cmd
-        i += 1
-        continue
-
-    i = 0
-    while True:
-        i = find_substring(document.body, "\\SpecialChar splithyphen", i)
-        if i == -1:
-            break
-        document.body[i] = document.body[i].replace("\\SpecialChar splithyphen", "")
-        lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i)
-        if l > 0:
-            line = document.body[l]
-            tokenend = len("\\lang ")
-            lang = line[tokenend:].strip()
-        if lang in langs_splithyphen:
-            cmd = put_cmd_in_ert('"=')
-            document.body[i + 1 : i + 1] = cmd
-        i += 1
-        continue
-
-    i = 0
-    while True:
-        i = find_substring(document.body, "\\SpecialChar cyrillicdash", i)
-        if i == -1:
-            break
-        repl = ' "---'
-        if "\\SpecialChar cyrillicdash_normal" in document.body[i]:
-            document.body[i] = document.body[i].replace("\\SpecialChar cyrillicdash_normal", "")
-        elif "\\SpecialChar cyrillicdash_compound" in document.body[i]:
-            document.body[i] = document.body[i].replace(
-                "\\SpecialChar cyrillicdash_compound", ""
-            )
-            repl = '"--~'
-        elif "\\SpecialChar cyrillicdash_quotative" in document.body[i]:
-            document.body[i] = document.body[i].replace(
-                "\\SpecialChar cyrillicdash_quotative", ""
-            )
-            repl = '"--*'
-        lang = mainlang
-        l = find_token_backwards(document.body, "\\lang", i)
-        if l > 0:
-            line = document.body[l]
-            tokenend = len("\\lang ")
-            lang = line[tokenend:].strip()
-        if lang in langs_cyrillicdash:
-            cmd = put_cmd_in_ert(repl)
-            document.body[i + 1 : i + 1] = cmd
-        i += 1
-        continue
+        ("abbrvdot", '".', langs_gendermark),
+        ("thinspacebreakpoint", '",', langs_thinspacebreakpoint),
+        ("splithyphen", '"=', langs_splithyphen),
+        ("cyrillicdash_normal", ' "---', langs_cyrillicdash),
+        ("cyrillicdash_compound", '"--~', langs_cyrillicdash),
+        ("cyrillicdash_quotative", '"--*', langs_cyrillicdash),
+    ):
+        revert_special_char(document, name, dict.fromkeys(langs, shorthand))
 
 
 def convert_removed_numeric(document: LyX_base) -> None:
