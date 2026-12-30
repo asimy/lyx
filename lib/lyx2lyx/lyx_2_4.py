@@ -336,7 +336,7 @@ def convert_fonts(document, fm, osfoption="osf"):
     # Check whether we go beyond font option feature introduction
     haveFontOpts = document.end_format > 580
 
-    i = 0
+    i = -1
     while True:
         i = find_re(document.preamble, rpkg, i + 1)
         if i == -1:
@@ -424,6 +424,8 @@ def convert_fonts(document, fm, osfoption="osf"):
         if i > 0 and document.preamble[i - 1] == "% Added by lyx2lyx":
             del document.preamble[i - 1]
             i -= 1
+        # The next line has moved to line i
+        i -= 1
         if fontscale is not None:
             j = find_token(document.header, fontscale, 0)
             if j != -1:
