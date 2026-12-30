@@ -1223,7 +1223,25 @@ def revert_bibencoding(document):
         "pt154": "pt154",
         "utf8-platex": "utf8",
         "ascii": "ascii",
+        "tis620-0": "tis620",
     }
+    # Encodings that LyX does not select with the package inputenc
+    other_encodings = {
+        "big5": "Bg5",
+        "shift-jis": "SJIS",
+        "euc-cn": "GB",
+        "gbk": "GBK",
+        "jis": "JIS",
+        "euc-kr": "KS",
+        "utf8-cjk": "UTF8",
+        "euc-tw": "EUC-TW",
+        "euc-jp": "EUC-JP",
+        "euc-jp-platex": "euc",
+        "jis-platex": "jis",
+        "shift-jis-platex": "sjis",
+        "utf8-plain": "utf8-plain",
+    }
+    encodings.update(other_encodings)
 
     i = 0
     while True:
@@ -1242,6 +1260,9 @@ def revert_bibencoding(document):
         if k != -1:
             del document.body[k]
         if encoding == "default":
+            continue
+        if encoding not in encodings:
+            document.warning(f"Unknown bibliography encoding: {encoding}")
             continue
         # Re-find inset end line
         j = find_end_of_inset(document.body, i)
@@ -1263,6 +1284,8 @@ def revert_bibencoding(document):
                     document.header[bs - 1 : bs - 1] = [
                         "\\biblio_options bibencoding=" + encodings[encoding]
                     ]
+        elif encoding in other_encodings:
+            document.warning(f"The bibliography encoding {encoding} is not kept")
         else:
             document.body[j + 1 : j + 1] = put_cmd_in_ert("\\egroup")
             document.body[i:i] = put_cmd_in_ert(
