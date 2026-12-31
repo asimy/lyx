@@ -471,10 +471,31 @@ void InsetMathRef::writeMath(TeXMathStream & os) const
 		// for refstyle, since refstlye's own \eqref prints, by default,
 		// "equation n". if one wants \eqref, one can get it by using a
 		// formatted label in this case.
-		os << '(' << from_ascii("\\ref");
-		if (use_nolink)
-			os << "*";
-		os << "{" << cell(0) << from_ascii("})");
+		if (nlabels == 1) {
+			os << '(' << from_ascii("\\ref");
+			if (use_nolink)
+				os << "*";
+			os << "{" << cell(0) << from_ascii("})");
+		} else {
+			bool first = true;
+			vector<docstring>::const_iterator it = labels.begin();
+			vector<docstring>::const_iterator en = labels.end();
+			for (size_t i = 0; it != en; ++it, ++i) {
+				if (!first) {
+					if (labels.size() == 2)
+						os << buffer().B_("[[reference 1]] and [[reference2]]");
+					else if (i > 0 && i == labels.size() - 1)
+						os << buffer().B_("[[reference 1, ...]], and [[reference n]]");
+					else
+						os << buffer().B_("[[reference 1]], [[reference2, ...]]");
+				}
+				os << "\\" << cmd;
+				if (use_nolink)
+					os << "*";
+				os << '{' << *it << '}';
+				first = false;
+			}
+		}
 	} else if (cmd == "formatted") {
 		odocstringstream ods;
 		// get the label we are referencing
