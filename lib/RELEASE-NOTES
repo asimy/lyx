@@ -121,6 +121,29 @@
 
 !!Known issues in version 2.6.0
 
+* LyX 2.6 no longer stores the \numeric property, which marked numbers in
+  right-to-left text. When a document is saved for LyX 2.5 or older, lyx2lyx
+  adds these marks again. It should not do so in "PassThru" text, but it only
+  knows the styles, insets and arguments of the classes and modules shipped
+  with LyX. If you defined your own (in the local layout, or in a custom module
+  or class), numbers in them are marked as well if the text is in a
+  right-to-left language.
+
+  In a paragraph style, the marks can end up in the LaTeX output of the older
+  version, e.g. as {\beginL 12\endL}, and be printed. In insets and arguments,
+  they only affect the display on screen. Documents opened in LyX 2.6 are not
+  affected.
+
+  To avoid that, add the name of your style or inset to the set "names" in the
+  function "_get_pass_thru(document)" in lyx_2_6.py before you save the document
+  for the older version. Use the name as it appears in the .lyx file after
+  \begin_layout or \begin_inset, e.g. "MyStyle" or "Flex MyInset". For an
+  argument, add its style or inset and the argument to the dictionary
+  "arguments" there, e.g. "MyStyle": ("1",).
+
+  Alternatively, open the exported file in a text editor and delete the lines
+  "\numeric on" and "\numeric off" inside the affected style or inset.
+
 !!Caveats when upgrading from earlier versions to 2.6.x
 
 !! If upgrading from a LyX version before 2.5.0
