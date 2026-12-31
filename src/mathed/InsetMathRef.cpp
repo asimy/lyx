@@ -489,10 +489,10 @@ void InsetMathRef::writeMath(TeXMathStream & os) const
 					else
 						os << buffer().B_("[[reference 1]], [[reference2, ...]]");
 				}
-				os << "\\" << cmd;
+				os << from_ascii("(\\ref");
 				if (use_nolink)
 					os << "*";
-				os << '{' << *it << '}';
+				os << '{' << *it << '}' << ')';
 				first = false;
 			}
 		}
