@@ -275,20 +275,20 @@ void InsetSpecialChar::latex(otexstream & os, OutputParams const & rp) const
 			lswitch = "\\LRE{";
 	}
 
+	docstring output = sc_.latex_output;
+	if (rtl && !sc_.latex_output_rtl.empty())
+		output = sc_.latex_output_rtl;
+	else if (utf8 && !sc_.latex_output_utf8.empty())
+		output = sc_.latex_output_utf8;
+
 	if (sc_.need_protect && rp.moving_arg)
 		os << "\\protect";
 	if (force_ltr)
 		os << lswitch;
-	if (rtl && !sc_.latex_output_rtl.empty())
-		os << sc_.latex_output_rtl;
-	else if (utf8 && !sc_.latex_output_utf8.empty())
-		os << sc_.latex_output_utf8;
-	else
-		os << sc_.latex_output;
+	os << output;
 	if (force_ltr)
 		os << lswitche;
-	else if (sc_.latex_output_utf8.empty()
-		 && prefixIs(sc_.latex_output, from_ascii("\\"))
+	else if (prefixIs(output, from_ascii("\\"))
 		 && isAlphaASCII(os.lastChar()))
 		os << termcmd;
 }
