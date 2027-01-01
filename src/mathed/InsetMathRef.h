@@ -83,6 +83,8 @@ private:
 	///
 	bool useRange() const;
 	///
+	bool needTextMode() const;
+	///
 	Inset * clone() const override;
 };
 

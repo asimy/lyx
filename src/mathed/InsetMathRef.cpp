@@ -235,8 +235,7 @@ void InsetMathRef::validate(LaTeXFeatures & features) const
 			features.require("zref-clever");
 	}
 	// if eqref is used with refstyle, we do our own output
-	else if ((commandname() == "eqref" && use_refstyle)
-		    || getVectorFromString(asString(cell(0))).size() > 1)
+	else if ((commandname() == "eqref" && use_refstyle) || needTextMode())
 		features.require("amsmath");
 	else if (commandname() == "nameref")
 		features.require("nameref");
@@ -341,6 +340,19 @@ bool InsetMathRef::useRange() const
 }
 
 
+bool InsetMathRef::needTextMode() const
+{
+	if (getVectorFromString(asString(cell(0))).size() > 1)
+		// with lists, we always need text mode
+		return true;
+	docstring const & cmd = commandname();
+	// all except for the following have text in it and hence need text mode
+	if (cmd == "ref" || cmd == "eqref" || cmd == "pageref" || cmd == "labelonly")
+		return false;
+	return true;
+}
+
+
 void InsetMathRef::writeMath(TeXMathStream & os) const
 {
 	docstring const & cmd = commandname();
@@ -376,7 +388,7 @@ void InsetMathRef::writeMath(TeXMathStream & os) const
 	// sync with that.
 	ModeSpecifier specifier(os, currentMode(), lockedMode(), asciiOnly());
 	MathEnsurer ensurer(os, false);
-	if (nlabels > 1)
+	if (needTextMode())
 		os << "\\text{";
 	if (cmd == "vref" || cmd == "vpageref") {
 		os << "\\";
@@ -635,7 +647,7 @@ void InsetMathRef::writeMath(TeXMathStream & os) const
 			first = false;
 		}
 	}
-	if (nlabels > 1)
+	if (needTextMode())
 		os << '}';
 }
 
