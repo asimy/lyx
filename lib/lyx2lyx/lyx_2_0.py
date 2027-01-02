@@ -689,18 +689,28 @@ def revert_branch_filename(document: LyX_base) -> None:
         del document.header[i]
 
 
+def convert_paragraph_indentation(document: LyX_base) -> None:
+    "Add the default indentation instead of the skip, which is not used then"
+    i = find_token(document.header, "\\paragraph_separation indent")
+    if i == -1:
+        return
+    del_token(document.header, "\\defskip", 0)
+    document.header.insert(i + 1, "\\paragraph_indentation default")
+
+
 def revert_paragraph_indentation(document: LyX_base) -> None:
     "Revert custom paragraph indentation to preamble code"
     i = find_token(document.header, "\\paragraph_indentation", 0)
     if i == -1:
         return
     length = get_value(document.header, "\\paragraph_indentation", i)
-    # we need only remove the line if indentation is default
+    # no preamble code is needed if indentation is default
     if length != "default":
         # handle percent lengths
         length = latex_length(length)[1]
         insert_to_preamble(document, ["\\setlength{\\parindent}{" + length + "}"])
-    del document.header[i]
+    # LyX 1.6 always writes this line, and uses it only without indentation
+    document.header[i] = "\\defskip medskip"
 
 
 def revert_percent_skip_lengths(document: LyX_base) -> None:
@@ -2723,7 +2733,7 @@ convert = [
     [362, []],
     [363, []],
     [364, []],
-    [365, []],
+    [365, [convert_paragraph_indentation]],
     [366, []],
     [367, []],
     [368, []],
